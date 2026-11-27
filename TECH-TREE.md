@@ -5,7 +5,7 @@ reviewed: no
 date: 2026-11-27
 ---
 
-# Design spec: fourth draft (Claude's draft, from Isabel's answers)
+# Company R&D: design spec, fourth draft (Claude's draft, from Isabel's answers)
 
 Isabel's notes and answers are kept word for word in `notes/`:
 - `2026-11-27-isabel-tech-tree-notes.md`
@@ -14,7 +14,7 @@ Isabel's notes and answers are kept word for word in `notes/`:
 
 Gear names and numbers are placeholders. Every **(config)** marks a setting in the config file. Some settings only apply after a restart.
 
-Working title: **Late Game Research Projects** (X3; see Still open).
+Mod name: **Company R&D** (Isabel, 2026-11-27). It was renamed from "Late Game Research Projects" so it isn't mixed up with Lategame Upgrades.
 
 ## Design goals (Isabel, 2026-11-27)
 - **Finding a particular kind of scrap should be exciting.** Scrap shouldn't all come down to its credit value.
@@ -31,7 +31,7 @@ Working title: **Late Game Research Projects** (X3; see Still open).
   - Several scraps can feed one project.
   - Projects ask for a specific item or a tag such as [metal] or [optics].
 - Some **late-game projects need several different inputs** at once (R5).
-- **Timing (R1):** a project finishes on the **next 100% buying day**, which is the deadline day when the Company pays full price. That counts as one quota. Coming back to the Company early doesn't speed anything up. Big late-game projects take 2–3 quotas.
+- **Timing (R1):** a project finishes on the **next 100% buying day**, which is the deadline day when the Company pays full price. That counts as one quota. A project started partway through a quota still finishes on **that quota's** deadline day (decided 2026-11-27). Coming back to the Company early doesn't speed anything up. Big late-game projects take 2–3 quotas.
 - **Cancelling (R3):** allowed only until you leave the Company moon that day, and you get the scrap back. Once you leave, the project is locked in.
 - **One project per robot**, with no queue (R4).
 - **Getting fired (R2) (config):** in-progress research is **kept** by default. The other choices are *reset to just started* or *deleted*.
@@ -124,7 +124,7 @@ The Recall Beacons can go up the whole duration and cooldown ladder like everyth
 | Gear | Effect | Inputs |
 |---|---|---|
 | **Breaching Hammer** | A slower, heavier shovel that breaks locked doors | Large axle (v), Big bolt (v), [metal] |
-| **Turret SMG** | A reprogrammed turret. Low damage per shot, but most enemies flee. Uses a **rechargeable battery** (W2). | Turret (v, picked up on a moon) |
+| **Turret SMG** | A reprogrammed turret. Low damage per shot, but most enemies flee. Uses a **rechargeable battery** (W2). **The battery is its magazine:** cooldown improves battery capacity, and duration improves how many spare batteries you carry. Batteries recharge on the ship's charger (decided 2026-11-27). | Turret (v, picked up on a moon) |
 | **Portable Mine** | Mines you can carry and place; enemies set them off too | Landmine (v, picked up on a moon) |
 | **Frag Grenade** | Damage. Needs Portable Mine. | Landmine (v) |
 | **Stun Grenade+** | A flashbang-style stun; its own project (W1). Needs Portable Mine. | Landmine (v) |
@@ -152,7 +152,7 @@ The Recall Beacons can go up the whole duration and cooldown ladder like everyth
 | Jester | **Music Box Decoy**: plays a tune that draws enemies to it | Giant cage |
 
 ### Big creatures: tissue samples
-Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect whole. Instead you **take a tissue sample (hair, skin or a scale) from a living one** by getting right up close. That's a reason to get good at going near the scariest monsters. Their samples feed top-end projects, especially **Hushed Steps** and **Low Profile**. (How you take the sample is a Still open question.)
+Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect whole. Instead you **take a tissue sample (hair, skin or a scale) from a living one** by getting right up close. That's a reason to get good at going near the scariest monsters. Their samples feed top-end projects, especially **Hushed Steps** and **Low Profile**. **You take the sample with the Specimen Jar**, holding it right up to the living creature (decided 2026-11-27).
 
 ## Base (Company moon)
 - **A new annex** is built onto the **right side** of the Company building (K1). It holds the benches, robots and displays.
@@ -178,4 +178,4 @@ Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect 
 - **It starts as friends-only, with the aim of publishing on Thunderstore later** (X2). Models and images therefore have to be under licences that allow publishing from the start (see MODELS.md).
 
 ## Still open
-See my reply of 2026-11-27. Answers go here when they come in.
+- Nothing in the design. Next: Isabel picks the robot model and drops decor images.
