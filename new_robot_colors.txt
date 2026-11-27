@@ -254,3 +254,49 @@ fruit
   --brandied-apricot: #C0848A;
   --silver-green: #D7D7C7;
 }
+/* Image 1 (Mulberries) */
+.palette-night-sky-foxglove {
+  --night-sky: #2A2A35;
+  --foxglove: #B98391;
+  --lily-white: #E2E2DA;
+}
+
+/* Image 2 (Muted Monarch) */
+.palette-muted-monarch {
+  --sage-green: #8DA28C;
+  --burnt-orange: #A4530C;
+  --cream: #EEE9C1;
+  --dark-brown: #3A230A;
+}
+
+/* Image 3 (Dark Leaves & Flower) */
+.palette-roycroft-siberian-coco {
+  --roycroft-bottle-green: #343D37;
+  --siberian-green: #505E57;
+  --cocos-black: #1B1E18;
+  --mummys-tomb: #828E84;
+  --heather-berry: #E4557E;
+}
+
+/* Image 4 (Floral Illustration) */
+.palette-rosa-granny-crimson {
+  --rosa: #E2C6CB;
+  --granny-smith: #D5E491;
+  --crimson-rose: #A2051D;
+  --forrest: #213D00;
+}
+
+/* Image 5 (Snake Scales) */
+.palette-snake-scales {
+  --olive-green: #7A8B27;
+  --khaki-green: #A29F4E;
+  --golden-yellow: #F2D574;
+  --dusty-pink: #D75C78;
+  --dark-berry: #9B3E51;
+}
+
+/* Image 6 (Pantone Aquatic Green & Sunshine Yellow) */
+.palette-pantone-aquatic-sunshine {
+  --aquatic-green: #B3D4CD;
+  --sunshine-yellow: #F7DF87;
+}
