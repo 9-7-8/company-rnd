@@ -4,3 +4,6 @@ assets-source/**/*.blend
 assets-source/**/*.glb
 decor-images/*.png
 decor-images/*.jpg
+assets-source/**/extracted/
+unity-assets/**/*.fbx
+unity-assets/**/Textures/*.png

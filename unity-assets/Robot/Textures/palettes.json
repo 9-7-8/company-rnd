@@ -1,0 +1,74 @@
+[
+  {
+    "name": "factory",
+    "body": null,
+    "accent": null,
+    "file": "Robot_BaseColor_factory.png"
+  },
+  {
+    "name": "company-yellow",
+    "body": "#2b2b2e",
+    "accent": "#f2c200",
+    "file": "Robot_BaseColor_company-yellow.png"
+  },
+  {
+    "name": "mint-condition",
+    "body": "#7fc8a9",
+    "accent": "#f3ead3",
+    "file": "Robot_BaseColor_mint-condition.png"
+  },
+  {
+    "name": "rust-bucket",
+    "body": "#5a3a26",
+    "accent": "#b5502a",
+    "file": "Robot_BaseColor_rust-bucket.png"
+  },
+  {
+    "name": "bubblegum",
+    "body": "#f08cb6",
+    "accent": "#fafafa",
+    "file": "Robot_BaseColor_bubblegum.png"
+  },
+  {
+    "name": "ghost",
+    "body": "#e6e8ea",
+    "accent": "#9cc8e8",
+    "file": "Robot_BaseColor_ghost.png"
+  },
+  {
+    "name": "midnight",
+    "body": "#141418",
+    "accent": "#9b4dff",
+    "file": "Robot_BaseColor_midnight.png"
+  },
+  {
+    "name": "coral-reef",
+    "body": "#1f7a7a",
+    "accent": "#ff7f66",
+    "file": "Robot_BaseColor_coral-reef.png"
+  },
+  {
+    "name": "forest-ranger",
+    "body": "#4b5a2a",
+    "accent": "#c8b07a",
+    "file": "Robot_BaseColor_forest-ranger.png"
+  },
+  {
+    "name": "fire-engine",
+    "body": "#b01e1e",
+    "accent": "#e8e8e8",
+    "file": "Robot_BaseColor_fire-engine.png"
+  },
+  {
+    "name": "lavender-haze",
+    "body": "#9e8cc8",
+    "accent": "#e0b040",
+    "file": "Robot_BaseColor_lavender-haze.png"
+  },
+  {
+    "name": "frog",
+    "body": "#3f8f3a",
+    "accent": "#f0d84a",
+    "file": "Robot_BaseColor_frog.png"
+  }
+]
