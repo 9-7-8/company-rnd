@@ -26,6 +26,7 @@ namespace CompanyRnD
             public string Palette;
             public string State;      // current looping animation
             public float OneShotUntil; // a one-shot animation (Wave, Celebrate) is playing until then
+            public float NextTry;     // when to retry finding a default spot
         }
         public static readonly List<Station> All = new List<Station>();
 
@@ -64,7 +65,25 @@ namespace CompanyRnD
                 {
                     st.Root.transform.position = new Vector3(r.X, r.Y, r.Z);
                     st.Root.transform.rotation = Quaternion.Euler(0, r.Yaw, 0);
+                    if (!st.Root.activeSelf) st.Root.SetActive(true);
                 }
+                else if (!r.Placed && !st.Root.activeSelf && Time.time >= st.NextTry)
+                {
+                    st.NextTry = Time.time + 0.5f;
+                    var spot = DefaultSpot(i);
+                    if (spot != null)
+                    {
+                        st.Root.transform.SetPositionAndRotation(spot.Value.pos, Quaternion.Euler(0, spot.Value.yaw, 0));
+                        st.Root.SetActive(true);
+                        // the host remembers it, so next time it's there from the start of the landing
+                        if (Net.IsHost)
+                        {
+                            r.Placed = true; r.X = spot.Value.pos.x; r.Y = spot.Value.pos.y; r.Z = spot.Value.pos.z; r.Yaw = spot.Value.yaw;
+                            Store.Save(); Net.BroadcastState();
+                        }
+                    }
+                }
+                if (!st.Root.activeSelf) continue;
                 if (st.Palette != r.Palette) ApplyPalette(st, r.Palette);
                 UpdateScrapVisual(st, r);
                 UpdateAnim(st, r);
@@ -109,8 +128,14 @@ namespace CompanyRnD
             else st.Root = Placeholder(out st.BenchCol, out st.ScrapSpot);
             st.Root.name = $"CompanyRnD.Station{index}";
             Object.DontDestroyOnLoad(st.Root); // we destroy it ourselves when leaving the Company
-            var p = DefaultSpot(index);
-            st.Root.transform.SetPositionAndRotation(p.pos, Quaternion.Euler(0, p.yaw, 0));
+            // the bench is on the game's floor layer, so items dropped or returned onto it rest on it
+            int room = LayerMask.NameToLayer("Room");
+            if (room >= 0)
+            {
+                foreach (var mc in st.Root.GetComponentsInChildren<MeshCollider>(true)) mc.gameObject.layer = room;
+                if (stationPrefab == null && st.BenchCol != null) st.BenchCol.gameObject.layer = room; // placeholder box
+            }
+            st.Root.SetActive(false); // shown once it has a place
             return st;
         }
 
@@ -132,13 +157,30 @@ namespace CompanyRnD
             return root;
         }
 
-        /// <summary>First station on the floor next to the selling desk (Isabel, 2026-11-27), on the side players
-        /// walk in from, facing them; others in a row beside it. Falls back to the ship door, then anywhere.</summary>
-        static (Vector3 pos, float yaw) DefaultSpot(int index)
+        /// <summary>Where a station that has never been placed should stand, or null if that can't be worked out yet.
+        /// First choice: the floor next to the selling desk, on the side players walk in from (Isabel, 2026-11-27).
+        /// Second: the ground in front of the ship door, once the ship has landed (the ship moves while landing).</summary>
+        static (Vector3 pos, float yaw)? DefaultSpot(int index)
         {
             var near = NearDesk(index);
-            if (near != null) return near.Value;
-            return DoorSpot(index);
+            if (near != null) return near;
+            var sor = StartOfRound.Instance;
+            return sor != null && sor.shipHasLanded ? DoorSpot(index) : null;
+        }
+
+        /// <summary>Solid, upward-facing ground under a point: not the ship, not helper volumes. Highest first,
+        /// unless 'below' is given, in which case only hits under that height count.</summary>
+        static RaycastHit? Ground(Vector3 at, float fromY, float depth, float below = float.MaxValue)
+        {
+            var sor = StartOfRound.Instance;
+            var skipLayers = new[] { "LineOfSight", "Triggers", "ScanNode", "MapRadar", "InteractableObject", "PhysicsObject", "Player", "Enemies", "Ignore Raycast" }
+                .Select(LayerMask.NameToLayer).Where(l => l >= 0).ToArray();
+            var hits = Physics.RaycastAll(new Vector3(at.x, fromY, at.z), Vector3.down, depth, ~0, QueryTriggerInteraction.Ignore)
+                .Where(h => h.normal.y > 0.7f && h.point.y < below && !skipLayers.Contains(h.collider.gameObject.layer)
+                            && (sor?.elevatorTransform == null || !h.transform.IsChildOf(sor.elevatorTransform))
+                            && !All.Any(s => s.Root != null && h.transform.IsChildOf(s.Root.transform)))
+                .OrderBy(h => h.distance).ToArray();
+            return hits.Length > 0 ? hits[0] : (RaycastHit?)null;
         }
 
         static (Vector3 pos, float yaw)? NearDesk(int index)
@@ -146,123 +188,62 @@ namespace CompanyRnD
             var sor = StartOfRound.Instance;
             var desk = Object.FindObjectOfType<DepositItemsDesk>();
             if (desk == null || sor == null) return null;
-            int mask = sor.collidersAndRoomMaskAndDefault;
             var dp = desk.transform.position;
-            // the floor the desk stands on
-            var below = Physics.RaycastAll(dp + Vector3.up * 0.5f, Vector3.down, 6f, mask, QueryTriggerInteraction.Ignore)
-                .Where(h => h.normal.y > 0.7f && !h.transform.IsChildOf(desk.transform)).OrderBy(h => h.distance).FirstOrDefault();
-            if (below.collider == null) { Plugin.Log.LogWarning("Couldn't find the floor under the selling desk."); return null; }
-            float floorY = below.point.y;
-            var from = sor.shipDoorNode != null ? sor.shipDoorNode.position : (sor.elevatorTransform != null ? sor.elevatorTransform.position : dp);
+            // the floor the desk stands on: the first solid surface below the counter top
+            var floorHit = Ground(dp, dp.y + 0.2f, 6f, dp.y - 0.3f);
+            if (floorHit == null) { Plugin.Log.LogWarning($"Couldn't find the floor under the selling desk (desk at {dp})."); return null; }
+            float floorY = floorHit.Value.point.y;
+            var from = sor.shipLandingPosition != null ? sor.shipLandingPosition.position : (sor.elevatorTransform != null ? sor.elevatorTransform.position : dp);
 
             (Vector3 p, float score)? best = null;
-            foreach (float r in new[] { 2.5f, 3.2f, 4f })
+            foreach (float r in new[] { 2.5f, 3.2f, 4f, 5f })
                 for (int i = 0; i < 16; i++)
                 {
                     var dir = Quaternion.Euler(0, i * 22.5f, 0) * Vector3.forward;
-                    var at = dp + dir * r;
-                    var hit = Physics.RaycastAll(new Vector3(at.x, floorY + 2f, at.z), Vector3.down, 3f, mask, QueryTriggerInteraction.Ignore)
-                        .Where(h => h.normal.y > 0.7f).OrderBy(h => h.distance).FirstOrDefault();
-                    if (hit.collider == null || Mathf.Abs(hit.point.y - floorY) > 0.4f) continue;
-                    // room for a 2 m robot and its bench
-                    if (Physics.CheckBox(hit.point + Vector3.up * 1.1f, new Vector3(0.45f, 0.9f, 0.9f), Quaternion.LookRotation(dir), mask, QueryTriggerInteraction.Ignore)) continue;
-                    float score = Vector3.Distance(hit.point, from); // the side players come from
-                    if (best == null || score < best.Value.score) best = (hit.point, score);
+                    var g = Ground(dp + dir * r, floorY + 1.5f, 3f);
+                    if (g == null || Mathf.Abs(g.Value.point.y - floorY) > 0.4f) continue;
+                    var pt = g.Value.point;
+                    if (Physics.CheckBox(pt + Vector3.up * 1.1f, new Vector3(0.45f, 0.9f, 0.9f), Quaternion.LookRotation(dir), ~0, QueryTriggerInteraction.Ignore)) continue;
+                    float score = Vector3.Distance(pt, from); // the side players come from
+                    if (best == null || score < best.Value.score) best = (pt, score);
                 }
-            if (best == null) { Plugin.Log.LogWarning("No clear floor next to the selling desk."); return null; }
+            if (best == null) { Plugin.Log.LogWarning($"No clear floor next to the selling desk (floor y={floorY:0.00})."); return null; }
             var spot = best.Value.p;
-            // robot faces the way players walk in, so the bench is between them
             var toward = Vector3.ProjectOnPlane(from - spot, Vector3.up);
             float yaw = toward.sqrMagnitude > 0.01f ? Quaternion.LookRotation(toward).eulerAngles.y : 0f;
-            var side = Quaternion.Euler(0, yaw, 0) * Vector3.right;
-            int slot = index == 0 ? 0 : ((index + 1) / 2) * (index % 2 == 1 ? 1 : -1);
-            var pos = spot + side * Spacing * slot;
-            Plugin.Log.LogInfo($"Station {index} placed by the selling desk at {pos} (desk at {dp}, floor y={floorY:0.00})");
+            var pos = Row(spot, yaw, index, floorY);
+            Plugin.Log.LogInfo($"Station {index} placed by the selling desk at {pos} (desk at {dp}, floor {floorHit.Value.collider.name} y={floorY:0.00})");
             return (pos, yaw);
         }
 
-        static (Vector3 pos, float yaw) DoorSpot(int index)
+        /// <summary>On the ground in front of the ship door (below the catwalk if need be), facing the door.</summary>
+        static (Vector3 pos, float yaw)? DoorSpot(int index)
         {
             var sor = StartOfRound.Instance;
-            if (sor?.shipDoorNode != null && sor.middleOfShipNode != null)
+            if (sor?.shipDoorNode == null || sor.middleOfShipNode == null) return null;
+            var door = sor.shipDoorNode.position;
+            var outward = Vector3.ProjectOnPlane(door - sor.middleOfShipNode.position, Vector3.up).normalized;
+            float faceDoor = Quaternion.LookRotation(-outward).eulerAngles.y;
+            foreach (float d in new[] { 5f, 6.5f, 4f, 8f })
             {
-                var door = sor.shipDoorNode.position;
-                var outward = Vector3.ProjectOnPlane(door - sor.middleOfShipNode.position, Vector3.up).normalized;
-                float faceDoor = Quaternion.LookRotation(-outward).eulerAngles.y; // robot looks at the door, bench in between
-                foreach (float d in new[] { 5f, 6.5f, 8f, 4f })
-                {
-                    var floor = Floor(sor, door + outward * d, door.y);
-                    if (floor == null) continue;
-                    var here = floor.Value;
-                    // back the robot up to the wall behind it (away from the ship), if there's one within 6 m
-                    var chest = here + Vector3.up * 1f;
-                    var wall = Physics.RaycastAll(chest, outward, 6f, sor.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore)
-                        .Where(h => !h.transform.IsChildOf(sor.elevatorTransform)).OrderBy(h => h.distance).FirstOrDefault();
-                    if (wall.collider != null && wall.distance > 0.5f)
-                    {
-                        var back = Floor(sor, wall.point - outward * 0.45f, here.y);
-                        if (back != null) here = back.Value;
-                    }
-                    var side = Quaternion.Euler(0, faceDoor, 0) * Vector3.right;
-                    // later robots alternate either side of the first: 0, +1, -1, +2, -2...
-                    int slot = index == 0 ? 0 : ((index + 1) / 2) * (index % 2 == 1 ? 1 : -1);
-                    var pos = here + side * Spacing * slot;
-                    var fl = Floor(sor, pos, here.y); if (fl != null) pos = fl.Value;
-                    Plugin.Log.LogInfo($"Station {index} placed at {pos} ({d} m out from the door; wall behind: {(wall.collider != null ? wall.collider.name : "none")})");
-                    return (pos, faceDoor);
-                }
-                // nothing walkable found: log what is out there, then use the nearest solid surface in front of the door
-                foreach (float d in new[] { 2.8f, 4f, 5f, 6.5f })
-                {
-                    var at = door + outward * d;
-                    var all = Physics.RaycastAll(new Vector3(at.x, door.y + 3f, at.z), Vector3.down, 12f, ~0, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance);
-                    Plugin.Log.LogInfo($"Floor probe {d} m out: " + string.Join(" | ", all.Select(h =>
-                        $"{h.collider.name} layer={LayerMask.LayerToName(h.collider.gameObject.layer)} y={h.point.y:0.00} ny={h.normal.y:0.00} ship={(sor.elevatorTransform != null && h.transform.IsChildOf(sor.elevatorTransform))}")));
-                }
-                foreach (float d in new[] { 3.5f, 2.8f, 5f })
-                {
-                    var at = door + outward * d;
-                    var hit = Physics.RaycastAll(new Vector3(at.x, door.y + 1.5f, at.z), Vector3.down, 6f, ~0, QueryTriggerInteraction.Ignore)
-                        .Where(h => h.normal.y > 0.7f).OrderBy(h => h.distance).FirstOrDefault();
-                    if (hit.collider == null) continue;
-                    var side = Quaternion.Euler(0, faceDoor, 0) * Vector3.right;
-                    int slot = index == 0 ? 0 : ((index + 1) / 2) * (index % 2 == 1 ? 1 : -1);
-                    Plugin.Log.LogWarning($"No walkable floor outside the ship door; standing station {index} on {hit.collider.name} {d} m out.");
-                    return (hit.point + side * Spacing * slot, faceDoor);
-                }
-                Plugin.Log.LogWarning("Nothing solid outside the ship door at all; using the area by the selling desk.");
+                var g = Ground(door + outward * d, door.y + 1.5f, 6f);
+                if (g == null) continue;
+                var pos = Row(g.Value.point, faceDoor, index, g.Value.point.y);
+                Plugin.Log.LogInfo($"Station {index} placed on {g.Value.collider.name} in front of the ship door at {pos} ({d} m out)");
+                return (pos, faceDoor);
             }
-            var desk = Object.FindObjectOfType<DepositItemsDesk>();
-            Vector3 origin = desk != null ? desk.transform.position : StartOfRound.Instance.localPlayerController.transform.position;
-            Vector3 spot = origin + Vector3.forward * 2f; float yaw = 0;
-            bool found = false;
-            foreach (float r in new[] { 4f, 6f, 8f })
-            {
-                for (int i = 0; i < 8 && !found; i++)
-                {
-                    var dir = Quaternion.Euler(0, i * 45f, 0) * Vector3.right;
-                    var from = origin + dir * r + Vector3.up * 2f;
-                    if (Physics.Raycast(from, Vector3.down, out var hit, 6f, ~0, QueryTriggerInteraction.Ignore)
-                        && hit.normal.y > 0.8f && hit.point.y > origin.y - 2.5f && hit.point.y < origin.y + 1f
-                        && !Physics.CheckBox(hit.point + new Vector3(0, 1f, 0), new Vector3(0.5f, 0.8f, 0.8f), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
-                    { spot = hit.point; found = true; yaw = Quaternion.LookRotation(origin - spot).eulerAngles.y; }
-                }
-                if (found) break;
-            }
-            // later robots stand in a row to the right of the first
-            var right = Quaternion.Euler(0, yaw, 0) * Vector3.right;
-            return (spot + right * Spacing * index, yaw);
+            Plugin.Log.LogWarning("No ground in front of the ship door either.");
+            return null;
         }
 
-        /// <summary>Walkable floor under a point (not the ship itself), within 3 m of the given height.</summary>
-        static Vector3? Floor(StartOfRound sor, Vector3 at, float nearY)
+        /// <summary>Later stations alternate either side of the first: 0, +1, -1, +2, -2...</summary>
+        static Vector3 Row(Vector3 first, float yaw, int index, float floorY)
         {
-            int mask = sor.walkableSurfacesMask != 0 ? sor.walkableSurfacesMask : sor.collidersAndRoomMaskAndDefault;
-            var hit = Physics.RaycastAll(new Vector3(at.x, nearY + 3f, at.z), Vector3.down, 8f, mask, QueryTriggerInteraction.Ignore)
-                .Where(h => h.normal.y > 0.7f && Mathf.Abs(h.point.y - nearY) < 3f
-                            && (sor.elevatorTransform == null || !h.transform.IsChildOf(sor.elevatorTransform)))
-                .OrderBy(h => h.distance).FirstOrDefault();
-            return hit.collider != null ? hit.point : (Vector3?)null;
+            if (index == 0) return first;
+            int slot = ((index + 1) / 2) * (index % 2 == 1 ? 1 : -1);
+            var p = first + Quaternion.Euler(0, yaw, 0) * Vector3.right * Spacing * slot;
+            var g = Ground(p, floorY + 1.5f, 3f);
+            return g != null ? g.Value.point : p;
         }
 
         static void ApplyPalette(Station st, string palette)
@@ -325,7 +306,9 @@ namespace CompanyRnD
             foreach (var mr in prefab.GetComponentsInChildren<MeshRenderer>(true))
             {
                 var mf = mr.GetComponent<MeshFilter>();
-                if (mf?.sharedMesh == null || !mr.enabled) continue;
+                // skip helper boxes (scan marker, trigger volumes): only the visible model, on the item's own layer
+                if (mf?.sharedMesh == null || !mr.enabled || !mr.gameObject.activeSelf || mr.gameObject.layer != prefab.layer
+                    || mr.name.IndexOf("scan", System.StringComparison.OrdinalIgnoreCase) >= 0) continue;
                 AddMesh(root, mf.sharedMesh, mr.sharedMaterials, inv * mr.transform.localToWorldMatrix, prefab.transform.lossyScale);
             }
             foreach (var smr in prefab.GetComponentsInChildren<SkinnedMeshRenderer>(true))
