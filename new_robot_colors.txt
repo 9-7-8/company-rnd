@@ -195,3 +195,62 @@ fruit
   --alien-gross: #A6EA3B;
   --frutiger-blue: #0088E8;
 }
+/* Image 1 */
+.palette-ghost-white-aureolin {
+  --ghost-white: #F8F8FF;
+  --aureolin: #EEF105;
+  --night-blue: #020143;
+  --strong-blue: #0805F1;
+}
+
+/* Image 2 */
+.palette-white-orange-scarlet {
+  --white: #FFFFFF;
+  --orange: #EF5F18;
+  --scarlet-bikini: #261A66;
+}
+
+/* Image 3 */
+.palette-orangered-lime-black {
+  --orange-red: #FF4F2A;
+  --white: #FFFFFF;
+  --lime-green: #C4FF41;
+  --black: #000000;
+}
+
+/* Image 4 */
+.palette-court-green-purple {
+  --dark-green: #347048;
+  --light-beige: #EBE1D8;
+  --lime-green: #B9CF32;
+  --mauve: #926699;
+}
+
+/* Image 5 */
+.palette-teal-red-cream {
+  --teal: #146466;
+  --red: #C92F1C;
+  --seafoam: #5AABA9;
+  --cream: #E2E2C4;
+}
+
+/* Image 6 */
+.palette-pantone-spinach-placid-merlot {
+  --spinach-green: #6B7052;
+  --placid-blue: #99B1D4;
+  --merlot: #6B1C2D;
+}
+
+/* Image 7 */
+.palette-pantone-whispy-blood-butter {
+  --whispy-blue: #B1C5DE;
+  --blood-red: #6D1012;
+  --buttercream: #EEDBC8;
+}
+
+/* Image 8 */
+.palette-fig-green-apricot {
+  --calla-green: #6A6F54;
+  --brandied-apricot: #C0848A;
+  --silver-green: #D7D7C7;
+}
