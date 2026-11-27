@@ -112,12 +112,13 @@ namespace CompanyRnD
 
                 case "take":
                 {
-                    // free: one the robots made
+                    // free: one this robot made, picked up off its bench
                     var g = Catalog.Get(r.GearId);
-                    if (g == null || !AtCompany || string.IsNullOrEmpty(r.Player)) return;
+                    if (g == null || !AtCompany || string.IsNullOrEmpty(r.Player) || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
                     var p = S.Progress(g.Id);
-                    if (!p.Unlocked || !S.Stock.TryGetValue(g.Id, out var have) || have <= 0) return;
-                    S.Stock[g.Id] = have - 1;
+                    var ready = S.Robots[r.Robot].Ready;
+                    if (!p.Unlocked || !ready.TryGetValue(g.Id, out var have) || have <= 0) return;
+                    if (have == 1) ready.Remove(g.Id); else ready[g.Id] = have - 1;
                     Give(r.Player, g, p);
                     Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"You took {g.Name} ({DurationName(p.DurationLevel)})." });
                     break;
@@ -184,9 +185,9 @@ namespace CompanyRnD
                 if (mk == null || !QuotaReached(mk.FinishQuota)) continue;
                 var g = Catalog.Get(mk.GearId);
                 int n = Yield();
-                Store.S.Stock.TryGetValue(mk.GearId, out var have);
-                Store.S.Stock[mk.GearId] = have + n;
-                Net.NoticeAll($"{robot.Name} made {n} {g?.Name}. Take them at any bench.", Store.S.Robots.IndexOf(robot), "Celebrate");
+                robot.Ready.TryGetValue(mk.GearId, out var have);
+                robot.Ready[mk.GearId] = have + n;
+                Net.NoticeAll($"{robot.Name} made {n} {g?.Name}. They're on its bench.", Store.S.Robots.IndexOf(robot), "Celebrate");
                 if (mk.Repeat) mk.FinishQuota = FinishQuotaFor(1); else robot.Making = null;
                 changed = true;
             }

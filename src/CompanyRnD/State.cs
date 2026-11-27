@@ -32,6 +32,7 @@ namespace CompanyRnD
         public string Palette = "factory";
         public Project Current;
         public Production Making;   // free gear being made (a robot does one job at a time)
+        public Dictionary<string, int> Ready = new Dictionary<string, int>(); // gear it made, sitting on its bench to take
         public bool Busy => Current != null || Making != null;
         // where its station stands at the Company (set when first placed or moved)
         public bool Placed;
@@ -65,7 +66,7 @@ namespace CompanyRnD
         public List<string> SeenItems = new List<string>(); // for "no spoilers"
         public List<DecorSpot> CompanyDecor = new List<DecorSpot>(); // ship furniture placed outside at the Company
         public List<StoredItem> StoredItems = new List<StoredItem>(); // items left at the Company, put back next visit
-        public Dictionary<string, int> Stock = new Dictionary<string, int>(); // gear the robots have made, ready to take
+        public Dictionary<string, int> Stock = new Dictionary<string, int>(); // (old saves) moved onto robot 0's bench on load
 
         public GearProgress Progress(string id)
         {
@@ -123,6 +124,12 @@ namespace CompanyRnD
                 var game = Path.Combine(Application.persistentDataPath, GameNetworkManager.Instance?.currentSaveFileName ?? "LCSaveFile1");
                 if (File.Exists(p) && !File.Exists(game)) { File.Delete(p); Plugin.Log.LogInfo("New game in this slot: R&D data reset."); }
                 S = File.Exists(p) ? JsonConvert.DeserializeObject<SaveState>(File.ReadAllText(p)) : NewState();
+                // made gear used to be a shared pile; it now sits on a robot's bench
+                if (S.Stock.Count > 0 && S.Robots.Count > 0)
+                {
+                    foreach (var kv in S.Stock) { S.Robots[0].Ready.TryGetValue(kv.Key, out var n); S.Robots[0].Ready[kv.Key] = n + kv.Value; }
+                    S.Stock.Clear();
+                }
                 if (S.PlaceVersion < CurrentPlaceVersion)
                 {
                     foreach (var r in S.Robots) r.Placed = false;

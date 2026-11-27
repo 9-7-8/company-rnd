@@ -73,7 +73,7 @@ Lethal Company is **menu-minimal**. Before adding a menu, check whether the acti
 │     MOVE STATION                             │
 │     BUY PLATING  $60  (dimmed if you can't)  │   disabled: 40% opacity
 │ ──────────────────────────────────────────── │
-│ SELECT : [W/S]   CHOOSE : [E]   CLOSE : [TAB]│   footer hints, 22
+│ SELECT : [UP/DOWN] CHOOSE : [E] CLOSE : [ESC]│   footer hints, 22
 └──────────────────────────────────────────────┘
 ```
 - About half the screen wide (≈ 1000 × 700 on the 1920×1080 canvas), centred.
@@ -83,9 +83,9 @@ Lethal Company is **menu-minimal**. Before adding a menu, check whether the acti
 **Controls (every menu):**
 | Key | Does |
 |---|---|
-| W/S or ↑/↓ | Move the selection (skips plain lines) |
+| ↑/↓ | Move the selection (skips plain lines) |
 | E or Enter | Choose (ignored on the frame the menu opened, so the opening E doesn't also choose) |
-| Tab or Esc | Close (Esc may also open the pause menu, so prefer Tab) |
+| Esc, Tab, or W/A/S/D | Close (moving closes it, so you can just walk away) |
 | Mouse | Hovering selects, clicking chooses |
 
 **While a menu is open:**

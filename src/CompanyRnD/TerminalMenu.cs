@@ -12,7 +12,7 @@ namespace CompanyRnD
     /// <summary>A bench menu in Lethal Company's terminal style: near-black panel, orange text in the
     /// terminal's own font, 2 px square border, uppercase title over a rule, a left-aligned column of rows,
     /// and a footer of "Action : [KEY]" hints. The selected row is filled orange with black text and a '>'
-    /// marker; disabled rows are 40% alpha. W/S or arrows move, E/Enter choose, Tab/Esc close; mouse works too.</summary>
+    /// marker; disabled rows are 40% alpha. Arrows move, E/Enter choose; Esc, Tab or W/A/S/D close; mouse works too.</summary>
     internal static class TerminalMenu
     {
         internal class Row
@@ -100,9 +100,11 @@ namespace CompanyRnD
                 return;
             }
 
-            if (kb.tabKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame) { Close(); return; }
-            if (kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame) Move(-1);
-            if (kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame) Move(1);
+            // close: Tab, Esc (also the game's own menu key, whatever it's bound to), or start walking (W/A/S/D)
+            bool walk = kb.wKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame;
+            if (kb.tabKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame || MenuKeyPressed() || walk) { Close(); return; }
+            if (kb.upArrowKey.wasPressedThisFrame) Move(-1);
+            if (kb.downArrowKey.wasPressedThisFrame) Move(1);
 
             var mouse = Mouse.current;
             int hover = -1;
@@ -118,6 +120,16 @@ namespace CompanyRnD
             if (choose && selected >= 0 && selected < rows.Count && rows[selected].Selectable && rows[selected].Enabled)
                 rows[selected].OnChoose();
             if (IsOpen) Refresh();
+        }
+
+        static bool MenuKeyPressed()
+        {
+            try
+            {
+                var a = IngamePlayerSettings.Instance?.playerInput?.actions?.FindAction("OpenMenu");
+                return a != null && a.WasPressedThisFrame();
+            }
+            catch { return false; }
         }
 
         static void Move(int dir)
@@ -155,7 +167,7 @@ namespace CompanyRnD
             }
             footer.text = typing
                 ? "SAVE : [ENTER]     CANCEL : [ESC]"
-                : $"SELECT : [W/S]     CHOOSE : {Keys.Label("Interact", "E")}     CLOSE : [TAB]";
+                : $"SELECT : [UP/DOWN]     CHOOSE : {Keys.Label("Interact", "E")}     CLOSE : [ESC]";
         }
 
         // ---------------- canvas ----------------
