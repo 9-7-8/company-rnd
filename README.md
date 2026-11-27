@@ -7,7 +7,7 @@ A Lethal Company mod that turns the Company moon into a research base. Bring scr
 ## How it plays
 - **Research robots** stand at narrow benches on the Company moon. Hold a piece of scrap at a bench, pick a project, and the robot works on it until the next **100% buying day** (the quota deadline).
 - **The scrap is the cost.** There's no credit fee: you give up the scrap instead of selling it. If you change your mind, pick it back up off the bench before you leave that day.
-- **Gear** you've researched is bought for yourself at the bench with ship credits.
+- **Gear** you've researched is **made by the robots, for free**: set a robot to make it at its bench, and by the deadline day there's one per player, ready to take at any bench.
 - **Researching the same thing again** improves its **effect** or its **duration** (one moon → one quota → several quotas → permanent). Each step needs more copies of the scrap: 1, 2, 4, 8…
 - **Stations can be moved:** move a robot and its bench together anywhere on the Company moon.
 - **Multiplayer:** the host decides. Everyone in the lobby needs the mod.

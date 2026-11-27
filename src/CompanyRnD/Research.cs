@@ -53,7 +53,7 @@ namespace CompanyRnD
                     if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
                     var robot = S.Robots[r.Robot];
                     var g = Catalog.Get(r.GearId);
-                    if (robot.Current != null || g == null || !Catalog.Feeds(g, r.Item)) return;
+                    if (robot.Busy || g == null || !Catalog.Feeds(g, r.Item)) return;
                     var p = S.Progress(g.Id);
                     if (g.Id == "robot") { if (r.Track != "repair") return; }
                     else
@@ -93,16 +93,32 @@ namespace CompanyRnD
                     break;
                 }
 
-                case "buy":
+                case "make":
+                {
+                    // a robot makes unlocked gear for free; it takes until the deadline day and repeats
+                    if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
+                    var robot = S.Robots[r.Robot];
+                    var g = Catalog.Get(r.GearId);
+                    if (robot.Busy || g == null || g.Id == "robot" || !S.Progress(g.Id).Unlocked) return;
+                    robot.Making = new Production { GearId = g.Id, FinishQuota = FinishQuotaFor(1) };
+                    Net.NoticeAll($"{robot.Name} is making {g.Name}: {Yield()} ready on the deadline day.");
+                    break;
+                }
+
+                case "stopmake":
+                {
+                    if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count || S.Robots[r.Robot].Making == null) return;
+                    S.Robots[r.Robot].Making = null;
+                    break;
+                }
+
+                case "take":
                 {
                     var g = Catalog.Get(r.GearId);
-                    var term = UnityEngine.Object.FindObjectOfType<Terminal>();
-                    if (g == null || term == null || !AtCompany || string.IsNullOrEmpty(r.Player)) return;
+                    if (g == null || !AtCompany || string.IsNullOrEmpty(r.Player)) return;
                     var p = S.Progress(g.Id);
-                    int price = Price(g, p);
-                    if (!p.Unlocked || term.groupCredits < price) return;
-                    term.groupCredits -= price;
-                    term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship);
+                    if (!S.Stock.TryGetValue(g.Id, out var have) || have <= 0) return;
+                    S.Stock[g.Id] = have - 1;
                     var list = S.EffectsOf(r.Player);
                     list.RemoveAll(e => e.GearId == g.Id);
                     var eff = new ActiveEffect { GearId = g.Id, Level = p.EffectLevel };
@@ -110,7 +126,7 @@ namespace CompanyRnD
                     else if (p.DurationLevel == 0) eff.MoonsLeft = 1;
                     else eff.UntilQuota = FinishQuotaFor(p.DurationLevel);
                     list.Add(eff);
-                    Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"Bought {g.Name} for {price} credits ({DurationName(p.DurationLevel)})." });
+                    Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"You took {g.Name} ({DurationName(p.DurationLevel)})." });
                     break;
                 }
                 default: return;
@@ -118,6 +134,9 @@ namespace CompanyRnD
             Store.Save();
             Net.BroadcastState();
         }
+
+        /// <summary>How many a production run makes: one per player in the lobby (TECH-TREE P1).</summary>
+        public static int Yield() => Mathf.Max(1, StartOfRound.Instance != null ? StartOfRound.Instance.connectedPlayersAmount + 1 : 1);
 
         public static string TrackName(string t) => t == "unlock" ? "unlock" : t == "effect" ? "improve effect" : t == "repair" ? "repair" : "improve duration";
 
@@ -133,6 +152,18 @@ namespace CompanyRnD
                 if (pr == null || !QuotaReached(pr.FinishQuota)) continue;
                 Complete(robot, pr);
                 robot.Current = null;
+                changed = true;
+            }
+            foreach (var robot in Store.S.Robots)
+            {
+                var mk = robot.Making;
+                if (mk == null || !QuotaReached(mk.FinishQuota)) continue;
+                var g = Catalog.Get(mk.GearId);
+                int n = Yield();
+                Store.S.Stock.TryGetValue(mk.GearId, out var have);
+                Store.S.Stock[mk.GearId] = have + n;
+                Net.NoticeAll($"{robot.Name} made {n} {g?.Name}. Take them at any bench.", Store.S.Robots.IndexOf(robot), "Celebrate");
+                if (mk.Repeat) mk.FinishQuota = FinishQuotaFor(1); else robot.Making = null;
                 changed = true;
             }
             foreach (var list in Store.S.Players.Values)
