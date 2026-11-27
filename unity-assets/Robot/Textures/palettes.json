@@ -637,5 +637,482 @@
     "metallic": null,
     "file": "Robot_BaseColor_pantone-aquatic-sunshine.png",
     "maskmap": "Robot_MaskMap.png"
+  },
+  {
+    "name": "pantone-beach-coral-lemonade",
+    "body": "#ead377",
+    "accent": "#f67e66",
+    "metal": "#93ccc1",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_pantone-beach-coral-lemonade.png",
+    "maskmap": "Robot_MaskMap_pantone-beach-coral-lemonade.png"
+  },
+  {
+    "name": "lime-cream-orange",
+    "body": "#d3d405",
+    "accent": "#ff7300",
+    "metal": "#f4ecdc",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_lime-cream-orange.png",
+    "maskmap": "Robot_MaskMap_lime-cream-orange.png"
+  },
+  {
+    "name": "candy",
+    "body": "#c52b7f",
+    "accent": "#f5c95b",
+    "metal": "#8b5fb9",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_candy.png",
+    "maskmap": "Robot_MaskMap_candy.png"
+  },
+  {
+    "name": "orchid-plum-ochre-tansy-burnt",
+    "body": "#d98e04",
+    "accent": "#f2b705",
+    "metal": "#d2a3d9",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_orchid-plum-ochre-tansy-burnt.png",
+    "maskmap": "Robot_MaskMap_orchid-plum-ochre-tansy-burnt.png"
+  },
+  {
+    "name": "satin-byzantium-wisteria",
+    "body": "#6d2d55",
+    "accent": "#c49e1c",
+    "metal": "#b7add5",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_satin-byzantium-wisteria.png",
+    "maskmap": "Robot_MaskMap_satin-byzantium-wisteria.png"
+  },
+  {
+    "name": "cafe-concept",
+    "body": "#895737",
+    "accent": "#c8cb5d",
+    "metal": "#439775",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_cafe-concept.png",
+    "maskmap": "Robot_MaskMap_cafe-concept.png"
+  },
+  {
+    "name": "clustr-studio",
+    "body": "#022e21",
+    "accent": "#cdfc8a",
+    "metal": "#d2cbfe",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_clustr-studio.png",
+    "maskmap": "Robot_MaskMap_clustr-studio.png"
+  },
+  {
+    "name": "tech-noir",
+    "body": "#374151",
+    "accent": "#dc2626",
+    "metal": "#111111",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_tech-noir.png",
+    "maskmap": "Robot_MaskMap_tech-noir.png"
+  },
+  {
+    "name": "cyber-punch",
+    "body": "#ffd000",
+    "accent": "#ff0022",
+    "metal": "#121212",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_cyber-punch.png",
+    "maskmap": "Robot_MaskMap_cyber-punch.png"
+  },
+  {
+    "name": "preto-branco-cinza-laranja",
+    "body": "#b92717",
+    "accent": "#dd6211",
+    "metal": "#ffffff",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_preto-branco-cinza-laranja.png",
+    "maskmap": "Robot_MaskMap_preto-branco-cinza-laranja.png"
+  },
+  {
+    "name": "modern-contrast",
+    "body": "#369fac",
+    "accent": "#d74339",
+    "metal": "#f6f6ee",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_modern-contrast.png",
+    "maskmap": "Robot_MaskMap_modern-contrast.png"
+  },
+  {
+    "name": "black-crimson-white-steel",
+    "body": "#ffffff",
+    "accent": "#e61e32",
+    "metal": "#000000",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_black-crimson-white-steel.png",
+    "maskmap": "Robot_MaskMap_black-crimson-white-steel.png"
+  },
+  {
+    "name": "black-burgundy-white",
+    "body": "#ffffff",
+    "accent": "#6d001a",
+    "metal": "#000000",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_black-burgundy-white.png",
+    "maskmap": "Robot_MaskMap_black-burgundy-white.png"
+  },
+  {
+    "name": "combination",
+    "body": "#293854",
+    "accent": "#4176fc",
+    "metal": "#fdfff7",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_combination.png",
+    "maskmap": "Robot_MaskMap_combination.png"
+  },
+  {
+    "name": "black-vibe-purple-white",
+    "body": "#ffffff",
+    "accent": "#ac58e9",
+    "metal": "#000000",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_black-vibe-purple-white.png",
+    "maskmap": "Robot_MaskMap_black-vibe-purple-white.png"
+  },
+  {
+    "name": "bordo-green-cream",
+    "body": "#0f3d3a",
+    "accent": "#6c151e",
+    "metal": "#f5dabf",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_bordo-green-cream.png",
+    "maskmap": "Robot_MaskMap_bordo-green-cream.png"
+  },
+  {
+    "name": "gold-color-palettes",
+    "body": "#5d0018",
+    "accent": "#d29f22",
+    "metal": "#252628",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_gold-color-palettes.png",
+    "maskmap": "Robot_MaskMap_gold-color-palettes.png"
+  },
+  {
+    "name": "dmc-navy-grape-red",
+    "body": "#00d0d7",
+    "accent": "#dd0027",
+    "metal": "#78e8c5",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_dmc-navy-grape-red.png",
+    "maskmap": "Robot_MaskMap_dmc-navy-grape-red.png"
+  },
+  {
+    "name": "sophisticated-lemon-ivory-charcoal",
+    "body": "#525b66",
+    "accent": "#ffdd57",
+    "metal": "#fffff7",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_sophisticated-lemon-ivory-charcoal.png",
+    "maskmap": "Robot_MaskMap_sophisticated-lemon-ivory-charcoal.png"
+  },
+  {
+    "name": "skee-ball",
+    "body": "#ff00c8",
+    "accent": "#00e5ff",
+    "metal": "#ff7ae8",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_skee-ball.png",
+    "maskmap": "Robot_MaskMap_skee-ball.png"
+  },
+  {
+    "name": "insert-25c",
+    "body": "#3b2d2a",
+    "accent": "#6b4d48",
+    "metal": "#b8aca9",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_insert-25c.png",
+    "maskmap": "Robot_MaskMap_insert-25c.png"
+  },
+  {
+    "name": "vaporwave-sunset",
+    "body": "#ff8d20",
+    "accent": "#ffe419",
+    "metal": "#ff3c8e",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_vaporwave-sunset.png",
+    "maskmap": "Robot_MaskMap_vaporwave-sunset.png"
+  },
+  {
+    "name": "technical-difficulties",
+    "body": "#f5ff00",
+    "accent": "#0077ff",
+    "metal": "#7942e8",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_technical-difficulties.png",
+    "maskmap": "Robot_MaskMap_technical-difficulties.png"
+  },
+  {
+    "name": "sticky-sour",
+    "body": "#f0ff45",
+    "accent": "#7cff1f",
+    "metal": "#ff91c8",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_sticky-sour.png",
+    "maskmap": "Robot_MaskMap_sticky-sour.png"
+  },
+  {
+    "name": "ticket-muncher",
+    "body": "#e8317d",
+    "accent": "#a200bb",
+    "metal": "#f28265",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_ticket-muncher.png",
+    "maskmap": "Robot_MaskMap_ticket-muncher.png"
+  },
+  {
+    "name": "pup",
+    "body": "#1135c7",
+    "accent": "#d91537",
+    "metal": "#5b209c",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_pup.png",
+    "maskmap": "Robot_MaskMap_pup.png"
+  },
+  {
+    "name": "sugar-rush",
+    "body": "#00f5fa",
+    "accent": "#f9ff00",
+    "metal": "#ff9cd9",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_sugar-rush.png",
+    "maskmap": "Robot_MaskMap_sugar-rush.png"
+  },
+  {
+    "name": "lazer-maze",
+    "body": "#84ff00",
+    "accent": "#14ff00",
+    "metal": "#2a2a2a",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_lazer-maze.png",
+    "maskmap": "Robot_MaskMap_lazer-maze.png"
+  },
+  {
+    "name": "kidcote-ball-pit",
+    "body": "#ff0000",
+    "accent": "#0019ff",
+    "metal": "#5500ff",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_kidcote-ball-pit.png",
+    "maskmap": "Robot_MaskMap_kidcote-ball-pit.png"
+  },
+  {
+    "name": "ball-pit-vomit",
+    "body": "#e84317",
+    "accent": "#e8c617",
+    "metal": "#5e9d1e",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_ball-pit-vomit.png",
+    "maskmap": "Robot_MaskMap_ball-pit-vomit.png"
+  },
+  {
+    "name": "electronic-eclipse",
+    "body": "#e6ff00",
+    "accent": "#ffed00",
+    "metal": "#f4f4f4",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_electronic-eclipse.png",
+    "maskmap": "Robot_MaskMap_electronic-eclipse.png"
+  },
+  {
+    "name": "cotton-candy-slushie",
+    "body": "#3a7dff",
+    "accent": "#00f0ff",
+    "metal": "#ff6be8",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_cotton-candy-slushie.png",
+    "maskmap": "Robot_MaskMap_cotton-candy-slushie.png"
+  },
+  {
+    "name": "claw-machine",
+    "body": "#3a5bff",
+    "accent": "#00ffff",
+    "metal": "#ffffff",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_claw-machine.png",
+    "maskmap": "Robot_MaskMap_claw-machine.png"
+  },
+  {
+    "name": "neon-hearts",
+    "body": "#d900a8",
+    "accent": "#ff007a",
+    "metal": "#450075",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_neon-hearts.png",
+    "maskmap": "Robot_MaskMap_neon-hearts.png"
+  },
+  {
+    "name": "fuzzy-carpet",
+    "body": "#2caac6",
+    "accent": "#ff7842",
+    "metal": "#000000",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_fuzzy-carpet.png",
+    "maskmap": "Robot_MaskMap_fuzzy-carpet.png"
+  },
+  {
+    "name": "pizza-time",
+    "body": "#e8452a",
+    "accent": "#ff9c3a",
+    "metal": "#ffce9c",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_pizza-time.png",
+    "maskmap": "Robot_MaskMap_pizza-time.png"
+  },
+  {
+    "name": "polybius",
+    "body": "#00ffff",
+    "accent": "#00ff66",
+    "metal": "#000000",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_polybius.png",
+    "maskmap": "Robot_MaskMap_polybius.png"
+  },
+  {
+    "name": "fizzy-drink",
+    "body": "#ff61e8",
+    "accent": "#d900ff",
+    "metal": "#c7ffd8",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_fizzy-drink.png",
+    "maskmap": "Robot_MaskMap_fizzy-drink.png"
+  },
+  {
+    "name": "game-over",
+    "body": "#ffcc00",
+    "accent": "#ff6600",
+    "metal": "#3a0c00",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_game-over.png",
+    "maskmap": "Robot_MaskMap_game-over.png"
+  },
+  {
+    "name": "extra-life",
+    "body": "#e60082",
+    "accent": "#e60022",
+    "metal": "#ff8cb3",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_extra-life.png",
+    "maskmap": "Robot_MaskMap_extra-life.png"
+  },
+  {
+    "name": "waka-waka-waka",
+    "body": "#ff2a00",
+    "accent": "#00a6ff",
+    "metal": "#000000",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_waka-waka-waka.png",
+    "maskmap": "Robot_MaskMap_waka-waka-waka.png"
+  },
+  {
+    "name": "winners-dont-do-drugs",
+    "body": "#ffff00",
+    "accent": "#b8ff00",
+    "metal": "#000a57",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_winners-dont-do-drugs.png",
+    "maskmap": "Robot_MaskMap_winners-dont-do-drugs.png"
+  },
+  {
+    "name": "penny-arcade",
+    "body": "#b35a1f",
+    "accent": "#cc702a",
+    "metal": "#5d2212",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_penny-arcade.png",
+    "maskmap": "Robot_MaskMap_penny-arcade.png"
+  },
+  {
+    "name": "cherry-almond-seafoam",
+    "body": "#d9bda6",
+    "accent": "#943131",
+    "metal": "#bad2da",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_cherry-almond-seafoam.png",
+    "maskmap": "Robot_MaskMap_cherry-almond-seafoam.png"
+  },
+  {
+    "name": "banana-brick-cyan",
+    "body": "#008e97",
+    "accent": "#bc1a0d",
+    "metal": "#fde55c",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_banana-brick-cyan.png",
+    "maskmap": "Robot_MaskMap_banana-brick-cyan.png"
+  },
+  {
+    "name": "teal-pink-yellow",
+    "body": "#ff8e9e",
+    "accent": "#36cbcc",
+    "metal": "#f8f697",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_teal-pink-yellow.png",
+    "maskmap": "Robot_MaskMap_teal-pink-yellow.png"
+  },
+  {
+    "name": "purple-lime-pink",
+    "body": "#e277f8",
+    "accent": "#d0f713",
+    "metal": "#ff97bc",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_purple-lime-pink.png",
+    "maskmap": "Robot_MaskMap_purple-lime-pink.png"
+  },
+  {
+    "name": "magenta-yellow-green",
+    "body": "#f2008e",
+    "accent": "#f5f500",
+    "metal": "#85c800",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_magenta-yellow-green.png",
+    "maskmap": "Robot_MaskMap_magenta-yellow-green.png"
+  },
+  {
+    "name": "electric-lime-magenta",
+    "body": "#ff007f",
+    "accent": "#00f5ff",
+    "metal": "#dfff00",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_electric-lime-magenta.png",
+    "maskmap": "Robot_MaskMap_electric-lime-magenta.png"
+  },
+  {
+    "name": "cyber-glow",
+    "body": "#bfff00",
+    "accent": "#00ffff",
+    "metal": "#ff10f0",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_cyber-glow.png",
+    "maskmap": "Robot_MaskMap_cyber-glow.png"
+  },
+  {
+    "name": "retro-arcade",
+    "body": "#ffff00",
+    "accent": "#00bfff",
+    "metal": "#ff0090",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_retro-arcade.png",
+    "maskmap": "Robot_MaskMap_retro-arcade.png"
+  },
+  {
+    "name": "turquoise-black-gold",
+    "body": "#1de2d0",
+    "accent": "#facd02",
+    "metal": "#000000",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_turquoise-black-gold.png",
+    "maskmap": "Robot_MaskMap_turquoise-black-gold.png"
+  },
+  {
+    "name": "lilac-yellow-graphite",
+    "body": "#dfcfed",
+    "accent": "#fff266",
+    "metal": "#262626",
+    "metallic": 0.6,
+    "file": "Robot_BaseColor_lilac-yellow-graphite.png",
+    "maskmap": "Robot_MaskMap_lilac-yellow-graphite.png"
   }
 ]

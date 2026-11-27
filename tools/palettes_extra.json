@@ -299,5 +299,376 @@
     "accent": "#f7df87",
     "metal": null,
     "metallic": null
+  },
+  {
+    "name": "pantone-beach-coral-lemonade",
+    "body": "#ead377",
+    "accent": "#f67e66",
+    "metal": "#93ccc1",
+    "metallic": 0.6
+  },
+  {
+    "name": "lime-cream-orange",
+    "body": "#d3d405",
+    "accent": "#ff7300",
+    "metal": "#f4ecdc",
+    "metallic": 0.6
+  },
+  {
+    "name": "candy",
+    "body": "#c52b7f",
+    "accent": "#f5c95b",
+    "metal": "#8b5fb9",
+    "metallic": 0.6
+  },
+  {
+    "name": "orchid-plum-ochre-tansy-burnt",
+    "body": "#d98e04",
+    "accent": "#f2b705",
+    "metal": "#d2a3d9",
+    "metallic": 0.6
+  },
+  {
+    "name": "satin-byzantium-wisteria",
+    "body": "#6d2d55",
+    "accent": "#c49e1c",
+    "metal": "#b7add5",
+    "metallic": 0.6
+  },
+  {
+    "name": "cafe-concept",
+    "body": "#895737",
+    "accent": "#c8cb5d",
+    "metal": "#439775",
+    "metallic": 0.6
+  },
+  {
+    "name": "clustr-studio",
+    "body": "#022e21",
+    "accent": "#cdfc8a",
+    "metal": "#d2cbfe",
+    "metallic": 0.6
+  },
+  {
+    "name": "tech-noir",
+    "body": "#374151",
+    "accent": "#dc2626",
+    "metal": "#111111",
+    "metallic": 0.6
+  },
+  {
+    "name": "cyber-punch",
+    "body": "#ffd000",
+    "accent": "#ff0022",
+    "metal": "#121212",
+    "metallic": 0.6
+  },
+  {
+    "name": "preto-branco-cinza-laranja",
+    "body": "#b92717",
+    "accent": "#dd6211",
+    "metal": "#ffffff",
+    "metallic": 0.6
+  },
+  {
+    "name": "modern-contrast",
+    "body": "#369fac",
+    "accent": "#d74339",
+    "metal": "#f6f6ee",
+    "metallic": 0.6
+  },
+  {
+    "name": "black-crimson-white-steel",
+    "body": "#ffffff",
+    "accent": "#e61e32",
+    "metal": "#000000",
+    "metallic": 0.6
+  },
+  {
+    "name": "black-burgundy-white",
+    "body": "#ffffff",
+    "accent": "#6d001a",
+    "metal": "#000000",
+    "metallic": 0.6
+  },
+  {
+    "name": "combination",
+    "body": "#293854",
+    "accent": "#4176fc",
+    "metal": "#fdfff7",
+    "metallic": 0.6
+  },
+  {
+    "name": "black-vibe-purple-white",
+    "body": "#ffffff",
+    "accent": "#ac58e9",
+    "metal": "#000000",
+    "metallic": 0.6
+  },
+  {
+    "name": "bordo-green-cream",
+    "body": "#0f3d3a",
+    "accent": "#6c151e",
+    "metal": "#f5dabf",
+    "metallic": 0.6
+  },
+  {
+    "name": "gold-color-palettes",
+    "body": "#5d0018",
+    "accent": "#d29f22",
+    "metal": "#252628",
+    "metallic": 0.6
+  },
+  {
+    "name": "dmc-navy-grape-red",
+    "body": "#00d0d7",
+    "accent": "#dd0027",
+    "metal": "#78e8c5",
+    "metallic": 0.6
+  },
+  {
+    "name": "sophisticated-lemon-ivory-charcoal",
+    "body": "#525b66",
+    "accent": "#ffdd57",
+    "metal": "#fffff7",
+    "metallic": 0.6
+  },
+  {
+    "name": "skee-ball",
+    "body": "#ff00c8",
+    "accent": "#00e5ff",
+    "metal": "#ff7ae8",
+    "metallic": 0.6
+  },
+  {
+    "name": "insert-25c",
+    "body": "#3b2d2a",
+    "accent": "#6b4d48",
+    "metal": "#b8aca9",
+    "metallic": 0.6
+  },
+  {
+    "name": "vaporwave-sunset",
+    "body": "#ff8d20",
+    "accent": "#ffe419",
+    "metal": "#ff3c8e",
+    "metallic": 0.6
+  },
+  {
+    "name": "technical-difficulties",
+    "body": "#f5ff00",
+    "accent": "#0077ff",
+    "metal": "#7942e8",
+    "metallic": 0.6
+  },
+  {
+    "name": "sticky-sour",
+    "body": "#f0ff45",
+    "accent": "#7cff1f",
+    "metal": "#ff91c8",
+    "metallic": 0.6
+  },
+  {
+    "name": "ticket-muncher",
+    "body": "#e8317d",
+    "accent": "#a200bb",
+    "metal": "#f28265",
+    "metallic": 0.6
+  },
+  {
+    "name": "pup",
+    "body": "#1135c7",
+    "accent": "#d91537",
+    "metal": "#5b209c",
+    "metallic": 0.6
+  },
+  {
+    "name": "sugar-rush",
+    "body": "#00f5fa",
+    "accent": "#f9ff00",
+    "metal": "#ff9cd9",
+    "metallic": 0.6
+  },
+  {
+    "name": "lazer-maze",
+    "body": "#84ff00",
+    "accent": "#14ff00",
+    "metal": "#2a2a2a",
+    "metallic": 0.6
+  },
+  {
+    "name": "kidcote-ball-pit",
+    "body": "#ff0000",
+    "accent": "#0019ff",
+    "metal": "#5500ff",
+    "metallic": 0.6
+  },
+  {
+    "name": "ball-pit-vomit",
+    "body": "#e84317",
+    "accent": "#e8c617",
+    "metal": "#5e9d1e",
+    "metallic": 0.6
+  },
+  {
+    "name": "electronic-eclipse",
+    "body": "#e6ff00",
+    "accent": "#ffed00",
+    "metal": "#f4f4f4",
+    "metallic": 0.6
+  },
+  {
+    "name": "cotton-candy-slushie",
+    "body": "#3a7dff",
+    "accent": "#00f0ff",
+    "metal": "#ff6be8",
+    "metallic": 0.6
+  },
+  {
+    "name": "claw-machine",
+    "body": "#3a5bff",
+    "accent": "#00ffff",
+    "metal": "#ffffff",
+    "metallic": 0.6
+  },
+  {
+    "name": "neon-hearts",
+    "body": "#d900a8",
+    "accent": "#ff007a",
+    "metal": "#450075",
+    "metallic": 0.6
+  },
+  {
+    "name": "fuzzy-carpet",
+    "body": "#2caac6",
+    "accent": "#ff7842",
+    "metal": "#000000",
+    "metallic": 0.6
+  },
+  {
+    "name": "pizza-time",
+    "body": "#e8452a",
+    "accent": "#ff9c3a",
+    "metal": "#ffce9c",
+    "metallic": 0.6
+  },
+  {
+    "name": "polybius",
+    "body": "#00ffff",
+    "accent": "#00ff66",
+    "metal": "#000000",
+    "metallic": 0.6
+  },
+  {
+    "name": "fizzy-drink",
+    "body": "#ff61e8",
+    "accent": "#d900ff",
+    "metal": "#c7ffd8",
+    "metallic": 0.6
+  },
+  {
+    "name": "game-over",
+    "body": "#ffcc00",
+    "accent": "#ff6600",
+    "metal": "#3a0c00",
+    "metallic": 0.6
+  },
+  {
+    "name": "extra-life",
+    "body": "#e60082",
+    "accent": "#e60022",
+    "metal": "#ff8cb3",
+    "metallic": 0.6
+  },
+  {
+    "name": "waka-waka-waka",
+    "body": "#ff2a00",
+    "accent": "#00a6ff",
+    "metal": "#000000",
+    "metallic": 0.6
+  },
+  {
+    "name": "winners-dont-do-drugs",
+    "body": "#ffff00",
+    "accent": "#b8ff00",
+    "metal": "#000a57",
+    "metallic": 0.6
+  },
+  {
+    "name": "penny-arcade",
+    "body": "#b35a1f",
+    "accent": "#cc702a",
+    "metal": "#5d2212",
+    "metallic": 0.6
+  },
+  {
+    "name": "cherry-almond-seafoam",
+    "body": "#d9bda6",
+    "accent": "#943131",
+    "metal": "#bad2da",
+    "metallic": 0.6
+  },
+  {
+    "name": "banana-brick-cyan",
+    "body": "#008e97",
+    "accent": "#bc1a0d",
+    "metal": "#fde55c",
+    "metallic": 0.6
+  },
+  {
+    "name": "teal-pink-yellow",
+    "body": "#ff8e9e",
+    "accent": "#36cbcc",
+    "metal": "#f8f697",
+    "metallic": 0.6
+  },
+  {
+    "name": "purple-lime-pink",
+    "body": "#e277f8",
+    "accent": "#d0f713",
+    "metal": "#ff97bc",
+    "metallic": 0.6
+  },
+  {
+    "name": "magenta-yellow-green",
+    "body": "#f2008e",
+    "accent": "#f5f500",
+    "metal": "#85c800",
+    "metallic": 0.6
+  },
+  {
+    "name": "electric-lime-magenta",
+    "body": "#ff007f",
+    "accent": "#00f5ff",
+    "metal": "#dfff00",
+    "metallic": 0.6
+  },
+  {
+    "name": "cyber-glow",
+    "body": "#bfff00",
+    "accent": "#00ffff",
+    "metal": "#ff10f0",
+    "metallic": 0.6
+  },
+  {
+    "name": "retro-arcade",
+    "body": "#ffff00",
+    "accent": "#00bfff",
+    "metal": "#ff0090",
+    "metallic": 0.6
+  },
+  {
+    "name": "turquoise-black-gold",
+    "body": "#1de2d0",
+    "accent": "#facd02",
+    "metal": "#000000",
+    "metallic": 0.6
+  },
+  {
+    "name": "lilac-yellow-graphite",
+    "body": "#dfcfed",
+    "accent": "#fff266",
+    "metal": "#262626",
+    "metallic": 0.6
   }
 ]

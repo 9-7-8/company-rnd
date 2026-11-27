@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -8,12 +10,16 @@ namespace CompanyRnD
 {
     /// <summary>Paints robot colours in game, the first time each is needed, from the factory texture, a
     /// paint-area map (R = panels, G = trim, B = metal) and the colour list. Same maths as
-    /// tools/robot_palettes.py, so colours match the previews. Keeps the mod small however many colours exist.</summary>
+    /// tools/robot_palettes.py, so colours match the previews. Keeps the mod small however many colours exist.
+    /// The per-pixel work runs on a background thread; only the upload to the graphics card happens in game,
+    /// one colour per frame, so landing doesn't hitch.</summary>
     internal static class PaintShop
     {
 #pragma warning disable CS0649 // filled from JSON
         internal class Palette { public string name, body, accent, metal; public double? metallic; }
 #pragma warning restore CS0649
+
+        class Job { public Palette P; public Task<(Color32[] baseCol, Color32[] mask)> Work; }
 
         static Material factory;
         static Color32[] basePx, paintPx, maskPx;
@@ -21,6 +27,7 @@ namespace CompanyRnD
         static Dictionary<string, float> refs;
         static List<Palette> list = new List<Palette>();
         static readonly Dictionary<string, Material> cache = new Dictionary<string, Material>();
+        static readonly Dictionary<string, Job> jobs = new Dictionary<string, Job>();
 
         public static IReadOnlyList<Palette> All => list;
 
@@ -43,6 +50,44 @@ namespace CompanyRnD
             Plugin.Log.LogInfo($"Robot paint shop ready: {list.Count} colours");
         }
 
+        /// <summary>The material for a colour if it's ready; otherwise starts painting it and returns null
+        /// (the robot keeps its current look until then).</summary>
+        public static Material Get(string name)
+        {
+            if (factory == null) return null;
+            if (string.IsNullOrEmpty(name)) name = "factory";
+            if (cache.TryGetValue(name, out var m)) return m;
+            var p = list.FirstOrDefault(x => x.name == name);
+            if (p == null) return factory;
+            if (!jobs.ContainsKey(name))
+                jobs[name] = new Job { P = p, Work = Task.Run(() => (PaintBase(p), p.metallic != null && p.metal != null ? PaintMask((float)p.metallic.Value) : null)) };
+            return null;
+        }
+
+        /// <summary>Called every frame: uploads at most one finished colour to the graphics card.</summary>
+        public static void Pump()
+        {
+            var done = jobs.Values.FirstOrDefault(j => j.Work.IsCompleted);
+            if (done == null) return;
+            jobs.Remove(done.P.name);
+            if (done.Work.IsFaulted) { Plugin.Log.LogError($"Painting '{done.P.name}' failed: {done.Work.Exception?.InnerException}"); cache[done.P.name] = factory; return; }
+            var t0 = Time.realtimeSinceStartup;
+            var (bc, mk) = done.Work.Result;
+            var m = new Material(factory) { name = "Robot_" + done.P.name };
+            // RGB without alpha compresses to DXT1: about 0.7 MB on the graphics card instead of 5 MB
+            var bt = new Texture2D(w, h, TextureFormat.RGB24, true, false) { name = "Robot_BaseColor_" + done.P.name };
+            bt.SetPixels32(bc); bt.Apply(true, false); bt.Compress(false); bt.Apply(false, true);
+            m.SetTexture("_BaseColorMap", bt);
+            if (mk != null)
+            {
+                var mt = new Texture2D(w, h, TextureFormat.RGBA32, true, true) { name = "Robot_MaskMap_" + done.P.name };
+                mt.SetPixels32(mk); mt.Apply(true, false); mt.Compress(false); mt.Apply(false, true);
+                m.SetTexture("_MaskMap", mt);
+            }
+            cache[done.P.name] = m;
+            Plugin.Log.LogInfo($"Robot colour '{done.P.name}' ready (upload {(Time.realtimeSinceStartup - t0) * 1000f:0} ms)");
+        }
+
         /// <summary>Frees every painted colour (they're only needed while robots are on screen at the Company).
         /// Called when leaving the Company; colours are repainted next time they're needed.</summary>
         public static void ReleaseAll()
@@ -57,29 +102,32 @@ namespace CompanyRnD
                 UnityEngine.Object.Destroy(kv.Value);
                 cache.Remove(kv.Key); n++;
             }
+            jobs.Clear();
             if (n > 0) Plugin.Log.LogInfo($"Released {n} painted robot colours");
         }
 
-        /// <summary>The material for a colour, painting it now if it hasn't been yet.</summary>
-        public static Material Get(string name)
+        // ---------------- background work: plain arrays and maths only (no Unity objects) ----------------
+        static (float r, float g, float b) Hex(string hx)
         {
-            if (factory == null) return null;
-            if (string.IsNullOrEmpty(name)) name = "factory";
-            if (cache.TryGetValue(name, out var m)) return m;
-            var p = list.FirstOrDefault(x => x.name == name);
-            if (p == null) return factory;
-            var t0 = Time.realtimeSinceStartup;
-            m = new Material(factory) { name = "Robot_" + name };
-            m.SetTexture("_BaseColorMap", PaintBase(p));
-            if (p.metallic != null && p.metal != null) m.SetTexture("_MaskMap", PaintMask((float)p.metallic.Value));
-            cache[name] = m;
-            Plugin.Log.LogInfo($"Painted robot colour '{name}' in {(Time.realtimeSinceStartup - t0) * 1000f:0} ms");
-            return m;
+            var s = hx.TrimStart('#');
+            return (int.Parse(s.Substring(0, 2), NumberStyles.HexNumber) / 255f,
+                    int.Parse(s.Substring(2, 2), NumberStyles.HexNumber) / 255f,
+                    int.Parse(s.Substring(4, 2), NumberStyles.HexNumber) / 255f);
         }
 
-        static Texture2D PaintBase(Palette p)
+        static (float r, float g, float b) Hsv(float hue, float s, float v)
         {
-            var groups = new[] { (ch: 0, hx: p.body, rf: refs["body"]), (ch: 1, hx: p.accent, rf: refs["accent"]), (ch: 2, hx: p.metal, rf: refs["metal"]) };
+            float h6 = hue * 6f; int i = (int)Math.Floor(h6) % 6; float f = h6 - (float)Math.Floor(h6);
+            float p = v * (1 - s), q = v * (1 - s * f), t = v * (1 - s * (1 - f));
+            switch (i) { case 0: return (v, t, p); case 1: return (q, v, p); case 2: return (p, v, t); case 3: return (p, q, v); case 4: return (t, p, v); default: return (v, p, q); }
+        }
+
+        static float Clamp01(float x) => x < 0 ? 0 : x > 1 ? 1 : x;
+
+        static Color32[] PaintBase(Palette p)
+        {
+            var groups = new[] { (hx: p.body, rf: refs["body"]), (hx: p.accent, rf: refs["accent"]), (hx: p.metal, rf: refs["metal"]) };
+            var fixedCol = groups.Select(g => g.hx != null && g.hx.StartsWith("#") ? Hex(g.hx) : (0f, 0f, 0f)).ToArray();
             var outPx = new Color32[basePx.Length];
             for (int i = 0; i < basePx.Length; i++)
             {
@@ -88,58 +136,53 @@ namespace CompanyRnD
                 float L = 0.2126f * r0 + 0.7152f * g0 + 0.0722f * b0;
                 float r = r0, g = g0, bl = b0;
                 var pm = paintPx[i];
-                foreach (var gr in groups)
+                for (int gi = 0; gi < 3; gi++)
                 {
+                    var gr = groups[gi];
                     if (gr.hx == null) continue;
-                    float wt = (gr.ch == 0 ? pm.r : gr.ch == 1 ? pm.g : pm.b) / 255f;
+                    float wt = (gi == 0 ? pm.r : gi == 1 ? pm.g : pm.b) / 255f;
                     if (wt <= 0f) continue;
                     float nr, ng, nb;
                     if (gr.hx.StartsWith("DARK:"))
                     {
                         // an overlay: desaturate and darken the original, keeping its shading and wear
-                        float k = float.Parse(gr.hx.Substring(5), System.Globalization.CultureInfo.InvariantCulture);
+                        float k = float.Parse(gr.hx.Substring(5), CultureInfo.InvariantCulture);
                         nr = (L * 0.85f + r0 * 0.15f) * k; ng = (L * 0.85f + g0 * 0.15f) * k; nb = (L * 0.85f + b0 * 0.15f) * k;
                     }
                     else
                     {
-                        Color tgt;
+                        (float r, float g, float b) tgt;
                         if (gr.hx == "RAINBOW")
                         {
                             int x = i % w, yTop = h - 1 - i / w; // the previews count rows from the top
-                            tgt = Color.HSVToRGB((x + yTop) / (float)(w + h) * 2f % 1f, 0.85f, 1f);
+                            tgt = Hsv((x + yTop) / (float)(w + h) * 2f % 1f, 0.85f, 1f);
                         }
-                        else ColorUtility.TryParseHtmlString(gr.hx, out tgt);
-                        float rel = Mathf.Clamp(Mathf.Sqrt(L / Mathf.Max(gr.rf, 1e-3f)), 0.6f, 1.35f);
+                        else tgt = fixedCol[gi];
+                        float rel = (float)Math.Sqrt(L / Math.Max(gr.rf, 1e-3f));
+                        rel = rel < 0.6f ? 0.6f : rel > 1.35f ? 1.35f : rel;
                         nr = tgt.r * rel; ng = tgt.g * rel; nb = tgt.b * rel;
                     }
-                    r = r * (1 - wt) + Mathf.Clamp01(nr) * wt;
-                    g = g * (1 - wt) + Mathf.Clamp01(ng) * wt;
-                    bl = bl * (1 - wt) + Mathf.Clamp01(nb) * wt;
+                    r = r * (1 - wt) + Clamp01(nr) * wt;
+                    g = g * (1 - wt) + Clamp01(ng) * wt;
+                    bl = bl * (1 - wt) + Clamp01(nb) * wt;
                 }
                 outPx[i] = new Color32((byte)(r * 255f + 0.5f), (byte)(g * 255f + 0.5f), (byte)(bl * 255f + 0.5f), 255);
             }
-            // RGB without alpha compresses to DXT1: about 0.7 MB on the graphics card instead of 5 MB
-            var t = new Texture2D(w, h, TextureFormat.RGB24, true, false) { name = "Robot_BaseColor_" + p.name };
-            t.SetPixels32(outPx); t.Apply(true, false);
-            t.Compress(false); t.Apply(false, true);
-            return t;
+            return outPx;
         }
 
         /// <summary>Metal palettes (gold, chrome...) get their own metal shine.</summary>
-        static Texture2D PaintMask(float metallic)
+        static Color32[] PaintMask(float metallic)
         {
             var outPx = new Color32[maskPx.Length];
             for (int i = 0; i < maskPx.Length; i++)
             {
                 var m = maskPx[i]; float wt = paintPx[i].b / 255f;
                 float met = m.r / 255f * (1 - wt) + metallic * wt;
-                float sm = m.a / 255f; sm = sm * (1 - wt) + Mathf.Max(sm, 0.55f) * wt;
+                float sm = m.a / 255f; sm = sm * (1 - wt) + Math.Max(sm, 0.55f) * wt;
                 outPx[i] = new Color32((byte)(met * 255f + 0.5f), m.g, m.b, (byte)(sm * 255f + 0.5f));
             }
-            var t = new Texture2D(w, h, TextureFormat.RGBA32, true, true) { name = "Robot_MaskMap_custom" };
-            t.SetPixels32(outPx); t.Apply(true, false);
-            t.Compress(false); t.Apply(false, true);
-            return t;
+            return outPx;
         }
     }
 }

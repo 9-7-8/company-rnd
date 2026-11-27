@@ -177,10 +177,39 @@ namespace CompanyRnD
             var robots = Store.S.Robots;
             int anchor = Enumerable.Range(0, robots.Count).Where(j => j != index && robots[j].Placed).DefaultIfEmpty(-1).First();
             if (anchor >= 0) return NextInRow(new Vector3(robots[anchor].X, robots[anchor].Y, robots[anchor].Z), robots[anchor].Yaw, index);
+            // the Company is the same map in every save: reuse the spot worked out before, so even a new save's
+            // first robot is there during the landing instead of after touchdown
+            var known = KnownSpot.Get();
+            if (known != null) return known;
             var near = NearDesk(index);
-            if (near != null) return near;
+            if (near != null) { KnownSpot.Set(near.Value); return near; }
             var sor = StartOfRound.Instance;
-            return sor != null && sor.shipHasLanded ? DoorSpot(index) : null;
+            if (sor == null || !sor.shipHasLanded) return null;
+            var door = DoorSpot(index);
+            if (door != null) KnownSpot.Set(door.Value);
+            return door;
+        }
+
+        /// <summary>The first station's default spot at the Company, remembered across saves in the config folder.</summary>
+        static class KnownSpot
+        {
+            static string FilePath => Path.Combine(BepInEx.Paths.ConfigPath, $"CompanyRnD.spot.v{Store.CurrentPlaceVersion}.json");
+            static float[] cached;
+            public static (Vector3 pos, float yaw)? Get()
+            {
+                try
+                {
+                    if (cached == null && File.Exists(FilePath))
+                        cached = Newtonsoft.Json.JsonConvert.DeserializeObject<float[]>(File.ReadAllText(FilePath));
+                }
+                catch { cached = null; }
+                return cached != null && cached.Length == 4 ? (new Vector3(cached[0], cached[1], cached[2]), cached[3]) : ((Vector3, float)?)null;
+            }
+            public static void Set((Vector3 pos, float yaw) s)
+            {
+                cached = new[] { s.pos.x, s.pos.y, s.pos.z, s.yaw };
+                try { File.WriteAllText(FilePath, Newtonsoft.Json.JsonConvert.SerializeObject(cached)); } catch { }
+            }
         }
 
         /// <summary>Solid, upward-facing ground under a point: not the ship, not helper volumes. Highest first,
@@ -302,9 +331,9 @@ namespace CompanyRnD
 
         static void ApplyPalette(Station st, string palette)
         {
-            st.Palette = palette;
             var m = PaintShop.Get(palette);
-            if (m == null) return;
+            if (m == null) return; // still being painted: try again next frame
+            st.Palette = palette;
             foreach (var r in st.Root.transform.Find("Robot")?.GetComponentsInChildren<SkinnedMeshRenderer>() ?? new SkinnedMeshRenderer[0])
                 r.sharedMaterial = m;
         }

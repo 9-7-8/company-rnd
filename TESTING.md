@@ -40,7 +40,7 @@ These are the core systems every new recipe will reuse. If any of them is broken
 - **Move this station** (in the menu): it follows where you look. **R** rotates, **E** or a click places it, **Tab** cancels. The position is saved.
 - If the bundle file is missing, the mod falls back to the grey placeholders.
 
-**Debug shortcuts** (host only; switched on in the HomeBase-dev config under `[Debug] Commands = true`). Press **T** to open chat and type one of these:
+**Debug shortcuts** (host only; switched on in the HomeBase-dev config under `[Debug] Commands = true`). Press **/** to open chat and type one of these:
 | Command | Does |
 |---|---|
 | `crd test` | Puts a Hairdryer, Stop sign, Metal sheet and Yield sign in the ship, then flies to the Company and lands (start from orbit) |
