@@ -1,3 +1,5 @@
+> **Not used: decor was cut from the mod on 2026-11-27** (licensing and scope). These images are left here untouched.
+
 # Decor images (drop folder)
 
 Drop images here for flat decorations: signs, stickers, rugs, posters.

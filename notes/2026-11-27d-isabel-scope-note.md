@@ -1,0 +1,186 @@
+---
+title: Company Home Base: design spec
+by: claude
+reviewed: no
+date: 2026-11-27
+---
+
+# Company R&D: design spec, fourth draft (Claude's draft, from Isabel's answers)
+
+Isabel's notes and answers are kept word for word in `notes/`:
+- `2026-11-27-isabel-tech-tree-notes.md`
+- `2026-11-27b-isabel-tech-tree-notes.md`
+- `2026-11-27c-isabel-answers.md` (answers to questions R1–X3)
+
+Gear names and numbers are placeholders. Every **(config)** marks a setting in the config file. Some settings only apply after a restart.
+
+Mod name: **Company R&D** (Isabel, 2026-11-27). It was renamed from "Late Game Research Projects" so it isn't mixed up with Lategame Upgrades.
+
+## Design goals (Isabel, 2026-11-27)
+- **Finding a particular kind of scrap should be exciting.** Scrap shouldn't all come down to its credit value.
+- **Some moons should be worth more than others** because of the research inputs they hold.
+- **Modded runs shouldn't be 99% useless scrap.**
+- **Quotas should feel like meaningful checkpoints**, and the Company moon should have more to do.
+- **It's fine for the very late game to be unbalanced.**
+
+## Research
+- **No credit fee.** Giving up the scrap is the cost. Research uses up its input.
+- **Only the item type counts**, not its credit value (R6).
+- **Many-to-many inputs** with tags:
+  - One scrap can feed several projects, but goes to one.
+  - Several scraps can feed one project.
+  - Projects ask for a specific item or a tag such as [metal] or [optics].
+- Some **late-game projects need several different inputs** at once (R5).
+- **Timing (R1):** a project finishes on the **next 100% buying day**, which is the deadline day when the Company pays full price. That counts as one quota. A project started partway through a quota still finishes on **that quota's** deadline day (decided 2026-11-27). Coming back to the Company early doesn't speed anything up. Big late-game projects take 2–3 quotas.
+- **Cancelling (R3):** allowed only until you leave the Company moon that day, and you get the scrap back. Once you leave, the project is locked in.
+- **One project per robot**, with no queue (R4).
+- **Getting fired (R2) (config):** in-progress research is **kept** by default. The other choices are *reset to just started* or *deleted*.
+- **Unlocks are crew-wide.**
+- **Interface (I3):** a **screen at the bench on the Company moon**, and it can **only** be used there. It does not run from the ship terminal.
+
+## Modded scrap (R7)
+Modded scrap gets its tags in three ways, in order of priority:
+1. **Data files from other mod authors.** A mod can ship a JSON file (format to be written) that lists its scrap and the tags or projects each item feeds. These files are picked up automatically.
+2. **The player's config** can add or fix tags for any item.
+3. **Automatic guesses** from item names (for example "lamp" → [light]), used only when nothing else covers the item.
+
+There is **no Salvage catch-all** (R8). Scrap that nothing covers simply has no research use.
+
+## Robots
+- You start with **one robot**. It does **one job at a time**: research **or** production.
+- Robots **stay at their benches** (B1) and can't be hurt or lost (B4).
+- **Names:** each robot starts with a **random name**: three letters, a dash, three numbers, with at least one vowel and one consonant among the letters, and **Y counts as a consonant**. So `DOG-523` is fine and `FHG-523` isn't. Players can **rename** a robot to anything up to **36 characters**, using letters, numbers and punctuation.
+- **Broken robots** are new scrap: palette swaps of the bench robot. The colour is **looks only** (B2). **Repairing one takes one quota** (B3) and gives you another robot.
+- **No cap** on robots.
+- **Production:**
+  - A robot builds gear you've already researched, for **free**; building just takes its time.
+  - Built gear appears **on the shelf next to its bench** (P2).
+  - Jobs **repeat every quota by default** (P3), so no robot sits forgotten.
+- Isabel is choosing the robot model (B6).
+
+## Gear tracks
+Each piece of gear has up to four things you can improve by researching its inputs again. **You pick which track to improve when you start the project** (L4).
+
+| Track | Normal gear | Guns |
+|---|---|---|
+| **Effect** | Strength, such as quieter steps | Damage |
+| **Duration** | The ladder below | **Number of magazines you can carry** |
+| **Cooldown** | Time before an activated item can be used again. **The minimum is 1 second** (L3), to stop spam bugs. | **Magazine size** |
+| **Yield** | How many you get per purchase or production run (P1) | |
+
+- **Yield** starts at **one per player** for one-use items: the number of players in the lobby when the dropship lands. Research raises it.
+- **Maximum levels** are set per item, and some have none.
+- **Cost curve (L1) (config):** step *n* needs 2^(n−1) copies of the scrap (1, 2, 4, 8…), counted separately for each track. To be tuned in play.
+
+**Duration ladder**
+| Step | Meaning |
+|---|---|
+| One use | Used once. |
+| Limited uses | A few charges. |
+| One moon | Lasts one moon visit. Activated items can be used again whenever their cooldown is up. |
+| One quota | From when you turn it on until the next 100% buying day. |
+| Multi-quota | **+1 quota per step** (L2), from 2 up to 10 quotas. |
+| **Permanent** | The step after 10 quotas. |
+
+- **A longer duration replaces the old version** in the store.
+- Duration only counts down as quotas pass in the game, never in real time (L6, explained in my reply).
+- **Gear belongs to whoever holds or uses it**, like a shovel or flashlight (L7). One person's Fog Vision is not the whole crew's.
+
+## Gear list
+Inputs: (v) = vanilla, (new) = new scrap the mod adds. A [tag] means any scrap with that tag.
+
+### Senses and survival (passive)
+| Gear | Effect | Inputs |
+|---|---|---|
+| **Hushed Steps** | Enemies hear you from less far away | Whoopie cushion (v), Toilet paper (v), [soft], big-creature samples |
+| **Low Profile** | Enemies see you from less far away | Comedy mask (v), Tragedy mask (v), [disguise], big-creature samples |
+| **Featherfall** | Less fall damage, down to none | Hairdryer (v), Cracked jetpack thruster (new), [air] |
+| **Fog Vision** | See further in fog | Magnifying glass (v), [optics] |
+| **Headlamp** | Hands-free light that's always on | Fancy lamp (v), [light] |
+| **Float Vest** | Better buoyancy and swimming | Rubber ducky (v), [floaty] |
+| **Plating** | Less damage taken | Metal sheet (v), Stop sign (v), Yield sign (v), [metal] |
+| **Wayfinder** | A compass bar at the top of the screen showing the main entrance and fire exits | Steering wheel (v), [navigation] |
+
+### Activated tools
+| Gear | Effect | Inputs |
+|---|---|---|
+| **LIDAR Pulse** | Briefly outlines the walls and rooms around you | Laser pointer (v), [optics] |
+| **Scare Horn** | A blast that makes nearby enemies flee | Air horn (v), Clown horn (v), [noisy] |
+| **Trap Jammer** | Shuts off nearby turrets and mines for a few seconds | Remote (v), [electronic] |
+| **Stim Shot** | Full stamina and a short sprint boost | Flask (v), Chemical jug (v), [chemical] |
+| **Flare Pack** | A throwable light that shows on the radar map | Old phone (v), [light] |
+| **Recall Beacon** | Teleports you to the ship; you drop what you're carrying | Broken teleporter core (new) |
+| **Recall Beacon II** | The same, but you keep your items. Needs Recall Beacon. | Broken teleporter core (new) ×2 |
+| **Relay Beacon** | Drop it, then teleport back to it | Broken teleporter core (new) + Recall Beacon |
+
+The Recall Beacons can go up the whole duration and cooldown ladder like everything else, with no special minimum cooldown (L5).
+
+### Tools
+| Gear | Effect | Inputs |
+|---|---|---|
+| **Specimen Jar** | Collects **every** specimen, alive or dead, even the Bracken. It's simpler, and it's funny (S2). | Jar of pickles (v) |
+
+### Weapons
+| Gear | Effect | Inputs |
+|---|---|---|
+| **Breaching Hammer** | A slower, heavier shovel that breaks locked doors | Large axle (v), Big bolt (v), [metal] |
+| **Turret SMG** | A reprogrammed turret. Low damage per shot, but most enemies flee. Uses a **rechargeable battery** (W2). **The battery is its magazine:** cooldown improves battery capacity, and duration improves how many spare batteries you carry. Batteries recharge on the ship's charger (decided 2026-11-27). | Turret (v, picked up on a moon) |
+| **Portable Mine** | Mines you can carry and place; enemies set them off too | Landmine (v, picked up on a moon) |
+| **Frag Grenade** | Damage. Needs Portable Mine. | Landmine (v) |
+| **Stun Grenade+** | A flashbang-style stun; its own project (W1). Needs Portable Mine. | Landmine (v) |
+| **Company Shotgun** | A store shotgun with a bigger tube; the store sells shells | Nutcracker's shotgun (v) |
+| **Arc Rifle** | A ranged electric weapon that stuns, and kills small enemies | Apparatus (v) |
+| **Shrink Ray** | Shrinks an enemy for a while: smaller, slower, weaker, and **easier to catch in the Specimen Jar**. Needs Arc Rifle. | Apparatus (v) + Magnifying glass (v) or [optics] |
+| **Freeze Ray** | Freezes an enemy solid for a few seconds; the hit stacks with more shots. Needs Arc Rifle. | Apparatus (v) + Chemical jug (v) or [chemical], or Coil-head specimen |
+
+(Shrink Ray and Freeze Ray were added at Isabel's request on 2026-11-27. The inputs and the jar link are my suggestions. Her note is kept in git history.)
+
+## Specimens
+- **Live capture uses the Specimen Jar** for every creature (S3). Dead specimens count the same as live ones.
+- **Dead big specimens** are carried as a heavy, two-handed body (S1).
+- Works with mods that make every enemy killable.
+- **Research or display.** You choose one of the two:
+  - **Research:** the specimen is used up.
+  - **Display:** it goes into a bought display (S4). You can take it out and research it later (S6).
+- **Displays are alive** (S5). The creature moves and acts as it would on a moon, including dashing at players, but it can't get out.
+- A full collection is **looks only**, plus a **collection page** on the bench screen (S7).
+
+| Specimen | Research unlocks | Display |
+|---|---|---|
+| Hoarding bug | **Hoarder Satchel**: holds one extra item until you're back at the ship | Terrarium |
+| Spore lizard | **Spore Bomb**: a cloud in which enemies lose track of you | Terrarium |
+| Hygrodere | **Slime Trap**: a sticky puddle that slows enemies | Sealed tank |
+| Snare flea | **Ceiling Hook**: a short grapple up to ledges and ceilings | Tall tank |
+| Bracken | **Shade Cloak**: enemies can't see you for a short time | Giant cage |
+| Coil-head | **Stasis Mine**: freezes the first enemy that steps on it | Restraint frame |
+| Jester | **Music Box Decoy**: plays a tune that draws enemies to it | Giant cage |
+
+### Big creatures: tissue samples
+Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect whole. Instead you **take a tissue sample (hair, skin or a scale) from a living one** by getting right up close. That's a reason to get good at going near the scariest monsters. Their samples feed top-end projects, especially **Hushed Steps** and **Low Profile**. **You take the sample with the Specimen Jar**, holding it right up to the living creature (decided 2026-11-27).
+
+## Base (Company moon)
+- **A new annex** is built onto the **right side** of the Company building (K1). It holds the benches, robots and displays.
+- **Cosmetics can be placed almost anywhere on the Company moon**, not only in the annex.
+- **Stackable shelves:** up to **3 high**. Items sit on them the way they do on the ship's shelf (K2).
+- **Cosmetics cost credits** (S4).
+- **Decorations (K3):**
+  - **Lamps**, like the ones on some vanilla moons.
+  - **Flat-image decor**: signs, stickers and rugs made from images Isabel picks (folder: `decor-images/`).
+  - **Ship decorations** you've stored.
+
+## Information on the bench screen
+- **Spawn tables:** which moons each research input turns up on, and how often. **These are worked out by the game itself at load time** from its actual spawn data, so they stay right with any moons or scrap mods installed.
+- **(config) No spoilers by default** (I1): an item only shows once you've found it. The config can switch spoilers on.
+- **Codex** (I2): a description and some lore for each item.
+
+## Multiplayer
+- **The host decides everything** and sends it to the other players.
+- **Anyone** can start, cancel or rename by default, **(config)** or it can be limited to the host only (M1).
+
+## Compatibility and release
+- With **Lategame Upgrades**, similar effects **stack** (X1).
+- **It starts as friends-only, with the aim of publishing on Thunderstore later** (X2). Models and images therefore have to be under licences that allow publishing from the start (see MODELS.md).
+
+## Still open
+- Nothing in the design. Next: Isabel picks the robot model and drops decor images.
+ISABEL'S NOTE: The images are going to cause licensing issues + they feel out of scope for this mod, so lets scrap that part and stick JUST to the stuff that really connects to the core mentality of "company r&d". Just stuff which improves how the late-game progression feels.
