@@ -103,6 +103,19 @@ namespace CompanyRnD
                     Say($"Added {added} robots, one in each colour ({Store.S.Robots.Count} now).");
                     break;
                 }
+                case "unlock":
+                    foreach (var gd in Catalog.Gear.Where(x => x.Id != "robot")) Store.S.Progress(gd.Id).Unlocked = true;
+                    Store.Save(); Net.BroadcastState();
+                    Say("Every piece of gear is unlocked.");
+                    break;
+                case "gear":
+                {
+                    var id = a.Length > 1 ? a[1].ToLowerInvariant() : "";
+                    if (!UsableItems.IsItemGear(id)) { Say("Usable gear: recall, jammer, scare, stim, flare"); break; }
+                    UsableItems.SpawnFor(id, StartOfRound.Instance.localPlayerController.transform.position);
+                    Say($"Here's a {Catalog.Get(id)?.Name}.");
+                    break;
+                }
                 case "robot":
                     Store.S.Robots.Add(new Robot { Name = Names.Random(), Palette = Stations.PaletteNames.Skip(Random.Range(0, Mathf.Max(1, Stations.PaletteNames.Count()))).FirstOrDefault() ?? "factory" });
                     Store.Save(); Net.BroadcastState();
@@ -112,6 +125,7 @@ namespace CompanyRnD
                     Say("crd test = test scrap into the ship + fly to the Company and land\n" +
                         "crd scrap | crd company | crd finish (finish all research now)\n" +
                         "crd brokenbot [n] (broken robot scrap in the ship)\n" +
+                        "crd unlock (unlock all gear) | crd gear <recall|jammer|scare|stim|flare>\n" +
                         "crd credits <n> | crd robot (add a robot) | crd where (find the robots) | crd here (move station 0 to you) | crd paint <colour> | crd lineup (one robot per colour)");
                     break;
             }

@@ -15,6 +15,8 @@ namespace CompanyRnD
         public int BasePrice;
         public int MaxEffect = 0;                // 0 = no cap
         public Func<int, string> DescribeLevel;  // text for an effect level
+        public string Look;                      // usable gear: the vanilla item whose model it borrows (null = passive effect)
+        public UnityEngine.Color Tint = UnityEngine.Color.white;
     }
 
     internal static class Catalog
@@ -54,6 +56,27 @@ namespace CompanyRnD
                 Id = "fogvision", Name = "Fog Vision", Effect = "See further in fog.",
                 Items = new[] { "Magnifying glass" }, Tags = new[] { "optics" }, BasePrice = 40, MaxEffect = 4,
                 DescribeLevel = l => $"fog {GearEffects.FogMult(l):0.#}x thinner" },
+            // ---- usable gear (carried, LMB to use); borrowed vanilla models, recoloured, until real ones exist ----
+            new GearDef {
+                Id = "recall", Name = "Recall Beacon", Effect = "Teleports you back to the ship.",
+                Items = new[] { UsableItems.CoreName }, BasePrice = 70, MaxEffect = 2, Look = "Remote", Tint = new UnityEngine.Color(0.4f, 0.9f, 1f),
+                DescribeLevel = l => l >= 2 ? "keeps what you carry" : "you drop what you carry" },
+            new GearDef {
+                Id = "jammer", Name = "Trap Jammer", Effect = "Shuts off nearby turrets and mines for a while.",
+                Items = new[] { "Remote" }, Tags = new[] { "electronic" }, BasePrice = 60, Look = "Laser pointer", Tint = new UnityEngine.Color(1f, 0.85f, 0.2f),
+                DescribeLevel = l => $"{12 + 4 * l} m, {6 + 3 * l} s" },
+            new GearDef {
+                Id = "scare", Name = "Scare Horn", Effect = "A blast that stuns nearby enemies for a moment.",
+                Items = new[] { "Airhorn", "Clown horn" }, Tags = new[] { "noisy" }, BasePrice = 45, Look = "Airhorn", Tint = new UnityEngine.Color(1f, 0.35f, 0.3f),
+                DescribeLevel = l => $"{10 + 3 * l} m, {1.5f + 0.75f * l:0.#} s stun" },
+            new GearDef {
+                Id = "stim", Name = "Stim Shot", Effect = "Full stamina and a burst of speed.",
+                Items = new[] { "Flask", "Chemical jug" }, Tags = new[] { "chemical" }, BasePrice = 30, Look = "Flask", Tint = new UnityEngine.Color(0.5f, 1f, 0.45f),
+                DescribeLevel = l => $"+{15 * l}% speed for {6 + 2 * l} s" },
+            new GearDef {
+                Id = "flare", Name = "Flare Pack", Effect = "Drops a bright flare that burns for a while.",
+                Items = new[] { "Old phone" }, Tags = new[] { "light" }, BasePrice = 20, Look = "Old phone", Tint = new UnityEngine.Color(1f, 0.45f, 0.35f),
+                DescribeLevel = l => $"burns {60 + 30 * l} s" },
             new GearDef {
                 Id = "floatvest", Name = "Float Vest", Effect = "Sink more slowly and hold your breath longer.",
                 Items = new[] { "Rubber Ducky", "Plastic fish" }, Tags = new[] { "floaty" }, BasePrice = 35, MaxEffect = 4,
@@ -74,6 +97,9 @@ namespace CompanyRnD
             ["navigation"] = new[] { "compass", "map", "wheel", "globe", "sextant" },
             ["optics"] = new[] { "magnif", "lens", "binocular", "telescope", "spyglass", "glasses" },
             ["floaty"] = new[] { "duck", "float", "buoy", "raft", "inflat", "pool" },
+            ["electronic"] = new[] { "remote", "radio", "phone", "circuit", "chip", "battery", "console", "controller" },
+            ["noisy"] = new[] { "horn", "bell", "whistle", "siren", "drum", "speaker", "cymbal" },
+            ["chemical"] = new[] { "flask", "chemical", "jug", "vial", "potion", "beaker", "bottle" },
         };
 
         public static string Norm(string s) => new string((s ?? "").ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());

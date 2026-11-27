@@ -457,7 +457,7 @@ namespace CompanyRnD
         }
 
         /// <summary>Copies only the meshes of an item prefab: no scripts, no network object, no colliders.</summary>
-        static GameObject VisualCopy(GameObject prefab)
+        internal static GameObject VisualCopy(GameObject prefab)
         {
             var root = new GameObject("ScrapVisual");
             var inv = prefab.transform.worldToLocalMatrix;

@@ -23,6 +23,7 @@ namespace CompanyRnD
         public int Robot = -1;   // notice about a robot finishing: it celebrates
         public string Anim;
         public ulong NetId;      // grab: the returned scrap to pick up
+        public float[] Pos;      // flare: where (x, y, z) and how long it burns
     }
 
     /// <summary>Host-authoritative messaging with named messages (no network prefabs needed).</summary>
@@ -87,6 +88,14 @@ namespace CompanyRnD
             if (client == NM.LocalClientId) { Runner.OnReply(rep); return; }
             Write(MReply, JsonConvert.SerializeObject(rep), (n, w) =>
                 NM.CustomMessagingManager.SendNamedMessage(n, client, w, NetworkDelivery.ReliableFragmentedSequenced));
+        }
+
+        /// <summary>Host → everyone (including itself): any reply.</summary>
+        public static void NoticeAllRaw(Reply rep)
+        {
+            Runner.OnReply(rep);
+            foreach (var c in NM.ConnectedClientsIds)
+                if (c != NM.LocalClientId) ReplyTo(c, rep);
         }
 
         public static void NoticeAll(string text, int robot = -1, string anim = null)

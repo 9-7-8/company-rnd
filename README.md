@@ -31,6 +31,20 @@ Each piece of gear only works for the player who took it.
 | Fog Vision | See further in fog | Magnifying glass, `optics` |
 | Float Vest | Sink more slowly, hold your breath longer | Rubber Ducky, Plastic fish, `floaty` |
 
+### Usable gear
+Carried like any item; **LMB** uses it. Bought or taken, it appears at your feet. Until real models exist, each one is a recoloured vanilla item.
+| Gear | Looks like | Does | Researched from |
+|---|---|---|---|
+| Recall Beacon | a cyan remote | Teleports you to the ship. At level 1 you drop what you're carrying; from level 2 you keep it | Broken teleporter core (new scrap) |
+| Trap Jammer | a yellow laser pointer | Shuts off nearby turrets and mines for a while | Remote, `electronic` |
+| Scare Horn | a red air horn | A blast that stuns nearby enemies for a moment | Airhorn, Clown horn, `noisy` |
+| Stim Shot | a green flask | Full stamina and a burst of speed | Flask, Chemical jug, `chemical` |
+| Flare Pack | a red old phone | Drops a bright flare that everyone can see | Old phone, `light` |
+
+**Uses:** improving a usable item's **duration** gives it more uses (1, 3, 5…), and unlimited once it's permanent. Improving its **effect** makes it stronger.
+
+**Broken teleporter cores** are new scrap found on moons (for now they look like a cyan Magic 7 ball).
+
 ### Broken robots
 Broken robots are new scrap: curled-up robots found on moons, in one of the robot colours. They're heavy and carried two-handed. Research one at a bench (**Repair into a new robot**), and by the deadline it's another research robot, in the same colour.
 
@@ -63,6 +77,8 @@ Turn them on in the config with `[Debug] Commands = true`. Only the host can use
 | `crd company` | Just fly to the Company and land |
 | `crd finish` | Finish all research in progress now |
 | `crd credits <n>` | Set ship credits |
+| `crd unlock` | Unlock every piece of gear |
+| `crd gear <recall\|jammer\|scare\|stim\|flare>` | A piece of usable gear at your feet |
 | `crd robot` | Add another robot in a random colour |
 | `crd lineup` | Add one robot in every colour, in a row (newest colours first) |
 | `crd paint <colour> [station]` | Recolour a robot (`crd paint` alone lists the colours) |
@@ -116,7 +132,7 @@ Other mods can make their scrap researchable by shipping a `CompanyRnD.json` any
 ```json
 { "items": { "Golden Spoon": ["metal"], "Leaf Blower": ["air", "noisy"] } }
 ```
-The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`, `navigation`, `optics` and `floaty`. Players can also add tags in the config (`ExtraTags`), and the mod guesses tags from item names when nothing else covers an item.
+The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`, `navigation`, `optics`, `floaty`, `electronic`, `noisy` and `chemical`. Players can also add tags in the config (`ExtraTags`), and the mod guesses tags from item names when nothing else covers an item.
 
 ## Config
 `BepInEx/config/user.companyrnd.cfg` has these settings:

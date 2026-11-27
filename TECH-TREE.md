@@ -111,6 +111,8 @@ Inputs: (v) = vanilla, (new) = new scrap the mod adds. A [tag] means any scrap w
 Built (2026-11-27): Featherfall, Plating, Hushed Steps, Low Profile, Headlamp, Wayfinder, Fog Vision and Float Vest. Wayfinder's effect levels (my reading): level 1 = main entrance, level 2 = adds fire exits, level 3 = adds distances.
 
 ### Activated tools
+Built (2026-11-27) with recoloured vanilla models until real ones exist: Recall Beacon (I and II are one item: effect level 2 keeps your items), Trap Jammer, Scare Horn (stuns rather than makes enemies flee, for now), Stim Shot, Flare Pack (no radar blip yet). The duration track gives uses: 1, 3, 5… and unlimited at permanent. Not built yet: Relay Beacon, LIDAR Pulse.
+
 | Gear | Effect | Inputs |
 |---|---|---|
 | **LIDAR Pulse** | Briefly outlines the walls and rooms around you | Laser pointer (v), [optics] |

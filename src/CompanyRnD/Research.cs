@@ -110,6 +110,11 @@ namespace CompanyRnD
                     break;
                 }
 
+                case "use":
+                    if (r.Pos == null || r.Pos.Length < 3) return;
+                    GearUse.OnHost(r);
+                    return; // nothing saved changes
+
                 case "take":
                 {
                     // free: one this robot made, picked up off its bench
@@ -148,6 +153,13 @@ namespace CompanyRnD
         /// <summary>Gives a player a piece of gear at its current level and duration (replacing any they had).</summary>
         static void Give(string player, GearDef g, GearProgress p)
         {
+            if (UsableItems.IsItemGear(g.Id))
+            {
+                // usable gear is a real item: it appears at the player's feet
+                var pl = StartOfRound.Instance?.allPlayerScripts?.FirstOrDefault(x => x != null && x.isPlayerControlled && Effects.PlayerKey(x) == player);
+                UsableItems.SpawnFor(g.Id, pl != null ? pl.transform.position : (StartOfRound.Instance?.elevatorTransform.position ?? Vector3.zero));
+                return;
+            }
             var list = Store.S.EffectsOf(player);
             list.RemoveAll(e => e.GearId == g.Id);
             var eff = new ActiveEffect { GearId = g.Id, Level = p.EffectLevel };

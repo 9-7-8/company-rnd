@@ -1,0 +1,272 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using GameNetcodeStuff;
+using HarmonyLib;
+using LethalLib.Modules;
+using Unity.Netcode;
+using UnityEngine;
+using NetworkPrefabs = LethalLib.Modules.NetworkPrefabs;
+
+namespace CompanyRnD
+{
+    /// <summary>Gear you carry and use (LMB): Recall Beacon, Trap Jammer, Scare Horn, Stim Shot, Flare Pack; and the
+    /// broken teleporter core scrap. Until real models exist, each borrows a vanilla item's model, recoloured
+    /// (the user, 2026-11-27). Prefabs are made when the mod loads (so every player's game knows them); the borrowed
+    /// look is put on once the game's own items exist.</summary>
+    internal static class UsableItems
+    {
+        internal class Made { public string Id, Look; public Color Tint; public Item Item; public GameObject Prefab; public bool Scrap; }
+        static readonly List<Made> made = new List<Made>();
+        public const string CoreName = "Broken teleporter core";
+
+        public static void Register()
+        {
+            // the scrap that the Recall Beacon is researched from
+            Make(null, CoreName, "Magic 7 ball", new Color(0.35f, 0.95f, 1f), scrap: true, rarity: 12, min: 100, max: 220, weight: 1.1f);
+            foreach (var g in Catalog.Gear.Where(x => x.Look != null))
+                Make(g.Id, g.Name, g.Look, g.Tint, scrap: false, rarity: 0, min: 0, max: 0, weight: 1.05f);
+        }
+
+        static void Make(string gearId, string name, string look, Color tint, bool scrap, int rarity, int min, int max, float weight)
+        {
+            var prefab = NetworkPrefabs.CreateNetworkPrefab("CompanyRnD_" + name.Replace(" ", ""));
+            int props = LayerMask.NameToLayer("Props");
+            if (props >= 0) prefab.layer = props;
+            prefab.tag = "PhysicsProp";
+            // a stand-in shape until the borrowed model is put on (BorrowLooks)
+            var placeholder = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            placeholder.name = "Look"; placeholder.transform.SetParent(prefab.transform, false);
+            placeholder.transform.localScale = Vector3.one * 0.2f; Object.DestroyImmediate(placeholder.GetComponent<Collider>());
+            var box = prefab.AddComponent<BoxCollider>(); box.size = Vector3.one * 0.25f;
+            var scan = new GameObject("ScanNode"); scan.transform.SetParent(prefab.transform, false);
+            int scanLayer = LayerMask.NameToLayer("ScanNode"); if (scanLayer >= 0) scan.layer = scanLayer;
+            var sc = scan.AddComponent<BoxCollider>(); sc.isTrigger = true; sc.size = Vector3.one * 0.4f;
+            var node = scan.AddComponent<ScanNodeProperties>();
+            node.headerText = name; node.subText = scrap ? "Value: " : "Company R&D gear"; node.nodeType = scrap ? 2 : 0; node.maxRange = 13; node.minRange = 1; node.requiresLineOfSight = true;
+            var audio = prefab.AddComponent<AudioSource>(); audio.playOnAwake = false; audio.spatialBlend = 1f; audio.rolloffMode = AudioRolloffMode.Linear; audio.maxDistance = 30f;
+
+            var item = ScriptableObject.CreateInstance<Item>();
+            item.name = "CompanyRnD_" + name.Replace(" ", "") + "Item";
+            item.itemName = name; item.spawnPrefab = prefab; item.isScrap = scrap; item.weight = weight;
+            item.minValue = min; item.maxValue = max; item.canBeGrabbedBeforeGameStart = true;
+            item.toolTips = gearId != null ? new[] { "Use : [LMB]" } : new string[0];
+            item.saveItemVariable = gearId != null; // uses left
+            item.meshVariants = new Mesh[0]; item.materialVariants = new Material[0]; item.clinkAudios = new AudioClip[0];
+            item.spawnPositionTypes = new List<ItemGroup>();
+
+            GrabbableObject g;
+            if (gearId != null) { var c = prefab.AddComponent<GearItem>(); c.GearId = gearId; g = c; }
+            else g = prefab.AddComponent<PhysicsProp>();
+            g.grabbable = true; g.grabbableToEnemies = true; g.itemProperties = item;
+            g.mainObjectRenderer = placeholder.GetComponent<MeshRenderer>();
+
+            NetworkPrefabs.RegisterNetworkPrefab(prefab);
+            if (scrap) Items.RegisterScrap(item, rarity, Levels.LevelTypes.All);
+            else Items.RegisterItem(item);
+            made.Add(new Made { Id = gearId, Look = look, Tint = tint, Item = item, Prefab = prefab, Scrap = scrap });
+        }
+
+        /// <summary>Once the game's items exist: put a recoloured copy of the vanilla model on each, and borrow its
+        /// sounds, icon and how it's held.</summary>
+        public static void BorrowLooks()
+        {
+            var all = StartOfRound.Instance?.allItemsList?.itemsList;
+            if (all == null) return;
+            foreach (var m in made)
+            {
+                var v = all.FirstOrDefault(i => i != null && i.itemName == m.Look);
+                if (v?.spawnPrefab == null) { Plugin.Log.LogWarning($"{m.Item.itemName}: no vanilla '{m.Look}' to borrow a look from"); continue; }
+                var old = m.Prefab.transform.Find("Look");
+                if (old != null && old.GetComponent<MeshFilter>() != null && old.GetComponent<MeshFilter>().sharedMesh != null
+                    && old.childCount == 0 && old.name == "Look" && old.GetComponent<MeshRenderer>() != null)
+                {
+                    Object.DestroyImmediate(old.gameObject, true);
+                    var look = Stations.VisualCopy(v.spawnPrefab);
+                    look.name = "Look";
+                    look.transform.SetParent(m.Prefab.transform, false);
+                    foreach (var r in look.GetComponentsInChildren<MeshRenderer>())
+                        r.sharedMaterials = r.sharedMaterials.Select(mat => Tint(mat, m.Tint)).ToArray();
+                    var rends = look.GetComponentsInChildren<MeshRenderer>();
+                    if (rends.Length > 0)
+                    {
+                        var b = new Bounds(m.Prefab.transform.InverseTransformPoint(rends[0].bounds.center), Vector3.zero);
+                        foreach (var r in rends) { b.Encapsulate(m.Prefab.transform.InverseTransformPoint(r.bounds.min)); b.Encapsulate(m.Prefab.transform.InverseTransformPoint(r.bounds.max)); }
+                        var box = m.Prefab.GetComponent<BoxCollider>(); box.center = b.center; box.size = b.size;
+                        m.Prefab.GetComponent<GrabbableObject>().mainObjectRenderer = rends[0];
+                    }
+                }
+                var it = m.Item;
+                it.itemIcon = v.itemIcon; it.grabSFX = v.grabSFX; it.dropSFX = v.dropSFX; it.pocketSFX = v.pocketSFX; it.throwSFX = v.throwSFX;
+                it.grabAnim = v.grabAnim; it.useAnim = v.useAnim; it.grabAnimationTime = v.grabAnimationTime;
+                it.positionOffset = v.positionOffset; it.rotationOffset = v.rotationOffset; it.restingRotation = v.restingRotation;
+                it.verticalOffset = v.verticalOffset; it.floorYOffset = v.floorYOffset; it.twoHanded = false; it.twoHandedAnimation = false;
+                if (v.clinkAudios != null) it.clinkAudios = v.clinkAudios;
+                // the Scare Horn honks like the air horn
+                var horn = v.spawnPrefab.GetComponent<NoisemakerProp>();
+                if (horn != null && horn.noiseSFX != null && horn.noiseSFX.Length > 0) GearUse.HornClip = horn.noiseSFX[0];
+            }
+        }
+
+        static readonly Dictionary<(Material, Color), Material> tinted = new Dictionary<(Material, Color), Material>();
+        static Material Tint(Material src, Color tint)
+        {
+            if (src == null) return null;
+            if (tinted.TryGetValue((src, tint), out var t)) return t;
+            t = new Material(src) { name = src.name + "_rnd" };
+            if (t.HasProperty("_BaseColor")) t.SetColor("_BaseColor", src.GetColor("_BaseColor") * tint);
+            if (t.HasProperty("_Color")) t.SetColor("_Color", src.GetColor("_Color") * tint);
+            tinted[(src, tint)] = t;
+            return t;
+        }
+
+        /// <summary>The host spawns a piece of usable gear at a player's feet.</summary>
+        public static void SpawnFor(string gearId, Vector3 at)
+        {
+            var m = made.FirstOrDefault(x => x.Id == gearId);
+            if (m == null) return;
+            var go = Object.Instantiate(m.Prefab, at + Vector3.up * 0.4f, Quaternion.identity, RoundManager.Instance.spawnedScrapContainer);
+            go.GetComponent<GrabbableObject>().fallTime = 0f;
+            go.GetComponent<NetworkObject>().Spawn();
+        }
+
+        public static bool IsItemGear(string gearId) => made.Any(x => x.Id == gearId);
+    }
+
+    /// <summary>A piece of usable gear. LMB uses it; it has a number of uses that's kept when the game saves.</summary>
+    internal class GearItem : PhysicsProp
+    {
+        public string GearId;
+        public int UsesLeft = -1; // -1: not set yet (worked out from the research level on first use)
+
+        public override void ItemActivate(bool used, bool buttonDown = true)
+        {
+            base.ItemActivate(used, buttonDown);
+            if (!buttonDown || playerHeldBy == null || !IsOwner) return;
+            GearUse.Use(this);
+        }
+
+        public override int GetItemDataToSave() => UsesLeft;
+        public override void LoadItemSaveData(int saveData) { UsesLeft = saveData; }
+    }
+
+    internal static class GearUse
+    {
+        public static AudioClip HornClip;
+
+        /// <summary>Uses come from the duration track: 1, 3, 5, ... and unlimited once it's permanent.</summary>
+        public static int UsesFor(int durationLevel) => durationLevel >= 11 ? int.MaxValue : 1 + 2 * durationLevel;
+
+        public static void Use(GearItem it)
+        {
+            var p = it.playerHeldBy;
+            var prog = Store.S.Progress(it.GearId);
+            int lvl = Mathf.Max(1, prog.EffectLevel);
+            if (it.UsesLeft < 0) it.UsesLeft = UsesFor(prog.DurationLevel);
+            var g = Catalog.Get(it.GearId);
+            switch (it.GearId)
+            {
+                case "recall": Recall(p, lvl); break;
+                case "jammer": Net.Send(new Request { Type = "use", GearId = "jammer", Value = lvl, Pos = V(p.transform.position) }); break;
+                case "scare":
+                    if (HornClip != null) it.GetComponent<AudioSource>()?.PlayOneShot(HornClip);
+                    Net.Send(new Request { Type = "use", GearId = "scare", Value = lvl, Pos = V(p.transform.position) });
+                    break;
+                case "stim": p.StartCoroutine(Stim(p, lvl)); break;
+                case "flare": Net.Send(new Request { Type = "use", GearId = "flare", Value = lvl, Pos = V(p.transform.position + p.transform.forward * 0.6f) }); break;
+            }
+            if (it.UsesLeft != int.MaxValue) it.UsesLeft--;
+            if (it.UsesLeft <= 0) { p.DespawnHeldObject(); HUDManager.Instance?.DisplayTip(g?.Name, "Used up.", false, false, ""); }
+            else if (it.UsesLeft != int.MaxValue) HUDManager.Instance?.DisplayTip(g?.Name, $"{it.UsesLeft} use{(it.UsesLeft == 1 ? "" : "s")} left.", false, false, "");
+        }
+
+        static float[] V(Vector3 v) => new[] { v.x, v.y, v.z, 0f };
+
+        /// <summary>Back to the ship, the way the ship teleporter does it. Level 1 drops what you carry; level 2+ keeps it.</summary>
+        static void Recall(PlayerControllerB p, int lvl)
+        {
+            var sor = StartOfRound.Instance;
+            if (lvl < 2) p.DropAllHeldItems(true, false, false, false, default, default, default, default, default);
+            var to = sor.playerSpawnPositions != null && sor.playerSpawnPositions.Length > 0 ? sor.playerSpawnPositions[0].position : sor.middleOfShipNode.position;
+            p.isInElevator = true; p.isInHangarShipRoom = true; p.isInsideFactory = false;
+            p.averageVelocity = 0f; p.velocityLastFrame = Vector3.zero;
+            p.TeleportPlayer(to, false, 0f, false, true);
+        }
+
+        static IEnumerator Stim(PlayerControllerB p, int lvl)
+        {
+            p.sprintMeter = 1f;
+            float boost = 1f + 0.15f * lvl, t = 6f + 2f * lvl;
+            p.movementSpeed *= boost;
+            float until = Time.time + t;
+            while (Time.time < until && p != null && !p.isPlayerDead) { p.sprintMeter = Mathf.Max(p.sprintMeter, 0.6f); yield return null; }
+            if (p != null) p.movementSpeed /= boost;
+        }
+
+        // ---------------- host side ----------------
+        public static void OnHost(Request r)
+        {
+            var at = new Vector3(r.Pos[0], r.Pos[1], r.Pos[2]);
+            int lvl = Mathf.Max(1, r.Value);
+            switch (r.GearId)
+            {
+                case "jammer":
+                {
+                    float range = 12f + 4f * lvl, time = 6f + 3f * lvl;
+                    var turrets = Object.FindObjectsOfType<Turret>().Where(t => t.turretActive && Vector3.Distance(t.transform.position, at) < range).ToList();
+                    var mines = Object.FindObjectsOfType<Landmine>().Where(m => m.mineActivated && Vector3.Distance(m.transform.position, at) < range).ToList();
+                    foreach (var t in turrets) t.ToggleTurretServerRpc(false);
+                    foreach (var m in mines) m.ToggleMineServerRpc(false);
+                    StartOfRound.Instance.StartCoroutine(Rearm(turrets, mines, time));
+                    break;
+                }
+                case "scare":
+                {
+                    float range = 10f + 3f * lvl, time = 1.5f + 0.75f * lvl;
+                    foreach (var e in Object.FindObjectsOfType<EnemyAI>())
+                        if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < range) e.SetEnemyStunned(true, time, null);
+                    RoundManager.Instance.PlayAudibleNoise(at, 30f, 1f, 0, false, 0);
+                    break;
+                }
+                case "flare":
+                    Net.NoticeAllRaw(new Reply { Type = "flare", Pos = new[] { at.x, at.y, at.z, 60f + 30f * lvl } });
+                    break;
+            }
+        }
+
+        static IEnumerator Rearm(List<Turret> turrets, List<Landmine> mines, float after)
+        {
+            yield return new WaitForSeconds(after);
+            foreach (var t in turrets) if (t != null) t.ToggleTurretServerRpc(true);
+            foreach (var m in mines) if (m != null) m.ToggleMineServerRpc(true);
+        }
+
+        /// <summary>Every player's game: a bright red flare burning where it was dropped.</summary>
+        public static void Flare(float[] pos)
+        {
+            var go = new GameObject("CompanyRnD.Flare");
+            go.transform.position = new Vector3(pos[0], pos[1] + 0.2f, pos[2]);
+            var light = go.AddComponent<Light>();
+            light.type = LightType.Point; light.color = new Color(1f, 0.25f, 0.15f); light.range = 18f; light.intensity = 40f;
+            var src = StartOfRound.Instance?.localPlayerController?.allHelmetLights?.FirstOrDefault();
+            if (src != null)
+            {
+                // copy the game's own light setup so it actually shows up in its lighting
+                Object.Destroy(go);
+                go = Object.Instantiate(src.gameObject);
+                go.name = "CompanyRnD.Flare";
+                go.transform.position = new Vector3(pos[0], pos[1] + 0.2f, pos[2]);
+                light = go.GetComponent<Light>();
+                light.type = LightType.Point; light.color = new Color(1f, 0.25f, 0.15f); light.range = 18f; light.enabled = true;
+                go.SetActive(true);
+            }
+            Object.Destroy(go, pos[3]);
+        }
+    }
+
+    [HarmonyPatch(typeof(StartOfRound), "Start")]
+    internal static class BorrowLooksPatch
+    {
+        static void Postfix() => UsableItems.BorrowLooks();
+    }
+}
