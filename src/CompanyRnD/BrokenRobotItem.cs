@@ -63,6 +63,11 @@ namespace CompanyRnD
             Item.rotationOffset = new Vector3(0f, 90f, 0f);
             Item.grabAnim = "HoldLung"; // the two-handed carry
             Item.toolTips = new string[0];
+            // the game reads these lists without checking for null (scrap value sync threw without them)
+            Item.meshVariants = new Mesh[0];
+            Item.materialVariants = new Material[0];
+            Item.clinkAudios = new AudioClip[0];
+            Item.spawnPositionTypes = new System.Collections.Generic.List<ItemGroup>();
 
             var prop = prefab.AddComponent<PhysicsProp>();
             prop.grabbable = true;
