@@ -317,6 +317,16 @@ namespace CompanyRnD
         public static void OnReply(Reply r)
         {
             if (r == null) return;
+            if (r.Type == "uses")
+            {
+                // the host set how many uses a gear item has (crd test: unlimited)
+                if (Unity.Netcode.NetworkManager.Singleton != null && Unity.Netcode.NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(r.NetId, out var no))
+                {
+                    var gi = no.GetComponent<GearItem>();
+                    if (gi != null) gi.UsesLeft = r.Slot;
+                }
+                return;
+            }
             if (r.Type == "consume")
             {
                 var p = Local;
