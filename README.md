@@ -1,0 +1,45 @@
+# Company R&D
+
+A Lethal Company mod that turns the Company moon into a research base. Bring scrap back from the moons, hand it to a research robot at its bench, and unlock gear you can't get anywhere else. Research takes real quotas of time, so every visit to the Company becomes a checkpoint, and finding a particular piece of scrap actually matters.
+
+> **Status: early development (0.2).** It's playable but rough. Placeholder menus, only two pieces of gear so far.
+
+## How it plays
+- **Research robots** stand at narrow benches on the Company moon. Hold a piece of scrap at a bench, pick a project, and the robot works on it until the next **100% buying day** (the quota deadline).
+- **The scrap is the cost.** There's no credit fee: you give up the scrap instead of selling it. If you change your mind, pick it back up off the bench before you leave that day.
+- **Gear** you've researched is bought for yourself at the bench with ship credits.
+- **Researching the same thing again** improves its **effect** or its **duration** (one moon → one quota → several quotas → permanent). Each step needs more copies of the scrap: 1, 2, 4, 8…
+- **Stations can be moved:** move a robot and its bench together anywhere on the Company moon.
+- **Multiplayer:** the host decides. Everyone in the lobby needs the mod.
+
+### Gear in 0.2
+| Gear | Effect | Researched from |
+|---|---|---|
+| Featherfall | Less fall damage | Hairdryer, or anything tagged `air` |
+| Plating | Less damage taken | Metal sheet, Stop sign, Yield sign, or anything tagged `metal` |
+
+The full design (specimens, weapons, recall beacons, more robots, and more) is in [TECH-TREE.md](TECH-TREE.md).
+
+## Modded scrap
+Other mods can make their scrap researchable by shipping a `CompanyRnD.json` anywhere in their plugin folder:
+```json
+{ "items": { "Golden Spoon": ["metal"], "Leaf Blower": ["air", "noisy"] } }
+```
+Players can also add tags in the config (`ExtraTags`), and the mod guesses tags from item names when nothing else covers an item.
+
+## Config
+`BepInEx/config/user.companyrnd.cfg` has these settings:
+- what survives getting fired (gear, scrap, upgrades, cosmetics, research in progress)
+- whether anyone or only the host can manage research
+- the cost curve
+- the price multiplier
+- spoilers
+- extra tags for modded scrap
+
+## Building
+- **Mod:** .NET SDK 8. In `src/CompanyRnD`, run `dotnet build -c Release`. It builds against your Lethal Company install and a BepInEx profile; the paths are at the top of `CompanyRnD.csproj`.
+- **Models:** Blender 4.4 and Unity **2022.3.62f2** (the game's exact version). The scripts in `tools/` turn the source models into Unity-ready files, and `unity-project/Assets/Editor/BundleBuilder.cs` builds the `companyrnd` asset bundle headlessly. The source model downloads aren't in this repo; their links are in `assets-source/*/source.txt`.
+
+## Licence
+- **Code** (everything in `src/`, `tools/` and `unity-project/Assets/Editor/`): **GPL-3.0**, see [LICENSE](LICENSE).
+- **3D models** keep their own licences, listed with credits in [CREDITS.md](CREDITS.md). The research bench is CC BY-NC-SA 4.0, so this mod is and will stay **free**.

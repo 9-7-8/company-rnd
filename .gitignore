@@ -17,3 +17,7 @@ unity-project/obj/
 unity-project/Assets/CompanyRnD/
 unity-project/Assets/CompanyRnD.meta
 unity-project/Build/
+**/__pycache__/
+unity-project/build.log
+unity-project/Assets/Resources/
+unity-project/Assets/Resources.meta
