@@ -77,4 +77,5 @@ The tension in the loop is the extraction-shooter one: **every research item is 
 - **Research takes in-game days**, 1–3 depending on tier, while you're out on runs.
 
 ## Setup (the user, 2026-11-27)
+- **Profile `HomeBase-dev` built on disk on 2026-11-27** (the user chose that over clicking it herself) at `%APPDATA%\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\HomeBase-dev`. It has BepInExPack 5.4.2305, Lategame Upgrades 3.14.3, and the mods Lategame Upgrades needs: LethalLib 1.2.0, CSync 5.0.1, InputUtils 0.7.14, Interactive Terminal API 1.3.3, HookGenPatcher 0.0.5, FixPluginTypesSerialization 1.1.4, MonoDetour and MonoDetour_BepInEx_5 0.7.1900. All are the latest versions on Thunderstore. I also wrote the manager's `mods.yml` by hand. Not yet launched in-game. The script that built it was a one-off in the session scratchpad.
 - Lethal Company is installed on **the laptop**. It may already have mods. Wiping them is OK, but she'd rather have a **new profile in her Overwolf mod manager (CurseForge) with only Lategame Upgrades and this mod**.
