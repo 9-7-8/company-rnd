@@ -71,12 +71,12 @@ namespace CompanyRnD
                         if (!p.Unlocked) continue;
                         any = true;
                         S.Stock.TryGetValue(g.Id, out var inStock);
-                        sb.AppendLine($"* {g.Name}" + (inStock > 0 ? $"  ({inStock} ready)" : ""));
+                        sb.AppendLine($"* {g.Name}  ${Research.Price(g, p)}" + (inStock > 0 ? $"  ({inStock} ready, free)" : ""));
                         sb.AppendLine($"  {g.DescribeLevel(p.EffectLevel)}, lasts {Research.DurationName(p.DurationLevel)}");
                         sb.AppendLine($"  effect level {p.EffectLevel} ({p.EffectCopies}/{Research.CopiesNeeded(p.EffectLevel)} to next)");
                     }
                     if (!any) sb.AppendLine("Nothing yet. Bring scrap to a research bench.");
-                    else sb.AppendLine("\nHave a robot make gear, and take it, at any bench on the Company moon.");
+                    else sb.AppendLine("\nBuy gear, or have a robot make it for free, at any bench on the Company moon.");
                     break;
 
                 case "items":

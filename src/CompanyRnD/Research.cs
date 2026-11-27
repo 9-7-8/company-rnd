@@ -112,19 +112,30 @@ namespace CompanyRnD
 
                 case "take":
                 {
+                    // free: one the robots made
                     var g = Catalog.Get(r.GearId);
                     if (g == null || !AtCompany || string.IsNullOrEmpty(r.Player)) return;
                     var p = S.Progress(g.Id);
-                    if (!S.Stock.TryGetValue(g.Id, out var have) || have <= 0) return;
+                    if (!p.Unlocked || !S.Stock.TryGetValue(g.Id, out var have) || have <= 0) return;
                     S.Stock[g.Id] = have - 1;
-                    var list = S.EffectsOf(r.Player);
-                    list.RemoveAll(e => e.GearId == g.Id);
-                    var eff = new ActiveEffect { GearId = g.Id, Level = p.EffectLevel };
-                    if (p.DurationLevel >= 11) eff.Permanent = true;
-                    else if (p.DurationLevel == 0) eff.MoonsLeft = 1;
-                    else eff.UntilQuota = FinishQuotaFor(p.DurationLevel);
-                    list.Add(eff);
+                    Give(r.Player, g, p);
                     Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"You took {g.Name} ({DurationName(p.DurationLevel)})." });
+                    break;
+                }
+
+                case "buy":
+                {
+                    // or pay ship credits for one right now (Isabel, 2026-11-27: both ways)
+                    var g = Catalog.Get(r.GearId);
+                    var term = UnityEngine.Object.FindObjectOfType<Terminal>();
+                    if (g == null || term == null || !AtCompany || string.IsNullOrEmpty(r.Player)) return;
+                    var p = S.Progress(g.Id);
+                    int price = Price(g, p);
+                    if (!p.Unlocked || term.groupCredits < price) return;
+                    term.groupCredits -= price;
+                    term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship);
+                    Give(r.Player, g, p);
+                    Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"Bought {g.Name} for {price} credits ({DurationName(p.DurationLevel)})." });
                     break;
                 }
                 default: return;
@@ -132,6 +143,21 @@ namespace CompanyRnD
             Store.Save();
             Net.BroadcastState();
         }
+
+        /// <summary>Gives a player a piece of gear at its current level and duration (replacing any they had).</summary>
+        static void Give(string player, GearDef g, GearProgress p)
+        {
+            var list = Store.S.EffectsOf(player);
+            list.RemoveAll(e => e.GearId == g.Id);
+            var eff = new ActiveEffect { GearId = g.Id, Level = p.EffectLevel };
+            if (p.DurationLevel >= 11) eff.Permanent = true;
+            else if (p.DurationLevel == 0) eff.MoonsLeft = 1;
+            else eff.UntilQuota = FinishQuotaFor(p.DurationLevel);
+            list.Add(eff);
+        }
+
+        public static int Price(GearDef g, GearProgress p) =>
+            Mathf.RoundToInt(g.BasePrice * (1 + 0.5f * p.DurationLevel) * Plugin.Config2.PriceMultiplier.Value);
 
         /// <summary>How many a production run makes: one per player in the lobby (TECH-TREE P1).</summary>
         public static int Yield() => Mathf.Max(1, StartOfRound.Instance != null ? StartOfRound.Instance.connectedPlayersAmount + 1 : 1);
