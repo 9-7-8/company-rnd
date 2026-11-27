@@ -177,7 +177,7 @@ namespace CompanyRnD
         {
             // later stations join the row of one that's already placed: same facing, dead straight
             var robots = Store.S.Robots;
-            int anchor = Enumerable.Range(0, robots.Count).FirstOrDefault(j => j != index && robots[j].Placed, -1);
+            int anchor = Enumerable.Range(0, robots.Count).Where(j => j != index && robots[j].Placed).DefaultIfEmpty(-1).First();
             if (anchor >= 0) return NextInRow(new Vector3(robots[anchor].X, robots[anchor].Y, robots[anchor].Z), robots[anchor].Yaw, index);
             var near = NearDesk(index);
             if (near != null) return near;
