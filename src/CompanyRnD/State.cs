@@ -45,6 +45,8 @@ namespace CompanyRnD
         public int EffectLevel = 1;
         public int DurationLevel = 0;   // 0 one moon, 1 one quota, 2..10 that many quotas, 11 permanent
         public int EffectCopies, DurationCopies;
+        public int YieldLevel, YieldCopies;         // usable gear: +1 per buy or production run per level
+        public int CooldownLevel, CooldownCopies;   // usable gear: shorter wait between uses (minimum 1 s)
     }
 
     internal class ActiveEffect

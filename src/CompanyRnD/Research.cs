@@ -25,6 +25,16 @@ namespace CompanyRnD
             Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Mathf.Max(1f, Plugin.Config2.CostCurveBase.Value), step - 1)));
 
 
+        public const int MaxYield = 5;
+
+        /// <summary>Seconds between uses of a usable item: 30% shorter per level, never under 1 s (TECH-TREE L3).</summary>
+        public static float CooldownFor(GearDef g, int level) => Mathf.Max(1f, (g?.Cooldown ?? 10f) * Mathf.Pow(0.7f, level));
+
+        /// <summary>Duration in words; usable gear counts uses instead.</summary>
+        public static string DurationName(GearDef g, int level) =>
+            g != null && UsableItems.IsItemGear(g.Id) ? UsesName(level) : DurationName(level);
+        public static string UsesName(int level) { int u = GearUse.UsesFor(level); return u == int.MaxValue ? "unlimited uses" : u == 1 ? "1 use" : $"{u} uses"; }
+
         public static string DurationName(int level) =>
             level <= 0 ? "one moon" : level == 1 ? "one quota" : level <= 10 ? $"{level} quotas" : "permanent";
 
@@ -57,8 +67,12 @@ namespace CompanyRnD
                     else
                     {
                         if (r.Track == "unlock" ? p.Unlocked : !p.Unlocked) return;
+                        if (r.Track == "unlock" && g.Requires != null && !S.Progress(g.Requires).Unlocked) return;
                         if (r.Track == "effect" && g.MaxEffect > 0 && p.EffectLevel >= g.MaxEffect) return;
                         if (r.Track == "duration" && p.DurationLevel >= 11) return;
+                        if ((r.Track == "yield" || r.Track == "cooldown") && !UsableItems.IsItemGear(g.Id)) return;
+                        if (r.Track == "yield" && p.YieldLevel >= MaxYield) return;
+                        if (r.Track == "cooldown" && CooldownFor(g, p.CooldownLevel) <= 1f) return;
                     }
                     robot.Current = new Project
                     {
@@ -99,7 +113,7 @@ namespace CompanyRnD
                     var g = Catalog.Get(r.GearId);
                     if (robot.Busy || g == null || g.Id == "robot" || !S.Progress(g.Id).Unlocked) return;
                     robot.Making = new Production { GearId = g.Id, FinishQuota = FinishQuotaFor(1) };
-                    Net.NoticeAll($"{robot.Name} is making {g.Name}: {Yield()} ready on the deadline day.");
+                    Net.NoticeAll($"{robot.Name} is making {g.Name}: {Yield(g.Id)} ready on the deadline day.");
                     break;
                 }
 
@@ -125,7 +139,7 @@ namespace CompanyRnD
                     if (!p.Unlocked || !ready.TryGetValue(g.Id, out var have) || have <= 0) return;
                     if (have == 1) ready.Remove(g.Id); else ready[g.Id] = have - 1;
                     Give(r.Player, g, p);
-                    Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"You took {g.Name} ({DurationName(p.DurationLevel)})." });
+                    Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"You took {g.Name} ({DurationName(g, p.DurationLevel)})." });
                     break;
                 }
 
@@ -140,8 +154,9 @@ namespace CompanyRnD
                     if (!p.Unlocked || term.groupCredits < price) return;
                     term.groupCredits -= price;
                     term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship);
-                    Give(r.Player, g, p);
-                    Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"Bought {g.Name} for {price} credits ({DurationName(p.DurationLevel)})." });
+                    int n = UsableItems.IsItemGear(g.Id) ? 1 + p.YieldLevel : 1;
+                    for (int i = 0; i < n; i++) Give(r.Player, g, p);
+                    Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"Bought {(n > 1 ? n + " " : "")}{g.Name} for {price} credits ({DurationName(g, p.DurationLevel)})." });
                     break;
                 }
                 default: return;
@@ -174,8 +189,10 @@ namespace CompanyRnD
 
         /// <summary>How many a production run makes: one per player in the lobby (TECH-TREE P1).</summary>
         public static int Yield() => Mathf.Max(1, StartOfRound.Instance != null ? StartOfRound.Instance.connectedPlayersAmount + 1 : 1);
+        public static int Yield(string gearId) => Yield() + (UsableItems.IsItemGear(gearId) ? Store.S.Progress(gearId).YieldLevel : 0);
 
-        public static string TrackName(string t) => t == "unlock" ? "unlock" : t == "effect" ? "improve effect" : t == "repair" ? "repair" : "improve duration";
+        public static string TrackName(string t) => t == "unlock" ? "unlock" : t == "effect" ? "improve effect" : t == "repair" ? "repair"
+            : t == "yield" ? "improve yield" : t == "cooldown" ? "improve cooldown" : "improve duration";
 
         // ---------------- time passing ----------------
         /// <summary>Called on the host every couple of seconds.</summary>
@@ -196,7 +213,7 @@ namespace CompanyRnD
                 var mk = robot.Making;
                 if (mk == null || !QuotaReached(mk.FinishQuota)) continue;
                 var g = Catalog.Get(mk.GearId);
-                int n = Yield();
+                int n = Yield(mk.GearId);
                 robot.Ready.TryGetValue(mk.GearId, out var have);
                 robot.Ready[mk.GearId] = have + n;
                 Net.NoticeAll($"{robot.Name} made {n} {g?.Name}. They're on its bench.", Store.S.Robots.IndexOf(robot), "Celebrate");
@@ -228,12 +245,26 @@ namespace CompanyRnD
                 if (p.EffectCopies >= need) { p.EffectLevel++; p.EffectCopies = 0; what = $"{g.Name} effect is now level {p.EffectLevel}"; }
                 else what = $"{g.Name} effect: {p.EffectCopies}/{need} samples toward level {p.EffectLevel + 1}";
             }
+            else if (pr.Track == "yield")
+            {
+                p.YieldCopies++;
+                int need = CopiesNeeded(p.YieldLevel + 1);
+                if (p.YieldCopies >= need) { p.YieldLevel++; p.YieldCopies = 0; what = $"{g.Name} now comes {1 + p.YieldLevel} at a time"; }
+                else what = $"{g.Name} yield: {p.YieldCopies}/{need} samples toward +{p.YieldLevel + 1}";
+            }
+            else if (pr.Track == "cooldown")
+            {
+                p.CooldownCopies++;
+                int need = CopiesNeeded(p.CooldownLevel + 1);
+                if (p.CooldownCopies >= need) { p.CooldownLevel++; p.CooldownCopies = 0; what = $"{g.Name} now recharges in {CooldownFor(g, p.CooldownLevel):0.#} s"; }
+                else what = $"{g.Name} cooldown: {p.CooldownCopies}/{need} samples toward {CooldownFor(g, p.CooldownLevel + 1):0.#} s";
+            }
             else
             {
                 p.DurationCopies++;
                 int need = CopiesNeeded(p.DurationLevel + 1);
-                if (p.DurationCopies >= need) { p.DurationLevel++; p.DurationCopies = 0; what = $"{g.Name} now lasts {DurationName(p.DurationLevel)}"; }
-                else what = $"{g.Name} duration: {p.DurationCopies}/{need} samples toward {DurationName(p.DurationLevel + 1)}";
+                if (p.DurationCopies >= need) { p.DurationLevel++; p.DurationCopies = 0; what = $"{g.Name} now {(UsableItems.IsItemGear(g.Id) ? "has " : "lasts ")}{DurationName(g, p.DurationLevel)}"; }
+                else what = $"{g.Name} duration: {p.DurationCopies}/{need} samples toward {DurationName(g, p.DurationLevel + 1)}";
             }
             Net.NoticeAll($"{robot.Name} finished! {what}.", Store.S.Robots.IndexOf(robot), "Celebrate");
         }

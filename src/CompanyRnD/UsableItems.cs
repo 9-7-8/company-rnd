@@ -160,6 +160,8 @@ namespace CompanyRnD
     {
         public string GearId;
         public int UsesLeft = -1; // -1: not set yet (worked out from the research level on first use)
+        public float NextUse;     // Time.time when it can be used again (cooldown track)
+        public bool HasMark; public Vector3 Mark; public bool MarkInside; // Relay Beacon: the spot it sends you back to
 
         public override void ItemActivate(bool used, bool buttonDown = true)
         {
@@ -186,20 +188,52 @@ namespace CompanyRnD
             int lvl = Mathf.Max(1, prog.EffectLevel);
             if (it.UsesLeft < 0) it.UsesLeft = UsesFor(prog.DurationLevel);
             var g = Catalog.Get(it.GearId);
+            if (Time.time < it.NextUse)
+            {
+                HUDManager.Instance?.DisplayTip(g?.Name, $"Recharging: {it.NextUse - Time.time:0.#} s.", false, false, "");
+                return;
+            }
+            it.NextUse = Time.time + Research.CooldownFor(g, prog.CooldownLevel);
+
+            // the Relay Beacon's first use only marks the spot, and costs nothing
+            if (it.GearId == "relay" && !it.HasMark)
+            {
+                it.HasMark = true; it.Mark = p.transform.position; it.MarkInside = p.isInsideFactory;
+                HUDManager.Instance?.DisplayTip(g?.Name, "Spot marked. Use it again to come back here.", false, false, "");
+                return;
+            }
+
+            // use up a charge first: an item used up is gone before anything moves the player or drops their items
+            var at = p.transform.position; var fwd = p.transform.forward;
+            if (it.UsesLeft != int.MaxValue) it.UsesLeft--;
+            bool gone = it.UsesLeft <= 0;
+            if (gone) p.DespawnHeldObject();
             switch (it.GearId)
             {
                 case "recall": Recall(p, lvl); break;
-                case "jammer": Net.Send(new Request { Type = "use", GearId = "jammer", Value = lvl, Pos = V(p.transform.position) }); break;
+                case "relay": Relay(p, lvl, it.Mark, it.MarkInside); break;
+                case "lidar": Lidar.Pulse(p.gameplayCamera.transform.position, lvl); break;
+                case "jammer": Net.Send(new Request { Type = "use", GearId = "jammer", Value = lvl, Pos = V(at) }); break;
                 case "scare":
-                    if (HornClip != null) it.GetComponent<AudioSource>()?.PlayOneShot(HornClip);
-                    Net.Send(new Request { Type = "use", GearId = "scare", Value = lvl, Pos = V(p.transform.position) });
+                    if (HornClip != null && p.itemAudio != null) p.itemAudio.PlayOneShot(HornClip);
+                    Net.Send(new Request { Type = "use", GearId = "scare", Value = lvl, Pos = V(at) });
                     break;
                 case "stim": p.StartCoroutine(Stim(p, lvl)); break;
-                case "flare": Net.Send(new Request { Type = "use", GearId = "flare", Value = lvl, Pos = V(p.transform.position + p.transform.forward * 0.6f) }); break;
+                case "flare": Net.Send(new Request { Type = "use", GearId = "flare", Value = lvl, Pos = V(at + fwd * 0.6f) }); break;
             }
-            if (it.UsesLeft != int.MaxValue) it.UsesLeft--;
-            if (it.UsesLeft <= 0) { p.DespawnHeldObject(); HUDManager.Instance?.DisplayTip(g?.Name, "Used up.", false, false, ""); }
+            if (gone) HUDManager.Instance?.DisplayTip(g?.Name, "Used up.", false, false, "");
             else if (it.UsesLeft != int.MaxValue) HUDManager.Instance?.DisplayTip(g?.Name, $"{it.UsesLeft} use{(it.UsesLeft == 1 ? "" : "s")} left.", false, false, "");
+        }
+
+        /// <summary>Back to the spot the Relay Beacon marked. Level 1 drops what you carry; level 2+ keeps it.</summary>
+        static void Relay(PlayerControllerB p, int lvl, Vector3 to, bool inside)
+        {
+            if (lvl < 2) p.DropAllHeldItems(true, false, false, false, default, default, default, default, default);
+            p.isInsideFactory = inside;
+            bool inShip = StartOfRound.Instance.shipInnerRoomBounds != null && StartOfRound.Instance.shipInnerRoomBounds.bounds.Contains(to);
+            p.isInElevator = inShip; p.isInHangarShipRoom = inShip;
+            p.averageVelocity = 0f; p.velocityLastFrame = Vector3.zero;
+            p.TeleportPlayer(to, false, 0f, false, true);
         }
 
         static float[] V(Vector3 v) => new[] { v.x, v.y, v.z, 0f };
