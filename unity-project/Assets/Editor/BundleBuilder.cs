@@ -16,7 +16,8 @@ public static class BundleBuilder
     static readonly string[] Loops = { "Idle", "Working", "Sleep" };
     const float RobotScale = 1.25f;                                   // 1.6 m model -> about 2 m
     static readonly Vector3 BenchSize = new Vector3(0.55f, 1.0f, 1.1f); // width, height, depth (front to back)
-    const float BenchOffset = 0.9f;                                   // bench centre in front of the robot
+    const float BenchOffset = 0.9f;
+    const float BenchTurn = 90f;                                      // degrees; open side towards the robot                                   // bench centre in front of the robot
     static readonly List<string> report = new List<string>();
 
     [Serializable] class Palette { public string name, file, maskmap; }
@@ -141,15 +142,11 @@ public static class BundleBuilder
         var bm = (GameObject)PrefabUtility.InstantiatePrefab(benchModel);
         bm.transform.SetParent(holder.transform, false);
         foreach (var r in bm.GetComponentsInChildren<Renderer>()) r.sharedMaterial = benchMat;
+        // turn the cart so its open side faces the robot (Isabel, 2026-11-27: it was on the robot's right)
+        bm.transform.rotation = Quaternion.Euler(0, BenchTurn, 0) * bm.transform.rotation;
         var bb = BoundsFresh(holder);
-        bool turned = bb.size.x > bb.size.z;
-        if (turned) { holder.transform.localRotation = Quaternion.Euler(0, 90, 0); }
-        // long, narrow table: big enough for a large axle lying front to back.
-        // holder's local axes are world axes, or X/Z swapped if turned
-        var s = turned
-            ? new Vector3(BenchSize.z / bb.size.x, BenchSize.y / bb.size.y, BenchSize.x / bb.size.z)
-            : new Vector3(BenchSize.x / bb.size.x, BenchSize.y / bb.size.y, BenchSize.z / bb.size.z);
-        holder.transform.localScale = s;
+        // stretch to a long, narrow table (holder's axes are the station's axes)
+        holder.transform.localScale = new Vector3(BenchSize.x / bb.size.x, BenchSize.y / bb.size.y, BenchSize.z / bb.size.z);
         bb = BoundsFresh(holder);
         var col = benchRoot.AddComponent<BoxCollider>();
         col.center = bb.center; col.size = bb.size;

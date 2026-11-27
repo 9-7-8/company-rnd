@@ -141,25 +141,28 @@ namespace CompanyRnD
             {
                 var door = sor.shipDoorNode.position;
                 var outward = Vector3.ProjectOnPlane(door - sor.middleOfShipNode.position, Vector3.up).normalized;
+                float faceDoor = Quaternion.LookRotation(-outward).eulerAngles.y; // robot looks at the door, bench in between
                 foreach (float d in new[] { 5f, 6.5f, 8f, 4f })
                 {
-                    var from = door + outward * d + Vector3.up * 3f;
-                    // first floor below that isn't part of the ship (its grate and ramp don't count)
-                    var hits = Physics.RaycastAll(from, Vector3.down, 10f, ~0, QueryTriggerInteraction.Ignore)
-                        .Where(h => sor.elevatorTransform == null || !h.transform.IsChildOf(sor.elevatorTransform))
-                        .OrderBy(h => h.distance).ToArray();
-                    if (hits.Length == 0) continue;
-                    var hit = hits[0];
-                    if (hit.normal.y > 0.7f && Mathf.Abs(hit.point.y - door.y) < 3f)
+                    var floor = Floor(sor, door + outward * d, door.y);
+                    if (floor == null) continue;
+                    var here = floor.Value;
+                    // back the robot up to the wall behind it (away from the ship), if there's one within 6 m
+                    var chest = here + Vector3.up * 1f;
+                    var wall = Physics.RaycastAll(chest, outward, 6f, sor.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore)
+                        .Where(h => !h.transform.IsChildOf(sor.elevatorTransform)).OrderBy(h => h.distance).FirstOrDefault();
+                    if (wall.collider != null && wall.distance > 0.5f)
                     {
-                        float faceDoor = Quaternion.LookRotation(-outward).eulerAngles.y; // robot looks at the door, bench in between
-                        var side = Quaternion.Euler(0, faceDoor, 0) * Vector3.right;
-                        // later robots alternate either side of the first: 0, +1, -1, +2, -2...
-                        int slot = index == 0 ? 0 : ((index + 1) / 2) * (index % 2 == 1 ? 1 : -1);
-                        var pos = hit.point + side * Spacing * slot;
-                        Plugin.Log.LogInfo($"Station {index} placed outside the ship door at {pos}, on {hit.collider.name} ({d} m out)");
-                        return (pos, faceDoor);
+                        var back = Floor(sor, wall.point - outward * 0.45f, here.y);
+                        if (back != null) here = back.Value;
                     }
+                    var side = Quaternion.Euler(0, faceDoor, 0) * Vector3.right;
+                    // later robots alternate either side of the first: 0, +1, -1, +2, -2...
+                    int slot = index == 0 ? 0 : ((index + 1) / 2) * (index % 2 == 1 ? 1 : -1);
+                    var pos = here + side * Spacing * slot;
+                    var fl = Floor(sor, pos, here.y); if (fl != null) pos = fl.Value;
+                    Plugin.Log.LogInfo($"Station {index} placed at {pos} ({d} m out from the door; wall behind: {(wall.collider != null ? wall.collider.name : "none")})");
+                    return (pos, faceDoor);
                 }
                 Plugin.Log.LogWarning("No floor outside the ship door; using the area by the selling desk.");
             }
@@ -183,6 +186,17 @@ namespace CompanyRnD
             // later robots stand in a row to the right of the first
             var right = Quaternion.Euler(0, yaw, 0) * Vector3.right;
             return (spot + right * Spacing * index, yaw);
+        }
+
+        /// <summary>Walkable floor under a point (not the ship itself), within 3 m of the given height.</summary>
+        static Vector3? Floor(StartOfRound sor, Vector3 at, float nearY)
+        {
+            int mask = sor.walkableSurfacesMask != 0 ? sor.walkableSurfacesMask : sor.collidersAndRoomMaskAndDefault;
+            var hit = Physics.RaycastAll(new Vector3(at.x, nearY + 3f, at.z), Vector3.down, 8f, mask, QueryTriggerInteraction.Ignore)
+                .Where(h => h.normal.y > 0.7f && Mathf.Abs(h.point.y - nearY) < 3f
+                            && (sor.elevatorTransform == null || !h.transform.IsChildOf(sor.elevatorTransform)))
+                .OrderBy(h => h.distance).FirstOrDefault();
+            return hit.collider != null ? hit.point : (Vector3?)null;
         }
 
         static void ApplyPalette(Station st, string palette)

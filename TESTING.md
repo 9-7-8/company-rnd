@@ -7,6 +7,12 @@ date: 2026-11-27
 
 # Testing (Claude's draft)
 
+## Changed after the first 0.2 test (2026-11-27)
+- **Placing scrap:** hold researchable scrap, look at an idle bench and press **E**. **R** cycles which project it goes to; the prompt shows the current choice.
+- **Bench menu:** E on the bench without scrap opens it. It's terminal-styled now: **W/S** or the arrow keys to move, **E** or Enter to choose, **Tab** or Esc to close. The mouse works too, and the camera no longer moves while it's open.
+- **Robot:** now faces the right way (chest plate and feet forward, head turned round), stands about 2 m tall, and sits on the walkable ground outside the ship door, backed up to the wall.
+- **Table:** turned 90° so its open side faces the robot, and enlarged to 0.55 × 1.1 m.
+
 ## New in 0.2 (2026-11-27)
 - The **robot and bench models** replace the grey box and capsule. Loading them is new, so the first thing to check is that they appear and look right (not pink, not facing away, not floating).
 - The robot **sleeps** when it has no job, **waves** when you open its menu, works at the bench while researching, and **celebrates** when it finishes.
