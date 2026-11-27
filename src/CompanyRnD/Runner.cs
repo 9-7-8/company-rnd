@@ -24,6 +24,8 @@ namespace CompanyRnD
         static bool Pressed(Key k) => Keyboard.current != null && Keyboard.current[k].wasPressedThisFrame;
         static bool CanManage => Plugin.Config2.AnyoneCanUse.Value || Net.IsHost;
 
+        static string[] tips, shownTips; // top-right control tips while they apply
+
         void Update()
         {
             if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); }
@@ -35,16 +37,24 @@ namespace CompanyRnD
                 atBase = want;
                 if (!want) { CloseMenu(); Mover.Cancel(); Stations.Clear(); }
             }
-            prompt = null;
+            prompt = null; tips = null;
             var p = Local;
-            if (!atBase || p == null) return;
+            if (atBase && p != null) Decide(p);
+            ApplyTips(p);
+        }
+
+        /// <summary>Works out the crosshair prompt ("Verb : [KEY]") and the control tips, and handles the keys.</summary>
+        static void Decide(PlayerControllerB p)
+        {
+            string E = Keys.Label("Interact", "E");
             Stations.Sync();
 
             if (Mover.Robot >= 0)
             {
                 bool place = Pressed(Key.E) || (Mouse.current?.leftButton.wasPressedThisFrame ?? false);
                 Mover.Update(p, place, Pressed(Key.Tab) || p.isPlayerDead, Pressed(Key.R));
-                prompt = "Place station : [E]\nRotate : [R]\nCancel : [Tab]";
+                prompt = $"Place station : {E}";
+                tips = new[] { "Rotate : [R]", "Cancel : [Tab]" };
                 return;
             }
 
@@ -70,11 +80,16 @@ namespace CompanyRnD
                         prompt = "[Hands full]";
                     else
                     {
-                        prompt = $"Take back {pr.InputItem} : [E]\n(cancels research)";
+                        prompt = $"Take back : {E}";
+                        tips = new[] { "Taking it back cancels research" };
                         if (Pressed(Key.E)) Net.Send(new Request { Type = "cancel", Robot = lookRobot });
                     }
                 }
-                else prompt = $"{pr.InputItem}\n(locked in until research is done)";
+                else
+                {
+                    prompt = "Researching";
+                    tips = new[] { $"{pr.InputItem} is locked in", "Done on the deadline day" };
+                }
                 return;
             }
 
@@ -88,17 +103,35 @@ namespace CompanyRnD
                 if (Pressed(Key.R)) optionIndex = (optionIndex + 1) % options.Count;
                 optionIndex %= options.Count;
                 var o = options[optionIndex];
-                prompt = $"Research {o.label} : [E]" + (options.Count > 1 ? $"\nOther project ({optionIndex + 1}/{options.Count}) : [R]" : "");
+                prompt = $"Research : {E}";
+                tips = options.Count > 1
+                    ? new[] { $"Project: {o.label}", $"Next project ({optionIndex + 1}/{options.Count}) : [R]" }
+                    : new[] { $"Project: {o.label}" };
                 if (Pressed(Key.E))
                     Net.Send(new Request { Type = "start", Robot = lookRobot, GearId = o.g.Id, Track = o.track,
                         Item = held.itemProperties.itemName, Value = held.scrapValue, Slot = p.currentItemSlot });
                 return;
             }
 
-            prompt = held?.itemProperties != null && held.itemProperties.isScrap && robot.Current == null
-                ? $"Use {robot.Name}'s bench : [E]\n(this scrap can't be researched)"
-                : $"Use {robot.Name}'s bench : [E]";
+            prompt = $"Use bench : {E}";
+            tips = held?.itemProperties != null && held.itemProperties.isScrap && robot.Current == null
+                ? new[] { $"{robot.Name}", $"{held.itemProperties.itemName} can't be researched" }
+                : new[] { $"{robot.Name}" };
             if (Pressed(Key.E)) OpenMenu(p, lookRobot);
+        }
+
+        /// <summary>Shows our lines in the game's top-right control tips while they apply, then gives the
+        /// tips back to whatever the player is holding.</summary>
+        static void ApplyTips(PlayerControllerB p)
+        {
+            var hud = HUDManager.Instance;
+            if (hud == null) return;
+            bool same = tips == null ? shownTips == null : shownTips != null && tips.SequenceEqual(shownTips);
+            if (same) return;
+            if (tips != null) hud.ChangeControlTipMultiple(tips, false, null);
+            else if (p?.currentlyHeldObjectServer != null) p.currentlyHeldObjectServer.SetControlTipsForItem();
+            else hud.ClearControlTips();
+            shownTips = tips;
         }
 
         /// <summary>Every project this item could start, in a sensible order: unlocks first.</summary>
@@ -108,7 +141,7 @@ namespace CompanyRnD
             foreach (var g in Catalog.GearFedBy(itemName))
             {
                 var pr = Store.S.Progress(g.Id);
-                if (!pr.Unlocked) { list.Add((g, "unlock", $"unlock {g.Name}")); continue; }
+                if (!pr.Unlocked) { list.Add((g, "unlock", $"Unlock {g.Name}")); continue; }
                 if (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect)
                     list.Add((g, "effect", $"{g.Name} effect ({pr.EffectCopies + 1}/{Research.CopiesNeeded(pr.EffectLevel)} to level {pr.EffectLevel + 1})"));
                 if (pr.DurationLevel < 11)
