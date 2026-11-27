@@ -16,16 +16,22 @@ Isabel's review notes on the first draft are kept word for word in `notes/2026-1
 ## How research works
 - **No credit fee for research.** Giving up the scrap is the cost.
 - Unlocked gear is bought from the terminal store with ship credits, as before.
+ISABEL NOTE: as opportunity cost, you should also be able to have the Research Robot produce researched items for free (just takes time, and occupies that robot instead of it being able to research something)
 - **Research uses up its input.** That includes specimens, so there are no display tanks for them.
+ISABEL NOTE: There are display tanks for specimens, if you choose to display them INSTEAD of using them for research. Stuff like a giant cage for the bracken, or a tank for the flea, that sort of thing.
 - **One scrap item can feed several projects.** When you hand it to the bench, you pick which project it goes to, and it's used up by that one.
+ISABEL NOTE: Also, two different items of scrap can feed the same project. This will make integrating modded scrap easier, so that modded runs don't have 99% useless scrap.
 - **Vanilla scrap is a good input.** It makes sense for things like the remote or the air horn. New scrap is added where nothing in vanilla fits, or to give a moon something unique.
 - **Research time:** 1–3 in-game days. A first unlock takes longer than an improvement.
+ISABEL NOTE: It should follow the cadence of time the users return to the company planet, so once at the end of each quota. Research projects should be measured in how many quotas they take: MOST only take one, but some huge late-game ones may take 2 or 3 (this is easier and makes sense once you have multiple research robots). Because you can only start new research projects when you're physically at the company moon, there's no point in having them end earlier.
 - **Unlocks are crew-wide.**
 
 ## Robots (research slots)
 - You start with **one robot**, which runs **one research project** at a time. Its name is TBD.
+ISABEL NOTE: Let the user define the name of their robot or pick from a random pool of names. Alpha-numeric plus grammar symbols, limited to 36 characters.
 - **Broken robots** are new scrap: worn or palette-swapped versions of the bench robot, found on moons. You bring one home and **repair it as a research project**, and it then gives you **one more research slot**.
 - There will be a cap on the number of robots, maybe 4. To decide in playtesting.
+ISABEL NOTE: No cap on the number of robots. It's okay if this mod ends up unbalanced in VERY late game.
 
 ## Items: name, effect, duration
 Every piece of gear has a **name**, an **effect** and a **duration**.
@@ -38,10 +44,13 @@ Every piece of gear has a **name**, an **effect** and a **duration**.
 | One moon | Passive for the whole of one moon visit; it doesn't need activating. |
 | One quota | From when you turn it on until your next visit to the Company moon. |
 | Multi-quota | The top tier; lasts several quotas. |
+ISABEL NOTE: One moon and up can still apply to activated items, it just means the item has some kind of cooldown but can be activated as often as you like while off cooldown.
 
 **Improving an item.** The first research on an item unlocks it. **Each later research of a matching input** lets you choose one of two improvements:
 - **Effect +1**, such as brighter night vision or a quieter walk, up to level III.
+ISABEL NOTE: The maximum level depends per-effect. There's no universal cap, and some may have no cap at all. (Again, going back to the philosophy that it's okay for very-late game to be unbalanced.)
 - **Duration +1**, the next step on the ladder.
+ISABEL NOTE: Multi-quota can be improved as many times as you like, but we should make it take exponentially increasing amounts of scrap each time. So one scrap doesn't always move you up on the effect/duration ladder, sometimes you might need two or four or even more copies of the same scrap.
 
 This gives a lasting reason to hunt for the same scrap again.
 
@@ -81,6 +90,7 @@ These are timed effects, so they belong in this mod even though plain permanent 
 | **Stim Shot** | Full stamina and a short sprint boost. | One use → limited uses | Flask (v), Chemical jug (v) |
 | **Flare Pack** | A throwable light that also shows on the ship's radar map. | Limited uses | Old phone (v) |
 | **Specimen Jar** | Collects specimens; needed for every specimen project. | Reusable | Jar of pickles (v) |
+ISABEL NOTE: Redo the duration-- stuff like the trap jammer should be able to be multi-quota, it just has a cooldown. Maybe the cooldown is a third category which can also be improved with further research?
 
 ### Weapons
 | Gear | Effect | Inputs |
@@ -90,6 +100,7 @@ These are timed effects, so they belong in this mod even though plain permanent 
 | **Portable Mine** | Mines you can pick up, carry and place. Enemies set them off too: the mod adds this unless a mod that already does it is installed. | Landmine (v, picked up from a moon) |
 | **Company Shotgun** | A store-bought shotgun with a bigger tube. The store sells shells. | Nutcracker's shotgun (v) |
 | **Arc Rifle** | A ranged electric weapon that stuns, and kills small enemies. | Apparatus (v) |
+ISABEL NOTE: also add a grenade research project based off the mine.
 
 Weapons get effect improvements (damage, battery, ammo) rather than duration improvements.
 
@@ -117,7 +128,9 @@ Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect.
 - Vanilla scrap already spawns differently on each moon, so some inputs are naturally commoner on some moons.
 - Each new scrap item (teleporter core, jetpack thruster, broken robots) gets a **home moon** or two where it's commonest.
 - To do: build a moon-by-input table from the game's actual spawn tables once the project can read them.
+ISABEL NOTE: The spawn tables should also be readable in-game somewhere.
 
 ## Open points
 - **Possible overlap with Lategame Upgrades:** it has its own night-vision and fall-damage upgrades. Ours are timed consumables, so having both installed would work, but the two would stack.
+ISABEL NOTE: That's fine. It's inevitable that there will be some overlap, and that's okay.
 - The exact numbers, effect levels and prices are left for playtesting.
