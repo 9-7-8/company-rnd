@@ -44,6 +44,11 @@ namespace CompanyRnD
             ApplyTips(p);
         }
 
+        void LateUpdate()
+        {
+            if (atBase) Stations.LateTick();
+        }
+
         static float deskCheckAt; static bool deskSeen;
         static bool CompanyLoaded()
         {

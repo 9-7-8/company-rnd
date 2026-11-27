@@ -42,6 +42,8 @@ PALETTES = [  # name, body hex, accent hex, [metal hex, metallic 0-1]
     ("porcelain",      None,      None,      "#f2f0ea", 0.1),
     ("copper",         None,      None,      "#c8744a", 0.9),
     ("chrome",         None,      None,      "#dfe4ea", 1.0),
+    # special: near-black panels and dark metal, rainbow paint (hue sweeps across the texture)
+    ("rainbow",        "#121214", "RAINBOW", "#26262a", 0.7),
 ]
 
 def hex_rgb(h):
@@ -59,6 +61,14 @@ def rgb_to_hsv(rgb):
     h = np.where(m, (h / 6.0) % 1.0, 0) * 360
     s = np.where(mx > 1e-6, d / np.where(mx > 1e-6, mx, 1), 0)
     return h, s, mx
+
+def hsv_to_rgb(h, s, v):
+    """h: array 0..1; s, v: numbers. Returns h.shape + (3,)."""
+    i = np.floor(h * 6).astype(int) % 6
+    f = h * 6 - np.floor(h * 6)
+    p = np.full(h.shape, v * (1 - s)); q = v * (1 - s * f); t = v * (1 - s * (1 - f)); vv = np.full(h.shape, float(v))
+    r = np.choose(i, [vv, q, p, p, t, vv]); g = np.choose(i, [t, vv, vv, q, p, p]); b = np.choose(i, [p, p, t, vv, vv, q])
+    return np.stack([r, g, b], -1)
 
 def ramp(x, a, b):
     return np.clip((x - a) / (b - a), 0, 1)
@@ -86,7 +96,13 @@ def recolour(rgb, groups):
             continue
         sel = w > 0.5
         ref = np.median(L[sel]) if sel.any() else 0.5
-        tgt = hex_rgb(hx)
+        if hx == "RAINBOW":
+            hh, ww = rgb.shape[:2]
+            yy, xx = np.mgrid[0:hh, 0:ww]
+            hue = ((xx + yy) / float(ww + hh) * 2.0) % 1.0  # two full sweeps, diagonal
+            tgt = hsv_to_rgb(hue, 0.85, 1.0)
+        else:
+            tgt = hex_rgb(hx)
         # compress: the navy is very dark, so raw ratios blow scratches out to white on light paints
         rel = np.clip((L / max(ref, 1e-3)) ** 0.5, 0.6, 1.35)[..., None]
         # keep detail: relative brightness drives the new colour; lift dark targets a little
