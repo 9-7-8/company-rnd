@@ -1,4 +1,4 @@
-"""blender -b --factory-startup -P blender_prop.py -- <src obj/fbx/glb> <basecolor png> <normal png> <mask png> <out fbx> <preview png> <target tris> <height m>
+"""blender -b --factory-startup -P blender_prop.py -- <src obj/fbx/glb> <basecolor png> <normal png> <mask png> <out fbx> <preview png> <target tris> <height m> [width m]
 
 Generic static prop: import, decimate to a triangle budget, scale to height, feet on floor,
 pivot centred, export a Unity FBX, and render a preview with the given textures.
@@ -7,6 +7,7 @@ import bpy, sys, os, math, mathutils
 a = sys.argv[sys.argv.index("--") + 1:]
 src, base_png, nrm_png, mask_png, out_fbx, prev_png = a[:6]
 target, height = int(a[6]), float(a[7])
+width = float(a[8]) if len(a) > 8 else None  # squash X to this width (for narrow benches)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 ext = os.path.splitext(src)[1].lower()
@@ -33,7 +34,8 @@ print(f"TRIS {before} -> {tris(obj)}")
 pts = [obj.matrix_world @ mathutils.Vector(c) for c in obj.bound_box]
 size = [max(p[i] for p in pts) - min(p[i] for p in pts) for i in range(3)]
 f = height / size[2]
-obj.scale = (f, f, f); bpy.ops.object.transform_apply(scale=True)
+fx = (width / size[0]) if width else f
+obj.scale = (fx, f, f); bpy.ops.object.transform_apply(scale=True)
 pts = [obj.matrix_world @ mathutils.Vector(c) for c in obj.bound_box]
 obj.location -= mathutils.Vector(((min(p.x for p in pts) + max(p.x for p in pts)) / 2,
                                   (min(p.y for p in pts) + max(p.y for p in pts)) / 2, min(p.z for p in pts)))

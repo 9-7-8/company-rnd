@@ -49,6 +49,8 @@ There is **no Salvage catch-all** (R8). Scrap that nothing covers simply has no 
 ## Robots
 - You start with **one robot**. It does **one job at a time**: research **or** production.
 - Robots **stay at their benches** (B1) and can't be hurt or lost (B4).
+- **Bench layout (the user, 2026-11-27):** each robot stands at its own narrow bench, a 0.42 m wide cart, so many can stand side by side. While researching, **the input scrap rests on the bench** and the robot's hands touch it (the "Working" animation). The scrap is a look-only copy, because the real item is already used up.
+- **Benches are movable:** players can move and rotate a **robot and its bench together, as one unit**, anywhere on the Company moon, like decorations. The positions are saved. *My reading:* Company moon only, since benches only work there.
 - **Names:** each robot starts with a **random name**: three letters, a dash, three numbers, with at least one vowel and one consonant among the letters, and **Y counts as a consonant**. So `DOG-523` is fine and `FHG-523` isn't. Players can **rename** a robot to anything up to **36 characters**, using letters, numbers and punctuation.
 - **Broken robots** are new scrap: palette swaps of the bench robot. The colour is **looks only** (B2). **Repairing one takes one quota** (B3) and gives you another robot.
 - **No cap** on robots.

@@ -28,3 +28,5 @@ The paths given to Blender must be absolute. The generated textures and FBX are 
 - The animations are hand-keyed by script (`tools/blender_robot_anim.py`) and a bit janky. Known jank: Celebrate swings through a T-pose on the way up; Working's lean is small. Change the poses in the `ACTIONS` table and rerun.
 - 22 palettes: the 12 originals, 5 paint swaps (blueprint, strawberry, cherry, lime, violet: silver metal, new paint) and 5 metal swaps (gilded, gunmetal, porcelain, copper, chrome: orange paint, new metal).
 - The palette names are placeholders and show up as the broken robots' colours.
+
+**Facing and bench offset (2026-11-27):** in Blender the robot faces **+Y**, so in Unity it faces **−Z**. Rotate the model 180° inside the prefab. The bench sits **0.62 m in front** of the robot, and "Working" puts its hands on the bench's front edge. Run `TABLE_FBX=<Bench.fbx> blender ... blender_robot_anim.py` to preview the clips with the bench in shot.
