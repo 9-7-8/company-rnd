@@ -87,6 +87,9 @@ for p in files:
     if only and name != only:
         continue
     base.image = bpy.data.images.load(p)
+    own_mm = os.path.join(tex_dir, f"Robot_MaskMap_{name}.png")
+    mm.image = bpy.data.images.load(own_mm if os.path.exists(own_mm) else os.path.join(tex_dir, "Robot_MaskMap.png"))
+    mm.image.colorspace_settings.name = "Non-Color"
     sc.render.filepath = os.path.join(prev_dir, f"{name}.png")
     bpy.ops.render.render(write_still=True)
     print("RENDERED", name)

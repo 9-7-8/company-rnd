@@ -5,8 +5,10 @@ Usage: python tools/robot_palettes.py <extracted textures dir> <out dir> [--mask
 The robot's base colour has three kinds of paint:
   body   = dark navy panels
   accent = orange trim and plates
-  metal  = grey frame (left alone)
-Each palette gives a new colour for body and accent. Shading, scratches and wear
+  metal  = grey/silver frame and joints
+Each palette can give a new colour to any of the three (None = keep the original).
+A palette that recolours metal can also set how metallic it looks (e.g. gold), which
+gets its own mask map. Shading, scratches and wear
 are kept by scaling the new colour with each pixel's brightness relative to its group.
 """
 import os, sys, json
@@ -15,7 +17,7 @@ from PIL import Image
 
 SIZE = 1024  # Lethal Company is low-res; 1024 keeps the mod small
 
-PALETTES = [  # name, body hex, accent hex
+PALETTES = [  # name, body hex, accent hex, [metal hex, metallic 0-1]
     ("factory",        None,      None),       # the original
     ("company-yellow", "#2b2b2e", "#f2c200"),
     ("mint-condition", "#7fc8a9", "#f3ead3"),
@@ -28,6 +30,18 @@ PALETTES = [  # name, body hex, accent hex
     ("fire-engine",    "#b01e1e", "#e8e8e8"),
     ("lavender-haze",  "#9e8cc8", "#e0b040"),
     ("frog",           "#3f8f3a", "#f0d84a"),
+    # paint swaps: original navy panels and silver metal, new paint on the orange parts
+    ("blueprint",      None,      "#2f7fe0"),
+    ("strawberry",     None,      "#f27ab0"),
+    ("cherry",         None,      "#d0242a"),
+    ("lime",           None,      "#8fd13a"),
+    ("violet",         None,      "#8a4fe0"),
+    # metal swaps: original navy panels and orange paint, new metal
+    ("gilded",         None,      None,      "#e8b84a", 0.9),
+    ("gunmetal",       None,      None,      "#2a2a2e", 0.7),
+    ("porcelain",      None,      None,      "#f2f0ea", 0.1),
+    ("copper",         None,      None,      "#c8744a", 0.9),
+    ("chrome",         None,      None,      "#dfe4ea", 1.0),
 ]
 
 def hex_rgb(h):
@@ -57,15 +71,17 @@ def masks(rgb):
     h, s, v = rgb_to_hsv(rgb)
     accent = hue_near(h, 32, 18, 10) * ramp(s, 0.30, 0.45) * ramp(v, 0.25, 0.35)
     body = hue_near(h, 228, 30, 15) * ramp(s, 0.12, 0.25) * (1 - accent)
-    return body, accent
+    metal = np.clip(1 - body - accent, 0, 1)
+    return body, accent, metal
 
 def lum(rgb):
     return rgb @ np.array([0.2126, 0.7152, 0.0722])
 
-def recolour(rgb, body, accent, body_hex, accent_hex):
+def recolour(rgb, groups):
+    """groups: list of (weight mask, hex or None)."""
     out = rgb.copy()
     L = lum(rgb)
-    for w, hx in ((body, body_hex), (accent, accent_hex)):
+    for w, hx in groups:
         if hx is None:
             continue
         sel = w > 0.5
@@ -86,9 +102,9 @@ def main():
     os.makedirs(out, exist_ok=True)
     load = lambda n, m="RGB": np.asarray(Image.open(os.path.join(src, n)).convert(m).resize((SIZE, SIZE), Image.LANCZOS), float) / 255.0
     base = load("RobotMANUL_Base_color.png")
-    body, accent = masks(base)
+    body, accent, metal_w = masks(base)
     if "--masks" in sys.argv:
-        dbg = np.stack([accent, body, np.zeros_like(body)], -1)
+        dbg = np.stack([accent, body, metal_w], -1)
         save(dbg, os.path.join(out, "_mask-debug.png"))
 
     # shared maps
@@ -101,10 +117,19 @@ def main():
     save(mask, os.path.join(out, "Robot_MaskMap.png"), "RGBA")
 
     made = []
-    for name, b, a in PALETTES:
+    for name, b, a, *m in PALETTES:
+        mh, mv = (m + [None, None])[:2]
         p = os.path.join(out, f"Robot_BaseColor_{name}.png")
-        save(recolour(base, body, accent, b, a), p)
-        made.append({"name": name, "body": b, "accent": a, "file": os.path.basename(p)})
+        save(recolour(base, [(body, b), (accent, a), (metal_w, mh)]), p)
+        entry = {"name": name, "body": b, "accent": a, "metal": mh, "file": os.path.basename(p),
+                 "maskmap": "Robot_MaskMap.png"}
+        if mv is not None:  # this palette's metal gets its own metallic/smoothness
+            mm = mask.copy()
+            mm[..., 0] = metal * (1 - metal_w) + mv * metal_w
+            mm[..., 3] = mask[..., 3] * (1 - metal_w) + np.maximum(mask[..., 3], 0.55) * metal_w
+            entry["maskmap"] = f"Robot_MaskMap_{name}.png"
+            save(mm, os.path.join(out, entry["maskmap"]), "RGBA")
+        made.append(entry)
     with open(os.path.join(out, "palettes.json"), "w") as f:
         json.dump(made, f, indent=2)
     print("made", len(made), "base colours in", out)

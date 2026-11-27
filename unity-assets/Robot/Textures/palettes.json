@@ -3,72 +3,176 @@
     "name": "factory",
     "body": null,
     "accent": null,
-    "file": "Robot_BaseColor_factory.png"
+    "metal": null,
+    "file": "Robot_BaseColor_factory.png",
+    "maskmap": "Robot_MaskMap.png"
   },
   {
     "name": "company-yellow",
     "body": "#2b2b2e",
     "accent": "#f2c200",
-    "file": "Robot_BaseColor_company-yellow.png"
+    "metal": null,
+    "file": "Robot_BaseColor_company-yellow.png",
+    "maskmap": "Robot_MaskMap.png"
   },
   {
     "name": "mint-condition",
     "body": "#7fc8a9",
     "accent": "#f3ead3",
-    "file": "Robot_BaseColor_mint-condition.png"
+    "metal": null,
+    "file": "Robot_BaseColor_mint-condition.png",
+    "maskmap": "Robot_MaskMap.png"
   },
   {
     "name": "rust-bucket",
     "body": "#5a3a26",
     "accent": "#b5502a",
-    "file": "Robot_BaseColor_rust-bucket.png"
+    "metal": null,
+    "file": "Robot_BaseColor_rust-bucket.png",
+    "maskmap": "Robot_MaskMap.png"
   },
   {
     "name": "bubblegum",
     "body": "#f08cb6",
     "accent": "#fafafa",
-    "file": "Robot_BaseColor_bubblegum.png"
+    "metal": null,
+    "file": "Robot_BaseColor_bubblegum.png",
+    "maskmap": "Robot_MaskMap.png"
   },
   {
     "name": "ghost",
     "body": "#e6e8ea",
     "accent": "#9cc8e8",
-    "file": "Robot_BaseColor_ghost.png"
+    "metal": null,
+    "file": "Robot_BaseColor_ghost.png",
+    "maskmap": "Robot_MaskMap.png"
   },
   {
     "name": "midnight",
     "body": "#141418",
     "accent": "#9b4dff",
-    "file": "Robot_BaseColor_midnight.png"
+    "metal": null,
+    "file": "Robot_BaseColor_midnight.png",
+    "maskmap": "Robot_MaskMap.png"
   },
   {
     "name": "coral-reef",
     "body": "#1f7a7a",
     "accent": "#ff7f66",
-    "file": "Robot_BaseColor_coral-reef.png"
+    "metal": null,
+    "file": "Robot_BaseColor_coral-reef.png",
+    "maskmap": "Robot_MaskMap.png"
   },
   {
     "name": "forest-ranger",
     "body": "#4b5a2a",
     "accent": "#c8b07a",
-    "file": "Robot_BaseColor_forest-ranger.png"
+    "metal": null,
+    "file": "Robot_BaseColor_forest-ranger.png",
+    "maskmap": "Robot_MaskMap.png"
   },
   {
     "name": "fire-engine",
     "body": "#b01e1e",
     "accent": "#e8e8e8",
-    "file": "Robot_BaseColor_fire-engine.png"
+    "metal": null,
+    "file": "Robot_BaseColor_fire-engine.png",
+    "maskmap": "Robot_MaskMap.png"
   },
   {
     "name": "lavender-haze",
     "body": "#9e8cc8",
     "accent": "#e0b040",
-    "file": "Robot_BaseColor_lavender-haze.png"
+    "metal": null,
+    "file": "Robot_BaseColor_lavender-haze.png",
+    "maskmap": "Robot_MaskMap.png"
   },
   {
     "name": "frog",
     "body": "#3f8f3a",
     "accent": "#f0d84a",
-    "file": "Robot_BaseColor_frog.png"
+    "metal": null,
+    "file": "Robot_BaseColor_frog.png",
+    "maskmap": "Robot_MaskMap.png"
+  },
+  {
+    "name": "blueprint",
+    "body": null,
+    "accent": "#2f7fe0",
+    "metal": null,
+    "file": "Robot_BaseColor_blueprint.png",
+    "maskmap": "Robot_MaskMap.png"
+  },
+  {
+    "name": "strawberry",
+    "body": null,
+    "accent": "#f27ab0",
+    "metal": null,
+    "file": "Robot_BaseColor_strawberry.png",
+    "maskmap": "Robot_MaskMap.png"
+  },
+  {
+    "name": "cherry",
+    "body": null,
+    "accent": "#d0242a",
+    "metal": null,
+    "file": "Robot_BaseColor_cherry.png",
+    "maskmap": "Robot_MaskMap.png"
+  },
+  {
+    "name": "lime",
+    "body": null,
+    "accent": "#8fd13a",
+    "metal": null,
+    "file": "Robot_BaseColor_lime.png",
+    "maskmap": "Robot_MaskMap.png"
+  },
+  {
+    "name": "violet",
+    "body": null,
+    "accent": "#8a4fe0",
+    "metal": null,
+    "file": "Robot_BaseColor_violet.png",
+    "maskmap": "Robot_MaskMap.png"
+  },
+  {
+    "name": "gilded",
+    "body": null,
+    "accent": null,
+    "metal": "#e8b84a",
+    "file": "Robot_BaseColor_gilded.png",
+    "maskmap": "Robot_MaskMap_gilded.png"
+  },
+  {
+    "name": "gunmetal",
+    "body": null,
+    "accent": null,
+    "metal": "#2a2a2e",
+    "file": "Robot_BaseColor_gunmetal.png",
+    "maskmap": "Robot_MaskMap_gunmetal.png"
+  },
+  {
+    "name": "porcelain",
+    "body": null,
+    "accent": null,
+    "metal": "#f2f0ea",
+    "file": "Robot_BaseColor_porcelain.png",
+    "maskmap": "Robot_MaskMap_porcelain.png"
+  },
+  {
+    "name": "copper",
+    "body": null,
+    "accent": null,
+    "metal": "#c8744a",
+    "file": "Robot_BaseColor_copper.png",
+    "maskmap": "Robot_MaskMap_copper.png"
+  },
+  {
+    "name": "chrome",
+    "body": null,
+    "accent": null,
+    "metal": "#dfe4ea",
+    "file": "Robot_BaseColor_chrome.png",
+    "maskmap": "Robot_MaskMap_chrome.png"
   }
 ]
