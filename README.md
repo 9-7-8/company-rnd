@@ -39,6 +39,7 @@ Turn them on in the config: `[Debug] Commands = true`. Only the host can use the
 | `crd finish` | Finish all research in progress now |
 | `crd credits <n>` | Set ship credits |
 | `crd robot` | Add another robot in a random colour |
+| `crd lineup` | Add one robot in every colour, in a row |
 | `crd paint <colour> [station]` | Recolour a robot (`crd paint` alone lists the colours) |
 | `crd here [station]` | Move a station to where you're standing, facing where you look |
 | `crd where` | Distance to each station; details go in the log |

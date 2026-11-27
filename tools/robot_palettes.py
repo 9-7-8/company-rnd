@@ -45,6 +45,12 @@ PALETTES = [  # name, body hex, accent hex, [metal hex, metallic 0-1]
     # special: near-black panels and dark metal, rainbow paint (hue sweeps across the texture)
     # DARK:x darkens the original (keeps its shading and wear) instead of painting a flat colour
     ("rainbow",        "DARK:0.35", "RAINBOW", "DARK:0.45", 0.7),
+    # Isabel's palettes (new_robot_colors.txt, 2026-11-27); which colour goes where is my reading
+    ("red-white",       "#c0c2cd", "#b9161a", "#797073", 0.7),
+    ("blue-pink",       "#32396f", "#ca9cbc", "#9e6795", 0.6),
+    ("blue-pink-green", "#dab6da", "#3b9fe8", "#c6d286", 0.6),
+    ("green-grey",      "#3b3b3e", "#c6e32a", "#8b8d92", 0.8),
+    ("green-grey-blue", "#5a5e63", "#53b4b5", "#7d9e3a", 0.7),
 ]
 
 def hex_rgb(h):

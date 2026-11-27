@@ -83,6 +83,19 @@ namespace CompanyRnD
                     Say($"Station {idx2} is now {a[1]}.");
                     break;
                 }
+                case "lineup":
+                {
+                    // one new robot in every colour, lined up beside the others
+                    int added = 0;
+                    foreach (var colour in Stations.PaletteNames.ToList())
+                    {
+                        Store.S.Robots.Add(new Robot { Name = Names.Random(), Palette = colour });
+                        added++;
+                    }
+                    Store.Save(); Net.BroadcastState();
+                    Say($"Added {added} robots, one in each colour ({Store.S.Robots.Count} now).");
+                    break;
+                }
                 case "robot":
                     Store.S.Robots.Add(new Robot { Name = Names.Random(), Palette = Stations.PaletteNames.Skip(Random.Range(0, Mathf.Max(1, Stations.PaletteNames.Count()))).FirstOrDefault() ?? "factory" });
                     Store.Save(); Net.BroadcastState();
@@ -91,7 +104,7 @@ namespace CompanyRnD
                 default:
                     Say("crd test = test scrap into the ship + fly to the Company and land\n" +
                         "crd scrap | crd company | crd finish (finish all research now)\n" +
-                        "crd credits <n> | crd robot (add a robot) | crd where (find the robots) | crd here (move station 0 to you) | crd paint <colour>");
+                        "crd credits <n> | crd robot (add a robot) | crd where (find the robots) | crd here (move station 0 to you) | crd paint <colour> | crd lineup (one robot per colour)");
                     break;
             }
         }

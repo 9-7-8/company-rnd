@@ -182,5 +182,45 @@
     "metal": "DARK:0.45",
     "file": "Robot_BaseColor_rainbow.png",
     "maskmap": "Robot_MaskMap_rainbow.png"
+  },
+  {
+    "name": "red-white",
+    "body": "#c0c2cd",
+    "accent": "#b9161a",
+    "metal": "#797073",
+    "file": "Robot_BaseColor_red-white.png",
+    "maskmap": "Robot_MaskMap_red-white.png"
+  },
+  {
+    "name": "blue-pink",
+    "body": "#32396f",
+    "accent": "#ca9cbc",
+    "metal": "#9e6795",
+    "file": "Robot_BaseColor_blue-pink.png",
+    "maskmap": "Robot_MaskMap_blue-pink.png"
+  },
+  {
+    "name": "blue-pink-green",
+    "body": "#dab6da",
+    "accent": "#3b9fe8",
+    "metal": "#c6d286",
+    "file": "Robot_BaseColor_blue-pink-green.png",
+    "maskmap": "Robot_MaskMap_blue-pink-green.png"
+  },
+  {
+    "name": "green-grey",
+    "body": "#3b3b3e",
+    "accent": "#c6e32a",
+    "metal": "#8b8d92",
+    "file": "Robot_BaseColor_green-grey.png",
+    "maskmap": "Robot_MaskMap_green-grey.png"
+  },
+  {
+    "name": "green-grey-blue",
+    "body": "#5a5e63",
+    "accent": "#53b4b5",
+    "metal": "#7d9e3a",
+    "file": "Robot_BaseColor_green-grey-blue.png",
+    "maskmap": "Robot_MaskMap_green-grey-blue.png"
   }
 ]
