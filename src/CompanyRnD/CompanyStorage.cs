@@ -13,6 +13,7 @@ namespace CompanyRnD
     internal static class CompanyStorage
     {
         static bool restoredThisVisit;
+        static float arrivedAt = -1f;
         static float saveSnapshotGuard;
 
         /// <summary>Everything lying outside the ship at the Company right now.</summary>
@@ -56,12 +57,14 @@ namespace CompanyRnD
         /// <summary>Every frame (host): once landed at the Company, put back what was left here; open the drop ship.</summary>
         public static void Tick(bool atBase)
         {
-            if (!atBase) { restoredThisVisit = false; return; }
+            if (!atBase) { restoredThisVisit = false; arrivedAt = -1f; return; }
             if (!Net.IsHost) return;
             var sor = StartOfRound.Instance;
-            if (sor == null || !sor.shipHasLanded) return;
-            if (!restoredThisVisit) { restoredThisVisit = true; Restore(); }
-            OpenDropship();
+            if (sor == null) return;
+            // as soon as the Company map is loaded (everyone has loaded it before the ship comes down), so it's
+            // already there as you land; a short wait lets the map settle first
+            if (!restoredThisVisit) { if (arrivedAt < 0f) arrivedAt = Time.time; if (Time.time - arrivedAt > 1.5f) { restoredThisVisit = true; Restore(); } }
+            if (sor.shipHasLanded) OpenDropship();
         }
 
         static void Restore()
