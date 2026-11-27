@@ -153,12 +153,21 @@ def main():
     mask = np.stack([metal, ao, np.zeros_like(metal), 1 - rough], -1)
     save(mask, os.path.join(out, "Robot_MaskMap.png"), "RGBA")
 
+    # what the game needs to paint colours itself (2026-11-27): which pixels are panels/trim/metal,
+    # and each group's typical brightness (the same numbers recolour() uses)
+    save(np.stack([body, accent, metal_w], -1), os.path.join(out, "Robot_PaintMask.png"))
+    L = lum(base)
+    refs = {k: float(np.median(L[w > 0.5])) if (w > 0.5).any() else 0.5
+            for k, w in (("body", body), ("accent", accent), ("metal", metal_w))}
+    with open(os.path.join(out, "paint_refs.json"), "w") as f:
+        json.dump(refs, f, indent=2)
+
     made = []
     for name, b, a, *m in PALETTES:
         mh, mv = (m + [None, None])[:2]
         p = os.path.join(out, f"Robot_BaseColor_{name}.png")
         save(recolour(base, [(body, b), (accent, a), (metal_w, mh)]), p)
-        entry = {"name": name, "body": b, "accent": a, "metal": mh, "file": os.path.basename(p),
+        entry = {"name": name, "body": b, "accent": a, "metal": mh, "metallic": mv, "file": os.path.basename(p),
                  "maskmap": "Robot_MaskMap.png"}
         if mv is not None:  # this palette's metal gets its own metallic/smoothness
             mm = mask.copy()

@@ -12,7 +12,6 @@ namespace CompanyRnD
         public const float Spacing = 1.15f; // side by side: 0.66 m bench, ~1 m wide robot
         static AssetBundle bundle;
         static GameObject stationPrefab;
-        static readonly Dictionary<string, Material> palettes = new Dictionary<string, Material>();
         static Material fallbackMat;
 
         internal class Station
@@ -39,19 +38,14 @@ namespace CompanyRnD
             if (!File.Exists(path)) { Plugin.Log.LogWarning($"No asset bundle at {path}; using placeholder boxes."); return; }
             bundle = AssetBundle.LoadFromFile(path);
             stationPrefab = bundle?.LoadAsset<GameObject>("CompanyRnD_Station");
-            foreach (var m in bundle?.LoadAllAssets<Material>() ?? new Material[0])
-                if (m.name.StartsWith("Robot_")) palettes[m.name.Substring(6)] = m;
-            // the order the colours were made in (oldest first), so tools can show the newest first
-            var order = bundle?.LoadAsset<TextAsset>("PaletteOrder");
-            if (order != null) paletteOrder.AddRange(order.text.Split('\n').Select(x => x.Trim()).Where(x => x != "" && palettes.ContainsKey(x)));
-            Plugin.Log.LogInfo($"Asset bundle loaded: station={(stationPrefab != null)}, {palettes.Count} robot palettes");
+            PaintShop.Load(bundle);
+            Plugin.Log.LogInfo($"Asset bundle loaded: station={(stationPrefab != null)}, {PaintShop.All.Count} robot colours");
         }
 
-        public static IEnumerable<string> PaletteNames => palettes.Keys.OrderBy(k => k);
-        static readonly List<string> paletteOrder = new List<string>();
-        /// <summary>Newest colours first (falls back to alphabetical if the bundle has no order list).</summary>
-        public static IEnumerable<string> PalettesNewestFirst =>
-            paletteOrder.Count > 0 ? ((IEnumerable<string>)paletteOrder).Reverse().Concat(PaletteNames.Except(paletteOrder)) : PaletteNames;
+        /// <summary>All colour names, alphabetical.</summary>
+        public static IEnumerable<string> PaletteNames => PaintShop.All.Select(p => p.name).OrderBy(k => k);
+        /// <summary>Newest colours first (the list is stored oldest first).</summary>
+        public static IEnumerable<string> PalettesNewestFirst => PaintShop.All.Select(p => p.name).Reverse();
 
         public static Vector3? ScrapSpot(int robot) =>
             robot >= 0 && robot < All.Count && All[robot].ScrapSpot != null ? All[robot].ScrapSpot.position : (Vector3?)null;
@@ -308,7 +302,8 @@ namespace CompanyRnD
         static void ApplyPalette(Station st, string palette)
         {
             st.Palette = palette;
-            if (!palettes.TryGetValue(palette ?? "factory", out var m) && !palettes.TryGetValue("factory", out m)) return;
+            var m = PaintShop.Get(palette);
+            if (m == null) return;
             foreach (var r in st.Root.transform.Find("Robot")?.GetComponentsInChildren<SkinnedMeshRenderer>() ?? new SkinnedMeshRenderer[0])
                 r.sharedMaterial = m;
         }

@@ -4,6 +4,7 @@
     "body": null,
     "accent": null,
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_factory.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -12,6 +13,7 @@
     "body": "#2b2b2e",
     "accent": "#f2c200",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_company-yellow.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -20,6 +22,7 @@
     "body": "#7fc8a9",
     "accent": "#f3ead3",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_mint-condition.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -28,6 +31,7 @@
     "body": "#5a3a26",
     "accent": "#b5502a",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_rust-bucket.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -36,6 +40,7 @@
     "body": "#f08cb6",
     "accent": "#fafafa",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_bubblegum.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -44,6 +49,7 @@
     "body": "#e6e8ea",
     "accent": "#9cc8e8",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_ghost.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -52,6 +58,7 @@
     "body": "#141418",
     "accent": "#9b4dff",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_midnight.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -60,6 +67,7 @@
     "body": "#1f7a7a",
     "accent": "#ff7f66",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_coral-reef.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -68,6 +76,7 @@
     "body": "#4b5a2a",
     "accent": "#c8b07a",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_forest-ranger.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -76,6 +85,7 @@
     "body": "#b01e1e",
     "accent": "#e8e8e8",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_fire-engine.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -84,6 +94,7 @@
     "body": "#9e8cc8",
     "accent": "#e0b040",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_lavender-haze.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -92,6 +103,7 @@
     "body": "#3f8f3a",
     "accent": "#f0d84a",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_frog.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -100,6 +112,7 @@
     "body": null,
     "accent": "#2f7fe0",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_blueprint.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -108,6 +121,7 @@
     "body": null,
     "accent": "#f27ab0",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_strawberry.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -116,6 +130,7 @@
     "body": null,
     "accent": "#d0242a",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_cherry.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -124,6 +139,7 @@
     "body": null,
     "accent": "#8fd13a",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_lime.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -132,6 +148,7 @@
     "body": null,
     "accent": "#8a4fe0",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_violet.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -140,6 +157,7 @@
     "body": null,
     "accent": null,
     "metal": "#e8b84a",
+    "metallic": 0.9,
     "file": "Robot_BaseColor_gilded.png",
     "maskmap": "Robot_MaskMap_gilded.png"
   },
@@ -148,6 +166,7 @@
     "body": null,
     "accent": null,
     "metal": "#2a2a2e",
+    "metallic": 0.7,
     "file": "Robot_BaseColor_gunmetal.png",
     "maskmap": "Robot_MaskMap_gunmetal.png"
   },
@@ -156,6 +175,7 @@
     "body": null,
     "accent": null,
     "metal": "#f2f0ea",
+    "metallic": 0.1,
     "file": "Robot_BaseColor_porcelain.png",
     "maskmap": "Robot_MaskMap_porcelain.png"
   },
@@ -164,6 +184,7 @@
     "body": null,
     "accent": null,
     "metal": "#c8744a",
+    "metallic": 0.9,
     "file": "Robot_BaseColor_copper.png",
     "maskmap": "Robot_MaskMap_copper.png"
   },
@@ -172,6 +193,7 @@
     "body": null,
     "accent": null,
     "metal": "#dfe4ea",
+    "metallic": 1.0,
     "file": "Robot_BaseColor_chrome.png",
     "maskmap": "Robot_MaskMap_chrome.png"
   },
@@ -180,6 +202,7 @@
     "body": "DARK:0.35",
     "accent": "RAINBOW",
     "metal": "DARK:0.45",
+    "metallic": 0.7,
     "file": "Robot_BaseColor_rainbow.png",
     "maskmap": "Robot_MaskMap_rainbow.png"
   },
@@ -188,6 +211,7 @@
     "body": "#c0c2cd",
     "accent": "#b9161a",
     "metal": "#797073",
+    "metallic": 0.7,
     "file": "Robot_BaseColor_red-white.png",
     "maskmap": "Robot_MaskMap_red-white.png"
   },
@@ -196,6 +220,7 @@
     "body": "#32396f",
     "accent": "#ca9cbc",
     "metal": "#9e6795",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_blue-pink.png",
     "maskmap": "Robot_MaskMap_blue-pink.png"
   },
@@ -204,6 +229,7 @@
     "body": "#dab6da",
     "accent": "#3b9fe8",
     "metal": "#c6d286",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_blue-pink-green.png",
     "maskmap": "Robot_MaskMap_blue-pink-green.png"
   },
@@ -212,6 +238,7 @@
     "body": "#3b3b3e",
     "accent": "#c6e32a",
     "metal": "#8b8d92",
+    "metallic": 0.8,
     "file": "Robot_BaseColor_green-grey.png",
     "maskmap": "Robot_MaskMap_green-grey.png"
   },
@@ -220,6 +247,7 @@
     "body": "#5a5e63",
     "accent": "#53b4b5",
     "metal": "#7d9e3a",
+    "metallic": 0.7,
     "file": "Robot_BaseColor_green-grey-blue.png",
     "maskmap": "Robot_MaskMap_green-grey-blue.png"
   },
@@ -228,6 +256,7 @@
     "body": "#a6d046",
     "accent": "#2fc8b5",
     "metal": "#c7f3e3",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_blue-green-1.png",
     "maskmap": "Robot_MaskMap_blue-green-1.png"
   },
@@ -236,6 +265,7 @@
     "body": "#6c8012",
     "accent": "#ccd73e",
     "metal": "#fefded",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_green-purple-white.png",
     "maskmap": "Robot_MaskMap_green-purple-white.png"
   },
@@ -244,6 +274,7 @@
     "body": "#91caf8",
     "accent": "#f26abc",
     "metal": "#ededf5",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_blue-pink-white-1.png",
     "maskmap": "Robot_MaskMap_blue-pink-white-1.png"
   },
@@ -252,6 +283,7 @@
     "body": "#cbd43c",
     "accent": "#ee55a5",
     "metal": "#fefefd",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_pink-green-blue.png",
     "maskmap": "Robot_MaskMap_pink-green-blue.png"
   },
@@ -260,6 +292,7 @@
     "body": "#991e5a",
     "accent": "#db1374",
     "metal": "#efc0da",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_fruit.png",
     "maskmap": "Robot_MaskMap_fruit.png"
   },
@@ -268,6 +301,7 @@
     "body": "#000180",
     "accent": "#006ee9",
     "metal": "#d0ffa3",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_2026.png",
     "maskmap": "Robot_MaskMap_2026.png"
   },
@@ -276,6 +310,7 @@
     "body": "#fd5ebb",
     "accent": "#1c61c6",
     "metal": "#ffdef9",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_petal-bubblegum-tech.png",
     "maskmap": "Robot_MaskMap_petal-bubblegum-tech.png"
   },
@@ -284,6 +319,7 @@
     "body": "#a051a8",
     "accent": "#f9d877",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_shimery-orchid.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -292,6 +328,7 @@
     "body": "#dbe586",
     "accent": "#db1374",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_fuchsia-lime.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -300,6 +337,7 @@
     "body": "#8f3985",
     "accent": "#07beb8",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_teal-cotton-candy.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -308,6 +346,7 @@
     "body": "#d0f0c0",
     "accent": "#9955bb",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_deep-lilac-tea-green.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -316,6 +355,7 @@
     "body": "#a4b5ff",
     "accent": "#ffeb97",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_lavanda-amarillo.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -324,6 +364,7 @@
     "body": "#b3e5fc",
     "accent": "#c1121f",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_icy-blue-berry-red.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -332,6 +373,7 @@
     "body": "#a7cc68",
     "accent": "#ef7f99",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_pink-petals-soothing-green.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -340,6 +382,7 @@
     "body": "#f4f197",
     "accent": "#363995",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_cobalt-citron.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -348,6 +391,7 @@
     "body": "#3da9d8",
     "accent": "#f1ff0a",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_ball-blue-neon-yellow.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -356,6 +400,7 @@
     "body": "#0035ad",
     "accent": "#f4e11b",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_bright-yellow-royal-blue.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -364,6 +409,7 @@
     "body": "#f5f5dc",
     "accent": "#008080",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_teal-beige.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -372,6 +418,7 @@
     "body": "#a4e1ff",
     "accent": "#ff9460",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_baby-blue-sunset-orange.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -380,6 +427,7 @@
     "body": "#002a32",
     "accent": "#ed254e",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_red-crayola-gunmetal.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -388,6 +436,7 @@
     "body": "#25291c",
     "accent": "#8c0007",
     "metal": "#e6e1de",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_darkred-blackolive-platinum.png",
     "maskmap": "Robot_MaskMap_darkred-blackolive-platinum.png"
   },
@@ -396,6 +445,7 @@
     "body": "#35142d",
     "accent": "#9eff1f",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_acidgreen-darkpurple.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -404,6 +454,7 @@
     "body": "#494949",
     "accent": "#e9165d",
     "metal": "#363636",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_greys-pink.png",
     "maskmap": "Robot_MaskMap_greys-pink.png"
   },
@@ -412,6 +463,7 @@
     "body": "#630000",
     "accent": "#810100",
     "metal": "#edebdd",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_cotton-cherry-maroon-noir.png",
     "maskmap": "Robot_MaskMap_cotton-cherry-maroon-noir.png"
   },
@@ -420,6 +472,7 @@
     "body": "#c3f84a",
     "accent": "#136cfc",
     "metal": "#e8f4fc",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_blue-green-lightblue-darkblue.png",
     "maskmap": "Robot_MaskMap_blue-green-lightblue-darkblue.png"
   },
@@ -428,6 +481,7 @@
     "body": "#1a1a1a",
     "accent": "#39ff14",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_neon-venom-graphite.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -436,6 +490,7 @@
     "body": "#7e3bed",
     "accent": "#c6ff34",
     "metal": "#000000",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_black-violet-white-lime.png",
     "maskmap": "Robot_MaskMap_black-violet-white-lime.png"
   },
@@ -444,6 +499,7 @@
     "body": "#ffd1d5",
     "accent": "#faffc7",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_lemon-bloom.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -452,6 +508,7 @@
     "body": "#a6ea3b",
     "accent": "#0088e8",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_alien-gross-frutiger-blue.png",
     "maskmap": "Robot_MaskMap.png"
   },
@@ -460,6 +517,7 @@
     "body": "#0805f1",
     "accent": "#eef105",
     "metal": "#f8f8ff",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_ghost-white-aureolin.png",
     "maskmap": "Robot_MaskMap_ghost-white-aureolin.png"
   },
@@ -468,6 +526,7 @@
     "body": "#261a66",
     "accent": "#ef5f18",
     "metal": "#ffffff",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_white-orange-scarlet.png",
     "maskmap": "Robot_MaskMap_white-orange-scarlet.png"
   },
@@ -476,6 +535,7 @@
     "body": "#c4ff41",
     "accent": "#ff4f2a",
     "metal": "#ffffff",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_orangered-lime-black.png",
     "maskmap": "Robot_MaskMap_orangered-lime-black.png"
   },
@@ -484,6 +544,7 @@
     "body": "#347048",
     "accent": "#b9cf32",
     "metal": "#ebe1d8",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_court-green-purple.png",
     "maskmap": "Robot_MaskMap_court-green-purple.png"
   },
@@ -492,6 +553,7 @@
     "body": "#146466",
     "accent": "#c92f1c",
     "metal": "#e2e2c4",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_teal-red-cream.png",
     "maskmap": "Robot_MaskMap_teal-red-cream.png"
   },
@@ -500,6 +562,7 @@
     "body": "#99b1d4",
     "accent": "#6b1c2d",
     "metal": "#6b7052",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_pantone-spinach-placid-merlot.png",
     "maskmap": "Robot_MaskMap_pantone-spinach-placid-merlot.png"
   },
@@ -508,6 +571,7 @@
     "body": "#b1c5de",
     "accent": "#6d1012",
     "metal": "#eedbc8",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_pantone-whispy-blood-butter.png",
     "maskmap": "Robot_MaskMap_pantone-whispy-blood-butter.png"
   },
@@ -516,6 +580,7 @@
     "body": "#6a6f54",
     "accent": "#c0848a",
     "metal": "#d7d7c7",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_fig-green-apricot.png",
     "maskmap": "Robot_MaskMap_fig-green-apricot.png"
   },
@@ -524,6 +589,7 @@
     "body": "#2a2a35",
     "accent": "#b98391",
     "metal": "#e2e2da",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_night-sky-foxglove.png",
     "maskmap": "Robot_MaskMap_night-sky-foxglove.png"
   },
@@ -532,6 +598,7 @@
     "body": "#3a230a",
     "accent": "#a4530c",
     "metal": "#8da28c",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_muted-monarch.png",
     "maskmap": "Robot_MaskMap_muted-monarch.png"
   },
@@ -540,6 +607,7 @@
     "body": "#505e57",
     "accent": "#e4557e",
     "metal": "#828e84",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_roycroft-siberian-coco.png",
     "maskmap": "Robot_MaskMap_roycroft-siberian-coco.png"
   },
@@ -548,6 +616,7 @@
     "body": "#d5e491",
     "accent": "#a2051d",
     "metal": "#e2c6cb",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_rosa-granny-crimson.png",
     "maskmap": "Robot_MaskMap_rosa-granny-crimson.png"
   },
@@ -556,6 +625,7 @@
     "body": "#d75c78",
     "accent": "#f2d574",
     "metal": "#a29f4e",
+    "metallic": 0.6,
     "file": "Robot_BaseColor_snake-scales.png",
     "maskmap": "Robot_MaskMap_snake-scales.png"
   },
@@ -564,6 +634,7 @@
     "body": "#b3d4cd",
     "accent": "#f7df87",
     "metal": null,
+    "metallic": null,
     "file": "Robot_BaseColor_pantone-aquatic-sunshine.png",
     "maskmap": "Robot_MaskMap.png"
   }

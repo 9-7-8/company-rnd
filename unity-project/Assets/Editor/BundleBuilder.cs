@@ -41,8 +41,12 @@ public static class BundleBuilder
             var ti = (TextureImporter)AssetImporter.GetAtPath(path);
             bool normal = path.Contains("_Normal"), linear = normal || path.Contains("_MaskMap");
             ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
-            ti.sRGBTexture = !linear;
+            ti.sRGBTexture = !linear && !path.Contains("_PaintMask");
             ti.maxTextureSize = 1024;
+            // the mod paints robot colours in game from these, so it must be able to read their pixels exactly
+            bool paintSource = path.EndsWith("Robot_BaseColor_factory.png") || path.Contains("Robot_PaintMask") || path.EndsWith("Robot_MaskMap.png");
+            ti.isReadable = paintSource;
+            if (paintSource) { ti.textureCompression = TextureImporterCompression.Uncompressed; ti.mipmapEnabled = false; }
             ti.SaveAndReimport();
         }
 
@@ -98,16 +102,17 @@ public static class BundleBuilder
 
         var tex = Root + "/Robot/Textures/";
         var pals = JsonUtility.FromJson<PaletteList>("{\"items\":" + File.ReadAllText(tex + "palettes.json") + "}").items;
-        Material factory = null;
-        foreach (var p in pals)
+        // one robot material; the mod paints every other colour in game from the factory colours,
+        // the paint-area map and the colour list (2026-11-27: keeps the mod small however many colours there are)
+        var factory = MakeMat("Robot_factory", tex + "Robot_BaseColor_factory.png", tex + "Robot_Normal.png", tex + "Robot_MaskMap.png", tex + "Robot_Emission.png");
+        foreach (var f in new[] { "palettes.json", "paint_refs.json" })
         {
-            var m = MakeMat("Robot_" + p.name, tex + p.file, tex + "Robot_Normal.png", tex + p.maskmap, tex + "Robot_Emission.png");
-            if (p.name == "factory") factory = m;
+            File.Copy(tex + f, Gen + "/" + Path.GetFileNameWithoutExtension(f) + ".txt", true);
+            AssetDatabase.ImportAsset(Gen + "/" + Path.GetFileNameWithoutExtension(f) + ".txt");
         }
-        report.Add($"robot materials: {pals.Length}");
-        // colour order (oldest first) for the mod, e.g. so 'crd lineup' can put the newest first
-        File.WriteAllText(Gen + "/PaletteOrder.txt", string.Join("\n", pals.Select(p => p.name)));
-        AssetDatabase.ImportAsset(Gen + "/PaletteOrder.txt");
+        foreach (var f in new[] { "Robot_BaseColor_factory.png", "Robot_PaintMask.png", "Robot_MaskMap.png" })
+            AssetImporter.GetAtPath(tex + f).SetAssetBundleNameAndVariant(BundleName, "");
+        report.Add($"colours in list: {pals.Length} (painted in game)");
         var benchMat = MakeMat("Bench", Root + "/Bench/Textures/Bench_BaseColor.png", Root + "/Bench/Textures/Bench_Normal.png", Root + "/Bench/Textures/Bench_MaskMap.png");
 
         // ---- animator ----
