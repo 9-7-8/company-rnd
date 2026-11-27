@@ -45,7 +45,7 @@ Every piece of gear has a **name**, an **effect** and a **duration**.
 
 This gives a lasting reason to hunt for the same scrap again.
 
-*My reading, to confirm:* each duration you unlock becomes **its own store item at its own price**, and the old one stays on sale. You might then have Fog Vision (one moon) for 20 and Fog Vision (one quota) for 90. An effect improvement applies to every duration version of that item.
+**Decided (Isabel, 2026-11-27):** a longer duration **replaces** the old version in the store, so only the best duration you've unlocked is sold.
 
 Not every item fits every duration. Each item below lists the range it can reach.
 
@@ -94,7 +94,7 @@ These are timed effects, so they belong in this mod even though plain permanent 
 Weapons get effect improvements (damage, battery, ammo) rather than duration improvements.
 
 ### Specimens (all need the Specimen Jar)
-- **Alive or dead both count** for most creatures. For a few, like the snare flea and the Bracken, a live catch is harder than a dead one, so a live specimen gives a better result. *My reading:* it unlocks the item or improves it by 2 instead of 1.
+- **Alive or dead both count, with the same value** (decided by Isabel, 2026-11-27). For a few creatures, like the snare flea and the Bracken, a live catch is harder; it's simply a different way to get the specimen.
 - **Compatibility:** with mods that make every enemy killable, any enemy that dies can leave a body you can collect.
 
 | Specimen | Unlocks |
