@@ -37,7 +37,8 @@ namespace CompanyRnD
             var cm = NM?.CustomMessagingManager;
             if (cm == null) return;
             foreach (var n in new[] { MState, MReq, MReply }) cm.UnregisterNamedMessageHandler(n);
-            cm.RegisterNamedMessageHandler(MState, (id, r) => { r.ReadValueSafe(out string s); Store.FromJson(s); });
+            // the host owns the state: never overwrite it with a (possibly older) copy of its own broadcast
+            cm.RegisterNamedMessageHandler(MState, (id, r) => { if (IsHost) return; r.ReadValueSafe(out string s); Store.FromJson(s); });
             cm.RegisterNamedMessageHandler(MReply, (id, r) => { r.ReadValueSafe(out string s); Runner.OnReply(JsonConvert.DeserializeObject<Reply>(s)); });
             cm.RegisterNamedMessageHandler(MReq, (id, r) =>
             {
