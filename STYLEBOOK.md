@@ -2,7 +2,7 @@
 
 How Lethal Company's interface looks and behaves, and how to make new Company R&D interface pieces that fit in.
 
-> Exact colours and sizes still need checking against the game's own files. Values marked ≈ are approximations from research and in-game testing (2026-11-27). When you confirm a real value, replace the ≈ here.
+> **Checked in game by Isabel on 2026-11-27:** the bench menu, crosshair prompts and control tips built to this guide look right next to vanilla. Values marked ≈ are still approximations, not read from the game's files; when you confirm a real value, replace the ≈ here.
 
 ## The look in one line
 A retro industrial terminal: near-black panels, one glowing orange tint, a monospaced terminal font in capitals, square edges, and keyboard-first controls.
