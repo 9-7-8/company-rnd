@@ -12,7 +12,7 @@ Requires **BepInExPack** and **LethalLib**. Everyone in the lobby needs the mod.
 - **Starting research:** hold a piece of scrap, look at an idle bench and press **E**. If the scrap can go to more than one project, **R** picks which. The scrap sits on the bench while the robot works on it.
 - **Timing:** research finishes on the next **100% buying day**, the quota deadline.
 - **The scrap is the cost.** There's no credit fee: you give up the scrap instead of selling it. Changed your mind? Take it back off the bench (**E**) before you leave that day.
-- **Gear is made by the robots, for free.** At a bench (**E** with empty hands), set a robot to **Make** gear you've unlocked. By the deadline day there's one per player, ready to **Take** at any bench, and the robot keeps making more each quota until you stop it.
+- **Getting gear, two ways.** At a bench (**E** with empty hands), either **Buy** one with ship credits straight away, or have a robot **make** it for free: by the deadline day there's one per player, ready to **Take** at any bench, and the robot keeps making more each quota until you stop it.
 - **Improving gear:** researching the same thing again improves its **effect** or its **duration** (one moon → one quota → several quotas → permanent). Each step needs more copies of the scrap: 1, 2, 4, 8…
 - **Moving stations:** look at a station empty-handed and press **B** (like moving ship furniture). **R** rotates and **B** or a click places it. Stations snap into an even row beside each other.
 - **Robots have personality:** idle robots watch the nearest player, expectantly. Working robots look up if you come close, then go back to their scrap. They celebrate when a project's done.
@@ -50,7 +50,7 @@ Type **`RND`** on the ship terminal (it's listed under `HELP`). The terminal pag
 |---|---|
 | `RND` | The list of Company R&D pages |
 | `RND STATUS` | Your robots, what each is researching or making, and gear ready to take |
-| `RND UNLOCKED` | Gear you've researched, with its level and duration |
+| `RND UNLOCKED` | Gear you've researched, with its level, duration, price and how many are ready |
 | `RND ITEMS` | Which scrap researches into what (only scrap you've used at a bench, unless `Spoilers = true`) |
 
 ## Debug commands (for testing)
@@ -122,7 +122,7 @@ The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`,
 `BepInEx/config/user.companyrnd.cfg` has these settings:
 - **Getting fired:** what survives (gear, scrap and items left at the Company, research unlocks, furniture) and what happens to research in progress
 - **Multiplayer:** whether anyone or only the host can manage research
-- **Balance:** the cost curve for improvements
+- **Balance:** the cost curve for improvements, and a gear price multiplier
 - **Interface:** spoilers
 - **Modded scrap:** extra tags
 - **Debug:** the `crd` chat commands

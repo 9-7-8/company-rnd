@@ -249,7 +249,8 @@ namespace CompanyRnD
             }
             Line("");
             // gear is made by the robots, for free (the user, 2026-11-27): take what's ready, or have this robot make more
-            Line("Gear  (made by the robots, free)");
+            var term = Object.FindObjectOfType<Terminal>();
+            Line("Gear  (take one a robot made, or buy one now)");
             bool any = false;
             foreach (var g in Catalog.Gear)
             {
@@ -261,20 +262,29 @@ namespace CompanyRnD
                 S.Stock.TryGetValue(g.Id, out var ready);
                 int mine = Effects.LevelOf(p, g.Id);
                 string about = $"{g.DescribeLevel(pr.EffectLevel)}, {Research.DurationName(pr.DurationLevel)}";
+                Line($"{g.Name}  // {about}" + (mine > 0 ? "  [you have it]" : ""));
                 rows.Add(new TerminalMenu.Row
                 {
-                    Text = $"Take {g.Name}  ({ready} ready)  // {about}" + (mine > 0 ? "  [you have it]" : ""),
+                    Text = $"  Take one  ({ready} ready, free)",
                     Enabled = ready > 0,
                     OnChoose = () => Net.Send(new Request { Type = "take", GearId = gear.Id, Player = Effects.PlayerKey(p) }),
+                });
+                int price = Research.Price(g, pr);
+                rows.Add(new TerminalMenu.Row
+                {
+                    Text = $"  Buy one  ${price}",
+                    Enabled = term != null && term.groupCredits >= price,
+                    OnChoose = () => Net.Send(new Request { Type = "buy", GearId = gear.Id, Player = Effects.PlayerKey(p) }),
                 });
                 if (CanManage && !robot.Busy)
                     rows.Add(new TerminalMenu.Row
                     {
-                        Text = $"  Make {g.Name}  ({Research.Yield()} per run, ready on the deadline day)",
+                        Text = $"  Have {robot.Name} make it  ({Research.Yield()} per run, free, ready on the deadline day)",
                         OnChoose = () => Net.Send(new Request { Type = "make", Robot = i, GearId = gear.Id }),
                     });
             }
             if (!any) Line("  Nothing unlocked yet.");
+            else if (term != null) Line($"  Credits: ${term.groupCredits}");
 
             if (Plugin.Config2.Spoilers.Value)
             {
