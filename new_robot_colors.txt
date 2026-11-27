@@ -6,3 +6,36 @@ Red-white
   --colour-4: #b9161a;
   --colour-5: #3c261e;
 }
+blue-pink
+:root {
+  --colour-1: #9e6795;
+  --colour-2: #32396f;
+  --colour-3: #ca9cbc;
+  --colour-4: #7f6858;
+}
+blue-pink-green
+:root {
+  --colour-1: #dab6da;
+  --colour-2: #3b9fe8;
+  --colour-3: #e8dee9;
+  --colour-4: #cc8cc7;
+  --colour-5: #c6d286;
+}
+green grey
+:root {
+  --colour-1: #e6e9ef;
+  --colour-2: #3b3b3e;
+  --colour-3: #c6e32a;
+  --colour-4: #1a1a1d;
+  --colour-5: #8b8d92;
+  --colour-6: #65686d;
+}
+green grey blue
+:root {
+  --colour-1: #5a5e63;
+  --colour-2: #53b4b5;
+  --colour-3: #353a3e;
+  --colour-4: #4d581a;
+  --colour-5: #ececed;
+  --colour-6: #7d9e3a;
+}
