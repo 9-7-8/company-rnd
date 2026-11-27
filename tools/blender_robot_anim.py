@@ -58,6 +58,12 @@ def fingers(side, curl):
     return {f"f{c}{i}_{side}": [("Y" if c != "a" else "X", curl * (1 if side == "l" else -1))]
             for c in "bcde" for i in (2, 3)}
 
+def lean(deg):
+    """Bend at the waist. Robot faces +Y; negative = forward."""
+    return {"Torso1": [("X", deg)], "Torso2": [("X", -deg)]}
+
+# Facing: the robot faces +Y in Blender (the bench goes at +Y). +X on arms swings them forward;
+# negative X on Head nods it forward/down.
 # ---------- base stance: arms down by the sides, slight elbow bend ----------
 REST_ARMS = mirror({"arm2_l": [("Y", 72), ("Z", -8)], "arm3_l": [("Z", -15)]})
 
@@ -90,6 +96,9 @@ if TEST:
         "t1-arms-down": REST_ARMS,
         "t2-head-turn": merge(REST_ARMS, {"Head": [("Z", 30)], "Torso1": [("X", 10)]}),
         "t3-elbow-forward": merge(REST_ARMS, mirror({"arm3_l": [("X", 60)]})),
+        "t4-work": merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), lean(-15), {"Head": [("X", -20)]}),
+        "t5-work-low": merge(REST_ARMS, mirror({"arm2_l": [("X", 40)], "arm3_l": [("X", 70)]}), lean(-20), {"Head": [("X", -25)]}),
+        "t6-sleep": merge(REST_ARMS, lean(-18), {"Head": [("X", -30)], "_lift": -0.03}),
     }
     os.makedirs(prev_dir, exist_ok=True)
 
@@ -98,15 +107,15 @@ ACTIONS = {
     "Idle": [
         (0,  merge(REST_ARMS, {"Head": [("Z", 0)], "_lift": 0.0})),
         (30, merge(REST_ARMS, {"Head": [("Z", 18)], "Torso1": [("Y", 2)], "_lift": -0.01})),
-        (60, merge(REST_ARMS, {"Head": [("Z", 0), ("X", -6)], "_lift": 0.0})),
+        (60, merge(REST_ARMS, {"Head": [("Z", 0), ("X", 6)], "_lift": 0.0})),
         (90, merge(REST_ARMS, {"Head": [("Z", -20)], "Torso1": [("Y", -2)], "_lift": -0.01})),
     ],
     # Working: leans in, both forearms forward, hands bob alternately like tinkering/typing
     "Working": [
-        (0,  merge(REST_ARMS, mirror({"arm2_l": [("X", 35)], "arm3_l": [("X", 55)]}), {"Torso1": [("X", 12)], "Head": [("X", 15)]}, fingers("l", 20), fingers("r", 20))),
-        (8,  merge(REST_ARMS, mirror({"arm2_l": [("X", 35)], "arm3_l": [("X", 55)]}), {"arm3_l": [("X", 12)], "Torso1": [("X", 12)], "Head": [("X", 15), ("Z", 4)]}, fingers("l", 45), fingers("r", 20))),
-        (16, merge(REST_ARMS, mirror({"arm2_l": [("X", 35)], "arm3_l": [("X", 55)]}), {"Torso1": [("X", 12)], "Head": [("X", 15)]}, fingers("l", 20), fingers("r", 20))),
-        (24, merge(REST_ARMS, mirror({"arm2_l": [("X", 35)], "arm3_l": [("X", 55)]}), {"arm3_r": [("X", 12)], "Torso1": [("X", 12)], "Head": [("X", 15), ("Z", -4)]}, fingers("l", 20), fingers("r", 45))),
+        (0,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
+        (8,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), {"arm3_l": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", 5)]}, fingers("l", 45), fingers("r", 20))),
+        (16, merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
+        (24, merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), {"arm3_r": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", -5)]}, fingers("l", 20), fingers("r", 45))),
     ],
     # Wave: right arm up and waving, head tilt
     "Wave": [
@@ -122,16 +131,16 @@ ACTIONS = {
     "Celebrate": [
         (0,  REST_ARMS),
         (8,  merge(REST_ARMS, mirror({"leg2_l": [("X", -25)], "leg3_l": [("X", 40)]}), {"_lift": -0.08})),
-        (14, merge(mirror({"arm2_l": [("Y", -40)], "arm3_l": [("Z", 20)]}), {"Head": [("X", -15)], "_lift": 0.12})),
-        (20, merge(mirror({"arm2_l": [("Y", -45)], "arm3_l": [("Z", 25)]}), {"Head": [("X", -15)], "_lift": 0.0})),
-        (26, merge(mirror({"arm2_l": [("Y", -40)], "arm3_l": [("Z", 20)]}), {"Head": [("X", -10)], "_lift": 0.06})),
+        (14, merge(mirror({"arm2_l": [("Y", -40)], "arm3_l": [("Z", 20)]}), {"Head": [("X", 15)], "_lift": 0.12})),
+        (20, merge(mirror({"arm2_l": [("Y", -45)], "arm3_l": [("Z", 25)]}), {"Head": [("X", 15)], "_lift": 0.0})),
+        (26, merge(mirror({"arm2_l": [("Y", -40)], "arm3_l": [("Z", 20)]}), {"Head": [("X", 10)], "_lift": 0.06})),
         (32, merge(mirror({"arm2_l": [("Y", -45)], "arm3_l": [("Z", 25)]}), {"_lift": 0.0})),
         (46, REST_ARMS),
     ],
     # Sleep (no job): slumps forward, head drops, slow bob
     "Sleep": [
-        (0,  merge(REST_ARMS, {"Torso1": [("X", 18)], "Head": [("X", 30)], "_lift": -0.03})),
-        (45, merge(REST_ARMS, {"Torso1": [("X", 22)], "Head": [("X", 36)], "_lift": -0.04})),
+        (0,  merge(REST_ARMS, lean(-18), {"Head": [("X", -30)], "_lift": -0.03})),
+        (45, merge(REST_ARMS, lean(-22), {"Head": [("X", -36)], "_lift": -0.04})),
     ],
 }
 LOOPS = {"Idle", "Working", "Sleep"}
@@ -155,6 +164,16 @@ img = mat.node_tree.nodes.new("ShaderNodeTexImage")
 img.image = bpy.data.images.load(os.path.join(tex_dir, "Robot_BaseColor_factory.png"))
 bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
 mat.node_tree.links.new(img.outputs["Color"], bsdf.inputs["Base Color"])
+
+TABLE = os.environ.get("TABLE_FBX")
+if TABLE:  # preview only: the bench in front of the robot (robot faces -Y)
+    before = set(bpy.data.objects)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.ops.import_scene.fbx(filepath=TABLE)
+    for o in set(bpy.data.objects) - before:
+        if o.type == "MESH": o.location = (0, float(os.environ.get("TABLE_Y", "0.62")), 0)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="POSE")
 
 def render(path):
     sc.render.filepath = path; bpy.ops.render.render(write_still=True)
