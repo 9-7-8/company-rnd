@@ -24,8 +24,6 @@ namespace CompanyRnD
         public static int CopiesNeeded(int step) =>
             Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Mathf.Max(1f, Plugin.Config2.CostCurveBase.Value), step - 1)));
 
-        public static int Price(GearDef g, GearProgress p) =>
-            Mathf.RoundToInt(g.BasePrice * (1 + 0.5f * p.DurationLevel) * Plugin.Config2.PriceMultiplier.Value);
 
         public static string DurationName(int level) =>
             level <= 0 ? "one moon" : level == 1 ? "one quota" : level <= 10 ? $"{level} quotas" : "permanent";

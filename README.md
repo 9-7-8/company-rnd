@@ -1,56 +1,77 @@
 # Company R&D
 
-A Lethal Company mod that turns the Company moon into a research base. Bring scrap back from the moons, hand it to a research robot at its bench, and unlock gear you can't get anywhere else. Research takes real quotas of time, so every visit to the Company becomes a checkpoint, and finding a particular piece of scrap actually matters.
+A Lethal Company mod that turns the Company moon into a home base. Bring scrap back from the moons, hand it to a research robot at its bench, and unlock gear you can't get anywhere else. Research takes real quotas of time, so every visit to the Company becomes a checkpoint, and finding a particular piece of scrap actually matters.
 
-> **Status: early development (0.2).** It's playable but rough. Placeholder menus, only two pieces of gear so far.
+> **Status: early development.** It's playable and being tested. Expect rough edges.
+
+## Installing
+Requires **BepInExPack** and **LethalLib**. Everyone in the lobby needs the mod. It's tested alongside **More Company** and **Lategame Upgrades**.
 
 ## How it plays
-- **Research robots** stand at narrow benches on the Company moon. Hold a piece of scrap at a bench, pick a project, and the robot works on it until the next **100% buying day** (the quota deadline).
-- **The scrap is the cost.** There's no credit fee: you give up the scrap instead of selling it. If you change your mind, pick it back up off the bench before you leave that day.
-- **Gear** you've researched is **made by the robots, for free**: set a robot to make it at its bench, and by the deadline day there's one per player, ready to take at any bench.
-- **Researching the same thing again** improves its **effect** or its **duration** (one moon → one quota → several quotas → permanent). Each step needs more copies of the scrap: 1, 2, 4, 8…
-- **Stations can be moved:** move a robot and its bench together anywhere on the Company moon.
-- **Multiplayer:** the host decides. Everyone in the lobby needs the mod.
+- **Research robots** stand at benches on the ground outside the ship at the Company. Each station is a robot and its bench, and new robots line up to the left of the first one.
+- **Starting research:** hold a piece of scrap, look at an idle bench and press **E**. If the scrap can go to more than one project, **R** picks which. The scrap sits on the bench while the robot works on it.
+- **Timing:** research finishes on the next **100% buying day**, the quota deadline.
+- **The scrap is the cost.** There's no credit fee: you give up the scrap instead of selling it. Changed your mind? Take it back off the bench (**E**) before you leave that day.
+- **Gear is made by the robots, for free.** At a bench (**E** with empty hands), set a robot to **Make** gear you've unlocked. By the deadline day there's one per player, ready to **Take** at any bench, and the robot keeps making more each quota until you stop it.
+- **Improving gear:** researching the same thing again improves its **effect** or its **duration** (one moon → one quota → several quotas → permanent). Each step needs more copies of the scrap: 1, 2, 4, 8…
+- **Moving stations:** look at a station empty-handed and press **B** (like moving ship furniture). **R** rotates and **B** or a click places it. Stations snap into an even row beside each other.
+- **Robots have personality:** idle robots watch the nearest player, expectantly. Working robots look up if you come close, then go back to their scrap. They celebrate when a project's done.
+- **Multiplayer:** the host decides, and everyone sees the same thing.
 
-### Broken robots
-Broken robots are new scrap: curled-up robots found on moons, in a random colour. They're heavy and carried two-handed. Research one at a bench (**Repair into a new robot**) and by the deadline it's another research robot, in the same colour.
-
-### Gear in 0.2
+### Gear
+Each piece of gear only works for the player who took it.
 | Gear | Effect | Researched from |
 |---|---|---|
 | Featherfall | Less fall damage | Hairdryer, or anything tagged `air` |
-| Plating | Less damage taken | Metal sheet, Stop sign, Yield sign, or anything tagged `metal` |
+| Plating | Less damage taken | Metal sheet, Stop sign, Yield sign, `metal` |
+| Hushed Steps | Enemies hear you from less far away | Whoopie cushion, Toilet paper, `soft` |
+| Low Profile | Enemies have to be closer to spot you | Comedy and Tragedy masks, `disguise` |
+| Headlamp | A hands-free light on your head | Fancy lamp, `light` |
+| Wayfinder | A compass bar pointing to the exits: main entrance, then fire exits, then distances | Steering wheel, `navigation` |
+| Fog Vision | See further in fog | Magnifying glass, `optics` |
+| Float Vest | Sink more slowly, hold your breath longer | Rubber Ducky, Plastic fish, `floaty` |
 
-The full design (specimens, weapons, recall beacons, more robots, and more) is in [TECH-TREE.md](TECH-TREE.md). How the interface should look is in [STYLEBOOK.md](STYLEBOOK.md).
+### Broken robots
+Broken robots are new scrap: curled-up robots found on moons, in one of the robot colours. They're heavy and carried two-handed. Research one at a bench (**Repair into a new robot**), and by the deadline it's another research robot, in the same colour.
+
+### The Company as a base
+- **Items left at the Company stay there.** Anything you leave on the ground (or on a shelf) is put back when you return, even after quitting.
+- **Ship furniture can go outside.** Use build mode (**B**) to place existing ship furniture, like shelves, anywhere at the Company. It stays there between visits.
+- **The drop ship opens by itself** when it lands at the Company, since nothing left there is lost.
+
+### Robot colours
+There are **164** built-in colours, and you can add your own (see below). Each robot's colour is painted in game, so the mod stays small however many colours there are.
+
+The full design (specimens, weapons, recall beacons and more) is in [TECH-TREE.md](TECH-TREE.md). How the interface should look is in [STYLEBOOK.md](STYLEBOOK.md).
 
 ## Terminal
-Type **`RND`** on the ship terminal (it's listed under `HELP`). The terminal pages are read-only; research starts at a bench on the Company moon.
+Type **`RND`** on the ship terminal (it's listed under `HELP`). The terminal pages are read-only; everything is done at the benches.
 | Command | Shows |
 |---|---|
 | `RND` | The list of Company R&D pages |
-| `RND STATUS` | Your robots and what each is researching |
-| `RND UNLOCKED` | Gear you've researched, with its level, duration and price |
-| `RND ITEMS` | Which scrap researches into what: only scrap you've found, unless `Spoilers = true` in the config |
+| `RND STATUS` | Your robots, what each is researching or making, and gear ready to take |
+| `RND UNLOCKED` | Gear you've researched, with its level and duration |
+| `RND ITEMS` | Which scrap researches into what (only scrap you've used at a bench, unless `Spoilers = true`) |
 
 ## Debug commands (for testing)
-Turn them on in the config: `[Debug] Commands = true`. Only the host can use them. Press **/** to open chat and type:
+Turn them on in the config with `[Debug] Commands = true`. Only the host can use them. Press **/** to open chat and type:
 | Command | Does |
 |---|---|
-| `crd test` | Puts one of every research scrap in the ship (Hairdryer, Metal sheet, Whoopie cushion, Comedy, Fancy lamp, Steering wheel, Magnifying glass, Rubber Ducky), then flies to the Company and lands. Start in orbit. |
-| `crd scrap` | Just the test scrap |
+| `crd test` | Puts one of every research scrap in the ship, then flies to the Company and lands. Start in orbit. |
+| `crd scrap` | Just the research scrap |
 | `crd brokenbot [n]` | Puts broken robot scrap in the ship (1 by default) |
 | `crd company` | Just fly to the Company and land |
 | `crd finish` | Finish all research in progress now |
 | `crd credits <n>` | Set ship credits |
 | `crd robot` | Add another robot in a random colour |
-| `crd lineup` | Add one robot in every colour, in a row |
+| `crd lineup` | Add one robot in every colour, in a row (newest colours first) |
 | `crd paint <colour> [station]` | Recolour a robot (`crd paint` alone lists the colours) |
 | `crd here [station]` | Move a station to where you're standing, facing where you look |
 | `crd where` | Distance to each station; details go in the log |
 | `crd help` | List the commands in game |
 
 ## Making your own robot colours
-Robot colours are painted in-game, so adding one doesn't need any build tools. There are two ways to do it.
+Robot colours are painted in game, so adding one doesn't need any build tools. There are two ways to do it.
 
 ### 1. By colour codes (recommended)
 Make a file called `colours.json` in `BepInEx/config/CompanyRnD/` (create the folder if needed) and list your colours:
@@ -85,7 +106,8 @@ Shading and wear from the original texture are kept on every colour. Restart the
 Hand-painted colours replace the whole colour texture. The eye glow, shine and bumps still come from the original robot.
 
 ### Adding to the mod's built-in colours (developers)
-- Add a line to `PALETTES` in `tools/robot_palettes.py`, or import a list of CSS colour blocks with `tools/import_palettes.py`.
+- Add a line to `PALETTES` in `tools/robot_palettes.py`.
+- Or import CSS colour blocks with `tools/import_palettes.py`. Label the colours `--panels`, `--trim` and `--metal` to choose exactly where each goes; unlabelled lists are assigned automatically.
 - Then rebuild the bundle (see Building).
 - `tools/robot_palettes.py` also renders preview PNGs for checking.
 
@@ -94,27 +116,31 @@ Other mods can make their scrap researchable by shipping a `CompanyRnD.json` any
 ```json
 { "items": { "Golden Spoon": ["metal"], "Leaf Blower": ["air", "noisy"] } }
 ```
-Players can also add tags in the config (`ExtraTags`), and the mod guesses tags from item names when nothing else covers an item.
+The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`, `navigation`, `optics` and `floaty`. Players can also add tags in the config (`ExtraTags`), and the mod guesses tags from item names when nothing else covers an item.
 
 ## Config
 `BepInEx/config/user.companyrnd.cfg` has these settings:
-- what survives getting fired (gear, scrap, upgrades, cosmetics, research in progress)
-- whether anyone or only the host can manage research
-- the cost curve
-- the price multiplier
-- spoilers
-- extra tags for modded scrap
+- **Getting fired:** what survives (gear, scrap and items left at the Company, research unlocks, furniture) and what happens to research in progress
+- **Multiplayer:** whether anyone or only the host can manage research
+- **Balance:** the cost curve for improvements
+- **Interface:** spoilers
+- **Modded scrap:** extra tags
+- **Debug:** the `crd` chat commands
 
 ## Building
-- **Mod:** .NET SDK 8. In `src/CompanyRnD`, run `dotnet build -c Release`. It builds against your Lethal Company install and a BepInEx profile; the paths are at the top of `CompanyRnD.csproj`.
-- **Models:** Blender 4.4 and Unity **2022.3.62f2** (the game's exact version). The Unity-ready models are in `unity-assets/`. `unity-project/Assets/Editor/BundleBuilder.cs` builds them into the `companyrnd` asset bundle headlessly. The scripts in `tools/` rebuild `unity-assets/` from the original downloads:
-  - Robot: [Robot M.A.N.U.L. on Sketchfab](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d)
-  - Bench: [Tool Table on Sketchfab](https://sketchfab.com/3d-models/tool-table-d0f262cd5b4f440fa3db4e5ab4595902)
+- **Mod:** .NET SDK 8. In `src/CompanyRnD`, run `dotnet build -c Release`. It builds against your Lethal Company install and a BepInEx profile with LethalLib; the paths are at the top of `CompanyRnD.csproj`.
+- **Models:** Blender 4.4 and Unity **2022.3.62f2** (the game's exact version).
+  - The Unity-ready models are in `unity-assets/`.
+  - `unity-project/Assets/Editor/BundleBuilder.cs` builds them into the `companyrnd` asset bundle headlessly.
+  - The scripts in `tools/` rebuild `unity-assets/` from the original downloads:
+    - Robot: [Robot M.A.N.U.L. on Sketchfab](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d)
+    - Bench: [Tool Table on Sketchfab](https://sketchfab.com/3d-models/tool-table-d0f262cd5b4f440fa3db4e5ab4595902)
+  - The robot's animations and the curled-up broken robot are posed by script in `tools/blender_robot_anim.py`.
 
 ## Licence
 - **Code** (everything in `src/`, `tools/` and `unity-project/Assets/Editor/`): **GPL-3.0**, see [LICENSE](LICENSE).
 - **3D models and textures** (`unity-assets/`) are **not GPL**. Each folder has its own `LICENSE.md`, and there are credits in [CREDITS.md](CREDITS.md):
-  - Robot: CC BY 4.0, by Andrei Milin
+  - Robot and broken robot: CC BY 4.0, by Andrei Milin
   - Bench: CC BY-NC-SA 4.0, by Percy
 
   Because the bench is NonCommercial, this mod is and will stay **free**.
