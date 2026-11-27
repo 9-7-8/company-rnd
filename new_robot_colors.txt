@@ -1,0 +1,37 @@
+blue-green-1
+:root {
+  --colour-1: #c7f3e3;
+  --colour-2: #2fc8b5;
+  --colour-3: #a6d046;
+  --colour-4: #d6eb75;
+  --colour-5: #010601;
+}
+green-purple-white
+:root {
+  --colour-1: #6c8012;
+  --colour-2: #512669;
+  --colour-3: #a98bed;
+  --colour-4: #fefded;
+  --colour-5: #50600d;
+  --colour-6: #ccd73e;
+  --colour-7: #2e390d;
+  --colour-8: #824a90;
+}
+blue-pink-white-1
+:root {
+  --colour-1: #91caf8;
+  --colour-2: #ededf5;
+  --colour-3: #f26abc;
+  --colour-4: #b68588;
+  --colour-5: #30280e;
+}
+pink-green-blue
+:root {
+  --colour-1: #c1e0f4;
+  --colour-2: #ee55a5;
+  --colour-3: #cbd43c;
+  --colour-4: #8c9efe;
+  --colour-5: #8c7466;
+  --colour-6: #9d9790;
+  --colour-7: #fefefd;
+}
