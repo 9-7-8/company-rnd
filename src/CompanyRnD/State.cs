@@ -71,7 +71,7 @@ namespace CompanyRnD
         /// <summary>Current state. The host owns it; clients hold a copy sent by the host.</summary>
         public static SaveState S = NewState();
 
-        public const int CurrentPlaceVersion = 2;
+        public const int CurrentPlaceVersion = 3; // 3: rows run along the wall
 
         /// <summary>Deletes R&D files whose game save no longer exists (after "delete file" in the menu).</summary>
         public static void CleanUpOrphans()

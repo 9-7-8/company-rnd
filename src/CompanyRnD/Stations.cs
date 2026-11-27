@@ -41,10 +41,17 @@ namespace CompanyRnD
             stationPrefab = bundle?.LoadAsset<GameObject>("CompanyRnD_Station");
             foreach (var m in bundle?.LoadAllAssets<Material>() ?? new Material[0])
                 if (m.name.StartsWith("Robot_")) palettes[m.name.Substring(6)] = m;
+            // the order the colours were made in (oldest first), so tools can show the newest first
+            var order = bundle?.LoadAsset<TextAsset>("PaletteOrder");
+            if (order != null) paletteOrder.AddRange(order.text.Split('\n').Select(x => x.Trim()).Where(x => x != "" && palettes.ContainsKey(x)));
             Plugin.Log.LogInfo($"Asset bundle loaded: station={(stationPrefab != null)}, {palettes.Count} robot palettes");
         }
 
         public static IEnumerable<string> PaletteNames => palettes.Keys.OrderBy(k => k);
+        static readonly List<string> paletteOrder = new List<string>();
+        /// <summary>Newest colours first (falls back to alphabetical if the bundle has no order list).</summary>
+        public static IEnumerable<string> PalettesNewestFirst =>
+            paletteOrder.Count > 0 ? ((IEnumerable<string>)paletteOrder).Reverse().Concat(PaletteNames.Except(paletteOrder)) : PaletteNames;
 
         public static Vector3? ScrapSpot(int robot) =>
             robot >= 0 && robot < All.Count && All[robot].ScrapSpot != null ? All[robot].ScrapSpot.position : (Vector3?)null;
@@ -168,6 +175,10 @@ namespace CompanyRnD
         /// Second: the ground in front of the ship door, once the ship has landed (the ship moves while landing).</summary>
         static (Vector3 pos, float yaw)? DefaultSpot(int index)
         {
+            // later stations join the row of one that's already placed: same facing, dead straight
+            var robots = Store.S.Robots;
+            int anchor = Enumerable.Range(0, robots.Count).FirstOrDefault(j => j != index && robots[j].Placed, -1);
+            if (anchor >= 0) return NextInRow(new Vector3(robots[anchor].X, robots[anchor].Y, robots[anchor].Z), robots[anchor].Yaw, index);
             var near = NearDesk(index);
             if (near != null) return near;
             var sor = StartOfRound.Instance;
@@ -244,8 +255,14 @@ namespace CompanyRnD
                     .OrderBy(h => h.distance).FirstOrDefault();
                 if (wall.collider != null && wall.distance > 1f)
                 {
-                    var back = Ground(wall.point - outward * 0.55f, spot.y + 1.5f, 3f);
-                    if (back != null && Mathf.Abs(back.Value.point.y - spot.y) < 1f) { spot = back.Value.point; against = wall.collider.name; }
+                    var wallOut = Vector3.ProjectOnPlane(wall.normal, Vector3.up).normalized;
+                    var flush = Ground(wall.point + wallOut * 0.55f, spot.y + 1.5f, 3f);
+                    if (flush != null && Mathf.Abs(flush.Value.point.y - spot.y) < 1f)
+                    {
+                        // back flat against the wall: face straight out from it, so a row runs along the wall
+                        spot = flush.Value.point; against = wall.collider.name;
+                        faceDoor = Quaternion.LookRotation(wallOut).eulerAngles.y;
+                    }
                 }
                 var pos = Row(spot, faceDoor, index, spot.y);
                 Plugin.Log.LogInfo($"Station {index} placed in front of the ship at {pos} (back against: {against})");
@@ -253,6 +270,24 @@ namespace CompanyRnD
             }
             Plugin.Log.LogWarning("No ground in front of the ship door either.");
             return null;
+        }
+
+        /// <summary>The first free spot in the row to the anchor robot's left, at its exact facing and height.</summary>
+        static (Vector3 pos, float yaw) NextInRow(Vector3 basePos, float yaw, int index)
+        {
+            var left = Quaternion.Euler(0, yaw, 0) * Vector3.left;
+            var robots = Store.S.Robots;
+            for (int k = 1; k < 200; k++)
+            {
+                var slot = basePos + left * Spacing * k;
+                bool taken = robots.Where((r, j) => j != index && r.Placed)
+                    .Any(r => Vector3.Distance(new Vector3(r.X, slot.y, r.Z), slot) < Spacing * 0.5f);
+                if (taken) continue;
+                var g = Ground(slot, basePos.y + 1.5f, 3f);
+                if (g != null && Mathf.Abs(g.Value.point.y - basePos.y) < 0.5f) slot.y = g.Value.point.y;
+                return (slot, yaw);
+            }
+            return (basePos + left * Spacing * index, yaw);
         }
 
         /// <summary>New stations line up to the first robot's left (the user, 2026-11-27).</summary>
