@@ -106,9 +106,32 @@ namespace CompanyRnD
             return root;
         }
 
-        /// <summary>First station a few metres from the selling desk on open floor; others in a row beside it.</summary>
+        /// <summary>First station right outside the ship door, facing it; others in a row beside it.
+        /// Falls back to open floor near the selling desk.</summary>
         static (Vector3 pos, float yaw) DefaultSpot(int index)
         {
+            var sor = StartOfRound.Instance;
+            if (sor?.shipDoorNode != null && sor.middleOfShipNode != null)
+            {
+                var door = sor.shipDoorNode.position;
+                var outward = Vector3.ProjectOnPlane(door - sor.middleOfShipNode.position, Vector3.up).normalized;
+                foreach (float d in new[] { 3.5f, 4.5f, 2.8f, 6f })
+                {
+                    var from = door + outward * d + Vector3.up * 3f;
+                    if (Physics.Raycast(from, Vector3.down, out var hit, 8f, ~0, QueryTriggerInteraction.Ignore)
+                        && hit.normal.y > 0.7f && Mathf.Abs(hit.point.y - door.y) < 2.5f)
+                    {
+                        float faceDoor = Quaternion.LookRotation(-outward).eulerAngles.y; // robot looks at the door, bench in between
+                        var side = Quaternion.Euler(0, faceDoor, 0) * Vector3.right;
+                        // later robots alternate either side of the first: 0, +1, -1, +2, -2...
+                        int slot = index == 0 ? 0 : ((index + 1) / 2) * (index % 2 == 1 ? 1 : -1);
+                        var pos = hit.point + side * 0.75f * slot;
+                        Plugin.Log.LogInfo($"Station {index} placed outside the ship door at {pos}");
+                        return (pos, faceDoor);
+                    }
+                }
+                Plugin.Log.LogWarning("No floor outside the ship door; using the area by the selling desk.");
+            }
             var desk = Object.FindObjectOfType<DepositItemsDesk>();
             Vector3 origin = desk != null ? desk.transform.position : StartOfRound.Instance.localPlayerController.transform.position;
             Vector3 spot = origin + Vector3.forward * 2f; float yaw = 0;
