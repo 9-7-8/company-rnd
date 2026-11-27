@@ -32,7 +32,7 @@ Mod name: **Company R&D** (Isabel, 2026-11-27). It was renamed from "Late Game R
   - Projects ask for a specific item or a tag such as [metal] or [optics].
 - Some **late-game projects need several different inputs** at once (R5).
 - **Timing (R1):** a project finishes on the **next 100% buying day**, which is the deadline day when the Company pays full price. That counts as one quota. A project started partway through a quota still finishes on **that quota's** deadline day (decided 2026-11-27). Coming back to the Company early doesn't speed anything up. Big late-game projects take 2–3 quotas.
-- **Cancelling (R3):** allowed only until you leave the Company moon that day, and you get the scrap back. Once you leave, the project is locked in.
+- **Cancelling (R3):** allowed only until you leave the Company moon that day, by picking the scrap back up off the bench (see Robots). After that the project is locked in.
 - **One project per robot**, with no queue (R4).
 - **Getting fired (R2) (config):** in-progress research is **kept** by default. The other choices are *reset to just started* or *deleted*.
 - **Unlocks are crew-wide.**
@@ -49,7 +49,8 @@ There is **no Salvage catch-all** (R8). Scrap that nothing covers simply has no 
 ## Robots
 - You start with **one robot**. It does **one job at a time**: research **or** production.
 - Robots **stay at their benches** (B1) and can't be hurt or lost (B4).
-- **Bench layout (Isabel, 2026-11-27):** each robot stands at its own narrow bench, a 0.42 m wide cart, so many can stand side by side. While researching, **the input scrap rests on the bench** and the robot's hands touch it (the "Working" animation). The scrap is a look-only copy, because the real item is already used up.
+- **Bench layout (Isabel, 2026-11-27):** each robot stands at its own narrow bench, a 0.42 m wide cart, so many can stand side by side. While researching, **the input scrap rests on the bench** and the robot's hands touch it (the "Working" animation).
+- **Cancelling by picking it up (Isabel, 2026-11-27):** on the day research starts, the scrap on the bench is the real item. **Picking it back up cancels the research.** Once you leave the Company that day it's **locked** to the bench (it can't be grabbed), and it's used up when research finishes. This replaces the cancel button and keeps R3's same-day rule.
 - **Benches are movable:** players can move and rotate a **robot and its bench together, as one unit**, anywhere on the Company moon, like decorations. The positions are saved. *My reading:* Company moon only, since benches only work there.
 - **Names:** each robot starts with a **random name**: three letters, a dash, three numbers, with at least one vowel and one consonant among the letters, and **Y counts as a consonant**. So `DOG-523` is fine and `FHG-523` isn't. Players can **rename** a robot to anything up to **36 characters**, using letters, numbers and punctuation.
 - **Broken robots** are new scrap: palette swaps of the bench robot. The colour is **looks only** (B2). **Repairing one takes one quota** (B3) and gives you another robot.
