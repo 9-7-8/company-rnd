@@ -87,7 +87,7 @@ namespace CompanyRnD
                 {
                     // one new robot in every colour, lined up beside the others
                     int added = 0;
-                    foreach (var colour in Stations.PaletteNames.ToList())
+                    foreach (var colour in Stations.PalettesNewestFirst.ToList()) // newest colours first
                     {
                         Store.S.Robots.Add(new Robot { Name = Names.Random(), Palette = colour });
                         added++;

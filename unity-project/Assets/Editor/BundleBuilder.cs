@@ -105,6 +105,9 @@ public static class BundleBuilder
             if (p.name == "factory") factory = m;
         }
         report.Add($"robot materials: {pals.Length}");
+        // colour order (oldest first) for the mod, e.g. so 'crd lineup' can put the newest first
+        File.WriteAllText(Gen + "/PaletteOrder.txt", string.Join("\n", pals.Select(p => p.name)));
+        AssetDatabase.ImportAsset(Gen + "/PaletteOrder.txt");
         var benchMat = MakeMat("Bench", Root + "/Bench/Textures/Bench_BaseColor.png", Root + "/Bench/Textures/Bench_Normal.png", Root + "/Bench/Textures/Bench_MaskMap.png");
 
         // ---- animator ----
