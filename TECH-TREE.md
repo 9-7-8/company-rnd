@@ -58,6 +58,7 @@ There is **no Salvage catch-all** (R8). Scrap that nothing covers simply has no 
 - **Names:** each robot starts with a **random name**: three letters, a dash, three numbers, with at least one vowel and one consonant among the letters, and **Y counts as a consonant**. So `DOG-523` is fine and `FHG-523` isn't. Players can **rename** a robot to anything up to **36 characters**, using letters, numbers and punctuation.
 - **Broken robots** are new scrap: palette swaps of the bench robot, **curled up into a ball** (the user, 2026-11-27; pose still to finish). The colour is **looks only** (B2). **Repairing one takes one quota** (B3) and gives you another robot.
 - **No cap** on robots.
+- **No buying (the user, 2026-11-27):** gear isn't bought with credits at the bench; robots make it for free. The bench menu has *Make* (start a run on this robot) and *Take* (claim one that's ready).
 - **Production:**
   - A robot builds gear you've already researched, for **free**; building just takes its time.
   - Built gear appears **on the shelf next to its bench** (P2).

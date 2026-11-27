@@ -50,6 +50,7 @@ namespace CompanyRnD
                     sb.AppendLine("COMPANY R&D: ROBOTS\n");
                     foreach (var r in S.Robots)
                     {
+                        if (r.Making != null) { sb.AppendLine($"* {r.Name}: making {Catalog.Get(r.Making.GearId)?.Name} ({Research.Yield()} per run)"); continue; }
                         if (r.Current == null) { sb.AppendLine($"* {r.Name}: idle"); continue; }
                         var g = Catalog.Get(r.Current.GearId);
                         int left = Mathf.Max(0, r.Current.FinishQuota - Research.QuotaIndex);

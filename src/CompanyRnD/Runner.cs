@@ -126,7 +126,7 @@ namespace CompanyRnD
 
             // holding researchable scrap at an idle bench: E puts it down, R picks the project
             var held = p.currentlyHeldObjectServer;
-            var options = robot.Current == null && CanManage && held?.itemProperties != null && held.itemProperties.isScrap
+            var options = !robot.Busy && CanManage && held?.itemProperties != null && held.itemProperties.isScrap
                 ? Options(held.itemProperties.itemName) : new List<(GearDef g, string track, string label)>();
             if (options.Count > 0)
             {
@@ -147,7 +147,7 @@ namespace CompanyRnD
 
             prompt = $"Use bench : {E}";
             bool emptyHanded = held == null;
-            tips = held?.itemProperties != null && held.itemProperties.isScrap && robot.Current == null
+            tips = held?.itemProperties != null && held.itemProperties.isScrap && !robot.Busy
                 ? new[] { $"{robot.Name}", $"{held.itemProperties.itemName} can't be researched" }
                 : emptyHanded && CanManage ? new[] { $"{robot.Name}", $"Move : {Keys.Label("BuildMode", "B")}" } : new[] { $"{robot.Name}" };
             if (Pressed(Key.E)) OpenMenu(p, lookRobot);
@@ -222,7 +222,13 @@ namespace CompanyRnD
             if (i >= S.Robots.Count) return rows;
             var robot = S.Robots[i];
 
-            if (robot.Current != null)
+            if (robot.Making != null)
+            {
+                var mg = Catalog.Get(robot.Making.GearId);
+                Line($"Status: making {mg?.Name} ({Research.Yield()} per run, ready on the deadline day, repeats)");
+                if (CanManage) rows.Add(new TerminalMenu.Row { Text = $"Stop making {mg?.Name}", OnChoose = () => Net.Send(new Request { Type = "stopmake", Robot = i }) });
+            }
+            else if (robot.Current != null)
             {
                 var g = Catalog.Get(robot.Current.GearId);
                 Line($"Status: researching {g?.Name} ({Research.TrackName(robot.Current.Track)})");
@@ -242,25 +248,33 @@ namespace CompanyRnD
                 rows.Add(new TerminalMenu.Row { Text = "Move station", OnChoose = () => { CloseMenu(); Mover.Begin(i); } });
             }
             Line("");
-            Line("Gear  (bought for yourself)");
-            var term = Object.FindObjectOfType<Terminal>();
+            // gear is made by the robots, for free (the user, 2026-11-27): take what's ready, or have this robot make more
+            Line("Gear  (made by the robots, free)");
             bool any = false;
             foreach (var g in Catalog.Gear)
             {
+                if (g.Id == "robot") continue;
                 var pr = S.Progress(g.Id);
                 if (!pr.Unlocked) continue;
                 any = true;
-                int price = Research.Price(g, pr), mine = Effects.LevelOf(p, g.Id);
                 var gear = g;
+                S.Stock.TryGetValue(g.Id, out var ready);
+                int mine = Effects.LevelOf(p, g.Id);
+                string about = $"{g.DescribeLevel(pr.EffectLevel)}, {Research.DurationName(pr.DurationLevel)}";
                 rows.Add(new TerminalMenu.Row
                 {
-                    Text = $"Buy {g.Name}  ${price}  // {g.DescribeLevel(pr.EffectLevel)}, {Research.DurationName(pr.DurationLevel)}" + (mine > 0 ? "  [owned]" : ""),
-                    Enabled = term != null && term.groupCredits >= price,
-                    OnChoose = () => Net.Send(new Request { Type = "buy", GearId = gear.Id, Player = Effects.PlayerKey(p) }),
+                    Text = $"Take {g.Name}  ({ready} ready)  // {about}" + (mine > 0 ? "  [you have it]" : ""),
+                    Enabled = ready > 0,
+                    OnChoose = () => Net.Send(new Request { Type = "take", GearId = gear.Id, Player = Effects.PlayerKey(p) }),
                 });
+                if (CanManage && !robot.Busy)
+                    rows.Add(new TerminalMenu.Row
+                    {
+                        Text = $"  Make {g.Name}  ({Research.Yield()} per run, ready on the deadline day)",
+                        OnChoose = () => Net.Send(new Request { Type = "make", Robot = i, GearId = gear.Id }),
+                    });
             }
             if (!any) Line("  Nothing unlocked yet.");
-            if (term != null) Line($"  Credits: ${term.groupCredits}");
 
             if (Plugin.Config2.Spoilers.Value)
             {

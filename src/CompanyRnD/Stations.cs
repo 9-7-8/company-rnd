@@ -412,7 +412,7 @@ namespace CompanyRnD
             // each robot moves at its own slightly different pace (0.92x to 1.08x), so they drift apart
             if (st.Anim != null) st.Anim.speed = 0.92f + 0.16f * Quirk(r.Name, 3);
             if (st.Anim == null || Time.time < st.OneShotUntil) return;
-            var want = r.Current != null ? "Working" : "Sleep";
+            var want = r.Busy ? "Working" : "Sleep";
             if (st.State == want) return;
             st.State = want;
             // each robot starts its loop at its own point, so a row of robots isn't moving in step

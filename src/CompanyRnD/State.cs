@@ -18,11 +18,21 @@ namespace CompanyRnD
         public bool CancelAllowed;  // true until the ship leaves the Company that day
     }
 
+    /// <summary>A robot making gear for free (instead of researching). Takes until the deadline day; repeats.</summary>
+    internal class Production
+    {
+        public string GearId;
+        public int FinishQuota;
+        public bool Repeat = true;
+    }
+
     internal class Robot
     {
         public string Name;
         public string Palette = "factory";
         public Project Current;
+        public Production Making;   // free gear being made (a robot does one job at a time)
+        public bool Busy => Current != null || Making != null;
         // where its station stands at the Company (set when first placed or moved)
         public bool Placed;
         public float X, Y, Z, Yaw;
@@ -55,6 +65,7 @@ namespace CompanyRnD
         public List<string> SeenItems = new List<string>(); // for "no spoilers"
         public List<DecorSpot> CompanyDecor = new List<DecorSpot>(); // ship furniture placed outside at the Company
         public List<StoredItem> StoredItems = new List<StoredItem>(); // items left at the Company, put back next visit
+        public Dictionary<string, int> Stock = new Dictionary<string, int>(); // gear the robots have made, ready to take
 
         public GearProgress Progress(string id)
         {
