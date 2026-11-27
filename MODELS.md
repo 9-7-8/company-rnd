@@ -48,7 +48,7 @@ licence: <exactly as shown, e.g. CC Attribution>
 
 ## Licences: check before downloading
 - **Fine:** CC0, CC Attribution (CC-BY). CC-BY means crediting the artist; I'll keep a credits file from the `source.txt` files.
-- **Not fine either: NonCommercial (NC).** The mod is meant for Thunderstore later (Isabel, 2026-11-27), so only use licences that already allow publishing.
+- **Fine: NonCommercial (NC) and ShareAlike (SA)** (corrected 2026-11-27, Isabel). The mod is free, with its source public, so it counts as noncommercial. It must never be sold or paywalled. With SA, our changed version of the model stays under the same licence; note that in CREDITS.md.
 - **Not fine:** NoDerivatives (ND), because we have to change the model. Also avoid Sketchfab Store purchases ("Standard" or "Editorial" licence), because their terms limit redistribution. Mod files can be unpacked, so treat them as redistributed.
 
 ## Models still needed (updated 2026-11-27)
@@ -57,7 +57,7 @@ Ordered by when they're needed. Where a vanilla model would work, I'll **reuse t
 **Version 2 (base and first gear)**
 | Folder | What | Look for |
 |---|---|---|
-| `research-bench` | The workstation each robot stands at; it holds the screen | Sci-fi workbench or console, about waist height |
+| `research-bench` | The workstation each robot stands at | **Done 2026-11-27:** Tool Table by Percy, simplified to 6k triangles. See `unity-assets/Bench/README.md`. |
 | `broken-teleporter-core` | New scrap | Small glowing sci-fi core or capsule |
 | `upgrade-module` | **One model for every passive item** (Hushed Steps, Fog Vision, Plating and so on), recoloured per item | Small cartridge, chip or canister you could clip onto a suit |
 | `recall-beacon` | Recall Beacon I and II and the Relay Beacon (recoloured) | Handheld beacon, puck or remote with an antenna |
