@@ -217,6 +217,46 @@ public static class BundleBuilder
             UnityEngine.Object.DestroyImmediate(go);
         }
 
+        // ---- small props (gear and new scrap): Props/<Name>/<Name>.fbx + <Name>.png, made by tools/blender_bake_prop.py ----
+        // one mesh, one material with one small baked texture each; a glow.txt in the folder (a colour, e.g. 0.4 0.9 1 3) makes it glow
+        var propsDir = Root + "/Props";
+        if (Directory.Exists(propsDir))
+            foreach (var dir in Directory.GetDirectories(propsDir))
+            {
+                var name = Path.GetFileName(dir);
+                var fbx = $"{propsDir}/{name}/{name}.fbx"; var png = $"{propsDir}/{name}/{name}.png";
+                if (!File.Exists(fbx) || !File.Exists(png)) { report.Add($"prop {name}: missing fbx or png"); continue; }
+                var ti = (TextureImporter)AssetImporter.GetAtPath(png);
+                ti.textureType = TextureImporterType.Default; ti.sRGBTexture = true; ti.maxTextureSize = 256;
+                ti.textureCompression = TextureImporterCompression.Compressed; ti.SaveAndReimport();
+                var mi2 = (ModelImporter)AssetImporter.GetAtPath(fbx);
+                mi2.materialImportMode = ModelImporterMaterialImportMode.None; mi2.animationType = ModelImporterAnimationType.None;
+                mi2.isReadable = true; // the mod reads it for its collider
+                mi2.SaveAndReimport();
+                var m = new Material(lit) { name = "Prop_" + name };
+                m.SetTexture("_BaseColorMap", AssetDatabase.LoadAssetAtPath<Texture2D>(png));
+                m.SetFloat("_Metallic", 0f); m.SetFloat("_Smoothness", 0.35f);
+                var glow = $"{propsDir}/{name}/glow.txt";
+                if (File.Exists(glow))
+                {
+                    var g = File.ReadAllText(glow).Split(new[] { ' ', '\n', '\r', '\t' }, StringSplitOptions.RemoveEmptyEntries).Select(s => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                    var glowCol = new Color(g[0], g[1], g[2]);
+                    m.SetTexture("_EmissiveColorMap", AssetDatabase.LoadAssetAtPath<Texture2D>(png));
+                    m.SetColor("_EmissiveColor", glowCol * g[3]); m.SetColor("_EmissiveColorLDR", glowCol);
+                    m.SetFloat("_EmissiveIntensity", g[3]); m.SetFloat("_UseEmissiveIntensity", 1f);
+                    m.EnableKeyword("_EMISSIVE_COLOR_MAP");
+                }
+                try { UnityEditor.Rendering.HighDefinition.HDShaderUtils.ResetMaterialKeywords(m); } catch { }
+                AssetDatabase.CreateAsset(m, $"{Gen}/Prop_{name}.mat");
+                var root = new GameObject("CompanyRnD_Prop_" + name);
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(fbx));
+                inst.transform.SetParent(root.transform, false);
+                foreach (var r in inst.GetComponentsInChildren<Renderer>()) r.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>($"{Gen}/Prop_{name}.mat");
+                report.Add($"prop {name}: {BoundsFresh(inst).size}");
+                PrefabUtility.SaveAsPrefabAsset(root, $"{Gen}/CompanyRnD_Prop_{name}.prefab");
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+
         // ---- bundle ----
         foreach (var p in AssetDatabase.FindAssets("", new[] { Gen }).Select(AssetDatabase.GUIDToAssetPath))
             AssetImporter.GetAtPath(p).SetAssetBundleNameAndVariant(BundleName, "");
