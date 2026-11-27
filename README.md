@@ -36,7 +36,7 @@ Type **`RND`** on the ship terminal (it's listed under `HELP`). The terminal pag
 Turn them on in the config: `[Debug] Commands = true`. Only the host can use them. Press **/** to open chat and type:
 | Command | Does |
 |---|---|
-| `crd test` | Puts test scrap (Hairdryer, Stop sign, Metal sheet, Yield sign) in the ship, then flies to the Company and lands. Start in orbit. |
+| `crd test` | Puts one of every research scrap in the ship (Hairdryer, Metal sheet, Whoopie cushion, Comedy, Fancy lamp, Steering wheel, Magnifying glass, Rubber Ducky), then flies to the Company and lands. Start in orbit. |
 | `crd scrap` | Just the test scrap |
 | `crd brokenbot [n]` | Puts broken robot scrap in the ship (1 by default) |
 | `crd company` | Just fly to the Company and land |
