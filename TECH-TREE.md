@@ -130,6 +130,7 @@ The Recall Beacons can go up the whole duration and cooldown ladder like everyth
 | **Stun Grenade+** | A flashbang-style stun; its own project (W1). Needs Portable Mine. | Landmine (v) |
 | **Company Shotgun** | A store shotgun with a bigger tube; the store sells shells | Nutcracker's shotgun (v) |
 | **Arc Rifle** | A ranged electric weapon that stuns, and kills small enemies | Apparatus (v) |
+ISABEL'S NOTE: Can we add a shrink ray and a freeze ray as separate guns?
 
 ## Specimens
 - **Live capture uses the Specimen Jar** for every creature (S3). Dead specimens count the same as live ones.

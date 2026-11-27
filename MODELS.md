@@ -54,7 +54,7 @@ licence: <exactly as shown, e.g. CC Attribution>
 ## Models the plan currently needs
 | Folder | What | Notes |
 |---|---|---|
-| `robot` | The research robot (and the broken versions, made by recolouring) | Isabel is choosing this one; it doesn't need to walk, since robots stay at their benches. Idle animations are a bonus. |
+| `robot` | The research robot | **Done 2026-11-27:** Robot M.A.N.U.L., with 12 palettes. See `unity-assets/Robot/README.md`. |
 | `research-bench` | The bench or workstation the robot stands at | |
 | `broken-teleporter-core` | New scrap | Small, sci-fi part |
 | `cracked-jetpack-thruster` | New scrap | |
