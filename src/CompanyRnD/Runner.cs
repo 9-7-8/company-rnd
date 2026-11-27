@@ -42,6 +42,7 @@ namespace CompanyRnD
             prompt = null; tips = null;
             var p = Local;
             PaintShop.Pump();
+            CompanyStorage.Tick(atBase);
             if (atBase && p != null) Decide(p);
             ApplyTips(p);
         }

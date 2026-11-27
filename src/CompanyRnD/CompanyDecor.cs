@@ -169,6 +169,7 @@ namespace CompanyRnD
         }
     }
 
+#pragma warning disable CS0649 // older saves fill these from JSON
     internal class DecorSpot
     {
         public int Id;
@@ -176,6 +177,7 @@ namespace CompanyRnD
         public float X, Y, Z, RX, RY, RZ;                // older saves: the root part only
         public float[] PoseOf(int i) =>
             i < Poses.Count ? Poses[i] : (i == 0 && Poses.Count == 0 ? new[] { X, Y, Z, RX, RY, RZ } : null);
+#pragma warning restore CS0649
     }
 
     [HarmonyPatch(typeof(ShipBuildModeManager))]

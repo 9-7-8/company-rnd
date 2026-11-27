@@ -190,6 +190,7 @@ namespace CompanyRnD
             var c = Plugin.Config2;
             if (!c.KeepUpgrades.Value) Store.S.Gear.Clear();
             if (!c.KeepGear.Value) Store.S.Players.Clear();
+            CompanyStorage.OnFired();
             foreach (var r in Store.S.Robots)
             {
                 if (r.Current == null) continue;
