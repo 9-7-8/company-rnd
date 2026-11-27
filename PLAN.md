@@ -53,7 +53,7 @@ The tension in the loop is the extraction-shooter one: **every research item is 
 2. **First unlocks.** The one-use teleporter (from new "broken teleporter" scrap), one or two other consumables and one weapon.
 3. **Storage depot** at the Company for spare gear.
 4. **Specimens.** A capture tool, specimen jars, research from specimens, and display tanks at the base.
-5. **Base dressing.** Ship decorations placed on the Company moon, then pets.
+5. ~~Base dressing~~: **cut on 2026-11-27.** No decorations. Specimen displays and shelves stay (see TECH-TREE.md).
 
 ## Decisions (the user, 2026-11-27)
 - **What survives a firing:** set in the config file. There are four on/off settings, all on by default: **gear**, **scrap**, **upgrades**, **cosmetics**. Each one switches off separately.

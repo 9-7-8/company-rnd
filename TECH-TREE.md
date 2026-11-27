@@ -160,13 +160,9 @@ Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect 
 
 ## Base (Company moon)
 - **A new annex** is built onto the **right side** of the Company building (K1). It holds the benches, robots and displays.
-- **Cosmetics can be placed almost anywhere on the Company moon**, not only in the annex.
-- **Stackable shelves:** up to **3 high**. Items sit on them the way they do on the ship's shelf (K2).
-- **Cosmetics cost credits** (S4).
-- **Decorations (K3):**
-  - **Lamps**, like the ones on some vanilla moons.
-  - **Flat-image decor**: signs, stickers and rugs made from images the user picks (folder: `decor-images/`).
-  - **Ship decorations** you've stored.
+- **Stackable shelves:** up to **3 high**. Items sit on them the way they do on the ship's shelf (K2). Bought with credits. They hold stored gear and the robots' production output.
+- **Scope (the user, 2026-11-27):** no decorations. Flat images, lamps and placing ship furniture are **cut**, because the images raise licensing problems and decor is out of scope. The mod sticks to what makes late-game progression feel better.
+  - *My reading:* specimen displays stay, because choosing between displaying and researching is part of progression. Shelves stay because they're storage.
 
 ## Information on the bench screen
 - **Spawn tables:** which moons each research input turns up on, and how often. **These are worked out by the game itself at load time** from its actual spawn data, so they stay right with any moons or scrap mods installed.
@@ -179,7 +175,7 @@ Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect 
 
 ## Compatibility and release
 - With **Lategame Upgrades**, similar effects **stack** (X1).
-- **It starts as friends-only, with the aim of publishing on Thunderstore later** (X2). Models and images therefore have to be under licences that allow publishing from the start (see MODELS.md).
+- **It starts as friends-only, with the aim of publishing on Thunderstore later** (X2). Models therefore have to be under licences that allow publishing from the start (see MODELS.md).
 
 ## Still open
-- Nothing in the design. Next: the user picks the robot model and drops decor images.
+- Nothing in the design. The robot model is done (2026-11-27).

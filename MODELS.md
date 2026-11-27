@@ -58,7 +58,6 @@ licence: <exactly as shown, e.g. CC Attribution>
 | `research-bench` | The bench or workstation the robot stands at | |
 | `broken-teleporter-core` | New scrap | Small, sci-fi part |
 | `cracked-jetpack-thruster` | New scrap | |
-| `lamp` | Base lamp, like the ones on some vanilla moons | |
 | `shelf` | Stackable shelf | Should look stackable: flat top and bottom |
 | `terrarium`, `tank-tall`, `cage-giant`, `restraint-frame` | Specimen displays | |
 | `specimen-jar` | The capture jar | |
