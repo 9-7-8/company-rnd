@@ -69,12 +69,20 @@ namespace CompanyRnD
                     break;
                 }
 
+                case "move":
+                {
+                    if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count || r.Pos == null || r.Pos.Length != 4) return;
+                    var robot = S.Robots[r.Robot];
+                    robot.Placed = true; robot.X = r.Pos[0]; robot.Y = r.Pos[1]; robot.Z = r.Pos[2]; robot.Yaw = r.Pos[3];
+                    break;
+                }
+
                 case "cancel":
                 {
                     if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
                     var robot = S.Robots[r.Robot];
                     if (robot.Current == null || !robot.Current.CancelAllowed) return;
-                    SpawnScrapAtBench(robot.Current.InputItem, robot.Current.InputValue);
+                    SpawnScrapAtBench(r.Robot, robot.Current.InputItem, robot.Current.InputValue);
                     Net.NoticeAll($"{robot.Name} stopped researching and returned the {robot.Current.InputItem}.");
                     robot.Current = null;
                     break;
@@ -147,7 +155,7 @@ namespace CompanyRnD
                 if (p.DurationCopies >= need) { p.DurationLevel++; p.DurationCopies = 0; what = $"{g.Name} now lasts {DurationName(p.DurationLevel)}"; }
                 else what = $"{g.Name} duration: {p.DurationCopies}/{need} samples toward {DurationName(p.DurationLevel + 1)}";
             }
-            Net.NoticeAll($"{robot.Name} finished! {what}.");
+            Net.NoticeAll($"{robot.Name} finished! {what}.", Store.S.Robots.IndexOf(robot), "Celebrate");
         }
 
         /// <summary>Ship left a moon. Clears cancel rights and counts down one-moon effects.</summary>
@@ -180,11 +188,11 @@ namespace CompanyRnD
         }
 
         // ---------------- helpers ----------------
-        static void SpawnScrapAtBench(string itemName, int value)
+        static void SpawnScrapAtBench(int robot, string itemName, int value)
         {
             var item = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(i => i.itemName == itemName);
             if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"Can't return {itemName}: item not found"); return; }
-            var pos = (Runner.BenchPosition ?? StartOfRound.Instance.localPlayerController.transform.position) + Vector3.up * 1.2f;
+            var pos = (Stations.ScrapSpot(robot) ?? StartOfRound.Instance.localPlayerController.transform.position + Vector3.up) + Vector3.up * 0.1f;
             var go = UnityEngine.Object.Instantiate(item.spawnPrefab, pos, Quaternion.identity);
             var grab = go.GetComponent<GrabbableObject>();
             grab.fallTime = 0f;

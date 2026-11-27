@@ -20,7 +20,11 @@ namespace CompanyRnD
     internal class Robot
     {
         public string Name;
+        public string Palette = "factory";
         public Project Current;
+        // where its station stands at the Company (set when first placed or moved)
+        public bool Placed;
+        public float X, Y, Z, Yaw;
     }
 
     internal class GearProgress

@@ -7,10 +7,11 @@ namespace CompanyRnD
 {
     internal class Request
     {
-        public string Type;      // hello, start, cancel, rename, buy
+        public string Type;      // hello, start, cancel, rename, buy, move
         public int Robot;
         public string GearId, Track, Item, Name, Player;
         public int Value, Slot;
+        public float[] Pos;      // move: x, y, z, yaw
     }
 
     internal class Reply
@@ -18,6 +19,8 @@ namespace CompanyRnD
         public string Type;      // consume, notice
         public int Slot;
         public string Item, Text;
+        public int Robot = -1;   // notice about a robot finishing: it celebrates
+        public string Anim;
     }
 
     /// <summary>Host-authoritative messaging with named messages (no network prefabs needed).</summary>
@@ -83,10 +86,10 @@ namespace CompanyRnD
                 NM.CustomMessagingManager.SendNamedMessage(n, client, w, NetworkDelivery.ReliableFragmentedSequenced));
         }
 
-        public static void NoticeAll(string text)
+        public static void NoticeAll(string text, int robot = -1, string anim = null)
         {
-            Runner.OnReply(new Reply { Type = "notice", Text = text });
-            var rep = new Reply { Type = "notice", Text = text };
+            var rep = new Reply { Type = "notice", Text = text, Robot = robot, Anim = anim };
+            Runner.OnReply(rep);
             foreach (var c in NM.ConnectedClientsIds)
                 if (c != NM.LocalClientId) ReplyTo(c, rep);
         }

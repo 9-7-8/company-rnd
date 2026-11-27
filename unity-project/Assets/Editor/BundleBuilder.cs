@@ -1,0 +1,177 @@
+// Builds the Company R&D asset bundle: robot (22 palette materials, animator) and bench, as prefabs.
+// Run: Unity.exe -batchmode -projectPath <this project> -executeMethod BundleBuilder.Build -quit -logFile <log>
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEngine;
+
+public static class BundleBuilder
+{
+    const string Root = "Assets/CompanyRnD";
+    const string Gen = Root + "/Generated";
+    const string BundleName = "companyrnd";
+    static readonly string[] Loops = { "Idle", "Working", "Sleep" };
+    static readonly List<string> report = new List<string>();
+
+    [Serializable] class Palette { public string name, file, maskmap; }
+    [Serializable] class PaletteList { public Palette[] items; }
+
+    public static void Build()
+    {
+        try { BuildInner(); }
+        catch (Exception e) { Debug.LogError("BUNDLE FAILED: " + e); EditorApplication.Exit(1); }
+    }
+
+    static void BuildInner()
+    {
+        AssetDatabase.Refresh();
+        Directory.CreateDirectory(Gen);
+
+        // ---- textures ----
+        foreach (var path in Directory.GetFiles(Root, "*.png", SearchOption.AllDirectories).Select(p => p.Replace('\\', '/')))
+        {
+            var ti = (TextureImporter)AssetImporter.GetAtPath(path);
+            bool normal = path.Contains("_Normal"), linear = normal || path.Contains("_MaskMap");
+            ti.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+            ti.sRGBTexture = !linear;
+            ti.maxTextureSize = 1024;
+            ti.SaveAndReimport();
+        }
+
+        // ---- models ----
+        var robotPath = Root + "/Robot/RobotAnimated.fbx";
+        var mi = (ModelImporter)AssetImporter.GetAtPath(robotPath);
+        mi.materialImportMode = ModelImporterMaterialImportMode.None;
+        mi.animationType = ModelImporterAnimationType.Generic;
+        mi.SaveAndReimport();
+        var clipsIn = mi.defaultClipAnimations;
+        foreach (var c in clipsIn)
+        {
+            c.name = c.name.Contains("|") ? c.name.Substring(c.name.LastIndexOf('|') + 1) : c.name;
+            c.loopTime = Loops.Contains(c.name);
+        }
+        mi.clipAnimations = clipsIn;
+        mi.SaveAndReimport();
+        report.Add("clips: " + string.Join(", ", clipsIn.Select(c => c.name)));
+
+        var benchPath = Root + "/Bench/Bench.fbx";
+        var bi = (ModelImporter)AssetImporter.GetAtPath(benchPath);
+        bi.materialImportMode = ModelImporterMaterialImportMode.None;
+        bi.animationType = ModelImporterAnimationType.None;
+        bi.SaveAndReimport();
+
+        // ---- materials ----
+        var lit = Shader.Find("HDRP/Lit");
+        if (lit == null) throw new Exception("HDRP/Lit shader not found");
+        Material MakeMat(string name, string baseTex, string normalTex, string maskTex)
+        {
+            var m = new Material(lit) { name = name };
+            m.SetTexture("_BaseColorMap", AssetDatabase.LoadAssetAtPath<Texture2D>(baseTex));
+            m.SetTexture("_NormalMap", AssetDatabase.LoadAssetAtPath<Texture2D>(normalTex));
+            m.SetTexture("_MaskMap", AssetDatabase.LoadAssetAtPath<Texture2D>(maskTex));
+            m.SetFloat("_Metallic", 1f);
+            m.EnableKeyword("_NORMALMAP"); m.EnableKeyword("_NORMALMAP_TANGENT_SPACE"); m.EnableKeyword("_MASKMAP");
+            try { UnityEditor.Rendering.HighDefinition.HDShaderUtils.ResetMaterialKeywords(m); } catch (Exception e) { report.Add("keyword reset skipped: " + e.Message); }
+            var p = $"{Gen}/{name}.mat";
+            AssetDatabase.CreateAsset(m, p);
+            return AssetDatabase.LoadAssetAtPath<Material>(p);
+        }
+
+        var tex = Root + "/Robot/Textures/";
+        var pals = JsonUtility.FromJson<PaletteList>("{\"items\":" + File.ReadAllText(tex + "palettes.json") + "}").items;
+        Material factory = null;
+        foreach (var p in pals)
+        {
+            var m = MakeMat("Robot_" + p.name, tex + p.file, tex + "Robot_Normal.png", tex + p.maskmap);
+            if (p.name == "factory") factory = m;
+        }
+        report.Add($"robot materials: {pals.Length}");
+        var benchMat = MakeMat("Bench", Root + "/Bench/Textures/Bench_BaseColor.png", Root + "/Bench/Textures/Bench_Normal.png", Root + "/Bench/Textures/Bench_MaskMap.png");
+
+        // ---- animator ----
+        var clips = AssetDatabase.LoadAllAssetsAtPath(robotPath).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview")).ToList();
+        var ac = AnimatorController.CreateAnimatorControllerAtPath(Gen + "/Robot.controller");
+        var sm = ac.layers[0].stateMachine;
+        foreach (var c in clips)
+        {
+            var st = sm.AddState(c.name); st.motion = c;
+            if (c.name == "Idle") sm.defaultState = st;
+        }
+
+        // ---- robot prefab: model rotated so it faces +Z ----
+        var robotModel = AssetDatabase.LoadAssetAtPath<GameObject>(robotPath);
+        var robotRoot = new GameObject("CompanyRnD_Robot");
+        var model = (GameObject)PrefabUtility.InstantiatePrefab(robotModel);
+        model.transform.SetParent(robotRoot.transform, false);
+        foreach (var r in model.GetComponentsInChildren<Renderer>()) r.sharedMaterial = factory;
+        var anim = model.GetComponent<Animator>() ?? model.AddComponent<Animator>();
+        anim.runtimeAnimatorController = ac;
+        anim.applyRootMotion = false;
+
+        // which way do the hands reach in "Working"? that's the robot's front
+        var work = clips.First(c => c.name == "Working");
+        var torso = model.GetComponentsInChildren<Transform>().First(t => t.name == "Torso1");
+        var hand = model.GetComponentsInChildren<Transform>().First(t => t.name == "Hand2_l");
+        var idle = clips.First(c => c.name == "Idle");
+        idle.SampleAnimation(model, 0); var h0 = hand.position - torso.position;
+        work.SampleAnimation(model, 0); var h1 = hand.position - torso.position;
+        var front = Vector3.ProjectOnPlane(h1 - h0, Vector3.up).normalized;
+        float yaw = Vector3.SignedAngle(front, Vector3.forward, Vector3.up);
+        yaw = Mathf.Round(yaw / 90f) * 90f;
+        model.transform.localRotation = Quaternion.Euler(0, yaw, 0);
+        idle.SampleAnimation(model, 0);
+        report.Add($"robot front before turn: {front}, turned by {yaw} deg");
+        var robotBounds = Bounds(model);
+        report.Add($"robot bounds: {robotBounds.size}");
+
+        // ---- bench prefab: narrow side along X, collider ----
+        var benchModel = AssetDatabase.LoadAssetAtPath<GameObject>(benchPath);
+        var benchRoot = new GameObject("CompanyRnD_Bench");
+        var bm = (GameObject)PrefabUtility.InstantiatePrefab(benchModel);
+        bm.transform.SetParent(benchRoot.transform, false);
+        foreach (var r in bm.GetComponentsInChildren<Renderer>()) r.sharedMaterial = benchMat;
+        var bb = Bounds(bm);
+        if (bb.size.x > bb.size.z) { bm.transform.localRotation = Quaternion.Euler(0, 90, 0); bb = Bounds(bm); }
+        var col = benchRoot.AddComponent<BoxCollider>();
+        col.center = bb.center; col.size = bb.size;
+        var top = new GameObject("ScrapSpot").transform; // where the researched scrap rests
+        top.SetParent(benchRoot.transform, false);
+        top.localPosition = new Vector3(bb.center.x, bb.max.y + 0.02f, bb.center.z);
+        report.Add($"bench bounds: {bb.size}, top at {bb.max.y}");
+
+        // ---- station: robot + bench as one movable unit ----
+        var station = new GameObject("CompanyRnD_Station");
+        var rs = UnityEngine.Object.Instantiate(robotRoot, station.transform); rs.name = "Robot";
+        var bs = UnityEngine.Object.Instantiate(benchRoot, station.transform); bs.name = "Bench";
+        bs.transform.localPosition = new Vector3(0, 0, 0.62f);
+
+        foreach (var (go, name) in new[] { (robotRoot, "CompanyRnD_Robot"), (benchRoot, "CompanyRnD_Bench"), (station, "CompanyRnD_Station") })
+        {
+            PrefabUtility.SaveAsPrefabAsset(go, $"{Gen}/{name}.prefab");
+            UnityEngine.Object.DestroyImmediate(go);
+        }
+
+        // ---- bundle ----
+        foreach (var p in AssetDatabase.FindAssets("", new[] { Gen }).Select(AssetDatabase.GUIDToAssetPath))
+            AssetImporter.GetAtPath(p).SetAssetBundleNameAndVariant(BundleName, "");
+        var outDir = "Build";
+        Directory.CreateDirectory(outDir);
+        var manifest = BuildPipeline.BuildAssetBundles(outDir, BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.StandaloneWindows64);
+        if (manifest == null) throw new Exception("BuildAssetBundles returned null");
+        report.Add("bundle assets: " + string.Join(", ", AssetDatabase.GetAssetPathsFromAssetBundle(BundleName).Select(Path.GetFileName)));
+        File.WriteAllLines(Path.Combine(outDir, "build-report.txt"), report);
+        Debug.Log("BUNDLE OK\n" + string.Join("\n", report));
+    }
+
+    static Bounds Bounds(GameObject go)
+    {
+        var rs = go.GetComponentsInChildren<Renderer>();
+        var b = rs[0].bounds;
+        foreach (var r in rs) b.Encapsulate(r.bounds);
+        b.center -= go.transform.parent != null ? go.transform.parent.position : Vector3.zero;
+        return b;
+    }
+}
