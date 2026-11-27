@@ -51,7 +51,35 @@ licence: <exactly as shown, e.g. CC Attribution>
 - **Not fine either: NonCommercial (NC).** The mod is meant for Thunderstore later (the user, 2026-11-27), so only use licences that already allow publishing.
 - **Not fine:** NoDerivatives (ND), because we have to change the model. Also avoid Sketchfab Store purchases ("Standard" or "Editorial" licence), because their terms limit redistribution. Mod files can be unpacked, so treat them as redistributed.
 
-## Models the plan currently needs
+## Models still needed (updated 2026-11-27)
+Ordered by when they're needed. Where a vanilla model would work, I'll **reuse the game's own model** instead, so you don't need to find those (marked *reuse*).
+
+**Version 2 (base and first gear)**
+| Folder | What | Look for |
+|---|---|---|
+| `research-bench` | The workstation each robot stands at; it holds the screen | Sci-fi workbench or console, about waist height |
+| `broken-teleporter-core` | New scrap | Small glowing sci-fi core or capsule |
+| `upgrade-module` | **One model for every passive item** (Hushed Steps, Fog Vision, Plating and so on), recoloured per item | Small cartridge, chip or canister you could clip onto a suit |
+| `recall-beacon` | Recall Beacon I and II and the Relay Beacon (recoloured) | Handheld beacon, puck or remote with an antenna |
+| `stim-shot` | Stim Shot | Syringe or auto-injector |
+
+**Later**
+| Folder | What | Look for |
+|---|---|---|
+| `cracked-jetpack-thruster` | New scrap | Thruster or nozzle part |
+| `lidar-device` | LIDAR Pulse | Handheld scanner |
+| `breaching-hammer` | Weapon | Sledgehammer or industrial hammer |
+| `arc-rifle` | Weapon | Sci-fi rifle with coils |
+| `shrink-ray`, `freeze-ray` | Weapons | Chunky retro ray guns (one model could do both, recoloured) |
+| `frag-grenade` | Weapon | Grenade |
+| `turret-smg` | Weapon | Compact SMG, ideally boxy and industrial |
+| `shelf` | Stackable shelf | Metal shelving unit, flat top and bottom |
+| `terrarium`, `tank-tall`, `cage-giant`, `restraint-frame` | Specimen displays | Glass tank, tall cylinder tank, large cage, restraint frame |
+
+*Reuse (no search needed):* Specimen Jar (the game's pickle jar), Scare Horn (air horn), Trap Jammer (remote), Flare Pack, Portable Mine (landmine), Stun Grenade+ (stun grenade), Company Shotgun (shotgun), Headlamp (flashlight parts). The robot is done.
+
+## Original list (2026-11-27, superseded)
+
 | Folder | What | Notes |
 |---|---|---|
 | `robot` | The research robot | **Done 2026-11-27:** Robot M.A.N.U.L., with 12 palettes. See `unity-assets/Robot/README.md`. |
