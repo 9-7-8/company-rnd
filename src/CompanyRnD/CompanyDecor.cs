@@ -21,8 +21,32 @@ namespace CompanyRnD
             Research.AtCompany && StartOfRound.Instance != null && StartOfRound.Instance.shipHasLanded && !StartOfRound.Instance.shipIsLeaving;
 
         /// <summary>Every frame: stretch the ship's "inside" while placing outside at the Company; show or hide pieces.</summary>
+        /// <summary>At the Company for as long as its map is loaded: from early in the landing until after takeoff,
+        /// so pieces stay on the ground and you watch them shrink away as you leave.</summary>
+        static bool CompanyMapLoaded()
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByName(Research.CompanyScene);
+            return scene.IsValid() && scene.isLoaded;
+        }
+
+        static bool hooked;
+        /// <summary>Re-place pieces right before each frame is drawn, after the ship has moved for that frame
+        /// (furniture may be attached to the ship underneath).</summary>
+        static void BeforeRender()
+        {
+            if (!CompanyMapLoaded()) return;
+            foreach (var d in Store.S.CompanyDecor)
+            {
+                var p = Find(d.Id);
+                if (p?.parentObject == null) continue;
+                if (Build != null && Build.InBuildMode && Build.placingObject == p) continue;
+                p.parentObject.transform.SetPositionAndRotation(new Vector3(d.X, d.Y, d.Z), Quaternion.Euler(d.RX, d.RY, d.RZ));
+            }
+        }
+
         public static void Tick()
         {
+            if (!hooked) { Application.onBeforeRender += BeforeRender; hooked = true; }
             var sor = StartOfRound.Instance;
             if (sor == null) return;
             if (shipBox == null) { shipBox = sor.shipInnerRoomBounds as BoxCollider; if (shipBox != null) shipBoxSize = shipBox.size; }
@@ -62,7 +86,7 @@ namespace CompanyRnD
         {
             var decor = Store.S.CompanyDecor;
             if (decor.Count == 0) return;
-            bool here = AllowedHere() || (Research.AtCompany && StartOfRound.Instance != null && !StartOfRound.Instance.inShipPhase);
+            bool here = CompanyMapLoaded();
             foreach (var d in decor)
             {
                 var p = Find(d.Id);
