@@ -5,8 +5,6 @@ assets-source/**/*.glb
 decor-images/*.png
 decor-images/*.jpg
 assets-source/**/extracted/
-unity-assets/**/*.fbx
-unity-assets/**/Textures/*.png
 src/**/bin/
 src/**/obj/
 unity-project/Library/
@@ -21,3 +19,4 @@ unity-project/Build/
 unity-project/build.log
 unity-project/Assets/Resources/
 unity-project/Assets/Resources.meta
+unity-assets/**/_mask-debug.png

@@ -107,7 +107,8 @@ public static class BundleBuilder
         var model = (GameObject)PrefabUtility.InstantiatePrefab(robotModel);
         model.transform.SetParent(robotRoot.transform, false);
         foreach (var r in model.GetComponentsInChildren<Renderer>()) r.sharedMaterial = factory;
-        var anim = model.GetComponent<Animator>() ?? model.AddComponent<Animator>();
+        var anim = model.GetComponent<Animator>();
+        if (anim == null) anim = model.AddComponent<Animator>(); // Unity's fake-null breaks '??'
         anim.runtimeAnimatorController = ac;
         anim.applyRootMotion = false;
 
