@@ -7,6 +7,8 @@ date: 2026-11-27
 
 # Testing (Claude's draft)
 
+**Test profile mods (2026-11-27):** BepInExPack, Lategame Upgrades and its dependencies, and **More Company** 1.14.0 (almost everyone plays with it, so we test with it too).
+
 ## Before building the rest of the recipes (2026-11-27)
 These are the core systems every new recipe will reuse. If any of them is broken, every recipe built on top inherits the bug. Tick them off in game.
 
