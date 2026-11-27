@@ -53,6 +53,7 @@ namespace CompanyRnD
         public Dictionary<string, GearProgress> Gear = new Dictionary<string, GearProgress>();
         public Dictionary<string, List<ActiveEffect>> Players = new Dictionary<string, List<ActiveEffect>>();
         public List<string> SeenItems = new List<string>(); // for "no spoilers"
+        public List<DecorSpot> CompanyDecor = new List<DecorSpot>(); // ship furniture placed outside at the Company
 
         public GearProgress Progress(string id)
         {

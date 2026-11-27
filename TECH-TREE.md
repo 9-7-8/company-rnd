@@ -169,7 +169,8 @@ Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect 
 ## Base (Company moon)
 - **No annex** (Isabel, 2026-11-27: there's plenty of room). Stations stand on the ground in front of the ship, backed against the wall.
 - **Stackable shelves:** up to **3 high**. Items sit on them the way they do on the ship's shelf (K2). Bought with credits. They hold stored gear and the robots' production output.
-- **Scope (Isabel, 2026-11-27):** no decorations. Flat images, lamps and placing ship furniture are **cut**, because the images raise licensing problems and decor is out of scope. The mod sticks to what makes late-game progression feel better.
+- **Ship furniture at the Company (Isabel, 2026-11-27, later):** *existing* ship furniture and decorations can be moved out of the ship with build mode (B) and placed anywhere at the Company, and they stay there between visits. This is needed to use the Company as a storage base (for example, shelves). *New* decorations remain out of scope. Built: pieces placed outside are saved at their Company spot, hidden while away and back when you land. Items left on them still vanish when the ship leaves (the game deletes items outside the ship) until Phase 3 storage saves and respawns them.
+- **Scope (Isabel, 2026-11-27):** no new decorations. Flat images, lamps and placing ship furniture are **cut**, because the images raise licensing problems and decor is out of scope. The mod sticks to what makes late-game progression feel better.
   - *My reading:* specimen displays stay, because choosing between displaying and researching is part of progression. Shelves stay because they're storage.
 
 ## Information on the bench screen
