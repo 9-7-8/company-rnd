@@ -35,3 +35,163 @@ pink-green-blue
   --colour-6: #9d9790;
   --colour-7: #fefefd;
 }
+fruit
+.fruit-palette {
+  --cherry: #DB1374;
+  --blueberry: #B9C9E7;
+  --limeade: #DBE586;
+  --strawberry: #EFC0DA;
+  --raspberry: #991E5A;
+}
+2026
+.palette-2026 {
+  --navy: #000180;
+  --lime-cream: #D0FFA3;
+  --mauve: #E7A0FE;
+  --frosted-blue: #83E7FF;
+  --digital-blue: #006EE9;
+}
+/* Image 1 */
+.palette-petal-bubblegum-tech {
+  --petal-frost: #FFDEF9;
+  --bubblegum-fizz: #FD5EBB;
+  --tech-blue: #1C61C6;
+}
+
+/* Image 2 */
+.palette-shimery-orchid {
+  --shimery-gold: #F9D877;
+  --orchid: #A051A8;
+}
+
+/* Image 3 */
+.palette-fuchsia-lime {
+  --fuchsia: #DB1374;
+  --lime: #DBE586;
+}
+
+/* Image 4 */
+.palette-teal-cotton-candy {
+  --teal: #07BEB8;
+  --cotton-candy: #8F3985;
+}
+
+/* Image 5 */
+.palette-deep-lilac-tea-green {
+  --deep-lilac: #9955BB;
+  --tea-green: #D0F0C0;
+}
+
+/* Image 6 */
+.palette-lavanda-amarillo {
+  --lavanda-nevada: #A4B5FF;
+  --amarillo-limonada: #FFEB97;
+}
+/* Image 1 */
+.palette-icy-blue-berry-red {
+  --icy-blue: #B3E5FC;
+  --berry-red: #C1121F;
+}
+
+/* Image 2 */
+.palette-pink-petals-soothing-green {
+  --pink-petals: #EF7F99;
+  --soothing-green: #A7CC68;
+}
+
+/* Image 3 */
+.palette-cobalt-citron {
+  --cobalt: #363995;
+  --citron: #F4F197;
+}
+
+/* Image 4 */
+.palette-ball-blue-neon-yellow {
+  --ball-blue: #3DA9D8;
+  --neon-yellow: #F1FF0A;
+}
+
+/* Image 5 */
+.palette-bright-yellow-royal-blue {
+  --bright-yellow: #F4E11B;
+  --royal-blue: #0035AD;
+}
+
+/* Image 6 */
+.palette-teal-beige {
+  --teal: #008080;
+  --beige: #F5F5DC;
+}
+
+/* Image 7 */
+.palette-baby-blue-sunset-orange {
+  --baby-blue: #A4E1FF;
+  --sunset-orange: #FF9460;
+}
+
+/* Image 8 */
+.palette-red-crayola-gunmetal {
+  --red-crayola: #ED254E;
+  --gunmetal: #002A32;
+}
+/* Image 1 */
+.palette-darkred-blackolive-platinum {
+  --dark-red: #8C0007;
+  --black-olive: #25291C;
+  --platinum: #E6E1DE;
+}
+
+/* Image 2 */
+.palette-acidgreen-darkpurple {
+  --acid-green: #9EFF1F;
+  --dark-purple: #35142D;
+}
+
+/* Image 3 */
+.palette-greys-pink {
+  --charcoal: #363636;
+  --dark-grey: #494949;
+  --pink: #E9165D;
+}
+
+/* Image 4 */
+.palette-cotton-cherry-maroon-noir {
+  --cotton: #EDEBDD;
+  --cherry-red: #810100;
+  --maroon: #630000;
+  --noir-black: #1B1717;
+}
+
+/* Image 5 */
+.palette-blue-green-lightblue-darkblue {
+  --blue: #136CFC;
+  --dark-blue: #152641;
+  --green: #C3F84A;
+  --light-blue: #E8F4FC;
+}
+
+/* Image 6 */
+.palette-neon-venom-graphite {
+  --neon-venom: #39FF14;
+  --graphite: #1A1A1A;
+}
+
+/* Image 7 */
+.palette-black-violet-white-lime {
+  --black: #000000;
+  --violet: #7E3BED;
+  --white: #FFFFFF;
+  --lime: #C6FF34;
+}
+
+/* Image 8 */
+.palette-lemon-bloom {
+  --lemon: #FAFFC7;
+  --bloom: #FFD1D5;
+}
+
+/* Image 9 */
+.palette-alien-gross-frutiger-blue {
+  --alien-gross: #A6EA3B;
+  --frutiger-blue: #0088E8;
+}

@@ -67,6 +67,7 @@ namespace CompanyRnD
         {
             var robots = Store.S.Robots;
             while (All.Count > robots.Count) { Object.Destroy(All[All.Count - 1].Root); All.RemoveAt(All.Count - 1); }
+            bool placedOne = false; // place at most one new station per frame, so each sees the ones before it
             for (int i = 0; i < robots.Count; i++)
             {
                 if (i >= All.Count) All.Add(Spawn(i));
@@ -77,14 +78,16 @@ namespace CompanyRnD
                     st.Root.transform.rotation = Quaternion.Euler(0, r.Yaw, 0);
                     if (!st.Root.activeSelf) st.Root.SetActive(true);
                 }
-                else if (!r.Placed && !st.Root.activeSelf && Time.time >= st.NextTry)
+                else if (!r.Placed && !st.Root.activeSelf && !placedOne && Time.time >= st.NextTry)
                 {
                     st.NextTry = Time.time + 0.5f;
                     var spot = DefaultSpot(i);
                     if (spot != null)
                     {
+                        placedOne = true;
                         st.Root.transform.SetPositionAndRotation(spot.Value.pos, Quaternion.Euler(0, spot.Value.yaw, 0));
                         st.Root.SetActive(true);
+                        Plugin.Log.LogInfo($"Station {i} ({r.Palette}) placed at {spot.Value.pos}");
                         // the host remembers it, so next time it's there from the start of the landing
                         if (Net.IsHost)
                         {
@@ -280,8 +283,11 @@ namespace CompanyRnD
             for (int k = 1; k < 200; k++)
             {
                 var slot = basePos + left * Spacing * k;
+                // taken by a saved spot, or by a station standing there right now
                 bool taken = robots.Where((r, j) => j != index && r.Placed)
-                    .Any(r => Vector3.Distance(new Vector3(r.X, slot.y, r.Z), slot) < Spacing * 0.5f);
+                                 .Any(r => Vector3.Distance(new Vector3(r.X, slot.y, r.Z), slot) < Spacing * 0.5f)
+                             || All.Where((s, j) => j != index && s.Root != null && s.Root.activeSelf)
+                                 .Any(s => Vector3.Distance(new Vector3(s.Root.transform.position.x, slot.y, s.Root.transform.position.z), slot) < Spacing * 0.5f);
                 if (taken) continue;
                 var g = Ground(slot, basePos.y + 1.5f, 3f);
                 if (g != null && Mathf.Abs(g.Value.point.y - basePos.y) < 0.5f) slot.y = g.Value.point.y;
