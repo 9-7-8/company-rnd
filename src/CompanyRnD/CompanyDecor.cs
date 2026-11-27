@@ -76,12 +76,35 @@ namespace CompanyRnD
         }
 
         /// <summary>Hidden means fully gone on other moons: not drawn, not solid, no "Sit"/"Use" spots, no light, no sound.</summary>
+        /// Showing again puts back exactly what was on before hiding: furniture has helper boxes that are meant to
+        /// stay invisible (switching everything on showed a red box round the microwave).
+        static readonly Dictionary<GameObject, List<(Component c, bool was)>> hiddenState = new Dictionary<GameObject, List<(Component, bool)>>();
         static void Show(GameObject go, bool on)
         {
-            foreach (var r in go.GetComponentsInChildren<Renderer>(true)) r.enabled = on;
-            foreach (var c in go.GetComponentsInChildren<Collider>(true)) c.enabled = on;
-            foreach (var l in go.GetComponentsInChildren<Light>(true)) l.enabled = on;
-            foreach (var a in go.GetComponentsInChildren<AudioSource>(true)) a.mute = !on;
+            if (!on)
+            {
+                if (hiddenState.ContainsKey(go)) return; // already hidden
+                var saved = new List<(Component, bool)>();
+                foreach (var r in go.GetComponentsInChildren<Renderer>(true)) { saved.Add((r, r.enabled)); r.enabled = false; }
+                foreach (var c in go.GetComponentsInChildren<Collider>(true)) { saved.Add((c, c.enabled)); c.enabled = false; }
+                foreach (var l in go.GetComponentsInChildren<Light>(true)) { saved.Add((l, l.enabled)); l.enabled = false; }
+                foreach (var a in go.GetComponentsInChildren<AudioSource>(true)) { saved.Add((a, a.mute)); a.mute = true; }
+                hiddenState[go] = saved;
+                return;
+            }
+            if (!hiddenState.TryGetValue(go, out var list)) return; // never hidden: leave it exactly as the game has it
+            foreach (var (c, was) in list)
+            {
+                if (c == null) continue;
+                switch (c)
+                {
+                    case Renderer r: r.enabled = was; break;
+                    case Collider col: col.enabled = was; break;
+                    case Light l: l.enabled = was; break;
+                    case AudioSource a: a.mute = was; break;
+                }
+            }
+            hiddenState.Remove(go);
         }
 
         /// <summary>After any placement (it runs on every player's game): record or forget the piece's Company spot.</summary>
