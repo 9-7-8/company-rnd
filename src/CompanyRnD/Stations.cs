@@ -52,6 +52,7 @@ namespace CompanyRnD
 
         public static void Clear()
         {
+            PaintShop.ReleaseAll();
             foreach (var s in All) if (s.Root != null) Object.Destroy(s.Root);
             All.Clear();
         }

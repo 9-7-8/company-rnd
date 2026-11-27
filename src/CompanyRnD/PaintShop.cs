@@ -43,6 +43,23 @@ namespace CompanyRnD
             Plugin.Log.LogInfo($"Robot paint shop ready: {list.Count} colours");
         }
 
+        /// <summary>Frees every painted colour (they're only needed while robots are on screen at the Company).
+        /// Called when leaving the Company; colours are repainted next time they're needed.</summary>
+        public static void ReleaseAll()
+        {
+            int n = 0;
+            foreach (var kv in cache.ToList())
+            {
+                if (kv.Value == factory) continue;
+                var bt = kv.Value.GetTexture("_BaseColorMap"); var mt = kv.Value.GetTexture("_MaskMap");
+                if (bt != null && bt != factory.GetTexture("_BaseColorMap")) UnityEngine.Object.Destroy(bt);
+                if (mt != null && mt != factory.GetTexture("_MaskMap")) UnityEngine.Object.Destroy(mt);
+                UnityEngine.Object.Destroy(kv.Value);
+                cache.Remove(kv.Key); n++;
+            }
+            if (n > 0) Plugin.Log.LogInfo($"Released {n} painted robot colours");
+        }
+
         /// <summary>The material for a colour, painting it now if it hasn't been yet.</summary>
         public static Material Get(string name)
         {
@@ -101,8 +118,10 @@ namespace CompanyRnD
                 }
                 outPx[i] = new Color32((byte)(r * 255f + 0.5f), (byte)(g * 255f + 0.5f), (byte)(bl * 255f + 0.5f), 255);
             }
-            var t = new Texture2D(w, h, TextureFormat.RGBA32, true, false) { name = "Robot_BaseColor_" + p.name };
-            t.SetPixels32(outPx); t.Apply(true, true);
+            // RGB without alpha compresses to DXT1: about 0.7 MB on the graphics card instead of 5 MB
+            var t = new Texture2D(w, h, TextureFormat.RGB24, true, false) { name = "Robot_BaseColor_" + p.name };
+            t.SetPixels32(outPx); t.Apply(true, false);
+            t.Compress(false); t.Apply(false, true);
             return t;
         }
 
@@ -118,7 +137,8 @@ namespace CompanyRnD
                 outPx[i] = new Color32((byte)(met * 255f + 0.5f), m.g, m.b, (byte)(sm * 255f + 0.5f));
             }
             var t = new Texture2D(w, h, TextureFormat.RGBA32, true, true) { name = "Robot_MaskMap_custom" };
-            t.SetPixels32(outPx); t.Apply(true, true);
+            t.SetPixels32(outPx); t.Apply(true, false);
+            t.Compress(false); t.Apply(false, true);
             return t;
         }
     }
