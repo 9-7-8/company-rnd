@@ -1,7 +1,8 @@
 """python tools/import_palettes.py <new_robot_colors.txt> <extra palettes json>
 
 Reads the user's colour lists (a name line, then CSS custom properties; or a `.palette-name { ... }` block)
-and turns each into a robot palette: trim = the most vivid colour, panels = the next strongest colour,
+and turns each into a robot palette. If the colours are labelled --panels, --trim and --metal, those are used
+as given. Otherwise: trim = the most vivid colour, panels = the next strongest colour,
 metal = the most neutral colour when there are 3 or more (otherwise the original silver).
 Appends to the JSON list that tools/robot_palettes.py reads. Which colour goes where is a heuristic;
 edit the JSON by hand to change any of them.
@@ -25,9 +26,9 @@ for raw in text.splitlines():
     m = re.match(r"^\.palette-([\w-]+)\s*\{", line) or re.match(r"^\.([\w-]+)-palette\s*\{", line) or re.match(r"^\.([\w-]+)\s*\{", line)
     if m:
         flush(); name = m.group(1); continue
-    m = re.match(r"^--[\w-]+:\s*(#[0-9a-fA-F]{6})", line)
+    m = re.match(r"^--([\w-]+):\s*(#[0-9a-fA-F]{6})", line)
     if m:
-        cols.append(m.group(1).lower()); continue
+        cols.append((m.group(1).lower(), m.group(2).lower())); continue
     if not line.startswith("--") and "{" not in line:
         flush(); name = line
 flush()
@@ -45,8 +46,19 @@ def slug(n):
 existing = json.load(open(out)) if os.path.exists(out) else []
 have = {p["name"] for p in existing}
 added = []
-for n, c in palettes:
-    c = list(dict.fromkeys(c))
+for n, labelled in palettes:
+    labels = dict(labelled)
+    if "panels" in labels and "trim" in labels:
+        # the colours say where they go (--panels / --trim / --metal): use that, no guessing
+        body, trim, metal = labels["panels"], labels["trim"], labels.get("metal")
+        s = slug(n)
+        if s in have:
+            continue
+        have.add(s)
+        entry = {"name": s, "body": body, "accent": trim, "metal": metal, "metallic": 0.6 if metal else None}
+        existing.append(entry); added.append(entry)
+        continue
+    c = list(dict.fromkeys(v for _, v in labelled))
     trim = max(c, key=vivid)
     rest = [x for x in c if x != trim]
     metal = None
