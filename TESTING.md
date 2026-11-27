@@ -11,10 +11,10 @@ date: 2026-11-27
 These are the core systems every new recipe will reuse. If any of them is broken, every recipe built on top inherits the bug. Tick them off in game.
 
 **Must work** (each new recipe depends on these):
-- [ ] **Start research:** hold a Hairdryer at an idle bench and press E. The scrap leaves your hand, appears in the tray, and the robot starts its Working animation.
-- [ ] **Take it back, same day:** E on the scrap puts it back in your hand; with full hands you get `[Hands full]`.
+- [x] **Start research:** *(confirmed by the user, 2026-11-27)* hold a Hairdryer at an idle bench and press E. The scrap leaves your hand, appears in the tray, and the robot starts its Working animation.
+- [x] **Take it back, same day:** *(confirmed 2026-11-27)* E on the scrap puts it back in your hand; with full hands you get `[Hands full]`.
 - [ ] **Locked after leaving:** start a project, fly away and come back. The scrap is still on the bench and the prompt says it's locked.
-- [ ] **Finishing:** `crd finish`, and once **for real** on a deadline (100% buying) day. You get the notice, the robot celebrates, and the gear shows in the bench menu and in `RND UNLOCKED`.
+- [ ] **Finishing:** *(`crd finish` on the same day confirmed 2026-11-27; a real deadline day still to test)* `crd finish`, and once **for real** on a deadline (100% buying) day. You get the notice, the robot celebrates, and the gear shows in the bench menu and in `RND UNLOCKED`.
 - [ ] **Buying:** the credits go down, `[owned]` shows, and the effect works. Featherfall means less fall damage and Plating less damage from anything. Both run out after the next moon.
 - [ ] **Improving:** research a second Hairdryer (effect +1, needs 1 copy), then duration (needs 1 copy, then 2). The levels and prices in the menu change, and **R** cycles between effect and duration at the bench.
 - [ ] **Save and reload:** quit to the menu and load again. Research in progress, unlocks, owned gear, robot names, colours and positions all survive.
