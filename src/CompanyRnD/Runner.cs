@@ -189,11 +189,22 @@ namespace CompanyRnD
             {
                 if (g.Id == "robot") { list.Add((g, "repair", "Repair into a new robot")); continue; }
                 var pr = Store.S.Progress(g.Id);
-                if (!pr.Unlocked) { list.Add((g, "unlock", $"Unlock {g.Name}")); continue; }
+                if (!pr.Unlocked)
+                {
+                    if (g.Requires == null || Store.S.Progress(g.Requires).Unlocked) list.Add((g, "unlock", $"Unlock {g.Name}"));
+                    continue;
+                }
                 if (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect)
                     list.Add((g, "effect", $"{g.Name} effect ({pr.EffectCopies + 1}/{Research.CopiesNeeded(pr.EffectLevel)} to level {pr.EffectLevel + 1})"));
                 if (pr.DurationLevel < 11)
-                    list.Add((g, "duration", $"{g.Name} duration ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {Research.DurationName(pr.DurationLevel + 1)})"));
+                    list.Add((g, "duration", $"{g.Name} {(UsableItems.IsItemGear(g.Id) ? "uses" : "duration")} ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {Research.DurationName(g, pr.DurationLevel + 1)})"));
+                if (UsableItems.IsItemGear(g.Id))
+                {
+                    if (pr.YieldLevel < Research.MaxYield)
+                        list.Add((g, "yield", $"{g.Name} yield ({pr.YieldCopies + 1}/{Research.CopiesNeeded(pr.YieldLevel + 1)} to +{pr.YieldLevel + 1} each time)"));
+                    if (Research.CooldownFor(g, pr.CooldownLevel) > 1f)
+                        list.Add((g, "cooldown", $"{g.Name} cooldown ({pr.CooldownCopies + 1}/{Research.CopiesNeeded(pr.CooldownLevel + 1)} to {Research.CooldownFor(g, pr.CooldownLevel + 1):0.#} s)"));
+                }
             }
             return list.OrderBy(o => o.Item2 == "unlock" ? 0 : 1).ToList();
         }
@@ -274,7 +285,7 @@ namespace CompanyRnD
                 any = true;
                 var gear = g;
                 int mine = Effects.LevelOf(p, g.Id);
-                string about = $"{g.DescribeLevel(pr.EffectLevel)}, {Research.DurationName(pr.DurationLevel)}";
+                string about = $"{g.DescribeLevel(pr.EffectLevel)}, {Research.DurationName(g, pr.DurationLevel)}{(UsableItems.IsItemGear(g.Id) ? $", {1 + pr.YieldLevel} at a time, {Research.CooldownFor(g, pr.CooldownLevel):0.#} s recharge" : "")}";
                 Line($"{g.Name}  // {about}" + (mine > 0 ? "  [you have it]" : ""));
                 int price = Research.Price(g, pr);
                 rows.Add(new TerminalMenu.Row

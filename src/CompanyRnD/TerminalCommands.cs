@@ -72,7 +72,7 @@ namespace CompanyRnD
                         any = true;
                         int inStock = S.Robots.Sum(rb => rb.Ready.TryGetValue(g.Id, out var c) ? c : 0);
                         sb.AppendLine($"* {g.Name}  ${Research.Price(g, p)}" + (inStock > 0 ? $"  ({inStock} ready, free)" : ""));
-                        sb.AppendLine($"  {g.DescribeLevel(p.EffectLevel)}, lasts {Research.DurationName(p.DurationLevel)}");
+                        sb.AppendLine($"  {g.DescribeLevel(p.EffectLevel)}, {(UsableItems.IsItemGear(g.Id) ? "" : "lasts ")}{Research.DurationName(g, p.DurationLevel)}{(UsableItems.IsItemGear(g.Id) ? $", {1 + p.YieldLevel} at a time, {Research.CooldownFor(g, p.CooldownLevel):0.#} s recharge" : "")}");
                         sb.AppendLine($"  effect level {p.EffectLevel} ({p.EffectCopies}/{Research.CopiesNeeded(p.EffectLevel)} to next)");
                     }
                     if (!any) sb.AppendLine("Nothing yet. Bring scrap to a research bench.");

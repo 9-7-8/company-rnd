@@ -17,6 +17,8 @@ namespace CompanyRnD
         public Func<int, string> DescribeLevel;  // text for an effect level
         public string Look;                      // usable gear: the vanilla item whose model it borrows (null = passive effect)
         public UnityEngine.Color Tint = UnityEngine.Color.white;
+        public string Requires;                  // another gear that has to be unlocked before this one can be researched
+        public float Cooldown = 10f;             // usable gear: seconds between uses at cooldown level 0
         public string Model;                     // usable gear: our own prop model (Props/<Model>), used instead of the borrowed look when present
     }
 
@@ -62,6 +64,16 @@ namespace CompanyRnD
                 Id = "recall", Name = "Recall Beacon", Effect = "Teleports you back to the ship.",
                 Items = new[] { UsableItems.CoreName }, BasePrice = 70, MaxEffect = 2, Look = "Remote", Model = "RecallBeacon", Tint = new UnityEngine.Color(0.4f, 0.9f, 1f),
                 DescribeLevel = l => l >= 2 ? "keeps what you carry" : "you drop what you carry" },
+            new GearDef {
+                Id = "relay", Name = "Relay Beacon", Effect = "Use once to mark a spot; use again to teleport back to it.",
+                Items = new[] { UsableItems.CoreName }, Requires = "recall", BasePrice = 90, MaxEffect = 2, Cooldown = 20f,
+                Look = "Remote", Model = "RelayBeacon", Tint = new UnityEngine.Color(0.6f, 0.5f, 1f),
+                DescribeLevel = l => l >= 2 ? "keeps what you carry" : "you drop what you carry" },
+            new GearDef {
+                Id = "lidar", Name = "LIDAR Pulse", Effect = "Briefly outlines the walls and rooms around you with glowing dots.",
+                Items = new[] { "Laser pointer" }, Tags = new[] { "optics" }, BasePrice = 40, Cooldown = 15f,
+                Look = "Laser pointer", Model = "LidarDevice", Tint = new UnityEngine.Color(0.4f, 1f, 0.9f),
+                DescribeLevel = l => $"{Lidar.Range(l):0} m, shows {Lidar.Seconds(l):0} s" },
             new GearDef {
                 Id = "jammer", Name = "Trap Jammer", Effect = "Shuts off nearby turrets and mines for a while.",
                 Items = new[] { "Remote" }, Tags = new[] { "electronic" }, BasePrice = 60, Look = "Laser pointer", Model = "TrapJammer", Tint = new UnityEngine.Color(1f, 0.85f, 0.2f),
