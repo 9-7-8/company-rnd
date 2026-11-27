@@ -71,7 +71,7 @@ The tension in the loop is the extraction-shooter one: **every research item is 
 ## Tools needed
 - Lethal Company (Steam), BepInEx and r2modman for testing.
 - .NET SDK and VS Code or Visual Studio.
-- The Unity editor at the game's version, **2022.3.62** (read from the game's `UnityPlayer.dll` on the laptop, 2026-11-27), needed from Phase 2 for models and asset bundles.
+- The Unity editor at the game's version, **2022.3.62f2** (from the game's globalgamemanagers file) (read from the game's `UnityPlayer.dll` on the laptop, 2026-11-27), needed from Phase 2 for models and asset bundles.
 - On the laptop the game is at `C:\Program Files (x86)\Steam\steamapps\common\Lethal Company`. The game folder has leftover BepInEx loader files (`winhttp.dll`, `doorstop_config.ini`) but no `BepInEx` folder, so they load nothing unless a mod manager supplies one.
 - Two game instances, or a friend, for multiplayer tests.
 
