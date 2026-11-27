@@ -1,0 +1,127 @@
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace CompanyRnD
+{
+    /// <summary>Items left at the Company stay there (Phase 3 storage, 2026-11-27). The game deletes every item outside
+    /// the ship when the ship leaves a moon; just before it does that at the Company, the host writes down each item
+    /// left outside (what it is, its value, where, its battery), and puts them all back the next time you're there.
+    /// Also: at the Company the drop ship opens by itself as soon as it lands, since nothing left there is lost.</summary>
+    internal static class CompanyStorage
+    {
+        static bool restoredThisVisit;
+        static float saveSnapshotGuard;
+
+        /// <summary>Everything lying outside the ship at the Company right now.</summary>
+        static List<StoredItem> Snapshot()
+        {
+            var list = new List<StoredItem>();
+            foreach (var g in Object.FindObjectsOfType<GrabbableObject>())
+            {
+                if (g == null || g.itemProperties == null || g.isHeld || g.isPocketed || g.isInShipRoom || g.isInElevator || g.deactivated) continue;
+                if (g.NetworkObject == null || !g.NetworkObject.IsSpawned) continue;
+                var t = g.transform; var e = t.eulerAngles;
+                list.Add(new StoredItem
+                {
+                    Name = g.itemProperties.itemName, Value = g.scrapValue,
+                    X = t.position.x, Y = t.position.y, Z = t.position.z, RX = e.x, RY = e.y, RZ = e.z,
+                    Charge = g.insertedBattery != null ? g.insertedBattery.charge : -1f,
+                });
+            }
+            return list;
+        }
+
+        /// <summary>Host, just before the game deletes items at the end of a visit.</summary>
+        public static void BeforeDespawn()
+        {
+            if (!Net.IsHost || !Research.AtCompany) return;
+            Store.S.StoredItems = Snapshot();
+            restoredThisVisit = false;
+            Plugin.Log.LogInfo($"Company storage: {Store.S.StoredItems.Count} items left at the Company are kept");
+            Store.Save();
+        }
+
+        /// <summary>Host, when the game saves while at the Company: quitting now shouldn't lose what's lying around.</summary>
+        public static void OnGameSaved()
+        {
+            if (!Net.IsHost || !Research.AtCompany || !restoredThisVisit || Time.time < saveSnapshotGuard) return;
+            saveSnapshotGuard = Time.time + 1f;
+            Store.S.StoredItems = Snapshot();
+            Store.Save();
+        }
+
+        /// <summary>Every frame (host): once landed at the Company, put back what was left here; open the drop ship.</summary>
+        public static void Tick(bool atBase)
+        {
+            if (!atBase) { restoredThisVisit = false; return; }
+            if (!Net.IsHost) return;
+            var sor = StartOfRound.Instance;
+            if (sor == null || !sor.shipHasLanded) return;
+            if (!restoredThisVisit) { restoredThisVisit = true; Restore(); }
+            OpenDropship();
+        }
+
+        static void Restore()
+        {
+            var items = Store.S.StoredItems;
+            if (items.Count == 0) return;
+            var all = StartOfRound.Instance.allItemsList.itemsList;
+            var refs = new List<NetworkObjectReference>(); var vals = new List<int>();
+            int put = 0;
+            foreach (var s in items)
+            {
+                var item = all.FirstOrDefault(i => i != null && i.itemName == s.Name);
+                if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"Company storage: no item called {s.Name} any more; skipped"); continue; }
+                // a little above where it was, then the game drops it onto the floor or shelf below
+                var go = Object.Instantiate(item.spawnPrefab, new Vector3(s.X, s.Y + 0.1f, s.Z), Quaternion.Euler(s.RX, s.RY, s.RZ),
+                                            RoundManager.Instance.spawnedScrapContainer);
+                var g = go.GetComponent<GrabbableObject>();
+                g.fallTime = 0f;
+                var no = go.GetComponent<NetworkObject>();
+                no.Spawn();
+                if (item.isScrap) { g.SetScrapValue(s.Value); refs.Add(no); vals.Add(s.Value); }
+                if (s.Charge >= 0f && g.insertedBattery != null) { g.insertedBattery.charge = s.Charge; g.SyncBatteryServerRpc((int)(s.Charge * 100f)); }
+                put++;
+            }
+            if (refs.Count > 0) RoundManager.Instance.SyncScrapValuesClientRpc(refs.ToArray(), vals.ToArray());
+            items.Clear(); // they're real items again; written down again when the ship leaves
+            Store.Save();
+            Plugin.Log.LogInfo($"Company storage: put back {put} items");
+        }
+
+        /// <summary>At the Company the drop ship opens by itself once it's down, through its own "open" function
+        /// (the one its lever uses), so mods that change the drop ship still get their say.</summary>
+        static float dropshipCheck;
+        static void OpenDropship()
+        {
+            if (Time.time < dropshipCheck) return;
+            dropshipCheck = Time.time + 0.5f;
+            var ds = Object.FindObjectOfType<ItemDropship>();
+            if (ds == null || !ds.shipLanded || ds.shipDoorsOpened || ds.deliveringVehicle) return;
+            Plugin.Log.LogInfo("Company: opening the drop ship");
+            ds.TryOpeningShip();
+        }
+
+        public static void OnFired()
+        {
+            if (!Plugin.Config2.KeepScrap.Value) Store.S.StoredItems.Clear();
+        }
+    }
+
+    internal class StoredItem { public string Name; public int Value; public float X, Y, Z, RX, RY, RZ; public float Charge = -1f; }
+
+    [HarmonyPatch(typeof(RoundManager), nameof(RoundManager.DespawnPropsAtEndOfRound))]
+    internal static class StorageDespawnPatch
+    {
+        static void Prefix() => CompanyStorage.BeforeDespawn();
+    }
+
+    [HarmonyPatch(typeof(GameNetworkManager), nameof(GameNetworkManager.SaveGame))]
+    internal static class StorageSavePatch
+    {
+        static void Prefix() => CompanyStorage.OnGameSaved();
+    }
+}
