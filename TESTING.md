@@ -5,7 +5,22 @@ reviewed: no
 date: 2026-11-27
 ---
 
-# Testing version 0.1 (Claude's draft)
+# Testing (Claude's draft)
+
+## New in 0.2 (2026-11-27)
+- The **robot and bench models** replace the grey box and capsule. Loading them is new, so the first thing to check is that they appear and look right (not pink, not facing away, not floating).
+- The robot **sleeps** when it has no job, **waves** when you open its menu, works at the bench while researching, and **celebrates** when it finishes.
+- While researching, the **scrap sits on the bench**. Look at it and press **E** to take it back (this cancels), on the same day only.
+- **Move this station** (in the menu): it follows where you look. **R** rotates, **E** or a click places it, **Tab** cancels. The position is saved.
+- If the bundle file is missing, the mod falls back to the grey placeholders.
+
+Quick 0.2 checks:
+1. Land at the Company. Is the robot standing behind a narrow metal cart, facing it, with the right textures?
+2. Open the menu: does it wave? Close it: does it go back to sleep?
+3. Start a project with scrap: does the scrap appear on the cart and the robot start working? Look at the scrap and press E: does the real scrap reappear and the research cancel?
+4. Move the station, leave, come back: is it where you put it?
+
+# Version 0.1 notes
 
 **Built:** 2026-11-27. It's installed in the `HomeBase-dev` profile at `BepInEx\plugins\CompanyRnD\CompanyRnD.dll`. Rebuild with `dotnet build -c Release` in `src\CompanyRnD`; each build copies itself into the profile.
 
