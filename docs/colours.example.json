@@ -1,0 +1,5 @@
+[
+  { "name": "my-robot",     "body": "#32396f", "accent": "#ca9cbc", "metal": "#9e6795", "metallic": 0.6 },
+  { "name": "two-tone",     "body": "#1a1a1a", "accent": "#39ff14" },
+  { "name": "dark-rainbow", "body": "DARK:0.35", "accent": "RAINBOW", "metal": "DARK:0.45", "metallic": 0.7 }
+]

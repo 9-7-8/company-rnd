@@ -1,0 +1,282 @@
+/* Image 1: Grapefruit, Vanilla, Raspberry */
+.palette-grapefruit-raspberry {
+  --panels: #f5e9d0; /* Vanilla - soft, flat base color */
+  --trim: #fa6c81;   /* Grapefruit - bright contrasting accent */
+  --metal: #bf2b54;  /* Raspberry - rich, deep tone that works well as anodized metal */
+}
+
+/* Image 2: Lime, Mint, Red-Orange */
+.palette-lime-mint-red {
+  --panels: #8fd6d3; /* Mint - calm, flat surface */
+  --trim: #e85b4a;   /* Red-Orange - striking accent trim */
+  --metal: #d6e85a;  /* Lime - vibrant tone that mimics a bright gold/chartreuse metal */
+}
+
+/* Image 3: Stormy Teal, Dry Sage, Cherry Blossom */
+.palette-sage-blossom-teal {
+  --panels: #b8c897; /* Dry Sage - excellent flat panel color */
+  --trim: #1a615d;   /* Stormy Teal - deep, sharp trim */
+  --metal: #efa8ac;  /* Cherry Blossom - works perfectly as a rose gold/copper metallic finish */
+}
+
+/* Image 4: Dark Navy, Rust, Tan */
+.palette-rust-tan-navy {
+  --panels: #efc88b; /* Tan - warm, flat panel */
+  --trim: #050517;   /* Dark Navy - dark, defining trim */
+  --metal: #cf5c36;  /* Rust - looks like a weathered copper or bronze metal */
+}
+
+/* Image 5: Dark Teal, Mint Green, Off-White */
+.palette-mint-teal-white {
+  --panels: #b3efb2; /* Mint Green - soft, flat base */
+  --trim: #e8f1f2;   /* Off-White - clean contrasting trim */
+  --metal: #001a23;  /* Dark Teal - excellent for a dark gunmetal or blackened steel */
+}
+
+/* Image 6: Blue, Dark Charcoal, Off-White */
+.palette-blue-charcoal-white {
+  --panels: #fbfef9; /* Off-White - clean flat panel */
+  --trim: #191923;   /* Dark Charcoal - sharp, modern trim */
+  --metal: #0e79b2;  /* Blue - perfect for a blue anodized metal finish */
+}
+
+/* Image 7: Olivine, Columbia, Van Dyke */
+.palette-columbia-olivine-vandyke {
+  --panels: #b6cfe4; /* Columbia (Light Blue) - flat, smooth base */
+  --trim: #393027;   /* Van Dyke (Dark Brown) - deep accent trim */
+  --metal: #9bad50;  /* Olivine - works well as an aged brass or olive gold metal */
+}
+
+/* Image 8: Black Cherry, Olive Leaf, Lemon Chiffon */
+.palette-lemon-cherry-olive {
+  --panels: #f5f3ce; /* Lemon Chiffon - light, flat surface */
+  --trim: #5b5e28;   /* Olive Leaf - earthy, contrasting trim */
+  --metal: #640011;  /* Black Cherry - rich, dark red metallic paint */
+}
+
+/* Image 9: Dark Purple, Wisteria, Sunglow */
+.palette-wisteria-sunglow-purple {
+  --panels: #bc96e6; /* Wisteria - soft, flat pastel panel */
+  --trim: #210b2c;   /* Dark Purple - bold, dark trim */
+  --metal: #ffd166;  /* Sunglow - literal gold/metallic brass color */
+}
+
+/* Image 10: Tea Green, Jungle Teal, Midnight Violet */
+.palette-tea-jungle-violet {
+  --panels: #d7fcd4; /* Tea Green - very flat, light panel */
+  --trim: #30011e;   /* Midnight Violet - dark, rich trim */
+  --metal: #3c896d;  /* Jungle Teal - works as a colored anodized metal */
+}
+
+/* Image 11: Ruby, Natural, Sunny */
+.palette-natural-ruby-sunny {
+  --panels: #d6d0c5; /* Natural (Beige) - great neutral flat panel */
+  --trim: #f1c045;   /* Sunny - yellow gold trim accent */
+  --metal: #a6171c;  /* Ruby - deep, luxurious metallic red */
+}
+/* Image 1: Ruby, Natural, Sunny */
+.palette-ruby-natural-sunny {
+  --panels: #D6D0C5; /* Natural - soft, flat neutral base */
+  --trim: #A6171C;   /* Ruby - deep, rich contrasting trim */
+  --metal: #F1C045;  /* Sunny - bright, warm gold metallic */
+}
+
+/* Image 2: Pink, Yellow, Blue */
+.palette-pink-yellow-blue {
+  --panels: #016FBA; /* Blue - solid, flat surface */
+  --trim: #FD365D;   /* Pink - vibrant, high-contrast trim */
+  --metal: #FFD44A;  /* Yellow - bright gold/brass metal */
+}
+
+/* Image 3: Sunlit Amber, Midnight Violet, Deep Graphite */
+.palette-amber-violet-graphite {
+  --panels: #3B4044; /* Deep Graphite - excellent flat, dark industrial panel */
+  --trim: #5A2E5C;   /* Midnight Violet - moody accent trim */
+  --metal: #FFA20D;  /* Sunlit Amber - perfect copper or bronze metal */
+}
+
+/* Image 4: Red, Cream, Light Blue */
+.palette-cream-lightblue-red {
+  --panels: #B3D5EB; /* Light Blue - soft, flat pastel panel */
+  --trim: #F3F2C7;   /* Cream - clean contrasting trim */
+  --metal: #D93B3A;  /* Red - vibrant, anodized metal finish */
+}
+
+/* Image 5: Coral, Petrol, Citron */
+.palette-coral-petrol-citron {
+  --panels: #D9E66B; /* Citron - flat, bright surface */
+  --trim: #F65B62;   /* Coral - striking, warm accent */
+  --metal: #006C76;  /* Petrol - works well as a dark teal anodized metal */
+}
+
+/* Image 6: Gargoyle Gas, Space Cadet, Alice Blue */
+.palette-space-cadet-alice-gold {
+  --panels: #EFF8FF; /* Alice Blue - very flat, clean white-blue panel */
+  --trim: #192853;   /* Space Cadet - deep navy trim */
+  --metal: #FFE14E;  /* Gargoyle Gas - bright, saturated gold metal */
+}
+
+/* Image 7: Lime, Yellow, Dark Green */
+.palette-lime-yellow-darkgreen {
+  --panels: #A5CE00; /* Lime - flat, vibrant base */
+  --trim: #01754C;   /* Dark Green - high-contrast trim */
+  --metal: #E0D203;  /* Yellow - yellow-gold metallic finish */
+}
+
+/* Image 8: Pink, Yellow, Navy Blue */
+.palette-pink-navy-gold {
+  --panels: #D66E9E; /* Pink - flat, muted pastel panel */
+  --trim: #2A2C41;   /* Navy Blue - sharp, dark trim */
+  --metal: #DCAF30;  /* Yellow - works well as a brushed brass/gold */
+}
+
+/* Image 9: Violet, Lime, White */
+.palette-white-violet-lime {
+  --panels: #FFFFFF; /* White - clean, flat panel */
+  --trim: #7030C8;   /* Violet - bold, rich accent trim */
+  --metal: #C8FF32;  /* Lime - vibrant, neon-acid metallic */
+}
+
+/* Image 10: Jewel Teal, Rich Gold, Amethyst Purple */
+.palette-teal-purple-gold {
+  --panels: #0B4243; /* Jewel Teal - dark, flat surface */
+  --trim: #4A1D4F;   /* Amethyst Purple - deep, dark contrasting trim */
+  --metal: #AA8A4A;  /* Rich Gold - literal gold metallic */
+}
+/* Image 1: Pink, Teal, Peach */
+.palette-teal-peach-pink {
+  --panels: #EDCBD2; /* Pink - soft, flat surface */
+  --trim: #80C4B7;   /* Teal - highest contrast against the warm tones */
+  --metal: #E3856B;  /* Peach - works as a warm, copper-like metal */
+}
+
+/* Image 2: Cream, Pink, Brown */
+.palette-pink-cream-brown {
+  --panels: #F4E3C5; /* Cream - light, flat base */
+  --trim: #F14D9D;   /* Hot Pink - highly saturated and highest contrast */
+  --metal: #5C3A21;  /* Dark Brown - deep bronze/dark metal */
+}
+
+/* Image 3: Olive, Off-White, Maroon */
+.palette-white-olive-maroon {
+  --panels: #AFAE53; /* Olive - muted, flat base */
+  --trim: #FFFFEE;   /* Milk/Off-White - maximum contrast against the dark and mid tones */
+  --metal: #571E29;  /* Dark Maroon - oxidized copper/dark metal */
+}
+
+/* Image 4: Light Blue, Black, Neon Pink */
+.palette-black-blue-pink {
+  --panels: #EFF8FF; /* Very Light Blue - clean, flat panel */
+  --trim: #0D0303;   /* Black - absolute highest contrast */
+  --metal: #FF0055;  /* Neon Pink - vibrant, anodized metal */
+}
+
+/* Image 5: Orchid, Navy, Lime */
+.palette-navy-orchid-lime {
+  --panels: #E7A0FE; /* Orchid Glaze - pastel, flat base */
+  --trim: #000180;   /* Midnight Abyss - darkest color, highest contrast */
+  --metal: #D0FFA3;  /* Meadow Light - light, chrome-like metal */
+}
+
+/* Image 6: Mauve, Dark Purple, Ice Blue */
+.palette-purple-mauve-ice {
+  --panels: #DBCBD8; /* Light Mauve - soft, flat surface */
+  --trim: #564787;   /* Dark Purple - highest contrast against the pastels */
+  --metal: #F2FDFF;  /* Ice Blue/White - bright metallic accent */
+}
+
+/* Image 7: Cyan, Burgundy, Pale Pink */
+.palette-burgundy-cyan-pink {
+  --panels: #54D5F1; /* Uranus Blue - vibrant flat panel */
+  --trim: #621932;   /* Plum Burgundy - highest contrast against the bright and pale colors */
+  --metal: #FFDFF9;  /* Pink Lace - pale, rose-gold/light metal */
+}
+/* Image 1 */
+.palette-pink-green-white {
+  --panels: #FF606C; /* Pink - flat, prominent base */
+  --metal: #7FA921;  /* Avocado Green - works as an anodized metal */
+  --trim: #FEFFEF;   /* Off-white - highest contrast against the deep green and mid-pink */
+}
+
+/* Image 2 */
+.palette-blue-darkgreen-neon {
+  --panels: #90C4D5; /* Glacial Drift - soft, flat base */
+  --metal: #203727;  /* Obsidian Depths - dark gunmetal */
+  --trim: #E7F240;   /* Electric Citron - high-vis neon contrast */
+}
+
+/* Image 3 */
+.palette-navy-violet-mint {
+  --panels: #1B1970; /* Midnight Blue - deep, flat surface */
+  --metal: #9400D3;  /* Dark Violet - vibrant metallic finish */
+  --trim: #7FFFD4;   /* Aquamarine - maximum contrast against the dark tones */
+}
+
+/* Image 4 */
+.palette-rose-purple-yellow {
+  --panels: #F29CB7; /* Harmonious Rose - soft pastel base */
+  --metal: #DDAAFF;  /* Testosterone - pastel purple metallic */
+  --trim: #FBCF4F;   /* Solarized - highest contrast warm accent against the cool tones */
+}
+
+/* Image 5 (Right Palette) */
+.palette-beige-olive-crimson {
+  --panels: #F3D9B1; /* Beige - warm, flat base */
+  --metal: #A8C256;  /* Olive - works as a brass/gold metal */
+  --trim: #C33149;   /* Crimson - highest contrast against the light and earthy tones */
+}
+
+/* Image 6 */
+.palette-maroon-black-white {
+  --panels: #49111C; /* Maroon - deep, flat surface */
+  --metal: #0A0908;  /* Near Black - dark metallic */
+  --trim: #F2F4F3;   /* Off-white - absolute maximum contrast */
+}
+
+/* Image 7 */
+.palette-cream-gold-bordeaux {
+  --panels: #FAF0E6; /* Creamy Beige - clean flat panel */
+  --metal: #FFC300;  /* Mustard Yellow - literal gold metallic */
+  --trim: #581845;   /* Bordeaux Red - highest contrast dark accent */
+}
+
+/* Image 8 */
+.palette-cream-olive-brown {
+  --panels: #FFFBD3; /* Off-white - light flat base */
+  --metal: #8AA832;  /* Olive Green - anodized metallic */
+  --trim: #331915;   /* Dark Brown - highest contrast against the pale tones */
+}
+
+/* Image 9 */
+.palette-blue-graphite-white {
+  --panels: #55D5FC; /* Electric Blue - vibrant flat panel */
+  --metal: #1F2326;  /* Graphite Black - dark, industrial metal */
+  --trim: #D6ECF0;   /* Off-white - highest contrast against the dark graphite and mid-blue */
+}
+/* Image 1: Deep Graphite, Soft Vanilla, Fresh Mint */
+.palette-graphite-vanilla-mint {
+  --panels: #F6F2D5; /* Soft Vanilla - clean, flat base */
+  --metal: #BAD6D6;  /* Fresh Mint - looks like a smooth, pastel metallic finish */
+  --trim: #2D2A2A;   /* Deep Graphite - darkest color, highest contrast */
+}
+
+/* Image 2: Mint, Purple, Black */
+.palette-mint-purple-black {
+  --panels: #9370DB; /* Purple - solid, flat mid-tone surface */
+  --metal: #7FFFD4;  /* Aquamarine/Mint - bright, vibrant anodized metal */
+  --trim: #121212;   /* Near Black - absolute highest contrast against the bright colors */
+}
+
+/* Image 3: Azure Ascent, Crimson Spark, Apricot Silk */
+.palette-azure-crimson-apricot {
+  --panels: #FFEDD5; /* Apricot Silk - soft, flat panel */
+  --metal: #5BA6FF;  /* Azure Ascent - perfect blue metallic finish */
+  --trim: #FF6B6B;   /* Crimson Spark - highest contrast against the pale apricot and blue */
+}
+
+/* Image 4: Wasabi Green, Soft Lemon, Plum Noir */
+.palette-wasabi-lemon-plum {
+  --panels: #FFFF66; /* Soft Lemon - bright, flat yellow panel */
+  --metal: #7FB800;  /* Wasabi Green - works well as an olive/brass metal */
+  --trim: #4A1F3D;   /* Plum Noir - darkest color, highest contrast against the bright green and yellow */
+}
