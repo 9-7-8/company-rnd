@@ -7,6 +7,8 @@ date: 2026-11-27
 
 # Testing (Claude's draft)
 
+**Confirmed in game (2026-11-27):** items left at the Company stay and come back as you land; the drop ship opens by itself at the Company.
+
 **Test profile mods (2026-11-27):** BepInExPack, Lategame Upgrades and its dependencies, and **More Company** 1.14.0 (almost everyone plays with it, so we test with it too).
 
 ## Before building the rest of the recipes (2026-11-27)
