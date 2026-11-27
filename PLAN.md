@@ -69,7 +69,8 @@ The tension in the loop is the extraction-shooter one: **every research item is 
 ## Tools needed
 - Lethal Company (Steam), BepInEx and r2modman for testing.
 - .NET SDK and VS Code or Visual Studio.
-- The Unity editor at the game's version (2022.3.9f1 as of the last version I know of; to confirm), needed from Phase 2 for models and asset bundles.
+- The Unity editor at the game's version, **2022.3.62** (read from the game's `UnityPlayer.dll` on Perdix, 2026-11-27), needed from Phase 2 for models and asset bundles.
+- On Perdix the game is at `C:\Program Files (x86)\Steam\steamapps\common\Lethal Company`. The game folder has leftover BepInEx loader files (`winhttp.dll`, `doorstop_config.ini`) but no `BepInEx` folder, so they load nothing unless a mod manager supplies one.
 - Two game instances, or a friend, for multiplayer tests.
 
 - **Research consumes the item.** You either sell it or research it.
