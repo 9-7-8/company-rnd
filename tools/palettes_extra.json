@@ -1,0 +1,303 @@
+[
+  {
+    "name": "blue-green-1",
+    "body": "#a6d046",
+    "accent": "#2fc8b5",
+    "metal": "#c7f3e3",
+    "metallic": 0.6
+  },
+  {
+    "name": "green-purple-white",
+    "body": "#6c8012",
+    "accent": "#ccd73e",
+    "metal": "#fefded",
+    "metallic": 0.6
+  },
+  {
+    "name": "blue-pink-white-1",
+    "body": "#91caf8",
+    "accent": "#f26abc",
+    "metal": "#ededf5",
+    "metallic": 0.6
+  },
+  {
+    "name": "pink-green-blue",
+    "body": "#cbd43c",
+    "accent": "#ee55a5",
+    "metal": "#fefefd",
+    "metallic": 0.6
+  },
+  {
+    "name": "fruit",
+    "body": "#991e5a",
+    "accent": "#db1374",
+    "metal": "#efc0da",
+    "metallic": 0.6
+  },
+  {
+    "name": "2026",
+    "body": "#000180",
+    "accent": "#006ee9",
+    "metal": "#d0ffa3",
+    "metallic": 0.6
+  },
+  {
+    "name": "petal-bubblegum-tech",
+    "body": "#fd5ebb",
+    "accent": "#1c61c6",
+    "metal": "#ffdef9",
+    "metallic": 0.6
+  },
+  {
+    "name": "shimery-orchid",
+    "body": "#a051a8",
+    "accent": "#f9d877",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "fuchsia-lime",
+    "body": "#dbe586",
+    "accent": "#db1374",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "teal-cotton-candy",
+    "body": "#8f3985",
+    "accent": "#07beb8",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "deep-lilac-tea-green",
+    "body": "#d0f0c0",
+    "accent": "#9955bb",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "lavanda-amarillo",
+    "body": "#a4b5ff",
+    "accent": "#ffeb97",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "icy-blue-berry-red",
+    "body": "#b3e5fc",
+    "accent": "#c1121f",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "pink-petals-soothing-green",
+    "body": "#a7cc68",
+    "accent": "#ef7f99",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "cobalt-citron",
+    "body": "#f4f197",
+    "accent": "#363995",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "ball-blue-neon-yellow",
+    "body": "#3da9d8",
+    "accent": "#f1ff0a",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "bright-yellow-royal-blue",
+    "body": "#0035ad",
+    "accent": "#f4e11b",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "teal-beige",
+    "body": "#f5f5dc",
+    "accent": "#008080",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "baby-blue-sunset-orange",
+    "body": "#a4e1ff",
+    "accent": "#ff9460",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "red-crayola-gunmetal",
+    "body": "#002a32",
+    "accent": "#ed254e",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "darkred-blackolive-platinum",
+    "body": "#25291c",
+    "accent": "#8c0007",
+    "metal": "#e6e1de",
+    "metallic": 0.6
+  },
+  {
+    "name": "acidgreen-darkpurple",
+    "body": "#35142d",
+    "accent": "#9eff1f",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "greys-pink",
+    "body": "#494949",
+    "accent": "#e9165d",
+    "metal": "#363636",
+    "metallic": 0.6
+  },
+  {
+    "name": "cotton-cherry-maroon-noir",
+    "body": "#630000",
+    "accent": "#810100",
+    "metal": "#edebdd",
+    "metallic": 0.6
+  },
+  {
+    "name": "blue-green-lightblue-darkblue",
+    "body": "#c3f84a",
+    "accent": "#136cfc",
+    "metal": "#e8f4fc",
+    "metallic": 0.6
+  },
+  {
+    "name": "neon-venom-graphite",
+    "body": "#1a1a1a",
+    "accent": "#39ff14",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "black-violet-white-lime",
+    "body": "#7e3bed",
+    "accent": "#c6ff34",
+    "metal": "#000000",
+    "metallic": 0.6
+  },
+  {
+    "name": "lemon-bloom",
+    "body": "#ffd1d5",
+    "accent": "#faffc7",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "alien-gross-frutiger-blue",
+    "body": "#a6ea3b",
+    "accent": "#0088e8",
+    "metal": null,
+    "metallic": null
+  },
+  {
+    "name": "ghost-white-aureolin",
+    "body": "#0805f1",
+    "accent": "#eef105",
+    "metal": "#f8f8ff",
+    "metallic": 0.6
+  },
+  {
+    "name": "white-orange-scarlet",
+    "body": "#261a66",
+    "accent": "#ef5f18",
+    "metal": "#ffffff",
+    "metallic": 0.6
+  },
+  {
+    "name": "orangered-lime-black",
+    "body": "#c4ff41",
+    "accent": "#ff4f2a",
+    "metal": "#ffffff",
+    "metallic": 0.6
+  },
+  {
+    "name": "court-green-purple",
+    "body": "#347048",
+    "accent": "#b9cf32",
+    "metal": "#ebe1d8",
+    "metallic": 0.6
+  },
+  {
+    "name": "teal-red-cream",
+    "body": "#146466",
+    "accent": "#c92f1c",
+    "metal": "#e2e2c4",
+    "metallic": 0.6
+  },
+  {
+    "name": "pantone-spinach-placid-merlot",
+    "body": "#99b1d4",
+    "accent": "#6b1c2d",
+    "metal": "#6b7052",
+    "metallic": 0.6
+  },
+  {
+    "name": "pantone-whispy-blood-butter",
+    "body": "#b1c5de",
+    "accent": "#6d1012",
+    "metal": "#eedbc8",
+    "metallic": 0.6
+  },
+  {
+    "name": "fig-green-apricot",
+    "body": "#6a6f54",
+    "accent": "#c0848a",
+    "metal": "#d7d7c7",
+    "metallic": 0.6
+  },
+  {
+    "name": "night-sky-foxglove",
+    "body": "#2a2a35",
+    "accent": "#b98391",
+    "metal": "#e2e2da",
+    "metallic": 0.6
+  },
+  {
+    "name": "muted-monarch",
+    "body": "#3a230a",
+    "accent": "#a4530c",
+    "metal": "#8da28c",
+    "metallic": 0.6
+  },
+  {
+    "name": "roycroft-siberian-coco",
+    "body": "#505e57",
+    "accent": "#e4557e",
+    "metal": "#828e84",
+    "metallic": 0.6
+  },
+  {
+    "name": "rosa-granny-crimson",
+    "body": "#d5e491",
+    "accent": "#a2051d",
+    "metal": "#e2c6cb",
+    "metallic": 0.6
+  },
+  {
+    "name": "snake-scales",
+    "body": "#d75c78",
+    "accent": "#f2d574",
+    "metal": "#a29f4e",
+    "metallic": 0.6
+  },
+  {
+    "name": "pantone-aquatic-sunshine",
+    "body": "#b3d4cd",
+    "accent": "#f7df87",
+    "metal": null,
+    "metallic": null
+  }
+]

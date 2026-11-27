@@ -53,6 +53,13 @@ PALETTES = [  # name, body hex, accent hex, [metal hex, metallic 0-1]
     ("green-grey-blue", "#5a5e63", "#53b4b5", "#7d9e3a", 0.7),
 ]
 
+# more palettes imported from the user's colour lists (tools/import_palettes.py), oldest first
+_extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), "palettes_extra.json")
+if os.path.exists(_extra):
+    for e in json.load(open(_extra)):
+        PALETTES.append((e["name"], e["body"], e["accent"], e["metal"], e["metallic"]) if e.get("metal")
+                        else (e["name"], e["body"], e["accent"]))
+
 def hex_rgb(h):
     h = h.lstrip("#"); return np.array([int(h[i:i+2], 16) for i in (0, 2, 4)], float) / 255.0
 
