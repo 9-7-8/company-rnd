@@ -1,0 +1,440 @@
+/* Image 1 (Pantone: Beach Glass, Coral Chic, Lemonade) */
+.palette-pantone-beach-coral-lemonade {
+  --beach-glass: #93CCC1; /* Visual approximation */
+  --coral-chic: #F67E66; /* Visual approximation */
+  --lemonade: #EAD377; /* Visual approximation */
+}
+
+/* Image 2 (Lime, Cream, Orange) */
+.palette-lime-cream-orange {
+  --lime: #D3D405;
+  --cream: #F4ECDC;
+  --orange: #FF7300;
+}
+
+/* Image 3 (Candy Palette) */
+.palette-candy {
+  --candy-yellow: #F5C95B;
+  --candy-pink: #C52B7F;
+  --candy-purple: #8B5FB9;
+}
+
+/* Image 4 (Orchid Mist, Plum, Oche, Tansy, Burnt Orange) */
+.palette-orchid-plum-ochre-tansy-burnt {
+  --orchid-mist: #BE73BF;
+  --plum: #D2A3D9;
+  --oche: #F2B705;
+  --tansy: #D98E04;
+  --burnt-orange: #BF4904;
+}
+
+/* Image 5 (Satin Sheen Gold, Byzantium, Wisteria) */
+.palette-satin-byzantium-wisteria {
+  --satin-sheen-gold: #C49E1C;
+  --byzantium: #6D2D55;
+  --wisteria: #B7ADD5;
+}
+
+/* Image 6 (Cafe Concept) */
+.palette-cafe-concept {
+  --gray-brown: #895737;
+  --turquoise: #439775;
+  --dark-neon-pink: #3D0B37;
+  --gray-yellow: #C8CB5D;
+}
+
+/* Image 7 (Clustr Studio) */
+.palette-clustr-studio {
+  --dark-purple: #3C183C;
+  --soft-lavender: #D2CBFE;
+  --fresh-lime: #CDFC8A;
+  --forest-green: #022E21;
+}
+
+/* Image 8 (Tech Noir) */
+.palette-tech-noir {
+  --black: #111111;
+  --red: #DC2626;
+  --slate-gray: #374151;
+  --light-gray: #D1D5DB;
+}
+
+/* Image 9 (Cyber Punch) */
+.palette-cyber-punch {
+  --red: #FF0022;
+  --dark-gray: #121212;
+  --yellow: #FFD000;
+  --white: #FFFFFF;
+}
+/* Image 1 (Preto, Branco, Cinza Queimado, Laranja, Laranja Fogo) */
+.palette-preto-branco-cinza-laranja {
+  --preto: #060808;
+  --branco: #FFFFFF;
+  --cinza-queimado: #7B7673;
+  --laranja: #DD6211;
+  --laranja-fogo: #B92717;
+}
+
+/* Image 2 (Modern Contrast) */
+.palette-modern-contrast {
+  --red: #D74339;
+  --off-white: #F6F6EE;
+  --dark-gray: #373334;
+  --teal: #369FAC;
+  --dark-teal: #315659;
+}
+
+/* Image 3 (Black, Crimson Red, Pure White, Steel Grey) */
+.palette-black-crimson-white-steel {
+  --black: #000000;
+  --crimson-red: #E61E32;
+  --pure-white: #FFFFFF;
+  --steel-grey: #B3B3B3;
+}
+
+/* Image 4 (Black, Burgundy, White) */
+.palette-black-burgundy-white {
+  --black: #000000;
+  --burgundy: #6D001A;
+  --white: #FFFFFF;
+}
+
+/* Image 5 (Combination) */
+.palette-combination {
+  --dark-blue: #293854;
+  --off-white: #FDFFF7;
+  --black: #201F24;
+  --vibrant-blue: #4176FC;
+}
+
+/* Image 6 (Black, Vibe Purple, White) */
+.palette-black-vibe-purple-white {
+  --black: #000000;
+  --vibe-purple: #AC58E9;
+  --white: #FFFFFF;
+}
+
+/* Image 7 (Bordo, Green, Cream) */
+.palette-bordo-green-cream {
+  --bordo: #6C151E;
+  --green: #0F3D3A;
+  --cream: #F5DABF;
+}
+
+/* Image 8 (Gold Color Palettes) */
+.palette-gold-color-palettes {
+  --dark-charcoal: #19171B;
+  --gold: #D29F22;
+  --dark-gray: #252628;
+  --deep-red: #5D0018;
+}
+
+/* Image 9 (Cyber Punch) */
+.palette-cyber-punch {
+  --red: #FF0022;
+  --dark-gray: #121212;
+  --yellow: #FFD000;
+  --white: #FFFFFF;
+}
+
+/* Image 10 (Tech Noir) */
+.palette-tech-noir {
+  --black: #111111;
+  --red: #DC2626;
+  --slate-gray: #374151;
+  --light-gray: #D1D5DB;
+}
+
+/* Image 11 (DMC Thread Palette) */
+.palette-dmc-navy-grape-red {
+  --cyan: #00D0D7;
+  --dark-blue: #173B4F;
+  --midnight-blue: #001A2F;
+  --dark-purple: #41163A;
+  --bright-red: #DD0027;
+  --dark-red: #5D0A1F;
+
+  /* DMC Swatch Approximations (Right side) */
+  --dmc-very-light-aquamarine: #78E8C5;
+  --dmc-medium-navy-blue: #0F3778;
+  --dmc-very-dark-navy-blue: #060C30;
+  --dmc-very-dark-grape: #491E40;
+  --dmc-very-dark-coral-red: #B21A35;
+  --dmc-very-dark-garnet: #4E172A;
+}
+/* Image 1: Sophisticated Color Palette */
+.palette-sophisticated-lemon-ivory-charcoal {
+  --translucent-lemon-yellow: #FFDD57;
+  --ivory-pure-white: #FFFFF7;
+  --neutral-deep-charcoal: #525B66;
+}
+
+
+/* Image 2: Arcade Themed Color Schemes */
+
+/* Row 1 */
+.palette-skee-ball {
+  --dark-blue: #1E0B6E;
+  --blue: #0C35D6;
+  --cyan: #00E5FF;
+  --magenta: #FF00C8;
+  --pink: #FF7AE8;
+}
+
+.palette-insert-25c {
+  --dark-brown: #3B2D2A;
+  --brown: #6B4D48;
+  --gray: #857A78;
+  --light-gray: #B8ACA9;
+}
+
+.palette-vaporwave-sunset {
+  --yellow: #FFE419;
+  --orange: #FF8D20;
+  --pink: #FF3C8E;
+  --magenta: #C7198F;
+  --dark-purple: #4F1135;
+}
+
+.palette-technical-difficulties {
+  --purple: #7942E8;
+  --blue: #0077FF;
+  --green: #00F57A;
+  --yellow: #F5FF00;
+  --red: #FF1400;
+  --pink: #FF00D4;
+}
+
+
+/* Row 2 */
+.palette-sticky-sour {
+  --pink: #FF4FA7;
+  --light-pink: #FF91C8;
+  --peach: #FFB781;
+  --yellow: #F0FF45;
+  --lime: #7CFF1F;
+}
+
+.palette-ticket-muncher {
+  --dark-purple: #4F107F;
+  --magenta: #A200BB;
+  --pink: #E8317D;
+  --red: #E84D5B;
+  --light-red: #F28265;
+}
+
+.palette-pup {
+  --blue: #1135C7;
+  --purple: #5B209C;
+  --magenta: #B81E7A;
+  --red: #D91537;
+  --dark-red: #8C1121;
+}
+
+.palette-sugar-rush {
+  --light-pink: #FF9CD9;
+  --blue: #4BC5FF;
+  --cyan: #00F5FA;
+  --yellow: #F9FF00;
+}
+
+
+/* Row 3 */
+.palette-lazer-maze {
+  --dark-gray: #2A2A2A;
+  --gray: #4A4A4A;
+  --green: #14FF00;
+  --lime: #84FF00;
+  --yellow: #D4FF00;
+}
+
+.palette-kidcote-ball-pit {
+  --blue: #0019FF;
+  --purple: #5500FF;
+  --red: #FF0000;
+  --orange: #FF8000;
+  --yellow: #FFD500;
+}
+
+.palette-ball-pit-vomit {
+  --green: #5E9D1E;
+  --yellow-green: #9BC417;
+  --yellow: #E8C617;
+  --orange: #E88B1C;
+  --red: #E84317;
+}
+
+.palette-electronic-eclipse {
+  --purple: #4B008E;
+  --yellow: #FFED00;
+  --lime: #E6FF00;
+  --white: #F4F4F4;
+}
+
+
+/* Row 4 */
+.palette-cotton-candy-slushie {
+  --light-blue: #50C8FF;
+  --cyan: #00F0FF;
+  --blue: #3A7DFF;
+  --purple: #9D5FFF;
+  --pink: #FF6BE8;
+}
+
+.palette-claw-machine {
+  --white: #FFFFFF;
+  --cyan: #00FFFF;
+  --blue: #3A5BFF;
+  --purple: #6E2BA8;
+  --dark-gray: #39354D;
+}
+
+.palette-neon-hearts {
+  --dark-purple: #450075;
+  --purple: #8500B3;
+  --magenta: #D900A8;
+  --pink: #FF007A;
+}
+
+.palette-fuzzy-carpet {
+  --black: #000000;
+  --orange: #FF7842;
+  --teal: #2CAAC6;
+  --blue: #4B7CBF;
+  --light-gray: #9AA7D9;
+}
+
+
+/* Row 5 */
+.palette-pizza-time {
+  --beige: #FFCE9C;
+  --orange: #FF9C3A;
+  --red: #E8452A;
+  --dark-red: #A6271C;
+  --brown: #6E1A15;
+}
+
+.palette-polybius {
+  --black: #000000;
+  --green: #00FF66;
+  --mint: #66FFCC;
+  --cyan: #00FFFF;
+  --dark-cyan: #00B3B3;
+}
+
+.palette-fizzy-drink {
+  --magenta: #D900FF;
+  --pink: #FF61E8;
+  --light-pink: #FFB8F2;
+  --pale-green: #C7FFD8;
+}
+
+.palette-game-over {
+  --dark-brown: #3A0C00;
+  --red: #A61200;
+  --orange: #FF6600;
+  --yellow: #FFCC00;
+}
+
+
+/* Row 6 */
+.palette-extra-life {
+  --red: #E60022;
+  --pink: #FF2B82;
+  --light-pink: #FF8CB3;
+  --magenta: #E60082;
+}
+
+.palette-waka-waka-waka {
+  --black: #000000;
+  --dark-blue: #002B8F;
+  --blue: #00A6FF;
+  --red: #FF2A00;
+  --orange: #FF8A00;
+  --yellow: #FFCC00;
+}
+
+.palette-winners-dont-do-drugs {
+  --dark-blue: #000A57;
+  --blue: #0033B8;
+  --cyan: #00B8B8;
+  --green: #00E659;
+  --lime: #B8FF00;
+  --yellow: #FFFF00;
+}
+
+.palette-penny-arcade {
+  --dark-brown: #5D2212;
+  --brown: #8A3617;
+  --medium-brown: #B35A1F;
+  --orange: #CC702A;
+}
+/* Image 1: Cherry, Almond, Sea Foam */
+.palette-cherry-almond-seafoam {
+  --panels: #BAD2DA; /* Sea Foam - great flat, neutral surface */
+  --trim: #D9BDA6;   /* Almond - soft contrasting trim */
+  --metal: #943131;  /* Cherry - rich, deep color that works as anodized metal */
+}
+
+/* Image 2: Banana Cream, Brick Ember, Dark Cyan */
+.palette-banana-brick-cyan {
+  --panels: #008E97; /* Dark Cyan - deep flat teal panel */
+  --trim: #FDE55C;   /* Banana Cream - bright flat trim */
+  --metal: #BC1A0D;  /* Brick Ember - deep red metallic */
+}
+
+/* Image 3: Teal, Pink, Pale Yellow */
+.palette-teal-pink-yellow {
+  --panels: #36CBCC; /* Teal - vibrant flat base */
+  --trim: #F8F697;   /* Pale Yellow - bright contrasting trim */
+  --metal: #FF8E9E;  /* Pink - great as a rose gold/copper metal */
+}
+
+/* Image 4: Purple, Lime, Pink */
+.palette-purple-lime-pink {
+  --panels: #FF97BC; /* Soft Pink - nice flat pastel base */
+  --trim: #E277F8;   /* Purple - bold accent trim */
+  --metal: #D0F713;  /* Lime - neon/acid metallic accent */
+}
+
+/* Image 5: Magenta, Yellow, Green */
+.palette-magenta-yellow-green {
+  --panels: #85C800; /* Green - solid flat panel */
+  --trim: #F2008E;   /* Magenta - high contrast trim */
+  --metal: #F5F500;  /* Yellow - bright gold metal */
+}
+
+/* Image 6: Electric Blue, Lime Punch, Hot Magenta */
+.palette-electric-lime-magenta {
+  --panels: #00F5FF; /* Electric Blue - very flat sci-fi panel */
+  --trim: #DFFF00;   /* Lime Punch - bright accent trim */
+  --metal: #FF007F;  /* Hot Magenta - vibrant metallic/painted metal */
+}
+
+/* Image 7: Cyber Glow */
+.palette-cyber-glow {
+  --panels: #00FFFF; /* Electric Blue - flat neon panel */
+  --trim: #BFFF00;   /* Acid Green - high-vis trim */
+  --metal: #FF10F0;  /* Neon Pink - vibrant metal */
+}
+
+/* Image 8: Retro Arcade */
+.palette-retro-arcade {
+  --panels: #00BFFF; /* Deep Cyan - flat panel */
+  --trim: #FF0090;   /* Hot Magenta - striking trim */
+  --metal: #FFFF00;  /* Neon Yellow - bright gold/brass metal */
+}
+
+/* Image 9: Black, Turquoise, Yellow */
+.palette-turquoise-black-gold {
+  --panels: #1DE2D0; /* Turquoise - great flat surface */
+  --trim: #000000;   /* Black - sharp contrast trim */
+  --metal: #FACD02;  /* Yellow - excellent gold metal */
+}
+
+/* Image 10: Lilac, Yellow, Graphite */
+.palette-lilac-yellow-graphite {
+  --panels: #DFCFED; /* Lilac - soft flat panel */
+  --trim: #FFF266;   /* Yellow - warm accent trim */
+  --metal: #262626;  /* Graphite - perfect dark metal */
+}
