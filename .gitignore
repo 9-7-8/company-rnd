@@ -9,3 +9,11 @@ unity-assets/**/*.fbx
 unity-assets/**/Textures/*.png
 src/**/bin/
 src/**/obj/
+unity-project/Library/
+unity-project/Temp/
+unity-project/Logs/
+unity-project/UserSettings/
+unity-project/obj/
+unity-project/Assets/CompanyRnD/
+unity-project/Assets/CompanyRnD.meta
+unity-project/Build/

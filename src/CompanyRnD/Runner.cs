@@ -5,108 +5,104 @@ using UnityEngine.InputSystem;
 
 namespace CompanyRnD
 {
-    /// <summary>Spawns the placeholder bench at the Company, runs the menu, and ticks research on the host.</summary>
+    /// <summary>Shows the stations at the Company, handles looking/pressing E, the bench menu, moving stations,
+    /// and ticks research on the host.</summary>
     internal class Runner : MonoBehaviour
     {
-        static GameObject bench;
-        static Collider benchCollider;
-        public static Vector3? BenchPosition => bench != null ? bench.transform.position : (Vector3?)null;
-
-        static bool menuOpen;
+        static bool atBase;
+        static int menuRobot = -1;
         static string renameText = "";
         static Vector2 scroll;
         static string lastNotice = "";
         static float tickTimer;
         static bool loggedItems;
+        static string prompt;
+        static int lookRobot = -1; static bool lookScrap;
 
         static PlayerControllerB Local => GameNetworkManager.Instance?.localPlayerController;
+        static bool Pressed(Key k) => Keyboard.current != null && Keyboard.current[k].wasPressedThisFrame;
 
         void Update()
         {
-            var sor = StartOfRound.Instance;
-            bool wantBench = sor != null && Research.AtCompany && sor.shipHasLanded && !sor.inShipPhase;
-            if (wantBench && bench == null) SpawnBench();
-            if (!wantBench && bench != null) { CloseMenu(); Destroy(bench); bench = null; }
-
             if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); }
 
+            var sor = StartOfRound.Instance;
+            bool want = sor != null && Research.AtCompany && sor.shipHasLanded && !sor.inShipPhase;
+            if (want != atBase)
+            {
+                atBase = want;
+                if (!want) { CloseMenu(); Mover.Cancel(); Stations.Clear(); }
+            }
+            prompt = null;
             var p = Local;
-            if (bench == null || p == null) return;
-            if (menuOpen)
+            if (!atBase || p == null) return;
+            Stations.Sync();
+
+            if (Mover.Robot >= 0)
             {
-                if (p.isPlayerDead || Vector3.Distance(p.transform.position, bench.transform.position) > 5f
-                    || (Keyboard.current?.tabKey.wasPressedThisFrame ?? false)) CloseMenu();
+                bool place = Pressed(Key.E) || (Mouse.current?.leftButton.wasPressedThisFrame ?? false);
+                Mover.Update(p, place, Pressed(Key.Tab) || p.isPlayerDead, Pressed(Key.R));
+                prompt = "Moving the station:  [R] rotate   [E] or click to place   [Tab] cancel";
+                return;
+            }
+
+            if (menuRobot >= 0)
+            {
+                if (p.isPlayerDead || menuRobot >= Stations.All.Count || Pressed(Key.Tab)
+                    || Vector3.Distance(p.transform.position, Stations.All[menuRobot].Root.transform.position) > 5f) CloseMenu();
                 else { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
+                return;
             }
-            else if (LookingAtBench(p) && (Keyboard.current?.eKey.wasPressedThisFrame ?? false) && !p.inTerminalMenu && !p.isTypingChat)
-                OpenMenu(p);
-        }
 
-        static bool LookingAtBench(PlayerControllerB p)
-        {
-            if (benchCollider == null || p.gameplayCamera == null) return false;
-            var cam = p.gameplayCamera.transform;
-            return benchCollider.Raycast(new Ray(cam.position, cam.forward), out _, 3f);
-        }
-
-        // ---------------- bench placement ----------------
-        static void SpawnBench()
-        {
-            var desk = FindObjectOfType<DepositItemsDesk>();
-            Vector3 origin = desk != null ? desk.transform.position : Local != null ? Local.transform.position : Vector3.zero;
-            Material mat = desk?.GetComponentInChildren<MeshRenderer>()?.sharedMaterial;
-            Vector3 spot = origin + Vector3.forward * 2f;
-            bool found = false;
-            foreach (float r in new[] { 4f, 6f, 8f })
+            FindLookTarget(p);
+            if (lookRobot < 0 || p.inTerminalMenu || p.isTypingChat) return;
+            var robot = Store.S.Robots[lookRobot];
+            if (lookScrap)
             {
-                for (int i = 0; i < 8 && !found; i++)
+                var pr = robot.Current;
+                bool canManage = Plugin.Config2.AnyoneCanUse.Value || Net.IsHost;
+                if (pr.CancelAllowed && canManage)
                 {
-                    var dir = Quaternion.Euler(0, i * 45f, 0) * Vector3.right;
-                    var from = origin + dir * r + Vector3.up * 2f;
-                    if (Physics.Raycast(from, Vector3.down, out var hit, 6f, ~0, QueryTriggerInteraction.Ignore)
-                        && hit.normal.y > 0.8f && hit.point.y > origin.y - 2.5f && hit.point.y < origin.y + 1f
-                        && !Physics.CheckBox(hit.point + Vector3.up * 1.0f, new Vector3(0.8f, 0.8f, 0.6f), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore))
-                    { spot = hit.point; found = true; }
+                    prompt = $"[E] Take the {pr.InputItem} back (cancels the research)";
+                    if (Pressed(Key.E)) Net.Send(new Request { Type = "cancel", Robot = lookRobot });
                 }
-                if (found) break;
+                else prompt = $"{robot.Name} is busy with the {pr.InputItem}. It stays on the bench until the research is done.";
             }
+            else
+            {
+                prompt = $"[E] Use {robot.Name}'s bench";
+                if (Pressed(Key.E)) OpenMenu(p, lookRobot);
+            }
+        }
 
-            bench = new GameObject("CompanyRnD.Bench");
-            bench.transform.position = spot;
-            if (desk != null) bench.transform.LookAt(new Vector3(origin.x, spot.y, origin.z));
-
-            var table = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            table.transform.SetParent(bench.transform, false);
-            table.transform.localScale = new Vector3(1.4f, 0.9f, 0.7f);
-            table.transform.localPosition = new Vector3(0, 0.45f, 0);
-            benchCollider = table.GetComponent<Collider>();
-
-            var robot = GameObject.CreatePrimitive(PrimitiveType.Capsule); // placeholder until the robot model is in
-            robot.transform.SetParent(bench.transform, false);
-            robot.transform.localScale = new Vector3(0.6f, 0.8f, 0.6f);
-            robot.transform.localPosition = new Vector3(0, 0.8f, -0.75f);
-            Destroy(robot.GetComponent<Collider>());
-
-            if (mat != null)
-                foreach (var mr in bench.GetComponentsInChildren<MeshRenderer>()) mr.sharedMaterial = mat;
-            Plugin.Log.LogInfo($"R&D bench placed at {spot} (found floor: {found})");
+        static void FindLookTarget(PlayerControllerB p)
+        {
+            lookRobot = -1; lookScrap = false;
+            if (p.gameplayCamera == null) return;
+            var cam = p.gameplayCamera.transform;
+            var ray = new Ray(cam.position, cam.forward);
+            float best = 3f;
+            for (int i = 0; i < Stations.All.Count && i < Store.S.Robots.Count; i++)
+            {
+                var st = Stations.All[i];
+                if (Stations.LookingAtScrap(st, ray)) { lookRobot = i; lookScrap = true; return; }
+                if (st.BenchCol != null && st.BenchCol.Raycast(ray, out var hit, best)) { best = hit.distance; lookRobot = i; }
+            }
         }
 
         // ---------------- menu ----------------
-        static void OpenMenu(PlayerControllerB p)
+        static void OpenMenu(PlayerControllerB p, int robot)
         {
-            menuOpen = true;
+            menuRobot = robot;
             p.inTerminalMenu = true; // stops walking and looking, like the ship terminal
-            renameText = Store.S.Robots.FirstOrDefault()?.Name ?? "";
-            var held = p.currentlyHeldObjectServer;
-            if (held?.itemProperties != null && !Store.S.SeenItems.Contains(held.itemProperties.itemName))
-                Store.S.SeenItems.Add(held.itemProperties.itemName); // local "seen" for no-spoilers display
+            renameText = Store.S.Robots[robot].Name;
+            if (Store.S.Robots[robot].Current == null) Stations.PlayOnce(robot, "Wave", 1.8f);
         }
 
         static void CloseMenu()
         {
-            if (!menuOpen) return;
-            menuOpen = false;
+            if (menuRobot < 0) return;
+            menuRobot = -1;
             if (Local != null) Local.inTerminalMenu = false;
             Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
         }
@@ -114,52 +110,52 @@ namespace CompanyRnD
         void OnGUI()
         {
             var p = Local;
-            if (bench == null || p == null) return;
-            if (!menuOpen)
+            if (!atBase || p == null) return;
+            if (menuRobot < 0)
             {
-                if (LookingAtBench(p))
-                    GUI.Label(new Rect(Screen.width / 2f - 120, Screen.height * 0.62f, 240, 30), "[E] Use the R&D bench", Styles.Prompt);
+                if (prompt != null)
+                    GUI.Label(new Rect(Screen.width / 2f - 260, Screen.height * 0.62f, 520, 32), prompt, Styles.Prompt);
                 return;
             }
             var w = Mathf.Min(720, Screen.width - 40); var h = Mathf.Min(560, Screen.height - 40);
             GUILayout.BeginArea(new Rect((Screen.width - w) / 2f, (Screen.height - h) / 2f, w, h), GUI.skin.box);
             scroll = GUILayout.BeginScrollView(scroll);
-            DrawMenu(p);
+            DrawMenu(p, menuRobot);
             GUILayout.EndScrollView();
             if (GUILayout.Button("Close  [Tab]")) CloseMenu();
             GUILayout.EndArea();
         }
 
-        static void DrawMenu(PlayerControllerB p)
+        static void DrawMenu(PlayerControllerB p, int i)
         {
             var S = Store.S;
+            if (i >= S.Robots.Count) return;
+            var robot = S.Robots[i];
             bool canManage = Plugin.Config2.AnyoneCanUse.Value || Net.IsHost;
             GUILayout.Label("COMPANY R&D", Styles.Title);
             GUILayout.Label(Research.IsDeadlineDay ? "Today is a 100% buying day. New research finishes on the next one." : "Research started today finishes on this quota's deadline day.");
 
-            for (int i = 0; i < S.Robots.Count; i++)
+            GUILayout.Space(8);
+            GUILayout.BeginHorizontal();
+            GUILayout.Label($"Robot: {robot.Name}", Styles.Heading);
+            if (canManage)
             {
-                var robot = S.Robots[i];
-                GUILayout.Space(8);
-                GUILayout.BeginHorizontal();
-                GUILayout.Label($"Robot: {robot.Name}", Styles.Heading);
-                if (canManage)
-                {
-                    renameText = GUILayout.TextField(renameText, 36, GUILayout.Width(220));
-                    if (GUILayout.Button("Rename", GUILayout.Width(80))) Net.Send(new Request { Type = "rename", Robot = i, Name = renameText });
-                    if (GUILayout.Button("Random", GUILayout.Width(80))) { renameText = Names.Random(); Net.Send(new Request { Type = "rename", Robot = i, Name = renameText }); }
-                }
-                GUILayout.EndHorizontal();
-
-                if (robot.Current != null)
-                {
-                    var g = Catalog.Get(robot.Current.GearId);
-                    GUILayout.Label($"Researching: {g?.Name} ({Research.TrackName(robot.Current.Track)}), using {robot.Current.InputItem}. Done on the deadline day after {robot.Current.FinishQuota} completed quotas.");
-                    if (robot.Current.CancelAllowed && canManage && GUILayout.Button("Cancel and get the scrap back (only until you leave today)"))
-                        Net.Send(new Request { Type = "cancel", Robot = i });
-                }
-                else DrawResearchOptions(p, i, canManage);
+                renameText = GUILayout.TextField(renameText, 36, GUILayout.Width(220));
+                if (GUILayout.Button("Rename", GUILayout.Width(80))) Net.Send(new Request { Type = "rename", Robot = i, Name = renameText });
+                if (GUILayout.Button("Random", GUILayout.Width(80))) { renameText = Names.Random(); Net.Send(new Request { Type = "rename", Robot = i, Name = renameText }); }
             }
+            GUILayout.EndHorizontal();
+            if (canManage && GUILayout.Button("Move this station (robot and bench together)")) { CloseMenu(); Mover.Begin(i); }
+
+            if (robot.Current != null)
+            {
+                var g = Catalog.Get(robot.Current.GearId);
+                GUILayout.Label($"Researching: {g?.Name} ({Research.TrackName(robot.Current.Track)}), using the {robot.Current.InputItem} on the bench.");
+                GUILayout.Label(robot.Current.CancelAllowed
+                    ? "To cancel, pick the scrap back up off the bench (only until you leave the Company today)."
+                    : "Locked in. It finishes on the deadline day.");
+            }
+            else DrawResearchOptions(p, i, canManage);
 
             GUILayout.Space(12);
             GUILayout.Label("GEAR (bought for yourself with ship credits)", Styles.Heading);
@@ -198,9 +194,9 @@ namespace CompanyRnD
             var itemName = held.itemProperties.itemName;
             var options = Catalog.GearFedBy(itemName).ToList();
             if (options.Count == 0) { GUILayout.Label($"{itemName} has no research use (yet)."); return; }
-            if (!Research.AtCompany || !canManage) { GUILayout.Label("Only the host can start research on this server."); return; }
+            if (!canManage) { GUILayout.Label("Only the host can start research on this server."); return; }
 
-            GUILayout.Label($"Holding {itemName}. Research it (the scrap is used up):");
+            GUILayout.Label($"Holding {itemName}. Put it on the bench to research it (used up when the research finishes):");
             foreach (var g in options)
             {
                 var pr = Store.S.Progress(g.Id);
@@ -232,10 +228,14 @@ namespace CompanyRnD
                 var held = p?.ItemSlots != null && r.Slot >= 0 && r.Slot < p.ItemSlots.Length ? p.ItemSlots[r.Slot] : null;
                 if (held != null && held.itemProperties.itemName == r.Item) p.DestroyItemInSlotAndSync(r.Slot);
             }
-            else if (r.Type == "notice" && r.Text != lastNotice)
+            else if (r.Type == "notice")
             {
-                lastNotice = r.Text;
-                HUDManager.Instance?.DisplayTip("Company R&D", r.Text, false, false, "");
+                if (r.Robot >= 0 && r.Anim != null) Stations.PlayOnce(r.Robot, r.Anim, 1.6f);
+                if (r.Text != lastNotice)
+                {
+                    lastNotice = r.Text;
+                    HUDManager.Instance?.DisplayTip("Company R&D", r.Text, false, false, "");
+                }
             }
         }
 
@@ -250,7 +250,7 @@ namespace CompanyRnD
         static class Styles
         {
             static GUIStyle prompt, title, heading;
-            public static GUIStyle Prompt => prompt ?? (prompt = new GUIStyle(GUI.skin.box) { fontSize = 16, alignment = TextAnchor.MiddleCenter });
+            public static GUIStyle Prompt => prompt ?? (prompt = new GUIStyle(GUI.skin.box) { fontSize = 16, alignment = TextAnchor.MiddleCenter, wordWrap = true });
             public static GUIStyle Title => title ?? (title = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold });
             public static GUIStyle Heading => heading ?? (heading = new GUIStyle(GUI.skin.label) { fontSize = 16, fontStyle = FontStyle.Bold });
         }

@@ -11,7 +11,7 @@ namespace CompanyRnD
     {
         public const string Guid = "user.companyrnd";
         public const string Name = "Company R&D";
-        public const string Version = "0.1.0";
+        public const string Version = "0.2.0";
 
         internal static ManualLogSource Log;
         internal static Cfg Config2;
@@ -21,6 +21,7 @@ namespace CompanyRnD
             Log = Logger;
             Config2 = new Cfg(Config);
             Catalog.LoadExternalTagFiles(Paths.PluginPath);
+            Stations.LoadBundle(System.IO.Path.GetDirectoryName(Info.Location));
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
 
             // A persistent object that runs the bench, research checks and the menu
