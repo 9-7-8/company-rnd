@@ -36,7 +36,7 @@ Broken robots are new scrap: curled-up robots found on moons, in one of the robo
 
 ### The Company as a base
 - **Items left at the Company stay there.** Anything you leave on the ground (or on a shelf) is put back when you return, even after quitting.
-- **Ship furniture can go outside.** Use build mode (**B**) to place existing ship furniture, like shelves, anywhere at the Company. It stays there between visits.
+- **Ship furniture can go outside, at the Company only.** Use build mode (**B**) to place existing ship furniture, such as shelves, a sofa or a cupboard, anywhere at the Company. It stays there between visits and is gone everywhere else: on other moons you won't see it or bump into it, and it doesn't trail the ship. Move it back inside with **B**, or store it, to take it with you again.
 - **The drop ship opens by itself** when it lands at the Company, since nothing left there is lost.
 
 ### Robot colours
