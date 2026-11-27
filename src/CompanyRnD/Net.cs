@@ -1,0 +1,94 @@
+using System;
+using Newtonsoft.Json;
+using Unity.Collections;
+using Unity.Netcode;
+
+namespace CompanyRnD
+{
+    internal class Request
+    {
+        public string Type;      // hello, start, cancel, rename, buy
+        public int Robot;
+        public string GearId, Track, Item, Name, Player;
+        public int Value, Slot;
+    }
+
+    internal class Reply
+    {
+        public string Type;      // consume, notice
+        public int Slot;
+        public string Item, Text;
+    }
+
+    /// <summary>Host-authoritative messaging with named messages (no network prefabs needed).</summary>
+    internal static class Net
+    {
+        const string MState = "CompanyRnD.State", MReq = "CompanyRnD.Req", MReply = "CompanyRnD.Reply";
+
+        static NetworkManager NM => NetworkManager.Singleton;
+        public static bool IsHost => NM != null && NM.IsServer;
+
+        public static void Init()
+        {
+            var cm = NM?.CustomMessagingManager;
+            if (cm == null) return;
+            foreach (var n in new[] { MState, MReq, MReply }) cm.UnregisterNamedMessageHandler(n);
+            cm.RegisterNamedMessageHandler(MState, (id, r) => { r.ReadValueSafe(out string s); Store.FromJson(s); });
+            cm.RegisterNamedMessageHandler(MReply, (id, r) => { r.ReadValueSafe(out string s); Runner.OnReply(JsonConvert.DeserializeObject<Reply>(s)); });
+            cm.RegisterNamedMessageHandler(MReq, (id, r) =>
+            {
+                if (!IsHost) return;
+                r.ReadValueSafe(out string s);
+                Research.Handle(JsonConvert.DeserializeObject<Request>(s), id);
+            });
+            if (!IsHost) Send(new Request { Type = "hello" });
+        }
+
+        static void Write(string name, string payload, Action<string, FastBufferWriter> send)
+        {
+            using (var w = new FastBufferWriter(FastBufferWriter.GetWriteSize(payload) + 16, Allocator.Temp, 1 << 22))
+            {
+                w.WriteValueSafe(payload);
+                send(name, w);
+            }
+        }
+
+        /// <summary>Client → host. On the host, handled directly.</summary>
+        public static void Send(Request req)
+        {
+            if (IsHost) { Research.Handle(req, NM.LocalClientId); return; }
+            Write(MReq, JsonConvert.SerializeObject(req), (n, w) =>
+                NM.CustomMessagingManager.SendNamedMessage(n, NetworkManager.ServerClientId, w, NetworkDelivery.ReliableFragmentedSequenced));
+        }
+
+        /// <summary>Host → everyone: the whole state (it's small).</summary>
+        public static void BroadcastState()
+        {
+            if (!IsHost) return;
+            Write(MState, Store.ToJson(), (n, w) =>
+                NM.CustomMessagingManager.SendNamedMessageToAll(n, w, NetworkDelivery.ReliableFragmentedSequenced));
+        }
+
+        public static void SendStateTo(ulong client)
+        {
+            if (!IsHost || client == NM.LocalClientId) return;
+            Write(MState, Store.ToJson(), (n, w) =>
+                NM.CustomMessagingManager.SendNamedMessage(n, client, w, NetworkDelivery.ReliableFragmentedSequenced));
+        }
+
+        public static void ReplyTo(ulong client, Reply rep)
+        {
+            if (client == NM.LocalClientId) { Runner.OnReply(rep); return; }
+            Write(MReply, JsonConvert.SerializeObject(rep), (n, w) =>
+                NM.CustomMessagingManager.SendNamedMessage(n, client, w, NetworkDelivery.ReliableFragmentedSequenced));
+        }
+
+        public static void NoticeAll(string text)
+        {
+            Runner.OnReply(new Reply { Type = "notice", Text = text });
+            var rep = new Reply { Type = "notice", Text = text };
+            foreach (var c in NM.ConnectedClientsIds)
+                if (c != NM.LocalClientId) ReplyTo(c, rep);
+        }
+    }
+}

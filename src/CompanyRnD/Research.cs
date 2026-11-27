@@ -1,0 +1,197 @@
+using System;
+using System.Linq;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace CompanyRnD
+{
+    /// <summary>Host-side rules: research timing, completion, buying, firing.</summary>
+    internal static class Research
+    {
+        public const string CompanyScene = "CompanyBuilding";
+
+        public static int QuotaIndex => TimeOfDay.Instance != null ? TimeOfDay.Instance.timesFulfilledQuota : 0;
+        public static bool IsDeadlineDay => TimeOfDay.Instance != null && TimeOfDay.Instance.daysUntilDeadline <= 0;
+        public static bool AtCompany => StartOfRound.Instance?.currentLevel != null && StartOfRound.Instance.currentLevel.sceneName == CompanyScene;
+
+        /// <summary>The quota whose deadline (100% buying) day ends something that starts now and lasts n quotas.
+        /// Started on a deadline day, it runs to the next deadline; started mid-quota, to this quota's deadline.</summary>
+        public static int FinishQuotaFor(int quotas) => QuotaIndex + quotas - 1 + (IsDeadlineDay ? 1 : 0);
+
+        public static bool QuotaReached(int finishQuota) =>
+            QuotaIndex > finishQuota || (QuotaIndex == finishQuota && IsDeadlineDay);
+
+        public static int CopiesNeeded(int step) =>
+            Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Mathf.Max(1f, Plugin.Config2.CostCurveBase.Value), step - 1)));
+
+        public static int Price(GearDef g, GearProgress p) =>
+            Mathf.RoundToInt(g.BasePrice * (1 + 0.5f * p.DurationLevel) * Plugin.Config2.PriceMultiplier.Value);
+
+        public static string DurationName(int level) =>
+            level <= 0 ? "one moon" : level == 1 ? "one quota" : level <= 10 ? $"{level} quotas" : "permanent";
+
+        // ---------------- requests ----------------
+        public static void Handle(Request r, ulong sender)
+        {
+            if (r == null) return;
+            var S = Store.S;
+            bool allowed = Plugin.Config2.AnyoneCanUse.Value || sender == NetworkManager.ServerClientId;
+            switch (r.Type)
+            {
+                case "hello":
+                    Net.SendStateTo(sender);
+                    return;
+
+                case "rename":
+                    if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
+                    var name = Names.Clean(r.Name);
+                    S.Robots[r.Robot].Name = name == "" ? Names.Random() : name;
+                    break;
+
+                case "start":
+                {
+                    if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
+                    var robot = S.Robots[r.Robot];
+                    var g = Catalog.Get(r.GearId);
+                    if (robot.Current != null || g == null || !Catalog.Feeds(g, r.Item)) return;
+                    var p = S.Progress(g.Id);
+                    if (r.Track == "unlock" ? p.Unlocked : !p.Unlocked) return;
+                    if (r.Track == "effect" && g.MaxEffect > 0 && p.EffectLevel >= g.MaxEffect) return;
+                    if (r.Track == "duration" && p.DurationLevel >= 11) return;
+                    robot.Current = new Project
+                    {
+                        GearId = g.Id, Track = r.Track, InputItem = r.Item, InputValue = r.Value,
+                        FinishQuota = FinishQuotaFor(1), CancelAllowed = true,
+                    };
+                    if (!S.SeenItems.Contains(r.Item)) S.SeenItems.Add(r.Item);
+                    Net.ReplyTo(sender, new Reply { Type = "consume", Slot = r.Slot, Item = r.Item });
+                    Net.NoticeAll($"{robot.Name} started researching {g.Name} ({TrackName(r.Track)}).");
+                    break;
+                }
+
+                case "cancel":
+                {
+                    if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
+                    var robot = S.Robots[r.Robot];
+                    if (robot.Current == null || !robot.Current.CancelAllowed) return;
+                    SpawnScrapAtBench(robot.Current.InputItem, robot.Current.InputValue);
+                    Net.NoticeAll($"{robot.Name} stopped researching and returned the {robot.Current.InputItem}.");
+                    robot.Current = null;
+                    break;
+                }
+
+                case "buy":
+                {
+                    var g = Catalog.Get(r.GearId);
+                    var term = UnityEngine.Object.FindObjectOfType<Terminal>();
+                    if (g == null || term == null || !AtCompany || string.IsNullOrEmpty(r.Player)) return;
+                    var p = S.Progress(g.Id);
+                    int price = Price(g, p);
+                    if (!p.Unlocked || term.groupCredits < price) return;
+                    term.groupCredits -= price;
+                    term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship);
+                    var list = S.EffectsOf(r.Player);
+                    list.RemoveAll(e => e.GearId == g.Id);
+                    var eff = new ActiveEffect { GearId = g.Id, Level = p.EffectLevel };
+                    if (p.DurationLevel >= 11) eff.Permanent = true;
+                    else if (p.DurationLevel == 0) eff.MoonsLeft = 1;
+                    else eff.UntilQuota = FinishQuotaFor(p.DurationLevel);
+                    list.Add(eff);
+                    Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"Bought {g.Name} for {price} credits ({DurationName(p.DurationLevel)})." });
+                    break;
+                }
+                default: return;
+            }
+            Store.Save();
+            Net.BroadcastState();
+        }
+
+        public static string TrackName(string t) => t == "unlock" ? "unlock" : t == "effect" ? "improve effect" : "improve duration";
+
+        // ---------------- time passing ----------------
+        /// <summary>Called on the host every couple of seconds.</summary>
+        public static void Tick()
+        {
+            if (!Net.IsHost || TimeOfDay.Instance == null) return;
+            bool changed = false;
+            foreach (var robot in Store.S.Robots)
+            {
+                var pr = robot.Current;
+                if (pr == null || !QuotaReached(pr.FinishQuota)) continue;
+                Complete(robot, pr);
+                robot.Current = null;
+                changed = true;
+            }
+            foreach (var list in Store.S.Players.Values)
+                changed |= list.RemoveAll(e => e.UntilQuota >= 0 && QuotaReached(e.UntilQuota)) > 0;
+            if (changed) { Store.Save(); Net.BroadcastState(); }
+        }
+
+        static void Complete(Robot robot, Project pr)
+        {
+            var g = Catalog.Get(pr.GearId);
+            var p = Store.S.Progress(pr.GearId);
+            string what;
+            if (pr.Track == "unlock") { p.Unlocked = true; what = $"{g.Name} is unlocked"; }
+            else if (pr.Track == "effect")
+            {
+                p.EffectCopies++;
+                int need = CopiesNeeded(p.EffectLevel);
+                if (p.EffectCopies >= need) { p.EffectLevel++; p.EffectCopies = 0; what = $"{g.Name} effect is now level {p.EffectLevel}"; }
+                else what = $"{g.Name} effect: {p.EffectCopies}/{need} samples toward level {p.EffectLevel + 1}";
+            }
+            else
+            {
+                p.DurationCopies++;
+                int need = CopiesNeeded(p.DurationLevel + 1);
+                if (p.DurationCopies >= need) { p.DurationLevel++; p.DurationCopies = 0; what = $"{g.Name} now lasts {DurationName(p.DurationLevel)}"; }
+                else what = $"{g.Name} duration: {p.DurationCopies}/{need} samples toward {DurationName(p.DurationLevel + 1)}";
+            }
+            Net.NoticeAll($"{robot.Name} finished! {what}.");
+        }
+
+        /// <summary>Ship left a moon. Clears cancel rights and counts down one-moon effects.</summary>
+        public static void OnShipLeft(bool leftCompany)
+        {
+            if (!Net.IsHost) return;
+            foreach (var r in Store.S.Robots) if (r.Current != null) r.Current.CancelAllowed = false;
+            if (!leftCompany)
+                foreach (var list in Store.S.Players.Values)
+                {
+                    foreach (var e in list) if (e.MoonsLeft > 0) e.MoonsLeft--;
+                    list.RemoveAll(e => !e.Permanent && e.UntilQuota < 0 && e.MoonsLeft <= 0);
+                }
+            Store.Save(); Net.BroadcastState();
+        }
+
+        public static void OnFired()
+        {
+            if (!Net.IsHost) return;
+            var c = Plugin.Config2;
+            if (!c.KeepUpgrades.Value) Store.S.Gear.Clear();
+            if (!c.KeepGear.Value) Store.S.Players.Clear();
+            foreach (var r in Store.S.Robots)
+            {
+                if (r.Current == null) continue;
+                if (c.FiredResearch.Value == ResearchOnFiring.Delete) r.Current = null;
+                else if (c.FiredResearch.Value == ResearchOnFiring.Restart) r.Current.FinishQuota = 0; // quota count resets to 0 when fired
+            }
+            Store.Save(); Net.BroadcastState();
+        }
+
+        // ---------------- helpers ----------------
+        static void SpawnScrapAtBench(string itemName, int value)
+        {
+            var item = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(i => i.itemName == itemName);
+            if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"Can't return {itemName}: item not found"); return; }
+            var pos = (Runner.BenchPosition ?? StartOfRound.Instance.localPlayerController.transform.position) + Vector3.up * 1.2f;
+            var go = UnityEngine.Object.Instantiate(item.spawnPrefab, pos, Quaternion.identity);
+            var grab = go.GetComponent<GrabbableObject>();
+            grab.fallTime = 0f;
+            var no = go.GetComponent<NetworkObject>();
+            no.Spawn();
+            grab.SetScrapValue(value);
+            RoundManager.Instance.SyncScrapValuesClientRpc(new NetworkObjectReference[] { no }, new[] { value });
+        }
+    }
+}

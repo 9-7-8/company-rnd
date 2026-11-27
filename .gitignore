@@ -7,3 +7,5 @@ decor-images/*.jpg
 assets-source/**/extracted/
 unity-assets/**/*.fbx
 unity-assets/**/Textures/*.png
+src/**/bin/
+src/**/obj/
