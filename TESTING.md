@@ -14,6 +14,17 @@ date: 2026-11-27
 - **Move this station** (in the menu): it follows where you look. **R** rotates, **E** or a click places it, **Tab** cancels. The position is saved.
 - If the bundle file is missing, the mod falls back to the grey placeholders.
 
+**Debug shortcuts** (host only; switched on in the HomeBase-dev config under `[Debug] Commands = true`). Press **T** to open chat and type one of these:
+| Command | Does |
+|---|---|
+| `crd test` | Puts a Hairdryer, Stop sign, Metal sheet and Yield sign in the ship, then flies to the Company and lands (start from orbit) |
+| `crd scrap` | Only the test scrap |
+| `crd company` | Only fly to the Company and land |
+| `crd finish` | Finishes all research in progress right now |
+| `crd credits 1000` | Sets ship credits |
+| `crd robot` | Adds another robot, in a random colour |
+| `crd help` | Lists these |
+
 Quick 0.2 checks:
 1. Land at the Company. Is the robot standing behind a narrow metal cart, facing it, with the right textures?
 2. Open the menu: does it wave? Close it: does it go back to sleep?
