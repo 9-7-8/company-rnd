@@ -102,6 +102,14 @@ def merge(*specs):
             out[k] = v if k == "_lift" else out.get(k, []) + list(v)
     return out
 
+# WORK IN PROGRESS (2026-11-27): the legs don't fold into a ball yet with world-axis rotations.
+CURLED = merge(
+    # whole body tipped forward (Torso1 alone, so the legs go with it), knees pulled up to the chest
+    mirror({"leg2_l": [("X", -125)], "leg3_l": [("X", 150)], "Foot_l": [("X", -30)],
+            "arm2_l": [("Y", 70), ("X", 60)], "arm3_l": [("X", 100), ("Z", -30)]}),
+    {"Torso1": [("X", -35)], "Head": [("X", -50)], "_lift": -0.6},
+    fingers("l", 80), fingers("r", 80))
+
 if TEST:
     tests = {
         "t0-rest": {},
@@ -111,6 +119,7 @@ if TEST:
         "t4-work": merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), lean(-15), {"Head": [("X", -20)]}),
         "t5-work-low": merge(REST_ARMS, mirror({"arm2_l": [("X", 40)], "arm3_l": [("X", 70)]}), lean(-20), {"Head": [("X", -25)]}),
         "t6-sleep": merge(REST_ARMS, lean(-18), {"Head": [("X", -30)], "_lift": -0.03}),
+        "t7-curled": CURLED,
     }
     os.makedirs(prev_dir, exist_ok=True)
 
@@ -154,8 +163,9 @@ ACTIONS = {
         (0,  merge(REST_ARMS, lean(-18), {"Head": [("X", -30)], "_lift": -0.03})),
         (45, merge(REST_ARMS, lean(-22), {"Head": [("X", -36)], "_lift": -0.04})),
     ],
+    # "Curled" (broken robot found as scrap) is still being posed: see CURLED and the t7-curled test render.
 }
-LOOPS = {"Idle", "Working", "Sleep"}
+LOOPS = {"Idle", "Working", "Sleep", "Curled"}  # Curled not exported yet
 
 # ---------- preview scene ----------
 H = 1.6

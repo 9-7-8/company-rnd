@@ -43,7 +43,8 @@ PALETTES = [  # name, body hex, accent hex, [metal hex, metallic 0-1]
     ("copper",         None,      None,      "#c8744a", 0.9),
     ("chrome",         None,      None,      "#dfe4ea", 1.0),
     # special: near-black panels and dark metal, rainbow paint (hue sweeps across the texture)
-    ("rainbow",        "#121214", "RAINBOW", "#26262a", 0.7),
+    # DARK:x darkens the original (keeps its shading and wear) instead of painting a flat colour
+    ("rainbow",        "DARK:0.35", "RAINBOW", "DARK:0.45", 0.7),
 ]
 
 def hex_rgb(h):
@@ -96,6 +97,13 @@ def recolour(rgb, groups):
             continue
         sel = w > 0.5
         ref = np.median(L[sel]) if sel.any() else 0.5
+        if hx.startswith("DARK:"):
+            # an overlay, not a repaint: desaturate and darken the original so shading and scratches survive
+            k = float(hx[5:])
+            grey = np.repeat(L[..., None], 3, -1)
+            new = np.clip((grey * 0.85 + rgb * 0.15) * k, 0, 1)
+            out = out * (1 - w[..., None]) + new * w[..., None]
+            continue
         if hx == "RAINBOW":
             hh, ww = rgb.shape[:2]
             yy, xx = np.mgrid[0:hh, 0:ww]

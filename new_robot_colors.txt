@@ -1,0 +1,8 @@
+Red-white
+:root {
+  --colour-1: #797073;
+  --colour-2: #c0c2cd;
+  --colour-3: #5a4235;
+  --colour-4: #b9161a;
+  --colour-5: #3c261e;
+}

@@ -177,9 +177,9 @@
   },
   {
     "name": "rainbow",
-    "body": "#121214",
+    "body": "DARK:0.35",
     "accent": "RAINBOW",
-    "metal": "#26262a",
+    "metal": "DARK:0.45",
     "file": "Robot_BaseColor_rainbow.png",
     "maskmap": "Robot_MaskMap_rainbow.png"
   }
