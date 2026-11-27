@@ -30,7 +30,7 @@ Type **`RND`** on the ship terminal (it's listed under `HELP`). The terminal pag
 | `RND ITEMS` | Which scrap researches into what: only scrap you've found, unless `Spoilers = true` in the config |
 
 ## Debug commands (for testing)
-Turn them on in the config: `[Debug] Commands = true`. Only the host can use them. Press **T** to open chat and type:
+Turn them on in the config: `[Debug] Commands = true`. Only the host can use them. Press **/** to open chat and type:
 | Command | Does |
 |---|---|
 | `crd test` | Puts test scrap (Hairdryer, Stop sign, Metal sheet, Yield sign) in the ship, then flies to the Company and lands. Start in orbit. |

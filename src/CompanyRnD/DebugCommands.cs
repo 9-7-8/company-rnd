@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Test shortcuts typed into the in-game chat (T), e.g. "crd test".
+    /// <summary>Test shortcuts typed into the in-game chat (/), e.g. "crd test".
     /// Only when [Debug] Commands = true in the config, and only the host can run them.</summary>
     [HarmonyPatch(typeof(HUDManager), "SubmitChat_performed")]
     internal static class DebugCommands
