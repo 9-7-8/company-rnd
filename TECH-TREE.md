@@ -1,75 +1,123 @@
 ---
-title: Company Home Base: tech tree draft
+title: Company Home Base: tech tree
 by: claude
 reviewed: no
 date: 2026-11-27
 ---
 
-# Tech tree: first draft (Claude's draft, for Isabel to cut and change)
+# Tech tree: second draft (Claude's draft, rebuilt from Isabel's notes)
 
-All names, numbers and effects here are placeholders.
+Isabel's review notes on the first draft are kept word for word in `notes/2026-11-27-isabel-tech-tree-notes.md`. Names and numbers here are still placeholders.
 
-**How the tree works**
-- Each node needs one **research input**, a scrap item or a captured specimen. The research **uses up** the input.
-- Each node also has a **research fee** in credits and **research time** in days. Tier 1 takes 1 day, tier 2 takes 2 and tier 3 takes 3.
-- Finishing research unlocks the gear in the terminal store at its **store price**. One-use items have to be bought again each time.
-- Unlocks are crew-wide.
-- Inputs marked **new** are custom scrap that the mod adds to the moons. The rest are vanilla scrap or vanilla enemies.
+## Design goals (Isabel, 2026-11-27)
+- **Finding a particular kind of scrap should be exciting.** Scrap shouldn't all come down to its credit value.
+- **Some moons should be worth more than others** because of the research inputs they hold.
 
-For scale, vanilla store prices: shovel 30, stun grenade 30, extension ladder 60, TZP 120, ship teleporter 375, zap gun 400, jetpack 900.
+## How research works
+- **No credit fee for research.** Giving up the scrap is the cost.
+- Unlocked gear is bought from the terminal store with ship credits, as before.
+- **Research uses up its input.** That includes specimens, so there are no display tanks for them.
+- **One scrap item can feed several projects.** When you hand it to the bench, you pick which project it goes to, and it's used up by that one.
+- **Vanilla scrap is a good input.** It makes sense for things like the remote or the air horn. New scrap is added where nothing in vanilla fits, or to give a moon something unique.
+- **Research time:** 1–3 in-game days. A first unlock takes longer than an improvement.
+- **Unlocks are crew-wide.**
 
-## Tier 0: built in
-| Node | Effect |
+## Robots (research slots)
+- You start with **one robot**, which runs **one research project** at a time. Its name is TBD.
+- **Broken robots** are new scrap: worn or palette-swapped versions of the bench robot, found on moons. You bring one home and **repair it as a research project**, and it then gives you **one more research slot**.
+- There will be a cap on the number of robots, maybe 4. To decide in playtesting.
+
+## Items: name, effect, duration
+Every piece of gear has a **name**, an **effect** and a **duration**.
+
+**Duration ladder** (Isabel's tiers):
+| Duration | Meaning |
 |---|---|
-| **Research Bench** at the Company, run by a small robot (name TBD, something like "Pip") | Takes one input at a time. It shows its queue and days left on the terminal (`research` command) and on a screen at the bench. |
-ISABEL NOTE: you should be able to find more broken-down versions of the robot (maybe just palette swaps) to bring home and fix up to be able to get more robots, who can research more things.
+| One use | Used once. |
+| Limited uses | A few charges, for example 3. |
+| One moon | Passive for the whole of one moon visit; it doesn't need activating. |
+| One quota | From when you turn it on until your next visit to the Company moon. |
+| Multi-quota | The top tier; lasts several quotas. |
 
-## Tier 1: utility and first weapons (1 day each)
-| Input | Unlocks | Kind | Fee | Store price | Effect |
-|---|---|---|---|---|---|
-| **Broken teleporter core** (new, uncommon) | **Recall Beacon** | One-use | 80 | 70 | Teleports you back to the ship once. Has a short channel time, so it can't be used mid-hit. |
-ISABEL NOTE: one version at tier 1 which doesn't bring you back with your items, a second version which does bring you back with your versions but at a higher tier
-| Jar of pickles | **Specimen Jar** | Reusable tool | 60 | 50 | Unlocks capturing: use on a stunned small creature to bottle it. Required for tier 2. |
-| Flask or Chemical jug | **Stim Shot** | One-use | 60 | 25 | Instant full stamina and a 10-second sprint boost. |
-| Large axle or Big bolt | **Breaching Hammer** | Weapon | 100 | 60 | A slower, heavier shovel that can break locked doors. |
-| Old phone | **Flare Pack** (3 uses) | One-use | 50 | 20 | Throwable light that also shows on the ship's radar map. |
-ISABEL NOTE: maybe also something that temporarily negates fall damage?
-ISABEL NOTE: Also we should have tiers of consumable: 1 use, limited uses, 1 moon (affects one moon for the entire duration of the moon but doesn't need to be activated), 1 quota (lasts from the time you activate it until you next visit the company moon), x quota (the highest tier, can last multiple quotas)
-ISABEL NOTE: I'm thinking, each item has these qualities: name, effect, duration. So we can have several versions of the "fog vision" with different durations, and maybe each time you research an item, you get the ability to either improve its effect (like seeing even brighter in the dark) or its duration? So there's a reason to keep hunting for particular items of scrap.
-ISABEL NOTE: we definitely need upgrades for: decreasing "heard" detection distance by mobs, decreasing "seen" detection distance by mobs, decreasing fall damage, improving fog vision, improving night vision (maybe a LIDAR option as well as a sort of headlamp that's permanent?), decreasing fall damage, making them float better in water, decreasing overall damage taken, maybe a compass that points towards the enterance + fire exits (works along the top of your screen like skyrim)
+**Improving an item.** The first research on an item unlocks it. **Each later research of a matching input** lets you choose one of two improvements:
+- **Effect +1**, such as brighter night vision or a quieter walk, up to level III.
+- **Duration +1**, the next step on the ladder.
 
-## Tier 2: specimens (2 days each; needs the Specimen Jar)
-| Input | Unlocks | Kind | Fee | Store price | Effect |
-|---|---|---|---|---|---|
-| Hoarding bug specimen | **Hoarder Satchel** | One-use | 150 | 60 | Holds one extra item until you return to the ship. |
-| Spore lizard specimen | **Spore Bomb** | One-use | 150 | 40 | A spore cloud; enemies inside lose track of you. |
-| Hygrodere sample | **Slime Trap** | One-use | 150 | 40 | A sticky puddle that slows enemies that walk through it. |
-| Snare flea specimen | **Ceiling Hook** | Reusable | 200 | 120 | A short-range grapple up to ledges and ceilings. |
-| Bracken specimen (hard: you have to stun it first) | **Shade Cloak** | One-use | 250 | 90 | 15 seconds in which enemies can't see you, or until you pick something up. |
-| **Broken teleporter core** ×2, plus Recall Beacon researched | **Relay Beacon** | One-use | 200 | 120 | Drop it, then teleport back *to it* once. Good for deep runs. |
-ISABEL NOTE: I think that specimens for most should also work either alive OR dead, you don't HAVE to grab a live specimen. For some though, like the snare flea, catching them live might be harder than dead. Same with bracken. We need to interact with mods which are "kill anything" to allow the user to grab specimens from dead creatures, even if they're not usually killable.
+This gives a lasting reason to hunt for the same scrap again.
 
-## Tier 3: late game (3 days each)
-| Input | Unlocks | Kind | Fee | Store price | Effect |
-|---|---|---|---|---|---|
-| Apparatus | **Arc Rifle** | Weapon | 400 | 450 | A ranged electric weapon that stuns, and kills small enemies. Battery powered. |
-| Nutcracker's shotgun | **Company Shotgun** | Weapon | 350 | 300 | A store-bought shotgun with a 4-shell tube. The store sells shells. |
-| **Coil-head spring** (new, drops when a coil-head is "defeated" by a stun or shutdown) | **Stasis Mine** | One-use | 400 | 150 | Freezes the first enemy that steps on it for 10 seconds. |
-| Jester specimen (very hard: only while it's wound up) | **Music Box Decoy** | One-use | 450 | 120 | Plays a tune that draws enemies to it for 20 seconds. |
-| **Cracked jetpack thruster** (new, rare) | **Emergency Lift** | One-use | 300 | 100 | One burst straight up, then a slow fall. |
+*My reading, to confirm:* each duration you unlock becomes **its own store item at its own price**, and the old one stays on sale. You might then have Fog Vision (one moon) for 20 and Fog Vision (one quota) for 90. An effect improvement applies to every duration version of that item.
 
-## Not capturable (planned)
-Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big, and turrets and mines aren't creatures. Big enemies could drop **trophy scrap** later for display at the base (Phase 5), not for research.
-ISABEL NOTE: you should be able to bring back a turret, and the robot can re-program it and it becomes a sub-machine gun you can carry, which does small damage per-shot but drives off (as in, they flee from shots) most enemies. Same with mines, you should be able to pick them up and bring them back with you. Mines likely will need the mod which causes mobs to set them off (or maybe we just add that functionality?) to really have use though.
+Not every item fits every duration. Each item below lists the range it can reach.
 
-## Questions for Isabel's review (my reading)
-- Is a tier fee of about 1–2 quota-days' worth of profit right? It's meant to sting, but not too much.
-ISABEL NOTE: There should be no inherent credit fee for any of the research. Losing the scrap itself is degenerate to having a credit cost.
-- Should vanilla items like the Jar of pickles be research inputs, or should every input be new scrap the mod adds? Vanilla inputs are faster to build. New ones feel more special.
-ISABEL NOTE: Vanilla items can be research inputs, and in fact stuff like the remote or air horn will make MORE sense being a research input.
-- Should specimens from the research bench also go into display tanks, or are they all used up?
-ISABEL NOTE: All used up.
+## Gear list
+Inputs: (v) = vanilla scrap or enemy, (new) = new scrap the mod adds. Where an item lists more than one input, any of them works.
 
-ISABEL NOTE: We should also add a new cosmetic purchasable that's just stackable shelves that can be placed around the company area, where you can put items / display stuff in them.
-ISABEL NOTE: The goal here is to make finding individual kinds of scrap more exciting than just making all scrap degenerate to its credit amount. And to provide more of a reason to go to some moons over others.
-ISABEL NOTE: Also, scrap can be used for more than one kind of research project (as in, one scrap can have multiple uses). Each scrap can only be used for one of its possible uses though, as its consumed by the research.
+### Senses and survival
+These are timed effects, so they belong in this mod even though plain permanent stat upgrades don't.
+| Gear | Effect | Durations | Inputs |
+|---|---|---|---|
+| **Hushed Steps** | Enemies hear you from less far away. | One moon → multi-quota | Whoopie cushion (v), Toilet paper (v) |
+| **Low Profile** | Enemies see you from less far away. | One moon → multi-quota | Comedy mask (v), Tragedy mask (v) |
+| **Featherfall** | Less fall damage; at level III, none. | One use → multi-quota | Hairdryer (v), Cracked jetpack thruster (new) |
+| **Fog Vision** | See further in fog. | One moon → multi-quota | Magnifying glass (v) |
+| **Headlamp** | A hands-free light that's always on. Doesn't use an inventory slot. | One moon → multi-quota | Fancy lamp (v) |
+| **LIDAR Pulse** | Press to briefly outline the walls and rooms around you. | Limited uses → multi-quota | Laser pointer (v) |
+| **Float Vest** | Better buoyancy and swimming in water. | One moon → multi-quota | Rubber ducky (v) |
+| **Plating** | Less damage taken from everything. | One moon → multi-quota | Metal sheet (v), Stop sign (v), Yield sign (v) |
+| **Wayfinder** | A Skyrim-style compass bar at the top of the screen, pointing to the main entrance and fire exits. | One moon → multi-quota | Steering wheel (v) |
+
+### Getting out
+| Gear | Effect | Durations | Inputs |
+|---|---|---|---|
+| **Recall Beacon** | Teleports you back to the ship, but you **drop everything you're carrying**. Takes a short moment to activate. | One use → limited uses | Broken teleporter core (new) |
+| **Recall Beacon II** | The same, but you **keep your items**. Needs Recall Beacon researched first. | One use → limited uses | Broken teleporter core (new) ×2 |
+| **Relay Beacon** | Drop it, then teleport back *to it* once. | One use → limited uses | Broken teleporter core (new) + Recall Beacon researched |
+
+### Tools and tricks
+| Gear | Effect | Durations | Inputs |
+|---|---|---|---|
+| **Scare Horn** | A loud blast that makes nearby enemies flee. | One use → limited uses | Air horn (v), Clown horn (v) |
+| **Trap Jammer** | Shuts off nearby turrets and mines for a few seconds. | Limited uses | Remote (v) |
+| **Stim Shot** | Full stamina and a short sprint boost. | One use → limited uses | Flask (v), Chemical jug (v) |
+| **Flare Pack** | A throwable light that also shows on the ship's radar map. | Limited uses | Old phone (v) |
+| **Specimen Jar** | Collects specimens; needed for every specimen project. | Reusable | Jar of pickles (v) |
+
+### Weapons
+| Gear | Effect | Inputs |
+|---|---|---|
+| **Breaching Hammer** | A slower, heavier shovel that can break locked doors. | Large axle (v), Big bolt (v) |
+| **Turret SMG** | The robot reprograms a turret you brought back into a carryable gun. Each shot does little damage, but it makes most enemies **flee**. | Turret (v, picked up from a moon) |
+| **Portable Mine** | Mines you can pick up, carry and place. Enemies set them off too: the mod adds this unless a mod that already does it is installed. | Landmine (v, picked up from a moon) |
+| **Company Shotgun** | A store-bought shotgun with a bigger tube. The store sells shells. | Nutcracker's shotgun (v) |
+| **Arc Rifle** | A ranged electric weapon that stuns, and kills small enemies. | Apparatus (v) |
+
+Weapons get effect improvements (damage, battery, ammo) rather than duration improvements.
+
+### Specimens (all need the Specimen Jar)
+- **Alive or dead both count** for most creatures. For a few, like the snare flea and the Bracken, a live catch is harder than a dead one, so a live specimen gives a better result. *My reading:* it unlocks the item or improves it by 2 instead of 1.
+- **Compatibility:** with mods that make every enemy killable, any enemy that dies can leave a body you can collect.
+
+| Specimen | Unlocks |
+|---|---|
+| Hoarding bug | **Hoarder Satchel**: holds one extra item until you're back at the ship |
+| Spore lizard | **Spore Bomb**: a cloud in which enemies lose track of you |
+| Hygrodere | **Slime Trap**: a sticky puddle that slows enemies |
+| Snare flea | **Ceiling Hook**: a short grapple up to ledges and ceilings |
+| Bracken | **Shade Cloak**: enemies can't see you for a short time |
+| Coil-head | **Stasis Mine**: freezes the first enemy that steps on it |
+| Jester | **Music Box Decoy**: plays a tune that draws enemies to it |
+
+Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect. They could drop trophy scrap for display later.
+
+## Base cosmetics
+- **Stackable shelves**: bought from the store and placed around the Company moon, to store and display items.
+- **Ship decorations** can be stored and placed at the Company too (see PLAN.md, phase 5).
+
+## Moon identity
+- Vanilla scrap already spawns differently on each moon, so some inputs are naturally commoner on some moons.
+- Each new scrap item (teleporter core, jetpack thruster, broken robots) gets a **home moon** or two where it's commonest.
+- To do: build a moon-by-input table from the game's actual spawn tables once the project can read them.
+
+## Open points
+- **Possible overlap with Lategame Upgrades:** it has its own night-vision and fall-damage upgrades. Ours are timed consumables, so having both installed would work, but the two would stack.
+- The exact numbers, effect levels and prices are left for playtesting.
