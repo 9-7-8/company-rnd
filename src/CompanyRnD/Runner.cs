@@ -44,7 +44,7 @@ namespace CompanyRnD
             {
                 bool place = Pressed(Key.E) || (Mouse.current?.leftButton.wasPressedThisFrame ?? false);
                 Mover.Update(p, place, Pressed(Key.Tab) || p.isPlayerDead, Pressed(Key.R));
-                prompt = "MOVING STATION:  [R] ROTATE   [E] PLACE   [TAB] CANCEL";
+                prompt = "Place station : [E]\nRotate : [R]\nCancel : [Tab]";
                 return;
             }
 
@@ -66,10 +66,15 @@ namespace CompanyRnD
                 var pr = robot.Current;
                 if (pr.CancelAllowed && CanManage)
                 {
-                    prompt = $"[E] Take back {pr.InputItem} (cancels research)";
-                    if (Pressed(Key.E)) Net.Send(new Request { Type = "cancel", Robot = lookRobot });
+                    if (p.FirstEmptyItemSlot(null) < 0 || (p.currentlyHeldObjectServer != null && p.currentlyHeldObjectServer.itemProperties.twoHanded))
+                        prompt = "[Hands full]";
+                    else
+                    {
+                        prompt = $"Take back {pr.InputItem} : [E]\n(cancels research)";
+                        if (Pressed(Key.E)) Net.Send(new Request { Type = "cancel", Robot = lookRobot });
+                    }
                 }
-                else prompt = $"{pr.InputItem}: locked in until the research is done";
+                else prompt = $"{pr.InputItem}\n(locked in until research is done)";
                 return;
             }
 
@@ -83,7 +88,7 @@ namespace CompanyRnD
                 if (Pressed(Key.R)) optionIndex = (optionIndex + 1) % options.Count;
                 optionIndex %= options.Count;
                 var o = options[optionIndex];
-                prompt = $"[E] Research: {o.label}" + (options.Count > 1 ? $"   [R] Next ({optionIndex + 1}/{options.Count})" : "");
+                prompt = $"Research {o.label} : [E]" + (options.Count > 1 ? $"\nOther project ({optionIndex + 1}/{options.Count}) : [R]" : "");
                 if (Pressed(Key.E))
                     Net.Send(new Request { Type = "start", Robot = lookRobot, GearId = o.g.Id, Track = o.track,
                         Item = held.itemProperties.itemName, Value = held.scrapValue, Slot = p.currentItemSlot });
@@ -91,8 +96,8 @@ namespace CompanyRnD
             }
 
             prompt = held?.itemProperties != null && held.itemProperties.isScrap && robot.Current == null
-                ? $"{held.itemProperties.itemName} can't be researched.   [E] {robot.Name}'s bench"
-                : $"[E] {robot.Name}'s bench";
+                ? $"Use {robot.Name}'s bench : [E]\n(this scrap can't be researched)"
+                : $"Use {robot.Name}'s bench : [E]";
             if (Pressed(Key.E)) OpenMenu(p, lookRobot);
         }
 
@@ -208,6 +213,11 @@ namespace CompanyRnD
                 var held = p?.ItemSlots != null && r.Slot >= 0 && r.Slot < p.ItemSlots.Length ? p.ItemSlots[r.Slot] : null;
                 if (held != null && held.itemProperties.itemName == r.Item) p.DestroyItemInSlotAndSync(r.Slot);
             }
+            else if (r.Type == "grab")
+            {
+                var p = Local;
+                if (p != null) p.StartCoroutine(GrabReturned(p, r.NetId));
+            }
             else if (r.Type == "notice")
             {
                 if (r.Robot >= 0 && r.Anim != null) Stations.PlayOnce(r.Robot, r.Anim, 1.6f);
@@ -219,6 +229,25 @@ namespace CompanyRnD
             }
         }
 
+        /// <summary>The host put the scrap back on the bench; pick it up the normal way (you're looking right at it).</summary>
+        static System.Collections.IEnumerator GrabReturned(PlayerControllerB p, ulong id)
+        {
+            var sm = Unity.Netcode.NetworkManager.Singleton?.SpawnManager;
+            float until = Time.time + 3f;
+            Unity.Netcode.NetworkObject no = null;
+            while (Time.time < until && (sm == null || !sm.SpawnedObjects.TryGetValue(id, out no))) yield return null;
+            yield return new WaitForSeconds(0.25f); // let it settle on the bench
+            if (no == null || p.FirstEmptyItemSlot(null) < 0) yield break;
+            var g = no.GetComponent<GrabbableObject>();
+            if (g == null || g.isHeld) yield break;
+            // aim the grab ray at it for this one call, then put the view back
+            var cam = p.gameplayCamera.transform;
+            var keep = cam.rotation;
+            cam.rotation = Quaternion.LookRotation(g.transform.position - cam.position);
+            p.BeginGrabObject();
+            cam.rotation = keep;
+        }
+
         public static void LogItemNamesOnce()
         {
             if (loggedItems || StartOfRound.Instance?.allItemsList == null) return;
@@ -227,13 +256,8 @@ namespace CompanyRnD
             Plugin.Log.LogInfo("Scrap items in this game: " + string.Join(" | ", names));
         }
 
-        // the look prompt, drawn like the game's own interact tips
-        void OnGUI()
-        {
-            if (!atBase || prompt == null || TerminalMenu.IsOpen) return;
-            var st = Styles.Prompt;
-            GUI.Label(new Rect(Screen.width / 2f - 320, Screen.height * 0.62f, 640, 34), prompt.ToUpperInvariant(), st);
-        }
+        /// <summary>What the crosshair hover tip should say this frame (shown by HoverTipPatch, in the game's own style).</summary>
+        public static string HoverTip => atBase && !TerminalMenu.IsOpen ? prompt : null;
 
         static class Styles
         {

@@ -33,15 +33,14 @@ def local_q(bone, axis, deg):
     return Quaternion(ax, math.radians(deg))
 
 def fix_facing(spec):
-    """2026-11-27: the robot's real front (chest plate, feet) is -Y, and its head is modelled turned around.
-    The poses below were written for +Y, so flip every X rotation except the legs', and turn the head 180."""
+    """2026-11-27: the robot's real front (chest plate, feet) is -Y. The poses below were written for +Y,
+    so flip every X rotation except the legs'. (The head needs no turn: the user checked in game.)"""
     out = {}
     for b, rots in spec.items():
         if b == "_lift":
             out[b] = rots; continue
         flip = not (b.startswith("leg") or b.startswith("Foot"))
         out[b] = [(ax, -deg if (ax == "X" and flip) else deg) for ax, deg in rots]
-    out["Head"] = [("Z", 180)] + out.get("Head", [])
     return out
 
 def pose(spec):
