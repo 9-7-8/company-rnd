@@ -317,6 +317,7 @@ namespace CompanyRnD
                 var p = Local;
                 if (p != null) p.StartCoroutine(GrabReturned(p, r.NetId));
             }
+            else if (r.Type == "flare" && r.Pos != null && r.Pos.Length >= 4) GearUse.Flare(r.Pos);
             else if (r.Type == "notice")
             {
                 if (r.Robot >= 0 && r.Anim != null) Stations.PlayOnce(r.Robot, r.Anim, 1.6f);

@@ -24,6 +24,7 @@ namespace CompanyRnD
             Catalog.LoadExternalTagFiles(Paths.PluginPath);
             Stations.LoadBundle(System.IO.Path.GetDirectoryName(Info.Location));
             BrokenRobotItem.Register(Stations.Bundle);
+            UsableItems.Register();
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
 
             // A persistent object that runs the bench, research checks and the menu
