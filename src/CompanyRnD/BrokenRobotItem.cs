@@ -29,11 +29,13 @@ namespace CompanyRnD
             look.name = "Model";
             foreach (var t in look.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = prefab.layer;
 
-            // size the grab box to the model
+            // pivot in the middle of the model, like vanilla boxy scrap, so borrowed hold offsets fit
             var rends = look.GetComponentsInChildren<MeshRenderer>(true);
             var b = rends[0].bounds; foreach (var r in rends) b.Encapsulate(r.bounds);
+            look.transform.localPosition -= b.center - prefab.transform.position;
+            halfHeight = b.extents.y;
             var box = prefab.AddComponent<BoxCollider>();
-            box.center = b.center - prefab.transform.position; box.size = b.size;
+            box.center = Vector3.zero; box.size = b.size;
 
             // scan node (right-click scan shows its name and value)
             var scan = new GameObject("ScanNode");
@@ -55,7 +57,7 @@ namespace CompanyRnD
             Item.minValue = 120; Item.maxValue = 220; // the game scales these down (about 48-88 credits)
             Item.canBeGrabbedBeforeGameStart = true;
             Item.isConductiveMetal = true;
-            Item.verticalOffset = 0.05f;
+            Item.verticalOffset = halfHeight; // pivot is in the middle, so rest it half its height above the floor
             Item.restingRotation = Vector3.zero;
             Item.positionOffset = new Vector3(0f, 0.1f, 0.25f);
             Item.rotationOffset = new Vector3(0f, 90f, 0f);
@@ -84,7 +86,19 @@ namespace CompanyRnD
             Item.itemIcon = axle.itemIcon;
             Item.grabAnim = axle.grabAnim; Item.grabAnimationTime = axle.grabAnimationTime;
             Item.clinkAudios = axle.clinkAudios;
+
+            // how it sits in your arms: copy a boxy two-handed vanilla item (both are held from the right hand
+            // and offset to sit in front of you)
+            var boxy = StartOfRound.Instance.allItemsList.itemsList.FirstOrDefault(i => i != null && i.itemName == "V-type engine")
+                    ?? StartOfRound.Instance.allItemsList.itemsList.FirstOrDefault(i => i != null && i.itemName == "Cash register");
+            if (boxy != null)
+            {
+                Item.positionOffset = boxy.positionOffset; Item.rotationOffset = boxy.rotationOffset;
+                Item.grabAnim = boxy.grabAnim; Item.grabAnimationTime = boxy.grabAnimationTime;
+                Plugin.Log.LogInfo($"Broken robot held like the {boxy.itemName}: offset {boxy.positionOffset}, rotation {boxy.rotationOffset}, anim {boxy.grabAnim}");
+            }
         }
+        static float halfHeight = 0.35f;
 
         /// <summary>Each broken robot's colour comes from its network id, so everyone sees the same colour.</summary>
         public static string PaletteFor(ulong networkObjectId)
