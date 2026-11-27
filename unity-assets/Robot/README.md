@@ -30,3 +30,5 @@ The paths given to Blender must be absolute. The generated textures and FBX are 
 - The palette names are placeholders and show up as the broken robots' colours.
 
 **Facing and bench offset (2026-11-27):** in Blender the robot faces **+Y**, so in Unity it faces **−Z**. Rotate the model 180° inside the prefab. The bench sits **0.62 m in front** of the robot, and "Working" puts its hands on the bench's front edge. Run `TABLE_FBX=<Bench.fbx> blender ... blender_robot_anim.py` to preview the clips with the bench in shot.
+
+**In-game colouring (2026-11-27):** the bundle ships only the factory colours, `Robot_PaintMask.png` (R = panels, G = trim, B = metal) and the colour list (`palettes.json`, plus `paint_refs.json` with each area's typical brightness). The mod paints each colour the first time it's needed (`src/CompanyRnD/PaintShop.cs`), using the same maths as `tools/robot_palettes.py`. The per-colour PNGs that script makes are only for previews, and they aren't committed. To add colours, add them to `tools/robot_palettes.py` or import a list with `tools/import_palettes.py`, then rebuild.
