@@ -11,7 +11,8 @@ namespace CompanyRnD
     [HarmonyPatch(typeof(HUDManager), "SubmitChat_performed")]
     internal static class DebugCommands
     {
-        static readonly string[] TestScrap = { "Hairdryer", "Stop sign", "Metal sheet", "Yield sign" };
+        // one of every vanilla item that feeds research
+        static string[] TestScrap => Catalog.Gear.Where(g => g.Id != "robot").Select(g => g.Items.FirstOrDefault()).Where(i => i != null).Distinct().ToArray();
 
         static void Prefix(HUDManager __instance)
         {
