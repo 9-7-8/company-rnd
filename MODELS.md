@@ -48,16 +48,17 @@ licence: <exactly as shown, e.g. CC Attribution>
 
 ## Licences: check before downloading
 - **Fine:** CC0, CC Attribution (CC-BY). CC-BY means crediting the artist; I'll keep a credits file from the `source.txt` files.
-- **Fine if the mod stays private** (question X2 in TECH-TREE.md): NonCommercial (NC).
+- **Not fine either: NonCommercial (NC).** The mod is meant for Thunderstore later (the user, 2026-11-27), so only use licences that already allow publishing.
 - **Not fine:** NoDerivatives (ND), because we have to change the model. Also avoid Sketchfab Store purchases ("Standard" or "Editorial" licence), because their terms limit redistribution. Mod files can be unpacked, so treat them as redistributed.
 
 ## Models the plan currently needs
 | Folder | What | Notes |
 |---|---|---|
-| `robot` | The research robot (and the broken versions, made by recolouring) | Rigged if possible; style depends on question B6 |
+| `robot` | The research robot (and the broken versions, made by recolouring) | the user is choosing this one; it doesn't need to walk, since robots stay at their benches. Idle animations are a bonus. |
 | `research-bench` | The bench or workstation the robot stands at | |
 | `broken-teleporter-core` | New scrap | Small, sci-fi part |
 | `cracked-jetpack-thruster` | New scrap | |
+| `lamp` | Base lamp, like the ones on some vanilla moons | |
 | `shelf` | Stackable shelf | Should look stackable: flat top and bottom |
 | `terrarium`, `tank-tall`, `cage-giant`, `restraint-frame` | Specimen displays | |
 | `specimen-jar` | The capture jar | |

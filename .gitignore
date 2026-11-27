@@ -2,3 +2,5 @@ assets-source/**/*.zip
 assets-source/**/*.fbx
 assets-source/**/*.blend
 assets-source/**/*.glb
+decor-images/*.png
+decor-images/*.jpg
