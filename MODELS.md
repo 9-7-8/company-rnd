@@ -51,7 +51,9 @@ licence: <exactly as shown, e.g. CC Attribution>
 - **Fine: NonCommercial (NC) and ShareAlike (SA)** (corrected 2026-11-27, Isabel). The mod is free, with its source public, so it counts as noncommercial. It must never be sold or paywalled. With SA, our changed version of the model stays under the same licence; note that in CREDITS.md.
 - **Not fine:** NoDerivatives (ND), because we have to change the model. Also avoid Sketchfab Store purchases ("Standard" or "Editorial" licence), because their terms limit redistribution. Mod files can be unpacked, so treat them as redistributed.
 
-## Models still needed (updated 2026-11-27)
+## Models still needed (updated 2026-11-27, later)
+Not needed after all: an upgrade-module model, because passive gear (Featherfall, Plating, Hushed Steps and so on) is bought at the bench as an effect, not carried. The research bench and the robot (and the broken robot, made from it) are done.
+
 Ordered by when they're needed. Where a vanilla model would work, I'll **reuse the game's own model** instead, so you don't need to find those (marked *reuse*).
 
 **Version 2 (base and first gear)**
@@ -59,7 +61,6 @@ Ordered by when they're needed. Where a vanilla model would work, I'll **reuse t
 |---|---|---|
 | `research-bench` | The workstation each robot stands at | **Done 2026-11-27:** Tool Table by Percy, simplified to 6k triangles. See `unity-assets/Bench/README.md`. |
 | `broken-teleporter-core` | New scrap | Small glowing sci-fi core or capsule |
-| `upgrade-module` | **One model for every passive item** (Hushed Steps, Fog Vision, Plating and so on), recoloured per item | Small cartridge, chip or canister you could clip onto a suit |
 | `recall-beacon` | Recall Beacon I and II and the Relay Beacon (recoloured) | Handheld beacon, puck or remote with an antenna |
 | `stim-shot` | Stim Shot | Syringe or auto-injector |
 

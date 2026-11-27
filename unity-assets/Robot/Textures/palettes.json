@@ -1206,15 +1206,6 @@
     "maskmap": "Robot_MaskMap_tea-jungle-violet.png"
   },
   {
-    "name": "natural-ruby-sunny",
-    "body": "#d6d0c5",
-    "accent": "#f1c045",
-    "metal": "#a6171c",
-    "metallic": 0.6,
-    "file": "Robot_BaseColor_natural-ruby-sunny.png",
-    "maskmap": "Robot_MaskMap_natural-ruby-sunny.png"
-  },
-  {
     "name": "ruby-natural-sunny",
     "body": "#d6d0c5",
     "accent": "#a6171c",
