@@ -7,6 +7,26 @@ date: 2026-11-27
 
 # Testing (Claude's draft)
 
+## Before building the rest of the recipes (2026-11-27)
+These are the core systems every new recipe will reuse. If any of them is broken, every recipe built on top inherits the bug. Tick them off in game.
+
+**Must work** (each new recipe depends on these):
+- [ ] **Start research:** hold a Hairdryer at an idle bench and press E. The scrap leaves your hand, appears in the tray, and the robot starts its Working animation.
+- [ ] **Take it back, same day:** E on the scrap puts it back in your hand; with full hands you get `[Hands full]`.
+- [ ] **Locked after leaving:** start a project, fly away and come back. The scrap is still on the bench and the prompt says it's locked.
+- [ ] **Finishing:** `crd finish`, and once **for real** on a deadline (100% buying) day. You get the notice, the robot celebrates, and the gear shows in the bench menu and in `RND UNLOCKED`.
+- [ ] **Buying:** the credits go down, `[owned]` shows, and the effect works. Featherfall means less fall damage and Plating less damage from anything. Both run out after the next moon.
+- [ ] **Improving:** research a second Hairdryer (effect +1, needs 1 copy), then duration (needs 1 copy, then 2). The levels and prices in the menu change, and **R** cycles between effect and duration at the bench.
+- [ ] **Save and reload:** quit to the menu and load again. Research in progress, unlocks, owned gear, robot names, colours and positions all survive.
+
+**Should work:**
+- [ ] **Multiplayer with a friend:** they see the same stations, colours and research; their buying only affects them; robots look at whoever is nearest; and `crd` commands refuse to run for them.
+- [ ] **Moving:** B moves a station, it snaps beside others, and the new spot survives a reload.
+- [ ] **Terminal pages:** `RND`, `RND STATUS`, `RND UNLOCKED` and `RND ITEMS` (scrap you haven't used at a bench stays hidden).
+- [ ] **New save in a used slot:** starts fresh with a new robot name.
+- [ ] **Getting fired:** with default settings, research and unlocks are kept.
+
+
 ## Changed after the first 0.2 test (2026-11-27)
 - **Placing scrap:** hold researchable scrap, look at an idle bench and press **E**. **R** cycles which project it goes to; the prompt shows the current choice.
 - **Bench menu:** E on the bench without scrap opens it. It's terminal-styled now: **W/S** or the arrow keys to move, **E** or Enter to choose, **Tab** or Esc to close. The mouse works too, and the camera no longer moves while it's open.
