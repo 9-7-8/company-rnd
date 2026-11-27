@@ -1,0 +1,110 @@
+using System.Collections;
+using System.Linq;
+using HarmonyLib;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace CompanyRnD
+{
+    /// <summary>Test shortcuts typed into the in-game chat (T), e.g. "crd test".
+    /// Only when [Debug] Commands = true in the config, and only the host can run them.</summary>
+    [HarmonyPatch(typeof(HUDManager), "SubmitChat_performed")]
+    internal static class DebugCommands
+    {
+        static readonly string[] TestScrap = { "Hairdryer", "Stop sign", "Metal sheet", "Yield sign" };
+
+        static void Prefix(HUDManager __instance)
+        {
+            if (!Plugin.Config2.DebugCommands.Value || __instance?.chatTextField == null) return;
+            var text = __instance.chatTextField.text?.Trim() ?? "";
+            if (!text.ToLowerInvariant().StartsWith("crd") && !text.ToLowerInvariant().StartsWith("/crd")) return;
+            __instance.chatTextField.text = ""; // don't send it to chat
+            var args = text.TrimStart('/').Split(' ').Where(a => a != "").Skip(1).ToArray();
+            Run(args);
+        }
+
+        static void Say(string msg) => HUDManager.Instance?.DisplayTip("CRD debug", msg, false, false, "");
+
+        static void Run(string[] a)
+        {
+            var cmd = a.Length > 0 ? a[0].ToLowerInvariant() : "help";
+            if (cmd != "help" && !Net.IsHost) { Say("Only the host can run debug commands."); return; }
+            switch (cmd)
+            {
+                case "test": SpawnTestScrap(); GoToCompany(); break;
+                case "scrap": SpawnTestScrap(); break;
+                case "company": GoToCompany(); break;
+                case "finish":
+                    int n = 0;
+                    foreach (var r in Store.S.Robots) if (r.Current != null) { r.Current.FinishQuota = -1; n++; }
+                    Say(n == 0 ? "No research in progress." : $"Finishing {n} project(s) now.");
+                    Research.Tick();
+                    break;
+                case "credits":
+                    var term = Object.FindObjectOfType<Terminal>();
+                    if (term != null && a.Length > 1 && int.TryParse(a[1], out var c))
+                    { term.groupCredits = c; term.SyncGroupCreditsClientRpc(c, term.numberOfItemsInDropship); Say($"Credits set to {c}."); }
+                    else Say("Usage: crd credits 1000");
+                    break;
+                case "robot":
+                    Store.S.Robots.Add(new Robot { Name = Names.Random(), Palette = Stations.PaletteNames.Skip(Random.Range(0, 22)).FirstOrDefault() ?? "factory" });
+                    Store.Save(); Net.BroadcastState();
+                    Say($"Added a robot ({Store.S.Robots.Count} now).");
+                    break;
+                default:
+                    Say("crd test = test scrap into the ship + fly to the Company and land\n" +
+                        "crd scrap | crd company | crd finish (finish all research now)\n" +
+                        "crd credits <n> | crd robot (add a robot)");
+                    break;
+            }
+        }
+
+        static void SpawnTestScrap()
+        {
+            var sor = StartOfRound.Instance;
+            var items = sor?.allItemsList?.itemsList;
+            if (items == null) return;
+            var refs = new System.Collections.Generic.List<NetworkObjectReference>(); var vals = new System.Collections.Generic.List<int>();
+            int i = 0;
+            foreach (var name in TestScrap)
+            {
+                var item = items.FirstOrDefault(x => x.itemName == name);
+                if (item?.spawnPrefab == null) { Say($"No item called {name}."); continue; }
+                // the same way the game restores saved scrap: parented to the ship, flagged as inside it
+                var pos = sor.elevatorTransform.position + sor.elevatorTransform.rotation * new Vector3(-2f + i++ * 0.6f, 0.5f, -5f);
+                var go = Object.Instantiate(item.spawnPrefab, pos, Quaternion.identity, sor.elevatorTransform);
+                var g = go.GetComponent<GrabbableObject>();
+                g.fallTime = 0f; g.isInShipRoom = true; g.isInElevator = true; g.scrapPersistedThroughRounds = true;
+                var no = go.GetComponent<NetworkObject>();
+                no.Spawn();
+                int v = Random.Range(30, 90);
+                g.SetScrapValue(v);
+                refs.Add(no); vals.Add(v);
+            }
+            if (refs.Count > 0) RoundManager.Instance.SyncScrapValuesClientRpc(refs.ToArray(), vals.ToArray());
+            Say($"Spawned {refs.Count} test scrap in the ship.");
+        }
+
+        static void GoToCompany()
+        {
+            var sor = StartOfRound.Instance;
+            if (sor == null) return;
+            if (!sor.inShipPhase) { Say("The ship has to be in orbit first."); return; }
+            var company = System.Array.FindIndex(sor.levels, l => l.sceneName == Research.CompanyScene);
+            if (company < 0) { Say("Couldn't find the Company moon."); return; }
+            var term = Object.FindObjectOfType<Terminal>();
+            if (sor.currentLevelID != company) sor.ChangeLevelServerRpc(company, term != null ? term.groupCredits : 0);
+            sor.StartCoroutine(LandWhenArrived());
+        }
+
+        static IEnumerator LandWhenArrived()
+        {
+            var sor = StartOfRound.Instance;
+            float give = Time.time + 30f;
+            yield return new WaitForSeconds(1f);
+            while (sor.travellingToNewLevel && Time.time < give) yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(1f);
+            if (sor.inShipPhase) { sor.StartGameServerRpc(); Say("Landing at the Company."); }
+        }
+    }
+}
