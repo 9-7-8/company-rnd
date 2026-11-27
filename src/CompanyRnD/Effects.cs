@@ -1,0 +1,71 @@
+using System.Linq;
+using GameNetcodeStuff;
+using HarmonyLib;
+using UnityEngine;
+
+namespace CompanyRnD
+{
+    internal static class Effects
+    {
+        public static float FeatherfallMult(int level) => level >= 5 ? 0f : Mathf.Pow(0.6f, level);
+        public static float PlatingMult(int level) => Mathf.Pow(0.85f, level);
+
+        public static string PlayerKey(PlayerControllerB p) =>
+            p == null ? null : p.playerSteamId != 0 ? p.playerSteamId.ToString() : p.playerUsername;
+
+        public static int LevelOf(PlayerControllerB p, string gearId)
+        {
+            var key = PlayerKey(p);
+            if (key == null || !Store.S.Players.TryGetValue(key, out var list)) return 0;
+            return list.Where(e => e.GearId == gearId).Select(e => e.Level).DefaultIfEmpty(0).Max();
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerControllerB), nameof(PlayerControllerB.DamagePlayer))]
+    internal static class DamagePatch
+    {
+        // Damage is applied on the client that owns the player, so this runs for the local player.
+        static void Prefix(PlayerControllerB __instance, ref int damageNumber, bool fallDamage, CauseOfDeath causeOfDeath)
+        {
+            if (__instance != GameNetworkManager.Instance?.localPlayerController) return;
+            float mult = 1f;
+            if (fallDamage || causeOfDeath == CauseOfDeath.Gravity)
+            {
+                int f = Effects.LevelOf(__instance, "featherfall");
+                if (f > 0) mult *= Effects.FeatherfallMult(f);
+            }
+            int pl = Effects.LevelOf(__instance, "plating");
+            if (pl > 0) mult *= Effects.PlatingMult(pl);
+            if (mult < 1f) damageNumber = Mathf.Max(0, Mathf.RoundToInt(damageNumber * mult));
+        }
+    }
+
+    [HarmonyPatch(typeof(StartOfRound), "Start")]
+    internal static class StartPatch
+    {
+        static void Postfix()
+        {
+            if (Net.IsHost) Store.Load(); else Store.S = Store.NewState();
+            Net.Init();
+            Runner.LogItemNamesOnce();
+        }
+    }
+
+    [HarmonyPatch(typeof(GameNetworkManager), nameof(GameNetworkManager.SaveGame))]
+    internal static class SavePatch
+    {
+        static void Postfix() { if (Net.IsHost) Store.Save(); }
+    }
+
+    [HarmonyPatch(typeof(StartOfRound), nameof(StartOfRound.ShipHasLeft))]
+    internal static class ShipLeftPatch
+    {
+        static void Postfix() => Research.OnShipLeft(Research.AtCompany);
+    }
+
+    [HarmonyPatch(typeof(StartOfRound), "playersFiredGameOver")]
+    internal static class FiredPatch
+    {
+        static void Prefix() => Research.OnFired();
+    }
+}

@@ -1,0 +1,61 @@
+using BepInEx;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using HarmonyLib;
+using UnityEngine;
+
+namespace CompanyRnD
+{
+    [BepInPlugin(Guid, Name, Version)]
+    public class Plugin : BaseUnityPlugin
+    {
+        public const string Guid = "user.companyrnd";
+        public const string Name = "Company R&D";
+        public const string Version = "0.1.0";
+
+        internal static ManualLogSource Log;
+        internal static Cfg Config2;
+
+        private void Awake()
+        {
+            Log = Logger;
+            Config2 = new Cfg(Config);
+            Catalog.LoadExternalTagFiles(Paths.PluginPath);
+            new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
+
+            // A persistent object that runs the bench, research checks and the menu
+            var go = new GameObject("CompanyRnD.Runner");
+            DontDestroyOnLoad(go);
+            go.hideFlags = HideFlags.HideAndDontSave;
+            go.AddComponent<Runner>();
+            Log.LogInfo($"{Name} {Version} loaded");
+        }
+    }
+
+    internal enum ResearchOnFiring { Keep, Restart, Delete }
+
+    internal class Cfg
+    {
+        public ConfigEntry<bool> KeepGear, KeepScrap, KeepUpgrades, KeepCosmetics;
+        public ConfigEntry<ResearchOnFiring> FiredResearch;
+        public ConfigEntry<bool> AnyoneCanUse;
+        public ConfigEntry<float> CostCurveBase;
+        public ConfigEntry<bool> Spoilers;
+        public ConfigEntry<float> PriceMultiplier;
+        public ConfigEntry<string> ExtraTags;
+
+        public Cfg(ConfigFile c)
+        {
+            KeepGear = c.Bind("Getting fired", "KeepGear", true, "Keep players' active gear effects when the crew is fired.");
+            KeepScrap = c.Bind("Getting fired", "KeepScrap", true, "Keep stored scrap and specimens when fired. (Storage arrives in a later version.)");
+            KeepUpgrades = c.Bind("Getting fired", "KeepUpgrades", true, "Keep research unlocks and levels when fired.");
+            KeepCosmetics = c.Bind("Getting fired", "KeepCosmetics", true, "Keep shelves and displays when fired. (Arrives in a later version.)");
+            FiredResearch = c.Bind("Getting fired", "ResearchInProgress", ResearchOnFiring.Keep, "What happens to research in progress when fired: Keep, Restart (starts its timer again) or Delete.");
+            AnyoneCanUse = c.Bind("Multiplayer", "AnyoneCanUse", true, "If false, only the host can start, cancel or rename research. Anyone can still buy gear for themselves.");
+            CostCurveBase = c.Bind("Balance", "CostCurveBase", 2f, "Improvement step n needs CostCurveBase^(n-1) copies of the scrap (2 = 1, 2, 4, 8...). Restart to apply.");
+            PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price.");
+            Spoilers = c.Bind("Interface", "Spoilers", false, "If true, the bench lists every project and its inputs from the start. If false, you only see projects for items you've held at the bench.");
+            ExtraTags = c.Bind("Modded scrap", "ExtraTags", "", "Give research tags to any scrap, e.g.  Golden Spoon=metal; Leaf Blower=air,noisy");
+        }
+    }
+}

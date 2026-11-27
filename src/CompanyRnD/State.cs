@@ -1,0 +1,136 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Newtonsoft.Json;
+using UnityEngine;
+
+namespace CompanyRnD
+{
+    internal class Project
+    {
+        public string GearId;
+        public string Track;        // "unlock", "effect" or "duration"
+        public string InputItem;    // to give it back on cancel
+        public int InputValue;
+        public int FinishQuota;     // finishes on the deadline day of this quota index
+        public bool CancelAllowed;  // true until the ship leaves the Company that day
+    }
+
+    internal class Robot
+    {
+        public string Name;
+        public Project Current;
+    }
+
+    internal class GearProgress
+    {
+        public bool Unlocked;
+        public int EffectLevel = 1;
+        public int DurationLevel = 0;   // 0 one moon, 1 one quota, 2..10 that many quotas, 11 permanent
+        public int EffectCopies, DurationCopies;
+    }
+
+    internal class ActiveEffect
+    {
+        public string GearId;
+        public int Level;
+        public int MoonsLeft;      // > 0: counts moons
+        public int UntilQuota = -1; // >= 0: lasts until that quota's deadline day
+        public bool Permanent;
+    }
+
+    internal class SaveState
+    {
+        public int Version = 1;
+        public List<Robot> Robots = new List<Robot>();
+        public Dictionary<string, GearProgress> Gear = new Dictionary<string, GearProgress>();
+        public Dictionary<string, List<ActiveEffect>> Players = new Dictionary<string, List<ActiveEffect>>();
+        public List<string> SeenItems = new List<string>(); // for "no spoilers"
+
+        public GearProgress Progress(string id)
+        {
+            if (!Gear.TryGetValue(id, out var p)) Gear[id] = p = new GearProgress();
+            return p;
+        }
+
+        public List<ActiveEffect> EffectsOf(string player)
+        {
+            if (!Players.TryGetValue(player, out var l)) Players[player] = l = new List<ActiveEffect>();
+            return l;
+        }
+    }
+
+    internal static class Store
+    {
+        /// <summary>Current state. The host owns it; clients hold a copy sent by the host.</summary>
+        public static SaveState S = NewState();
+
+        public static SaveState NewState()
+        {
+            var s = new SaveState();
+            s.Robots.Add(new Robot { Name = Names.Random() });
+            return s;
+        }
+
+        static string FilePath()
+        {
+            var slot = GameNetworkManager.Instance?.currentSaveFileName ?? "LCSaveFile1";
+            return Path.Combine(Application.persistentDataPath, "CompanyRnD", slot + ".json");
+        }
+
+        public static void Load()
+        {
+            try
+            {
+                var p = FilePath();
+                S = File.Exists(p) ? JsonConvert.DeserializeObject<SaveState>(File.ReadAllText(p)) : NewState();
+                if (S.Robots.Count == 0) S.Robots.Add(new Robot { Name = Names.Random() });
+                Plugin.Log.LogInfo($"Loaded R&D save from {p}");
+            }
+            catch (Exception e)
+            {
+                Plugin.Log.LogError($"Couldn't load R&D save, starting fresh: {e}");
+                S = NewState();
+            }
+        }
+
+        public static void Save()
+        {
+            try
+            {
+                var p = FilePath();
+                Directory.CreateDirectory(Path.GetDirectoryName(p));
+                File.WriteAllText(p, JsonConvert.SerializeObject(S, Formatting.Indented));
+            }
+            catch (Exception e) { Plugin.Log.LogError($"Couldn't save R&D data: {e}"); }
+        }
+
+        public static string ToJson() => JsonConvert.SerializeObject(S);
+        public static void FromJson(string json) => S = JsonConvert.DeserializeObject<SaveState>(json) ?? S;
+    }
+
+    internal static class Names
+    {
+        static readonly System.Random rng = new System.Random();
+        const string Vowels = "AEIOU";
+
+        /// <summary>Three letters (at least one vowel and one consonant; Y is a consonant), a dash, three digits.</summary>
+        public static string Random()
+        {
+            while (true)
+            {
+                var letters = new string(Enumerable.Range(0, 3).Select(_ => (char)('A' + rng.Next(26))).ToArray());
+                bool vowel = letters.Any(c => Vowels.IndexOf(c) >= 0), consonant = letters.Any(c => Vowels.IndexOf(c) < 0);
+                if (vowel && consonant) return $"{letters}-{rng.Next(1000):000}";
+            }
+        }
+
+        /// <summary>Letters, numbers, spaces and punctuation; up to 36 characters.</summary>
+        public static string Clean(string s)
+        {
+            var c = new string((s ?? "").Where(ch => ch < 128 && (char.IsLetterOrDigit(ch) || char.IsPunctuation(ch) || ch == ' ')).ToArray()).Trim();
+            return c.Length > 36 ? c.Substring(0, 36) : c;
+        }
+    }
+}
