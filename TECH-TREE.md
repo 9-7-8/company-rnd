@@ -130,7 +130,10 @@ The Recall Beacons can go up the whole duration and cooldown ladder like everyth
 | **Stun Grenade+** | A flashbang-style stun; its own project (W1). Needs Portable Mine. | Landmine (v) |
 | **Company Shotgun** | A store shotgun with a bigger tube; the store sells shells | Nutcracker's shotgun (v) |
 | **Arc Rifle** | A ranged electric weapon that stuns, and kills small enemies | Apparatus (v) |
-ISABEL'S NOTE: Can we add a shrink ray and a freeze ray as separate guns?
+| **Shrink Ray** | Shrinks an enemy for a while: smaller, slower, weaker, and **easier to catch in the Specimen Jar**. Needs Arc Rifle. | Apparatus (v) + Magnifying glass (v) or [optics] |
+| **Freeze Ray** | Freezes an enemy solid for a few seconds; the hit stacks with more shots. Needs Arc Rifle. | Apparatus (v) + Chemical jug (v) or [chemical], or Coil-head specimen |
+
+(Shrink Ray and Freeze Ray were added at Isabel's request on 2026-11-27. The inputs and the jar link are my suggestions. Her note is kept in git history.)
 
 ## Specimens
 - **Live capture uses the Specimen Jar** for every creature (S3). Dead specimens count the same as live ones.
