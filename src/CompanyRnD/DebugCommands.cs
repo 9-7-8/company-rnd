@@ -28,6 +28,19 @@ namespace CompanyRnD
         static void Run(string[] a)
         {
             var cmd = a.Length > 0 ? a[0].ToLowerInvariant() : "help";
+            if (cmd == "where")
+            {
+                var me = StartOfRound.Instance?.localPlayerController;
+                for (int i = 0; i < Stations.All.Count; i++)
+                {
+                    var d = me != null ? Vector3.Distance(me.transform.position, Stations.All[i].Root.transform.position) : -1f;
+                    var info = Stations.Describe(i);
+                    Plugin.Log.LogInfo($"crd where: station {i} {d:0.0} m away, {info}");
+                    Say($"Station {i}: {d:0.0} m away. Details are in the log.");
+                }
+                if (Stations.All.Count == 0) Say("No stations spawned (are you landed at the Company?).");
+                return;
+            }
             if (cmd != "help" && !Net.IsHost) { Say("Only the host can run debug commands."); return; }
             switch (cmd)
             {
@@ -54,7 +67,7 @@ namespace CompanyRnD
                 default:
                     Say("crd test = test scrap into the ship + fly to the Company and land\n" +
                         "crd scrap | crd company | crd finish (finish all research now)\n" +
-                        "crd credits <n> | crd robot (add a robot)");
+                        "crd credits <n> | crd robot (add a robot) | crd where (find the robots)");
                     break;
             }
         }

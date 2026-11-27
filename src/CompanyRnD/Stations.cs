@@ -70,11 +70,36 @@ namespace CompanyRnD
             }
         }
 
+        static bool shadersFixed;
+        /// <summary>The shader packed in our bundle can come out invisible; swap in the game's own copy by name.</summary>
+        static void FixShaders()
+        {
+            if (shadersFixed || bundle == null) return;
+            shadersFixed = true;
+            foreach (var m in bundle.LoadAllAssets<Material>())
+            {
+                var before = m.shader;
+                var game = Shader.Find(before.name);
+                if (game != null) m.shader = game;
+                Plugin.Log.LogInfo($"Material {m.name}: shader '{before.name}' (supported={before.isSupported}) -> game copy found={game != null}, supported={m.shader.isSupported}");
+            }
+        }
+
+        public static string Describe(int i)
+        {
+            if (i < 0 || i >= All.Count) return "no station";
+            var st = All[i];
+            var rs = st.Root.GetComponentsInChildren<Renderer>(true);
+            return $"at {st.Root.transform.position}, active={st.Root.activeInHierarchy}, layer={LayerMask.LayerToName(st.Root.layer)}, renderers={rs.Length} " +
+                   string.Join("; ", rs.Take(3).Select(r => $"{r.GetType().Name} enabled={r.enabled} visible={r.isVisible} mat={(r.sharedMaterial ? r.sharedMaterial.shader.name : "none")}"));
+        }
+
         static Station Spawn(int index)
         {
             var st = new Station();
             if (stationPrefab != null)
             {
+                FixShaders();
                 st.Root = Object.Instantiate(stationPrefab);
                 st.Anim = st.Root.GetComponentInChildren<Animator>();
                 st.BenchCol = st.Root.transform.Find("Bench")?.GetComponent<Collider>();
