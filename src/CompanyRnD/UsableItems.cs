@@ -16,19 +16,22 @@ namespace CompanyRnD
     /// look is put on once the game's own items exist.</summary>
     internal static class UsableItems
     {
-        internal class Made { public string Id, Look; public Color Tint; public Item Item; public GameObject Prefab; public bool Scrap; }
+        internal class Made { public string Id, Look; public Color Tint; public Item Item; public GameObject Prefab; public bool Scrap, HasModel; }
         static readonly List<Made> made = new List<Made>();
         public const string CoreName = "Broken teleporter core";
+        public const string ThrusterName = "Cracked jetpack thruster";
 
         public static void Register()
         {
             // the scrap that the Recall Beacon is researched from
-            Make(null, CoreName, "Magic 7 ball", new Color(0.35f, 0.95f, 1f), scrap: true, rarity: 12, min: 100, max: 220, weight: 1.1f);
+            Make(null, CoreName, "Magic 7 ball", "TeleporterCore", new Color(0.35f, 0.95f, 1f), scrap: true, rarity: 12, min: 100, max: 220, weight: 1.1f);
+            // the Featherfall input (Hairdryer was the only one)
+            Make(null, ThrusterName, "Large axle", "JetThruster", Color.white, scrap: true, rarity: 14, min: 60, max: 140, weight: 1.25f);
             foreach (var g in Catalog.Gear.Where(x => x.Look != null))
-                Make(g.Id, g.Name, g.Look, g.Tint, scrap: false, rarity: 0, min: 0, max: 0, weight: 1.05f);
+                Make(g.Id, g.Name, g.Look, g.Model, g.Tint, scrap: false, rarity: 0, min: 0, max: 0, weight: 1.05f);
         }
 
-        static void Make(string gearId, string name, string look, Color tint, bool scrap, int rarity, int min, int max, float weight)
+        static void Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight)
         {
             var prefab = NetworkPrefabs.CreateNetworkPrefab("CompanyRnD_" + name.Replace(" ", ""));
             int props = LayerMask.NameToLayer("Props");
@@ -61,10 +64,29 @@ namespace CompanyRnD
             g.grabbable = true; g.grabbableToEnemies = true; g.itemProperties = item;
             g.mainObjectRenderer = placeholder.GetComponent<MeshRenderer>();
 
+            // our own small model, if the bundle has it (otherwise a recoloured vanilla one goes on later)
+            var own = model != null ? Stations.Bundle?.LoadAsset<GameObject>("CompanyRnD_Prop_" + model) : null;
+            if (own != null)
+            {
+                Object.DestroyImmediate(placeholder);
+                var lookGo = Object.Instantiate(own, prefab.transform, false);
+                lookGo.name = "Look";
+                var mf = lookGo.GetComponentInChildren<MeshFilter>();
+                if (mf != null && mf.sharedMesh != null)
+                {
+                    var b = mf.sharedMesh.bounds; // the prop is centred on its pivot
+                    var tr = mf.transform;
+                    box.center = prefab.transform.InverseTransformPoint(tr.TransformPoint(b.center));
+                    box.size = Vector3.Scale(b.size, tr.lossyScale);
+                    sc.size = box.size + Vector3.one * 0.15f;
+                }
+                g.mainObjectRenderer = lookGo.GetComponentInChildren<MeshRenderer>();
+            }
+
             NetworkPrefabs.RegisterNetworkPrefab(prefab);
             if (scrap) Items.RegisterScrap(item, rarity, Levels.LevelTypes.All);
             else Items.RegisterItem(item);
-            made.Add(new Made { Id = gearId, Look = look, Tint = tint, Item = item, Prefab = prefab, Scrap = scrap });
+            made.Add(new Made { Id = gearId, Look = look, Tint = tint, Item = item, Prefab = prefab, Scrap = scrap, HasModel = own != null });
         }
 
         /// <summary>Once the game's items exist: put a recoloured copy of the vanilla model on each, and borrow its
@@ -78,7 +100,7 @@ namespace CompanyRnD
                 var v = all.FirstOrDefault(i => i != null && i.itemName == m.Look);
                 if (v?.spawnPrefab == null) { Plugin.Log.LogWarning($"{m.Item.itemName}: no vanilla '{m.Look}' to borrow a look from"); continue; }
                 var old = m.Prefab.transform.Find("Look");
-                if (old != null && old.GetComponent<MeshFilter>() != null && old.GetComponent<MeshFilter>().sharedMesh != null
+                if (!m.HasModel && old != null && old.GetComponent<MeshFilter>() != null && old.GetComponent<MeshFilter>().sharedMesh != null
                     && old.childCount == 0 && old.name == "Look" && old.GetComponent<MeshRenderer>() != null)
                 {
                     Object.DestroyImmediate(old.gameObject, true);

@@ -17,6 +17,7 @@ namespace CompanyRnD
         public Func<int, string> DescribeLevel;  // text for an effect level
         public string Look;                      // usable gear: the vanilla item whose model it borrows (null = passive effect)
         public UnityEngine.Color Tint = UnityEngine.Color.white;
+        public string Model;                     // usable gear: our own prop model (Props/<Model>), used instead of the borrowed look when present
     }
 
     internal static class Catalog
@@ -30,7 +31,7 @@ namespace CompanyRnD
                 Items = new[] { BrokenRobotItem.ItemName }, BasePrice = 0, DescribeLevel = l => "" },
             new GearDef {
                 Id = "featherfall", Name = "Featherfall", Effect = "Less fall damage.",
-                Items = new[] { "Hairdryer" }, Tags = new[] { "air" }, BasePrice = 40, MaxEffect = 5,
+                Items = new[] { "Hairdryer", UsableItems.ThrusterName }, Tags = new[] { "air" }, BasePrice = 40, MaxEffect = 5,
                 DescribeLevel = l => l >= 5 ? "no fall damage" : $"{Math.Round(100 * (1 - Effects.FeatherfallMult(l)))}% less fall damage" },
             new GearDef {
                 Id = "plating", Name = "Plating", Effect = "Less damage taken.",
@@ -59,11 +60,11 @@ namespace CompanyRnD
             // ---- usable gear (carried, LMB to use); borrowed vanilla models, recoloured, until real ones exist ----
             new GearDef {
                 Id = "recall", Name = "Recall Beacon", Effect = "Teleports you back to the ship.",
-                Items = new[] { UsableItems.CoreName }, BasePrice = 70, MaxEffect = 2, Look = "Remote", Tint = new UnityEngine.Color(0.4f, 0.9f, 1f),
+                Items = new[] { UsableItems.CoreName }, BasePrice = 70, MaxEffect = 2, Look = "Remote", Model = "RecallBeacon", Tint = new UnityEngine.Color(0.4f, 0.9f, 1f),
                 DescribeLevel = l => l >= 2 ? "keeps what you carry" : "you drop what you carry" },
             new GearDef {
                 Id = "jammer", Name = "Trap Jammer", Effect = "Shuts off nearby turrets and mines for a while.",
-                Items = new[] { "Remote" }, Tags = new[] { "electronic" }, BasePrice = 60, Look = "Laser pointer", Tint = new UnityEngine.Color(1f, 0.85f, 0.2f),
+                Items = new[] { "Remote" }, Tags = new[] { "electronic" }, BasePrice = 60, Look = "Laser pointer", Model = "TrapJammer", Tint = new UnityEngine.Color(1f, 0.85f, 0.2f),
                 DescribeLevel = l => $"{12 + 4 * l} m, {6 + 3 * l} s" },
             new GearDef {
                 Id = "scare", Name = "Scare Horn", Effect = "A blast that stuns nearby enemies for a moment.",
@@ -71,7 +72,7 @@ namespace CompanyRnD
                 DescribeLevel = l => $"{10 + 3 * l} m, {1.5f + 0.75f * l:0.#} s stun" },
             new GearDef {
                 Id = "stim", Name = "Stim Shot", Effect = "Full stamina and a burst of speed.",
-                Items = new[] { "Flask", "Chemical jug" }, Tags = new[] { "chemical" }, BasePrice = 30, Look = "Flask", Tint = new UnityEngine.Color(0.5f, 1f, 0.45f),
+                Items = new[] { "Flask", "Chemical jug" }, Tags = new[] { "chemical" }, BasePrice = 30, Look = "Flask", Model = "StimShot", Tint = new UnityEngine.Color(0.5f, 1f, 0.45f),
                 DescribeLevel = l => $"+{15 * l}% speed for {6 + 2 * l} s" },
             new GearDef {
                 Id = "flare", Name = "Flare Pack", Effect = "Drops a bright flare that burns for a while.",
