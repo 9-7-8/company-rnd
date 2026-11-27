@@ -45,7 +45,7 @@ namespace CompanyRnD
             if (cmd != "help" && !Net.IsHost) { Say("Only the host can run debug commands."); return; }
             switch (cmd)
             {
-                case "test": SpawnTestScrap(); GoToCompany(); break;
+                case "test": SpawnTestScrap(); SpawnTestGear(); GoToCompany(); break;
                 case "scrap": SpawnTestScrap(); break;
                 case "brokenbot":
                 {
@@ -136,12 +136,23 @@ namespace CompanyRnD
             foreach (var name in TestScrap) SpawnInShip(name, 1);
         }
 
-        /// <summary>Spawns scrap inside the ship the way the game restores saved scrap.</summary>
-        static void SpawnInShip(string itemName, int count)
+        /// <summary>One of every usable gear item in the ship, each with unlimited uses (Isabel, 2026-11-27: for testing).
+        /// Effect, cooldown and yield still follow the research levels; nothing in the save changes.</summary>
+        static void SpawnTestGear()
         {
+            foreach (var g in Catalog.Gear.Where(x => UsableItems.IsItemGear(x.Id)))
+                foreach (var no in SpawnInShip(g.Name, 1, quiet: true))
+                    Net.NoticeAllRaw(new Reply { Type = "uses", NetId = no.NetworkObjectId, Slot = int.MaxValue });
+            Say("Spawned one of every usable gear item, with unlimited uses.");
+        }
+
+        /// <summary>Spawns scrap inside the ship the way the game restores saved scrap.</summary>
+        static System.Collections.Generic.List<NetworkObject> SpawnInShip(string itemName, int count, bool quiet = false)
+        {
+            var spawned = new System.Collections.Generic.List<NetworkObject>();
             var sor = StartOfRound.Instance;
             var item = sor?.allItemsList?.itemsList?.FirstOrDefault(x => x != null && x.itemName == itemName);
-            if (item?.spawnPrefab == null) { Say($"No item called {itemName}."); return; }
+            if (item?.spawnPrefab == null) { Say($"No item called {itemName}."); return spawned; }
             var refs = new System.Collections.Generic.List<NetworkObjectReference>(); var vals = new System.Collections.Generic.List<int>();
             for (int i = 0; i < count; i++)
             {
@@ -153,10 +164,11 @@ namespace CompanyRnD
                 no.Spawn();
                 int v = (int)(Random.Range(item.minValue, item.maxValue + 1) * 0.4f);
                 g.SetScrapValue(v);
-                refs.Add(no); vals.Add(v);
+                refs.Add(no); vals.Add(v); spawned.Add(no);
             }
             RoundManager.Instance.SyncScrapValuesClientRpc(refs.ToArray(), vals.ToArray());
-            Say($"Spawned {count} {itemName} in the ship.");
+            if (!quiet) Say($"Spawned {count} {itemName} in the ship.");
+            return spawned;
         }
         static int spawnSlot;
 

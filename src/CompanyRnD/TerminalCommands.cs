@@ -95,6 +95,7 @@ namespace CompanyRnD
                         if (!known) { hidden++; continue; }
                         shown++;
                         sb.AppendLine($"* {item}");
+                        sb.AppendLine($"  found on: {Codex.WhereLine(item)}");
                         foreach (var g in feeds) sb.AppendLine($"  -> {g.Name}: {g.Effect}");
                     }
                     if (spoil)
@@ -105,11 +106,55 @@ namespace CompanyRnD
                     break;
                 }
 
+                case "moons":
+                {
+                    // which moons hold research scrap (worked out from the game's own spawn lists)
+                    bool spoil = Plugin.Config2.Spoilers.Value;
+                    sb.AppendLine("COMPANY R&D: RESEARCH SCRAP BY MOON\n");
+                    foreach (var lvl in StartOfRound.Instance?.levels ?? new SelectableLevel[0])
+                    {
+                        if (lvl == null || lvl.sceneName == Research.CompanyScene) continue;
+                        var found = Codex.OnMoon(lvl);
+                        if (found.Count == 0) continue;
+                        var known = found.Where(f => spoil || S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(f.item))).ToList();
+                        int unknown = found.Count - known.Count;
+                        sb.AppendLine($"* {Codex.MoonName(lvl)}: " + (known.Count > 0 ? string.Join(", ", known.Take(5).Select(f => $"{f.item} {f.pct:0.#}%")) : "")
+                            + (unknown > 0 ? $"{(known.Count > 0 ? ", " : "")}{unknown} undiscovered" : ""));
+                    }
+                    sb.AppendLine("\nPercent = that item's share of the moon's scrap.");
+                    break;
+                }
+
+                case "codex":
+                case var c when c.StartsWith("codex "):
+                {
+                    var q = sub.Length > 5 ? sub.Substring(6).Trim() : "";
+                    var unlocked = Catalog.Gear.Where(g => S.Progress(g.Id).Unlocked || g.Id == "robot" || Plugin.Config2.Spoilers.Value).ToList();
+                    if (q == "")
+                    {
+                        sb.AppendLine("COMPANY R&D: CODEX\n");
+                        foreach (var g in unlocked) sb.AppendLine($"* {g.Name}");
+                        sb.AppendLine("\nType RND CODEX <name> to read an entry. Entries appear as gear is unlocked.");
+                        break;
+                    }
+                    var e = unlocked.FirstOrDefault(g => g.Name.ToLowerInvariant().StartsWith(q) || g.Id == q)
+                         ?? unlocked.FirstOrDefault(g => g.Name.ToLowerInvariant().Contains(q));
+                    if (e == null) { sb.AppendLine($"No unlocked entry matches \"{q}\"."); break; }
+                    sb.AppendLine($"CODEX: {e.Name.ToUpperInvariant()}\n");
+                    sb.AppendLine(e.Effect);
+                    var lore = Codex.For(e.Id);
+                    if (lore != "") sb.AppendLine("\n" + lore);
+                    sb.AppendLine("\nResearched from: " + string.Join(", ", e.Items.Concat(e.Tags.Select(t => $"any [{t}] scrap"))));
+                    break;
+                }
+
                 default:
                     sb.AppendLine("COMPANY R&D\n");
                     sb.AppendLine(">RND STATUS\nYour research robots and what they're working on.\n");
                     sb.AppendLine(">RND UNLOCKED\nGear you've researched, with level and duration.\n");
-                    sb.AppendLine(">RND ITEMS\nWhich scrap researches into what.");
+                    sb.AppendLine(">RND ITEMS\nWhich scrap researches into what, and where it's found.\n");
+                    sb.AppendLine(">RND MOONS\nWhich moons hold research scrap.\n");
+                    sb.AppendLine(">RND CODEX\nNotes on each piece of gear.");
                     break;
             }
             return sb.ToString().TrimEnd();
