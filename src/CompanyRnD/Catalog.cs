@@ -22,6 +22,10 @@ namespace CompanyRnD
         // Version 1 gear: two passive effects bought at the bench, applied to the buyer.
         public static readonly List<GearDef> Gear = new List<GearDef>
         {
+            // not gear: repairing a broken robot found as scrap gives you another research robot
+            new GearDef {
+                Id = "robot", Name = "Robot repair", Effect = "Repairs it into a new research robot, in its colour.",
+                Items = new[] { BrokenRobotItem.ItemName }, BasePrice = 0, DescribeLevel = l => "" },
             new GearDef {
                 Id = "featherfall", Name = "Featherfall", Effect = "Less fall damage.",
                 Items = new[] { "Hairdryer" }, Tags = new[] { "air" }, BasePrice = 40, MaxEffect = 5,

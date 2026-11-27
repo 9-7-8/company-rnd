@@ -18,6 +18,7 @@ public static class BundleBuilder
     static readonly Vector3 BenchSize = new Vector3(0.66f, 1.0f, 1.1f); // width, height, depth (front to back)
     const float BenchOffset = 0.9f;
     const float EyeGlow = 6f;                                         // eye emission strength
+    const float BrokenScale = 0.75f;                                  // curled robot as scrap, about 0.7 m
     const float BenchTurn = 90f;                                      // degrees; open side towards the robot                                   // bench centre in front of the robot
     static readonly List<string> report = new List<string>();
 
@@ -194,7 +195,23 @@ public static class BundleBuilder
         var bs = UnityEngine.Object.Instantiate(benchRoot, station.transform); bs.name = "Bench";
         bs.transform.localPosition = new Vector3(0, 0, BenchOffset);
 
-        foreach (var (go, name) in new[] { (robotRoot, "CompanyRnD_Robot"), (benchRoot, "CompanyRnD_Bench"), (station, "CompanyRnD_Station") })
+        // ---- broken robot (scrap): the curled-up robot as a plain mesh; the mod adds the item parts ----
+        var brokenRoot = new GameObject("CompanyRnD_BrokenRobotModel");
+        var brokenPath = Root + "/BrokenRobot/BrokenRobot.fbx";
+        if (File.Exists(brokenPath))
+        {
+            var bri = (ModelImporter)AssetImporter.GetAtPath(brokenPath);
+            bri.materialImportMode = ModelImporterMaterialImportMode.None; bri.animationType = ModelImporterAnimationType.None;
+            bri.SaveAndReimport();
+            var bmod = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(brokenPath));
+            bmod.transform.SetParent(brokenRoot.transform, false);
+            bmod.transform.localScale = Vector3.one * BrokenScale;
+            foreach (var r in bmod.GetComponentsInChildren<Renderer>()) r.sharedMaterial = factory;
+            report.Add($"broken robot size: {BoundsFresh(brokenRoot).size}");
+        }
+        else report.Add("broken robot model missing");
+
+        foreach (var (go, name) in new[] { (robotRoot, "CompanyRnD_Robot"), (benchRoot, "CompanyRnD_Bench"), (station, "CompanyRnD_Station"), (brokenRoot, "CompanyRnD_BrokenRobotModel") })
         {
             PrefabUtility.SaveAsPrefabAsset(go, $"{Gen}/{name}.prefab");
             UnityEngine.Object.DestroyImmediate(go);

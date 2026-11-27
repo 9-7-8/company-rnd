@@ -12,6 +12,9 @@ A Lethal Company mod that turns the Company moon into a research base. Bring scr
 - **Stations can be moved:** move a robot and its bench together anywhere on the Company moon.
 - **Multiplayer:** the host decides. Everyone in the lobby needs the mod.
 
+### Broken robots
+Broken robots are new scrap: curled-up robots found on moons, in a random colour. They're heavy and carried two-handed. Research one at a bench (**Repair into a new robot**) and by the deadline it's another research robot, in the same colour.
+
 ### Gear in 0.2
 | Gear | Effect | Researched from |
 |---|---|---|
@@ -35,6 +38,7 @@ Turn them on in the config: `[Debug] Commands = true`. Only the host can use the
 |---|---|
 | `crd test` | Puts test scrap (Hairdryer, Stop sign, Metal sheet, Yield sign) in the ship, then flies to the Company and lands. Start in orbit. |
 | `crd scrap` | Just the test scrap |
+| `crd brokenbot [n]` | Puts broken robot scrap in the ship (1 by default) |
 | `crd company` | Just fly to the Company and land |
 | `crd finish` | Finish all research in progress now |
 | `crd credits <n>` | Set ship credits |

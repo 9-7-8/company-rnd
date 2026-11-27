@@ -12,6 +12,7 @@ namespace CompanyRnD
         public string GearId;
         public string Track;        // "unlock", "effect" or "duration"
         public string InputItem;    // to give it back on cancel
+        public string Palette;      // repairs: the broken robot's colour, kept by the new robot
         public int InputValue;
         public int FinishQuota;     // finishes on the deadline day of this quota index
         public bool CancelAllowed;  // true until the ship leaves the Company that day

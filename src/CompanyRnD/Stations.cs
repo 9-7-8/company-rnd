@@ -11,6 +11,7 @@ namespace CompanyRnD
     {
         public const float Spacing = 1.15f; // side by side: 0.66 m bench, ~1 m wide robot
         static AssetBundle bundle;
+        public static AssetBundle Bundle => bundle;
         static GameObject stationPrefab;
         static Material fallbackMat;
 
