@@ -9,6 +9,7 @@ namespace CompanyRnD
     /// positioned from the shared save data (so no network prefabs are needed).</summary>
     internal static class Stations
     {
+        const float Spacing = 1.15f; // side by side: 0.55 m bench, ~1 m wide robot
         static AssetBundle bundle;
         static GameObject stationPrefab;
         static readonly Dictionary<string, Material> palettes = new Dictionary<string, Material>();
@@ -120,13 +121,13 @@ namespace CompanyRnD
             fallbackMat = fallbackMat ?? desk?.GetComponentInChildren<MeshRenderer>()?.sharedMaterial;
             var table = GameObject.CreatePrimitive(PrimitiveType.Cube);
             table.name = "Bench"; table.transform.SetParent(root.transform, false);
-            table.transform.localScale = new Vector3(0.42f, 0.95f, 0.63f); table.transform.localPosition = new Vector3(0, 0.475f, 0.62f);
+            table.transform.localScale = new Vector3(0.55f, 1.0f, 1.1f); table.transform.localPosition = new Vector3(0, 0.5f, 0.9f);
             col = table.GetComponent<Collider>();
             var robot = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             robot.transform.SetParent(root.transform, false);
             robot.transform.localScale = new Vector3(0.5f, 0.8f, 0.5f); robot.transform.localPosition = new Vector3(0, 0.8f, 0);
             Object.Destroy(robot.GetComponent<Collider>());
-            spot = new GameObject("ScrapSpot").transform; spot.SetParent(root.transform, false); spot.localPosition = new Vector3(0, 0.97f, 0.62f);
+            spot = new GameObject("ScrapSpot").transform; spot.SetParent(root.transform, false); spot.localPosition = new Vector3(0, 1.02f, 0.9f);
             if (fallbackMat != null) foreach (var mr in root.GetComponentsInChildren<MeshRenderer>()) mr.sharedMaterial = fallbackMat;
             return root;
         }
@@ -155,7 +156,7 @@ namespace CompanyRnD
                         var side = Quaternion.Euler(0, faceDoor, 0) * Vector3.right;
                         // later robots alternate either side of the first: 0, +1, -1, +2, -2...
                         int slot = index == 0 ? 0 : ((index + 1) / 2) * (index % 2 == 1 ? 1 : -1);
-                        var pos = hit.point + side * 0.75f * slot;
+                        var pos = hit.point + side * Spacing * slot;
                         Plugin.Log.LogInfo($"Station {index} placed outside the ship door at {pos}, on {hit.collider.name} ({d} m out)");
                         return (pos, faceDoor);
                     }
@@ -181,7 +182,7 @@ namespace CompanyRnD
             }
             // later robots stand in a row to the right of the first
             var right = Quaternion.Euler(0, yaw, 0) * Vector3.right;
-            return (spot + right * 0.75f * index, yaw);
+            return (spot + right * Spacing * index, yaw);
         }
 
         static void ApplyPalette(Station st, string palette)
@@ -223,13 +224,17 @@ namespace CompanyRnD
             st.ScrapVisual = VisualCopy(item.spawnPrefab);
             st.ScrapVisual.transform.SetParent(st.ScrapSpot, false);
             st.ScrapVisual.transform.localRotation = Quaternion.Euler(item.restingRotation);
-            // sit it on the bench top
             var rs = st.ScrapVisual.GetComponentsInChildren<Renderer>();
-            if (rs.Length > 0)
-            {
-                var b = rs[0].bounds; foreach (var x in rs) b.Encapsulate(x.bounds);
-                st.ScrapVisual.transform.position += Vector3.up * (st.ScrapSpot.position.y - b.min.y);
-            }
+            if (rs.Length == 0) return;
+            Bounds B() { var b = rs[0].bounds; foreach (var x in rs) b.Encapsulate(x.bounds); return b; }
+            // long side along the table (front to back): compare its extent across vs along the bench
+            var bench = st.ScrapSpot.parent;
+            var b0 = B();
+            float across = Mathf.Abs(Vector3.Dot(bench.right, b0.size)), along = Mathf.Abs(Vector3.Dot(bench.forward, b0.size));
+            if (across > along) st.ScrapVisual.transform.Rotate(0, 90, 0, Space.World);
+            // centred on the bench top
+            var b1 = B();
+            st.ScrapVisual.transform.position += new Vector3(st.ScrapSpot.position.x - b1.center.x, st.ScrapSpot.position.y - b1.min.y, st.ScrapSpot.position.z - b1.center.z);
         }
 
         /// <summary>Copies only the meshes of an item prefab: no scripts, no network object, no colliders.</summary>
