@@ -18,7 +18,7 @@ public static class BundleBuilder
     static readonly Vector3 BenchSize = new Vector3(0.66f, 1.0f, 1.1f); // width, height, depth (front to back)
     const float BenchOffset = 0.9f;
     const float EyeGlow = 6f;                                         // eye emission strength
-    const float BrokenScale = 0.75f;                                  // curled robot as scrap, about 0.7 m
+    const float BrokenScale = 0.6f;                                   // curled robot as scrap, about 0.55 m
     const float BenchTurn = 90f;                                      // degrees; open side towards the robot                                   // bench centre in front of the robot
     static readonly List<string> report = new List<string>();
 

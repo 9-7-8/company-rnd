@@ -27,6 +27,7 @@ namespace CompanyRnD
             public string State;      // current looping animation
             public float OneShotUntil; // a one-shot animation (Wave, Celebrate) is playing until then
             public float NextTry;     // when to retry finding a default spot
+            public bool ScrapVisualPainted;
             public Transform Head;     // head bone, turned toward a nearby player after the animation
             public Quaternion Look = Quaternion.identity; // current extra head turn (smoothed)
             public Vector3 FaceLocal = Vector3.forward;   // the face direction in the head bone's own axes
@@ -408,13 +409,22 @@ namespace CompanyRnD
         static void UpdateScrapVisual(Station st, Robot r)
         {
             var want = r.Current?.InputItem;
-            if (st.ScrapVisualItem == want) return;
+            if (st.ScrapVisualItem == want)
+            {
+                if (st.ScrapVisual != null && !st.ScrapVisualPainted)
+                {
+                    var m = PaintShop.Get(r.Current.Palette);
+                    if (m != null) { foreach (var mr in st.ScrapVisual.GetComponentsInChildren<MeshRenderer>()) mr.sharedMaterial = m; st.ScrapVisualPainted = true; }
+                }
+                return;
+            }
             if (st.ScrapVisual != null) Object.Destroy(st.ScrapVisual);
             st.ScrapVisual = null; st.ScrapVisualItem = want;
             if (want == null || st.ScrapSpot == null) return;
             var item = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(i => i.itemName == want);
             if (item?.spawnPrefab == null) return;
             st.ScrapVisual = VisualCopy(item.spawnPrefab);
+            st.ScrapVisualPainted = string.IsNullOrEmpty(r.Current?.Palette); // broken robots keep their colour on the bench
             st.ScrapVisual.transform.SetParent(st.ScrapSpot, false);
             st.ScrapVisual.transform.localRotation = Quaternion.Euler(item.restingRotation);
             var rs = st.ScrapVisual.GetComponentsInChildren<Renderer>();

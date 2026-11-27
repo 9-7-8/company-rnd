@@ -75,6 +75,9 @@ namespace CompanyRnD
             prop.itemProperties = Item;
             prop.mainObjectRenderer = rends[0];
             prefab.AddComponent<BrokenRobotLook>();
+            // the game plays drop and carry-jiggle sounds through the item's own audio source
+            var audio = prefab.AddComponent<AudioSource>();
+            audio.playOnAwake = false; audio.spatialBlend = 1f; audio.rolloffMode = AudioRolloffMode.Linear; audio.maxDistance = 25f;
 
             NetworkPrefabs.RegisterNetworkPrefab(prefab);
             Items.RegisterScrap(Item, Rarity, Levels.LevelTypes.All);
@@ -94,8 +97,9 @@ namespace CompanyRnD
 
             // how it sits in your arms: copy a boxy two-handed vanilla item (both are held from the right hand
             // and offset to sit in front of you)
-            var boxy = StartOfRound.Instance.allItemsList.itemsList.FirstOrDefault(i => i != null && i.itemName == "V-type engine")
-                    ?? StartOfRound.Instance.allItemsList.itemsList.FirstOrDefault(i => i != null && i.itemName == "Cash register");
+            // the cash register is about our size; the V-type engine is smaller (the robot ended up round the camera)
+            var boxy = StartOfRound.Instance.allItemsList.itemsList.FirstOrDefault(i => i != null && i.itemName == "Cash register")
+                    ?? StartOfRound.Instance.allItemsList.itemsList.FirstOrDefault(i => i != null && i.itemName == "V-type engine");
             if (boxy != null)
             {
                 Item.positionOffset = boxy.positionOffset; Item.rotationOffset = boxy.rotationOffset;
