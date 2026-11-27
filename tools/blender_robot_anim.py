@@ -147,10 +147,10 @@ ACTIONS = {
     ],
     # Working: leans in, both forearms forward, hands bob alternately like tinkering/typing
     "Working": [
-        (0,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", 90)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
-        (8,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", 90)]}), {"arm3_l": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", 5)]}, fingers("l", 45), fingers("r", 20))),
-        (16, merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", 90)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
-        (24, merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", 90)]}), {"arm3_r": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", -5)]}, fingers("l", 20), fingers("r", 45))),
+        (0,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", -90)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
+        (8,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", -90)]}), {"arm3_l": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", 5)]}, fingers("l", 45), fingers("r", 20))),
+        (16, merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", -90)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
+        (24, merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", -90)]}), {"arm3_r": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", -5)]}, fingers("l", 20), fingers("r", 45))),
     ],
     # Wave: right arm up and waving, head tilt
     "Wave": [
