@@ -49,6 +49,7 @@ namespace CompanyRnD
         void LateUpdate()
         {
             if (atBase) Stations.LateTick();
+            GearEffects.Tick(); // gear works on every moon, not only at the Company
         }
 
         /// <summary>The game's build-mode key (B by default), read through its own input action so rebinds work.</summary>

@@ -107,6 +107,8 @@ Inputs: (v) = vanilla, (new) = new scrap the mod adds. A [tag] means any scrap w
 | **Plating** | Less damage taken | Metal sheet (v), Stop sign (v), Yield sign (v), [metal] |
 | **Wayfinder** | A compass bar at the top of the screen showing the main entrance and fire exits | Steering wheel (v), [navigation] |
 
+Built (2026-11-27): Featherfall, Plating, Hushed Steps, Low Profile, Headlamp, Wayfinder, Fog Vision and Float Vest. Wayfinder's effect levels (my reading): level 1 = main entrance, level 2 = adds fire exits, level 3 = adds distances.
+
 ### Activated tools
 | Gear | Effect | Inputs |
 |---|---|---|
