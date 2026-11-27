@@ -57,7 +57,9 @@ namespace CompanyRnD
                         sb.AppendLine($"* {r.Name}: {g?.Name} ({Research.TrackName(r.Current.Track)})");
                         sb.AppendLine($"  using {r.Current.InputItem}, done " + (left == 0 ? "this quota's deadline day" : $"in {left + 1} deadline days"));
                     }
-                    sb.AppendLine("\nResearch is started at a bench on the Company moon.");
+                    var ready = S.Stock.Where(kv => kv.Value > 0).Select(kv => $"{Catalog.Get(kv.Key)?.Name} x{kv.Value}").ToList();
+                    sb.AppendLine(ready.Count > 0 ? "\nReady to take: " + string.Join(", ", ready) : "\nNothing made and waiting yet.");
+                    sb.AppendLine("Research and making are started at a bench on the Company moon.");
                     break;
 
                 case "unlocked":
