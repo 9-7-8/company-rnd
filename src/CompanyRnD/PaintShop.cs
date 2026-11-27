@@ -16,7 +16,7 @@ namespace CompanyRnD
     internal static class PaintShop
     {
 #pragma warning disable CS0649 // filled from JSON
-        internal class Palette { public string name, body, accent, metal; public double? metallic; }
+        internal class Palette { public string name, body, accent, metal, texture; public double? metallic; }
 #pragma warning restore CS0649
 
         class Job { public Palette P; public Task<(Color32[] baseCol, Color32[] mask)> Work; }
@@ -47,6 +47,7 @@ namespace CompanyRnD
             w = bt.width; h = bt.height;
             basePx = bt.GetPixels32(); paintPx = pt.GetPixels32(); maskPx = mt.GetPixels32();
             cache["factory"] = factory;
+            AddPlayerColours();
             Plugin.Log.LogInfo($"Robot paint shop ready: {list.Count} colours");
         }
 
@@ -60,6 +61,7 @@ namespace CompanyRnD
             if (cache.TryGetValue(name, out var m)) return m;
             var p = list.FirstOrDefault(x => x.name == name);
             if (p == null) return factory;
+            if (p.texture != null) return cache[name] = HandPainted(p);
             if (!jobs.ContainsKey(name))
                 jobs[name] = new Job { P = p, Work = Task.Run(() => (PaintBase(p), p.metallic != null && p.metal != null ? PaintMask((float)p.metallic.Value) : null)) };
             return null;
@@ -89,6 +91,66 @@ namespace CompanyRnD
             }
             cache[done.P.name] = m;
             Plugin.Log.LogInfo($"Robot colour '{done.P.name}' ready (upload {(Time.realtimeSinceStartup - t0) * 1000f:0} ms)");
+        }
+
+        // ---------------- colours players and other mods add (see README: "Making your own robot colours") ----------------
+        /// <summary>Colour lists: BepInEx/config/CompanyRnD/colours.json, and any CompanyRnD.colours.json shipped in a
+        /// plugin folder. Hand-painted textures: PNGs in BepInEx/config/CompanyRnD/colours/ (the file name is the colour name).</summary>
+        static void AddPlayerColours()
+        {
+            var dir = System.IO.Path.Combine(BepInEx.Paths.ConfigPath, "CompanyRnD");
+            var jsons = new List<string>();
+            var own = System.IO.Path.Combine(dir, "colours.json");
+            if (System.IO.File.Exists(own)) jsons.Add(own);
+            try { jsons.AddRange(System.IO.Directory.GetFiles(BepInEx.Paths.PluginPath, "CompanyRnD.colours.json", System.IO.SearchOption.AllDirectories)); } catch { }
+            foreach (var f in jsons)
+            {
+                try
+                {
+                    var extra = JsonConvert.DeserializeObject<List<Palette>>(System.IO.File.ReadAllText(f)) ?? new List<Palette>();
+                    int n = 0;
+                    foreach (var p in extra)
+                    {
+                        if (string.IsNullOrWhiteSpace(p.name) || p.texture != null) continue;
+                        if (!Valid(p.body) || !Valid(p.accent) || !Valid(p.metal)) { Plugin.Log.LogWarning($"Colour '{p.name}' in {f} has a colour I can't read; skipped."); continue; }
+                        p.name = p.name.Trim().ToLowerInvariant();
+                        list.RemoveAll(x => x.name == p.name); list.Add(p); n++;
+                    }
+                    Plugin.Log.LogInfo($"Added {n} robot colours from {f}");
+                }
+                catch (Exception e) { Plugin.Log.LogWarning($"Couldn't read robot colours from {f}: {e.Message}"); }
+            }
+            var pngDir = System.IO.Path.Combine(dir, "colours");
+            if (System.IO.Directory.Exists(pngDir))
+                foreach (var png in System.IO.Directory.GetFiles(pngDir, "*.png"))
+                {
+                    var name = System.IO.Path.GetFileNameWithoutExtension(png).Trim().ToLowerInvariant();
+                    list.RemoveAll(x => x.name == name);
+                    list.Add(new Palette { name = name, texture = png });
+                    Plugin.Log.LogInfo($"Added hand-painted robot colour '{name}'");
+                }
+        }
+
+        static bool Valid(string hx) =>
+            hx == null || hx == "RAINBOW" || (hx.StartsWith("DARK:") && float.TryParse(hx.Substring(5), NumberStyles.Float, CultureInfo.InvariantCulture, out _))
+            || (hx.StartsWith("#") && hx.Length == 7 && int.TryParse(hx.Substring(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out _));
+
+        /// <summary>A hand-painted colour: the PNG is the robot's whole base-colour texture.</summary>
+        static Material HandPainted(Palette p)
+        {
+            var m = new Material(factory) { name = "Robot_" + p.name };
+            var gameShader = Shader.Find(factory.shader.name);
+            if (gameShader != null) m.shader = gameShader;
+            try
+            {
+                var t = new Texture2D(2, 2, TextureFormat.RGB24, true, false) { name = "Robot_BaseColor_" + p.name };
+                if (!ImageConversion.LoadImage(t, System.IO.File.ReadAllBytes(p.texture), false)) throw new Exception("not a readable PNG");
+                if (t.width != w || t.height != h) Plugin.Log.LogWarning($"'{p.name}' is {t.width}x{t.height}; the template is {w}x{h}. It will still work if it's the same layout.");
+                t.Compress(false); t.Apply(true, true);
+                m.SetTexture("_BaseColorMap", t);
+            }
+            catch (Exception e) { Plugin.Log.LogError($"Couldn't load hand-painted colour '{p.name}': {e.Message}"); return factory; }
+            return m;
         }
 
         /// <summary>Points colours painted before the shader fix at the game's own shader.</summary>

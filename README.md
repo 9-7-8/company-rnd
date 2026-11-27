@@ -49,6 +49,46 @@ Turn them on in the config: `[Debug] Commands = true`. Only the host can use the
 | `crd where` | Distance to each station; details go in the log |
 | `crd help` | List the commands in game |
 
+## Making your own robot colours
+Robot colours are painted in-game, so adding one doesn't need any build tools. There are two ways to do it.
+
+### 1. By colour codes (recommended)
+Make a file called `colours.json` in `BepInEx/config/CompanyRnD/` (create the folder if needed) and list your colours:
+```json
+[
+  { "name": "my-robot", "body": "#32396f", "accent": "#ca9cbc", "metal": "#9e6795", "metallic": 0.6 }
+]
+```
+| Field | What it paints | Notes |
+|---|---|---|
+| `name` | The colour's name | Lower case, no spaces (use `-`). The same name as a built-in colour replaces it. |
+| `body` | The big panels (dark navy on the original robot) | |
+| `accent` | The trim and chest plates (orange on the original) | |
+| `metal` | The frame and joints (grey on the original) | Optional; leave it out to keep the original silver |
+| `metallic` | How shiny the metal is, 0 to 1 | Optional; only used with `metal` (gold or chrome ≈ 0.9) |
+
+Colours are `#rrggbb` hex codes. Two special values also work:
+- **`"DARK:0.4"`** darkens the original paint instead of replacing it, so its scratches and shading stay. The number is how bright it ends up: 0.3 is near-black.
+- **`"RAINBOW"`** paints a rainbow sweep.
+
+Shading and wear from the original texture are kept on every colour. Restart the game, then type `crd paint my-robot` in chat (with debug commands on) to see it. There's a ready-to-copy file at [docs/colours.example.json](docs/colours.example.json).
+
+**Other mods** can ship colours too: put a `CompanyRnD.colours.json` (same format) anywhere in your plugin folder.
+
+### 2. Hand-painted (for gradients, patterns and decals)
+1. Start from the robot's texture laid out flat: [unity-assets/Robot/Textures/Robot_BaseColor_factory.png](unity-assets/Robot/Textures/Robot_BaseColor_factory.png) (1024×1024).
+2. To see which part is which, use [Robot_PaintMask.png](unity-assets/Robot/Textures/Robot_PaintMask.png) as a guide layer: **red = panels, green = trim, blue = metal**.
+3. Paint over it in any image editor, keeping the same layout and size.
+4. Save it as a PNG in `BepInEx/config/CompanyRnD/colours/`. The file name becomes the colour name, so `galaxy.png` adds the `galaxy` colour.
+5. Restart the game.
+
+Hand-painted colours replace the whole colour texture. The eye glow, shine and bumps still come from the original robot.
+
+### Adding to the mod's built-in colours (developers)
+- Add a line to `PALETTES` in `tools/robot_palettes.py`, or import a list of CSS colour blocks with `tools/import_palettes.py`.
+- Then rebuild the bundle (see Building).
+- `tools/robot_palettes.py` also renders preview PNGs for checking.
+
 ## Modded scrap
 Other mods can make their scrap researchable by shipping a `CompanyRnD.json` anywhere in their plugin folder:
 ```json
