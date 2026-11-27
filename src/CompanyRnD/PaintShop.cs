@@ -75,6 +75,8 @@ namespace CompanyRnD
             var t0 = Time.realtimeSinceStartup;
             var (bc, mk) = done.Work.Result;
             var m = new Material(factory) { name = "Robot_" + done.P.name };
+            var gameShader = Shader.Find(factory.shader.name);
+            if (gameShader != null) m.shader = gameShader;
             // RGB without alpha compresses to DXT1: about 0.7 MB on the graphics card instead of 5 MB
             var bt = new Texture2D(w, h, TextureFormat.RGB24, true, false) { name = "Robot_BaseColor_" + done.P.name };
             bt.SetPixels32(bc); bt.Apply(true, false); bt.Compress(false); bt.Apply(false, true);
@@ -87,6 +89,17 @@ namespace CompanyRnD
             }
             cache[done.P.name] = m;
             Plugin.Log.LogInfo($"Robot colour '{done.P.name}' ready (upload {(Time.realtimeSinceStartup - t0) * 1000f:0} ms)");
+        }
+
+        /// <summary>Points colours painted before the shader fix at the game's own shader.</summary>
+        public static void FixPaintedShaders()
+        {
+            foreach (var m in cache.Values)
+            {
+                if (m == null || m == factory) continue;
+                var game = Shader.Find(m.shader.name);
+                if (game != null && m.shader != game) { m.shader = game; Plugin.Log.LogInfo($"Fixed shader on early-painted {m.name}"); }
+            }
         }
 
         /// <summary>Frees every painted colour (they're only needed while robots are on screen at the Company).
