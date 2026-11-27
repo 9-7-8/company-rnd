@@ -49,6 +49,18 @@ namespace CompanyRnD
             if (atBase) Stations.LateTick();
         }
 
+        /// <summary>The game's build-mode key (B by default), read through its own input action so rebinds work.</summary>
+        static bool BuildPressed()
+        {
+            try
+            {
+                var a = IngamePlayerSettings.Instance?.playerInput?.actions?.FindAction("BuildMode");
+                if (a != null) return a.WasPressedThisFrame();
+            }
+            catch { }
+            return Pressed(Key.B);
+        }
+
         static float deskCheckAt; static bool deskSeen;
         static bool CompanyLoaded()
         {
@@ -64,9 +76,10 @@ namespace CompanyRnD
 
             if (Mover.Robot >= 0)
             {
-                bool place = Pressed(Key.E) || (Mouse.current?.leftButton.wasPressedThisFrame ?? false);
-                Mover.Update(p, place, Pressed(Key.Tab) || p.isPlayerDead, Pressed(Key.R));
-                prompt = $"Place station : {E}";
+                // like moving furniture on the ship: B (or a click) places, R rotates
+                bool place = (!Mover.JustStarted && BuildPressed()) || (Mouse.current?.leftButton.wasPressedThisFrame ?? false);
+                Mover.Update(p, place, Pressed(Key.Tab) || Pressed(Key.Escape) || p.isPlayerDead, Pressed(Key.R));
+                prompt = $"Place : {Keys.Label("BuildMode", "B")}";
                 tips = new[] { "Rotate : [R]", "Cancel : [Tab]" };
                 return;
             }
@@ -127,10 +140,12 @@ namespace CompanyRnD
             }
 
             prompt = $"Use bench : {E}";
+            bool emptyHanded = held == null;
             tips = held?.itemProperties != null && held.itemProperties.isScrap && robot.Current == null
                 ? new[] { $"{robot.Name}", $"{held.itemProperties.itemName} can't be researched" }
-                : new[] { $"{robot.Name}" };
+                : emptyHanded && CanManage ? new[] { $"{robot.Name}", $"Move : {Keys.Label("BuildMode", "B")}" } : new[] { $"{robot.Name}" };
             if (Pressed(Key.E)) OpenMenu(p, lookRobot);
+            else if (emptyHanded && CanManage && BuildPressed()) Mover.Begin(lookRobot);
         }
 
         /// <summary>Shows our lines in the game's top-right control tips while they apply, then gives the

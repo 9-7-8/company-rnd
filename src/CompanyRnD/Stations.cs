@@ -29,6 +29,7 @@ namespace CompanyRnD
             public float NextTry;     // when to retry finding a default spot
             public Transform Head;     // head bone, turned toward a nearby player after the animation
             public Quaternion Look = Quaternion.identity; // current extra head turn (smoothed)
+            public Vector3 FaceLocal = Vector3.forward;   // the face direction in the head bone's own axes
         }
         public static readonly List<Station> All = new List<Station>();
 
@@ -127,6 +128,8 @@ namespace CompanyRnD
                 st.BenchCol = st.Root.transform.Find("Bench")?.GetComponent<Collider>();
                 st.ScrapSpot = st.Root.transform.Find("Bench/ScrapSpot");
                 st.Head = st.Root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Head");
+                // the prefab is saved in the idle pose, facing +Z: remember which way the face points in head space
+                if (st.Head != null) st.FaceLocal = Quaternion.Inverse(st.Head.rotation * Quaternion.Inverse(st.Root.transform.rotation)) * Vector3.forward;
             }
             else st.Root = Placeholder(out st.BenchCol, out st.ScrapSpot);
             st.Root.name = $"CompanyRnD.Station{index}";
@@ -252,12 +255,11 @@ namespace CompanyRnD
             return null;
         }
 
-        /// <summary>Later stations alternate either side of the first: 0, +1, -1, +2, -2...</summary>
+        /// <summary>New stations line up to the first robot's left (the user, 2026-11-27).</summary>
         static Vector3 Row(Vector3 first, float yaw, int index, float floorY)
         {
             if (index == 0) return first;
-            int slot = ((index + 1) / 2) * (index % 2 == 1 ? 1 : -1);
-            var p = first + Quaternion.Euler(0, yaw, 0) * Vector3.right * Spacing * slot;
+            var p = first + Quaternion.Euler(0, yaw, 0) * Vector3.left * Spacing * index;
             var g = Ground(p, floorY + 1.5f, 3f);
             return g != null ? g.Value.point : p;
         }
@@ -270,20 +272,24 @@ namespace CompanyRnD
                 r.sharedMaterial = m;
         }
 
-        // ---------------- head follows the nearest player in front ----------------
-        const float LookRange = 6f, LookYaw = 70f, LookPitch = 45f;
+        // ---------------- head follows the nearest player ----------------
+        // working: only someone close, in front. idle: anyone in a wide cone, far away (staring expectantly)
+        const float WorkRange = 6f, WorkYaw = 70f, IdleRange = 25f, IdleYaw = 90f;
 
-        /// <summary>Run after the Animator (LateUpdate): turn each robot's head toward the closest living player
-        /// within range and inside a cone in front of it; ease back to the animation otherwise.</summary>
+        /// <summary>Run after the Animator (LateUpdate): aim each robot's face at the nearest player's camera,
+        /// measured from where the animation has the head facing right now, so it really looks up at you.</summary>
         public static void LateTick()
         {
             var players = StartOfRound.Instance?.allPlayerScripts;
-            foreach (var st in All)
+            for (int i = 0; i < All.Count; i++)
             {
+                var st = All[i];
                 if (st.Head == null || st.Root == null || !st.Root.activeInHierarchy) continue;
+                bool idle = i >= Store.S.Robots.Count || Store.S.Robots[i].Current == null;
+                float range = idle ? IdleRange : WorkRange, yawLimit = idle ? IdleYaw : WorkYaw;
                 var root = st.Root.transform;
-                Quaternion want = Quaternion.identity;
-                float best = LookRange;
+                Vector3? target = null;
+                float best = range;
                 if (players != null)
                     foreach (var pl in players)
                     {
@@ -292,15 +298,17 @@ namespace CompanyRnD
                         var to = eye - st.Head.position;
                         float d = to.magnitude;
                         if (d > best || d < 0.2f) continue;
-                        var local = root.InverseTransformDirection(to.normalized); // robot faces +Z
-                        float yaw = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
-                        float pitch = Mathf.Asin(Mathf.Clamp(local.y, -1f, 1f)) * Mathf.Rad2Deg;
-                        if (Mathf.Abs(yaw) > LookYaw) continue; // outside the cone in front
-                        best = d;
-                        pitch = Mathf.Clamp(pitch, -LookPitch, LookPitch);
-                        var dir = root.rotation * (Quaternion.Euler(-pitch, yaw, 0) * Vector3.forward);
-                        want = Quaternion.FromToRotation(root.forward, dir);
+                        var local = root.InverseTransformDirection(to);
+                        if (Mathf.Abs(Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg) > yawLimit) continue;
+                        best = d; target = eye;
                     }
+                Quaternion want = Quaternion.identity;
+                if (target != null)
+                {
+                    var face = st.Head.rotation * st.FaceLocal;      // where the animation has the face pointing
+                    var dir = (target.Value - st.Head.position).normalized;
+                    want = Quaternion.FromToRotation(face, dir);
+                }
                 st.Look = Quaternion.Slerp(st.Look, want, 1f - Mathf.Exp(-6f * Time.deltaTime));
                 st.Head.rotation = st.Look * st.Head.rotation;
             }
@@ -397,12 +405,16 @@ namespace CompanyRnD
     {
         public static int Robot = -1;
         static float yaw;
+        static int startFrame;
+        /// <summary>True on the frame moving started, so the key that started it doesn't also place it.</summary>
+        public static bool JustStarted => Time.frameCount == startFrame;
         public static bool IsMoving(int robot) => Robot == robot;
 
         public static void Begin(int robot)
         {
             if (robot < 0 || robot >= Stations.All.Count) return;
             Robot = robot;
+            startFrame = Time.frameCount;
             yaw = Stations.All[robot].Root.transform.eulerAngles.y;
         }
 
