@@ -32,8 +32,21 @@ def local_q(bone, axis, deg):
     ax = (m.inverted() @ AX[axis]).normalized()
     return Quaternion(ax, math.radians(deg))
 
+def fix_facing(spec):
+    """2026-11-27: the robot's real front (chest plate, feet) is -Y, and its head is modelled turned around.
+    The poses below were written for +Y, so flip every X rotation except the legs', and turn the head 180."""
+    out = {}
+    for b, rots in spec.items():
+        if b == "_lift":
+            out[b] = rots; continue
+        flip = not (b.startswith("leg") or b.startswith("Foot"))
+        out[b] = [(ax, -deg if (ax == "X" and flip) else deg) for ax, deg in rots]
+    out["Head"] = [("Z", 180)] + out.get("Head", [])
+    return out
+
 def pose(spec):
     """spec: {bone: [(axis, deg), ...]} -> sets rotations (relative to rest)."""
+    spec = fix_facing(spec)
     for pb in arm.pose.bones:
         pb.rotation_quaternion = Quaternion()
         pb.location = Vector()
@@ -62,8 +75,8 @@ def lean(deg):
     """Bend at the waist. Robot faces +Y; negative = forward."""
     return {"Torso1": [("X", deg)], "Torso2": [("X", -deg)]}
 
-# Facing: the robot faces +Y in Blender (the bench goes at +Y). +X on arms swings them forward;
-# negative X on Head nods it forward/down.
+# Poses are written as if the robot faced +Y (+X on arms = forward, negative X on Head = nod down);
+# fix_facing() converts them, since the real front is -Y.
 # ---------- base stance: arms down by the sides, slight elbow bend ----------
 REST_ARMS = mirror({"arm2_l": [("Y", 72), ("Z", -8)], "arm3_l": [("Z", -15)]})
 
@@ -171,7 +184,7 @@ if TABLE:  # preview only: the bench in front of the robot (robot faces -Y)
     bpy.ops.object.mode_set(mode="OBJECT")
     bpy.ops.import_scene.fbx(filepath=TABLE)
     for o in set(bpy.data.objects) - before:
-        if o.type == "MESH": o.location = (0, float(os.environ.get("TABLE_Y", "0.62")), 0)
+        if o.type == "MESH": o.location = (0, float(os.environ.get("TABLE_Y", "-0.72")), 0)
     bpy.context.view_layer.objects.active = arm
     bpy.ops.object.mode_set(mode="POSE")
 

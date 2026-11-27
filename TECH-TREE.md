@@ -37,6 +37,7 @@ Mod name: **Company R&D** (the user, 2026-11-27). It was renamed from "Late Game
 - **Getting fired (R2) (config):** in-progress research is **kept** by default. The other choices are *reset to just started* or *deleted*.
 - **Unlocks are crew-wide.**
 - **Interface (I3):** a **screen at the bench on the Company moon**, and it can **only** be used there. It does not run from the ship terminal.
+- **Menu-minimal (the user, 2026-11-27):** research starts by pressing **E** with scrap at an idle bench, and **R** cycles the project. The bench menu, styled like the game's terminal, is only for renaming, moving the station and buying gear.
 
 ## Modded scrap (R7)
 Modded scrap gets its tags in three ways, in order of priority:

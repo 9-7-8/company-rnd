@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using GameNetcodeStuff;
 using UnityEngine;
@@ -5,22 +6,23 @@ using UnityEngine.InputSystem;
 
 namespace CompanyRnD
 {
-    /// <summary>Shows the stations at the Company, handles looking/pressing E, the bench menu, moving stations,
-    /// and ticks research on the host.</summary>
+    /// <summary>Shows the stations at the Company and handles looking at them: E puts held scrap on an idle bench
+    /// (R picks which project), E on a busy bench's scrap takes it back, E otherwise opens the bench menu.
+    /// Also ticks research on the host.</summary>
     internal class Runner : MonoBehaviour
     {
         static bool atBase;
         static int menuRobot = -1;
-        static string renameText = "";
-        static Vector2 scroll;
         static string lastNotice = "";
         static float tickTimer;
         static bool loggedItems;
         static string prompt;
         static int lookRobot = -1; static bool lookScrap;
+        static int optionIndex; static string optionItem; // which project R has picked for the held item
 
         static PlayerControllerB Local => GameNetworkManager.Instance?.localPlayerController;
         static bool Pressed(Key k) => Keyboard.current != null && Keyboard.current[k].wasPressedThisFrame;
+        static bool CanManage => Plugin.Config2.AnyoneCanUse.Value || Net.IsHost;
 
         void Update()
         {
@@ -42,37 +44,72 @@ namespace CompanyRnD
             {
                 bool place = Pressed(Key.E) || (Mouse.current?.leftButton.wasPressedThisFrame ?? false);
                 Mover.Update(p, place, Pressed(Key.Tab) || p.isPlayerDead, Pressed(Key.R));
-                prompt = "Moving the station:  [R] rotate   [E] or click to place   [Tab] cancel";
+                prompt = "MOVING STATION:  [R] ROTATE   [E] PLACE   [TAB] CANCEL";
                 return;
             }
 
-            if (menuRobot >= 0)
+            if (TerminalMenu.IsOpen)
             {
-                if (p.isPlayerDead || menuRobot >= Stations.All.Count || Pressed(Key.Tab)
+                if (p.isPlayerDead || menuRobot >= Stations.All.Count
                     || Vector3.Distance(p.transform.position, Stations.All[menuRobot].Root.transform.position) > 5f) CloseMenu();
-                else { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
+                else TerminalMenu.Update();
+                if (!TerminalMenu.IsOpen) menuRobot = -1;
                 return;
             }
 
             FindLookTarget(p);
             if (lookRobot < 0 || p.inTerminalMenu || p.isTypingChat) return;
             var robot = Store.S.Robots[lookRobot];
+
             if (lookScrap)
             {
                 var pr = robot.Current;
-                bool canManage = Plugin.Config2.AnyoneCanUse.Value || Net.IsHost;
-                if (pr.CancelAllowed && canManage)
+                if (pr.CancelAllowed && CanManage)
                 {
-                    prompt = $"[E] Take the {pr.InputItem} back (cancels the research)";
+                    prompt = $"[E] Take back {pr.InputItem} (cancels research)";
                     if (Pressed(Key.E)) Net.Send(new Request { Type = "cancel", Robot = lookRobot });
                 }
-                else prompt = $"{robot.Name} is busy with the {pr.InputItem}. It stays on the bench until the research is done.";
+                else prompt = $"{pr.InputItem}: locked in until the research is done";
+                return;
             }
-            else
+
+            // holding researchable scrap at an idle bench: E puts it down, R picks the project
+            var held = p.currentlyHeldObjectServer;
+            var options = robot.Current == null && CanManage && held?.itemProperties != null && held.itemProperties.isScrap
+                ? Options(held.itemProperties.itemName) : new List<(GearDef g, string track, string label)>();
+            if (options.Count > 0)
             {
-                prompt = $"[E] Use {robot.Name}'s bench";
-                if (Pressed(Key.E)) OpenMenu(p, lookRobot);
+                if (optionItem != held.itemProperties.itemName) { optionItem = held.itemProperties.itemName; optionIndex = 0; }
+                if (Pressed(Key.R)) optionIndex = (optionIndex + 1) % options.Count;
+                optionIndex %= options.Count;
+                var o = options[optionIndex];
+                prompt = $"[E] Research: {o.label}" + (options.Count > 1 ? $"   [R] Next ({optionIndex + 1}/{options.Count})" : "");
+                if (Pressed(Key.E))
+                    Net.Send(new Request { Type = "start", Robot = lookRobot, GearId = o.g.Id, Track = o.track,
+                        Item = held.itemProperties.itemName, Value = held.scrapValue, Slot = p.currentItemSlot });
+                return;
             }
+
+            prompt = held?.itemProperties != null && held.itemProperties.isScrap && robot.Current == null
+                ? $"{held.itemProperties.itemName} can't be researched.   [E] {robot.Name}'s bench"
+                : $"[E] {robot.Name}'s bench";
+            if (Pressed(Key.E)) OpenMenu(p, lookRobot);
+        }
+
+        /// <summary>Every project this item could start, in a sensible order: unlocks first.</summary>
+        static List<(GearDef g, string track, string label)> Options(string itemName)
+        {
+            var list = new List<(GearDef, string, string)>();
+            foreach (var g in Catalog.GearFedBy(itemName))
+            {
+                var pr = Store.S.Progress(g.Id);
+                if (!pr.Unlocked) { list.Add((g, "unlock", $"unlock {g.Name}")); continue; }
+                if (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect)
+                    list.Add((g, "effect", $"{g.Name} effect ({pr.EffectCopies + 1}/{Research.CopiesNeeded(pr.EffectLevel)} to level {pr.EffectLevel + 1})"));
+                if (pr.DurationLevel < 11)
+                    list.Add((g, "duration", $"{g.Name} duration ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {Research.DurationName(pr.DurationLevel + 1)})"));
+            }
+            return list.OrderBy(o => o.Item2 == "unlock" ? 0 : 1).ToList();
         }
 
         static void FindLookTarget(PlayerControllerB p)
@@ -90,75 +127,49 @@ namespace CompanyRnD
             }
         }
 
-        // ---------------- menu ----------------
+        // ---------------- the bench menu ----------------
         static void OpenMenu(PlayerControllerB p, int robot)
         {
             menuRobot = robot;
-            p.inTerminalMenu = true; // stops walking and looking, like the ship terminal
-            renameText = Store.S.Robots[robot].Name;
             if (Store.S.Robots[robot].Current == null) Stations.PlayOnce(robot, "Wave", 1.8f);
+            TerminalMenu.Open(p, $"Company R&D  //  {Store.S.Robots[robot].Name}", () => MenuRows(p, robot));
         }
 
         static void CloseMenu()
         {
-            if (menuRobot < 0) return;
+            TerminalMenu.Close();
             menuRobot = -1;
-            if (Local != null) Local.inTerminalMenu = false;
-            Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
         }
 
-        void OnGUI()
-        {
-            var p = Local;
-            if (!atBase || p == null) return;
-            if (menuRobot < 0)
-            {
-                if (prompt != null)
-                    GUI.Label(new Rect(Screen.width / 2f - 260, Screen.height * 0.62f, 520, 32), prompt, Styles.Prompt);
-                return;
-            }
-            var w = Mathf.Min(720, Screen.width - 40); var h = Mathf.Min(560, Screen.height - 40);
-            GUILayout.BeginArea(new Rect((Screen.width - w) / 2f, (Screen.height - h) / 2f, w, h), GUI.skin.box);
-            scroll = GUILayout.BeginScrollView(scroll);
-            DrawMenu(p, menuRobot);
-            GUILayout.EndScrollView();
-            if (GUILayout.Button("Close  [Tab]")) CloseMenu();
-            GUILayout.EndArea();
-        }
-
-        static void DrawMenu(PlayerControllerB p, int i)
+        static List<TerminalMenu.Row> MenuRows(PlayerControllerB p, int i)
         {
             var S = Store.S;
-            if (i >= S.Robots.Count) return;
+            var rows = new List<TerminalMenu.Row>();
+            void Line(string t) => rows.Add(new TerminalMenu.Row { Text = t });
+            if (i >= S.Robots.Count) return rows;
             var robot = S.Robots[i];
-            bool canManage = Plugin.Config2.AnyoneCanUse.Value || Net.IsHost;
-            GUILayout.Label("COMPANY R&D", Styles.Title);
-            GUILayout.Label(Research.IsDeadlineDay ? "Today is a 100% buying day. New research finishes on the next one." : "Research started today finishes on this quota's deadline day.");
-
-            GUILayout.Space(8);
-            GUILayout.BeginHorizontal();
-            GUILayout.Label($"Robot: {robot.Name}", Styles.Heading);
-            if (canManage)
-            {
-                renameText = GUILayout.TextField(renameText, 36, GUILayout.Width(220));
-                if (GUILayout.Button("Rename", GUILayout.Width(80))) Net.Send(new Request { Type = "rename", Robot = i, Name = renameText });
-                if (GUILayout.Button("Random", GUILayout.Width(80))) { renameText = Names.Random(); Net.Send(new Request { Type = "rename", Robot = i, Name = renameText }); }
-            }
-            GUILayout.EndHorizontal();
-            if (canManage && GUILayout.Button("Move this station (robot and bench together)")) { CloseMenu(); Mover.Begin(i); }
 
             if (robot.Current != null)
             {
                 var g = Catalog.Get(robot.Current.GearId);
-                GUILayout.Label($"Researching: {g?.Name} ({Research.TrackName(robot.Current.Track)}), using the {robot.Current.InputItem} on the bench.");
-                GUILayout.Label(robot.Current.CancelAllowed
-                    ? "To cancel, pick the scrap back up off the bench (only until you leave the Company today)."
-                    : "Locked in. It finishes on the deadline day.");
+                Line($"Status: researching {g?.Name} ({Research.TrackName(robot.Current.Track)})");
+                Line($"Sample: {robot.Current.InputItem}");
+                Line(robot.Current.CancelAllowed ? "Take the sample back off the bench to cancel (today only)." : "Locked in. Done on the deadline day.");
             }
-            else DrawResearchOptions(p, i, canManage);
-
-            GUILayout.Space(12);
-            GUILayout.Label("GEAR (bought for yourself with ship credits)", Styles.Heading);
+            else
+            {
+                Line("Status: idle");
+                Line("To research: hold scrap at the bench, press [E]. [R] changes the project.");
+            }
+            Line("");
+            if (CanManage)
+            {
+                rows.Add(new TerminalMenu.Row { Text = "Rename robot", OnChoose = () => TerminalMenu.StartTyping(robot.Name, n => Net.Send(new Request { Type = "rename", Robot = i, Name = n })) });
+                rows.Add(new TerminalMenu.Row { Text = "Random name", OnChoose = () => Net.Send(new Request { Type = "rename", Robot = i, Name = Names.Random() }) });
+                rows.Add(new TerminalMenu.Row { Text = "Move station", OnChoose = () => { CloseMenu(); Mover.Begin(i); } });
+            }
+            Line("");
+            Line("Gear  (bought for yourself)");
             var term = Object.FindObjectOfType<Terminal>();
             bool any = false;
             foreach (var g in Catalog.Gear)
@@ -167,55 +178,24 @@ namespace CompanyRnD
                 if (!pr.Unlocked) continue;
                 any = true;
                 int price = Research.Price(g, pr), mine = Effects.LevelOf(p, g.Id);
-                GUILayout.BeginHorizontal();
-                GUILayout.Label($"{g.Name}: {g.DescribeLevel(pr.EffectLevel)}, lasts {Research.DurationName(pr.DurationLevel)}." + (mine > 0 ? "  (You have it.)" : ""));
-                GUI.enabled = term != null && term.groupCredits >= price;
-                if (GUILayout.Button($"Buy ${price}", GUILayout.Width(100)))
-                    Net.Send(new Request { Type = "buy", GearId = g.Id, Player = Effects.PlayerKey(p) });
-                GUI.enabled = true;
-                GUILayout.EndHorizontal();
+                var gear = g;
+                rows.Add(new TerminalMenu.Row
+                {
+                    Text = $"Buy {g.Name}  ${price}  // {g.DescribeLevel(pr.EffectLevel)}, {Research.DurationName(pr.DurationLevel)}" + (mine > 0 ? "  [owned]" : ""),
+                    Enabled = term != null && term.groupCredits >= price,
+                    OnChoose = () => Net.Send(new Request { Type = "buy", GearId = gear.Id, Player = Effects.PlayerKey(p) }),
+                });
             }
-            if (!any) GUILayout.Label("Nothing unlocked yet. Bring scrap to research.");
+            if (!any) Line("  Nothing unlocked yet.");
+            if (term != null) Line($"  Credits: ${term.groupCredits}");
 
             if (Plugin.Config2.Spoilers.Value)
             {
-                GUILayout.Space(12);
-                GUILayout.Label("ALL PROJECTS (spoilers on)", Styles.Heading);
-                foreach (var g in Catalog.Gear)
-                    GUILayout.Label($"{g.Name}: {g.Effect} Inputs: {string.Join(", ", g.Items)}; or anything tagged [{string.Join(", ", g.Tags)}].");
+                Line("");
+                Line("All projects (spoilers on)");
+                foreach (var g in Catalog.Gear) Line($"  {g.Name}: {string.Join(", ", g.Items)} or [{string.Join(", ", g.Tags)}]");
             }
-        }
-
-        static void DrawResearchOptions(PlayerControllerB p, int robotIndex, bool canManage)
-        {
-            var held = p.currentlyHeldObjectServer;
-            if (held?.itemProperties == null || !held.itemProperties.isScrap)
-            { GUILayout.Label("Idle. Hold a piece of scrap to see what it can research."); return; }
-            var itemName = held.itemProperties.itemName;
-            var options = Catalog.GearFedBy(itemName).ToList();
-            if (options.Count == 0) { GUILayout.Label($"{itemName} has no research use (yet)."); return; }
-            if (!canManage) { GUILayout.Label("Only the host can start research on this server."); return; }
-
-            GUILayout.Label($"Holding {itemName}. Put it on the bench to research it (used up when the research finishes):");
-            foreach (var g in options)
-            {
-                var pr = Store.S.Progress(g.Id);
-                if (!pr.Unlocked) Option(robotIndex, held, g, "unlock", $"Unlock {g.Name}: {g.Effect}");
-                else
-                {
-                    if (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect)
-                        Option(robotIndex, held, g, "effect", $"{g.Name}: improve effect ({pr.EffectCopies}/{Research.CopiesNeeded(pr.EffectLevel)} toward level {pr.EffectLevel + 1}: {g.DescribeLevel(pr.EffectLevel + 1)})");
-                    if (pr.DurationLevel < 11)
-                        Option(robotIndex, held, g, "duration", $"{g.Name}: improve duration ({pr.DurationCopies}/{Research.CopiesNeeded(pr.DurationLevel + 1)} toward {Research.DurationName(pr.DurationLevel + 1)})");
-                }
-            }
-        }
-
-        static void Option(int robot, GrabbableObject held, GearDef g, string track, string label)
-        {
-            if (GUILayout.Button(label))
-                Net.Send(new Request { Type = "start", Robot = robot, GearId = g.Id, Track = track,
-                    Item = held.itemProperties.itemName, Value = held.scrapValue, Slot = Local.currentItemSlot });
+            return rows;
         }
 
         // ---------------- replies from host ----------------
@@ -247,12 +227,28 @@ namespace CompanyRnD
             Plugin.Log.LogInfo("Scrap items in this game: " + string.Join(" | ", names));
         }
 
+        // the look prompt, drawn like the game's own interact tips
+        void OnGUI()
+        {
+            if (!atBase || prompt == null || TerminalMenu.IsOpen) return;
+            var st = Styles.Prompt;
+            GUI.Label(new Rect(Screen.width / 2f - 320, Screen.height * 0.62f, 640, 34), prompt.ToUpperInvariant(), st);
+        }
+
         static class Styles
         {
-            static GUIStyle prompt, title, heading;
-            public static GUIStyle Prompt => prompt ?? (prompt = new GUIStyle(GUI.skin.box) { fontSize = 16, alignment = TextAnchor.MiddleCenter, wordWrap = true });
-            public static GUIStyle Title => title ?? (title = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold });
-            public static GUIStyle Heading => heading ?? (heading = new GUIStyle(GUI.skin.label) { fontSize = 16, fontStyle = FontStyle.Bold });
+            static GUIStyle prompt;
+            public static GUIStyle Prompt
+            {
+                get
+                {
+                    if (prompt != null) return prompt;
+                    var bg = new Texture2D(1, 1); bg.SetPixel(0, 0, new Color(0, 0, 0, 0.6f)); bg.Apply();
+                    prompt = new GUIStyle(GUI.skin.label) { fontSize = 18, alignment = TextAnchor.MiddleCenter, wordWrap = true };
+                    prompt.normal.textColor = new Color(1f, 0.42f, 0f); prompt.normal.background = bg;
+                    return prompt;
+                }
+            }
         }
     }
 }
