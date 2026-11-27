@@ -38,8 +38,14 @@ Players can also add tags in the config (`ExtraTags`), and the mod guesses tags 
 
 ## Building
 - **Mod:** .NET SDK 8. In `src/CompanyRnD`, run `dotnet build -c Release`. It builds against your Lethal Company install and a BepInEx profile; the paths are at the top of `CompanyRnD.csproj`.
-- **Models:** Blender 4.4 and Unity **2022.3.62f2** (the game's exact version). The scripts in `tools/` turn the source models into Unity-ready files, and `unity-project/Assets/Editor/BundleBuilder.cs` builds the `companyrnd` asset bundle headlessly. The source model downloads aren't in this repo; their links are in `assets-source/*/source.txt`.
+- **Models:** Blender 4.4 and Unity **2022.3.62f2** (the game's exact version). The Unity-ready models are in `unity-assets/`. `unity-project/Assets/Editor/BundleBuilder.cs` builds them into the `companyrnd` asset bundle headlessly. The scripts in `tools/` rebuild `unity-assets/` from the original downloads:
+  - Robot: [Robot M.A.N.U.L. on Sketchfab](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d)
+  - Bench: [Tool Table on Sketchfab](https://sketchfab.com/3d-models/tool-table-d0f262cd5b4f440fa3db4e5ab4595902)
 
 ## Licence
 - **Code** (everything in `src/`, `tools/` and `unity-project/Assets/Editor/`): **GPL-3.0**, see [LICENSE](LICENSE).
-- **3D models** keep their own licences, listed with credits in [CREDITS.md](CREDITS.md). The research bench is CC BY-NC-SA 4.0, so this mod is and will stay **free**.
+- **3D models and textures** (`unity-assets/`) are **not GPL**. Each folder has its own `LICENSE.md`, and there are credits in [CREDITS.md](CREDITS.md):
+  - Robot: CC BY 4.0, by Andrei Milin
+  - Bench: CC BY-NC-SA 4.0, by Percy
+
+  Because the bench is NonCommercial, this mod is and will stay **free**.
