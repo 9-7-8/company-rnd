@@ -82,7 +82,8 @@ namespace CompanyRnD
                     if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
                     var robot = S.Robots[r.Robot];
                     if (robot.Current == null || !robot.Current.CancelAllowed) return;
-                    SpawnScrapAtBench(r.Robot, robot.Current.InputItem, robot.Current.InputValue);
+                    var back = SpawnScrapAtBench(r.Robot, robot.Current.InputItem, robot.Current.InputValue);
+                    if (back != null) Net.ReplyTo(sender, new Reply { Type = "grab", Item = robot.Current.InputItem, NetId = back.NetworkObjectId });
                     Net.NoticeAll($"{robot.Name} stopped researching and returned the {robot.Current.InputItem}.");
                     robot.Current = null;
                     break;
@@ -188,10 +189,10 @@ namespace CompanyRnD
         }
 
         // ---------------- helpers ----------------
-        static void SpawnScrapAtBench(int robot, string itemName, int value)
+        static NetworkObject SpawnScrapAtBench(int robot, string itemName, int value)
         {
             var item = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(i => i.itemName == itemName);
-            if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"Can't return {itemName}: item not found"); return; }
+            if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"Can't return {itemName}: item not found"); return null; }
             var pos = (Stations.ScrapSpot(robot) ?? StartOfRound.Instance.localPlayerController.transform.position + Vector3.up) + Vector3.up * 0.1f;
             var go = UnityEngine.Object.Instantiate(item.spawnPrefab, pos, Quaternion.identity);
             var grab = go.GetComponent<GrabbableObject>();
@@ -200,6 +201,7 @@ namespace CompanyRnD
             no.Spawn();
             grab.SetScrapValue(value);
             RoundManager.Instance.SyncScrapValuesClientRpc(new NetworkObjectReference[] { no }, new[] { value });
+            return no;
         }
     }
 }

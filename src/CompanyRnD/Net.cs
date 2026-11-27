@@ -21,6 +21,7 @@ namespace CompanyRnD
         public string Item, Text;
         public int Robot = -1;   // notice about a robot finishing: it celebrates
         public string Anim;
+        public ulong NetId;      // grab: the returned scrap to pick up
     }
 
     /// <summary>Host-authoritative messaging with named messages (no network prefabs needed).</summary>
