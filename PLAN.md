@@ -5,7 +5,9 @@ reviewed: no
 date: 2026-11-27
 ---
 
-# Company Home Base: plan (Claude's draft)
+# Company R&D: plan (Claude's draft)
+
+The mod is named **Company R&D** (2026-11-27). Its full design is in TECH-TREE.md, which takes precedence over anything here.
 
 ## The idea (the user, 2026-11-27, in her words, lightly trimmed)
 > "I want to do macro progression through research which unlocks better gear, and the research is gated behind finding specific mobs or scrap items on the planet."
