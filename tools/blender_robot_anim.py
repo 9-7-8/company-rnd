@@ -118,10 +118,15 @@ if TEST:
         "t1-arms-down": REST_ARMS,
         "t2-head-turn": merge(REST_ARMS, {"Head": [("Z", 30)], "Torso1": [("X", 10)]}),
         "t3-elbow-forward": merge(REST_ARMS, mirror({"arm3_l": [("X", 60)]})),
-        "t4-work": merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), lean(-15), {"Head": [("X", -20)]}),
+        "t4-work": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), lean(-15), {"Head": [("X", -20)]}),
         "t5-work-low": merge(REST_ARMS, mirror({"arm2_l": [("X", 40)], "arm3_l": [("X", 70)]}), lean(-20), {"Head": [("X", -25)]}),
         "t6-sleep": merge(REST_ARMS, lean(-18), {"Head": [("X", -30)], "_lift": -0.03}),
         "t7-curled": CURLED,
+        "w0-now": merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), lean(-15)),
+        "w1-in": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", 25)], "arm3_l": [("X", 50), ("Z", 25)]}), lean(-15)),
+        "w2-in": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), lean(-15)),
+        "w3-in": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", 40)], "arm3_l": [("X", 50), ("Z", 40)]}), lean(-15)),
+        "w4-in": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -40)], "arm3_l": [("X", 50), ("Z", -40)]}), lean(-15)),
         "t8-armA": merge(CURLED, mirror({"arm2_l": [("X", 40)]})),
         "t9-armB": merge(CURLED, mirror({"arm2_l": [("X", 60)], "arm3_l": [("Z", 30)]})),
         "t10-armC": merge(CURLED, mirror({"arm2_l": [("X", 40)], "arm3_l": [("Z", -40)]})),
@@ -138,10 +143,10 @@ ACTIONS = {
     ],
     # Working: leans in, both forearms forward, hands bob alternately like tinkering/typing
     "Working": [
-        (0,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
-        (8,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), {"arm3_l": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", 5)]}, fingers("l", 45), fingers("r", 20))),
-        (16, merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
-        (24, merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), {"arm3_r": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", -5)]}, fingers("l", 20), fingers("r", 45))),
+        (0,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
+        (8,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), {"arm3_l": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", 5)]}, fingers("l", 45), fingers("r", 20))),
+        (16, merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
+        (24, merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), {"arm3_r": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", -5)]}, fingers("l", 20), fingers("r", 45))),
     ],
     # Wave: right arm up and waving, head tilt
     "Wave": [
@@ -228,6 +233,9 @@ if BAKE:
 if TEST:
     for n, spec in tests.items():
         pose(spec); bpy.context.view_layer.update(); render(os.path.join(prev_dir, n + ".png"))
+        if n.startswith("w"):
+            print("HAND", n, tuple(round(x, 2) for x in arm.matrix_world @ arm.pose.bones["Hand1_l"].head),
+                  tuple(round(x, 2) for x in arm.matrix_world @ arm.pose.bones["Hand1_r"].head))
         if n.startswith("t7") or n.startswith("t8") or n.startswith("t9") or n.startswith("t10"):
             for b in ("Head", "leg3_l", "Foot_l", "Hand1_l", "Torso2"):
                 print("POS", n, b, tuple(round(x, 2) for x in arm.matrix_world @ arm.pose.bones[b].head))
