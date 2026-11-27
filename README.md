@@ -18,7 +18,7 @@ A Lethal Company mod that turns the Company moon into a research base. Bring scr
 | Featherfall | Less fall damage | Hairdryer, or anything tagged `air` |
 | Plating | Less damage taken | Metal sheet, Stop sign, Yield sign, or anything tagged `metal` |
 
-The full design (specimens, weapons, recall beacons, more robots, and more) is in [TECH-TREE.md](TECH-TREE.md).
+The full design (specimens, weapons, recall beacons, more robots, and more) is in [TECH-TREE.md](TECH-TREE.md). How the interface should look is in [STYLEBOOK.md](STYLEBOOK.md).
 
 ## Modded scrap
 Other mods can make their scrap researchable by shipping a `CompanyRnD.json` anywhere in their plugin folder:
