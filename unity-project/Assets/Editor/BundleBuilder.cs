@@ -148,11 +148,24 @@ public static class BundleBuilder
         // stretch to a long, narrow table (holder's axes are the station's axes)
         holder.transform.localScale = new Vector3(BenchSize.x / bb.size.x, BenchSize.y / bb.size.y, BenchSize.z / bb.size.z);
         bb = BoundsFresh(holder);
+        // box = what you look at (a trigger, so it doesn't block); mesh = the real solid shape items rest on
         var col = benchRoot.AddComponent<BoxCollider>();
-        col.center = bb.center; col.size = bb.size;
+        col.center = bb.center; col.size = bb.size; col.isTrigger = true;
+        foreach (var mf in bm.GetComponentsInChildren<MeshFilter>())
+        {
+            var mc = mf.gameObject.AddComponent<MeshCollider>();
+            mc.sharedMesh = mf.sharedMesh; mc.convex = false;
+        }
+        // the real tabletop: cast down at the middle (the rails stick up above it)
+        Physics.SyncTransforms();
+        float topY = bb.max.y;
+        var origin = benchRoot.transform.position + new Vector3(bb.center.x, bb.max.y + 1f, bb.center.z);
+        var tops = Physics.RaycastAll(origin, Vector3.down, bb.size.y + 2f).Where(h => h.collider is MeshCollider).OrderBy(h => h.distance).ToArray();
+        if (tops.Length > 0) topY = tops[0].point.y - benchRoot.transform.position.y;
+        report.Add($"bench tabletop at {topY:0.000} (bounds top {bb.max.y:0.000}, mesh hits {tops.Length})");
         var top = new GameObject("ScrapSpot").transform; // where the researched scrap rests
         top.SetParent(benchRoot.transform, false);
-        top.localPosition = new Vector3(bb.center.x, bb.max.y + 0.02f, bb.center.z);
+        top.localPosition = new Vector3(bb.center.x, topY + 0.005f, bb.center.z);
         report.Add($"bench bounds: {bb.size}, top at {bb.max.y}");
 
         // ---- station: robot + bench as one movable unit ----

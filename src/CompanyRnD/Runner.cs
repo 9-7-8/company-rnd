@@ -31,7 +31,8 @@ namespace CompanyRnD
             if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); }
 
             var sor = StartOfRound.Instance;
-            bool want = sor != null && Research.AtCompany && sor.shipHasLanded && !sor.inShipPhase;
+            // as soon as the Company moon is loaded (during the landing), not after touchdown
+            bool want = sor != null && Research.AtCompany && !sor.inShipPhase && CompanyLoaded();
             if (want != atBase)
             {
                 atBase = want;
@@ -41,6 +42,13 @@ namespace CompanyRnD
             var p = Local;
             if (atBase && p != null) Decide(p);
             ApplyTips(p);
+        }
+
+        static float deskCheckAt; static bool deskSeen;
+        static bool CompanyLoaded()
+        {
+            if (Time.time >= deskCheckAt) { deskCheckAt = Time.time + 0.5f; deskSeen = Object.FindObjectOfType<DepositItemsDesk>() != null; }
+            return deskSeen;
         }
 
         /// <summary>Works out the crosshair prompt ("Verb : [KEY]") and the control tips, and handles the keys.</summary>
