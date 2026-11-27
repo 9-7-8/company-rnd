@@ -55,12 +55,16 @@ namespace CompanyRnD
                     var g = Catalog.Get(r.GearId);
                     if (robot.Current != null || g == null || !Catalog.Feeds(g, r.Item)) return;
                     var p = S.Progress(g.Id);
-                    if (r.Track == "unlock" ? p.Unlocked : !p.Unlocked) return;
-                    if (r.Track == "effect" && g.MaxEffect > 0 && p.EffectLevel >= g.MaxEffect) return;
-                    if (r.Track == "duration" && p.DurationLevel >= 11) return;
+                    if (g.Id == "robot") { if (r.Track != "repair") return; }
+                    else
+                    {
+                        if (r.Track == "unlock" ? p.Unlocked : !p.Unlocked) return;
+                        if (r.Track == "effect" && g.MaxEffect > 0 && p.EffectLevel >= g.MaxEffect) return;
+                        if (r.Track == "duration" && p.DurationLevel >= 11) return;
+                    }
                     robot.Current = new Project
                     {
-                        GearId = g.Id, Track = r.Track, InputItem = r.Item, InputValue = r.Value,
+                        GearId = g.Id, Track = r.Track, InputItem = r.Item, InputValue = r.Value, Palette = r.Palette,
                         FinishQuota = FinishQuotaFor(1), CancelAllowed = true,
                     };
                     if (!S.SeenItems.Contains(r.Item)) S.SeenItems.Add(r.Item);
@@ -115,7 +119,7 @@ namespace CompanyRnD
             Net.BroadcastState();
         }
 
-        public static string TrackName(string t) => t == "unlock" ? "unlock" : t == "effect" ? "improve effect" : "improve duration";
+        public static string TrackName(string t) => t == "unlock" ? "unlock" : t == "effect" ? "improve effect" : t == "repair" ? "repair" : "improve duration";
 
         // ---------------- time passing ----------------
         /// <summary>Called on the host every couple of seconds.</summary>
@@ -138,6 +142,13 @@ namespace CompanyRnD
 
         static void Complete(Robot robot, Project pr)
         {
+            if (pr.Track == "repair")
+            {
+                var fixedBot = new Robot { Name = Names.Random(), Palette = string.IsNullOrEmpty(pr.Palette) ? "factory" : pr.Palette };
+                Store.S.Robots.Add(fixedBot);
+                Net.NoticeAll($"{robot.Name} repaired the broken robot! Meet {fixedBot.Name}.", Store.S.Robots.IndexOf(robot), "Celebrate");
+                return;
+            }
             var g = Catalog.Get(pr.GearId);
             var p = Store.S.Progress(pr.GearId);
             string what;

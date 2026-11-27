@@ -137,7 +137,8 @@ namespace CompanyRnD
                     : new[] { $"Project: {o.label}" };
                 if (Pressed(Key.E))
                     Net.Send(new Request { Type = "start", Robot = lookRobot, GearId = o.g.Id, Track = o.track,
-                        Item = held.itemProperties.itemName, Value = held.scrapValue, Slot = p.currentItemSlot });
+                        Item = held.itemProperties.itemName, Value = held.scrapValue, Slot = p.currentItemSlot,
+                        Palette = held.itemProperties.itemName == BrokenRobotItem.ItemName ? BrokenRobotItem.PaletteFor(held.NetworkObjectId) : null });
                 return;
             }
 
@@ -170,6 +171,7 @@ namespace CompanyRnD
             var list = new List<(GearDef, string, string)>();
             foreach (var g in Catalog.GearFedBy(itemName))
             {
+                if (g.Id == "robot") { list.Add((g, "repair", "Repair into a new robot")); continue; }
                 var pr = Store.S.Progress(g.Id);
                 if (!pr.Unlocked) { list.Add((g, "unlock", $"Unlock {g.Name}")); continue; }
                 if (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect)

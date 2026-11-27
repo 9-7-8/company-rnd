@@ -1,0 +1,118 @@
+using System.Linq;
+using HarmonyLib;
+using LethalLib.Modules;
+using NetworkPrefabs = LethalLib.Modules.NetworkPrefabs;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace CompanyRnD
+{
+    /// <summary>"Broken robot": new scrap, a curled-up robot found on moons. Researching it at a bench
+    /// ("repair") gives you another robot, in the broken one's colour. Built when the mod loads, from the
+    /// curled model in the bundle, and registered with LethalLib (network prefab + scrap spawn).</summary>
+    internal static class BrokenRobotItem
+    {
+        public const string ItemName = "Broken robot";
+        public static Item Item;
+        const int Rarity = 8; // like an uncommon vanilla scrap
+
+        public static void Register(AssetBundle bundle)
+        {
+            var model = bundle?.LoadAsset<GameObject>("CompanyRnD_BrokenRobotModel");
+            if (model == null) { Plugin.Log.LogWarning("No broken robot model in the bundle; the item is off."); return; }
+
+            var prefab = NetworkPrefabs.CreateNetworkPrefab("CompanyRnD_BrokenRobot");
+            int props = LayerMask.NameToLayer("Props");
+            if (props >= 0) prefab.layer = props;
+            prefab.tag = "PhysicsProp";
+            var look = Object.Instantiate(model, prefab.transform);
+            look.name = "Model";
+            foreach (var t in look.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = prefab.layer;
+
+            // size the grab box to the model
+            var rends = look.GetComponentsInChildren<MeshRenderer>(true);
+            var b = rends[0].bounds; foreach (var r in rends) b.Encapsulate(r.bounds);
+            var box = prefab.AddComponent<BoxCollider>();
+            box.center = b.center - prefab.transform.position; box.size = b.size;
+
+            // scan node (right-click scan shows its name and value)
+            var scan = new GameObject("ScanNode");
+            scan.transform.SetParent(prefab.transform, false);
+            scan.transform.localPosition = box.center;
+            int scanLayer = LayerMask.NameToLayer("ScanNode");
+            if (scanLayer >= 0) scan.layer = scanLayer;
+            var sc = scan.AddComponent<BoxCollider>(); sc.isTrigger = true; sc.size = Vector3.one * 0.5f;
+            var node = scan.AddComponent<ScanNodeProperties>();
+            node.headerText = ItemName; node.subText = "Value: "; node.nodeType = 2; node.maxRange = 13; node.minRange = 1; node.requiresLineOfSight = true;
+
+            Item = ScriptableObject.CreateInstance<Item>();
+            Item.name = "CompanyRnD_BrokenRobotItem";
+            Item.itemName = ItemName;
+            Item.spawnPrefab = prefab;
+            Item.isScrap = true;
+            Item.twoHanded = true; Item.twoHandedAnimation = true;
+            Item.weight = 1.45f;                 // about 45 lb, like other heavy two-handed scrap
+            Item.minValue = 120; Item.maxValue = 220; // the game scales these down (about 48-88 credits)
+            Item.canBeGrabbedBeforeGameStart = true;
+            Item.isConductiveMetal = true;
+            Item.verticalOffset = 0.05f;
+            Item.restingRotation = Vector3.zero;
+            Item.positionOffset = new Vector3(0f, 0.1f, 0.25f);
+            Item.rotationOffset = new Vector3(0f, 90f, 0f);
+            Item.grabAnim = "HoldLung"; // the two-handed carry
+            Item.toolTips = new string[0];
+
+            var prop = prefab.AddComponent<PhysicsProp>();
+            prop.grabbable = true;
+            prop.grabbableToEnemies = true;
+            prop.itemProperties = Item;
+            prop.mainObjectRenderer = rends[0];
+            prefab.AddComponent<BrokenRobotLook>();
+
+            NetworkPrefabs.RegisterNetworkPrefab(prefab);
+            Items.RegisterScrap(Item, Rarity, Levels.LevelTypes.All);
+            Plugin.Log.LogInfo("Broken robot scrap registered");
+        }
+
+        /// <summary>Borrow sounds, icon and carry animation from the large axle once the game's items exist.</summary>
+        public static void BorrowFromVanilla()
+        {
+            if (Item == null) return;
+            var axle = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(i => i != null && i.itemName == "Large axle");
+            if (axle == null) return;
+            Item.grabSFX = axle.grabSFX; Item.dropSFX = axle.dropSFX; Item.pocketSFX = axle.pocketSFX; Item.throwSFX = axle.throwSFX;
+            Item.itemIcon = axle.itemIcon;
+            Item.grabAnim = axle.grabAnim; Item.grabAnimationTime = axle.grabAnimationTime;
+            Item.clinkAudios = axle.clinkAudios;
+        }
+
+        /// <summary>Each broken robot's colour comes from its network id, so everyone sees the same colour.</summary>
+        public static string PaletteFor(ulong networkObjectId)
+        {
+            var names = PaintShop.All.Select(p => p.name).Where(n => n != "factory").ToList();
+            return names.Count == 0 ? "factory" : names[(int)(networkObjectId % (ulong)names.Count)];
+        }
+    }
+
+    /// <summary>Paints a broken robot in its colour once that colour is ready.</summary>
+    internal class BrokenRobotLook : MonoBehaviour
+    {
+        bool done;
+        void Update()
+        {
+            if (done) return;
+            var no = GetComponent<NetworkObject>();
+            if (no == null || !no.IsSpawned) return;
+            var m = PaintShop.Get(BrokenRobotItem.PaletteFor(no.NetworkObjectId));
+            if (m == null) return;
+            foreach (var r in GetComponentsInChildren<MeshRenderer>()) r.sharedMaterial = m;
+            done = true;
+        }
+    }
+
+    [HarmonyPatch(typeof(StartOfRound), "Start")]
+    internal static class BorrowPatch
+    {
+        static void Postfix() => BrokenRobotItem.BorrowFromVanilla();
+    }
+}

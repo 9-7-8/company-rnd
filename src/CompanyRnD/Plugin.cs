@@ -7,6 +7,7 @@ using UnityEngine;
 namespace CompanyRnD
 {
     [BepInPlugin(Guid, Name, Version)]
+    [BepInDependency("evaisa.lethallib")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "isabel.companyrnd";
@@ -22,6 +23,7 @@ namespace CompanyRnD
             Config2 = new Cfg(Config);
             Catalog.LoadExternalTagFiles(Paths.PluginPath);
             Stations.LoadBundle(System.IO.Path.GetDirectoryName(Info.Location));
+            BrokenRobotItem.Register(Stations.Bundle);
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
 
             // A persistent object that runs the bench, research checks and the menu

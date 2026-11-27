@@ -102,12 +102,14 @@ def merge(*specs):
             out[k] = v if k == "_lift" else out.get(k, []) + list(v)
     return out
 
-# WORK IN PROGRESS (2026-11-27): the legs don't fold into a ball yet with world-axis rotations.
+# 2026-11-27: checked by measuring joint positions (tools/blender_probe_*.py): knees up at the chest, head over the knees, hands round the knees.
 CURLED = merge(
-    # whole body tipped forward (Torso1 alone, so the legs go with it), knees pulled up to the chest
-    mirror({"leg2_l": [("X", -125)], "leg3_l": [("X", 150)], "Foot_l": [("X", -30)],
-            "arm2_l": [("Y", 70), ("X", 60)], "arm3_l": [("X", 100), ("Z", -30)]}),
-    {"Torso1": [("X", -35)], "Head": [("X", -50)], "_lift": -0.6},
+    # torso left alone so the legs' parent frames stay put (that broke earlier tries); legs are written in
+    # the real-front frame (fix_facing leaves legs alone): thighs forward and up, shins folded back
+    mirror({"leg2_l": [("X", -115)], "leg3_l": [("X", 150)], "Foot_l": [("X", -20)],
+            # arms (written +Y-front, flipped by fix_facing): down, forward round the knees, forearms in
+            "arm2_l": [("Y", 72), ("X", 135)], "arm3_l": [("Z", 85)]}),
+    lean(-65), {"Head": [("X", -35)], "_lift": -0.45},
     fingers("l", 80), fingers("r", 80))
 
 if TEST:
@@ -120,6 +122,9 @@ if TEST:
         "t5-work-low": merge(REST_ARMS, mirror({"arm2_l": [("X", 40)], "arm3_l": [("X", 70)]}), lean(-20), {"Head": [("X", -25)]}),
         "t6-sleep": merge(REST_ARMS, lean(-18), {"Head": [("X", -30)], "_lift": -0.03}),
         "t7-curled": CURLED,
+        "t8-armA": merge(CURLED, mirror({"arm2_l": [("X", 40)]})),
+        "t9-armB": merge(CURLED, mirror({"arm2_l": [("X", 60)], "arm3_l": [("Z", 30)]})),
+        "t10-armC": merge(CURLED, mirror({"arm2_l": [("X", 40)], "arm3_l": [("Z", -40)]})),
     }
     os.makedirs(prev_dir, exist_ok=True)
 
@@ -201,9 +206,31 @@ def render(path):
     sc.render.filepath = path; bpy.ops.render.render(write_still=True)
 
 os.makedirs(prev_dir, exist_ok=True)
+BAKE = os.environ.get("BAKE_CURLED")
+if BAKE:
+    pose(CURLED); bpy.context.view_layer.update()
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bpy.ops.object.select_all(action="DESELECT"); mesh.select_set(True); bpy.context.view_layer.objects.active = mesh
+    bpy.ops.object.convert(target="MESH")  # applies the armature: the pose becomes the shape
+    mesh.parent = None
+    bpy.data.objects.remove(arm)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    pts = [mesh.matrix_world @ Vector(c) for c in mesh.bound_box]
+    mesh.location -= Vector(((min(p.x for p in pts) + max(p.x for p in pts)) / 2, (min(p.y for p in pts) + max(p.y for p in pts)) / 2, min(p.z for p in pts)))
+    bpy.ops.object.transform_apply(location=True)
+    mesh.name = mesh.data.name = "BrokenRobot"
+    bpy.ops.export_scene.fbx(filepath=BAKE, use_selection=True, object_types={"MESH"}, apply_unit_scale=True,
+        apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y", path_mode="STRIP", mesh_smooth_type="FACE")
+    pts = [mesh.matrix_world @ Vector(c) for c in mesh.bound_box]
+    print("BAKED", BAKE, "size", [round(max(p[i] for p in pts) - min(p[i] for p in pts), 2) for i in range(3)])
+    sys.exit(0)
+
 if TEST:
     for n, spec in tests.items():
         pose(spec); bpy.context.view_layer.update(); render(os.path.join(prev_dir, n + ".png"))
+        if n.startswith("t7") or n.startswith("t8") or n.startswith("t9") or n.startswith("t10"):
+            for b in ("Head", "leg3_l", "Foot_l", "Hand1_l", "Torso2"):
+                print("POS", n, b, tuple(round(x, 2) for x in arm.matrix_world @ arm.pose.bones[b].head))
     sys.exit(0)
 
 made = []

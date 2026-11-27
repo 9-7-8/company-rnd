@@ -46,6 +46,12 @@ namespace CompanyRnD
             {
                 case "test": SpawnTestScrap(); GoToCompany(); break;
                 case "scrap": SpawnTestScrap(); break;
+                case "brokenbot":
+                {
+                    int howMany = a.Length > 1 && int.TryParse(a[1], out var c2) ? Mathf.Clamp(c2, 1, 20) : 1;
+                    SpawnInShip(BrokenRobotItem.ItemName, howMany);
+                    break;
+                }
                 case "company": GoToCompany(); break;
                 case "finish":
                     int n = 0;
@@ -104,6 +110,7 @@ namespace CompanyRnD
                 default:
                     Say("crd test = test scrap into the ship + fly to the Company and land\n" +
                         "crd scrap | crd company | crd finish (finish all research now)\n" +
+                        "crd brokenbot [n] (broken robot scrap in the ship)\n" +
                         "crd credits <n> | crd robot (add a robot) | crd where (find the robots) | crd here (move station 0 to you) | crd paint <colour> | crd lineup (one robot per colour)");
                     break;
             }
@@ -111,29 +118,32 @@ namespace CompanyRnD
 
         static void SpawnTestScrap()
         {
+            foreach (var name in TestScrap) SpawnInShip(name, 1);
+        }
+
+        /// <summary>Spawns scrap inside the ship the way the game restores saved scrap.</summary>
+        static void SpawnInShip(string itemName, int count)
+        {
             var sor = StartOfRound.Instance;
-            var items = sor?.allItemsList?.itemsList;
-            if (items == null) return;
+            var item = sor?.allItemsList?.itemsList?.FirstOrDefault(x => x != null && x.itemName == itemName);
+            if (item?.spawnPrefab == null) { Say($"No item called {itemName}."); return; }
             var refs = new System.Collections.Generic.List<NetworkObjectReference>(); var vals = new System.Collections.Generic.List<int>();
-            int i = 0;
-            foreach (var name in TestScrap)
+            for (int i = 0; i < count; i++)
             {
-                var item = items.FirstOrDefault(x => x.itemName == name);
-                if (item?.spawnPrefab == null) { Say($"No item called {name}."); continue; }
-                // the same way the game restores saved scrap: parented to the ship, flagged as inside it
-                var pos = sor.elevatorTransform.position + sor.elevatorTransform.rotation * new Vector3(-2f + i++ * 0.6f, 0.5f, -5f);
+                var pos = sor.elevatorTransform.position + sor.elevatorTransform.rotation * new Vector3(-2f + (spawnSlot++ % 8) * 0.6f, 0.5f, -5f);
                 var go = Object.Instantiate(item.spawnPrefab, pos, Quaternion.identity, sor.elevatorTransform);
                 var g = go.GetComponent<GrabbableObject>();
                 g.fallTime = 0f; g.isInShipRoom = true; g.isInElevator = true; g.scrapPersistedThroughRounds = true;
                 var no = go.GetComponent<NetworkObject>();
                 no.Spawn();
-                int v = Random.Range(30, 90);
+                int v = (int)(Random.Range(item.minValue, item.maxValue + 1) * 0.4f);
                 g.SetScrapValue(v);
                 refs.Add(no); vals.Add(v);
             }
-            if (refs.Count > 0) RoundManager.Instance.SyncScrapValuesClientRpc(refs.ToArray(), vals.ToArray());
-            Say($"Spawned {refs.Count} test scrap in the ship.");
+            RoundManager.Instance.SyncScrapValuesClientRpc(refs.ToArray(), vals.ToArray());
+            Say($"Spawned {count} {itemName} in the ship.");
         }
+        static int spawnSlot;
 
         static void GoToCompany()
         {

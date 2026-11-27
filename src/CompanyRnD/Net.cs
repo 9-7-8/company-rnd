@@ -11,6 +11,7 @@ namespace CompanyRnD
         public int Robot;
         public string GearId, Track, Item, Name, Player;
         public int Value, Slot;
+        public string Palette;   // start (repair): the broken robot's colour
         public float[] Pos;      // move: x, y, z, yaw
     }
 
