@@ -8,7 +8,10 @@ Made 2026-11-27 from Isabel's pick, "Robot M.A.N.U.L." by Andrei Milin (CC Attri
 | `Textures/Robot_BaseColor_<palette>.png` | Base colour, one per palette (1024 px) |
 | `Textures/Robot_Normal.png` | Normal map (OpenGL, which is what Unity uses) |
 | `Textures/Robot_MaskMap.png` | HDRP mask map: R = metallic, G = AO, B = unused, A = smoothness |
-| `Textures/palettes.json` | Palette names and colours (body, accent) |
+| `RobotAnimated.fbx` | Same robot plus 5 clips: Idle, Working, Sleep (loops), Wave, Celebrate (play once). 30 fps. **Use this one in Unity.** |
+| `Textures/Robot_MaskMap_<palette>.png` | Own mask map for metal swaps (gilded, gunmetal, porcelain, copper, chrome) so the metal shines right |
+| `Textures/palettes.json` | Palette names and colours (body, accent, metal) and which mask map each uses |
+| `Previews/animations-sheet.png` | 4 frames from each clip |
 | `Previews/palettes-sheet.png` | Renders of every palette |
 
 In Unity: there's one prefab, plus one HDRP Lit material per palette. They share the normal map and mask map and differ only in base colour.
@@ -21,5 +24,7 @@ blender -b --factory-startup -P tools/blender_robot.py -- <abs src fbx> <abs Tex
 The paths given to Blender must be absolute. The generated textures and FBX are kept out of git; the scripts rebuild them.
 
 **Notes**
-- The model's rest pose has its arms raised. An idle animation (arms lowered, working at the screen) is still to make.
+- The rest pose is a T-pose; every clip starts from arms-down.
+- The animations are hand-keyed by script (`tools/blender_robot_anim.py`) and a bit janky. Known jank: Celebrate swings through a T-pose on the way up; Working's lean is small. Change the poses in the `ACTIONS` table and rerun.
+- 22 palettes: the 12 originals, 5 paint swaps (blueprint, strawberry, cherry, lime, violet: silver metal, new paint) and 5 metal swaps (gilded, gunmetal, porcelain, copper, chrome: orange paint, new metal).
 - The palette names are placeholders and show up as the broken robots' colours.
