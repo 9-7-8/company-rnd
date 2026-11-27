@@ -52,6 +52,7 @@ licence: <exactly as shown, e.g. CC Attribution>
 - **Not fine:** NoDerivatives (ND), because we have to change the model. Also avoid Sketchfab Store purchases ("Standard" or "Editorial" licence), because their terms limit redistribution. Mod files can be unpacked, so treat them as redistributed.
 
 ## Models still needed (updated 2026-11-27, later)
+Usable gear currently borrows recoloured vanilla models (remote, laser pointer, air horn, flask, old phone, Magic 7 ball). A real model replaces each one when found. Also not needed: a shelf (ship furniture moved outside does that job).
 Not needed after all: an upgrade-module model, because passive gear (Featherfall, Plating, Hushed Steps and so on) is bought at the bench as an effect, not carried. The research bench and the robot (and the broken robot, made from it) are done.
 
 Ordered by when they're needed. Where a vanilla model would work, I'll **reuse the game's own model** instead, so you don't need to find those (marked *reuse*).
@@ -74,7 +75,6 @@ Ordered by when they're needed. Where a vanilla model would work, I'll **reuse t
 | `shrink-ray`, `freeze-ray` | Weapons | Chunky retro ray guns (one model could do both, recoloured) |
 | `frag-grenade` | Weapon | Grenade |
 | `turret-smg` | Weapon | Compact SMG, ideally boxy and industrial |
-| `shelf` | Stackable shelf | Metal shelving unit, flat top and bottom |
 | `terrarium`, `tank-tall`, `cage-giant`, `restraint-frame` | Specimen displays | Glass tank, tall cylinder tank, large cage, restraint frame |
 
 *Reuse (no search needed):* Specimen Jar (the game's pickle jar), Scare Horn (air horn), Trap Jammer (remote), Flare Pack, Portable Mine (landmine), Stun Grenade+ (stun grenade), Company Shotgun (shotgun), Headlamp (flashlight parts). The robot is done.
