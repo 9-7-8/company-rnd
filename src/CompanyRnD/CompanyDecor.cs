@@ -30,12 +30,50 @@ namespace CompanyRnD
             return scene.IsValid() && scene.isLoaded;
         }
 
-        /// <summary>The distinct parts of a piece of furniture, top-most only, in a fixed order.</summary>
+        /// <summary>Every piece of a piece of furniture that moves with the ship: each renderer and collider found under
+        /// its linked objects, lifted to the top-most object below the ship (that's what the ship carries along).</summary>
         static List<Transform> Parts(PlaceableShipObject p)
         {
-            var all = new[] { p.parentObject != null ? p.parentObject.transform : null, p.parentObjectSecondary, p.transform, p.mainTransform }
-                .Where(t => t != null).Distinct().ToList();
+            var ship = StartOfRound.Instance != null ? StartOfRound.Instance.elevatorTransform : null;
+            var seeds = new[] { p.parentObject != null ? p.parentObject.transform : null, p.parentObjectSecondary, p.transform,
+                                p.mainTransform, p.mainMesh != null ? p.mainMesh.transform : null }.Where(t => t != null).Distinct().ToList();
+            var ours = new HashSet<Component>();
+            foreach (var seed in seeds)
+            {
+                foreach (var r in seed.GetComponentsInChildren<Renderer>(true)) ours.Add(r);
+                foreach (var c in seed.GetComponentsInChildren<Collider>(true)) ours.Add(c);
+            }
+            var found = new HashSet<Transform>();
+            foreach (var seed in seeds) found.Add(Lift(seed, ship, ours));
+            foreach (var c in ours) found.Add(Lift(c.transform, ship, ours));
+            found.Remove(ship);
+            var all = found.Where(t => t != null).ToList();
             return all.Where(t => !all.Any(o => o != t && t.IsChildOf(o))).ToList();
+        }
+
+        /// <summary>Climbs from t toward the ship, but only through parents whose every renderer and collider belongs
+        /// to this piece of furniture, so a shared container (and with it part of the ship) is never moved or hidden.</summary>
+        static Transform Lift(Transform t, Transform ship, HashSet<Component> ours)
+        {
+            if (ship == null || !t.IsChildOf(ship) || t == ship) return t;
+            while (t.parent != null && t.parent != ship)
+            {
+                var up = t.parent;
+                bool onlyOurs = up.GetComponentsInChildren<Renderer>(true).All(ours.Contains)
+                             && up.GetComponentsInChildren<Collider>(true).All(ours.Contains)
+                             && up.GetComponentsInChildren<PlaceableShipObject>(true).All(x => x.transform.IsChildOf(t) || ours.Contains(x.placeObjectCollider));
+                if (!onlyOurs) break;
+                t = up;
+            }
+            return t;
+        }
+
+        static string PathOf(Transform t)
+        {
+            var parts = new List<string>();
+            for (var x = t; x != null; x = x.parent) parts.Add(x.name);
+            parts.Reverse();
+            return string.Join("/", parts);
         }
 
         // ---------------- every frame ----------------
@@ -73,7 +111,7 @@ namespace CompanyRnD
                 {
                     if (here)
                     {
-                        var pose = d.PoseOf(i);
+                        var pose = d.PoseFor(PathOf(parts[i]), i);
                         if (pose != null) parts[i].SetPositionAndRotation(new Vector3(pose[0], pose[1], pose[2]), Quaternion.Euler(pose[3], pose[4], pose[5]));
                     }
                     Show(parts[i].gameObject, here);
@@ -141,23 +179,29 @@ namespace CompanyRnD
         }
 
         // ---------------- placing and storing (these run on every player's game) ----------------
-        public static void OnPlaced(PlaceableShipObject p)
+        public static void OnPlaced(PlaceableShipObject p, Vector3 placedAt)
         {
-            if (p == null || p.parentObject == null) return;
+            if (p == null) return;
             var decor = Store.S.CompanyDecor;
             decor.RemoveAll(d => d.Id == p.unlockableID);
-            if (Research.AtCompany && OutsideShip(p.parentObject.transform.position))
+            // where the player put it, not where the furniture's root object happens to sit (the sofa's stays mid-ship)
+            if (Research.AtCompany && OutsideShip(placedAt))
             {
                 var spot = new DecorSpot { Id = p.unlockableID };
                 foreach (var t in Parts(p))
                 {
                     var e = t.eulerAngles;
+                    spot.Paths.Add(PathOf(t));
                     spot.Poses.Add(new[] { t.position.x, t.position.y, t.position.z, e.x, e.y, e.z });
                 }
                 decor.Add(spot);
-                Plugin.Log.LogInfo($"Decoration {p.unlockableID} placed at the Company ({spot.Poses.Count} parts)");
+                Plugin.Log.LogInfo($"Decoration {p.unlockableID} ({p.name}) placed at the Company at {placedAt}, parts: {string.Join(" | ", spot.Paths)}");
             }
-            else Release(p);
+            else
+            {
+                Plugin.Log.LogInfo($"Decoration {p.unlockableID} ({p.name}) placed inside the ship at {placedAt}");
+                Release(p);
+            }
             if (Net.IsHost) { Store.Save(); Net.BroadcastState(); }
         }
 
@@ -174,6 +218,13 @@ namespace CompanyRnD
     {
         public int Id;
         public List<float[]> Poses = new List<float[]>(); // one per part: x, y, z, rotation x, y, z
+        public List<string> Paths = new List<string>();   // which part each pose belongs to (by its place in the scene)
+        public float[] PoseFor(string path, int i)
+        {
+            int k = Paths.IndexOf(path);
+            if (k >= 0 && k < Poses.Count) return Poses[k];
+            return Paths.Count == 0 ? PoseOf(i) : null;
+        }
         public float X, Y, Z, RX, RY, RZ;                // older saves: the root part only
         public float[] PoseOf(int i) =>
             i < Poses.Count ? Poses[i] : (i == 0 && Poses.Count == 0 ? new[] { X, Y, Z, RX, RY, RZ } : null);
@@ -195,7 +246,7 @@ namespace CompanyRnD
         }
 
         [HarmonyPostfix, HarmonyPatch(nameof(ShipBuildModeManager.PlaceShipObject))]
-        static void Placed(PlaceableShipObject placeableObject) => CompanyDecor.OnPlaced(placeableObject);
+        static void Placed(Vector3 placementPosition, PlaceableShipObject placeableObject) => CompanyDecor.OnPlaced(placeableObject, placementPosition);
 
         [HarmonyPostfix, HarmonyPatch(nameof(ShipBuildModeManager.StoreShipObjectClientRpc))]
         static void Stored(int unlockableID) => CompanyDecor.OnStored(unlockableID);

@@ -17,7 +17,7 @@ namespace CompanyRnD
         static float tickTimer;
         static bool loggedItems;
         static string prompt;
-        static int lookRobot = -1; static bool lookScrap;
+        static int lookRobot = -1; static bool lookScrap, lookReady;
         static int optionIndex; static string optionItem; // which project R has picked for the held item
 
         static PlayerControllerB Local => GameNetworkManager.Instance?.localPlayerController;
@@ -101,6 +101,19 @@ namespace CompanyRnD
             FindLookTarget(p);
             if (lookRobot < 0 || p.inTerminalMenu || p.isTypingChat) return;
             var robot = Store.S.Robots[lookRobot];
+
+            if (lookReady)
+            {
+                var gid = robot.Ready.Where(kv => kv.Value > 0).Select(kv => kv.Key).FirstOrDefault();
+                var rg = Catalog.Get(gid);
+                if (rg != null)
+                {
+                    prompt = $"Take {rg.Name} : {E}";
+                    tips = new[] { $"{robot.Ready[gid]} on {robot.Name}'s bench", rg.Effect };
+                    if (Pressed(Key.E)) Net.Send(new Request { Type = "take", Robot = lookRobot, GearId = gid, Player = Effects.PlayerKey(p) });
+                }
+                return;
+            }
 
             if (lookScrap)
             {
@@ -187,7 +200,7 @@ namespace CompanyRnD
 
         static void FindLookTarget(PlayerControllerB p)
         {
-            lookRobot = -1; lookScrap = false;
+            lookRobot = -1; lookScrap = false; lookReady = false;
             if (p.gameplayCamera == null) return;
             var cam = p.gameplayCamera.transform;
             var ray = new Ray(cam.position, cam.forward);
@@ -195,6 +208,7 @@ namespace CompanyRnD
             for (int i = 0; i < Stations.All.Count && i < Store.S.Robots.Count; i++)
             {
                 var st = Stations.All[i];
+                if (Stations.LookingAtReady(st, ray)) { lookRobot = i; lookReady = true; return; }
                 if (Stations.LookingAtScrap(st, ray)) { lookRobot = i; lookScrap = true; return; }
                 if (st.BenchCol != null && st.BenchCol.Raycast(ray, out var hit, best)) { best = hit.distance; lookRobot = i; }
             }
@@ -250,7 +264,7 @@ namespace CompanyRnD
             Line("");
             // gear is made by the robots, for free (the user, 2026-11-27): take what's ready, or have this robot make more
             var term = Object.FindObjectOfType<Terminal>();
-            Line("Gear  (take one a robot made, or buy one now)");
+            Line("Gear  (buy one now, or have this robot make them for free)");
             bool any = false;
             foreach (var g in Catalog.Gear)
             {
@@ -259,16 +273,9 @@ namespace CompanyRnD
                 if (!pr.Unlocked) continue;
                 any = true;
                 var gear = g;
-                S.Stock.TryGetValue(g.Id, out var ready);
                 int mine = Effects.LevelOf(p, g.Id);
                 string about = $"{g.DescribeLevel(pr.EffectLevel)}, {Research.DurationName(pr.DurationLevel)}";
                 Line($"{g.Name}  // {about}" + (mine > 0 ? "  [you have it]" : ""));
-                rows.Add(new TerminalMenu.Row
-                {
-                    Text = $"  Take one  ({ready} ready, free)",
-                    Enabled = ready > 0,
-                    OnChoose = () => Net.Send(new Request { Type = "take", GearId = gear.Id, Player = Effects.PlayerKey(p) }),
-                });
                 int price = Research.Price(g, pr);
                 rows.Add(new TerminalMenu.Row
                 {

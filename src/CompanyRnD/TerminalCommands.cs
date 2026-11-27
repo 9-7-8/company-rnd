@@ -57,7 +57,7 @@ namespace CompanyRnD
                         sb.AppendLine($"* {r.Name}: {g?.Name} ({Research.TrackName(r.Current.Track)})");
                         sb.AppendLine($"  using {r.Current.InputItem}, done " + (left == 0 ? "this quota's deadline day" : $"in {left + 1} deadline days"));
                     }
-                    var ready = S.Stock.Where(kv => kv.Value > 0).Select(kv => $"{Catalog.Get(kv.Key)?.Name} x{kv.Value}").ToList();
+                    var ready = S.Robots.SelectMany(rb => rb.Ready.Where(kv => kv.Value > 0).Select(kv => $"{Catalog.Get(kv.Key)?.Name} x{kv.Value} ({rb.Name})")).ToList();
                     sb.AppendLine(ready.Count > 0 ? "\nReady to take: " + string.Join(", ", ready) : "\nNothing made and waiting yet.");
                     sb.AppendLine("Research and making are started at a bench on the Company moon.");
                     break;
@@ -70,7 +70,7 @@ namespace CompanyRnD
                         var p = S.Progress(g.Id);
                         if (!p.Unlocked) continue;
                         any = true;
-                        S.Stock.TryGetValue(g.Id, out var inStock);
+                        int inStock = S.Robots.Sum(rb => rb.Ready.TryGetValue(g.Id, out var c) ? c : 0);
                         sb.AppendLine($"* {g.Name}  ${Research.Price(g, p)}" + (inStock > 0 ? $"  ({inStock} ready, free)" : ""));
                         sb.AppendLine($"  {g.DescribeLevel(p.EffectLevel)}, lasts {Research.DurationName(p.DurationLevel)}");
                         sb.AppendLine($"  effect level {p.EffectLevel} ({p.EffectCopies}/{Research.CopiesNeeded(p.EffectLevel)} to next)");

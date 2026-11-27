@@ -28,6 +28,7 @@ namespace CompanyRnD
             public float OneShotUntil; // a one-shot animation (Wave, Celebrate) is playing until then
             public float NextTry;     // when to retry finding a default spot
             public bool ScrapVisualPainted;
+            public GameObject ReadyVisual;  // a package on the bench: gear this robot made, ready to take
             public Transform Head;     // head bone, turned toward a nearby player after the animation
             public Quaternion Look = Quaternion.identity; // current extra head turn (smoothed)
             public Vector3 FaceLocal = Vector3.forward;   // the face direction in the head bone's own axes
@@ -96,6 +97,7 @@ namespace CompanyRnD
                 if (!st.Root.activeSelf) continue;
                 if (st.Palette != r.Palette) ApplyPalette(st, r.Palette);
                 UpdateScrapVisual(st, r);
+                UpdateReadyVisual(st, r);
                 UpdateAnim(st, r);
             }
         }
@@ -481,6 +483,40 @@ namespace CompanyRnD
             go.transform.localScale = Vector3.Scale(m.lossyScale, rootScale);
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             go.AddComponent<MeshRenderer>().sharedMaterials = mats;
+        }
+
+        /// <summary>Gear a robot made sits on its bench as a gift-wrapped package, at the end nearer you.</summary>
+        static void UpdateReadyVisual(Station st, Robot r)
+        {
+            bool want = r.Ready.Any(kv => kv.Value > 0) && st.ScrapSpot != null;
+            if (want == (st.ReadyVisual != null)) return;
+            if (!want) { Object.Destroy(st.ReadyVisual); st.ReadyVisual = null; return; }
+            var gift = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(i => i != null && i.itemName == "Gift");
+            GameObject v;
+            if (gift?.spawnPrefab != null) v = VisualCopy(gift.spawnPrefab);
+            else { v = GameObject.CreatePrimitive(PrimitiveType.Cube); v.transform.localScale = Vector3.one * 0.25f; Object.Destroy(v.GetComponent<Collider>()); }
+            v.name = "ReadyGear";
+            var bench = st.ScrapSpot.parent;
+            v.transform.SetParent(st.ScrapSpot, false);
+            v.transform.position = st.ScrapSpot.position + bench.forward * 0.35f;
+            var rs = v.GetComponentsInChildren<Renderer>();
+            if (rs.Length > 0)
+            {
+                var b = rs[0].bounds; foreach (var x in rs) b.Encapsulate(x.bounds);
+                v.transform.position += Vector3.up * (st.ScrapSpot.position.y - b.min.y);
+            }
+            st.ReadyVisual = v;
+        }
+
+        public static bool LookingAtReady(Station st, Ray ray)
+        {
+            if (st.ReadyVisual == null) return false;
+            foreach (var r in st.ReadyVisual.GetComponentsInChildren<Renderer>())
+            {
+                var b = r.bounds; b.Expand(0.08f);
+                if (b.IntersectRay(ray, out var d) && d < 3f) return true;
+            }
+            return false;
         }
 
         /// <summary>Is the player looking at this station's scrap (within reach)?</summary>
