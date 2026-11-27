@@ -118,10 +118,14 @@ if TEST:
         "t1-arms-down": REST_ARMS,
         "t2-head-turn": merge(REST_ARMS, {"Head": [("Z", 30)], "Torso1": [("X", 10)]}),
         "t3-elbow-forward": merge(REST_ARMS, mirror({"arm3_l": [("X", 60)]})),
-        "t4-work": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), lean(-15), {"Head": [("X", -20)]}),
+        "t4-work": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", 90)]}), lean(-15), {"Head": [("X", -20)]}),
         "t5-work-low": merge(REST_ARMS, mirror({"arm2_l": [("X", 40)], "arm3_l": [("X", 70)]}), lean(-20), {"Head": [("X", -25)]}),
         "t6-sleep": merge(REST_ARMS, lean(-18), {"Head": [("X", -30)], "_lift": -0.03}),
         "t7-curled": CURLED,
+        "p0": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), lean(-15), fingers("l", 30), fingers("r", 30)),
+        "p1": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", 90)]}), lean(-15), fingers("l", 30), fingers("r", 30)),
+        "p2": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", -90)]}), lean(-15), fingers("l", 30), fingers("r", 30)),
+        "p3": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", 180)]}), lean(-15), fingers("l", 30), fingers("r", 30)),
         "w0-now": merge(REST_ARMS, mirror({"arm2_l": [("X", 50)], "arm3_l": [("X", 50)]}), lean(-15)),
         "w1-in": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", 25)], "arm3_l": [("X", 50), ("Z", 25)]}), lean(-15)),
         "w2-in": merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), lean(-15)),
@@ -143,10 +147,10 @@ ACTIONS = {
     ],
     # Working: leans in, both forearms forward, hands bob alternately like tinkering/typing
     "Working": [
-        (0,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
-        (8,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), {"arm3_l": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", 5)]}, fingers("l", 45), fingers("r", 20))),
-        (16, merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
-        (24, merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)]}), {"arm3_r": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", -5)]}, fingers("l", 20), fingers("r", 45))),
+        (0,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", 90)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
+        (8,  merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", 90)]}), {"arm3_l": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", 5)]}, fingers("l", 45), fingers("r", 20))),
+        (16, merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", 90)]}), lean(-15), {"Head": [("X", -20)]}, fingers("l", 20), fingers("r", 20))),
+        (24, merge(REST_ARMS, mirror({"arm2_l": [("X", 50), ("Z", -25)], "arm3_l": [("X", 50), ("Z", -25)], "Hand1_l": [("X", 90)]}), {"arm3_r": [("X", -10)]}, lean(-15), {"Head": [("X", -20), ("Z", -5)]}, fingers("l", 20), fingers("r", 45))),
     ],
     # Wave: right arm up and waving, head tilt
     "Wave": [
@@ -185,8 +189,12 @@ world = bpy.data.worlds.new("W"); sc.world = world; world.use_nodes = True
 world.node_tree.nodes["Background"].inputs[0].default_value = (0.18, 0.18, 0.2, 1)
 cam = bpy.data.objects.new("Cam", bpy.data.cameras.new("Cam")); sc.collection.objects.link(cam); sc.camera = cam
 VIEW = float(os.environ.get("VIEW", "-65"))
+CLOSE = os.environ.get("CLOSE") == "1"
 cam.location = (3.6 * math.cos(math.radians(VIEW)), 3.6 * math.sin(math.radians(VIEW)), 1.3)
-tgt = Vector((0, 0, 0.8)); cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
+tgt = Vector((0, 0, 0.8))
+if CLOSE:  # hands close-up: in front of the robot, a little above the hands, looking down at them
+    cam.location = (0.55, -1.0, 1.35); tgt = Vector((0, -0.25, 0.92))
+cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
 for loc, e in (((3, -4, 5), 600), ((-4, -2, 3), 250), ((0, 5, 4), 300)):
     l = bpy.data.lights.new("L", "AREA"); l.energy = e; l.size = 3
     lo = bpy.data.objects.new("L", l); lo.location = loc; sc.collection.objects.link(lo)
