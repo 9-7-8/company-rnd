@@ -20,3 +20,7 @@ unity-project/build.log
 unity-project/Assets/Resources/
 unity-project/Assets/Resources.meta
 unity-assets/**/_mask-debug.png
+# generated colour textures: rebuilt by tools/robot_palettes.py (only the factory colours are kept)
+unity-assets/Robot/Textures/Robot_BaseColor_*.png
+!unity-assets/Robot/Textures/Robot_BaseColor_factory.png
+unity-assets/Robot/Textures/Robot_MaskMap_*.png
