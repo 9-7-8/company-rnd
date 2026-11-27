@@ -75,10 +75,13 @@ namespace CompanyRnD
             }
         }
 
+        /// <summary>Hidden means fully gone on other moons: not drawn, not solid, no "Sit"/"Use" spots, no light, no sound.</summary>
         static void Show(GameObject go, bool on)
         {
             foreach (var r in go.GetComponentsInChildren<Renderer>(true)) r.enabled = on;
-            foreach (var c in go.GetComponentsInChildren<Collider>(true)) if (!c.isTrigger) c.enabled = on;
+            foreach (var c in go.GetComponentsInChildren<Collider>(true)) c.enabled = on;
+            foreach (var l in go.GetComponentsInChildren<Light>(true)) l.enabled = on;
+            foreach (var a in go.GetComponentsInChildren<AudioSource>(true)) a.mute = !on;
         }
 
         /// <summary>After any placement (it runs on every player's game): record or forget the piece's Company spot.</summary>
