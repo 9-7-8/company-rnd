@@ -140,18 +140,23 @@ namespace CompanyRnD
             {
                 var door = sor.shipDoorNode.position;
                 var outward = Vector3.ProjectOnPlane(door - sor.middleOfShipNode.position, Vector3.up).normalized;
-                foreach (float d in new[] { 3.5f, 4.5f, 2.8f, 6f })
+                foreach (float d in new[] { 5f, 6.5f, 8f, 4f })
                 {
                     var from = door + outward * d + Vector3.up * 3f;
-                    if (Physics.Raycast(from, Vector3.down, out var hit, 8f, ~0, QueryTriggerInteraction.Ignore)
-                        && hit.normal.y > 0.7f && Mathf.Abs(hit.point.y - door.y) < 2.5f)
+                    // first floor below that isn't part of the ship (its grate and ramp don't count)
+                    var hits = Physics.RaycastAll(from, Vector3.down, 10f, ~0, QueryTriggerInteraction.Ignore)
+                        .Where(h => sor.elevatorTransform == null || !h.transform.IsChildOf(sor.elevatorTransform))
+                        .OrderBy(h => h.distance).ToArray();
+                    if (hits.Length == 0) continue;
+                    var hit = hits[0];
+                    if (hit.normal.y > 0.7f && Mathf.Abs(hit.point.y - door.y) < 3f)
                     {
                         float faceDoor = Quaternion.LookRotation(-outward).eulerAngles.y; // robot looks at the door, bench in between
                         var side = Quaternion.Euler(0, faceDoor, 0) * Vector3.right;
                         // later robots alternate either side of the first: 0, +1, -1, +2, -2...
                         int slot = index == 0 ? 0 : ((index + 1) / 2) * (index % 2 == 1 ? 1 : -1);
                         var pos = hit.point + side * 0.75f * slot;
-                        Plugin.Log.LogInfo($"Station {index} placed outside the ship door at {pos}");
+                        Plugin.Log.LogInfo($"Station {index} placed outside the ship door at {pos}, on {hit.collider.name} ({d} m out)");
                         return (pos, faceDoor);
                     }
                 }
