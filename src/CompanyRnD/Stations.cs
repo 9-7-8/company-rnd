@@ -396,13 +396,27 @@ namespace CompanyRnD
             All[robot].State = null;
         }
 
+        /// <summary>A steady 0..1 number from a robot's name (the same on every player's game).</summary>
+        static float Quirk(string name, int salt)
+        {
+            unchecked
+            {
+                int h = 17 + salt;
+                foreach (var ch in name ?? "") h = h * 31 + ch;
+                return (h & 0x7fffffff) % 1000 / 1000f;
+            }
+        }
+
         static void UpdateAnim(Station st, Robot r)
         {
+            // each robot moves at its own slightly different pace (0.92x to 1.08x), so they drift apart
+            if (st.Anim != null) st.Anim.speed = 0.92f + 0.16f * Quirk(r.Name, 3);
             if (st.Anim == null || Time.time < st.OneShotUntil) return;
             var want = r.Current != null ? "Working" : "Sleep";
             if (st.State == want) return;
             st.State = want;
-            st.Anim.CrossFade(want, 0.3f);
+            // each robot starts its loop at its own point, so a row of robots isn't moving in step
+            st.Anim.CrossFade(want, 0.3f, 0, Quirk(r.Name, 7));
         }
 
         // ---------------- the scrap shown on the bench ----------------
