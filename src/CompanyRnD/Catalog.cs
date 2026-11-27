@@ -34,6 +34,30 @@ namespace CompanyRnD
                 Id = "plating", Name = "Plating", Effect = "Less damage taken.",
                 Items = new[] { "Metal sheet", "Stop sign", "Yield sign" }, Tags = new[] { "metal" }, BasePrice = 60,
                 DescribeLevel = l => $"{Math.Round(100 * (1 - Effects.PlatingMult(l)))}% less damage" },
+            new GearDef {
+                Id = "hushed", Name = "Hushed Steps", Effect = "Enemies hear you from less far away.",
+                Items = new[] { "Whoopie cushion", "Toilet paper" }, Tags = new[] { "soft" }, BasePrice = 50, MaxEffect = 5,
+                DescribeLevel = l => $"heard {Math.Round(100 * (1 - GearEffects.HushedMult(l)))}% less far" },
+            new GearDef {
+                Id = "lowprofile", Name = "Low Profile", Effect = "Enemies see you from less far away.",
+                Items = new[] { "Comedy", "Tragedy" }, Tags = new[] { "disguise" }, BasePrice = 70, MaxEffect = 5,
+                DescribeLevel = l => $"seen {Math.Round(100 * (1 - GearEffects.LowProfileMult(l)))}% less far" },
+            new GearDef {
+                Id = "headlamp", Name = "Headlamp", Effect = "A hands-free light that's always on.",
+                Items = new[] { "Fancy lamp" }, Tags = new[] { "light" }, BasePrice = 35, MaxEffect = 4,
+                DescribeLevel = l => $"{14 + 5 * l} m beam" },
+            new GearDef {
+                Id = "wayfinder", Name = "Wayfinder", Effect = "A compass bar at the top of the screen pointing to the exits.",
+                Items = new[] { "Steering wheel" }, Tags = new[] { "navigation" }, BasePrice = 45, MaxEffect = 3,
+                DescribeLevel = l => l <= 1 ? "main entrance" : l == 2 ? "main entrance and fire exits" : "all exits, with distances" },
+            new GearDef {
+                Id = "fogvision", Name = "Fog Vision", Effect = "See further in fog.",
+                Items = new[] { "Magnifying glass" }, Tags = new[] { "optics" }, BasePrice = 40, MaxEffect = 4,
+                DescribeLevel = l => $"fog {GearEffects.FogMult(l):0.#}x thinner" },
+            new GearDef {
+                Id = "floatvest", Name = "Float Vest", Effect = "Sink more slowly and hold your breath longer.",
+                Items = new[] { "Rubber Ducky", "Plastic fish" }, Tags = new[] { "floaty" }, BasePrice = 35, MaxEffect = 4,
+                DescribeLevel = l => $"sink and lose air {Math.Round(100 * (1 - GearEffects.FloatMult(l)))}% slower" },
         };
 
         public static GearDef Get(string id) => Gear.FirstOrDefault(g => g.Id == id);
@@ -44,6 +68,12 @@ namespace CompanyRnD
         {
             ["air"] = new[] { "dryer", "fan", "blower", "thruster", "jetpack", "balloon" },
             ["metal"] = new[] { "metal", "steel", "iron", "sheet", "sign", "bolt", "axle", "pipe", "wrench", "girder" },
+            ["soft"] = new[] { "cushion", "pillow", "plush", "paper", "towel", "sock", "blanket" },
+            ["disguise"] = new[] { "mask", "costume", "wig", "comedy", "tragedy", "disguise" },
+            ["light"] = new[] { "lamp", "lantern", "bulb", "flashlight", "candle", "torch" },
+            ["navigation"] = new[] { "compass", "map", "wheel", "globe", "sextant" },
+            ["optics"] = new[] { "magnif", "lens", "binocular", "telescope", "spyglass", "glasses" },
+            ["floaty"] = new[] { "duck", "float", "buoy", "raft", "inflat", "pool" },
         };
 
         public static string Norm(string s) => new string((s ?? "").ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
