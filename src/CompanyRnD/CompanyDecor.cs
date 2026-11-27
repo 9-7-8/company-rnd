@@ -90,6 +90,8 @@ namespace CompanyRnD
                 stretched = want;
                 shipBox.size = want ? shipBoxSize + new Vector3(160f, 60f, 160f) : shipBoxSize;
             }
+            WatchBuildMode();
+            RecordPending();
             Hold();
         }
 
@@ -105,6 +107,7 @@ namespace CompanyRnD
                 var p = Find(d.Id);
                 if (p == null) continue;
                 if (Build != null && Build.InBuildMode && Build.placingObject == p) continue; // being moved right now
+                if (pending.ContainsKey(d.Id)) continue;                                         // just placed: settling
                 if (p.parentObject != null) p.parentObject.enabled = !here; // stop it following the ship meanwhile
                 var parts = Parts(p);
                 for (int i = 0; i < parts.Count; i++)
@@ -117,6 +120,16 @@ namespace CompanyRnD
                     Show(parts[i].gameObject, here);
                 }
             }
+        }
+
+        static PlaceableShipObject lastMoving;
+        /// <summary>When build mode picks up a piece that's standing at the Company, hand it back to the game
+        /// (following the ship, everything visible) so the move works the normal way.</summary>
+        static void WatchBuildMode()
+        {
+            var moving = Build != null && Build.InBuildMode ? Build.placingObject : null;
+            if (moving != null && moving != lastMoving && Store.S.CompanyDecor.Any(d => d.Id == moving.unlockableID)) Release(moving);
+            lastMoving = moving;
         }
 
         static readonly Dictionary<int, PlaceableShipObject> byId = new Dictionary<int, PlaceableShipObject>();
@@ -179,30 +192,44 @@ namespace CompanyRnD
         }
 
         // ---------------- placing and storing (these run on every player's game) ----------------
+        /// <summary>The game only moves furniture to its new spot on the following frame(s), and only while its
+        /// "follow the ship" part is on. So: switch that on, wait a few frames, then record where everything ended up.
+        /// (Recording at once saved the old spot and snapped the piece back, which looked like a cancelled move.)</summary>
         public static void OnPlaced(PlaceableShipObject p, Vector3 placedAt)
         {
             if (p == null) return;
-            var decor = Store.S.CompanyDecor;
-            decor.RemoveAll(d => d.Id == p.unlockableID);
-            // where the player put it, not where the furniture's root object happens to sit (the sofa's stays mid-ship)
-            if (Research.AtCompany && OutsideShip(placedAt))
+            Store.S.CompanyDecor.RemoveAll(d => d.Id == p.unlockableID);
+            if (p.parentObject != null) { p.parentObject.enabled = true; p.parentObject.MoveToOffset(); }
+            Release(p);
+            pending[p.unlockableID] = (p, placedAt, Time.frameCount + 3);
+        }
+
+        static readonly Dictionary<int, (PlaceableShipObject p, Vector3 at, int frame)> pending = new Dictionary<int, (PlaceableShipObject, Vector3, int)>();
+
+        static void RecordPending()
+        {
+            if (pending.Count == 0) return;
+            foreach (var kv in pending.ToList())
             {
-                var spot = new DecorSpot { Id = p.unlockableID };
-                foreach (var t in Parts(p))
+                if (Time.frameCount < kv.Value.frame) continue;
+                pending.Remove(kv.Key);
+                var p = kv.Value.p; var placedAt = kv.Value.at;
+                if (p == null) continue;
+                if (Research.AtCompany && OutsideShip(placedAt))
                 {
-                    var e = t.eulerAngles;
-                    spot.Paths.Add(PathOf(t));
-                    spot.Poses.Add(new[] { t.position.x, t.position.y, t.position.z, e.x, e.y, e.z });
+                    var spot = new DecorSpot { Id = p.unlockableID };
+                    foreach (var t in Parts(p))
+                    {
+                        var e = t.eulerAngles;
+                        spot.Paths.Add(PathOf(t));
+                        spot.Poses.Add(new[] { t.position.x, t.position.y, t.position.z, e.x, e.y, e.z });
+                    }
+                    Store.S.CompanyDecor.Add(spot);
+                    Plugin.Log.LogInfo($"Decoration {p.unlockableID} ({p.name}) placed at the Company at {placedAt}, parts: {string.Join(" | ", spot.Paths)}");
                 }
-                decor.Add(spot);
-                Plugin.Log.LogInfo($"Decoration {p.unlockableID} ({p.name}) placed at the Company at {placedAt}, parts: {string.Join(" | ", spot.Paths)}");
+                else Plugin.Log.LogInfo($"Decoration {p.unlockableID} ({p.name}) placed inside the ship at {placedAt}");
+                if (Net.IsHost) { Store.Save(); Net.BroadcastState(); }
             }
-            else
-            {
-                Plugin.Log.LogInfo($"Decoration {p.unlockableID} ({p.name}) placed inside the ship at {placedAt}");
-                Release(p);
-            }
-            if (Net.IsHost) { Store.Save(); Net.BroadcastState(); }
         }
 
         public static void OnStored(int unlockableId)
