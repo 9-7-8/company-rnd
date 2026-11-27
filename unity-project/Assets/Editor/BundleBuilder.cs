@@ -14,6 +14,9 @@ public static class BundleBuilder
     const string Gen = Root + "/Generated";
     const string BundleName = "companyrnd";
     static readonly string[] Loops = { "Idle", "Working", "Sleep" };
+    const float RobotScale = 1.25f;                                   // 1.6 m model -> about 2 m
+    static readonly Vector3 BenchSize = new Vector3(0.55f, 1.0f, 1.1f); // width, height, depth (front to back)
+    const float BenchOffset = 0.9f;                                   // bench centre in front of the robot
     static readonly List<string> report = new List<string>();
 
     [Serializable] class Palette { public string name, file, maskmap; }
@@ -123,6 +126,7 @@ public static class BundleBuilder
         float yaw = Vector3.SignedAngle(front, Vector3.forward, Vector3.up);
         yaw = Mathf.Round(yaw / 90f) * 90f;
         model.transform.localRotation = Quaternion.Euler(0, yaw, 0);
+        model.transform.localScale = Vector3.one * RobotScale; // about 2 m tall
         idle.SampleAnimation(model, 0);
         report.Add($"robot front before turn: {front}, turned by {yaw} deg");
         var robotBounds = Bounds(model);
@@ -131,11 +135,22 @@ public static class BundleBuilder
         // ---- bench prefab: narrow side along X, collider ----
         var benchModel = AssetDatabase.LoadAssetAtPath<GameObject>(benchPath);
         var benchRoot = new GameObject("CompanyRnD_Bench");
+        // the imported model carries its own axis-conversion rotation, so stretch a plain holder instead
+        var holder = new GameObject("Model");
+        holder.transform.SetParent(benchRoot.transform, false);
         var bm = (GameObject)PrefabUtility.InstantiatePrefab(benchModel);
-        bm.transform.SetParent(benchRoot.transform, false);
+        bm.transform.SetParent(holder.transform, false);
         foreach (var r in bm.GetComponentsInChildren<Renderer>()) r.sharedMaterial = benchMat;
-        var bb = Bounds(bm);
-        if (bb.size.x > bb.size.z) { bm.transform.localRotation = Quaternion.Euler(0, 90, 0); bb = Bounds(bm); }
+        var bb = BoundsFresh(holder);
+        bool turned = bb.size.x > bb.size.z;
+        if (turned) { holder.transform.localRotation = Quaternion.Euler(0, 90, 0); }
+        // long, narrow table: big enough for a large axle lying front to back.
+        // holder's local axes are world axes, or X/Z swapped if turned
+        var s = turned
+            ? new Vector3(BenchSize.z / bb.size.x, BenchSize.y / bb.size.y, BenchSize.x / bb.size.z)
+            : new Vector3(BenchSize.x / bb.size.x, BenchSize.y / bb.size.y, BenchSize.z / bb.size.z);
+        holder.transform.localScale = s;
+        bb = BoundsFresh(holder);
         var col = benchRoot.AddComponent<BoxCollider>();
         col.center = bb.center; col.size = bb.size;
         var top = new GameObject("ScrapSpot").transform; // where the researched scrap rests
@@ -147,7 +162,7 @@ public static class BundleBuilder
         var station = new GameObject("CompanyRnD_Station");
         var rs = UnityEngine.Object.Instantiate(robotRoot, station.transform); rs.name = "Robot";
         var bs = UnityEngine.Object.Instantiate(benchRoot, station.transform); bs.name = "Bench";
-        bs.transform.localPosition = new Vector3(0, 0, 0.62f);
+        bs.transform.localPosition = new Vector3(0, 0, BenchOffset);
 
         foreach (var (go, name) in new[] { (robotRoot, "CompanyRnD_Robot"), (benchRoot, "CompanyRnD_Bench"), (station, "CompanyRnD_Station") })
         {
@@ -165,6 +180,20 @@ public static class BundleBuilder
         report.Add("bundle assets: " + string.Join(", ", AssetDatabase.GetAssetPathsFromAssetBundle(BundleName).Select(Path.GetFileName)));
         File.WriteAllLines(Path.Combine(outDir, "build-report.txt"), report);
         Debug.Log("BUNDLE OK\n" + string.Join("\n", report));
+    }
+
+    /// <summary>Bounds from mesh vertices through the current transforms (renderer bounds can be stale in batch mode).</summary>
+    static Bounds BoundsFresh(GameObject go)
+    {
+        Bounds? b = null;
+        var origin = go.transform.parent != null ? go.transform.parent.position : Vector3.zero;
+        foreach (var mf in go.GetComponentsInChildren<MeshFilter>())
+            foreach (var v in mf.sharedMesh.vertices)
+            {
+                var w = mf.transform.TransformPoint(v) - origin;
+                if (b == null) b = new Bounds(w, Vector3.zero); else { var x = b.Value; x.Encapsulate(w); b = x; }
+            }
+        return b ?? new Bounds();
     }
 
     static Bounds Bounds(GameObject go)
