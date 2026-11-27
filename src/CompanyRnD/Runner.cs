@@ -36,6 +36,7 @@ namespace CompanyRnD
             if (want != atBase)
             {
                 atBase = want;
+                Plugin.Log.LogInfo($"At the Company: {want} (ship landed: {sor?.shipHasLanded}, t={Time.time:0.0})");
                 if (!want) { CloseMenu(); Mover.Cancel(); Stations.Clear(); }
             }
             prompt = null; tips = null;
@@ -61,11 +62,11 @@ namespace CompanyRnD
             return Pressed(Key.B);
         }
 
-        static float deskCheckAt; static bool deskSeen;
+        /// <summary>Has the Company moon's map finished loading? Checks the scene itself (instant), not objects in it.</summary>
         static bool CompanyLoaded()
         {
-            if (Time.time >= deskCheckAt) { deskCheckAt = Time.time + 0.5f; deskSeen = Object.FindObjectOfType<DepositItemsDesk>() != null; }
-            return deskSeen;
+            var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByName(Research.CompanyScene);
+            return scene.IsValid() && scene.isLoaded;
         }
 
         /// <summary>Works out the crosshair prompt ("Verb : [KEY]") and the control tips, and handles the keys.</summary>
