@@ -100,12 +100,16 @@ namespace CompanyRnD
         }
 
         static bool shadersFixed;
-        /// <summary>The shader packed in our bundle can come out invisible; swap in the game's own copy by name.</summary>
-        static void FixShaders()
+        /// <summary>The shader packed in our bundle can come out pink or invisible; swap in the game's own copy by
+        /// name. Runs as soon as the game starts (and before any colour is painted), not only when stations appear,
+        /// so broken robots spawned in orbit look right too. Only counts as done once the game's shader is found.</summary>
+        public static void FixShaders()
         {
             if (shadersFixed || bundle == null) return;
+            var mats = bundle.LoadAllAssets<Material>();
+            if (mats.Length == 0 || Shader.Find(mats[0].shader.name) == null) return; // game shader not loaded yet: try later
             shadersFixed = true;
-            foreach (var m in bundle.LoadAllAssets<Material>())
+            foreach (var m in mats)
             {
                 var before = m.shader;
                 var game = Shader.Find(before.name);

@@ -55,6 +55,7 @@ namespace CompanyRnD
         public static Material Get(string name)
         {
             if (factory == null) return null;
+            Stations.FixShaders(); // painted copies inherit the factory material's shader
             if (string.IsNullOrEmpty(name)) name = "factory";
             if (cache.TryGetValue(name, out var m)) return m;
             var p = list.FirstOrDefault(x => x.name == name);

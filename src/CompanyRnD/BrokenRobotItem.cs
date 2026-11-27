@@ -113,6 +113,6 @@ namespace CompanyRnD
     [HarmonyPatch(typeof(StartOfRound), "Start")]
     internal static class BorrowPatch
     {
-        static void Postfix() => BrokenRobotItem.BorrowFromVanilla();
+        static void Postfix() { Stations.FixShaders(); BrokenRobotItem.BorrowFromVanilla(); }
     }
 }
