@@ -76,21 +76,30 @@ namespace CompanyRnD
                     break;
 
                 case "items":
+                {
+                    // scrap first, then what it researches into and what that does
                     bool spoil = Plugin.Config2.Spoilers.Value;
                     sb.AppendLine("COMPANY R&D: SCRAP -> RESEARCH\n");
-                    int hidden = 0;
-                    foreach (var g in Catalog.Gear)
+                    var allScrap = Catalog.Gear.SelectMany(g => g.Items).Concat(S.SeenItems)
+                        .GroupBy(Catalog.Norm).Select(grp => grp.First()).OrderBy(x => x).ToList();
+                    int hidden = 0, shown = 0;
+                    foreach (var item in allScrap)
                     {
-                        var known = g.Items.Where(i => spoil || S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(i))).ToList();
-                        // modded or tagged items you've already researched count as known too
-                        known.AddRange(S.SeenItems.Where(x => !g.Items.Any(i => Catalog.Norm(i) == Catalog.Norm(x)) && Catalog.Feeds(g, x)));
-                        hidden += g.Items.Length - known.Count(k => g.Items.Any(i => Catalog.Norm(i) == Catalog.Norm(k)));
-                        if (known.Count == 0 && !spoil) continue;
-                        sb.AppendLine($"* {g.Name}: " + string.Join(", ", known.Distinct()));
-                        if (spoil && g.Tags.Length > 0) sb.AppendLine($"  or any scrap tagged [{string.Join(", ", g.Tags)}]");
+                        var feeds = Catalog.GearFedBy(item).ToList();
+                        if (feeds.Count == 0) continue;
+                        bool known = spoil || S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(item));
+                        if (!known) { hidden++; continue; }
+                        shown++;
+                        sb.AppendLine($"* {item}");
+                        foreach (var g in feeds) sb.AppendLine($"  -> {g.Name}: {g.Effect}");
                     }
+                    if (spoil)
+                        foreach (var g in Catalog.Gear.Where(g => g.Tags.Length > 0))
+                            sb.AppendLine($"* any [{string.Join(", ", g.Tags)}] scrap\n  -> {g.Name}: {g.Effect}");
+                    if (shown == 0 && !spoil) sb.AppendLine("Nothing discovered yet.");
                     if (!spoil) sb.AppendLine(hidden > 0 ? $"\n{hidden} more to discover. Hold scrap at a bench to find out." : "\nYou've found them all.");
                     break;
+                }
 
                 default:
                     sb.AppendLine("COMPANY R&D\n");
