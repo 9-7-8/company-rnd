@@ -9,7 +9,7 @@ namespace CompanyRnD
     /// positioned from the shared save data (so no network prefabs are needed).</summary>
     internal static class Stations
     {
-        const float Spacing = 1.15f; // side by side: 0.55 m bench, ~1 m wide robot
+        const float Spacing = 1.15f; // side by side: 0.66 m bench, ~1 m wide robot
         static AssetBundle bundle;
         static GameObject stationPrefab;
         static readonly Dictionary<string, Material> palettes = new Dictionary<string, Material>();
@@ -27,6 +27,8 @@ namespace CompanyRnD
             public string State;      // current looping animation
             public float OneShotUntil; // a one-shot animation (Wave, Celebrate) is playing until then
             public float NextTry;     // when to retry finding a default spot
+            public Transform Head;     // head bone, turned toward a nearby player after the animation
+            public Quaternion Look = Quaternion.identity; // current extra head turn (smoothed)
         }
         public static readonly List<Station> All = new List<Station>();
 
@@ -124,6 +126,7 @@ namespace CompanyRnD
                 st.Anim = st.Root.GetComponentInChildren<Animator>();
                 st.BenchCol = st.Root.transform.Find("Bench")?.GetComponent<Collider>();
                 st.ScrapSpot = st.Root.transform.Find("Bench/ScrapSpot");
+                st.Head = st.Root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Head");
             }
             else st.Root = Placeholder(out st.BenchCol, out st.ScrapSpot);
             st.Root.name = $"CompanyRnD.Station{index}";
@@ -146,7 +149,7 @@ namespace CompanyRnD
             fallbackMat = fallbackMat ?? desk?.GetComponentInChildren<MeshRenderer>()?.sharedMaterial;
             var table = GameObject.CreatePrimitive(PrimitiveType.Cube);
             table.name = "Bench"; table.transform.SetParent(root.transform, false);
-            table.transform.localScale = new Vector3(0.55f, 1.0f, 1.1f); table.transform.localPosition = new Vector3(0, 0.5f, 0.9f);
+            table.transform.localScale = new Vector3(0.66f, 1.0f, 1.1f); table.transform.localPosition = new Vector3(0, 0.5f, 0.9f);
             col = table.GetComponent<Collider>();
             var robot = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             robot.transform.SetParent(root.transform, false);
@@ -228,8 +231,21 @@ namespace CompanyRnD
             {
                 var g = Ground(door + outward * d, door.y + 1.5f, 6f);
                 if (g == null) continue;
-                var pos = Row(g.Value.point, faceDoor, index, g.Value.point.y);
-                Plugin.Log.LogInfo($"Station {index} placed on {g.Value.collider.name} in front of the ship door at {pos} ({d} m out)");
+                var spot = g.Value.point;
+                string against = "nothing";
+                // the back wall (the user, 2026-11-27): carry on away from the ship until a wall, stand with our back to it
+                var wall = Physics.RaycastAll(spot + Vector3.up * 1.2f, outward, 40f, ~0, QueryTriggerInteraction.Ignore)
+                    .Where(h => Mathf.Abs(h.normal.y) < 0.4f && !h.collider.isTrigger
+                                && (sor.elevatorTransform == null || !h.transform.IsChildOf(sor.elevatorTransform))
+                                && LayerMask.LayerToName(h.collider.gameObject.layer) != "LineOfSight")
+                    .OrderBy(h => h.distance).FirstOrDefault();
+                if (wall.collider != null && wall.distance > 1f)
+                {
+                    var back = Ground(wall.point - outward * 0.55f, spot.y + 1.5f, 3f);
+                    if (back != null && Mathf.Abs(back.Value.point.y - spot.y) < 1f) { spot = back.Value.point; against = wall.collider.name; }
+                }
+                var pos = Row(spot, faceDoor, index, spot.y);
+                Plugin.Log.LogInfo($"Station {index} placed in front of the ship at {pos} (back against: {against})");
                 return (pos, faceDoor);
             }
             Plugin.Log.LogWarning("No ground in front of the ship door either.");
@@ -252,6 +268,42 @@ namespace CompanyRnD
             if (!palettes.TryGetValue(palette ?? "factory", out var m) && !palettes.TryGetValue("factory", out m)) return;
             foreach (var r in st.Root.transform.Find("Robot")?.GetComponentsInChildren<SkinnedMeshRenderer>() ?? new SkinnedMeshRenderer[0])
                 r.sharedMaterial = m;
+        }
+
+        // ---------------- head follows the nearest player in front ----------------
+        const float LookRange = 6f, LookYaw = 70f, LookPitch = 45f;
+
+        /// <summary>Run after the Animator (LateUpdate): turn each robot's head toward the closest living player
+        /// within range and inside a cone in front of it; ease back to the animation otherwise.</summary>
+        public static void LateTick()
+        {
+            var players = StartOfRound.Instance?.allPlayerScripts;
+            foreach (var st in All)
+            {
+                if (st.Head == null || st.Root == null || !st.Root.activeInHierarchy) continue;
+                var root = st.Root.transform;
+                Quaternion want = Quaternion.identity;
+                float best = LookRange;
+                if (players != null)
+                    foreach (var pl in players)
+                    {
+                        if (pl == null || !pl.isPlayerControlled || pl.isPlayerDead) continue;
+                        var eye = pl.gameplayCamera != null ? pl.gameplayCamera.transform.position : pl.transform.position + Vector3.up * 1.6f;
+                        var to = eye - st.Head.position;
+                        float d = to.magnitude;
+                        if (d > best || d < 0.2f) continue;
+                        var local = root.InverseTransformDirection(to.normalized); // robot faces +Z
+                        float yaw = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
+                        float pitch = Mathf.Asin(Mathf.Clamp(local.y, -1f, 1f)) * Mathf.Rad2Deg;
+                        if (Mathf.Abs(yaw) > LookYaw) continue; // outside the cone in front
+                        best = d;
+                        pitch = Mathf.Clamp(pitch, -LookPitch, LookPitch);
+                        var dir = root.rotation * (Quaternion.Euler(-pitch, yaw, 0) * Vector3.forward);
+                        want = Quaternion.FromToRotation(root.forward, dir);
+                    }
+                st.Look = Quaternion.Slerp(st.Look, want, 1f - Mathf.Exp(-6f * Time.deltaTime));
+                st.Head.rotation = st.Look * st.Head.rotation;
+            }
         }
 
         // ---------------- animation ----------------

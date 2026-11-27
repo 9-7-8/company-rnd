@@ -15,8 +15,9 @@ public static class BundleBuilder
     const string BundleName = "companyrnd";
     static readonly string[] Loops = { "Idle", "Working", "Sleep" };
     const float RobotScale = 1.25f;                                   // 1.6 m model -> about 2 m
-    static readonly Vector3 BenchSize = new Vector3(0.55f, 1.0f, 1.1f); // width, height, depth (front to back)
+    static readonly Vector3 BenchSize = new Vector3(0.66f, 1.0f, 1.1f); // width, height, depth (front to back)
     const float BenchOffset = 0.9f;
+    const float EyeGlow = 6f;                                         // eye emission strength
     const float BenchTurn = 90f;                                      // degrees; open side towards the robot                                   // bench centre in front of the robot
     static readonly List<string> report = new List<string>();
 
@@ -70,7 +71,7 @@ public static class BundleBuilder
         // ---- materials ----
         var lit = Shader.Find("HDRP/Lit");
         if (lit == null) throw new Exception("HDRP/Lit shader not found");
-        Material MakeMat(string name, string baseTex, string normalTex, string maskTex)
+        Material MakeMat(string name, string baseTex, string normalTex, string maskTex, string emissionTex = null)
         {
             var m = new Material(lit) { name = name };
             m.SetTexture("_BaseColorMap", AssetDatabase.LoadAssetAtPath<Texture2D>(baseTex));
@@ -78,6 +79,17 @@ public static class BundleBuilder
             m.SetTexture("_MaskMap", AssetDatabase.LoadAssetAtPath<Texture2D>(maskTex));
             m.SetFloat("_Metallic", 1f);
             m.EnableKeyword("_NORMALMAP"); m.EnableKeyword("_NORMALMAP_TANGENT_SPACE"); m.EnableKeyword("_MASKMAP");
+            if (emissionTex != null && File.Exists(emissionTex))
+            {
+                // glowing white eye dots (white where the mask is, black elsewhere)
+                m.SetTexture("_EmissiveColorMap", AssetDatabase.LoadAssetAtPath<Texture2D>(emissionTex));
+                m.SetColor("_EmissiveColor", Color.white * EyeGlow);
+                m.SetColor("_EmissiveColorLDR", Color.white);
+                m.SetFloat("_EmissiveIntensity", EyeGlow);
+                m.SetFloat("_UseEmissiveIntensity", 1f);
+                m.EnableKeyword("_EMISSIVE_COLOR_MAP");
+                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            }
             try { UnityEditor.Rendering.HighDefinition.HDShaderUtils.ResetMaterialKeywords(m); } catch (Exception e) { report.Add("keyword reset skipped: " + e.Message); }
             var p = $"{Gen}/{name}.mat";
             AssetDatabase.CreateAsset(m, p);
@@ -89,7 +101,7 @@ public static class BundleBuilder
         Material factory = null;
         foreach (var p in pals)
         {
-            var m = MakeMat("Robot_" + p.name, tex + p.file, tex + "Robot_Normal.png", tex + p.maskmap);
+            var m = MakeMat("Robot_" + p.name, tex + p.file, tex + "Robot_Normal.png", tex + p.maskmap, tex + "Robot_Emission.png");
             if (p.name == "factory") factory = m;
         }
         report.Add($"robot materials: {pals.Length}");

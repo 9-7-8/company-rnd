@@ -47,6 +47,7 @@ namespace CompanyRnD
     internal class SaveState
     {
         public int Version = 1;
+        public int PlaceVersion = 0; // bumped when the default placement changes, so old spots are redone
         public List<Robot> Robots = new List<Robot>();
         public Dictionary<string, GearProgress> Gear = new Dictionary<string, GearProgress>();
         public Dictionary<string, List<ActiveEffect>> Players = new Dictionary<string, List<ActiveEffect>>();
@@ -70,9 +71,25 @@ namespace CompanyRnD
         /// <summary>Current state. The host owns it; clients hold a copy sent by the host.</summary>
         public static SaveState S = NewState();
 
+        public const int CurrentPlaceVersion = 2;
+
+        /// <summary>Deletes R&D files whose game save no longer exists (after "delete file" in the menu).</summary>
+        public static void CleanUpOrphans()
+        {
+            try
+            {
+                var dir = Path.Combine(Application.persistentDataPath, "CompanyRnD");
+                if (!Directory.Exists(dir)) return;
+                foreach (var f in Directory.GetFiles(dir, "*.json"))
+                    if (!File.Exists(Path.Combine(Application.persistentDataPath, Path.GetFileNameWithoutExtension(f))))
+                    { File.Delete(f); Plugin.Log.LogInfo($"Removed R&D data for deleted save {Path.GetFileName(f)}"); }
+            }
+            catch (Exception e) { Plugin.Log.LogWarning($"Couldn't tidy R&D files: {e.Message}"); }
+        }
+
         public static SaveState NewState()
         {
-            var s = new SaveState();
+            var s = new SaveState { PlaceVersion = CurrentPlaceVersion };
             s.Robots.Add(new Robot { Name = Names.Random() });
             return s;
         }
@@ -88,7 +105,15 @@ namespace CompanyRnD
             try
             {
                 var p = FilePath();
+                // a new game (or a deleted save) in this slot starts fresh, with a new robot name
+                var game = Path.Combine(Application.persistentDataPath, GameNetworkManager.Instance?.currentSaveFileName ?? "LCSaveFile1");
+                if (File.Exists(p) && !File.Exists(game)) { File.Delete(p); Plugin.Log.LogInfo("New game in this slot: R&D data reset."); }
                 S = File.Exists(p) ? JsonConvert.DeserializeObject<SaveState>(File.ReadAllText(p)) : NewState();
+                if (S.PlaceVersion < CurrentPlaceVersion)
+                {
+                    foreach (var r in S.Robots) r.Placed = false;
+                    S.PlaceVersion = CurrentPlaceVersion;
+                }
                 if (S.Robots.Count == 0) S.Robots.Add(new Robot { Name = Names.Random() });
                 Plugin.Log.LogInfo($"Loaded R&D save from {p}");
             }

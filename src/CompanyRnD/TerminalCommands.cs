@@ -1,0 +1,105 @@
+using System.Linq;
+using System.Text;
+using HarmonyLib;
+using UnityEngine;
+
+namespace CompanyRnD
+{
+    /// <summary>Read-only Company R&D pages on the ship terminal, listed under HELP:
+    /// RND (the list), RND STATUS, RND UNLOCKED, RND ITEMS. Starting research still happens at the bench.</summary>
+    [HarmonyPatch(typeof(Terminal))]
+    internal static class TerminalCommands
+    {
+        [HarmonyPostfix, HarmonyPatch("Start")]
+        static void AddToHelp(Terminal __instance)
+        {
+            var help = __instance.terminalNodes?.allKeywords?.FirstOrDefault(k => k != null && k.word == "help")?.specialKeywordResult;
+            if (help == null || help.displayText.Contains(">RND")) return;
+            const string line = ">RND\nCompany R&D: robots, research and what scrap is for.\n\n";
+            int at = help.displayText.IndexOf("[numberOfItemsOnRoute]");
+            help.displayText = at >= 0 ? help.displayText.Insert(at, line) : help.displayText.TrimEnd('\n') + "\n\n" + line;
+        }
+
+        [HarmonyPrefix, HarmonyPatch("ParsePlayerSentence")]
+        static bool Parse(Terminal __instance, ref TerminalNode __result)
+        {
+            var all = __instance.screenText?.text;
+            if (all == null || __instance.textAdded <= 0 || all.Length < __instance.textAdded) return true;
+            var typed = all.Substring(all.Length - __instance.textAdded).Trim().ToLowerInvariant();
+            if (typed != "rnd" && !typed.StartsWith("rnd ")) return true;
+            __result = Node(Page(typed.Substring(3).Trim()));
+            return false;
+        }
+
+        static TerminalNode Node(string text)
+        {
+            var n = ScriptableObject.CreateInstance<TerminalNode>();
+            n.displayText = text + "\n\n";
+            n.clearPreviousText = true;
+            n.maxCharactersToType = 35;
+            return n;
+        }
+
+        static string Page(string sub)
+        {
+            var S = Store.S;
+            var sb = new StringBuilder();
+            switch (sub)
+            {
+                case "status":
+                    sb.AppendLine("COMPANY R&D: ROBOTS\n");
+                    foreach (var r in S.Robots)
+                    {
+                        if (r.Current == null) { sb.AppendLine($"* {r.Name}: idle"); continue; }
+                        var g = Catalog.Get(r.Current.GearId);
+                        int left = Mathf.Max(0, r.Current.FinishQuota - Research.QuotaIndex);
+                        sb.AppendLine($"* {r.Name}: {g?.Name} ({Research.TrackName(r.Current.Track)})");
+                        sb.AppendLine($"  using {r.Current.InputItem}, done " + (left == 0 ? "this quota's deadline day" : $"in {left + 1} deadline days"));
+                    }
+                    sb.AppendLine("\nResearch is started at a bench on the Company moon.");
+                    break;
+
+                case "unlocked":
+                    sb.AppendLine("COMPANY R&D: UNLOCKED\n");
+                    bool any = false;
+                    foreach (var g in Catalog.Gear)
+                    {
+                        var p = S.Progress(g.Id);
+                        if (!p.Unlocked) continue;
+                        any = true;
+                        sb.AppendLine($"* {g.Name}  ${Research.Price(g, p)}");
+                        sb.AppendLine($"  {g.DescribeLevel(p.EffectLevel)}, lasts {Research.DurationName(p.DurationLevel)}");
+                        sb.AppendLine($"  effect level {p.EffectLevel} ({p.EffectCopies}/{Research.CopiesNeeded(p.EffectLevel)} to next)");
+                    }
+                    if (!any) sb.AppendLine("Nothing yet. Bring scrap to a research bench.");
+                    else sb.AppendLine("\nBuy gear at any bench on the Company moon.");
+                    break;
+
+                case "items":
+                    bool spoil = Plugin.Config2.Spoilers.Value;
+                    sb.AppendLine("COMPANY R&D: SCRAP -> RESEARCH\n");
+                    int hidden = 0;
+                    foreach (var g in Catalog.Gear)
+                    {
+                        var known = g.Items.Where(i => spoil || S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(i))).ToList();
+                        // modded or tagged items you've already researched count as known too
+                        known.AddRange(S.SeenItems.Where(x => !g.Items.Any(i => Catalog.Norm(i) == Catalog.Norm(x)) && Catalog.Feeds(g, x)));
+                        hidden += g.Items.Length - known.Count(k => g.Items.Any(i => Catalog.Norm(i) == Catalog.Norm(k)));
+                        if (known.Count == 0 && !spoil) continue;
+                        sb.AppendLine($"* {g.Name}: " + string.Join(", ", known.Distinct()));
+                        if (spoil && g.Tags.Length > 0) sb.AppendLine($"  or any scrap tagged [{string.Join(", ", g.Tags)}]");
+                    }
+                    if (!spoil) sb.AppendLine(hidden > 0 ? $"\n{hidden} more to discover. Hold scrap at a bench to find out." : "\nYou've found them all.");
+                    break;
+
+                default:
+                    sb.AppendLine("COMPANY R&D\n");
+                    sb.AppendLine(">RND STATUS\nYour research robots and what they're working on.\n");
+                    sb.AppendLine(">RND UNLOCKED\nGear you've researched, with level and duration.\n");
+                    sb.AppendLine(">RND ITEMS\nWhich scrap researches into what.");
+                    break;
+            }
+            return sb.ToString().TrimEnd();
+        }
+    }
+}

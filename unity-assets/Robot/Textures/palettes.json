@@ -174,5 +174,13 @@
     "metal": "#dfe4ea",
     "file": "Robot_BaseColor_chrome.png",
     "maskmap": "Robot_MaskMap_chrome.png"
+  },
+  {
+    "name": "rainbow",
+    "body": "#121214",
+    "accent": "RAINBOW",
+    "metal": "#26262a",
+    "file": "Robot_BaseColor_rainbow.png",
+    "maskmap": "Robot_MaskMap_rainbow.png"
   }
 ]

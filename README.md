@@ -20,6 +20,30 @@ A Lethal Company mod that turns the Company moon into a research base. Bring scr
 
 The full design (specimens, weapons, recall beacons, more robots, and more) is in [TECH-TREE.md](TECH-TREE.md). How the interface should look is in [STYLEBOOK.md](STYLEBOOK.md).
 
+## Terminal
+Type **`RND`** on the ship terminal (it's listed under `HELP`). The terminal pages are read-only; research starts at a bench on the Company moon.
+| Command | Shows |
+|---|---|
+| `RND` | The list of Company R&D pages |
+| `RND STATUS` | Your robots and what each is researching |
+| `RND UNLOCKED` | Gear you've researched, with its level, duration and price |
+| `RND ITEMS` | Which scrap researches into what: only scrap you've found, unless `Spoilers = true` in the config |
+
+## Debug commands (for testing)
+Turn them on in the config: `[Debug] Commands = true`. Only the host can use them. Press **T** to open chat and type:
+| Command | Does |
+|---|---|
+| `crd test` | Puts test scrap (Hairdryer, Stop sign, Metal sheet, Yield sign) in the ship, then flies to the Company and lands. Start in orbit. |
+| `crd scrap` | Just the test scrap |
+| `crd company` | Just fly to the Company and land |
+| `crd finish` | Finish all research in progress now |
+| `crd credits <n>` | Set ship credits |
+| `crd robot` | Add another robot in a random colour |
+| `crd paint <colour> [station]` | Recolour a robot (`crd paint` alone lists the colours) |
+| `crd here [station]` | Move a station to where you're standing, facing where you look |
+| `crd where` | Distance to each station; details go in the log |
+| `crd help` | List the commands in game |
+
 ## Modded scrap
 Other mods can make their scrap researchable by shipping a `CompanyRnD.json` anywhere in their plugin folder:
 ```json

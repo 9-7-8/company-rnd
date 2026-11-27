@@ -64,6 +64,12 @@ namespace CompanyRnD
         }
     }
 
+    [HarmonyPatch(typeof(DeleteFileButton), nameof(DeleteFileButton.DeleteFile))]
+    internal static class DeleteSavePatch
+    {
+        static void Postfix() => Store.CleanUpOrphans();
+    }
+
     [HarmonyPatch(typeof(GameNetworkManager), nameof(GameNetworkManager.SaveGame))]
     internal static class SavePatch
     {

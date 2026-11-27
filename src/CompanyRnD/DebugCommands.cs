@@ -72,15 +72,26 @@ namespace CompanyRnD
                     Say($"Station {idx} moved to where you're standing.");
                     break;
                 }
+                case "paint":
+                {
+                    // crd paint <name> [station]: recolour a robot; no name lists them
+                    if (a.Length < 2) { Say("Colours: " + string.Join(", ", Stations.PaletteNames)); break; }
+                    int idx2 = a.Length > 2 && int.TryParse(a[2], out var k2) ? k2 : 0;
+                    if (idx2 < 0 || idx2 >= Store.S.Robots.Count || !Stations.PaletteNames.Contains(a[1].ToLowerInvariant())) { Say("Usage: crd paint rainbow [station]"); break; }
+                    Store.S.Robots[idx2].Palette = a[1].ToLowerInvariant();
+                    Store.Save(); Net.BroadcastState();
+                    Say($"Station {idx2} is now {a[1]}.");
+                    break;
+                }
                 case "robot":
-                    Store.S.Robots.Add(new Robot { Name = Names.Random(), Palette = Stations.PaletteNames.Skip(Random.Range(0, 22)).FirstOrDefault() ?? "factory" });
+                    Store.S.Robots.Add(new Robot { Name = Names.Random(), Palette = Stations.PaletteNames.Skip(Random.Range(0, Mathf.Max(1, Stations.PaletteNames.Count()))).FirstOrDefault() ?? "factory" });
                     Store.Save(); Net.BroadcastState();
                     Say($"Added a robot ({Store.S.Robots.Count} now).");
                     break;
                 default:
                     Say("crd test = test scrap into the ship + fly to the Company and land\n" +
                         "crd scrap | crd company | crd finish (finish all research now)\n" +
-                        "crd credits <n> | crd robot (add a robot) | crd where (find the robots) | crd here (move station 0 to you)");
+                        "crd credits <n> | crd robot (add a robot) | crd where (find the robots) | crd here (move station 0 to you) | crd paint <colour>");
                     break;
             }
         }
