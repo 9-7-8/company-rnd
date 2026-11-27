@@ -7,56 +7,73 @@ date: 2026-11-27
 
 # Company Home Base: plan (Claude's draft)
 
-Isabel's idea (2026-11-27): endgame material for Lethal Company. Players buy permanent upgrades that give a reason to keep playing on the same save. The Company moon (71 Gordion) becomes a home base, like Phasmophobia's, where you can:
-- make the place prettier,
-- store spare gear,
-- build museums of things you've found,
-- upgrade things, such as the suit.
+## The idea (Isabel, 2026-11-27, in her words, lightly trimmed)
+> "I want to do macro progression through research which unlocks better gear, and the research is gated behind finding specific mobs or scrap items on the planet."
+
+- The Company moon (71 Gordion) is a **home base where you research things you bring back**. You pay, and a little robot researches them. It works like an extraction shooter.
+- You **abduct hostile mobs**, shrink them down, and study them or keep them as pets.
+- Research unlocks **better weapons** and **one-use gear**. Example: a one-time teleport back to the ship. To get it, you find a broken-teleporter scrap part and research it at the Company.
+- You can **store decorations** and use them on the ship *and* to decorate the Company moon.
+- Plain stat upgrades are **out of scope**. Lethal Progression and Lategame Upgrades already cover them, and this mod stays compatible with both.
+
+## The core loop (my reading)
+1. On a moon, you find a **research item**: special scrap (a broken teleporter core, say) or a **captured specimen**.
+2. You choose between selling it for quota money and **bringing it to the Company research station**.
+3. You pay credits and the robot researches it over **N days**.
+4. Research **unlocks a blueprint**. The item can then be bought from the terminal store.
+5. Higher tiers need rarer finds: rare scrap, dangerous mobs, items found deeper in the facility.
+
+The tension in the loop is the extraction-shooter one: **every research item is scrap you didn't sell**.
 
 ## How doable is it?
 
-**Overall: doable if built in phases. Each phase is a working mod on its own.** The early phases are ordinary Lethal Company modding. The last phase, decorating and building on the moon, is the hard one, because it needs Unity art work as well as code.
+| Part | Difficulty | Notes |
+|---|---|---|
+| Research station, queue, tech tree, saving, multiplayer sync | Moderate | All code, no art. This is the core of the mod, and everything else plugs into it. |
+| One-use teleporter | Easy | The game already has teleport-to-ship code (the ship teleporter). We wrap it in a single-use item. |
+| Other consumables and gear | Easy–moderate per item | Logic is easy. Each item needs a model, and we can start by reusing or re-colouring vanilla models. |
+| New research scrap that spawns on moons | Moderate | Custom scrap items through LethalLib. It needs simple models and asset bundles. |
+| Better weapons | Moderate | Built on the game's shovel and shotgun code. Balancing takes playtesting. |
+| Capturing mobs as specimens | Moderate–hard | A capture tool that turns a stunned or weakened enemy into a "specimen jar" item. Each enemy type behaves differently, so we start with 2–3 enemies. |
+| Live pets wandering the base | Hard | Real enemy AI is complex. Shrunk-down models in containment tanks come first, and simple wandering pets maybe later. |
+| Storage depot for spare gear | Moderate | The game deletes items left off the ship, so the mod saves and respawns them itself. |
+| Decorating the Company moon with ship furniture | Hard | The game's build mode only works inside the ship, so it needs its own placement system. |
 
-| Phase | What you get | Difficulty | Main risk |
-|---|---|---|---|
-| 1. Upgrades | Permanent upgrades (suit, stamina, carry weight, and so on) bought from the terminal and saved with the save file | Easy–moderate | Making upgrades sync to every player in multiplayer |
-| 2. Storage | A locker or depot at the Company that holds spare items between days | Moderate | The game deletes items left off the ship, so the mod has to save and respawn them itself |
-| 3. Museum | Display stands for scrap, with rewards for completing collections | Moderate | Placing items and keeping them put across reloads |
-| 4. Base building | Decorations and new rooms or areas on the Company moon | Hard | Needs the Unity editor, models and asset bundles, and can break when the game updates |
+**Verdict:** the research loop with a first handful of unlocks is a realistic first release. Specimens, pets and moon decorating are the long tail. They're doable, but each one is a project on its own.
 
-### Why the Company moon is tricky (and how to handle it)
-- **The game unloads the moon when the ship leaves.** Anything not on the ship is lost. So the mod keeps its own record ("this item, at this spot") and rebuilds the base every time you land at the Company.
-- **Getting fired wipes the save.** In the vanilla game, failing quota resets everything. For a "keep playing" mod we have to choose what survives a firing (question 1).
-- **Multiplayer.** The host owns all spawned objects (Unity Netcode), so every placement, purchase and storage action goes through the host. All players need the mod installed.
-- **Game updates** can break patches. Keeping most of the logic in our own code, with only a few small patches on the game's code, keeps the damage small.
+### Technical facts that shape the design
+- **The game unloads the Company moon when the ship leaves.** The research station, stored gear and decorations live in the mod's save data, and the mod rebuilds them each time you land.
+- **Multiplayer:** the host owns all saved data and spawned objects, and every player needs the mod installed.
+- **Game updates can break mods.** Keep most of the logic in our own code and only a few small patches on the game.
 
-### Existing mods that overlap (to check before building)
-- **Lategame Upgrades**: terminal-bought upgrades. Phase 1 could work alongside it or skip what it already does.
-- **ShipInventory**: stores items in the ship. It shows one way to store items "abstractly" instead of as physical objects.
-- **LethalLib / LethalLevelLoader**: libraries for registering custom items and networked objects, and for changing moons. We would build on these instead of writing it all ourselves.
-
-## Tools needed
-- Lethal Company installed (Steam), plus BepInEx and r2modman for testing.
-- .NET SDK and an editor (VS Code or Visual Studio) for the C# plugin.
-- **Phase 4 only:** the Unity editor at the version the game uses (2022.3.9f1 as of the last version I know of; to confirm), to build asset bundles.
-- Two game instances, or a friend, to test multiplayer.
-
-## Proposed order
-1. Phase 1, upgrades: the fastest playable win, and it proves the saving and syncing system the other phases will reuse.
-2. Phase 2, storage: first use of the Company moon, with abstract storage (a depot terminal) before physical shelves.
-3. Phase 3, museum: physical display stands, reusing Phase 2's save-and-respawn code.
-4. Phase 4, decoration: start with game models that already exist (ship furniture) placed on the moon, then add custom art.
-
-## Open design decisions
-Asked in the session on 2026-11-27. Answers are recorded below as they come in.
+## Phases
+1. **Research core.** A station at the Company, a research queue that takes days, a tech tree, an unlock store, saving and sync. It uses *vanilla* scrap as research inputs so we can test the loop without making art.
+2. **First unlocks.** The one-use teleporter (from new "broken teleporter" scrap), one or two other consumables and one weapon.
+3. **Storage depot** at the Company for spare gear.
+4. **Specimens.** A capture tool, specimen jars, research from specimens, and display tanks at the base.
+5. **Base dressing.** Ship decorations placed on the Company moon, then pets.
 
 ## Decisions (Isabel, 2026-11-27)
 - **What survives a firing:** set in the config file. There are four on/off settings, all on by default: **gear**, **scrap**, **upgrades**, **cosmetics**. Each one switches off separately.
+  - My reading of how they map: *gear* = stored and bought gear, *scrap* = stored scrap and specimens, *upgrades* = research unlocks, *cosmetics* = decorations.
 - **Currency:** normal ship credits.
-- **Upgrades:** crew-wide. Bought once, they apply to everyone.
+- **Unlocks:** crew-wide, bought or researched once for everyone.
 - **Players:** built and tested for multiplayer (with friends) from the start.
+- **No stat upgrades** in this mod. It sits alongside Lategame Upgrades and Lethal Progression.
 
 ### What this means for the build (my reading)
-- Base data is saved in **our own file per save slot**, not inside the game's save file, so a firing can't wipe it unless the config says it should. When the game resets after a firing, the mod deletes only the categories that are switched off.
-- The host owns the config settings and the saved data, and sends them to the other players when they join, so everyone sees the same base.
-- Credits are already synced by the game, so buying uses the game's own purchase path and doesn't need a new one.
+- Base data is saved in **our own file per save slot**, not inside the game's save file, so a firing only deletes the categories that are switched off.
+- The host's config and data are sent to the other players when they join.
+- Purchases go through the game's own credit and store system.
+
+## Tools needed
+- Lethal Company (Steam), BepInEx and r2modman for testing.
+- .NET SDK and VS Code or Visual Studio.
+- The Unity editor at the game's version (2022.3.9f1 as of the last version I know of; to confirm), needed from Phase 2 for models and asset bundles.
+- Two game instances, or a friend, for multiplayer tests.
+
+- **Research consumes the item.** You either sell it or research it.
+- **Research takes in-game days**, 1–3 depending on tier, while you're out on runs.
+
+## Setup (Isabel, 2026-11-27)
+- Lethal Company is installed on **Perdix**. It may already have mods. Wiping them is OK, but she'd rather have a **new profile in her Overwolf mod manager (CurseForge) with only Lategame Upgrades and this mod**.
