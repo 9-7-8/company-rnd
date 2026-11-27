@@ -164,7 +164,26 @@ namespace CompanyRnD
                     Plugin.Log.LogInfo($"Station {index} placed at {pos} ({d} m out from the door; wall behind: {(wall.collider != null ? wall.collider.name : "none")})");
                     return (pos, faceDoor);
                 }
-                Plugin.Log.LogWarning("No floor outside the ship door; using the area by the selling desk.");
+                // nothing walkable found: log what is out there, then use the nearest solid surface in front of the door
+                foreach (float d in new[] { 2.8f, 4f, 5f, 6.5f })
+                {
+                    var at = door + outward * d;
+                    var all = Physics.RaycastAll(new Vector3(at.x, door.y + 3f, at.z), Vector3.down, 12f, ~0, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance);
+                    Plugin.Log.LogInfo($"Floor probe {d} m out: " + string.Join(" | ", all.Select(h =>
+                        $"{h.collider.name} layer={LayerMask.LayerToName(h.collider.gameObject.layer)} y={h.point.y:0.00} ny={h.normal.y:0.00} ship={(sor.elevatorTransform != null && h.transform.IsChildOf(sor.elevatorTransform))}")));
+                }
+                foreach (float d in new[] { 3.5f, 2.8f, 5f })
+                {
+                    var at = door + outward * d;
+                    var hit = Physics.RaycastAll(new Vector3(at.x, door.y + 1.5f, at.z), Vector3.down, 6f, ~0, QueryTriggerInteraction.Ignore)
+                        .Where(h => h.normal.y > 0.7f).OrderBy(h => h.distance).FirstOrDefault();
+                    if (hit.collider == null) continue;
+                    var side = Quaternion.Euler(0, faceDoor, 0) * Vector3.right;
+                    int slot = index == 0 ? 0 : ((index + 1) / 2) * (index % 2 == 1 ? 1 : -1);
+                    Plugin.Log.LogWarning($"No walkable floor outside the ship door; standing station {index} on {hit.collider.name} {d} m out.");
+                    return (hit.point + side * Spacing * slot, faceDoor);
+                }
+                Plugin.Log.LogWarning("Nothing solid outside the ship door at all; using the area by the selling desk.");
             }
             var desk = Object.FindObjectOfType<DepositItemsDesk>();
             Vector3 origin = desk != null ? desk.transform.position : StartOfRound.Instance.localPlayerController.transform.position;

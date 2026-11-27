@@ -59,6 +59,19 @@ namespace CompanyRnD
                     { term.groupCredits = c; term.SyncGroupCreditsClientRpc(c, term.numberOfItemsInDropship); Say($"Credits set to {c}."); }
                     else Say("Usage: crd credits 1000");
                     break;
+                case "here":
+                {
+                    // move a station to where you stand, facing the way you look (bench in front of the robot)
+                    int idx = a.Length > 1 && int.TryParse(a[1], out var k) ? k : 0;
+                    var me = StartOfRound.Instance?.localPlayerController;
+                    if (me == null || idx < 0 || idx >= Store.S.Robots.Count) { Say("Usage: crd here [station number]"); break; }
+                    var pos = me.transform.position;
+                    float yaw = me.transform.eulerAngles.y;
+                    Net.Send(new Request { Type = "move", Robot = idx, Pos = new[] { pos.x, pos.y, pos.z, yaw } });
+                    Plugin.Log.LogInfo($"crd here: station {idx} -> {pos}, yaw {yaw:0}");
+                    Say($"Station {idx} moved to where you're standing.");
+                    break;
+                }
                 case "robot":
                     Store.S.Robots.Add(new Robot { Name = Names.Random(), Palette = Stations.PaletteNames.Skip(Random.Range(0, 22)).FirstOrDefault() ?? "factory" });
                     Store.Save(); Net.BroadcastState();
@@ -67,7 +80,7 @@ namespace CompanyRnD
                 default:
                     Say("crd test = test scrap into the ship + fly to the Company and land\n" +
                         "crd scrap | crd company | crd finish (finish all research now)\n" +
-                        "crd credits <n> | crd robot (add a robot) | crd where (find the robots)");
+                        "crd credits <n> | crd robot (add a robot) | crd where (find the robots) | crd here (move station 0 to you)");
                     break;
             }
         }
