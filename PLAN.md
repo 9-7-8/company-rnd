@@ -73,6 +73,7 @@ The tension in the loop is the extraction-shooter one: **every research item is 
 - On Perdix the game is at `C:\Program Files (x86)\Steam\steamapps\common\Lethal Company`. The game folder has leftover BepInEx loader files (`winhttp.dll`, `doorstop_config.ini`) but no `BepInEx` folder, so they load nothing unless a mod manager supplies one.
 - Two game instances, or a friend, for multiplayer tests.
 
+- **Updated 2026-11-27 after the tech tree review:** research has **no credit fee**, because giving up the scrap is the cost. Specimens are used up too, so there are no display tanks. Timed buffs (detection, fall damage, vision and so on) are in scope as consumables. Broken robots add research slots. TECH-TREE.md is now the source for all of this.
 - **Research consumes the item.** You either sell it or research it.
 - **Research takes in-game days**, 1–3 depending on tier, while you're out on runs.
 
