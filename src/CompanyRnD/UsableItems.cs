@@ -192,7 +192,22 @@ namespace CompanyRnD
             if (t.HasProperty("_BaseColor")) t.SetColor("_BaseColor", src.GetColor("_BaseColor") * tint);
             if (t.HasProperty("_Color")) t.SetColor("_Color", src.GetColor("_Color") * tint);
             tinted[(src, tint)] = t;
+            if (shadersFixed) { var game = Shader.Find(t.shader.name); if (game != null) t.shader = game; }
             return t;
+        }
+
+        static bool shadersFixed;
+        /// <summary>Tinted copies made when the mod loads still carry the bundle's placeholder shader (bright pink in game);
+        /// called once the game's own shader exists, like the bundle's materials.</summary>
+        public static void FixTintedShaders()
+        {
+            shadersFixed = true;
+            foreach (var t in tinted.Values)
+            {
+                if (t == null) continue;
+                var game = Shader.Find(t.shader.name);
+                if (game != null) t.shader = game;
+            }
         }
 
         /// <summary>The host spawns a piece of usable gear at a player's feet.</summary>
