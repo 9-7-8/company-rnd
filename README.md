@@ -41,7 +41,7 @@ Carried like any item (into your hands, not the utility belt); **LMB** uses it. 
 | LIDAR Pulse | a camera | Covers every wall, floor and ceiling around you in glowing dots for a few seconds (only you see them) | Laser pointer, `optics` |
 | Trap Jammer | an MP3 player | Shuts off nearby turrets and mines for a while, with a whine, a yellow ring sweeping out and a ring around each thing it switched off | Remote, `electronic` |
 | Scare Horn | a red air horn | A blast that stuns nearby enemies for a moment | Airhorn, Clown horn, `noisy` |
-| Stim Shot | a green bottle | Full stamina and a burst of speed | Flask, Chemical jug, `chemical` |
+| Stim Shot | a green bottle | Full stamina and a burst of speed, with a hiss, a jolt and green sparks | Flask, Chemical jug, `chemical` |
 | Flare Pack | a red old phone | Drops a bright flare that everyone can see | Old phone, `light` |
 
 **Tracks:** **effect** makes it stronger, **duration** gives more uses (1, 3, 5…, unlimited once permanent), **yield** gives more per purchase or production run, and **cooldown** shortens the wait between uses (never under 1 s).
