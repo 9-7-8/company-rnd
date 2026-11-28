@@ -18,7 +18,7 @@ date: 2026-11-27
 Blender 4.4 is on the laptop, so I can convert anything to the format Unity needs myself. Unity itself isn't installed yet. We'll need Unity 2022.3.62 before models go into the game.
 
 ## Where to put it
-One folder per model under `C:\Users\xxxxx\Claude\lethal-company\assets-source\`, named after what it's for:
+One folder per model under `assets-source\\`, named after what it's for:
 
 ```
 assets-source\

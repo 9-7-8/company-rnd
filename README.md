@@ -198,7 +198,7 @@ Other mods can make their scrap researchable by shipping a `CompanyRnD.json` any
 The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`, `navigation`, `optics`, `floaty`, `electronic`, `noisy`, `chemical` and `explosive`. Players can also add tags in the config (`ExtraTags`), and the mod guesses tags from item names when nothing else covers an item.
 
 ## Config
-`BepInEx/config/user.companyrnd.cfg` has these settings:
+`BepInEx/config/nine78.companyrnd.cfg` has these settings:
 - **Getting fired:** what survives (gear, scrap and items left at the Company, research unlocks, furniture) and what happens to research in progress
 - **Multiplayer:** whether anyone or only the host can manage research
 - **Balance:** the cost curve for improvements, and a gear price multiplier

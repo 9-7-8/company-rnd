@@ -7,7 +7,7 @@ date: 2026-11-27
 
 # Company R&D: design spec, fourth draft (Claude's draft, from the user's answers)
 
-the user's notes and answers are kept word for word in `notes/`:
+The user's notes and answers are kept word for word in `notes/`:
 - `2026-11-27-user-tech-tree-notes.md`
 - `2026-11-27b-user-tech-tree-notes.md`
 - `2026-11-27c-user-answers.md` (answers to questions R1–X3)
@@ -63,7 +63,7 @@ There is **no Salvage catch-all** (R8). Scrap that nothing covers simply has no 
   - A robot builds gear you've already researched, for **free**; building just takes its time.
   - Built gear appears **on the shelf next to its bench** (P2).
   - Jobs **repeat every quota by default** (P3), so no robot sits forgotten.
-- the user is choosing the robot model (B6).
+- The user is choosing the robot model (B6).
 
 ## Gear tracks
 Each piece of gear has up to four things you can improve by researching its inputs again. **You pick which track to improve when you start the project** (L4).

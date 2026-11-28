@@ -7,7 +7,7 @@ date: 2026-11-27
 
 # Tech tree: third draft (Claude's draft, rebuilt from the user's notes)
 
-the user's notes are kept word for word in `notes/`:
+The user's notes are kept word for word in `notes/`:
 - `2026-11-27-user-tech-tree-notes.md` (first round)
 - `2026-11-27b-user-tech-tree-notes.md` (second round)
 
@@ -22,7 +22,7 @@ Names and numbers are placeholders. **Open questions are at the bottom.** Each o
 ## Research
 - **No credit fee.** Giving up the scrap is the cost.
 - **Research uses up its input.** The one exception is a specimen you choose to put on display instead (see Specimens).
-THE USER NOTE: This isn't an "exception". The specimen is still used up if you choose to use it for research, you can just INSTEAD choose to use it for display.
+USER NOTE: This isn't an "exception". The specimen is still used up if you choose to use it for research, you can just INSTEAD choose to use it for display.
 - **Many-to-many inputs:**
   - One scrap item can feed several projects. You pick one, and the scrap is used up by it.
   - Several different scrap items can feed the same project.
@@ -34,7 +34,7 @@ THE USER NOTE: This isn't an "exception". The specimen is still used up if you c
 - You start with **one robot**. A robot does **one job at a time**: either **research** or **production**.
 - **Production:** a robot can build any gear you've already researched, **for free**. It costs time, and the robot can't research while it's building. This is the alternative to paying credits in the store.
 - **Naming:** you type a name or pick one at random from a pool. Names can use letters, numbers and punctuation, **up to 36 characters**.
-THE USER NOTE: let's have robots come with a randomly generated name by default, but can be renamed by players. The random name follows the patterns of three letters and three numbers, but the name must have at least 1 vowel and at least 1 consonant (y counts as a consonant). So DOG-523 is a possible robot name, but FHG-523 is not. Just so that their names are likely to be vaguely pronouncable.
+USER NOTE: let's have robots come with a randomly generated name by default, but can be renamed by players. The random name follows the patterns of three letters and three numbers, but the name must have at least 1 vowel and at least 1 consonant (y counts as a consonant). So DOG-523 is a possible robot name, but FHG-523 is not. Just so that their names are likely to be vaguely pronouncable.
 - **Broken robots** are new scrap: palette-swapped versions of the bench robot. You **repair one as a research project** and it becomes another robot.
 - **No cap** on how many robots you can have.
 
@@ -46,7 +46,7 @@ Each piece of gear has up to **three things you can improve** by researching its
 | **Effect** | How strong it is, such as a quieter walk or more damage | All gear. The maximum is set per item, and some items have **no maximum**. |
 | **Duration** | How long you keep it, on the ladder below | Gear that isn't a weapon or tool |
 | **Cooldown** | How soon an activated item can be used again | Gear you activate, once it reaches one moon or higher |
-THE USER NOTE: For guns, cooldown improves magazine size and duration improves the number of magazines you can carry.
+USER NOTE: For guns, cooldown improves magazine size and duration improves the number of magazines you can carry.
 
 **Duration ladder**
 | Step | Meaning |
@@ -56,7 +56,7 @@ THE USER NOTE: For guns, cooldown improves magazine size and duration improves t
 | One moon | Lasts one moon visit. Passive items are just on. Activated items can be used as often as their cooldown allows. |
 | One quota | Lasts from when you turn it on until your next visit to the Company. |
 | Multi-quota | Lasts several quotas. **It can be improved any number of times**, each step adding more quotas. |
-THE USER NOTE: We should add permanent as the end of the ladder after you'd get to 10 quotas.
+USER NOTE: We should add permanent as the end of the ladder after you'd get to 10 quotas.
 
 - **A longer duration replaces the old version** in the store (decided by the user, 2026-11-27).
 - **Improvements get more expensive.** Each step needs more copies of the scrap than the last, for example 1, 2, 4, 8 and so on. Not every step moves with a single item (see question L1).
@@ -119,7 +119,7 @@ Inputs: (v) = vanilla, (new) = new scrap the mod adds. Several inputs means any 
 | Jester | **Music Box Decoy**: plays a tune that draws enemies to it | Giant cage |
 
 Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect.
-THE USER NOTE: For the big stuff, we should have a way to like, grab a chunk of hair or skin off a living version, to give a reason to go get close to the scary monster because it would give an interesting reason to get really good, like, silent steps.
+USER NOTE: For the big stuff, we should have a way to like, grab a chunk of hair or skin off a living version, to give a reason to go get close to the scary monster because it would give an interesting reason to get really good, like, silent steps.
 
 ## Base
 - **Stackable shelves:** bought in the store and placed around the Company moon, to store and display items.
@@ -128,7 +128,7 @@ THE USER NOTE: For the big stuff, we should have a way to like, grab a chunk of 
 
 ## Information in-game
 - **Spawn tables you can read in-game:** a terminal page listing which moons each research input turns up on, and how often.
-THE USER NOTE: This needs to be generated by the game itself, so its accurate when mods are added.
+USER NOTE: This needs to be generated by the game itself, so its accurate when mods are added.
 - Moon identity: each new scrap item (teleporter core, jetpack thruster, broken robots) gets a **home moon** or two.
 
 ## Possible overlap

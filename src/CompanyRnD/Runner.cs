@@ -138,7 +138,7 @@ namespace CompanyRnD
                         prompt = "[Hands full]";
                     else
                     {
-                        // the user, 2026-11-27: the project is chosen AFTER placing, with R, shown in the centre of the screen
+                        // The user, 2026-11-27: the project is chosen AFTER placing, with R, shown in the centre of the screen
                         var opts = Options(pr.InputItem, pr);
                         int cur = Mathf.Max(0, opts.FindIndex(o => o.g.Id == pr.GearId && o.track == pr.Track));
                         var label = opts.Count > 0 ? opts[cur].label : $"{Catalog.Get(pr.GearId)?.Name} ({Research.TrackName(pr.Track)})";

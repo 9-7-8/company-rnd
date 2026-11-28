@@ -7,7 +7,7 @@ date: 2026-11-27
 
 # Company R&D: design spec, fourth draft (Claude's draft, from the user's answers)
 
-the user's notes and answers are kept word for word in `notes/`:
+The user's notes and answers are kept word for word in `notes/`:
 - `2026-11-27-user-tech-tree-notes.md`
 - `2026-11-27b-user-tech-tree-notes.md`
 - `2026-11-27c-user-answers.md` (answers to questions R1–X3)
@@ -56,7 +56,7 @@ There is **no Salvage catch-all** (R8). Scrap that nothing covers simply has no 
   - A robot builds gear you've already researched, for **free**; building just takes its time.
   - Built gear appears **on the shelf next to its bench** (P2).
   - Jobs **repeat every quota by default** (P3), so no robot sits forgotten.
-- the user is choosing the robot model (B6).
+- The user is choosing the robot model (B6).
 
 ## Gear tracks
 Each piece of gear has up to four things you can improve by researching its inputs again. **You pick which track to improve when you start the project** (L4).
@@ -182,5 +182,5 @@ Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect 
 - **It starts as friends-only, with the aim of publishing on Thunderstore later** (X2). Models and images therefore have to be under licences that allow publishing from the start (see MODELS.md).
 
 ## Still open
-- Nothing in the design. Next: the user picks the robot model and drops decor images.
-THE USER'S NOTE: The images are going to cause licensing issues + they feel out of scope for this mod, so lets scrap that part and stick JUST to the stuff that really connects to the core mentality of "company r&d". Just stuff which improves how the late-game progression feels.
+- Nothing in the design. Next: The user picks the robot model and drops decor images.
+USER NOTE: The images are going to cause licensing issues + they feel out of scope for this mod, so lets scrap that part and stick JUST to the stuff that really connects to the core mentality of "company r&d". Just stuff which improves how the late-game progression feels.
