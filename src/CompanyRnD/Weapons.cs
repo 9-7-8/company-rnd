@@ -364,7 +364,7 @@ namespace CompanyRnD
         public static void Beam(string gearId, float[] p)
         {
             if (gearId == "smg") { MuzzleFlash(new Vector3(p[0], p[1], p[2])); return; }
-            var col = gearId == "freeze" ? new Color(0.35f, 0.75f, 1f) : gearId == "shrink" ? new Color(1f, 0.3f, 0.9f) : new Color(1f, 0.9f, 0.4f);
+            var col = gearId == "freeze" ? new Color(0.35f, 0.75f, 1f) : gearId == "shrink" ? new Color(1f, 0.3f, 0.9f) : new Color(0.4f, 1f, 0.45f);
             var mat = Lidar.Glow(col);
             if (mat == null) return;
             var from = new Vector3(p[0], p[1], p[2]); var to = new Vector3(p[3], p[4], p[5]);
