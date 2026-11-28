@@ -60,6 +60,8 @@ Carried like any item; **LMB** uses it. Bought or taken, it appears at your feet
 
 The four guns run on a **battery** (the battery is the magazine) and recharge on the ship's charger. Their **effect** track raises damage, and their **battery** track gives more shots per charge.
 
+**Research hints:** the first time you pick up scrap that can be researched but never has been, a tip on the right says so.
+
 **New scrap:** **broken teleporter cores** (a glowing purple crystal) and **cracked jetpack thrusters** (feed Featherfall) turn up on moons.
 
 ### Broken robots
