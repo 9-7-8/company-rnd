@@ -49,7 +49,7 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 Use `crd enemy hoarding`.
 | You do | Log shows |
 |---|---|
-| **Scare Horn**, **Arc Rifle** and **Turret SMG** at it (the stun fix is in) | `STUN enemy=… timer=` **above 0** (it was always -0.06 before the fix) |
+| **Arc Rifle** and **Turret SMG** at it (the Scare Horn's stun is confirmed) | `STUN enemy=… timer=` **above 0** |
 | **Freeze Ray** 4 times, then hit it with a shovel | `FREEZE frozen`, a `STUN … timer=` above 0, then `FREEZE shatter force=1->2` |
 | **Frag Grenade** next to it | `FRAG exploded … enemies_within_hurt=1`, `DAMAGE …` |
 | Stun it (or shrink it, or kill it), then use the **Specimen Jar** on it | `JAR host_catch …`, `JAR specimen_spawned` |

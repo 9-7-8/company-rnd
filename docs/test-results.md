@@ -52,3 +52,5 @@ Read from `[RNDTEST]` lines; no errors from the mod in that session.
 - **Spore Bomb:** places. A blob can't test it, because blobs don't look for players.
 - **Found by testing:** monsters spawned on Gordion can't move. The log is full of "Agent not on nav mesh": the Company moon has no walkable map for them. Anything needing a monster to walk, chase or look around has to be tested on a moon.
 - **Research from the utility belt:** the boombox goes onto the bench and leaves your hands (after the drop-then-delete fix).
+- **Scare Horn stun** (after the stun fix): stunned a blob twice (`STUN … timer=2.25`).
+- **Specimen Jar catch:** took a dead hoarding bug and created the specimen (it didn't land at the player's feet: fixed, to recheck).
