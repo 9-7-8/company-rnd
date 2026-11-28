@@ -10,13 +10,13 @@ namespace CompanyRnD
     [HarmonyPatch(typeof(PlayerControllerB), "Update")]
     internal static class Exoskeleton
     {
-        public static float Mult(int l) => Mathf.Pow(0.85f, l); // share of the extra weight you still feel: lighter every level, never below zero
+        public static float Mult(float l) => Mathf.Pow(0.85f, l); // share of the extra weight you still feel: lighter every level, never below zero
 
         static void Prefix(PlayerControllerB __instance, out (bool on, float real, float shown) __state)
         {
             __state = (false, 0f, 0f);
             if (__instance == null || !__instance.IsOwner || __instance.carryWeight <= 1f) return;
-            int lvl = Effects.LevelOf(__instance, "exo");
+            float lvl = Effects.LevelOf(__instance, "exo");
             if (lvl <= 0) return;
             float real = __instance.carryWeight;
             float shown = 1f + (real - 1f) * Mult(lvl);

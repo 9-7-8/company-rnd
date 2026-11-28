@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (not released yet)
+- **Per-item settings for modpack makers.** The defaults play exactly as before.
+  - Turn off any item the mod adds (gear, weapons, scrap, specimens, robot repair), or any vanilla item's upgrades. Research is kept in case you turn it back on.
+  - For every upgrade path of every item, set how much each level gives (`Gain`, where 0 turns the path off) and how fast its scrap cost grows (`CostCurve`).
+  - The host's settings apply to everyone in the lobby.
+- **Fix:** switching projects with R could pick an upgrade that was already at its maximum.
+- **Bench text:** if a step won't change anything by itself, the bench says how many steps the next change takes.
+
 ## 0.3.2 (2026-11-27)
 - **Fix:** the Portable Mine had no scan node, so the game logged an error every time one appeared.
 - **Tested by machine:** an automated in-game self-test now checks research, buying and making gear, robot repair, every weapon on a real enemy, the Specimen Jar, every gadget inside and outside the facility, the Relay and Recall Beacons, and that one-moon effects run out (47 checks, all passing).

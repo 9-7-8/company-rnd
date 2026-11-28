@@ -512,7 +512,7 @@ namespace CompanyRnD
         /// <summary>Gear a robot made sits on its bench as a gift-wrapped package, at the end nearer you.</summary>
         static void UpdateReadyVisual(Station st, Robot r)
         {
-            bool want = r.Ready.Any(kv => kv.Value > 0) && st.ScrapSpot != null;
+            bool want = r.Ready.Any(kv => kv.Value > 0 && Rules.On(kv.Key)) && st.ScrapSpot != null;
             if (want == (st.ReadyVisual != null)) return;
             if (!want) { Object.Destroy(st.ReadyVisual); st.ReadyVisual = null; return; }
             var gift = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(i => i != null && i.itemName == "Gift");

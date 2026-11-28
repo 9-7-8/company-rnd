@@ -118,7 +118,7 @@ namespace CompanyRnD
 
             if (lookReady)
             {
-                var gid = robot.Ready.Where(kv => kv.Value > 0).Select(kv => kv.Key).FirstOrDefault();
+                var gid = robot.Ready.Where(kv => kv.Value > 0 && Rules.On(kv.Key)).Select(kv => kv.Key).FirstOrDefault();
                 var rg = Catalog.Get(gid);
                 if (rg != null)
                 {
@@ -225,38 +225,20 @@ namespace CompanyRnD
             foreach (var g in Catalog.GearFedBy(itemName))
             {
                 if (g.Id == "robot") { list.Add((g, "repair", "Repair into a new robot")); continue; }
-                var pr = Store.S.Progress(g.Id);
+                void Add(string track, string label) { if (Research.CanResearch(g, track)) list.Add((g, track, label)); }
                 if (g.Vanilla != null)
                 {
                     // vanilla gear: straight to its upgrade tracks
-                    if (Catalog.Has(g, "effect") && (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect))
-                        list.Add((g, "effect", $"{g.Vanilla}: stronger"));
-                    if (Catalog.Has(g, "duration") && pr.DurationLevel < VanillaUpgrades.MaxDuration)
-                        list.Add((g, "duration", g.Id == "v_shotgun"
-                            ? "Shotgun: holds more shells"
-                            : $"{g.Vanilla}: lasts longer"));
-                    if (Catalog.Has(g, "cooldown") && pr.CooldownLevel < VanillaUpgrades.MaxCooldown)
-                        list.Add((g, "cooldown", $"{g.Vanilla}: faster"));
+                    Add("effect", $"{g.Vanilla}: stronger");
+                    Add("duration", g.Id == "v_shotgun" ? "Shotgun: holds more shells" : $"{g.Vanilla}: lasts longer");
+                    Add("cooldown", $"{g.Vanilla}: faster");
                     continue;
                 }
-                if (!pr.Unlocked)
-                {
-                    if (g.Requires == null || Store.S.Progress(g.Requires).Unlocked) list.Add((g, "unlock", $"Unlock {g.Name}"));
-                    continue;
-                }
-                if (Catalog.Has(g, "effect") && (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect))
-                    list.Add((g, "effect", $"{g.Name}: {(g.Battery > 0 ? "more damage" : "stronger")}"));
-                if (Catalog.Has(g, "duration") && pr.DurationLevel < 11)
-                    list.Add((g, "duration", $"{g.Name}: {(g.Look != null ? "more uses" : "lasts longer")}"));
-                if (Catalog.Has(g, "yield") && pr.YieldLevel < Research.MaxYield)
-                    list.Add((g, "yield", $"{g.Name}: more at a time"));
-                if (Catalog.Has(g, "cooldown"))
-                {
-                    if (g.Battery > 0 && pr.CooldownLevel < Weapons.MaxBatteryLevel)
-                        list.Add((g, "cooldown", $"{g.Name}: more shots per charge"));
-                    else if (g.Battery <= 0 && Research.CooldownFor(g, pr.CooldownLevel) > 1f)
-                        list.Add((g, "cooldown", $"{g.Name}: recharges faster"));
-                }
+                Add("unlock", $"Unlock {g.Name}");
+                Add("effect", $"{g.Name}: {(g.Battery > 0 ? "more damage" : "stronger")}");
+                Add("duration", $"{g.Name}: {(g.Look != null ? "more uses" : "lasts longer")}");
+                Add("yield", $"{g.Name}: more at a time");
+                Add("cooldown", $"{g.Name}: {(g.Battery > 0 ? "more shots per charge" : "recharges faster")}");
             }
             return list.OrderBy(o => o.Item2 == "unlock" ? 0 : 1).ToList();
         }
@@ -329,14 +311,14 @@ namespace CompanyRnD
             var term = Object.FindObjectOfType<Terminal>();
             Line("Gear  (buy one now, or have this robot make them for free)");
             bool any = false;
-            foreach (var g in Catalog.Gear)
+            foreach (var g in Catalog.Active)
             {
                 if (g.Id == "robot") continue;
                 var pr = S.Progress(g.Id);
                 if (!pr.Unlocked) continue;
                 any = true;
                 var gear = g;
-                int mine = Effects.LevelOf(p, g.Id);
+                float mine = Effects.LevelOf(p, g.Id);
                 string about = Catalog.Summary(g, pr);
                 Line($"{g.Name}  // {about}" + (mine > 0 ? "  [you have it]" : ""));
                 int price = Research.Price(g, pr);
@@ -360,7 +342,7 @@ namespace CompanyRnD
             {
                 Line("");
                 Line("All projects (spoilers on)");
-                foreach (var g in Catalog.Gear) Line($"  {g.Name}: {string.Join(", ", g.Items)} or [{string.Join(", ", g.Tags)}]");
+                foreach (var g in Catalog.Active) Line($"  {g.Name}: {string.Join(", ", g.Items)} or [{string.Join(", ", g.Tags)}]");
             }
             return rows;
         }

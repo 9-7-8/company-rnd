@@ -22,6 +22,7 @@ namespace CompanyRnD
             Log = Logger;
             MoveOldConfig();
             Config2 = new Cfg(Config);
+            Rules.Bind(Config);
             Catalog.LoadExternalTagFiles(Paths.PluginPath);
             Stations.LoadBundle(System.IO.Path.GetDirectoryName(Info.Location));
             BrokenRobotItem.Register(Stations.Bundle);
@@ -87,7 +88,7 @@ namespace CompanyRnD
             ShowUsesLeft = c.Bind("Interface", "ShowUsesLeft", true, "Show how many uses a held gear item has left, in the tips at the top right.");
             BuyStockVersion = c.Bind("Upgrades", "BuyStockVersion", false, "Upgrading a piece of vanilla gear upgrades every copy. If true, the store also sells an un-upgraded \"(stock)\" copy of each. Restart to apply.");
             AnyoneCanUse = c.Bind("Multiplayer", "AnyoneCanUse", true, "If false, only the host can start, cancel or rename research. Anyone can still buy gear for themselves.");
-            CostCurveBase = c.Bind("Balance", "CostCurveBase", 2f, "Improvement step n needs CostCurveBase^(n-1) copies of the scrap (2 = 1, 2, 4, 8...). Restart to apply.");
+            CostCurveBase = c.Bind("Balance", "CostCurveBase", 2f, "Improvement step n needs CostCurveBase^(n-1) copies of the scrap (2 = 1, 2, 4, 8...). Any upgrade path can have its own curve instead: see the CostCurve settings in each [Gear] and [Vanilla] section.");
             PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price (when buying gear instead of having a robot make it).");
             Spoilers = c.Bind("Interface", "Spoilers", false, "If true, the bench lists every project and its inputs from the start. If false, you only see projects for items you've held at the bench.");
             TestLog = c.Bind("Debug", "TestLog", false, "Write a [RNDTEST] line to the log for everything gear, weapons and research do, so a test run can be checked afterwards.");

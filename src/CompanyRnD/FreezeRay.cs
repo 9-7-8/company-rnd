@@ -12,8 +12,8 @@ namespace CompanyRnD
     /// enemy takes double damage from anything. Chill wears off 6 s after the last hit.</summary>
     internal static class FreezeRay
     {
-        public static int HitsToFreeze(int lvl) => Mathf.Max(2, 5 - lvl);
-        public static float FrozenSeconds(int lvl) => 2f + lvl;
+        public static int HitsToFreeze(float lvl) => Mathf.Max(2, 5 - Rules.Whole(lvl));
+        public static float FrozenSeconds(float lvl) => 2f + lvl;
         public const float ChillFor = 6f;
 
         static readonly Dictionary<ulong, (int hits, float until)> chill = new Dictionary<ulong, (int, float)>(); // host's count
@@ -25,7 +25,7 @@ namespace CompanyRnD
         public static bool IsFrozen(EnemyAI e) => e != null && frozen.TryGetValue(e.NetworkObjectId, out var until) && Time.time < until;
 
         /// <summary>Host: a Freeze Ray hit.</summary>
-        public static void OnHostHit(EnemyAI e, int lvl)
+        public static void OnHostHit(EnemyAI e, float lvl)
         {
             ulong id = e.NetworkObjectId;
             int hits = chill.TryGetValue(id, out var c) && Time.time < c.until ? c.hits + 1 : 1;

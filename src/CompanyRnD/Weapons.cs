@@ -90,7 +90,7 @@ namespace CompanyRnD
         }
 
         static bool Is(GrabbableObject g, string name) => g != null && g.itemProperties != null && g.itemProperties.itemName == name;
-        static int Level(string gearId) => Mathf.Max(1, Store.S.Progress(gearId).EffectLevel);
+        static float Level(string gearId) => Rules.Effect(gearId, Store.S.Progress(gearId).EffectLevel);
 
         // ---------------- Breaching Hammer: also breaks locked doors open ----------------
         [HarmonyPatch(typeof(Shovel), "HitShovel")]
@@ -155,10 +155,10 @@ namespace CompanyRnD
                 var at = __instance.transform.position + Vector3.up * 0.2f;
                 if (Is(__instance, FragName))
                 {
-                    int lvl = Level("frag");
+                    float lvl = Level("frag");
                     // every player's game runs this, the way landmines do: each handles its own player and the enemies
                     TestLog.Log("FRAG", $"exploded at={TestLog.P(at)} kill_m={2f + 0.5f * lvl:0.0} hurt_m={5f + lvl:0} lvl={lvl} enemies_within_hurt={Object.FindObjectsOfType<EnemyAI>().Count(x => !x.isEnemyDead && Vector3.Distance(x.transform.position, at) < 5f + lvl)}");
-                    Landmine.SpawnExplosion(at, true, 2f + 0.5f * lvl, 5f + lvl, 40 + 10 * lvl, 0f, null, false);
+                    Landmine.SpawnExplosion(at, true, 2f + 0.5f * lvl, 5f + lvl, Rules.Whole(40 + 10 * lvl), 0f, null, false);
                 }
                 else if (__instance.itemProperties?.itemName == "Stun grenade") VanillaUpgrades.OnStunGrenade(__instance, at);
 
@@ -259,9 +259,8 @@ namespace CompanyRnD
         static readonly int EnemyMask = 1 << 19; // the game's "Enemies" layer
 
         /// <summary>Battery used per shot: 25% less per cooldown level (TECH-TREE: the battery is the magazine).</summary>
-        public static float Cost(GearDef g, int lvl) => Mathf.Max(0.0001f, g.Battery * Mathf.Pow(0.75f, lvl));
+        public static float Cost(GearDef g, int lvl) => Mathf.Max(0.0001f, g.Battery * Mathf.Pow(0.75f, Rules.Steps(g.Id, "cooldown", lvl)));
         public static int Shots(GearDef g, int lvl) => Mathf.FloorToInt(1f / Cost(g, lvl));
-        public const int MaxBatteryLevel = int.MaxValue; // no cap: each step just costs more
 
         public static void Fire(GearItem it, PlayerControllerB p, GearDef g, GearProgress prog)
         {
@@ -280,7 +279,8 @@ namespace CompanyRnD
             var clip = it.GearId == "smg" ? ShotClip : ZapClip;
             if (clip != null) p.itemAudio?.PlayOneShot(clip, it.GearId == "smg" ? 0.45f : 0.8f);
 
-            int lvl = Mathf.Max(1, prog.EffectLevel);
+            int raw = Mathf.Max(1, prog.EffectLevel);
+            float lvl = Rules.Effect(it.GearId, raw);
             float range = it.GearId == "smg" ? 30f : 25f;
             var e = Aim(p, range);
             TestLog.Log("GUN", $"gear={it.GearId} target={TestLog.E(e)} battery_after={bat.charge:0.000}");
@@ -304,9 +304,9 @@ namespace CompanyRnD
             switch (it.GearId)
             {
                 case "smg": e.HitEnemyOnLocalClient(1, p.gameplayCamera.transform.forward, p, true, -1); break;
-                case "arc": e.HitEnemyOnLocalClient(1 + lvl, p.gameplayCamera.transform.forward, p, true, -1); break;
+                case "arc": e.HitEnemyOnLocalClient(Rules.Whole(1 + lvl), p.gameplayCamera.transform.forward, p, true, -1); break;
             }
-            Net.Send(new Request { Type = "use", GearId = it.GearId, Value = lvl, Pos = new[] { e.transform.position.x, e.transform.position.y, e.transform.position.z, 0f }, Name = e.NetworkObjectId.ToString() });
+            Net.Send(new Request { Type = "use", GearId = it.GearId, Value = raw, Pos = new[] { e.transform.position.x, e.transform.position.y, e.transform.position.z, 0f }, Name = e.NetworkObjectId.ToString() });
         }
 
         /// <summary>The enemy under the crosshair, if no wall is in the way.</summary>
@@ -329,7 +329,7 @@ namespace CompanyRnD
             if (!ulong.TryParse(r.Name, out var id) || !NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(id, out var no)) return;
             var e = no.GetComponent<EnemyAI>();
             if (e == null || e.isEnemyDead) return;
-            int lvl = Mathf.Max(1, r.Value);
+            float lvl = Rules.Effect(r.GearId, Mathf.Max(1, r.Value));
             TestLog.Log("GUN", $"host_hit gear={r.GearId} enemy={TestLog.E(e)} lvl={lvl}");
             switch (r.GearId)
             {
@@ -337,7 +337,7 @@ namespace CompanyRnD
                 case "arc": StunAll(e, 1.5f + 0.5f * lvl); break;
                 case "freeze": FreezeRay.OnHostHit(e, lvl); break; // chill, then shatter
                 case "shrink":
-                    Net.NoticeAllRaw(new Reply { Type = "shrink", NetId = id, Slot = 15 + 10 * lvl });
+                    Net.NoticeAllRaw(new Reply { Type = "shrink", NetId = id, Slot = Mathf.RoundToInt(15 + 10 * lvl) });
                     break;
             }
         }

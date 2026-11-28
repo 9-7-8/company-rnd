@@ -112,6 +112,7 @@ namespace CompanyRnD
             yield return ResearchFlow();
             yield return BuyAndMake();
             yield return RepairFlow();
+            yield return RulesFlow();
             Check("save round trip at the Company", SaveRoundTrip);
 
             // 7. back to a moon after the Company

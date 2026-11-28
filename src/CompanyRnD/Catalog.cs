@@ -15,7 +15,7 @@ namespace CompanyRnD
         public string[] Tags = new string[0];    // any item with one of these tags feeds it
         public int BasePrice;
         public int MaxEffect = 0;                // 0 = no cap
-        public Func<int, string> DescribeLevel;  // text for an effect level
+        public Func<float, string> DescribeLevel;  // text for an effect level (a fraction if the config changes how much levels give)
         public string Look;                      // usable gear: the vanilla item whose model it borrows (null = passive effect)
         public UnityEngine.Color Tint = UnityEngine.Color.white;
         public float Battery;                    // battery guns: share of a full charge one shot uses (0 = not a battery gun)
@@ -32,14 +32,17 @@ namespace CompanyRnD
 
     internal static class Catalog
     {
-        static GearDef V(string id, string item, string[] tracks, string effect, Func<int, string> describe) => new GearDef
+        static GearDef V(string id, string item, string[] tracks, string effect, Func<float, string> describe) => new GearDef
         {
             Id = id, Name = item + " upgrades", Vanilla = item, VTracks = tracks, Items = new[] { item }, Effect = effect, BasePrice = 0,
             MaxEffect = 0, DescribeLevel = describe ?? (l => effect),
         };
 
-        /// <summary>Which research tracks a piece of gear has (TECH-TREE "Gear tracks").</summary>
-        public static string[] Tracks(GearDef g)
+        /// <summary>Gear that's turned on (Rules). Gear itself always lists everything.</summary>
+        public static IEnumerable<GearDef> Active => Gear.Where(g => Rules.On(g.Id));
+
+        /// <summary>Which research tracks a piece of gear can have (TECH-TREE "Gear tracks"), whatever the config says.</summary>
+        public static string[] AllTracks(GearDef g)
         {
             if (g.Id == "robot") return new[] { "repair" };
             if (g.Vanilla != null) return g.VTracks;
@@ -48,24 +51,25 @@ namespace CompanyRnD
             if (g.Look != null) return new[] { "effect", "duration", "yield", "cooldown" };
             return new[] { "effect", "duration" };
         }
-        public static bool Has(GearDef g, string track) => System.Array.IndexOf(Tracks(g), track) >= 0;
+        /// <summary>Does it have this track, and is it on? (The config can turn gear, or one of its tracks, off.)</summary>
+        public static bool Has(GearDef g, string track) => System.Array.IndexOf(AllTracks(g), track) >= 0 && Rules.On(g.Id) && Rules.Gain(g.Id, track) > 0f;
 
         /// <summary>One line on what a piece of gear does at its current levels.</summary>
         public static string Summary(GearDef g, GearProgress p)
         {
-            var d = g.DescribeLevel != null ? g.DescribeLevel(p.EffectLevel) : g.Effect;
+            var d = g.DescribeLevel != null ? g.DescribeLevel(Rules.Effect(g.Id, p.EffectLevel)) : g.Effect;
             if (g.Vanilla != null)
             {
                 var parts = new List<string>();
                 if (Has(g, "effect")) parts.Add(d);
-                if (Has(g, "duration")) parts.Add(g.Id == "v_shotgun" ? $"holds {2 + p.DurationLevel} shells" : $"lasts {VanillaUpgrades.Lasts(g, p.DurationLevel):0.#}x as long");
-                if (Has(g, "cooldown")) parts.Add($"{Math.Round(100 * (1 - VanillaUpgrades.TimeShare(p.CooldownLevel)))}% faster");
+                if (Has(g, "duration")) parts.Add(g.Id == "v_shotgun" ? $"holds {VanillaUpgrades.Shells(p.DurationLevel)} shells" : $"lasts {VanillaUpgrades.Lasts(g, p.DurationLevel):0.#}x as long");
+                if (Has(g, "cooldown")) parts.Add($"{Math.Round(100 * (1 - VanillaUpgrades.TimeShare(g, p.CooldownLevel)))}% faster");
                 return string.Join(", ", parts);
             }
             if (g.Battery > 0) return $"{d}, {Weapons.Shots(g, p.CooldownLevel)} shots per charge";
-            if (g.SpawnItem != null) return p.YieldLevel > 0 ? $"{d}, {1 + p.YieldLevel} at a time" : d;
-            if (g.Look != null) return $"{d}, {Research.UsesName(p.DurationLevel)}, {1 + p.YieldLevel} at a time, {Research.CooldownFor(g, p.CooldownLevel):0.#} s recharge";
-            return $"{d}, lasts {Research.DurationName(p.DurationLevel)}";
+            if (g.SpawnItem != null) return Research.AtATime(g, p) > 1 ? $"{d}, {Research.AtATime(g, p)} at a time" : d;
+            if (g.Look != null) return $"{d}, {Research.UsesName(g.Id, p.DurationLevel)}, {Research.AtATime(g, p)} at a time, {Research.CooldownFor(g, p.CooldownLevel):0.#} s recharge";
+            return $"{d}, lasts {Research.DurationName(g, p.DurationLevel)}";
         }
 
         // Version 1 gear: two passive effects bought at the bench, applied to the buyer.
@@ -94,11 +98,11 @@ namespace CompanyRnD
             new GearDef {
                 Id = "headlamp", Name = "Headlamp", Effect = "A hands-free light that's always on.",
                 Items = new[] { "Fancy lamp" }, Tags = new[] { "light" }, BasePrice = 35, MaxEffect = 0,
-                DescribeLevel = l => $"{14 + 5 * l} m beam" },
+                DescribeLevel = l => $"{14 + 5 * l:0.#} m beam" },
             new GearDef {
                 Id = "wayfinder", Name = "Wayfinder", Effect = "A compass bar at the top of the screen pointing to the exits.",
                 Items = new[] { "Steering wheel" }, Tags = new[] { "navigation" }, BasePrice = 45, MaxEffect = 3,
-                DescribeLevel = l => l <= 1 ? "main entrance" : l == 2 ? "main entrance and fire exits" : "all exits, with distances" },
+                DescribeLevel = l => l < 2 ? "main entrance" : l < 3 ? "main entrance and fire exits" : "all exits, with distances" },
             new GearDef {
                 Id = "fogvision", Name = "Fog Vision", Effect = "See further in fog.",
                 Items = new[] { "Magnifying glass" }, Tags = new[] { "optics" }, BasePrice = 40, MaxEffect = 0,
@@ -121,27 +125,27 @@ namespace CompanyRnD
             new GearDef {
                 Id = "jammer", Name = "Trap Jammer", Effect = "Shuts off nearby turrets and mines for a while.",
                 Items = new[] { "Remote" }, Tags = new[] { "electronic" }, BasePrice = 60, Look = "Laser pointer", Model = "TrapJammer", Tint = new UnityEngine.Color(1f, 0.85f, 0.2f),
-                DescribeLevel = l => $"{12 + 4 * l} m, {6 + 3 * l} s" },
+                DescribeLevel = l => $"{12 + 4 * l:0.#} m, {6 + 3 * l:0.#} s" },
             new GearDef {
                 Id = "scare", Name = "Scare Horn", Effect = "A blast that stuns nearby enemies for a moment.",
                 Items = new[] { "Airhorn", "Clown horn" }, Tags = new[] { "noisy" }, BasePrice = 45, Look = "Airhorn", Tint = new UnityEngine.Color(1f, 0.35f, 0.3f),
-                DescribeLevel = l => $"{10 + 3 * l} m, {1.5f + 0.75f * l:0.#} s stun" },
+                DescribeLevel = l => $"{10 + 3 * l:0.#} m, {1.5f + 0.75f * l:0.#} s stun" },
             new GearDef {
                 Id = "stim", Name = "Stim Shot", Effect = "Full stamina and a burst of speed.",
                 Items = new[] { "Flask", "Chemical jug" }, Tags = new[] { "chemical" }, BasePrice = 30, Look = "TZP-Inhalant", Model = "StimShot", Tint = new UnityEngine.Color(0.5f, 1f, 0.45f),
-                DescribeLevel = l => $"+{15 * l}% speed for {6 + 2 * l} s" },
+                DescribeLevel = l => $"+{15 * l:0.#}% speed for {6 + 2 * l:0.#} s" },
             new GearDef {
                 Id = "flare", Name = "Flare Pack", Effect = "Drops a bright flare that burns for a while.",
                 Items = new[] { "Old phone" }, Tags = new[] { "light" }, BasePrice = 20, Look = "Old phone", Tint = new UnityEngine.Color(1f, 0.45f, 0.35f),
-                DescribeLevel = l => $"burns {60 + 30 * l} s" },
+                DescribeLevel = l => $"burns {60 + 30 * l:0} s" },
             // ---- upgrade paths for vanilla gear (the user, 2026-11-27): research the item itself ----
-            V("v_shovel", "Shovel", new[] { "effect", "cooldown" }, "Hits harder; swings come round faster.", l => $"hits {l}x as hard"),
-            V("v_knife", "Kitchen knife", new[] { "effect", "cooldown" }, "Hits harder; stabs come faster.", l => $"+{l - 1} damage a hit"),
-            V("v_flashlight", "Flashlight", new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1)}% light"),
-            V("v_proflashlight", "Pro-flashlight", new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1)}% light"),
-            V("v_walkie", "Walkie-talkie", new[] { "effect", "duration" }, "Picks up voices from further away; the battery lasts longer.", l => $"{100 + 25 * (l - 1)}% pickup range"),
+            V("v_shovel", "Shovel", new[] { "effect", "cooldown" }, "Hits harder; swings come round faster.", l => $"hits {Rules.Whole(l)}x as hard"),
+            V("v_knife", "Kitchen knife", new[] { "effect", "cooldown" }, "Hits harder; stabs come faster.", l => $"+{Rules.Whole(l) - 1} damage a hit"),
+            V("v_flashlight", "Flashlight", new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% light"),
+            V("v_proflashlight", "Pro-flashlight", new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% light"),
+            V("v_walkie", "Walkie-talkie", new[] { "effect", "duration" }, "Picks up voices from further away; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% pickup range"),
             V("v_boombox", "Boombox", new[] { "duration" }, "The battery lasts longer.", null),
-            V("v_jetpack", "Jetpack", new[] { "effect", "duration" }, "More thrust; the fuel lasts longer.", l => $"{100 + 25 * (l - 1)}% thrust"),
+            V("v_jetpack", "Jetpack", new[] { "effect", "duration" }, "More thrust; the fuel lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% thrust"),
             V("v_ladder", "Extension ladder", new[] { "duration" }, "Stays up longer.", null),
             V("v_lockpicker", "Lockpicker", new[] { "cooldown" }, "Picks locks faster.", null),
             V("v_tzp", "TZP-Inhalant", new[] { "duration" }, "Each can lasts longer.", null),
@@ -150,8 +154,8 @@ namespace CompanyRnD
             V("v_weed", "Weed killer", new[] { "duration" }, "Each bottle holds more.", null),
             V("v_stun", "Stun grenade", new[] { "effect" }, "Stuns every enemy around it, further away and for longer.",
                 l => l <= 1 ? "vanilla stun" : $"stuns everything within {VanillaUpgrades.StunRadius(l):0} m for {VanillaUpgrades.StunSeconds(l):0.#} s"),
-            V("v_zap", "Zap gun", new[] { "effect", "duration" }, "Locks on and stuns faster; the battery lasts longer.", l => $"locks on {100 + 25 * (l - 1)}% as fast"),
-            V("v_shotgun", "Shotgun", new[] { "effect", "duration", "cooldown" }, "More damage a shot; holds more shells; reloads faster.", l => $"+{l - 1} damage a shot"),
+            V("v_zap", "Zap gun", new[] { "effect", "duration" }, "Locks on and stuns faster; the battery lasts longer.", l => $"locks on {100 + 25 * (l - 1):0.#}% as fast"),
+            V("v_shotgun", "Shotgun", new[] { "effect", "duration", "cooldown" }, "More damage a shot; holds more shells; reloads faster.", l => $"+{Rules.Whole(l) - 1} damage a shot"),
             // ---- weapons ----
             new GearDef {
                 Id = "hammer", Name = Weapons.HammerName, Effect = "A slower, heavier shovel that also breaks locked doors open.",
@@ -164,7 +168,7 @@ namespace CompanyRnD
             new GearDef {
                 Id = "frag", Name = Weapons.FragName, Effect = "A grenade that explodes instead of flashing.",
                 Items = new[] { "Easter egg" }, Tags = new[] { "explosive" }, Requires = "mine", BasePrice = 40, MaxEffect = 0, SpawnItem = Weapons.FragName,
-                DescribeLevel = l => $"kills within {2 + 0.5f * l:0.#} m, hurts within {5 + l} m" },
+                DescribeLevel = l => $"kills within {2 + 0.5f * l:0.#} m, hurts within {5 + l:0.#} m" },
             new GearDef {
                 Id = "shotgun", Name = "Company Shotgun", Effect = "A shotgun from the Company, with shells.",
                 Items = new[] { "Shotgun", "Ammo" }, BasePrice = 250, MaxEffect = 1, SpawnItem = "Shotgun", SpawnExtra = "Ammo", SpawnExtraCount = 2,
@@ -178,12 +182,12 @@ namespace CompanyRnD
                 Id = "arc", Name = "Arc Rifle", Effect = "An electric shot that damages and stuns. Kills small enemies.",
                 Items = new[] { "Apparatus" }, BasePrice = 200, MaxEffect = 0, Battery = 0.12f, Cooldown = 0.8f,
                 Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.3f, 1f, 0.35f),
-                DescribeLevel = l => $"{1 + l} damage, stuns {1.5f + 0.5f * l:0.#} s" },
+                DescribeLevel = l => $"{Rules.Whole(1 + l)} damage, stuns {1.5f + 0.5f * l:0.#} s" },
             new GearDef {
                 Id = "shrink", Name = "Shrink Ray", Effect = "Shrinks an enemy to half size: slower, and easy to catch in a Specimen Jar.",
                 Items = new[] { "Apparatus", "Magnifying glass" }, Tags = new[] { "optics" }, Requires = "arc", BasePrice = 220, MaxEffect = 0, Battery = 0.2f, Cooldown = 1f,
                 Look = "Pro-flashlight", Tint = new UnityEngine.Color(1f, 0.3f, 0.9f),
-                DescribeLevel = l => $"half size for {15 + 10 * l} s" },
+                DescribeLevel = l => $"half size for {15 + 10 * l:0} s" },
             new GearDef {
                 Id = "freeze", Name = "Freeze Ray", Effect = "Each hit chills an enemy and slows it more; enough hits freeze it solid, and a frozen enemy takes double damage.",
                 Items = new[] { "Apparatus", "Chemical jug" }, Tags = new[] { "chemical" }, Requires = "arc", BasePrice = 220, MaxEffect = 0, Battery = 0.15f, Cooldown = 0.8f,
@@ -305,6 +309,6 @@ namespace CompanyRnD
             return g.Items.Any(i => Norm(i) == n) || TagsFor(itemName).Overlaps(g.Tags);
         }
 
-        public static IEnumerable<GearDef> GearFedBy(string itemName) => Gear.Where(g => Feeds(g, itemName));
+        public static IEnumerable<GearDef> GearFedBy(string itemName) => Active.Where(g => Feeds(g, itemName));
     }
 }

@@ -9,6 +9,8 @@ namespace CompanyRnD
     {
         static Dictionary<string, List<(string moon, float pct)>> where;
         static int levelsSeen = -1;
+        /// <summary>Work the list out again (what counts as research scrap changed).</summary>
+        public static void Reset() { where = null; levelsSeen = -1; }
 
         /// <summary>Moons an item spawns on, with its chance among that moon's scrap, best first.</summary>
         public static List<(string moon, float pct)> Where(string item)
@@ -103,13 +105,14 @@ namespace CompanyRnD
         {
             var sb = new System.Text.StringBuilder("COMPANY R&D: SPECIMEN COLLECTION\n\n");
             int have = 0;
-            foreach (var k in Specimens.Kinds)
+            var kinds = Specimens.Kinds.Where(k => Rules.ItemOn(k.Item)).ToList();
+            foreach (var k in kinds)
             {
                 bool got = Store.S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(k.Item));
                 if (got) have++;
                 sb.AppendLine($"[{(got ? "x" : " ")}] {(got || Plugin.Config2.Spoilers.Value ? k.Name : "???")}{(k.Big ? " (tissue sample)" : "")}");
             }
-            sb.AppendLine($"\n{have}/{Specimens.Kinds.Length} researched." + (have == Specimens.Kinds.Length ? " A complete collection. The Company is mildly impressed." : ""));
+            sb.AppendLine($"\n{have}/{kinds.Count} researched." + (have == kinds.Count ? " A complete collection. The Company is mildly impressed." : ""));
             return sb.ToString();
         }
     }

@@ -206,6 +206,29 @@ The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`,
 - **Upgrades:** `BuyStockVersion` (off): also sell un-upgraded "(stock)" vanilla gear once you've upgraded it
 - **Modded scrap:** extra tags
 - **Debug:** the `crd` chat commands
+- **Gear - ..., Vanilla - ... and Scrap and specimens:** settings for each item (see below)
+
+### Per-item settings (for modpack makers)
+The defaults play exactly like the mod without them. **The host's settings apply to everyone** and are sent to players when they join.
+
+| Section | Setting | What it does |
+|---|---|---|
+| `Gear - <name>` | `Enabled` | Off: it can't be researched, bought, made or used, and passive effects stop. |
+| `Vanilla - <item>` | `Enabled` | Off: that item works like vanilla, even if it was upgraded before. |
+| `Scrap and specimens` | one per item | Off: the scrap doesn't spawn, or the Specimen Jar can't collect that specimen. Any you already have can still be researched. |
+| both item sections | `<Path>Gain` (0 to 100, default 1) | Multiplies what each level gives. 2 = each level counts as two, 0.5 = as half, **0 = turns that path off**. |
+| both item sections | `<Path>CostCurve` (0 to 100, default 0) | Scrap cost: step *n* takes curve^(n-1) pieces, so 1 = always one piece and 3 = 1, 3, 9... Values below 1 count as 1, except **0, which uses `CostCurveBase`** from `[Balance]`. |
+
+`<Path>` is `Effect`, `Duration`, `Cooldown` or `Yield`. Each item only lists the paths it has.
+
+- **Saves are safe:** they store the plain researched levels, so changing a setting never damages one. Turning an item back on brings its research back.
+- **Whole numbers:** things that only come whole (damage, shells, quotas, uses, items) round down. With a small gain, some steps change nothing by themselves, and the bench says how many steps the next change takes.
+- **Caps:** capped gear (such as Featherfall and the Recall Beacon) keeps the same best result. The gain only changes how many levels it takes to get there.
+- **Required gear:** if gear needs something that's off (the Shrink Ray needs the Arc Rifle), that requirement is skipped.
+- **Dead ends:** if everything an item is researched from is off, the log warns you at startup.
+- **Copies you already have:** Breaching Hammers, Frag Grenades, Portable Mines and shotguns keep working when their gear is off.
+- **Registration:** disabled items stay registered with the game, so saves and joining players aren't affected.
+- **Changing settings mid-game:** changes made with an in-game config editor apply straight away. If you edit the file by hand, restart the game.
 
 ## Building
 - **Mod:** .NET SDK 8. In `src/CompanyRnD`, run `dotnet build -c Release`. It builds against your Lethal Company install and a BepInEx profile with LethalLib; the paths are at the top of `CompanyRnD.csproj`.

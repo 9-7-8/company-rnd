@@ -10,14 +10,14 @@ namespace CompanyRnD
     internal static class Lidar
     {
 
-        public static float Range(int lvl) => 15f + 5f * lvl;
-        public static float Seconds(int lvl) => 4f + 2f * lvl;
+        public static float Range(float lvl) => 15f + 5f * lvl;
+        public static float Seconds(float lvl) => 4f + 2f * lvl;
 
-        public static void Pulse(Vector3 from, int lvl)
+        public static void Pulse(Vector3 from, float lvl)
         {
             var mat = Glow(new Color(0.3f, 0.95f, 1f));
             if (mat == null) { Plugin.Log.LogWarning("LIDAR: no material for the dots"); return; }
-            int rays = 600 + 200 * lvl;
+            int rays = Mathf.Min(10000, 600 + Mathf.RoundToInt(200 * lvl)); // capped, so a big gain in the config can't stall the game
             float range = Range(lvl);
             int mask = StartOfRound.Instance != null ? StartOfRound.Instance.collidersAndRoomMaskAndDefault : ~0;
             var hits = new List<Vector3>(rays);

@@ -76,6 +76,7 @@ Works with other mods out of the box. Modded scrap and moons are picked up autom
 - **Everyone in the lobby needs the mod.** The host's save holds the research.
 - **Getting fired:** by default you keep your research. What you keep is set in the config.
 - **Settings:** config file `BepInEx/config/nine78.companyrnd.cfg`.
+- **For modpack makers:** every item, specimen and vanilla upgrade can be turned off. For each upgrade path, you can also set how much scrap it costs and how much each level gives. The host's settings apply to everyone, and the defaults change nothing. Details are on GitHub.
 - **Known rough edges in 0.3:**
   - The Turret SMG model can look see-through or sit at an odd angle.
   - Most creature interactions have only been tested lightly.
