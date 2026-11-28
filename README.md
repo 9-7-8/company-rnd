@@ -5,7 +5,7 @@ A Lethal Company mod that turns the Company moon into a home base. Bring scrap b
 > **Status: early development.** It's playable and being tested. Expect rough edges.
 
 ## Installing
-Requires **BepInExPack** and **LethalLib**. Everyone in the lobby needs the mod. It's tested alongside **More Company** and **Lategame Upgrades**.
+Get it from Thunderstore: **[9_7_8-CompanyRnD](https://thunderstore.io/c/lethal-company/p/9_7_8/CompanyRnD/)** (install with a mod manager such as r2modman or the Thunderstore app). Requires **BepInExPack** and **LethalLib**. Everyone in the lobby needs the mod. It's tested alongside **More Company** and **Lategame Upgrades**.
 
 ## How it plays
 - **Research robots** stand at benches on the ground outside the ship at the Company. Each station is a robot and its bench, and new robots line up to the left of the first one.
