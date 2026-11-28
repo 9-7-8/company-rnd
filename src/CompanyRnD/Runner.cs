@@ -147,10 +147,11 @@ namespace CompanyRnD
             if (options.Count > 0)
             {
                 if (optionItem != held.itemProperties.itemName) { optionItem = held.itemProperties.itemName; optionIndex = 0; }
-                if (Pressed(Key.R)) optionIndex = (optionIndex + 1) % options.Count;
+                if (Pressed(Key.R)) { optionIndex = (optionIndex + 1) % options.Count; TestLog.Log("RESEARCH", $"cycle item=\"{held.itemProperties.itemName}\" option={optionIndex + 1}/{options.Count} label=\"{options[optionIndex].label}\""); }
                 optionIndex %= options.Count;
                 var o = options[optionIndex];
-                prompt = $"Research : {E}";
+                // the project is named in the centre prompt too, so the choice shows even if the top-right tips are covered
+                prompt = options.Count > 1 ? $"{o.label}  [R: next {optionIndex + 1}/{options.Count}]\nResearch : {E}" : $"{o.label}\nResearch : {E}";
                 tips = options.Count > 1
                     ? new[] { $"Project: {o.label}", $"Next project ({optionIndex + 1}/{options.Count}) : [R]" }
                     : new[] { $"Project: {o.label}" };
@@ -172,11 +173,15 @@ namespace CompanyRnD
 
         /// <summary>Shows our lines in the game's top-right control tips while they apply, then gives the
         /// tips back to whatever the player is holding.</summary>
+        static GrabbableObject tipsHeld;
         static void ApplyTips(PlayerControllerB p)
         {
             var hud = HUDManager.Instance;
             if (hud == null) return;
-            bool same = tips == null ? shownTips == null : shownTips != null && tips.SequenceEqual(shownTips);
+            // what you hold sets its own tips when you switch to it, covering ours: show ours again whenever that changes
+            var holding = p?.currentlyHeldObjectServer;
+            bool same = holding == tipsHeld && (tips == null ? shownTips == null : shownTips != null && tips.SequenceEqual(shownTips));
+            tipsHeld = holding;
             if (same) return;
             if (tips != null) hud.ChangeControlTipMultiple(tips, false, null);
             else if (p?.currentlyHeldObjectServer != null) p.currentlyHeldObjectServer.SetControlTipsForItem();
