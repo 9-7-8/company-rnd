@@ -8,3 +8,4 @@
   - GualtierisGG, "3D Low Poly Potions and Flasks" (Stim Shot)
   - Kenney, "Factory Kit" (jetpack thruster)
   - CreativeTrio, "Jar" (Specimen Jar)
+- **Ceiling Hook model:** "Grapple Gun Low Poly / Claw" (https://skfb.ly/orEIO) by Shaz is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/). Changes: textures baked into one 128 px texture, rescaled.
