@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.3.0 (2026-11-27): first public release
+- **Research robots** at benches on the Company moon. Bring scrap home, put it on a bench, and research finishes on the next deadline day. You pick the project after placing the item, with R.
+- **Research tracks:** stronger, lasts longer or more uses, more at a time, recharges faster. There's no cap; each step costs more copies of the item.
+- **Passive gear:** Featherfall, Plating, Hushed Steps, Low Profile, Headlamp (H toggles it), Wayfinder, Fog Vision, Float Vest and Hoarding Exoskeleton.
+- **Usable gear:** Recall Beacon, Relay Beacon, LIDAR Pulse, Trap Jammer, Scare Horn, Stim Shot and Flare Pack.
+- **Weapons:** Breaching Hammer, Portable Mine (thrown), Frag Grenade, Company Shotgun, and the Turret SMG, Arc Rifle, Shrink Ray and Freeze Ray (the Freeze Ray chills, then freezes; frozen enemies take double damage).
+- **Specimens:** the Specimen Jar, tissue samples from big creatures, and Spore Bomb, Slime Trap, Ceiling Hook, Shade Cloak, Stasis Mine and Music Box Decoy.
+- **Upgrade paths for every piece of vanilla gear**, including the shovel, knife, flashlights, shotgun (more shells, more damage, faster reloads), zap gun, stun grenade and lockpicker.
+- **The Company as a base:** items left there stay, ship furniture can be placed outside, the drop ship opens by itself, and broken robots found as scrap can be repaired into more robots.
+- **164 robot colours**, plus your own.
+- **Terminal pages:** `RND` (status, unlocked, items, moons, codex, collection).
+- **Known rough edges:** the Turret SMG model may look see-through or sit at an odd angle. Most monster interactions were tested on the Company moon only.
