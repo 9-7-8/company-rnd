@@ -145,7 +145,7 @@ namespace CompanyRnD
             V("v_ladder", "Extension ladder", new[] { "duration" }, "Stays up longer.", null),
             V("v_lockpicker", "Lockpicker", new[] { "cooldown" }, "Picks locks faster.", null),
             V("v_tzp", "TZP-Inhalant", new[] { "duration" }, "Each can lasts longer.", null),
-            V("v_radar", "Radar-booster", new[] { "duration" }, "The battery lasts longer.", null),
+            V("v_radar", "Radar-booster", new[] { "cooldown" }, "Its flash recharges faster.", null),
             V("v_spray", "Spray paint", new[] { "duration" }, "Each can holds more paint.", null),
             V("v_weed", "Weed killer", new[] { "duration" }, "Each bottle holds more.", null),
             V("v_stun", "Stun grenade", new[] { "effect" }, "Stuns every enemy around it, further away and for longer.",

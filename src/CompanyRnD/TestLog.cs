@@ -116,7 +116,7 @@ namespace CompanyRnD
         [HarmonyPatch(typeof(ShotgunItem), "ShootGun")]
         internal static class ShotLog
         {
-            static void Postfix(ShotgunItem __instance) { if (On) Log("SHOTGUN", $"fired shells_left={__instance.shellsLoaded} max={VanillaUpgrades.MaxShells()} holder={(__instance.playerHeldBy != null ? "player" : "nutcracker")}"); }
+            static void Postfix(ShotgunItem __instance) { if (On) Log("SHOTGUN", $"fired shells_left={__instance.shellsLoaded} max={VanillaUpgrades.MaxShells()} holder={(__instance.playerHeldBy != null ? "player" : "none (nutcracker or a misfire)")}"); }
         }
 
         [HarmonyPatch(typeof(ShotgunItem), "ReloadGunEffectsClientRpc")]

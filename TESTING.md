@@ -97,6 +97,26 @@ Have the friend use a few items while you host. Both logs show the same `PLACED`
 - **Looks:** no pink textures. A broken robot keeps its colours on the bench, and the apparatus shows on the bench while it's researched.
 - **Gear and weapons:** the Frag Grenade explodes (damage untested). The Portable Mine works, but its placement has changed since. The Spore Bomb works at Gordion. The Ceiling Hook pulls you up (it has a new model since).
 
+## Confirmed from the log (2026-11-27, Gordion session)
+Read from `[RNDTEST]` lines; no errors from the mod in that session.
+- **Start-up:** bundle loaded, 42 game methods patched.
+- **Research:** 13 projects started from scrap, specimens and vanilla gear (Boombox, Shovel, Walkie-talkie, Spray paint).
+- **Holding:** every item held showed visible renderers and no pink.
+- **Gear:**
+  - Recall Beacon teleported you.
+  - Relay Beacon marked a spot (its second use, the teleport back, wasn't tried).
+  - LIDAR Pulse: 790 of 800 rays hit.
+  - Stim Shot: speed boost.
+  - Ceiling Hook pulled twice (it stops about 2 m below a ceiling anchor, as your body can't go into the ceiling).
+  - Spore Bomb, Slime Trap and Music Box Decoy placed; the decoy's jester tune loaded.
+  - Cooldown blocks work, and unlimited uses (`crd test`) held.
+- **Weapons:**
+  - Arc Rifle, Turret SMG, Shrink Ray and Freeze Ray fire and drain the battery by the right amounts (no enemy was hit).
+  - Portable Mine: landed by you, so it was moved 2.5 m ahead, armed a second later, and later went off (set off by the frag grenade nearby).
+  - Frag Grenade exploded.
+- **Not reached yet:** anything needing an enemy (damage, stuns, freeze/shatter, shrink, jar catch), the Trap Jammer next to a turret or mine, Stasis Mine, Shade Cloak, the hammer on a door, and finishing a vanilla upgrade to see it applied.
+- **One death:** "Blast" on a moon after leaving Gordion. No landmine went off before it (that would be logged), so it wasn't one of ours; probably an Old Bird or a modded explosive.
+
 ## If something goes wrong
 Tell me; I read the log myself. It's at:
 `%APPDATA%\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\HomeBase-dev\BepInEx\LogOutput.log`
