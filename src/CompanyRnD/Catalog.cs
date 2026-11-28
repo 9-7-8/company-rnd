@@ -135,6 +135,7 @@ namespace CompanyRnD
                 DescribeLevel = l => $"burns {60 + 30 * l} s" },
             // ---- upgrade paths for vanilla gear (the user, 2026-11-27): research the item itself ----
             V("v_shovel", "Shovel", new[] { "effect", "cooldown" }, "Hits harder; swings come round faster.", l => $"hits {l}x as hard"),
+            V("v_knife", "Kitchen knife", new[] { "effect", "cooldown" }, "Hits harder; stabs come faster.", l => $"+{l - 1} damage a hit"),
             V("v_flashlight", "Flashlight", new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1)}% light"),
             V("v_proflashlight", "Pro-flashlight", new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1)}% light"),
             V("v_walkie", "Walkie-talkie", new[] { "effect", "duration" }, "Picks up voices from further away; the battery lasts longer.", l => $"{100 + 25 * (l - 1)}% pickup range"),

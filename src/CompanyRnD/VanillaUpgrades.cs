@@ -69,6 +69,13 @@ namespace CompanyRnD
             }
             foreach (var s in Object.FindObjectsOfType<Shovel>())
                 if (s.itemProperties?.itemName == "Shovel") s.shovelHitForce = EffectLevel(IdFor(s) ?? "v_shovel");
+            foreach (var k in Object.FindObjectsOfType<KnifeItem>())
+            {
+                var id = IdFor(k); if (id == null) continue;
+                int key = k.GetInstanceID();
+                if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = k.knifeHitForce;
+                k.knifeHitForce = Mathf.RoundToInt(b) + EffectLevel(id) - 1;
+            }
             foreach (var f in Object.FindObjectsOfType<FlashlightItem>())
             {
                 var id = IdFor(f); if (id == null || f.flashlightBulb == null) continue;
@@ -134,6 +141,19 @@ namespace CompanyRnD
             if (lvl <= 1) return;
             foreach (var e in Object.FindObjectsOfType<EnemyAI>())
                 if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < 12f) Weapons.StunHere(e, 5f + 1.5f * (lvl - 1));
+        }
+
+        // ---------------- the knife can deal damage again sooner (vanilla: 0.43 s between hits) ----------------
+        [HarmonyPatch(typeof(KnifeItem), "HitKnife")]
+        internal static class KnifePatch
+        {
+            static void Postfix(KnifeItem __instance)
+            {
+                var id = IdFor(__instance); if (id == null) return;
+                // a hit that dealt damage just stamped the time: move the stamp back so the next hit comes sooner
+                if (Mathf.Abs(__instance.timeAtLastDamageDealt - Time.realtimeSinceStartup) < 0.001f)
+                    __instance.timeAtLastDamageDealt -= 0.43f * (1f - TimeShare(id));
+            }
         }
 
         // ---------------- shovel swings and shotgun reloads are faster ----------------
