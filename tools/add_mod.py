@@ -4,7 +4,8 @@ and lists it in the profile's mods.yml. Its dependencies must already be install
 import json, os, shutil, sys, time, urllib.request, zipfile
 
 ns, name, dl = sys.argv[1], sys.argv[2], sys.argv[3]
-PROFILE = os.path.join(os.environ["APPDATA"], "Thunderstore Mod Manager", "DataFolder", "LethalCompany", "profiles", "HomeBase-dev")
+# which profile: RND_PROFILE (default HomeBase-dev)
+PROFILE = os.path.join(os.environ["APPDATA"], "Thunderstore Mod Manager", "DataFolder", "LethalCompany", "profiles", os.environ.get("RND_PROFILE", "HomeBase-dev"))
 UA = {"User-Agent": "lc-dev-setup"}
 key = f"{ns}-{name}"
 with urllib.request.urlopen(urllib.request.Request(f"https://thunderstore.io/api/experimental/package/{ns}/{name}/", headers=UA)) as r:
