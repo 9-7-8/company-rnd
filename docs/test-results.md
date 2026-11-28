@@ -67,3 +67,4 @@ Read from `[RNDTEST]` lines; no errors from the mod in that session.
 - **Terminal:** `RND`, `RND STATUS`, `RND UNLOCKED`, `RND ITEMS`, `RND MOONS`, `RND CODEX` and `RND COLLECTION` all open without errors.
 - **Turret SMG:** its parts are not mirrored (no `mirrored_part` lines), so that wasn't why it looks see-through.
 - **R after placing:** with a shovel on the bench, R switches the project.
+- **Renaming:** a space in a robot's name types fine, and you don't jump.
