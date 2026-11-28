@@ -53,6 +53,7 @@ namespace CompanyRnD
             item.name = "CompanyRnD_" + name.Replace(" ", "") + "Item";
             item.itemName = name; item.spawnPrefab = prefab; item.isScrap = scrap; item.weight = weight;
             item.minValue = min; item.maxValue = max; item.canBeGrabbedBeforeGameStart = true;
+            item.disallowUtilitySlot = true; // picked up into your hands like other gear, not onto the utility belt
             var def = gearId != null ? Catalog.Get(gearId) : null;
             item.toolTips = gearId != null ? new[] { def != null && def.Battery > 0 ? "Fire : [LMB]" : "Use : [LMB]" } : new string[0];
             if (def != null && def.Battery > 0) { item.requiresBattery = true; item.batteryUsage = 600f; }

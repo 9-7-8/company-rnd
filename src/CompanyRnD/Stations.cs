@@ -457,6 +457,14 @@ namespace CompanyRnD
         }
 
         /// <summary>Copies only the meshes of an item prefab: no scripts, no network object, no colliders.</summary>
+        /// <summary>Layers that hold helpers rather than the visible model: scan markers, radar dots, trigger boxes.
+        /// (Only copying the item's own layer missed models like the apparatus and the zap gun, which use other layers.)</summary>
+        static bool HelperLayer(int layer)
+        {
+            var n = LayerMask.LayerToName(layer);
+            return n == "ScanNode" || n == "MapRadar" || n == "Triggers" || n == "InteractableObject";
+        }
+
         internal static GameObject VisualCopy(GameObject prefab)
         {
             var root = new GameObject("ScrapVisual");
@@ -465,12 +473,12 @@ namespace CompanyRnD
             {
                 var mf = mr.GetComponent<MeshFilter>();
                 // skip helper boxes (scan marker, trigger volumes): only the visible model, on the item's own layer
-                if (mf?.sharedMesh == null || !mr.enabled || !mr.gameObject.activeSelf || mr.gameObject.layer != prefab.layer
+                if (mf?.sharedMesh == null || !mr.enabled || !mr.gameObject.activeSelf || HelperLayer(mr.gameObject.layer)
                     || mr.name.IndexOf("scan", System.StringComparison.OrdinalIgnoreCase) >= 0) continue;
                 AddMesh(root, mf.sharedMesh, mr.sharedMaterials, inv * mr.transform.localToWorldMatrix, prefab.transform.lossyScale);
             }
             foreach (var smr in prefab.GetComponentsInChildren<SkinnedMeshRenderer>(true))
-                if (smr.sharedMesh != null) AddMesh(root, smr.sharedMesh, smr.sharedMaterials, inv * smr.transform.localToWorldMatrix, prefab.transform.lossyScale);
+                if (smr.sharedMesh != null && smr.enabled && !HelperLayer(smr.gameObject.layer)) AddMesh(root, smr.sharedMesh, smr.sharedMaterials, inv * smr.transform.localToWorldMatrix, prefab.transform.lossyScale);
             return root;
         }
 
