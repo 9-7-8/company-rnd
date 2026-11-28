@@ -38,13 +38,16 @@ namespace CompanyRnD
         static string header = "";
         static PlayerControllerB player;
         static bool typing; static string typed = ""; static Action<string> onTyped;
+        const int VisibleRows = 14;       // what fits in the box
+        static int scroll;                // first row shown
+        static bool followSelection = true;
 
         public static bool IsOpen => canvasGo != null && canvasGo.activeSelf;
 
         public static void Open(PlayerControllerB p, string heading, Func<List<Row>> rowBuilder)
         {
             Ensure();
-            player = p; header = heading; build = rowBuilder; selected = -1; typing = false;
+            player = p; header = heading; build = rowBuilder; selected = -1; typing = false; scroll = 0; followSelection = true;
             openedFrame = Time.frameCount;
             canvasGo.SetActive(true);
             p.disableLookInput = true; p.disableMoveInput = true; p.disableInteract = true;
@@ -103,16 +106,20 @@ namespace CompanyRnD
             // close: Tab, Esc (also the game's own menu key, whatever it's bound to), or start walking (W/A/S/D)
             bool walk = kb.wKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame;
             if (kb.tabKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame || MenuKeyPressed() || walk) { Close(); return; }
-            if (kb.upArrowKey.wasPressedThisFrame) Move(-1);
-            if (kb.downArrowKey.wasPressedThisFrame) Move(1);
+            if (kb.upArrowKey.wasPressedThisFrame) { Move(-1); followSelection = true; }
+            if (kb.downArrowKey.wasPressedThisFrame) { Move(1); followSelection = true; }
 
             var mouse = Mouse.current;
             int hover = -1;
             if (mouse != null)
             {
                 var mp = mouse.position.ReadValue();
-                for (int i = 0; i < rows.Count && i < views.Count; i++)
-                    if (views[i].Go.activeSelf && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)views[i].Go.transform, mp, null)) { hover = i; break; }
+                for (int i = 0; i < views.Count && scroll + i < rows.Count; i++)
+                    if (views[i].Go.activeSelf && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)views[i].Go.transform, mp, null)) { hover = scroll + i; break; }
+                // the mouse wheel scrolls the list
+                float wheel = mouse.scroll.ReadValue().y;
+                if (wheel > 0.1f) { scroll--; followSelection = false; }
+                else if (wheel < -0.1f) { scroll++; followSelection = false; }
                 if (hover >= 0 && rows[hover].Selectable && mouse.delta.ReadValue().sqrMagnitude > 0.5f) selected = hover;
             }
             bool choose = !firstFrame && (kb.eKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame);
@@ -149,15 +156,24 @@ namespace CompanyRnD
             if (typing) { rows.Add(new Row { Text = "" }); rows.Add(new Row { Text = $"New name: {typed}_" }); }
             if (selected >= rows.Count || (selected >= 0 && !rows[selected].Selectable)) selected = rows.FindIndex(r => r.Selectable);
             title.text = header.ToUpperInvariant();
-            while (views.Count < rows.Count) views.Add(MakeRow());
+            // only VisibleRows fit in the box (the user, 2026-11-27: long menus overflowed): show a window that scrolls
+            if (typing) scroll = rows.Count - VisibleRows;                       // the name being typed is at the bottom
+            else if (followSelection && selected >= 0)
+            {
+                if (selected < scroll + 1) scroll = selected - 1;               // keep the line above in view (often its heading)
+                if (selected >= scroll + VisibleRows) scroll = selected - VisibleRows + 1;
+            }
+            scroll = Mathf.Clamp(scroll, 0, Mathf.Max(0, rows.Count - VisibleRows));
+            while (views.Count < VisibleRows) views.Add(MakeRow());
             for (int i = 0; i < views.Count; i++)
             {
                 var v = views[i];
-                if (i >= rows.Count) { v.Go.SetActive(false); continue; }
+                int ri = scroll + i;
+                if (ri >= rows.Count) { v.Go.SetActive(false); continue; }
                 v.Go.SetActive(true);
-                var r = rows[i];
+                var r = rows[ri];
                 var t = (r.Text ?? "").ToUpperInvariant();
-                bool sel = r.Selectable && i == selected && !typing;
+                bool sel = r.Selectable && ri == selected && !typing;
                 if (r.Selectable) t = (sel ? "> " : "  ") + t;
                 v.Text.text = t;
                 v.Bg.enabled = sel && r.Enabled;
@@ -165,9 +181,11 @@ namespace CompanyRnD
                 if (!r.Enabled) c.a = 0.4f;
                 v.Text.color = c;
             }
+            int above = scroll, below = Mathf.Max(0, rows.Count - scroll - VisibleRows);
+            string more = above > 0 || below > 0 ? $"     {(above > 0 ? $"^{above} " : "")}{(below > 0 ? $"v{below} " : "")}MORE" : "";
             footer.text = typing
                 ? "SAVE : [ENTER]     CANCEL : [ESC]"
-                : $"SELECT : [UP/DOWN]     CHOOSE : {Keys.Label("Interact", "E")}     CLOSE : [ESC]";
+                : $"SELECT : [UP/DOWN]     CHOOSE : {Keys.Label("Interact", "E")}     CLOSE : [ESC]{more}";
         }
 
         // ---------------- canvas ----------------
