@@ -19,6 +19,15 @@ def pkg(ident):
             err = e; time.sleep(2)
     raise err
 
+MAX_MB = float(os.environ.get("MAX_MB", "0"))  # 0 = no limit; otherwise skip anything bigger, and whatever needs it
+
+def size_mb(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA, method="HEAD"), timeout=30) as r:
+            return int(r.headers.get("Content-Length") or 0) / 1048576
+    except Exception:
+        return 0
+
 want = [l.strip() for l in open(listfile, encoding="utf-8") if l.strip()]
 order, seen, notes = [], set(), []
 def visit(ident, why):
@@ -26,8 +35,17 @@ def visit(ident, why):
     seen.add(ident)
     p = pkg(ident)
     if p.get("is_deprecated"): notes.append(f"{ident} is deprecated (needed by {why})")
-    for d in p["latest"]["dependencies"]: visit(d.rsplit("-", 1)[0], ident)
+    if MAX_MB:
+        mb = size_mb(p["latest"]["download_url"])
+        if mb > MAX_MB:
+            notes.append(f"{ident} is {mb:.0f} MB, over {MAX_MB:.0f}: skipped (needed by {why})"); too_big.add(ident); return
+    for d in p["latest"]["dependencies"]:
+        dep = d.rsplit("-", 1)[0]
+        visit(dep, ident)
+        if dep in too_big:
+            notes.append(f"{ident} skipped: it needs {dep}, which is too big"); too_big.add(ident); return
     order.append(ident)
+too_big = set()
 for w in want: visit(w, "your list")
 print("TO ADD", len(order), "(", len([o for o in order if o in want]), "wanted +", len([o for o in order if o not in want]), "dependencies )")
 for n in notes: print("NOTE", n)
