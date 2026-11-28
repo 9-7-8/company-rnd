@@ -201,7 +201,9 @@ namespace CompanyRnD
                     if (Catalog.Has(g, "effect") && pr.EffectLevel < g.MaxEffect)
                         list.Add((g, "effect", $"{g.Vanilla}: stronger ({pr.EffectCopies + 1}/{Research.CopiesNeeded(pr.EffectLevel)} to level {pr.EffectLevel + 1})"));
                     if (Catalog.Has(g, "duration") && pr.DurationLevel < VanillaUpgrades.MaxDuration)
-                        list.Add((g, "duration", $"{g.Vanilla}: lasts longer ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {VanillaUpgrades.Lasts(g, pr.DurationLevel + 1):0.#}x)"));
+                        list.Add((g, "duration", g.Id == "v_shotgun"
+                            ? $"Shotgun: more shells ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {3 + pr.DurationLevel})"
+                            : $"{g.Vanilla}: lasts longer ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {VanillaUpgrades.Lasts(g, pr.DurationLevel + 1):0.#}x)"));
                     if (Catalog.Has(g, "cooldown") && pr.CooldownLevel < VanillaUpgrades.MaxCooldown)
                         list.Add((g, "cooldown", $"{g.Vanilla}: faster ({pr.CooldownCopies + 1}/{Research.CopiesNeeded(pr.CooldownLevel + 1)} to level {pr.CooldownLevel + 1})"));
                     continue;

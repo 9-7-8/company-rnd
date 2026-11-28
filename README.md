@@ -75,7 +75,7 @@ Every piece of vanilla store gear has an upgrade path. Put the item itself on a 
 | Extension ladder | | stays up longer | |
 | TZP-Inhalant, Spray paint, Weed killer | | each can lasts longer | |
 | Lockpicker | | | picks faster |
-| Shotgun | | | reloads faster |
+| Shotgun | more damage a shot | holds more shells (3, 4, … up to 8) | reloads faster |
 
 Each effect level is +25%, each duration level +50% (up to 6 levels), and each cooldown level 20% faster (up to 5). With `[Upgrades] BuyStockVersion = true`, the store also sells an un-upgraded "(stock)" copy of each.
 

@@ -57,7 +57,7 @@ namespace CompanyRnD
             {
                 var parts = new List<string>();
                 if (Has(g, "effect")) parts.Add(d);
-                if (Has(g, "duration")) parts.Add($"lasts {VanillaUpgrades.Lasts(g, p.DurationLevel):0.#}x as long");
+                if (Has(g, "duration")) parts.Add(g.Id == "v_shotgun" ? $"holds {2 + p.DurationLevel} shells" : $"lasts {VanillaUpgrades.Lasts(g, p.DurationLevel):0.#}x as long");
                 if (Has(g, "cooldown")) parts.Add($"{Math.Round(100 * (1 - VanillaUpgrades.TimeShare(p.CooldownLevel)))}% faster");
                 return string.Join(", ", parts);
             }
@@ -149,7 +149,7 @@ namespace CompanyRnD
             V("v_weed", "Weed killer", new[] { "duration" }, "Each bottle holds more.", null),
             V("v_stun", "Stun grenade", new[] { "effect" }, "Stuns enemies for longer.", l => l <= 1 ? "vanilla stun" : $"stuns {5 + 1.5f * (l - 1):0.#} s"),
             V("v_zap", "Zap gun", new[] { "duration" }, "The battery lasts longer.", null),
-            V("v_shotgun", "Shotgun", new[] { "cooldown" }, "Reloads faster.", null),
+            V("v_shotgun", "Shotgun", new[] { "effect", "duration", "cooldown" }, "More damage a shot; holds more shells; reloads faster.", l => $"+{l - 1} damage a shot"),
             // ---- weapons ----
             new GearDef {
                 Id = "hammer", Name = Weapons.HammerName, Effect = "A slower, heavier shovel that also breaks locked doors open.",
