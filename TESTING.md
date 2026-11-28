@@ -12,7 +12,7 @@ date: 2026-11-27
    - **Gordion:** the Company moon, where `crd test` takes you.
    - **Moon, outside:** any live moon, outdoors.
    - **Moon, inside:** inside a live moon's facility.
-2. **Then send me (or just tell me to read)** `BepInEx\LogOutput.log` in the HomeBase-dev profile. Every test writes lines starting **`[RNDTEST]`**, and I check them against the "Log shows" column. You don't need to watch for numbers; just do the steps.
+2. **Then just tell me you're done.** I read `BepInEx\LogOutput.log` in the HomeBase-dev profile myself (it's on this machine; nothing to send). Every test writes lines starting **`[RNDTEST]`**, and I check them against the "Log shows" column. You don't need to watch for numbers; just do the steps.
 3. A few things only your eyes can judge: looks, sounds, how it feels. Those are marked **(look)**. Tell me what you saw.
 
 **Before you start:** the `[Debug]` section of the config needs `Commands = true` and `TestLog = true` (TestLog is on by default). In orbit, type `crd test` in chat (open it with **/**). It puts every research scrap, gear item and weapon in the ship, turns on unlimited uses and flies to Gordion. Other commands that help:
@@ -89,7 +89,7 @@ Research an upgrade first (bench, then `crd finish`), then:
 | **Lockpicker** on a locked door (Moon, inside) | `UPGRADE lockpick speed=…x` |
 
 ## 7. Multiplayer (with a friend, any of the above)
-Have the friend use a few items while you host. Both logs show the same `PLACED`, `STUN`, `FREEZE`, `SHRINK` and `CLOAK` lines, marked `host` in yours and `client` in theirs. Send both logs if you can.
+Have the friend use a few items while you host. Both logs show the same `PLACED`, `STUN`, `FREEZE`, `SHRINK` and `CLOAK` lines, marked `host` in yours and `client` in theirs. Their log is on their machine, so send me that one if you can.
 
 ## Confirmed so far (2026-11-27)
 - **Research:** start research, take back the same day, and `crd finish`.
@@ -98,5 +98,5 @@ Have the friend use a few items while you host. Both logs show the same `PLACED`
 - **Gear and weapons:** the Frag Grenade explodes (damage untested). The Portable Mine works, but its placement has changed since. The Spore Bomb works at Gordion. The Ceiling Hook pulls you up (it has a new model since).
 
 ## If something goes wrong
-Send `BepInEx\LogOutput.log` from the profile folder:
+Tell me; I read the log myself. It's at:
 `%APPDATA%\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\HomeBase-dev\BepInEx\LogOutput.log`
