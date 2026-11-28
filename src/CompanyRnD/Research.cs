@@ -25,7 +25,7 @@ namespace CompanyRnD
             Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Mathf.Max(1f, Plugin.Config2.CostCurveBase.Value), step - 1)));
 
 
-        public const int MaxYield = 5;
+        public const int MaxYield = int.MaxValue; // no cap: each step just costs more
 
         /// <summary>Seconds between uses of a usable item: 30% shorter per level, never under 1 s (TECH-TREE L3).</summary>
         public static float CooldownFor(GearDef g, int level) => Mathf.Max(1f, (g?.Cooldown ?? 10f) * Mathf.Pow(0.7f, level));

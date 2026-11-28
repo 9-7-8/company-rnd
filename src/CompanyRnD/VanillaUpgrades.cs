@@ -20,7 +20,7 @@ namespace CompanyRnD
     /// Config Upgrades/BuyStockVersion (default off) also sells an un-upgraded "(stock)" copy of each in the store.</summary>
     internal static class VanillaUpgrades
     {
-        public const int MaxDuration = 6, MaxCooldown = 5;
+        public const int MaxDuration = int.MaxValue, MaxCooldown = int.MaxValue; // no caps: each step just costs more
 
         public static int EffectLevel(string id) => Mathf.Max(1, Store.S.Progress(id).EffectLevel);
         /// <summary>Strength multiplier: +25% per effect level above 1.</summary>

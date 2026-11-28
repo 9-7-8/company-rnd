@@ -15,7 +15,7 @@ namespace CompanyRnD
     internal static class GearEffects
     {
         public static float HushedMult(int l) => Mathf.Pow(0.75f, l);          // how far enemies hear you
-        public static float LowProfileMult(int l) => Mathf.Max(0.3f, Mathf.Pow(0.8f, l)); // how far enemies see you
+        public static float LowProfileMult(int l) => Mathf.Pow(0.8f, l); // how far enemies see you (no floor: no cap)
         public static float FogMult(int l) => 1f + 1.5f * l;                    // how much thinner the fog is
         public static float FloatMult(int l) => Mathf.Pow(0.6f, l);             // how fast you sink and run out of air
 

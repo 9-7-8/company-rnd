@@ -225,9 +225,9 @@ namespace CompanyRnD
         static readonly int EnemyMask = 1 << 19; // the game's "Enemies" layer
 
         /// <summary>Battery used per shot: 25% less per cooldown level (TECH-TREE: the battery is the magazine).</summary>
-        public static float Cost(GearDef g, int lvl) => Mathf.Max(0.01f, g.Battery * Mathf.Pow(0.75f, lvl));
+        public static float Cost(GearDef g, int lvl) => Mathf.Max(0.0001f, g.Battery * Mathf.Pow(0.75f, lvl));
         public static int Shots(GearDef g, int lvl) => Mathf.FloorToInt(1f / Cost(g, lvl));
-        public const int MaxBatteryLevel = 5;
+        public const int MaxBatteryLevel = int.MaxValue; // no cap: each step just costs more
 
         public static void Fire(GearItem it, PlayerControllerB p, GearDef g, GearProgress prog)
         {

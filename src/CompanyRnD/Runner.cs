@@ -198,7 +198,7 @@ namespace CompanyRnD
                 if (g.Vanilla != null)
                 {
                     // vanilla gear: straight to its upgrade tracks
-                    if (Catalog.Has(g, "effect") && pr.EffectLevel < g.MaxEffect)
+                    if (Catalog.Has(g, "effect") && (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect))
                         list.Add((g, "effect", $"{g.Vanilla}: stronger ({pr.EffectCopies + 1}/{Research.CopiesNeeded(pr.EffectLevel)} to level {pr.EffectLevel + 1})"));
                     if (Catalog.Has(g, "duration") && pr.DurationLevel < VanillaUpgrades.MaxDuration)
                         list.Add((g, "duration", g.Id == "v_shotgun"

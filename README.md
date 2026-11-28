@@ -77,7 +77,7 @@ Every piece of vanilla store gear has an upgrade path. Put the item itself on a 
 | Lockpicker | | | picks faster |
 | Shotgun | more damage a shot | holds more shells (3, 4, … up to 8) | reloads faster |
 
-Each effect level is +25%, each duration level +50% (up to 6 levels), and each cooldown level 20% faster (up to 5). With `[Upgrades] BuyStockVersion = true`, the store also sells an un-upgraded "(stock)" copy of each.
+Each effect level is +25% (the shovel and knife add a whole point of damage), each duration level +50%, and each cooldown level 20% faster. **There is no maximum**: every step just needs twice the copies of the last (1, 2, 4, 8…), so a shovel can, with enough shovels, hit absurdly hard and swing absurdly fast. With `[Upgrades] BuyStockVersion = true`, the store also sells an un-upgraded "(stock)" copy of each.
 
 ### Specimens
 Research the **Specimen Jar** (from a Jar of pickles), then hold it up to a creature and press **LMB**:
