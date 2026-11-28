@@ -36,7 +36,7 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 | You do | Log shows |
 |---|---|
 | Hold the **Turret SMG** | `MODEL mirrored_part …` if the mirrored-parts guess was right **(look):** solid, not see-through; flat with the barrel forward. If the angle is off: `crd turn 0 90 0` (or similar) |
-| Use the **Stim Shot** | **(look):** visible in your hand; hiss, jolt, green sparks |
+| Hold the **Stim Shot** | **(look):** it's visible in your hand (its sound and sparks are confirmed) |
 | Use any gear item | **(look):** uses left at the top right; the battery bar empties and refills with the cooldown |
 | Hold the ray guns | **(look):** Arc green, Shrink magenta, Freeze blue, all glowing |
 | Freeze Ray on a spawned monster | **(look):** it turns bluer with each hit, icy blue when frozen |

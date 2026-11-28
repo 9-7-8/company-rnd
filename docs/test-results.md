@@ -68,3 +68,5 @@ Read from `[RNDTEST]` lines; no errors from the mod in that session.
 - **Turret SMG:** its parts are not mirrored (no `mirrored_part` lines), so that wasn't why it looks see-through.
 - **R after placing:** with a shovel on the bench, R switches the project.
 - **Renaming:** a space in a robot's name types fine, and you don't jump.
+- **Stim Shot feedback:** the hiss and the visual effects play.
+- **Hoarding Exoskeleton:** works (level 1: real weight 1.15 felt as 1.13).
