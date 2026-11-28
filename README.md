@@ -71,7 +71,8 @@ Every piece of vanilla store gear has an upgrade path. Put the item itself on a 
 | Walkie-talkie | picks up voices from further | battery | |
 | Jetpack | more thrust | fuel | |
 | Stun grenade | stuns longer | | |
-| Boombox, Radar-booster, Zap gun | | battery | |
+| Zap gun | locks on and stuns faster | battery | |
+| Boombox, Radar-booster | | battery | |
 | Extension ladder | | stays up longer | |
 | TZP-Inhalant, Spray paint, Weed killer | | each can lasts longer | |
 | Lockpicker | | | picks faster |

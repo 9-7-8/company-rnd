@@ -162,7 +162,8 @@ namespace CompanyRnD
         {
             var owner = OwnerOf(stateMachine);
             if (owner == null || IdFor(owner) != id) return new WaitForSeconds(seconds); // a "(stock)" copy stays vanilla
-            return new WaitForSeconds(seconds * TimeShare(id));
+            // the zap gun gets faster with its effect level (the user, 2026-11-27); the rest with their cooldown level
+            return new WaitForSeconds(id == "v_zap" ? seconds / Strength(id) : seconds * TimeShare(id));
         }
         static readonly Dictionary<Type, FieldInfo> thisFields = new Dictionary<Type, FieldInfo>();
         static GrabbableObject OwnerOf(object sm)
@@ -249,6 +250,20 @@ namespace CompanyRnD
         {
             static MethodBase TargetMethod() => AccessTools.EnumeratorMoveNext(AccessTools.Method(typeof(ShotgunItem), "reloadGunAnimation"));
             static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> c) => MoreShells(c);
+        }
+
+        [HarmonyPatch]
+        internal static class ZapScanPatch
+        {
+            static MethodBase TargetMethod() => AccessTools.EnumeratorMoveNext(AccessTools.Method(typeof(PatcherTool), "ScanGun"));
+            static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code) => FasterWaits(code, "v_zap");
+        }
+
+        [HarmonyPatch]
+        internal static class ZapLockOnPatch
+        {
+            static MethodBase TargetMethod() => AccessTools.EnumeratorMoveNext(AccessTools.Method(typeof(PatcherTool), "beginShockGame"));
+            static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code) => FasterWaits(code, "v_zap");
         }
 
         [HarmonyPatch]
