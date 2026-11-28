@@ -66,13 +66,16 @@ namespace CompanyRnD
                     if (g.Id == "robot") { if (r.Track != "repair") return; }
                     else
                     {
-                        if (r.Track == "unlock" ? p.Unlocked : !p.Unlocked) return;
+                        if (g.Vanilla != null) { if (r.Track == "unlock") return; }           // vanilla gear needs no unlock
+                        else if (r.Track == "unlock" ? p.Unlocked : !p.Unlocked) return;
+                        if (g.Vanilla != null && r.Track == "duration" && p.DurationLevel >= VanillaUpgrades.MaxDuration) return;
+                        if (g.Vanilla != null && r.Track == "cooldown" && p.CooldownLevel >= VanillaUpgrades.MaxCooldown) return;
                         if (r.Track == "unlock" && g.Requires != null && !S.Progress(g.Requires).Unlocked) return;
                         if (r.Track == "effect" && g.MaxEffect > 0 && p.EffectLevel >= g.MaxEffect) return;
                         if (r.Track == "duration" && p.DurationLevel >= 11) return;
                         if (r.Track != "unlock" && !Catalog.Has(g, r.Track)) return;
                         if (r.Track == "yield" && p.YieldLevel >= MaxYield) return;
-                        if (r.Track == "cooldown" && (g.Battery > 0 ? p.CooldownLevel >= Weapons.MaxBatteryLevel : CooldownFor(g, p.CooldownLevel) <= 1f)) return;
+                        if (r.Track == "cooldown" && g.Vanilla == null && (g.Battery > 0 ? p.CooldownLevel >= Weapons.MaxBatteryLevel : CooldownFor(g, p.CooldownLevel) <= 1f)) return;
                     }
                     robot.Current = new Project
                     {

@@ -68,6 +68,14 @@ namespace CompanyRnD
                     foreach (var g in Catalog.Gear)
                     {
                         var p = S.Progress(g.Id);
+                        if (g.Vanilla != null)
+                        {
+                            if (p.EffectLevel <= 1 && p.DurationLevel == 0 && p.CooldownLevel == 0) continue;
+                            any = true;
+                            sb.AppendLine($"* {g.Vanilla} (upgraded)");
+                            sb.AppendLine($"  {Catalog.Summary(g, p)}");
+                            continue;
+                        }
                         if (!p.Unlocked) continue;
                         any = true;
                         int inStock = S.Robots.Sum(rb => rb.Ready.TryGetValue(g.Id, out var c) ? c : 0);

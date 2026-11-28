@@ -60,6 +60,23 @@ Carried like any item; **LMB** uses it. Bought or taken, it appears at your feet
 
 The four guns run on a **battery** (the battery is the magazine) and recharge on the ship's charger. Their **effect** track raises damage, and their **battery** track gives more shots per charge.
 
+### Upgrading vanilla gear
+Every piece of vanilla store gear has an upgrade path. Put the item itself on a bench (no unlock needed). Upgrades apply to **every** copy the crew has or buys.
+| Item | Stronger (effect) | Lasts longer (duration) | Faster (cooldown) |
+|---|---|---|---|
+| Shovel | hits harder | | swings faster |
+| Flashlight, Pro-flashlight | brighter, further | battery | |
+| Walkie-talkie | picks up voices from further | battery | |
+| Jetpack | more thrust | fuel | |
+| Stun grenade | stuns longer | | |
+| Boombox, Radar-booster, Zap gun | | battery | |
+| Extension ladder | | stays up longer | |
+| TZP-Inhalant, Spray paint, Weed killer | | each can lasts longer | |
+| Lockpicker | | | picks faster |
+| Shotgun | | | reloads faster |
+
+Each effect level is +25%, each duration level +50% (up to 6 levels), and each cooldown level 20% faster (up to 5). With `[Upgrades] BuyStockVersion = true`, the store also sells an un-upgraded "(stock)" copy of each.
+
 ### Specimens
 Research the **Specimen Jar** (from a Jar of pickles), then hold it up to a creature and press **LMB**:
 - **Small creatures** go into the jar if they're dead, stunned or shrunk (at effect level 3, even awake). The creature is gone and a **specimen** appears at your feet.

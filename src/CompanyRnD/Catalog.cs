@@ -21,6 +21,8 @@ namespace CompanyRnD
         public float Battery;                    // battery guns: share of a full charge one shot uses (0 = not a battery gun)
         public string SpawnItem;                 // gear that is a ready-made item (vanilla or a copy): its item name
         public string SpawnExtra; public int SpawnExtraCount; // and something that comes with it (shells)
+        public string Vanilla;                   // an upgrade path for this vanilla item (by item name): no unlock, upgrades every copy
+        public string[] VTracks;                 // which tracks that vanilla item has
         public string Requires;                  // another gear that has to be unlocked before this one can be researched
         public float Cooldown = 10f;             // usable gear: seconds between uses at cooldown level 0
         public string Model;                     // usable gear: our own prop model (Props/<Model>), used instead of the borrowed look when present
@@ -28,10 +30,17 @@ namespace CompanyRnD
 
     internal static class Catalog
     {
+        static GearDef V(string id, string item, string[] tracks, string effect, Func<int, string> describe) => new GearDef
+        {
+            Id = id, Name = item + " upgrades", Vanilla = item, VTracks = tracks, Items = new[] { item }, Effect = effect, BasePrice = 0,
+            MaxEffect = 5, DescribeLevel = describe ?? (l => effect),
+        };
+
         /// <summary>Which research tracks a piece of gear has (TECH-TREE "Gear tracks").</summary>
         public static string[] Tracks(GearDef g)
         {
             if (g.Id == "robot") return new[] { "repair" };
+            if (g.Vanilla != null) return g.VTracks;
             if (g.Battery > 0) return new[] { "effect", "cooldown" };          // damage, battery per shot
             if (g.SpawnItem != null) return new[] { "effect", "yield" };
             if (g.Look != null) return new[] { "effect", "duration", "yield", "cooldown" };
@@ -43,6 +52,14 @@ namespace CompanyRnD
         public static string Summary(GearDef g, GearProgress p)
         {
             var d = g.DescribeLevel != null ? g.DescribeLevel(p.EffectLevel) : g.Effect;
+            if (g.Vanilla != null)
+            {
+                var parts = new List<string>();
+                if (Has(g, "effect")) parts.Add(d);
+                if (Has(g, "duration")) parts.Add($"lasts {VanillaUpgrades.Lasts(g, p.DurationLevel):0.#}x as long");
+                if (Has(g, "cooldown")) parts.Add($"{Math.Round(100 * (1 - VanillaUpgrades.TimeShare(p.CooldownLevel)))}% faster");
+                return string.Join(", ", parts);
+            }
             if (g.Battery > 0) return $"{d}, {Weapons.Shots(g, p.CooldownLevel)} shots per charge";
             if (g.SpawnItem != null) return p.YieldLevel > 0 ? $"{d}, {1 + p.YieldLevel} at a time" : d;
             if (g.Look != null) return $"{d}, {Research.UsesName(p.DurationLevel)}, {1 + p.YieldLevel} at a time, {Research.CooldownFor(g, p.CooldownLevel):0.#} s recharge";
@@ -115,6 +132,22 @@ namespace CompanyRnD
                 Id = "flare", Name = "Flare Pack", Effect = "Drops a bright flare that burns for a while.",
                 Items = new[] { "Old phone" }, Tags = new[] { "light" }, BasePrice = 20, Look = "Old phone", Tint = new UnityEngine.Color(1f, 0.45f, 0.35f),
                 DescribeLevel = l => $"burns {60 + 30 * l} s" },
+            // ---- upgrade paths for vanilla gear (the user, 2026-11-27): research the item itself ----
+            V("v_shovel", "Shovel", new[] { "effect", "cooldown" }, "Hits harder; swings come round faster.", l => $"hits {l}x as hard"),
+            V("v_flashlight", "Flashlight", new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1)}% light"),
+            V("v_proflashlight", "Pro-flashlight", new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1)}% light"),
+            V("v_walkie", "Walkie-talkie", new[] { "effect", "duration" }, "Picks up voices from further away; the battery lasts longer.", l => $"{100 + 25 * (l - 1)}% pickup range"),
+            V("v_boombox", "Boombox", new[] { "duration" }, "The battery lasts longer.", null),
+            V("v_jetpack", "Jetpack", new[] { "effect", "duration" }, "More thrust; the fuel lasts longer.", l => $"{100 + 25 * (l - 1)}% thrust"),
+            V("v_ladder", "Extension ladder", new[] { "duration" }, "Stays up longer.", null),
+            V("v_lockpicker", "Lockpicker", new[] { "cooldown" }, "Picks locks faster.", null),
+            V("v_tzp", "TZP-Inhalant", new[] { "duration" }, "Each can lasts longer.", null),
+            V("v_radar", "Radar-booster", new[] { "duration" }, "The battery lasts longer.", null),
+            V("v_spray", "Spray paint", new[] { "duration" }, "Each can holds more paint.", null),
+            V("v_weed", "Weed killer", new[] { "duration" }, "Each bottle holds more.", null),
+            V("v_stun", "Stun grenade", new[] { "effect" }, "Stuns enemies for longer.", l => l <= 1 ? "vanilla stun" : $"stuns {5 + 1.5f * (l - 1):0.#} s"),
+            V("v_zap", "Zap gun", new[] { "duration" }, "The battery lasts longer.", null),
+            V("v_shotgun", "Shotgun", new[] { "cooldown" }, "Reloads faster.", null),
             // ---- weapons ----
             new GearDef {
                 Id = "hammer", Name = Weapons.HammerName, Effect = "A slower, heavier shovel that also breaks locked doors open.",
