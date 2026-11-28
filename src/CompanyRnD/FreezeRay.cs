@@ -20,6 +20,8 @@ namespace CompanyRnD
         static readonly Dictionary<ulong, (int hits, float until)> chilled = new Dictionary<ulong, (int, float)>(); // every game: slowing
         static readonly Dictionary<ulong, float> frozen = new Dictionary<ulong, float>();                          // every game: double damage
 
+        /// <summary>Hit by the Freeze Ray at least once and still slowed (the self-test checks this).</summary>
+        public static bool IsChilled(EnemyAI e) => e != null && (IsFrozen(e) || (chilled.TryGetValue(e.NetworkObjectId, out var c) && Time.time < c.until));
         public static bool IsFrozen(EnemyAI e) => e != null && frozen.TryGetValue(e.NetworkObjectId, out var until) && Time.time < until;
 
         /// <summary>Host: a Freeze Ray hit.</summary>

@@ -9,12 +9,20 @@ date: 2026-11-27
 Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results.md](docs/test-results.md).
 
 ## Automated self-test
-`sh tools/selftest.sh` starts the game itself (HomeBase-dev profile, LAN, a throwaway save that is deleted afterwards),
-runs scripted checks and quits; results go to `BepInEx/CompanyRnD-selftest.txt` in the profile. It refuses to start
-while the game is open. Checks (2026-11-27, 20, all passing): catalog, robot names, save round trips, every gear item
-spawns visibly, landing at the Company, stations, research start / unlock / effect / cancel, buying, making and taking
-gear, repairing a broken robot (and its new station), and no Company R&D errors in the log.
-It can't judge looks, sounds, feel or multiplayer; those stay on the list below.
+`sh tools/selftest.sh` starts the game itself (profile RnD-SelfTest: only Company R&D and LethalLib; any other profile
+can be named), hosts LAN on a throwaway save that is deleted afterwards, runs scripted checks and quits. Results go to
+`BepInEx/CompanyRnD-selftest.txt` in the profile. It refuses to start while the game is open, and gives up after 15 min.
+Checks (2026-11-27, 47, all passing):
+- **Experimentation, first:** landing, each battery weapon (Arc Rifle, Turret SMG, Shrink Ray, Freeze Ray) on a spawned
+  Hoarding bug, the Specimen Jar on a stunned one, every usable gadget outside, the Lidar and Jammer inside the facility,
+  the Relay Beacon (mark and return) and the Recall Beacon (from inside back to the ship), take-off.
+- **Orbit:** catalog, robot names, save file round trip, every gear item spawns visibly.
+- **The Company:** landing, stations, research start / unlock / effect / cancel, buying, making and taking gear,
+  repairing a broken robot and its new station, save round trip.
+- **After the Company:** leaving doesn't use up a one-moon effect; landing on a moon again; the effect runs out after it.
+- No Company R&D errors in the log.
+It can't judge looks, sounds, feel or multiplayer; those stay on the list below. (It hosts through the same call as the
+Host button: an earlier shortcut skipped it, and every moon landing hung.)
 
 ## How a test run works
 1. **You** do the steps below.

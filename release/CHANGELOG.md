@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.2 (not released yet)
+- **Fix:** the Portable Mine had no scan node, so the game logged an error every time one appeared.
+
 ## 0.3.1 (2026-11-27)
 - **Store page:** rewritten for players. It says what the mod is (late-game progression: upgrade everything by hunting the right scrap), how it plays, and how it works with other mods.
 - **Fix:** finishing a broken-robot repair could stop research from finishing that day (an error while the new robot was added). Found by the new automated self-test.
