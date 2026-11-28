@@ -36,3 +36,5 @@ Read from `[RNDTEST]` lines; no errors from the mod in that session.
 
 ## Confirmed later (2026-11-27)
 - **Ceiling Hook claw:** looks right (the claw leaves the gun on the rope and comes back).
+- **Arc Rifle damage** (Gordion, `crd enemy`): 2 damage a shot; a hoarding bug (3 HP) died on the second shot.
+- **Found by testing:** the Scare Horn reached the bug but the stun didn't take (`STUN … timer=-0.06`). Every stun from the mod was being ignored, because it reset the game's stun immunity to 0 and the game needs it below 0. Fixed; to retest.
