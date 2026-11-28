@@ -56,7 +56,8 @@ namespace CompanyRnD
             item.disallowUtilitySlot = true; // picked up into your hands like other gear, not onto the utility belt
             var def = gearId != null ? Catalog.Get(gearId) : null;
             item.toolTips = gearId != null ? new[] { def != null && def.Battery > 0 ? "Fire : [LMB]" : "Use : [LMB]" } : new string[0];
-            if (def != null && def.Battery > 0) { item.requiresBattery = true; item.batteryUsage = 600f; }
+            // battery guns use the battery bar for their charge; other gear uses it to show the cooldown (the user, 2026-11-27)
+            if (def != null) { item.requiresBattery = true; item.batteryUsage = 100000f; }
             item.saveItemVariable = gearId != null; // uses left
             item.meshVariants = new Mesh[0]; item.materialVariants = new Material[0]; item.clinkAudios = new AudioClip[0];
             item.spawnPositionTypes = new List<ItemGroup>();
@@ -65,7 +66,7 @@ namespace CompanyRnD
             if (gearId != null)
             {
                 var c = prefab.AddComponent<GearItem>(); c.GearId = gearId; g = c;
-                if (def != null && def.Battery > 0) c.insertedBattery = new Battery(false, 1f); // copies start fully charged
+                if (def != null) c.insertedBattery = new Battery(false, 1f); // copies start fully charged / ready
             }
             else g = prefab.AddComponent<PhysicsProp>();
             g.grabbable = true; g.grabbableToEnemies = true; g.itemProperties = item;
@@ -254,6 +255,21 @@ namespace CompanyRnD
         public string GearId;
         public int UsesLeft = -1; // -1: not set yet (worked out from the research level on first use)
         public float NextUse;     // Time.time when it can be used again (cooldown track)
+        float cooldownLength = 1f;
+
+        /// <summary>Starts the wait before the next use; the battery bar shows it filling back up.</summary>
+        public void StartCooldown(float seconds) { NextUse = Time.time + seconds; cooldownLength = Mathf.Max(0.01f, seconds); }
+
+        public override void Update()
+        {
+            base.Update();
+            var g = Catalog.Get(GearId);
+            if (g == null || g.Battery > 0 || insertedBattery == null) return; // battery guns keep their real charge
+            // the bar shows the cooldown: empty right after a use, full when it's ready again
+            float left = NextUse - Time.time;
+            insertedBattery.charge = left > 0f ? Mathf.Clamp01(1f - left / cooldownLength) : 1f;
+            insertedBattery.empty = false; // never "dead": the game would refuse to use it
+        }
         public bool HasMark; public Vector3 Mark; public bool MarkInside; // Relay Beacon: the spot it sends you back to
 
         public override void ItemActivate(bool used, bool buttonDown = true)
@@ -314,7 +330,7 @@ namespace CompanyRnD
                 HUDManager.Instance?.DisplayTip(g?.Name, $"Recharging: {it.NextUse - Time.time:0.#} s.", false, false, "");
                 return;
             }
-            it.NextUse = Time.time + Research.CooldownFor(g, prog.CooldownLevel);
+            it.StartCooldown(Research.CooldownFor(g, prog.CooldownLevel));
 
             // the Specimen Jar only gets used up when there's something to catch
             EnemyAI jarTarget = null;
