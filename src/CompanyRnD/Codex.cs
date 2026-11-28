@@ -87,6 +87,7 @@ namespace CompanyRnD
             ["arc"] = "An apparatus in a gun-shaped housing. Point away from face.",
             ["shrink"] = "The apparatus, focused through a lens. Things come out smaller. The Company is not liable for what comes out of the jar later.",
             ["freeze"] = "The apparatus, run through chemical coolant. Each shot buys you a few more seconds of silence.",
+            ["exo"] = "Hoarding bug leg joints, braced along your spine. It wants to carry everything home. So do you.",
             ["jar"] = "A pickle jar, emptied and blessed by R&D. It holds anything small enough and anything too tired to argue.",
             ["sporebomb"] = "A spore lizard's defensive puff, bottled. Breathe through your mouth.",
             ["slimetrap"] = "A thimble of hygrodere, spread thin. Enemies wade; you don't.",

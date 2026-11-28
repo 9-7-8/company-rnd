@@ -73,9 +73,9 @@ Research the **Specimen Jar** (from a Jar of pickles), then hold it up to a crea
 | Bracken | Shade Cloak | Enemies can't see you for a few seconds |
 | Coil-head | Stasis Mine | Freezes the first enemy that steps on it |
 | Jester | Music Box Decoy | Plays the jester's tune and draws enemies to it |
-| Hoarding bug | Hoarder Satchel (not built yet) | |
+| Hoarding bug | Hoarding Exoskeleton | Passive: what you carry feels lighter (up to 60% at level 5) |
 
-Live displays (keeping specimens in tanks at the base) aren't built yet.
+There are no specimen displays (cut 2026-11-27); `RND COLLECTION` on the terminal is the collection.
 
 **Research hints:** the first time you pick up scrap that can be researched but never has been, a tip on the right says so.
 

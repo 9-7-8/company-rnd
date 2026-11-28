@@ -44,9 +44,8 @@ Everything below builds, is installed in `HomeBase-dev`, and is pushed to github
 ## Not built, and why
 | What | Why |
 |---|---|
-| Hoarder Satchel (hoarding bug specimen) | "Holds one extra item" means changing the inventory, which More Company, Lategame Upgrades and the HUD all depend on. It's worth a decision first. |
-| Live specimen displays (terrariums, tanks, cages) | Running a real enemy AI inside a box is the hardest part of the design. The models exist (Kenney glass pipe and tanks in the zip), but the behaviour needs its own session. |
-| Dead big specimens carried as bodies | Depends on the display decision. |
+| Hoarder Satchel | Dropped (the user, 2026-11-27). Hoarding bug specimens now research into the Hoarding Exoskeleton (carried weight feels lighter), which is built. |
+| Specimen displays, and dead big specimens as bodies | Cut (the user, 2026-11-27). |
 | Company Shotgun's bigger tube | The vanilla shotgun's two-shell limit is hard-coded. For now you get the shotgun plus two shells. |
 | Guns' spare magazines (duration track) | Guns have damage and battery tracks only. |
 | Flare Pack radar blip | Not done yet. |

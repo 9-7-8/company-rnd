@@ -167,7 +167,7 @@ Built (2026-11-27): all of them. The Breaching Hammer, Frag Grenade and Stun Gre
 | Coil-head | **Stasis Mine**: freezes the first enemy that steps on it | Restraint frame |
 | Jester | **Music Box Decoy**: plays a tune that draws enemies to it | Giant cage |
 
-Built (2026-11-27): the Specimen Jar (catches dead, stunned or shrunk small creatures; at effect level 3, awake ones too), specimen and tissue-sample items, and Spore Bomb, Slime Trap, Ceiling Hook, Shade Cloak, Stasis Mine and Music Box Decoy. Not built yet: Hoarder Satchel, live displays, the collection page, and dead big specimens carried as bodies.
+Built (2026-11-27): the Specimen Jar (catches dead, stunned or shrunk small creatures; at effect level 3, awake ones too), specimen and tissue-sample items, and Spore Bomb, Slime Trap, Ceiling Hook, Shade Cloak, Stasis Mine and Music Box Decoy. The collection page is `RND COLLECTION`. **Changed (the user, 2026-11-27):** the Hoarder Satchel is dropped; hoarding bug specimens research into a **Hoarding Exoskeleton** (carried weight feels lighter). **Displays are cut**, and with them dead big specimens carried as bodies.
 
 ### Big creatures: tissue samples
 Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect whole. Instead you **take a tissue sample (hair, skin or a scale) from a living one** by getting right up close. That's a reason to get good at going near the scariest monsters. Their samples feed top-end projects, especially **Hushed Steps** and **Low Profile**. **You take the sample with the Specimen Jar**, holding it right up to the living creature (decided 2026-11-27).
