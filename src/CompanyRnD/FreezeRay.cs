@@ -1,0 +1,102 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace CompanyRnD
+{
+    /// <summary>Freeze Ray, "chill, then shatter" (the user, 2026-11-27, so it isn't just a ranged zap gun):
+    /// each hit chills an enemy and slows it more; enough hits in a row freeze it solid for a few seconds, and a frozen
+    /// enemy takes double damage from anything. Chill wears off 6 s after the last hit.</summary>
+    internal static class FreezeRay
+    {
+        public static int HitsToFreeze(int lvl) => Mathf.Max(2, 5 - lvl);
+        public static float FrozenSeconds(int lvl) => 2f + lvl;
+        public const float ChillFor = 6f;
+
+        static readonly Dictionary<ulong, (int hits, float until)> chill = new Dictionary<ulong, (int, float)>(); // host's count
+        static readonly Dictionary<ulong, (int hits, float until)> chilled = new Dictionary<ulong, (int, float)>(); // every game: slowing
+        static readonly Dictionary<ulong, float> frozen = new Dictionary<ulong, float>();                          // every game: double damage
+
+        public static bool IsFrozen(EnemyAI e) => e != null && frozen.TryGetValue(e.NetworkObjectId, out var until) && Time.time < until;
+
+        /// <summary>Host: a Freeze Ray hit.</summary>
+        public static void OnHostHit(EnemyAI e, int lvl)
+        {
+            ulong id = e.NetworkObjectId;
+            int hits = chill.TryGetValue(id, out var c) && Time.time < c.until ? c.hits + 1 : 1;
+            if (hits >= HitsToFreeze(lvl))
+            {
+                chill.Remove(id);
+                float secs = FrozenSeconds(lvl);
+                Weapons.StunAll(e, secs);
+                Net.NoticeAllRaw(new Reply { Type = "frozen", NetId = id, Pos = new[] { secs, 0f, 0f, 0f } });
+                return;
+            }
+            chill[id] = (hits, Time.time + ChillFor);
+            Net.NoticeAllRaw(new Reply { Type = "chill", NetId = id, Slot = hits, Pos = new[] { (float)HitsToFreeze(lvl), 0f, 0f, 0f } });
+        }
+
+        /// <summary>Every game: slow it (wherever its AI runs) and show frost dots on it.</summary>
+        public static void Chill(ulong id, int hits, float needed)
+        {
+            if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(id, out var no)) return;
+            var e = no.GetComponent<EnemyAI>(); if (e == null) return;
+            bool running = chilled.ContainsKey(id) && Time.time < chilled[id].until;
+            chilled[id] = (hits, Time.time + ChillFor);
+            float share = Mathf.Clamp01(hits / Mathf.Max(1f, needed));
+            Frost(e, 0.6f + share, ChillFor, new Color(0.55f, 0.85f, 1f));
+            if (!running) StartOfRound.Instance.StartCoroutine(SlowWhileChilled(e, id));
+        }
+
+        public static void Freeze(ulong id, float seconds)
+        {
+            frozen[id] = Time.time + seconds;
+            chilled.Remove(id);
+            if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(id, out var no) && no.GetComponent<EnemyAI>() is EnemyAI e)
+                Frost(e, 2.2f, seconds, new Color(0.75f, 0.95f, 1f));
+        }
+
+        static IEnumerator SlowWhileChilled(EnemyAI e, ulong id)
+        {
+            float baseSpeed = -1f;
+            while (e != null && !e.isEnemyDead && chilled.TryGetValue(id, out var c) && Time.time < c.until)
+            {
+                // enemies set their own speed every frame; this runs right after, in whichever game runs the AI
+                if (e.IsOwner && e.agent != null)
+                {
+                    if (baseSpeed < 0f) baseSpeed = e.agent.speed;
+                    e.agent.speed = Mathf.Min(e.agent.speed, Mathf.Max(0.5f, baseSpeed * (1f - 0.2f * c.hits)));
+                }
+                yield return null;
+            }
+            chilled.Remove(id);
+        }
+
+        /// <summary>Icy dots around the enemy for a while (more for more chill).</summary>
+        static void Frost(EnemyAI e, float amount, float seconds, Color col)
+        {
+            var mat = Lidar.Glow(col); if (mat == null) return;
+            var old = e.transform.Find("CompanyRnD.Frost"); if (old != null) Object.Destroy(old.gameObject);
+            var go = new GameObject("CompanyRnD.Frost");
+            go.transform.SetParent(e.transform, false);
+            var pts = new List<Vector3>();
+            int n = Mathf.RoundToInt(20 * amount);
+            for (int i = 0; i < n; i++) { var v = Random.insideUnitCircle * 0.7f; pts.Add(new Vector3(v.x, Random.Range(0.1f, 1.6f), v.y)); }
+            var mesh = Lidar.Dots(pts, 0.035f);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = mat; mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            Object.Destroy(go, seconds); Object.Destroy(mesh, seconds + 0.1f);
+        }
+
+        /// <summary>Shatter: a frozen enemy takes double damage from any hit (shovel, knife, guns). Doubled where the hit
+        /// starts, so every game applies the same number.</summary>
+        [HarmonyPatch(typeof(EnemyAI), nameof(EnemyAI.HitEnemyOnLocalClient))]
+        internal static class ShatterPatch
+        {
+            static void Prefix(EnemyAI __instance, ref int force) { if (IsFrozen(__instance) && force > 0) force *= 2; }
+        }
+    }
+}

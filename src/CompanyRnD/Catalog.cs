@@ -184,10 +184,10 @@ namespace CompanyRnD
                 Look = "Pro-flashlight", Tint = new UnityEngine.Color(1f, 0.3f, 0.9f),
                 DescribeLevel = l => $"half size for {15 + 10 * l} s" },
             new GearDef {
-                Id = "freeze", Name = "Freeze Ray", Effect = "Freezes an enemy solid; more hits keep it frozen longer.",
+                Id = "freeze", Name = "Freeze Ray", Effect = "Each hit chills an enemy and slows it more; enough hits freeze it solid, and a frozen enemy takes double damage.",
                 Items = new[] { "Apparatus", "Chemical jug" }, Tags = new[] { "chemical" }, Requires = "arc", BasePrice = 220, MaxEffect = 4, Battery = 0.15f, Cooldown = 0.8f,
                 Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.3f, 0.7f, 1f),
-                DescribeLevel = l => $"+{2 + l} s frozen per hit, up to 20 s" },
+                DescribeLevel = l => $"{FreezeRay.HitsToFreeze(l)} hits freeze it for {FreezeRay.FrozenSeconds(l):0} s, double damage while frozen" },
             new GearDef {
                 Id = "exo", Name = "Hoarding Exoskeleton", Effect = "What you carry feels lighter.",
                 Items = new[] { Specimens.ItemOf("hoarder") }, BasePrice = 70, MaxEffect = 5,

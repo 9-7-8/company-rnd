@@ -342,6 +342,8 @@ namespace CompanyRnD
             if (r.Type == "beam" && r.Pos != null && r.Pos.Length >= 6) { Weapons.Beam(r.Item, r.Pos); return; }
             if (r.Type == "jam" && r.Pos != null && r.Pos.Length >= 5) { GearUse.Jam(r.Pos); return; }
             if (r.Type == "stun" && r.Pos != null && r.Pos.Length > 0) { Weapons.StunHere(r.NetId, r.Pos[0]); return; }
+            if (r.Type == "chill" && r.Pos != null && r.Pos.Length > 0) { FreezeRay.Chill(r.NetId, r.Slot, r.Pos[0]); return; }
+            if (r.Type == "frozen" && r.Pos != null && r.Pos.Length > 0) { FreezeRay.Freeze(r.NetId, r.Pos[0]); return; }
             if (r.Type == "cloak" && r.Pos != null && r.Pos.Length > 0) { Specimens.Cloak(r.NetId, r.Pos[0]); return; }
             if (r.Type == "placedgone") { Specimens.Gone(r.NetId); return; }
             if (r.Type == "placed" && r.Pos != null && r.Pos.Length >= 4) { Specimens.Placed(r.Item, r.Slot, r.Pos, r.NetId); return; }

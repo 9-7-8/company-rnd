@@ -268,10 +268,7 @@ namespace CompanyRnD
             {
                 case "smg": StunAll(e, 0.5f); break;                 // flinch: most enemies back off
                 case "arc": StunAll(e, 1.5f + 0.5f * lvl); break;
-                case "freeze":
-                    // stacks: each hit adds to the time it's already frozen
-                    StunAll(e, Mathf.Min(20f, Mathf.Max(0f, e.stunNormalizedTimer) + 2f + lvl));
-                    break;
+                case "freeze": FreezeRay.OnHostHit(e, lvl); break; // chill, then shatter
                 case "shrink":
                     Net.NoticeAllRaw(new Reply { Type = "shrink", NetId = id, Slot = 15 + 10 * lvl });
                     break;

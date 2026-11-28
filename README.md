@@ -56,7 +56,7 @@ Carried like any item (into your hands, not the utility belt); **LMB** uses it. 
 | Turret SMG | the turret's gun, without its legs | Quick shots with a muzzle flash: 1 damage each, enemies flinch back | Shotgun, `electronic` |
 | Arc Rifle | a yellow flashlight | A yellow crackling beam that damages and stuns; kills small enemies | Apparatus |
 | Shrink Ray | a magenta flashlight | A magenta beam that shrinks an enemy to half size for a while. Needs Arc Rifle | Apparatus, Magnifying glass, `optics` |
-| Freeze Ray | a blue flashlight | A blue beam that freezes an enemy; more hits keep it frozen longer (up to 20 s). Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
+| Freeze Ray | a blue flashlight | A blue beam. Each hit chills an enemy and slows it more; enough hits (4, fewer with upgrades) freeze it solid for a few seconds, and a frozen enemy takes **double damage** from anything. Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
 
 The four guns run on a **battery** (the battery is the magazine) and recharge on the ship's charger. Their **effect** track raises damage, and their **battery** track gives more shots per charge.
 
