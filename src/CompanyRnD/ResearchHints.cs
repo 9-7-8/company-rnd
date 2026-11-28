@@ -25,9 +25,9 @@ namespace CompanyRnD
             if (Store.S.SeenItems.Any(x => Catalog.Norm(x) == key)) return; // already researched once
             shown.Add(key);
             string what = Plugin.Config2.Spoilers.Value || feeds.Count == 1 && feeds[0].Id == "robot"
-                ? "Research it into: " + string.Join(", ", feeds.Select(g => g.Name)) + "."
-                : "Bring it to a research bench at the Company to find out what it makes.";
-            HUDManager.Instance?.DisplayTip($"{name} can be researched", what, false, false, "");
+                ? "researches into " + string.Join(", ", feeds.Select(g => g.Name)) + "."
+                : "bring it to a research bench at the Company.";
+            HUDManager.Instance?.DisplayTip("Research this!", $"{name}: {what}", false, false, "");
         }
     }
 }

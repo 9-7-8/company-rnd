@@ -43,10 +43,15 @@
     <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(GameManaged)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 
-  <!-- After each build, copy the plugin into the HomeBase-dev profile -->
+  <!-- After each build, copy the plugin into the HomeBase-dev profile.
+       Never while the game is running: replacing the asset bundle under a running game crashes it (2026-11-27). -->
   <Target Name="DeployToProfile" AfterTargets="Build">
-    <MakeDir Directories="$(Profile)\BepInEx\plugins\CompanyRnD" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Profile)\BepInEx\plugins\CompanyRnD" />
-    <Copy SourceFiles="..\..\unity-project\Build\companyrnd" DestinationFolder="$(Profile)\BepInEx\plugins\CompanyRnD" Condition="Exists('..\..\unity-project\Build\companyrnd')" />
+    <Exec Command="tasklist /FI &quot;IMAGENAME eq Lethal Company.exe&quot; /NH" ConsoleToMSBuild="true" StandardOutputImportance="low" IgnoreExitCode="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="GameRunning" />
+    </Exec>
+    <Warning Text="NOT DEPLOYED: Lethal Company is running. Close the game, then build again to install." Condition="$(GameRunning.Contains('Lethal Company.exe'))" />
+    <MakeDir Directories="$(Profile)\BepInEx\plugins\CompanyRnD" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Profile)\BepInEx\plugins\CompanyRnD" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
+    <Copy SourceFiles="..\..\unity-project\Build\companyrnd" DestinationFolder="$(Profile)\BepInEx\plugins\CompanyRnD" Condition="!$(GameRunning.Contains('Lethal Company.exe')) And Exists('..\..\unity-project\Build\companyrnd')" />
   </Target>
 </Project>

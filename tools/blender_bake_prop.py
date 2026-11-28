@@ -39,7 +39,9 @@ if palette:
 bpy.ops.object.select_all(action="DESELECT")
 for o in meshes: o.select_set(True)
 bpy.context.view_layer.objects.active = meshes[0]
-# keep parents' transforms
+# keep parents' transforms; drop skeletons (an armature left on the mesh squashes it once scaled), keep the rest pose
+for o in meshes:
+    for md in [m for m in o.modifiers if m.type == "ARMATURE"]: o.modifiers.remove(md)
 for o in meshes:
     mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
 if len(meshes) > 1: bpy.ops.object.join()

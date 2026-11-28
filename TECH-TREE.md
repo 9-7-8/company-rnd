@@ -132,7 +132,7 @@ The Recall Beacons can go up the whole duration and cooldown ladder like everyth
 | **Specimen Jar** | Collects **every** specimen, alive or dead, even the Bracken. It's simpler, and it's funny (S2). | Jar of pickles (v) |
 
 ### Weapons
-Built (2026-11-27): all of them. The Breaching Hammer, Frag Grenade and Stun Grenade+ are recoloured copies of the vanilla shovel and stun grenade. The Company Shotgun is the vanilla shotgun with two shells (no bigger tube yet). The Turret SMG, Arc Rifle, Shrink Ray and Freeze Ray are battery guns that use the zap gun's look: their effect track is damage and their cooldown track is shots per charge. The duration track (spare magazines) isn't used. Inputs differ where the design's input can't be picked up in vanilla: the Turret SMG uses Shotgun or [electronic], and the Portable Mine and Frag Grenade use Easter egg or [explosive].
+Built (2026-11-27): all of them. The Breaching Hammer, Frag Grenade and Stun Grenade+ are recoloured copies of the vanilla shovel and stun grenade. The Company Shotgun is the vanilla shotgun with two shells (no bigger tube yet). The Turret SMG, Arc Rifle, Shrink Ray and Freeze Ray are battery guns that use a recoloured pro-flashlight's look: their effect track is damage and their cooldown track is shots per charge. The duration track (spare magazines) isn't used. Inputs differ where the design's input can't be picked up in vanilla: the Turret SMG uses Shotgun or [electronic], and the Portable Mine and Frag Grenade use Easter egg or [explosive].
 | Gear | Effect | Inputs |
 |---|---|---|
 | **Breaching Hammer** | A slower, heavier shovel that breaks locked doors | Large axle (v), Big bolt (v), [metal] |
