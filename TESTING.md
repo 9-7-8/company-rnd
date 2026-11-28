@@ -11,6 +11,30 @@ date: 2026-11-27
 
 **Test profile mods (2026-11-27):** BepInExPack, Lategame Upgrades and its dependencies, and **More Company** 1.14.0 (almost everyone plays with it, so we test with it too).
 
+## The big build-out (2026-11-27, untested)
+The quickest start is **`crd test`** in orbit. It puts one of every research scrap and one of every gear item and weapon in the ship (usable gear with unlimited uses), then flies to the Company. `crd unlock` unlocks every recipe; `crd gear <id>` drops one item at your feet. The ids are: recall, relay, lidar, jammer, scare, stim, flare, mine, jar, sporebomb, slimetrap, hook, cloak, stasis, decoy, hammer, frag, stunplus, shotgun, smg, arc, shrink, freeze.
+
+**Likeliest to break** (new kinds of code):
+1. **The game starts with the mod** and the log shows "Made Breaching Hammer from the vanilla Shovel" (and the same for the two grenades). If those lines are missing, the hammer and grenades won't exist.
+2. **Held gear looks right:** the new models (phone, radio, camera, MP3 player, green bottle, jar) sit sensibly in your hand and on the floor. Our own models use the hold position of the vanilla item they stand in for, so some may be rotated oddly.
+3. **Battery guns:** the SMG, Arc Rifle, Shrink Ray and Freeze Ray show a battery bar, fire on LMB, run down, and recharge on the ship's charger.
+4. **Specimen Jar:** stun or kill a small creature (a hoarding bug is easiest), hold the jar up close and press LMB. The creature should vanish and a specimen should appear at your feet.
+5. **Multiplayer:** a second player uses gear and the host sees the effect (mine placed, slime puddle, enemy shrunk, and so on).
+
+**Each item, briefly:**
+- [ ] Recall Beacon: back to the ship. Relay Beacon: first use marks a spot, the second teleports you back to it
+- [ ] LIDAR Pulse: cyan dots on every surface around you for a few seconds
+- [ ] Trap Jammer, Scare Horn, Stim Shot, Flare Pack (as before)
+- [ ] Portable Mine: places a landmine in front of you; an enemy walking onto it sets it off
+- [ ] Breaching Hammer: hits harder than a shovel; hitting a locked door unlocks it
+- [ ] Frag Grenade explodes (no flash); Stun Grenade+ stuns everything nearby for longer
+- [ ] Company Shotgun: a shotgun and two shells appear
+- [ ] Spore Bomb (green dot cloud; enemies lose sight of you inside), Slime Trap (slows enemies), Ceiling Hook (pulls you to where you look), Shade Cloak (enemies ignore you briefly), Stasis Mine (freezes the first enemy on it), Music Box Decoy (plays the jester tune, enemies come to it)
+- [ ] Tissue sample from a living Forest Keeper, Eyeless dog, Old Bird or Earth Leviathan
+- [ ] Research tracks at a bench: usable gear offers effect, uses, yield and cooldown; guns offer damage and battery
+- [ ] Picking up research scrap you've never researched shows a tip on the right
+- [ ] Terminal: RND MOONS, RND CODEX, RND CODEX recall, RND COLLECTION
+
 ## Before building the rest of the recipes (2026-11-27)
 These are the core systems every new recipe will reuse. If any of them is broken, every recipe built on top inherits the bug. Tick them off in game.
 
