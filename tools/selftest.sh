@@ -19,7 +19,7 @@ cp "$REPO/src/CompanyRnD/bin/Release/netstandard2.1/CompanyRnD.dll" "$BASE/BepIn
 [ -f "$REPO/unity-project/Build/companyrnd" ] && cp "$REPO/unity-project/Build/companyrnd" "$BASE/BepInEx/plugins/CompanyRnD/"
 PRELOADER="$(cygpath -w "$BASE/BepInEx/core/BepInEx.Preloader.dll")"
 echo "Starting Lethal Company ($PROFILE) for the self-test..."
-"$STEAM" -applaunch 1966720 --doorstop-enabled true --doorstop-target-assembly "$PRELOADER" --rnd-selftest &
+"$STEAM" -applaunch 1966720 --doorstop-enabled true --doorstop-target-assembly "$PRELOADER" --rnd-selftest >/dev/null 2>&1 </dev/null &   # if this starts Steam itself, Steam must not hold our output open
 
 # wait for the game to start, then for the results (the mod gives up and quits by itself after 15 minutes)
 for i in $(seq 1 60); do running && break; sleep 2; done
