@@ -40,3 +40,15 @@ Read from `[RNDTEST]` lines; no errors from the mod in that session.
 - **Found by testing:** the Scare Horn reached the bug but the stun didn't take (`STUN … timer=-0.06`). Every stun from the mod was being ignored, because it reset the game's stun immunity to 0 and the game needs it below 0. Fixed; to retest.
 - **Shrink Ray** (Gordion, hoarding bug): works.
 - **Portable Mine set off by an enemy:** a hoarding bug walked onto one and it exploded (Gordion).
+
+## Confirmed from the log (2026-11-27, second Gordion session, 17:4x)
+- **Buying at a bench:** Hushed Steps, Featherfall, Plating, Low Profile and Headlamp; credits went down by the right amounts.
+- **Robot menu:** Esc closes it (`MENU esc_closed_robot_menu`).
+- **Shade Cloak:** use registers (`CLOAK … 7.5 s`). Its effect on a monster still needs a moon.
+- **Recall Beacon:** twice.
+- **LIDAR, Stim, Ceiling Hook:** work again.
+- **Freeze Ray:** chill built up (speed 6.0 → 4.8 → 3.6) and froze the bug on the 4th hit. That build's freeze stun was still blocked by the stun bug, since fixed.
+- **Stasis Mine:** places. Triggering needs a moving monster.
+- **Spore Bomb:** places. A blob can't test it, because blobs don't look for players.
+- **Found by testing:** monsters spawned on Gordion can't move. The log is full of "Agent not on nav mesh": the Company moon has no walkable map for them. Anything needing a monster to walk, chase or look around has to be tested on a moon.
+
