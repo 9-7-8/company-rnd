@@ -19,12 +19,13 @@ namespace CompanyRnD
     internal static class Weapons
     {
         internal class Copy { public string GearId, Name, From; public Color Tint; public Item Item; public GameObject Prefab; }
-        public const string HammerName = "Breaching Hammer", FragName = "Frag Grenade", StunPlusName = "Stun Grenade+";
+        public const string HammerName = "Breaching Hammer", FragName = "Frag Grenade", StunPlusName = "Stun Grenade+", MineName = "Portable Mine";
         static readonly List<Copy> copies = new List<Copy>
         {
             new Copy { GearId = "hammer", Name = HammerName, From = "Shovel", Tint = new Color(1f, 0.55f, 0.25f) },
             new Copy { GearId = "frag", Name = FragName, From = "Stun grenade", Tint = new Color(0.45f, 0.6f, 0.3f) },
             new Copy { GearId = "stunplus", Name = StunPlusName, From = "Stun grenade", Tint = new Color(0.5f, 0.8f, 1f) },
+            new Copy { GearId = "mine", Name = MineName, From = "Stun grenade", Tint = new Color(1f, 0.5f, 0.15f) },
         };
         static bool made;
 
@@ -111,7 +112,7 @@ namespace CompanyRnD
             static void Prefix(StunGrenadeItem __instance, out bool __state)
             {
                 __state = !__instance.hasExploded; // only act on the real explosion
-                if (__state && Is(__instance, FragName)) fragExploding = true;
+                if (__state && (Is(__instance, FragName) || Is(__instance, MineName))) fragExploding = true; // no flash
             }
 
             static System.Exception Finalizer(System.Exception __exception) { fragExploding = false; return __exception; }
@@ -127,6 +128,7 @@ namespace CompanyRnD
                     // every player's game runs this, the way landmines do: each handles its own player and the enemies
                     Landmine.SpawnExplosion(at, true, 2f + 0.5f * lvl, 5f + lvl, 40 + 10 * lvl, 0f, null, false);
                 }
+                else if (Is(__instance, MineName)) { if (Net.IsHost) PlaceMine(__instance.transform.position); }
                 else if (__instance.itemProperties?.itemName == "Stun grenade") VanillaUpgrades.OnStunGrenade(__instance, at);
                 else if (Is(__instance, StunPlusName))
                 {
