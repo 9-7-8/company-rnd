@@ -9,11 +9,12 @@ Requires **BepInExPack** and **LethalLib**. Everyone in the lobby needs the mod.
 
 ## How it plays
 - **Research robots** stand at benches on the ground outside the ship at the Company. Each station is a robot and its bench, and new robots line up to the left of the first one.
-- **Starting research:** hold a piece of scrap, look at an idle bench and press **E**. If the scrap can go to more than one project, **R** picks which. The scrap sits on the bench while the robot works on it.
+- **Starting research:** hold a piece of scrap (or any item a recipe asks for, such as vanilla gear or a specimen), look at an idle bench and press **E**. If the scrap can go to more than one project, **R** picks which. The scrap sits on the bench while the robot works on it.
 - **Timing:** research finishes on the next **100% buying day**, the quota deadline.
 - **The scrap is the cost.** There's no credit fee: you give up the scrap instead of selling it. Changed your mind? Take it back off the bench (**E**) before you leave that day.
 - **Getting gear, two ways.** At a bench (**E** with empty hands), either **Buy** one with ship credits straight away, or have the robot **make** it for free: by the deadline day there's one per player, wrapped up on its bench. Look at the package and press **E** to take one. The robot keeps making more each quota until you stop it.
-- **Improving gear:** researching the same thing again improves its **effect** or its **duration** (one moon → one quota → several quotas → permanent). Each step needs more copies of the scrap: 1, 2, 4, 8…
+- **Improving gear:** researching the same thing again improves one **track**: **effect** (stronger), **duration** (lasts longer: one moon → one quota → several quotas → permanent, or more uses for usable gear), **yield** (more per purchase or production run) or **cooldown** (shorter wait between uses). Each step needs more copies of the scrap: 1, 2, 4, 8…
+- **Research hints:** the first time you pick up something researchable that you've never researched, a "Research this!" tip says so.
 - **Moving stations:** look at a station empty-handed and press **B** (like moving ship furniture). **R** rotates and **B** or a click places it. Stations snap into an even row beside each other.
 - **Robots have personality:** idle robots watch the nearest player, expectantly. Working robots look up if you come close, then go back to their scrap. They celebrate when a project's done.
 - **Multiplayer:** the host decides, and everyone sees the same thing.
@@ -32,17 +33,16 @@ Each piece of gear only works for the player who took it.
 | Float Vest | Sink more slowly, hold your breath longer | Rubber Ducky, Plastic fish, `floaty` |
 
 ### Usable gear
-Carried like any item; **LMB** uses it. Bought or taken, it appears at your feet. Some have their own small models; the rest are recoloured vanilla items for now.
+Carried like any item (into your hands, not the utility belt); **LMB** uses it. Bought or taken, it appears at your feet. How many **uses** are left shows in the tips at the top right, and the **battery bar shows the cooldown** refilling after each use. Some have their own small models; the rest are recoloured vanilla items, and no two items look alike.
 | Gear | Looks like | Does | Researched from |
 |---|---|---|---|
-| Recall Beacon | an old brick phone | Teleports you to the ship. At level 1 you drop what you're carrying; from level 2 you keep it | Broken teleporter core (new scrap) |
+| Recall Beacon | a big old brick phone | Teleports you to the ship. At level 1 you drop what you're carrying; from level 2 you keep it | Broken teleporter core (new scrap) |
 | Relay Beacon | a little radio | First use marks the spot; the next use teleports you back to it. Needs Recall Beacon | Broken teleporter core |
 | LIDAR Pulse | a camera | Covers every wall, floor and ceiling around you in glowing dots for a few seconds (only you see them) | Laser pointer, `optics` |
-| Trap Jammer | an MP3 player | Shuts off nearby turrets and mines for a while | Remote, `electronic` |
+| Trap Jammer | an MP3 player | Shuts off nearby turrets and mines for a while, with a whine, a yellow ring sweeping out and a ring around each thing it switched off | Remote, `electronic` |
 | Scare Horn | a red air horn | A blast that stuns nearby enemies for a moment | Airhorn, Clown horn, `noisy` |
-| Stim Shot | a small green bottle | Full stamina and a burst of speed | Flask, Chemical jug, `chemical` |
+| Stim Shot | a green bottle | Full stamina and a burst of speed | Flask, Chemical jug, `chemical` |
 | Flare Pack | a red old phone | Drops a bright flare that everyone can see | Old phone, `light` |
-| Portable Mine | an orange stun grenade | Pull the pin and throw it like a stun grenade; it arms as a real landmine where it lands, and enemies set it off too | Easter egg, `explosive` |
 
 **Tracks:** **effect** makes it stronger, **duration** gives more uses (1, 3, 5…, unlimited once permanent), **yield** gives more per purchase or production run, and **cooldown** shortens the wait between uses (never under 1 s).
 
@@ -50,13 +50,14 @@ Carried like any item; **LMB** uses it. Bought or taken, it appears at your feet
 | Weapon | What it is | Does | Researched from |
 |---|---|---|---|
 | Breaching Hammer | an orange shovel | Hits twice as hard as a shovel and breaks locked doors open | Large axle, Big bolt, `metal` |
+| Portable Mine | an orange stun grenade | Pull the pin and throw it like a stun grenade; when its timer runs out it quietly arms as a real landmine where it lies. Enemies set it off too | Easter egg, `explosive` |
 | Frag Grenade | a green stun grenade | Explodes instead of flashing. Needs Portable Mine | Easter egg, `explosive` |
 | Stun Grenade+ | a blue stun grenade | Stuns every enemy around it for longer. Needs Portable Mine | Stun grenade |
 | Company Shotgun | the vanilla shotgun | A shotgun and two shells | Shotgun, Ammo |
-| Turret SMG | a grey flashlight | Quick shots: 1 damage each, enemies flinch back | Shotgun, `electronic` |
-| Arc Rifle | a blue flashlight | Damages and stuns; kills small enemies | Apparatus |
-| Shrink Ray | a green flashlight | Shrinks an enemy to half size for a while. Needs Arc Rifle | Apparatus, Magnifying glass, `optics` |
-| Freeze Ray | a pale blue flashlight | Freezes an enemy; more hits keep it frozen longer (up to 20 s). Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
+| Turret SMG | the turret's gun, without its legs | Quick shots with a muzzle flash: 1 damage each, enemies flinch back | Shotgun, `electronic` |
+| Arc Rifle | a yellow flashlight | A yellow crackling beam that damages and stuns; kills small enemies | Apparatus |
+| Shrink Ray | a magenta flashlight | A magenta beam that shrinks an enemy to half size for a while. Needs Arc Rifle | Apparatus, Magnifying glass, `optics` |
+| Freeze Ray | a blue flashlight | A blue beam that freezes an enemy; more hits keep it frozen longer (up to 20 s). Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
 
 The four guns run on a **battery** (the battery is the magazine) and recharge on the ship's charger. Their **effect** track raises damage, and their **battery** track gives more shots per charge.
 
@@ -79,6 +80,7 @@ Each effect level is +25%, each duration level +50% (up to 6 levels), and each c
 
 ### Specimens
 Research the **Specimen Jar** (from a Jar of pickles), then hold it up to a creature and press **LMB**:
+- Each specimen and sample has its own colour.
 - **Small creatures** go into the jar if they're dead, stunned or shrunk (at effect level 3, even awake). The creature is gone and a **specimen** appears at your feet.
 - **Big creatures** (Earth Leviathan, Forest Keeper, Old Bird, Eyeless dog) give a **tissue sample** instead. They have to be alive, and each one only gives one sample. Samples feed Hushed Steps and Low Profile.
 
@@ -86,7 +88,7 @@ Research the **Specimen Jar** (from a Jar of pickles), then hold it up to a crea
 |---|---|---|
 | Spore lizard | Spore Bomb | A cloud of spores; enemies can't see anyone inside it |
 | Hygrodere | Slime Trap | A sticky puddle that slows enemies |
-| Snare flea | Ceiling Hook | Pulls you up to the ledge or ceiling you're looking at |
+| Snare flea | Ceiling Hook | A grapple gun: pulls you up to the ledge or ceiling you're looking at |
 | Bracken | Shade Cloak | Enemies can't see you for a few seconds |
 | Coil-head | Stasis Mine | Freezes the first enemy that steps on it |
 | Jester | Music Box Decoy | Plays the jester's tune and draws enemies to it |
@@ -127,14 +129,16 @@ Type **`RND`** on the ship terminal (it's listed under `HELP`). The terminal pag
 Turn them on in the config with `[Debug] Commands = true`. Only the host can use them. Press **/** to open chat and type:
 | Command | Does |
 |---|---|
-| `crd test` | Puts one of every research scrap **and one of every usable gear item (unlimited uses)** in the ship, then flies to the Company |
+| `crd test` | Puts one of every research scrap and one of every gear item and weapon in the ship, turns on **unlimited uses**, then flies to the Company |
+| `crd limited` | Gear uses count down again |
+| `crd enemy <name>` | Spawns a creature in front of you to test gear on, even at the Company (`crd enemy` alone lists them) |
 | `crd scrap` | Just the research scrap |
 | `crd brokenbot [n]` | Puts broken robot scrap in the ship (1 by default) |
 | `crd company` | Just fly to the Company and land |
 | `crd finish` | Finish all research in progress now |
 | `crd credits <n>` | Set ship credits |
 | `crd unlock` | Unlock every piece of gear |
-| `crd gear <recall\|jammer\|scare\|stim\|flare>` | A piece of usable gear at your feet |
+| `crd gear <id>` | One gear item or weapon at your feet (e.g. `recall`, `lidar`, `jar`, `arc`, `frag`; `crd gear` alone lists them) |
 | `crd robot` | Add another robot in a random colour |
 | `crd lineup` | Add one robot in every colour, in a row (newest colours first) |
 | `crd paint <colour> [station]` | Recolour a robot (`crd paint` alone lists the colours) |
@@ -195,7 +199,8 @@ The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`,
 - **Getting fired:** what survives (gear, scrap and items left at the Company, research unlocks, furniture) and what happens to research in progress
 - **Multiplayer:** whether anyone or only the host can manage research
 - **Balance:** the cost curve for improvements, and a gear price multiplier
-- **Interface:** spoilers
+- **Interface:** spoilers, and whether to show uses left at the top right (`ShowUsesLeft`, on)
+- **Upgrades:** `BuyStockVersion` (off): also sell un-upgraded "(stock)" vanilla gear once you've upgraded it
 - **Modded scrap:** extra tags
 - **Debug:** the `crd` chat commands
 
@@ -208,11 +213,14 @@ The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`,
     - Robot: [Robot M.A.N.U.L. on Sketchfab](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d)
     - Bench: [Tool Table on Sketchfab](https://sketchfab.com/3d-models/tool-table-d0f262cd5b4f440fa3db4e5ab4595902)
   - The robot's animations and the curled-up broken robot are posed by script in `tools/blender_robot_anim.py`.
+  - Gear and scrap props are made with `tools/blender_bake_prop.py`: one mesh, a small triangle budget and one 128 px texture each.
+  - `sh tools/build_all.sh` does everything: props into Unity, the bundle, then the mod. Unity Hub has to be running (it holds the licence). The build won't install into the profile while the game is running.
 
 ## Licence
 - **Code** (everything in `src/`, `tools/` and `unity-project/Assets/Editor/`): **GPL-3.0**, see [LICENSE](LICENSE).
 - **3D models and textures** (`unity-assets/`) are **not GPL**. Each folder has its own `LICENSE.md`, and there are credits in [CREDITS.md](CREDITS.md):
   - Robot and broken robot: CC BY 4.0, by Andrei Milin
   - Bench: CC BY-NC-SA 4.0, by Percy
+  - Gear and scrap props (`unity-assets/Props/`): CC0 (Quaternius, FlakDeau, GualtierisGG, Kenney, CreativeTrio), and the Ceiling Hook's grapple gun, CC BY 4.0, by Shaz
 
   Because the bench is NonCommercial, this mod is and will stay **free**.
