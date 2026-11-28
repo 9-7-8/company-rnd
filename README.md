@@ -52,7 +52,6 @@ Carried like any item (into your hands, not the utility belt); **LMB** uses it. 
 | Breaching Hammer | an orange shovel | Hits twice as hard as a shovel and breaks locked doors open | Large axle, Big bolt, `metal` |
 | Portable Mine | an orange stun grenade | Pull the pin and throw it like a stun grenade; when its timer runs out it quietly arms as a real landmine where it lies. Enemies set it off too | Easter egg, `explosive` |
 | Frag Grenade | a green stun grenade | Explodes instead of flashing. Needs Portable Mine | Easter egg, `explosive` |
-| Stun Grenade+ | a blue stun grenade | Stuns every enemy around it for longer. Needs Portable Mine | Stun grenade |
 | Company Shotgun | the vanilla shotgun | A shotgun and two shells | Shotgun, Ammo |
 | Turret SMG | the turret's gun, without its legs | Quick shots with a muzzle flash: 1 damage each, enemies flinch back | Shotgun, `electronic` |
 | Arc Rifle | a yellow flashlight | A yellow crackling beam that damages and stuns; kills small enemies | Apparatus |
@@ -70,7 +69,7 @@ Every piece of vanilla store gear has an upgrade path. Put the item itself on a 
 | Flashlight, Pro-flashlight | brighter, further | battery | |
 | Walkie-talkie | picks up voices from further | battery | |
 | Jetpack | more thrust | fuel | |
-| Stun grenade | stuns longer | | |
+| Stun grenade | stuns every enemy further away and for longer (replaces Stun Grenade+) | | |
 | Zap gun | locks on and stuns faster | battery | |
 | Boombox, Radar-booster | | battery | |
 | Extension ladder | | stays up longer | |
