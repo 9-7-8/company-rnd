@@ -48,6 +48,8 @@ entry = [f'- manifestVersion: 1', f'  name: {y(key)}', f'  authorName: {y(ns)}',
         ['  incompatibilities: []', '  optionalDependencies: []', '  versionNumber:', f'    major: {ma}', f'    minor: {mi}', f'    patch: {pa}', '  enabled: true']
 yml = os.path.join(PROFILE, "mods.yml")
 text = open(yml, encoding="utf-8").read()
-if f'name: {y(key)}' not in text:
+import re
+already = re.search(rf'(?m)^  name: "?{re.escape(key)}"?\s*$', text)  # quoted (ours) or unquoted (the mod manager's)
+if not already:
     open(yml, "a", encoding="utf-8", newline="\n").write("\n".join(entry) + "\n")
 print("installed", v["full_name"], "->", dst)
