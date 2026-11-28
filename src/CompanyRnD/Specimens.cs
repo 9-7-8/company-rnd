@@ -234,7 +234,7 @@ namespace CompanyRnD
             { HUDManager.Instance?.DisplayTip("Ceiling Hook", "Nothing in reach to hook onto.", false, false, ""); TestLog.Log("HOOK", "no_anchor_in_reach"); return; }
             TestLog.Log("HOOK", $"anchor={TestLog.P(hit.point)} distance={hit.distance:0.0} reach={HookReach(lvl):0}");
             var item = p.currentlyHeldObjectServer;
-            p.StartCoroutine(Rope(item != null ? item.transform : p.gameplayCamera.transform, hit.point, 1.4f));
+            p.StartCoroutine(Rope(item != null ? item.transform : p.gameplayCamera.transform, hit.point, 1.4f, UsableItems.ClawOf(item)));
             var from = item != null ? item.transform.position : cam.position;
             Net.Send(new Request { Type = "beam", GearId = "hook", Slot = (int)p.playerClientId,
                 Pos = new[] { from.x, from.y, from.z, hit.point.x, hit.point.y, hit.point.z } });
@@ -249,21 +249,35 @@ namespace CompanyRnD
 
         /// <summary>The rope: shoots out to the anchor, stays taut from the gun to the anchor, then snaps back.
         /// The shooter's follows their gun; other players see one from where it was fired.</summary>
-        public static IEnumerator Rope(Transform gun, Vector3 anchor, float hold)
+        public static IEnumerator Rope(Transform gun, Vector3 anchor, float hold, Transform handClaw = null)
         {
             var mat = Lidar.Glow(new Color(0.55f, 0.5f, 0.45f), 0.4f); if (mat == null) yield break;
             var go = new GameObject("CompanyRnD.Rope");
             var lr = go.AddComponent<LineRenderer>();
             lr.sharedMaterial = mat; lr.widthMultiplier = 0.025f; lr.positionCount = 2; lr.useWorldSpace = true;
             lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            var clawMat = Lidar.Glow(new Color(0.8f, 0.8f, 0.85f), 1.5f);
-            var claw = new GameObject("Claw"); claw.transform.SetParent(go.transform, false);
-            var pts = new List<Vector3>(); for (int i = 0; i < 3; i++) { float a = i * Mathf.PI * 2f / 3f; pts.Add(new Vector3(Mathf.Cos(a) * 0.08f, 0f, Mathf.Sin(a) * 0.08f)); }
-            pts.Add(Vector3.zero);
-            var cm = Lidar.Dots(pts, 0.04f);
-            claw.AddComponent<MeshFilter>().sharedMesh = cm;
-            claw.AddComponent<MeshRenderer>().sharedMaterial = clawMat;
-            Vector3 From() => gun != null ? gun.position : anchor;
+            // the claw that flies is the gun's own claw (Isabel, 2026-11-27): it leaves the gun, and comes back to it
+            GameObject claw; Mesh cm = null; Renderer[] hidden = null; Vector3 clawOffset = Vector3.zero;
+            if (handClaw != null)
+            {
+                claw = Object.Instantiate(handClaw.gameObject, handClaw.position, handClaw.rotation);
+                claw.transform.localScale = handClaw.lossyScale;
+                claw.transform.SetParent(go.transform, true);
+                if (gun != null) clawOffset = handClaw.position - gun.position;
+                hidden = handClaw.GetComponentsInChildren<Renderer>();
+                foreach (var r in hidden) r.enabled = false;
+            }
+            else
+            {
+                var clawMat = Lidar.Glow(new Color(0.8f, 0.8f, 0.85f), 1.5f);
+                claw = new GameObject("Claw"); claw.transform.SetParent(go.transform, false);
+                var pts = new List<Vector3>(); for (int i = 0; i < 3; i++) { float a = i * Mathf.PI * 2f / 3f; pts.Add(new Vector3(Mathf.Cos(a) * 0.08f, 0f, Mathf.Sin(a) * 0.08f)); }
+                pts.Add(Vector3.zero);
+                cm = Lidar.Dots(pts, 0.04f);
+                claw.AddComponent<MeshFilter>().sharedMesh = cm;
+                claw.AddComponent<MeshRenderer>().sharedMaterial = clawMat;
+            }
+            Vector3 From() => gun != null ? gun.position + (handClaw != null ? handClaw.position - gun.position : Vector3.zero) : anchor;
             // out
             for (float t = 0f; t < 0.15f; t += Time.deltaTime)
             {
@@ -284,7 +298,9 @@ namespace CompanyRnD
                 lr.SetPosition(0, From()); lr.SetPosition(1, tip); claw.transform.position = tip;
                 yield return null;
             }
-            Object.Destroy(cm); Object.Destroy(go);
+            if (cm != null) Object.Destroy(cm);
+            Object.Destroy(go);
+            if (hidden != null) foreach (var r in hidden) if (r != null) r.enabled = true; // the claw is back on the gun
         }
 
         static IEnumerator Pull(PlayerControllerB p, Vector3 to)

@@ -22,6 +22,17 @@ elif ext == ".obj": bpy.ops.wm.obj_import(filepath=src)
 else: bpy.ops.import_scene.gltf(filepath=src)
 
 meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+# KEEP=mat1,mat2: bake only the parts using these materials, but size and centre them by the WHOLE model,
+# so several parts baked separately (a gun and its claw) still line up with each other.
+frame = None
+if os.environ.get("KEEP"):
+    keep = [k.strip() for k in os.environ["KEEP"].split(",")]
+    ws = [o.matrix_world @ v.co for o in meshes for v in o.data.vertices]
+    flo = mathutils.Vector([min(w[i] for w in ws) for i in range(3)]); fhi = mathutils.Vector([max(w[i] for w in ws) for i in range(3)])
+    frame = (flo, fhi)
+    for o in list(meshes):
+        if not any(m is not None and m.name in keep for m in o.data.materials):
+            bpy.data.objects.remove(o, do_unlink=True); meshes.remove(o)
 for o in bpy.data.objects:
     if o.type != "MESH": o.hide_render = True
 
@@ -59,6 +70,7 @@ tm = obj.modifiers.new("Tri", "TRIANGULATE"); bpy.ops.object.modifier_apply(modi
 # scale and centre
 vs = [v.co for v in obj.data.vertices]
 lo = mathutils.Vector([min(v[i] for v in vs) for i in range(3)]); hi = mathutils.Vector([max(v[i] for v in vs) for i in range(3)])
+if frame: lo, hi = frame
 s = size / max(hi - lo)
 c = (lo + hi) / 2
 for v in obj.data.vertices: v.co = (v.co - c) * s

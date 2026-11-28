@@ -89,6 +89,10 @@ namespace CompanyRnD
                     sc.size = box.size + Vector3.one * 0.15f;
                 }
                 g.mainObjectRenderer = lookGo.GetComponentInChildren<MeshRenderer>();
+                // a separate moving part on the model (the grapple's claw), baked in the same frame so it lines up
+                var partName = gearId != null ? Catalog.Get(gearId)?.ModelPart : null;
+                var part = partName != null ? Stations.Bundle?.LoadAsset<GameObject>("CompanyRnD_Prop_" + partName) : null;
+                if (part != null) { var pg = Object.Instantiate(part, lookGo.transform, false); pg.name = "Claw"; }
                 if (tint != Color.white) // so two items sharing a model still look different
                     foreach (var r in lookGo.GetComponentsInChildren<MeshRenderer>(true))
                         r.sharedMaterials = r.sharedMaterials.Select(mat => Tint(mat, tint)).ToArray();
@@ -248,6 +252,9 @@ namespace CompanyRnD
         }
 
         public static bool IsItemGear(string gearId) => made.Any(x => x.Id == gearId);
+
+        /// <summary>The claw part of an item's model (the Ceiling Hook's), if it has one.</summary>
+        public static Transform ClawOf(GrabbableObject item) => item != null ? item.transform.Find("Look/Claw") : null;
 
         /// <summary>The host spawns scrap by name at a spot, with a value in its range.</summary>
         public static void SpawnScrapByName(string itemName, Vector3 at)

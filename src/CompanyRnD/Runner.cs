@@ -353,7 +353,11 @@ namespace CompanyRnD
                     {
                         var holder = new GameObject("CompanyRnD.RopeStart"); holder.transform.position = new Vector3(r.Pos[0], r.Pos[1], r.Pos[2]);
                         Object.Destroy(holder, 2f);
-                        StartOfRound.Instance.StartCoroutine(Specimens.Rope(holder.transform, new Vector3(r.Pos[3], r.Pos[4], r.Pos[5]), 1f));
+                        // other players see the claw leave that player's gun, if it's in view
+                        var shooter = StartOfRound.Instance.allPlayerScripts.FirstOrDefault(x => x != null && (int)x.playerClientId == r.Slot);
+                        var gunItem = shooter?.currentlyHeldObjectServer;
+                        var claw = UsableItems.ClawOf(gunItem);
+                        StartOfRound.Instance.StartCoroutine(Specimens.Rope(gunItem != null ? gunItem.transform : holder.transform, new Vector3(r.Pos[3], r.Pos[4], r.Pos[5]), 1f, claw));
                     }
                     return;
                 }

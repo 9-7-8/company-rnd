@@ -26,7 +26,8 @@ namespace CompanyRnD
         public string Requires;                  // another gear that has to be unlocked before this one can be researched
         public float Cooldown = 10f;             // usable gear: seconds between uses at cooldown level 0
         public string Model;
-        public string ModelFrom;                 // "Turret": copy the map turret's gun (no legs) as the model; Look still sets how it's held                     // usable gear: our own prop model (Props/<Model>), used instead of the borrowed look when present
+        public string ModelFrom;
+        public string ModelPart;                 // a second prop that sits on the model as a separate moving part (the grapple's claw)                 // "Turret": copy the map turret's gun (no legs) as the model; Look still sets how it's held                     // usable gear: our own prop model (Props/<Model>), used instead of the borrowed look when present
     }
 
     internal static class Catalog
@@ -207,7 +208,7 @@ namespace CompanyRnD
                 DescribeLevel = l => $"lasts {Specimens.SlimeSeconds(l):0} s" },
             new GearDef {
                 Id = "hook", Name = "Ceiling Hook", Effect = "A short grapple: pulls you up to the ledge or ceiling you're looking at.",
-                Items = new[] { Specimens.ItemOf("flea") }, BasePrice = 80, MaxEffect = 0, Cooldown = 5f, Look = "Spray paint", Model = "GrappleHook",
+                Items = new[] { Specimens.ItemOf("flea") }, BasePrice = 80, MaxEffect = 0, Cooldown = 5f, Look = "Spray paint", Model = "GrappleHook", ModelPart = "GrappleClaw",
                 DescribeLevel = l => $"reach {Specimens.HookReach(l):0} m" },
             new GearDef {
                 Id = "cloak", Name = "Shade Cloak", Effect = "Enemies can't see you for a short time.",
