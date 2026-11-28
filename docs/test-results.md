@@ -32,5 +32,5 @@ Read from `[RNDTEST]` lines; no errors from the mod in that session.
   - Portable Mine: landed by you, so it was moved 2.5 m ahead, armed a second later, and later went off (set off by the frag grenade nearby).
   - Frag Grenade exploded.
 - **Not reached yet:** anything needing an enemy (damage, stuns, freeze/shatter, shrink, jar catch), the Trap Jammer next to a turret or mine, Stasis Mine, Shade Cloak, the hammer on a door, and finishing a vanilla upgrade to see it applied.
-- **One death:** "Blast" on a moon after leaving Gordion. No landmine went off before it (that would be logged), so it wasn't one of ours; probably an Old Bird or a modded explosive.
+- **One death:** "Blast" on a moon after leaving Gordion: a lightning strike (the user, 2026-11-27), vanilla behaviour, not the mod.
 
