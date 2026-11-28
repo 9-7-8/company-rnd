@@ -148,7 +148,7 @@ namespace CompanyRnD
             V("v_spray", "Spray paint", new[] { "duration" }, "Each can holds more paint.", null),
             V("v_weed", "Weed killer", new[] { "duration" }, "Each bottle holds more.", null),
             V("v_stun", "Stun grenade", new[] { "effect" }, "Stuns enemies for longer.", l => l <= 1 ? "vanilla stun" : $"stuns {5 + 1.5f * (l - 1):0.#} s"),
-            V("v_zap", "Zap gun", new[] { "duration" }, "The battery lasts longer.", null),
+            V("v_zap", "Zap gun", new[] { "effect", "duration" }, "Locks on and stuns faster; the battery lasts longer.", l => $"locks on {100 + 25 * (l - 1)}% as fast"),
             V("v_shotgun", "Shotgun", new[] { "effect", "duration", "cooldown" }, "More damage a shot; holds more shells; reloads faster.", l => $"+{l - 1} damage a shot"),
             // ---- weapons ----
             new GearDef {
