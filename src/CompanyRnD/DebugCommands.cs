@@ -103,6 +103,26 @@ namespace CompanyRnD
                     Say($"Added {added} robots, one in each colour ({Store.S.Robots.Count} now).");
                     break;
                 }
+                case "limited":
+                    Store.S.DebugUnlimited = false; Store.Save(); Net.BroadcastState();
+                    Say("Gear uses count down again.");
+                    break;
+                case "enemy":
+                {
+                    // spawn a creature in front of you to test gear on (any moon, including the Company)
+                    var want = string.Join(" ", a.Skip(1)).Trim().ToLowerInvariant();
+                    var types = StartOfRound.Instance.levels.SelectMany(l => (l.Enemies ?? new System.Collections.Generic.List<SpawnableEnemyWithRarity>())
+                        .Concat(l.OutsideEnemies ?? new System.Collections.Generic.List<SpawnableEnemyWithRarity>())
+                        .Concat(l.DaytimeEnemies ?? new System.Collections.Generic.List<SpawnableEnemyWithRarity>()))
+                        .Select(s => s?.enemyType).Where(t => t != null && t.enemyPrefab != null).GroupBy(t => t.enemyName).Select(g => g.First()).ToList();
+                    var type = want == "" ? null : types.FirstOrDefault(t => t.enemyName.ToLowerInvariant() == want) ?? types.FirstOrDefault(t => t.enemyName.ToLowerInvariant().Contains(want));
+                    if (type == null) { Say("crd enemy <name>: " + string.Join(", ", types.Select(t => t.enemyName))); break; }
+                    var me = StartOfRound.Instance.localPlayerController;
+                    var pos = me.transform.position + me.transform.forward * 4f;
+                    RoundManager.Instance.SpawnEnemyGameObject(pos, me.transform.eulerAngles.y + 180f, -1, type);
+                    Say($"Spawned a {type.enemyName}.");
+                    break;
+                }
                 case "unlock":
                     foreach (var gd in Catalog.Gear.Where(x => x.Id != "robot")) Store.S.Progress(gd.Id).Unlocked = true;
                     Store.Save(); Net.BroadcastState();
@@ -129,6 +149,7 @@ namespace CompanyRnD
                     Say("crd test = test scrap into the ship + fly to the Company and land\n" +
                         "crd scrap | crd company | crd finish (finish all research now)\n" +
                         "crd brokenbot [n] (broken robot scrap in the ship)\n" +
+                        "crd enemy <name> (spawn a creature to test on) | crd limited (uses count again)\n" +
                         "crd unlock (unlock all gear) | crd gear <id> (e.g. recall, lidar, arc, frag)\n" +
                         "crd credits <n> | crd robot (add a robot) | crd where (find the robots) | crd here (move station 0 to you) | crd paint <colour> | crd lineup (one robot per colour)");
                     break;
@@ -144,6 +165,7 @@ namespace CompanyRnD
         /// Effect, cooldown and yield still follow the research levels; nothing in the save changes.</summary>
         static void SpawnTestGear()
         {
+            Store.S.DebugUnlimited = true; Store.Save(); Net.BroadcastState();
             foreach (var g in Catalog.Gear.Where(x => UsableItems.IsItemGear(x.Id)))
                 foreach (var no in SpawnInShip(g.Name, 1, quiet: true))
                     Net.NoticeAllRaw(new Reply { Type = "uses", NetId = no.NetworkObjectId, Slot = int.MaxValue });

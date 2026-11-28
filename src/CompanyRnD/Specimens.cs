@@ -12,20 +12,20 @@ namespace CompanyRnD
     /// samples are research inputs for the specimen gear, which is placed or used here too.</summary>
     internal static class Specimens
     {
-        internal class Kind { public string Key, Name; public string[] Enemy; public bool Big; public string Item => Big ? $"{Name} tissue sample" : $"{Name} specimen"; }
+        internal class Kind { public string Key, Name; public string[] Enemy; public bool Big; public Color Tint = Color.white; public string Item => Big ? $"{Name} tissue sample" : $"{Name} specimen"; }
         public static readonly Kind[] Kinds =
         {
-            new Kind { Key = "hoarder", Name = "Hoarding bug", Enemy = new[] { "hoarding bug", "hoarderbug" } },
-            new Kind { Key = "spore", Name = "Spore lizard", Enemy = new[] { "puffer", "spore lizard" } },
-            new Kind { Key = "blob", Name = "Hygrodere", Enemy = new[] { "blob", "hygrodere" } },
-            new Kind { Key = "flea", Name = "Snare flea", Enemy = new[] { "centipede", "snare flea" } },
-            new Kind { Key = "bracken", Name = "Bracken", Enemy = new[] { "flowerman", "bracken" } },
-            new Kind { Key = "coil", Name = "Coil-head", Enemy = new[] { "spring", "coil-head", "coilhead" } },
-            new Kind { Key = "jester", Name = "Jester", Enemy = new[] { "jester" } },
-            new Kind { Key = "worm", Name = "Earth Leviathan", Big = true, Enemy = new[] { "earth leviathan", "sandworm" } },
-            new Kind { Key = "giant", Name = "Forest Keeper", Big = true, Enemy = new[] { "forestgiant", "forest giant", "forest keeper" } },
-            new Kind { Key = "oldbird", Name = "Old Bird", Big = true, Enemy = new[] { "radmech", "old bird" } },
-            new Kind { Key = "dog", Name = "Eyeless dog", Big = true, Enemy = new[] { "mouthdog", "eyeless dog" } },
+            new Kind { Key = "hoarder", Name = "Hoarding bug", Enemy = new[] { "hoarding bug", "hoarderbug" }, Tint = new Color(1f, 0.8f, 0.3f) },
+            new Kind { Key = "spore", Name = "Spore lizard", Enemy = new[] { "puffer", "spore lizard" }, Tint = new Color(0.55f, 1f, 0.45f) },
+            new Kind { Key = "blob", Name = "Hygrodere", Enemy = new[] { "blob", "hygrodere" }, Tint = new Color(0.35f, 1f, 0.85f) },
+            new Kind { Key = "flea", Name = "Snare flea", Enemy = new[] { "centipede", "snare flea" }, Tint = new Color(0.95f, 0.75f, 0.55f) },
+            new Kind { Key = "bracken", Name = "Bracken", Enemy = new[] { "flowerman", "bracken" }, Tint = new Color(0.85f, 0.3f, 0.3f) },
+            new Kind { Key = "coil", Name = "Coil-head", Enemy = new[] { "spring", "coil-head", "coilhead" }, Tint = new Color(0.7f, 0.75f, 1f) },
+            new Kind { Key = "jester", Name = "Jester", Enemy = new[] { "jester" }, Tint = new Color(1f, 0.45f, 0.9f) },
+            new Kind { Key = "worm", Name = "Earth Leviathan", Big = true, Enemy = new[] { "earth leviathan", "sandworm" }, Tint = new Color(1f, 0.6f, 0.35f) },
+            new Kind { Key = "giant", Name = "Forest Keeper", Big = true, Enemy = new[] { "forestgiant", "forest giant", "forest keeper" }, Tint = new Color(0.55f, 0.85f, 0.45f) },
+            new Kind { Key = "oldbird", Name = "Old Bird", Big = true, Enemy = new[] { "radmech", "old bird" }, Tint = new Color(0.55f, 0.6f, 0.8f) },
+            new Kind { Key = "dog", Name = "Eyeless dog", Big = true, Enemy = new[] { "mouthdog", "eyeless dog" }, Tint = new Color(1f, 0.4f, 0.4f) },
         };
         public static string ItemOf(string key) => Kinds.First(k => k.Key == key).Item;
         public static string[] TissueItems => Kinds.Where(k => k.Big).Select(k => k.Item).ToArray();
@@ -41,7 +41,7 @@ namespace CompanyRnD
         {
             foreach (var k in Kinds)
                 UsableItems.Make(null, k.Item, k.Big ? "Flask" : "Jar of pickles", k.Big ? "StimShot" : "SpecimenJar",
-                    Color.white, scrap: true, rarity: 0, min: k.Big ? 60 : 40, max: k.Big ? 120 : 90, weight: k.Big ? 1.03f : 1.1f);
+                    k.Tint, scrap: true, rarity: 0, min: k.Big ? 60 : 40, max: k.Big ? 120 : 90, weight: k.Big ? 1.03f : 1.1f);
         }
 
         // ---------------- the jar ----------------
@@ -156,7 +156,7 @@ namespace CompanyRnD
             {
                 case "sporebomb": col = new Color(0.55f, 1f, 0.35f); pts = Cloud(at + Vector3.up * 1f, CloudRadius(lvl), 260); break;
                 case "slimetrap": col = new Color(0.3f, 1f, 0.5f); pts = Disc(at, 2.5f, 140); break;
-                case "stasis": col = new Color(0.5f, 0.9f, 1f); pts = Ring(at, 0.6f, 40); break;
+                case "stasis": col = new Color(0.5f, 0.9f, 1f); pts = Ring(at, 0.6f, 40); pts.AddRange(Ring(at, 0.35f, 24)); pts.AddRange(Ring(at + Vector3.up * 0.15f, 0.6f, 40)); break;
                 default: col = new Color(1f, 0.45f, 0.8f); pts = Ring(at, 0.4f, 30); break; // decoy
             }
             var mat = Lidar.Glow(col);

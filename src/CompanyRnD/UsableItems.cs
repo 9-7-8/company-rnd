@@ -88,6 +88,9 @@ namespace CompanyRnD
                     sc.size = box.size + Vector3.one * 0.15f;
                 }
                 g.mainObjectRenderer = lookGo.GetComponentInChildren<MeshRenderer>();
+                if (tint != Color.white) // so two items sharing a model still look different
+                    foreach (var r in lookGo.GetComponentsInChildren<MeshRenderer>(true))
+                        r.sharedMaterials = r.sharedMaterials.Select(mat => Tint(mat, tint)).ToArray();
             }
 
             NetworkPrefabs.RegisterNetworkPrefab(prefab);
@@ -113,7 +116,8 @@ namespace CompanyRnD
                     && old.childCount == 0 && old.name == "Look" && old.GetComponent<MeshRenderer>() != null)
                 {
                     Object.DestroyImmediate(old.gameObject, true);
-                    var look = Stations.VisualCopy(v.spawnPrefab);
+                    var look = Catalog.Get(m.Id)?.ModelFrom == "Turret" ? TurretGun() : null;
+                    if (look == null) look = Stations.VisualCopy(v.spawnPrefab);
                     look.name = "Look";
                     look.transform.SetParent(m.Prefab.transform, false);
                     foreach (var r in look.GetComponentsInChildren<MeshRenderer>())
@@ -148,6 +152,35 @@ namespace CompanyRnD
                 var horn = v.spawnPrefab.GetComponent<NoisemakerProp>();
                 if (horn != null && horn.noiseSFX != null && horn.noiseSFX.Length > 0) GearUse.HornClip = horn.noiseSFX[0];
             }
+        }
+
+        /// <summary>The map turret's gun without its legs (the user, 2026-11-27), sized to carry: about 0.6 m long.</summary>
+        static GameObject TurretGun()
+        {
+            var turret = StartOfRound.Instance?.levels?.SelectMany(l => l?.spawnableMapObjects ?? new SpawnableMapObject[0])
+                .Select(o => o?.prefabToSpawn?.GetComponentInChildren<Turret>(true)).FirstOrDefault(t => t != null);
+            if (turret?.turretRod == null) { Plugin.Log.LogWarning("Turret SMG: no turret found to copy"); return null; }
+            var gun = Stations.VisualCopy(turret.turretRod.gameObject);
+            Bounds? b = null;
+            foreach (var mf in gun.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (mf.sharedMesh == null) continue;
+                var mb = mf.sharedMesh.bounds;
+                for (int cx = -1; cx <= 1; cx += 2) for (int cy = -1; cy <= 1; cy += 2) for (int cz = -1; cz <= 1; cz += 2)
+                {
+                    var c = gun.transform.InverseTransformPoint(mf.transform.TransformPoint(mb.center + Vector3.Scale(mb.extents, new Vector3(cx, cy, cz))));
+                    if (b == null) b = new Bounds(c, Vector3.zero); else { var x = b.Value; x.Encapsulate(c); b = x; }
+                }
+            }
+            if (b == null) { Object.Destroy(gun); return null; }
+            float longest = Mathf.Max(b.Value.size.x, Mathf.Max(b.Value.size.y, b.Value.size.z));
+            float k = longest > 0.001f ? 0.6f / longest : 1f;
+            // centre it on the item's pivot, then shrink
+            var holder = new GameObject("TurretGun");
+            gun.transform.SetParent(holder.transform, false);
+            gun.transform.localPosition = -b.Value.center;
+            holder.transform.localScale = Vector3.one * k;
+            return holder;
         }
 
         static readonly Dictionary<(Material, Color), Material> tinted = new Dictionary<(Material, Color), Material>();
@@ -213,6 +246,26 @@ namespace CompanyRnD
             GearUse.Use(this);
         }
 
+        /// <summary>The tips at the top right, plus how many uses are left (the user, 2026-11-27: like the shotgun's shells).</summary>
+        public override void SetControlTipsForItem()
+        {
+            var tips = itemProperties?.toolTips ?? new string[0];
+            var g = Catalog.Get(GearId);
+            if (Plugin.Config2.ShowUsesLeft.Value && g != null && g.Battery <= 0)
+            {
+                int left = Store.S.DebugUnlimited ? int.MaxValue : UsesLeft >= 0 ? UsesLeft : GearUse.UsesFor(Store.S.Progress(GearId).DurationLevel);
+                tips = tips.Concat(new[] { left == int.MaxValue ? "Uses left : unlimited" : $"Uses left : {left}" }).ToArray();
+            }
+            HUDManager.Instance?.ChangeControlTipMultiple(tips, true, itemProperties);
+        }
+
+        /// <summary>Refresh the tips if the local player is holding this.</summary>
+        public void RefreshTips()
+        {
+            var me = StartOfRound.Instance?.localPlayerController;
+            if (me != null && playerHeldBy == me && me.currentlyHeldObjectServer == this) SetControlTipsForItem();
+        }
+
         public override int GetItemDataToSave() => UsesLeft;
         public override void LoadItemSaveData(int saveData) { UsesLeft = saveData; }
     }
@@ -265,7 +318,7 @@ namespace CompanyRnD
 
             // use up a charge first: an item used up is gone before anything moves the player or drops their items
             var at = p.transform.position; var fwd = p.transform.forward;
-            if (it.UsesLeft != int.MaxValue) it.UsesLeft--;
+            if (it.UsesLeft != int.MaxValue && !Store.S.DebugUnlimited) it.UsesLeft--;
             bool gone = it.UsesLeft <= 0;
             Net.Send(new Request { Type = "spend", Name = it.NetworkObjectId.ToString() }); // the host keeps the real count
             if (gone) p.DespawnHeldObject();
@@ -292,7 +345,7 @@ namespace CompanyRnD
                 case "hook": Specimens.Hook(p, lvl); break;
             }
             if (gone) HUDManager.Instance?.DisplayTip(g?.Name, "Used up.", false, false, "");
-            else if (it.UsesLeft != int.MaxValue) HUDManager.Instance?.DisplayTip(g?.Name, $"{it.UsesLeft} use{(it.UsesLeft == 1 ? "" : "s")} left.", false, false, "");
+            else it.RefreshTips(); // the count at the top right
         }
 
         /// <summary>Back to the spot the Relay Beacon marked. Level 1 drops what you carry; level 2+ keeps it.</summary>
@@ -348,6 +401,7 @@ namespace CompanyRnD
                     var mines = Object.FindObjectsOfType<Landmine>().Where(m => m.mineActivated && Vector3.Distance(m.transform.position, at) < range).ToList();
                     foreach (var t in turrets) t.ToggleTurretServerRpc(false);
                     foreach (var m in mines) m.ToggleMineServerRpc(false);
+                    Net.NoticeAllRaw(new Reply { Type = "jam", Pos = new[] { at.x, at.y, at.z, range, time } });
                     StartOfRound.Instance.StartCoroutine(Rearm(turrets, mines, time));
                     break;
                 }
@@ -370,6 +424,49 @@ namespace CompanyRnD
             yield return new WaitForSeconds(after);
             foreach (var t in turrets) if (t != null) t.ToggleTurretServerRpc(true);
             foreach (var m in mines) if (m != null) m.ToggleMineServerRpc(true);
+        }
+
+        /// <summary>Every player's game: the Trap Jammer's feedback. A falling electronic whine, a yellow ring that sweeps
+        /// out to its range, and a yellow ring around every turret and mine it shut off, for as long as they're off.</summary>
+        public static void Jam(float[] p)
+        {
+            var at = new Vector3(p[0], p[1], p[2]); float range = p[3], time = p[4];
+            var col = new Color(1f, 0.85f, 0.2f);
+            var src = new GameObject("CompanyRnD.JamSound"); src.transform.position = at;
+            var a = src.AddComponent<AudioSource>(); a.spatialBlend = 1f; a.maxDistance = 25f; a.rolloffMode = AudioRolloffMode.Linear;
+            a.clip = JamClip ?? Weapons.ZapClip; a.pitch = 0.7f; if (a.clip != null) a.Play();
+            Object.Destroy(src, 3f);
+            StartOfRound.Instance.StartCoroutine(Sweep(at, range, col));
+            foreach (var t in Object.FindObjectsOfType<Turret>()) if (Vector3.Distance(t.transform.position, at) < range) Marker(t.transform.position, col, time);
+            foreach (var m in Object.FindObjectsOfType<Landmine>()) if (Vector3.Distance(m.transform.position, at) < range) Marker(m.transform.position, col, time);
+        }
+        public static AudioClip JamClip;
+
+        static IEnumerator Sweep(Vector3 at, float range, Color col)
+        {
+            var mat = Lidar.Glow(col); if (mat == null) yield break;
+            var go = new GameObject("CompanyRnD.JamRing"); go.transform.position = at + Vector3.up * 0.3f;
+            var pts = new List<Vector3>(); for (int i = 0; i < 64; i++) { float k = i * Mathf.PI * 2f / 64f; pts.Add(new Vector3(Mathf.Cos(k), 0f, Mathf.Sin(k))); }
+            go.AddComponent<MeshFilter>().sharedMesh = Lidar.Dots(pts, 0.04f);
+            var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = mat; mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            for (float t = 0f; t < 0.6f && go != null; t += Time.deltaTime)
+            {
+                float r = Mathf.Lerp(0.5f, range, t / 0.6f);
+                go.transform.localScale = new Vector3(r, 1f, r);
+                yield return null;
+            }
+            if (go != null) { Object.Destroy(go.GetComponent<MeshFilter>().sharedMesh); Object.Destroy(go); }
+        }
+
+        static void Marker(Vector3 at, Color col, float seconds)
+        {
+            var mat = Lidar.Glow(col); if (mat == null) return;
+            var go = new GameObject("CompanyRnD.Jammed"); go.transform.position = at + Vector3.up * 0.1f;
+            var pts = new List<Vector3>(); for (int i = 0; i < 16; i++) { float k = i * Mathf.PI * 2f / 16f; pts.Add(new Vector3(Mathf.Cos(k) * 0.6f, 0f, Mathf.Sin(k) * 0.6f)); }
+            var mesh = Lidar.Dots(pts, 0.04f);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = mat; mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            Object.Destroy(go, seconds); Object.Destroy(mesh, seconds + 0.1f);
         }
 
         /// <summary>Every player's game: a bright red flare burning where it was dropped.</summary>
