@@ -89,6 +89,25 @@ namespace CompanyRnD
                     break;
                 }
 
+                case "retarget":
+                {
+                    // R on a placed item: switch which project it goes to, until you leave the Company that day
+                    if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
+                    var robot = S.Robots[r.Robot];
+                    var pr = robot.Current;
+                    var g = Catalog.Get(r.GearId);
+                    if (pr == null || !pr.CancelAllowed || g == null || !Catalog.Feeds(g, pr.InputItem)) return;
+                    var p = S.Progress(g.Id);
+                    if (g.Id == "robot") { if (r.Track != "repair") return; }
+                    else if (g.Vanilla != null) { if (r.Track == "unlock" || !Catalog.Has(g, r.Track)) return; }
+                    else if (r.Track == "unlock") { if (p.Unlocked || (g.Requires != null && !S.Progress(g.Requires).Unlocked)) return; }
+                    else if (!p.Unlocked || !Catalog.Has(g, r.Track)) return;
+                    pr.GearId = g.Id; pr.Track = r.Track;
+                    TestLog.Log("RESEARCH", $"retarget robot={r.Robot} gear={g.Id} track={r.Track}");
+                    Net.NoticeAll($"{robot.Name} will research {g.Name} ({TrackName(r.Track)}).", r.Robot);
+                    break;
+                }
+
                 case "move":
                 {
                     if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count || r.Pos == null || r.Pos.Length != 4) return;
@@ -230,6 +249,43 @@ namespace CompanyRnD
         /// <summary>How many a production run makes: one per player in the lobby (TECH-TREE P1).</summary>
         public static int Yield() => Mathf.Max(1, StartOfRound.Instance != null ? StartOfRound.Instance.connectedPlayersAmount + 1 : 1);
         public static int Yield(string gearId) { var g = Catalog.Get(gearId); return Yield() + (g != null && Catalog.Has(g, "yield") ? Store.S.Progress(gearId).YieldLevel : 0); }
+
+        /// <summary>What researching this track changes, in plain words, now -> after (Isabel, 2026-11-27: labels like
+        /// "effect" didn't say what they meant). Also how many copies of the item it takes.</summary>
+        public static string Explain(GearDef g, string track)
+        {
+            var p = Store.S.Progress(g.Id);
+            string Copies(int have, int need) => need > 1 ? $" ({have}/{need} copies so far)" : "";
+            switch (track)
+            {
+                case "repair": return "Turns the broken robot into a new research robot";
+                case "unlock": return g.Effect;
+                case "effect":
+                {
+                    string now = g.DescribeLevel != null ? g.DescribeLevel(p.EffectLevel) : "", next = g.DescribeLevel != null ? g.DescribeLevel(p.EffectLevel + 1) : "";
+                    if (g.Vanilla != null && (string.IsNullOrEmpty(now) || now == g.Effect)) return $"{g.Effect} (level {p.EffectLevel} -> {p.EffectLevel + 1})" + Copies(p.EffectCopies, CopiesNeeded(p.EffectLevel));
+                    return $"{now} -> {next}" + Copies(p.EffectCopies, CopiesNeeded(p.EffectLevel));
+                }
+                case "duration":
+                {
+                    int need = CopiesNeeded(p.DurationLevel + 1);
+                    if (g.Id == "v_shotgun") return $"Shells it holds: {2 + p.DurationLevel} -> {3 + p.DurationLevel}" + Copies(p.DurationCopies, need);
+                    if (g.Vanilla != null) return $"Battery, fuel or contents last {VanillaUpgrades.Lasts(g, p.DurationLevel):0.#}x -> {VanillaUpgrades.Lasts(g, p.DurationLevel + 1):0.#}x as long" + Copies(p.DurationCopies, need);
+                    if (g.Look != null) return $"Uses per item: {UsesName(p.DurationLevel)} -> {UsesName(p.DurationLevel + 1)}" + Copies(p.DurationCopies, need);
+                    return $"How long it lasts once bought: {DurationName(p.DurationLevel)} -> {DurationName(p.DurationLevel + 1)}" + Copies(p.DurationCopies, need);
+                }
+                case "yield":
+                    return $"How many you get per purchase or production run: {1 + p.YieldLevel} -> {2 + p.YieldLevel}" + Copies(p.YieldCopies, CopiesNeeded(p.YieldLevel + 1));
+                case "cooldown":
+                {
+                    int need = CopiesNeeded(p.CooldownLevel + 1);
+                    if (g.Battery > 0) return $"Shots per battery charge: {Weapons.Shots(g, p.CooldownLevel)} -> {Weapons.Shots(g, p.CooldownLevel + 1)}" + Copies(p.CooldownCopies, need);
+                    if (g.Vanilla != null) return $"Swings, reloads or works {Math.Round(100 * (1 - VanillaUpgrades.TimeShare(p.CooldownLevel)))}% -> {Math.Round(100 * (1 - VanillaUpgrades.TimeShare(p.CooldownLevel + 1)))}% faster" + Copies(p.CooldownCopies, need);
+                    return $"Wait between uses: {CooldownFor(g, p.CooldownLevel):0.#} s -> {CooldownFor(g, p.CooldownLevel + 1):0.#} s" + Copies(p.CooldownCopies, need);
+                }
+            }
+            return "";
+        }
 
         public static string TrackName(string t) => t == "unlock" ? "unlock" : t == "effect" ? "improve effect" : t == "repair" ? "repair"
             : t == "yield" ? "improve yield" : t == "cooldown" ? "improve cooldown" : "improve duration";

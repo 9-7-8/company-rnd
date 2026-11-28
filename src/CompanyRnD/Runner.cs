@@ -138,9 +138,23 @@ namespace CompanyRnD
                         prompt = "[Hands full]";
                     else
                     {
-                        prompt = $"Take back : {E}";
-                        tips = new[] { "Taking it back cancels research" };
-                        if (Pressed(Key.E)) Net.Send(new Request { Type = "cancel", Robot = lookRobot });
+                        // Isabel, 2026-11-27: the project is chosen AFTER placing, with R, shown in the centre of the screen
+                        var opts = Options(pr.InputItem, pr);
+                        int cur = Mathf.Max(0, opts.FindIndex(o => o.g.Id == pr.GearId && o.track == pr.Track));
+                        var label = opts.Count > 0 ? opts[cur].label : $"{Catalog.Get(pr.GearId)?.Name} ({Research.TrackName(pr.Track)})";
+                        var g0 = Catalog.Get(pr.GearId);
+                        var detail = g0 != null ? Research.Explain(g0, pr.Track) : "";
+                        prompt = opts.Count > 1
+                            ? $"{label}\n{detail}\nNext project ({cur + 1}/{opts.Count}) : [R]     Take back : {E}"
+                            : $"{label}\n{detail}\nTake back : {E}";
+                        tips = new[] { label, detail, "Taking it back cancels research" };
+                        if (opts.Count > 1 && Pressed(Key.R))
+                        {
+                            var nx = opts[(cur + 1) % opts.Count];
+                            Net.Send(new Request { Type = "retarget", Robot = lookRobot, GearId = nx.g.Id, Track = nx.track });
+                            TestLog.Log("RESEARCH", $"cycle item=\"{pr.InputItem}\" to={nx.g.Id}/{nx.track} option={(cur + 1) % opts.Count + 1}/{opts.Count}");
+                        }
+                        else if (Pressed(Key.E)) Net.Send(new Request { Type = "cancel", Robot = lookRobot });
                     }
                 }
                 else
@@ -157,15 +171,9 @@ namespace CompanyRnD
                 ? Options(held.itemProperties.itemName) : new List<(GearDef g, string track, string label)>();
             if (options.Count > 0)
             {
-                if (optionItem != held.itemProperties.itemName) { optionItem = held.itemProperties.itemName; optionIndex = 0; }
-                if (Pressed(Key.R)) { optionIndex = (optionIndex + 1) % options.Count; TestLog.Log("RESEARCH", $"cycle item=\"{held.itemProperties.itemName}\" option={optionIndex + 1}/{options.Count} label=\"{options[optionIndex].label}\""); }
-                optionIndex %= options.Count;
-                var o = options[optionIndex];
-                // the project is named in the centre prompt too, so the choice shows even if the top-right tips are covered
-                prompt = options.Count > 1 ? $"{o.label}  [R: next {optionIndex + 1}/{options.Count}]\nResearch : {E}" : $"{o.label}\nResearch : {E}";
-                tips = options.Count > 1
-                    ? new[] { $"Project: {o.label}", $"Next project ({optionIndex + 1}/{options.Count}) : [R]" }
-                    : new[] { $"Project: {o.label}" };
+                var o = options[0];
+                prompt = $"Research : {E}";
+                tips = options.Count > 1 ? new[] { "Place it, then pick the project with [R]" } : new[] { $"Project: {o.label}" };
                 if (Pressed(Key.E))
                     Net.Send(new Request { Type = "start", Robot = lookRobot, GearId = o.g.Id, Track = o.track,
                         Item = held.itemProperties.itemName, Value = held.scrapValue, Slot = p.currentItemSlot,
@@ -205,6 +213,12 @@ namespace CompanyRnD
             held != null && !(held is GearItem) && (held.itemProperties.isScrap || Catalog.GearFedBy(held.itemProperties.itemName).Any());
 
         /// <summary>Every project this item could start, in a sensible order: unlocks first.</summary>
+        static List<(GearDef g, string track, string label)> Options(string itemName, Project onBench)
+        {
+            // the project on the bench is in the list even if this robot's own research is what makes it look "taken"
+            return Options(itemName);
+        }
+
         static List<(GearDef g, string track, string label)> Options(string itemName)
         {
             var list = new List<(GearDef, string, string)>();
@@ -216,13 +230,13 @@ namespace CompanyRnD
                 {
                     // vanilla gear: straight to its upgrade tracks
                     if (Catalog.Has(g, "effect") && (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect))
-                        list.Add((g, "effect", $"{g.Vanilla}: stronger ({pr.EffectCopies + 1}/{Research.CopiesNeeded(pr.EffectLevel)} to level {pr.EffectLevel + 1})"));
+                        list.Add((g, "effect", $"{g.Vanilla}: stronger"));
                     if (Catalog.Has(g, "duration") && pr.DurationLevel < VanillaUpgrades.MaxDuration)
                         list.Add((g, "duration", g.Id == "v_shotgun"
-                            ? $"Shotgun: more shells ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {3 + pr.DurationLevel})"
-                            : $"{g.Vanilla}: lasts longer ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {VanillaUpgrades.Lasts(g, pr.DurationLevel + 1):0.#}x)"));
+                            ? "Shotgun: holds more shells"
+                            : $"{g.Vanilla}: lasts longer"));
                     if (Catalog.Has(g, "cooldown") && pr.CooldownLevel < VanillaUpgrades.MaxCooldown)
-                        list.Add((g, "cooldown", $"{g.Vanilla}: faster ({pr.CooldownCopies + 1}/{Research.CopiesNeeded(pr.CooldownLevel + 1)} to level {pr.CooldownLevel + 1})"));
+                        list.Add((g, "cooldown", $"{g.Vanilla}: faster"));
                     continue;
                 }
                 if (!pr.Unlocked)
@@ -231,17 +245,17 @@ namespace CompanyRnD
                     continue;
                 }
                 if (Catalog.Has(g, "effect") && (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect))
-                    list.Add((g, "effect", $"{g.Name} {(g.Battery > 0 ? "damage" : "effect")} ({pr.EffectCopies + 1}/{Research.CopiesNeeded(pr.EffectLevel)} to level {pr.EffectLevel + 1})"));
+                    list.Add((g, "effect", $"{g.Name}: {(g.Battery > 0 ? "more damage" : "stronger")}"));
                 if (Catalog.Has(g, "duration") && pr.DurationLevel < 11)
-                    list.Add((g, "duration", $"{g.Name} {(g.Look != null ? "uses" : "duration")} ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {Research.DurationName(g, pr.DurationLevel + 1)})"));
+                    list.Add((g, "duration", $"{g.Name}: {(g.Look != null ? "more uses" : "lasts longer")}"));
                 if (Catalog.Has(g, "yield") && pr.YieldLevel < Research.MaxYield)
-                    list.Add((g, "yield", $"{g.Name} yield ({pr.YieldCopies + 1}/{Research.CopiesNeeded(pr.YieldLevel + 1)} to +{pr.YieldLevel + 1} each time)"));
+                    list.Add((g, "yield", $"{g.Name}: more at a time"));
                 if (Catalog.Has(g, "cooldown"))
                 {
                     if (g.Battery > 0 && pr.CooldownLevel < Weapons.MaxBatteryLevel)
-                        list.Add((g, "cooldown", $"{g.Name} battery ({pr.CooldownCopies + 1}/{Research.CopiesNeeded(pr.CooldownLevel + 1)} to {Weapons.Shots(g, pr.CooldownLevel + 1)} shots)"));
+                        list.Add((g, "cooldown", $"{g.Name}: more shots per charge"));
                     else if (g.Battery <= 0 && Research.CooldownFor(g, pr.CooldownLevel) > 1f)
-                        list.Add((g, "cooldown", $"{g.Name} cooldown ({pr.CooldownCopies + 1}/{Research.CopiesNeeded(pr.CooldownLevel + 1)} to {Research.CooldownFor(g, pr.CooldownLevel + 1):0.#} s)"));
+                        list.Add((g, "cooldown", $"{g.Name}: recharges faster"));
                 }
             }
             return list.OrderBy(o => o.Item2 == "unlock" ? 0 : 1).ToList();

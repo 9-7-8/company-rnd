@@ -9,7 +9,7 @@ Requires **BepInExPack** and **LethalLib**. Everyone in the lobby needs the mod.
 
 ## How it plays
 - **Research robots** stand at benches on the ground outside the ship at the Company. Each station is a robot and its bench, and new robots line up to the left of the first one.
-- **Starting research:** hold a piece of scrap (or any item a recipe asks for, such as vanilla gear or a specimen), look at an idle bench and press **E**. If the scrap can go to more than one project, **R** picks which. The scrap sits on the bench while the robot works on it.
+- **Starting research:** hold a piece of scrap (or any item a recipe asks for, such as vanilla gear or a specimen), look at an idle bench and press **E** to put it down. Then look at it on the bench: the middle of the screen says which project it's going to and what that changes. If it can go to more than one, **R** switches the project, until you leave that day. The scrap sits on the bench while the robot works on it.
 - **Timing:** research finishes on the next **100% buying day**, the quota deadline.
 - **The scrap is the cost.** There's no credit fee: you give up the scrap instead of selling it. Changed your mind? Take it back off the bench (**E**) before you leave that day.
 - **Getting gear, two ways.** At a bench (**E** with empty hands), either **Buy** one with ship credits straight away, or have the robot **make** it for free: by the deadline day there's one per player, wrapped up on its bench. Look at the package and press **E** to take one. The robot keeps making more each quota until you stop it.
