@@ -34,3 +34,5 @@ Read from `[RNDTEST]` lines; no errors from the mod in that session.
 - **Not reached yet:** anything needing an enemy (damage, stuns, freeze/shatter, shrink, jar catch), the Trap Jammer next to a turret or mine, Stasis Mine, Shade Cloak, the hammer on a door, and finishing a vanilla upgrade to see it applied.
 - **One death:** "Blast" on a moon after leaving Gordion: a lightning strike (the user, 2026-11-27), vanilla behaviour, not the mod.
 
+## Confirmed later (2026-11-27)
+- **Research from the utility belt:** a boombox put on a bench now leaves your hands (no copy left behind).
