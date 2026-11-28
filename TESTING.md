@@ -12,7 +12,7 @@ date: 2026-11-27
    - **Gordion:** the Company moon, where `crd test` takes you.
    - **Moon, outside:** any live moon, outdoors.
    - **Moon, inside:** inside a live moon's facility.
-2. **Then just tell me you're done.** I read `BepInEx\LogOutput.log` in the HomeBase-dev profile myself (it's on this machine; nothing to send). Every test writes lines starting **`[RNDTEST]`**, and I check them against the "Log shows" column. You don't need to watch for numbers; just do the steps.
+2. **Then just tell me you're done.** I read the test lines myself from `BepInEx\CompanyRnD-tests.log` in the HomeBase-dev profile (it's on this machine; nothing to send). That file keeps every session; the game's own `LogOutput.log` is wiped at each launch. Every test writes lines starting **`[RNDTEST]`**, and I check them against the "Log shows" column. You don't need to watch for numbers; just do the steps.
 3. A few things only your eyes can judge: looks, sounds, how it feels. Those are marked **(look)**. Tell me what you saw.
 
 **Before you start:** the `[Debug]` section of the config needs `Commands = true` and `TestLog = true` (TestLog is on by default). In orbit, type `crd test` in chat (open it with **/**). It puts every research scrap, gear item and weapon in the ship, turns on unlimited uses and flies to Gordion. Other commands that help:
