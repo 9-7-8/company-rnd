@@ -21,6 +21,7 @@ namespace CompanyRnD
             float real = __instance.carryWeight;
             float shown = 1f + (real - 1f) * Mult(lvl);
             __instance.carryWeight = shown;
+            TestLog.Log("EXO", $"lvl={lvl} real_weight={real:0.00} feels={shown:0.00}", 10f);
             __state = (true, real, shown);
         }
 

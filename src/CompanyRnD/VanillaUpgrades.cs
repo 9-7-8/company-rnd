@@ -66,15 +66,17 @@ namespace CompanyRnD
                 if (item == null || !item.requiresBattery) continue;
                 if (!batteryBase.TryGetValue(item, out var b)) batteryBase[item] = b = item.batteryUsage;
                 item.batteryUsage = b * Lasts(g.Id);
+                TestLog.Log("UPGRADE", $"battery item=\"{item.itemName}\" seconds={item.batteryUsage:0} base={b:0}", 60f, "bat" + item.itemName);
             }
             foreach (var s in Object.FindObjectsOfType<Shovel>())
-                if (s.itemProperties?.itemName == "Shovel") s.shovelHitForce = EffectLevel(IdFor(s) ?? "v_shovel");
+                if (s.itemProperties?.itemName == "Shovel") { s.shovelHitForce = EffectLevel(IdFor(s) ?? "v_shovel"); TestLog.Log("UPGRADE", $"shovel force={s.shovelHitForce} swing_time_share={TimeShare("v_shovel"):0.00}", 60f, "shovel"); }
             foreach (var k in Object.FindObjectsOfType<KnifeItem>())
             {
                 var id = IdFor(k); if (id == null) continue;
                 int key = k.GetInstanceID();
                 if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = k.knifeHitForce;
                 k.knifeHitForce = Mathf.RoundToInt(b) + EffectLevel(id) - 1;
+                TestLog.Log("UPGRADE", $"knife force={k.knifeHitForce} base={b:0}", 60f, "knife");
             }
             foreach (var f in Object.FindObjectsOfType<FlashlightItem>())
             {
@@ -84,6 +86,7 @@ namespace CompanyRnD
                 float k = Strength(id);
                 f.flashlightBulb.range = b.range * k;
                 f.initialIntensity = b.intensity * k;
+                TestLog.Log("UPGRADE", $"light item=\"{f.itemProperties.itemName}\" range={f.flashlightBulb.range:0.0} intensity={f.initialIntensity:0}", 60f, "light" + key);
                 if (f.flashlightBulb.enabled && f.flashlightBulb.intensity > 0f) f.flashlightBulb.intensity = f.initialIntensity;
             }
             foreach (var j in Object.FindObjectsOfType<JetpackItem>())
@@ -92,6 +95,7 @@ namespace CompanyRnD
                 int key = j.GetInstanceID();
                 if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = j.jetpackAcceleration;
                 j.jetpackAcceleration = b * Strength(id);
+                TestLog.Log("UPGRADE", $"jetpack acceleration={j.jetpackAcceleration:0.0} base={b:0.0}", 60f, "jet");
             }
             foreach (var w in Object.FindObjectsOfType<WalkieTalkie>())
             {
@@ -99,6 +103,7 @@ namespace CompanyRnD
                 int key = w.GetInstanceID();
                 if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = w.recordingRange;
                 w.recordingRange = b * Strength(id);
+                TestLog.Log("UPGRADE", $"walkie range={w.recordingRange:0.0} base={b:0.0}", 60f, "walkie");
             }
             ladders = Object.FindObjectsOfType<ExtensionLadderItem>().ToList();
         }
@@ -129,7 +134,7 @@ namespace CompanyRnD
             {
                 if (!__instance.isPickingLock || __instance.lockPickTimeLeft <= 0f) return;
                 float share = TimeShare("v_lockpicker");
-                if (share < 1f) __instance.lockPickTimeLeft -= Time.deltaTime * (1f / share - 1f);
+                if (share < 1f) { __instance.lockPickTimeLeft -= Time.deltaTime * (1f / share - 1f); TestLog.Log("UPGRADE", $"lockpick speed={1f / share:0.00}x time_left={__instance.lockPickTimeLeft:0.0}", 2f, "lock"); }
             }
         }
 
@@ -144,6 +149,7 @@ namespace CompanyRnD
             int lvl = EffectLevel("v_stun");
             if (lvl <= 1) return;
             // every player's game runs this, like the vanilla flash, so enemies whichever game runs them are stunned
+            TestLog.Log("STUNGRENADE", $"upgraded lvl={lvl} radius={StunRadius(lvl):0} seconds={StunSeconds(lvl):0.0}");
             foreach (var e in Object.FindObjectsOfType<EnemyAI>())
                 if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < StunRadius(lvl)) Weapons.StunHere(e, StunSeconds(lvl));
         }
@@ -158,6 +164,7 @@ namespace CompanyRnD
                 // a hit that dealt damage just stamped the time: move the stamp back so the next hit comes sooner
                 if (Mathf.Abs(__instance.timeAtLastDamageDealt - Time.realtimeSinceStartup) < 0.001f)
                     __instance.timeAtLastDamageDealt -= 0.43f * (1f - TimeShare(id));
+                TestLog.Log("UPGRADE", $"knife next_hit_after={0.43f * TimeShare(id):0.000}s");
             }
         }
 
@@ -168,7 +175,9 @@ namespace CompanyRnD
             var owner = OwnerOf(stateMachine);
             if (owner == null || IdFor(owner) != id) return new WaitForSeconds(seconds); // a "(stock)" copy stays vanilla
             // the zap gun gets faster with its effect level (Isabel, 2026-11-27); the rest with their cooldown level
-            return new WaitForSeconds(id == "v_zap" ? seconds / Strength(id) : seconds * TimeShare(id));
+            float scaled = id == "v_zap" ? seconds / Strength(id) : seconds * TimeShare(id);
+            TestLog.Log("UPGRADE", $"wait id={id} vanilla={seconds:0.00}s now={scaled:0.000}s", 5f, "wait" + id + seconds);
+            return new WaitForSeconds(scaled);
         }
         static readonly Dictionary<Type, FieldInfo> thisFields = new Dictionary<Type, FieldInfo>();
         static GrabbableObject OwnerOf(object sm)
@@ -227,7 +236,7 @@ namespace CompanyRnD
         /// <summary>A player's shotgun hits harder: +1 per effect level above 1 (a nutcracker's gun, held by no player, stays vanilla).</summary>
         public static bool HitHarder(IHittable target, int force, Vector3 dir, GameNetcodeStuff.PlayerControllerB by, bool sfx, int hitId)
         {
-            if (by != null) force += EffectLevel("v_shotgun") - 1;
+            if (by != null) { TestLog.Log("SHOTGUN", $"hit force={force}->{force + EffectLevel("v_shotgun") - 1}"); force += EffectLevel("v_shotgun") - 1; }
             return target.Hit(force, dir, by, sfx, hitId);
         }
 

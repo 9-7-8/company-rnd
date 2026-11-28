@@ -27,6 +27,7 @@ namespace CompanyRnD
             string what = Plugin.Config2.Spoilers.Value || feeds.Count == 1 && feeds[0].Id == "robot"
                 ? "researches into " + string.Join(", ", feeds.Select(g => g.Name)) + "."
                 : "bring it to a research bench at the Company.";
+            TestLog.Log("HINT", $"item=\"{name}\"");
             HUDManager.Instance?.DisplayTip("Research this!", $"{name}: {what}", false, false, "");
         }
     }

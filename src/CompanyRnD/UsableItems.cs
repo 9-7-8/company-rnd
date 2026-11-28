@@ -317,6 +317,7 @@ namespace CompanyRnD
             int lvl = Mathf.Max(1, prog.EffectLevel);
             if (it.UsesLeft < 0) it.UsesLeft = UsesFor(prog.DurationLevel);
             var g = Catalog.Get(it.GearId);
+            TestLog.Log("USE", $"gear={it.GearId} lvl={lvl} uses_before={it.UsesLeft} unlimited={Store.S.DebugUnlimited} at={TestLog.P(p.transform.position)} inside={p.isInsideFactory} cooling={(Time.time < it.NextUse)}");
             if (g != null && g.Battery > 0)
             {
                 // battery guns: no uses, just a short wait between shots
@@ -328,6 +329,7 @@ namespace CompanyRnD
             if (Time.time < it.NextUse)
             {
                 HUDManager.Instance?.DisplayTip(g?.Name, $"Recharging: {it.NextUse - Time.time:0.#} s.", false, false, "");
+                TestLog.Log("USE", $"gear={it.GearId} blocked=cooldown seconds_left={it.NextUse - Time.time:0.0}");
                 return;
             }
             it.StartCooldown(Research.CooldownFor(g, prog.CooldownLevel));
@@ -337,6 +339,7 @@ namespace CompanyRnD
             if (it.GearId == "jar" && !Specimens.CanJar(p, lvl, out jarTarget, out var why))
             {
                 HUDManager.Instance?.DisplayTip(g?.Name, why, false, false, "");
+                TestLog.Log("JAR", $"no_catch reason=\"{why}\"");
                 it.NextUse = Time.time + 0.5f;
                 return;
             }
@@ -346,6 +349,7 @@ namespace CompanyRnD
             {
                 it.HasMark = true; it.Mark = p.transform.position; it.MarkInside = p.isInsideFactory;
                 HUDManager.Instance?.DisplayTip(g?.Name, "Spot marked. Use it again to come back here.", false, false, "");
+                TestLog.Log("RELAY", $"marked at={TestLog.P(it.Mark)} inside={it.MarkInside}");
                 return;
             }
 
@@ -377,6 +381,7 @@ namespace CompanyRnD
                     break;
                 case "hook": Specimens.Hook(p, lvl); break;
             }
+            TestLog.Log("USE", $"gear={it.GearId} done uses_after={it.UsesLeft} gone={gone} cooldown={Research.CooldownFor(g, prog.CooldownLevel):0.0}");
             if (gone) HUDManager.Instance?.DisplayTip(g?.Name, "Used up.", false, false, "");
             else it.RefreshTips(); // the count at the top right
         }
@@ -390,7 +395,9 @@ namespace CompanyRnD
             bool inShip = StartOfRound.Instance.shipInnerRoomBounds != null && StartOfRound.Instance.shipInnerRoomBounds.bounds.Contains(to);
             p.isInElevator = inShip; p.isInHangarShipRoom = inShip;
             p.averageVelocity = 0f; p.velocityLastFrame = Vector3.zero;
+            var was = p.transform.position;
             p.TeleportPlayer(to, false, 0f, false, true);
+            TestLog.Log("RELAY", $"teleported from={TestLog.P(was)} to={TestLog.P(to)} inside={inside} kept_items={lvl >= 2}");
         }
 
         static float[] V(Vector3 v) => new[] { v.x, v.y, v.z, 0f };
@@ -404,13 +411,16 @@ namespace CompanyRnD
             var to = sor.playerSpawnPositions != null && sor.playerSpawnPositions.Length > 0 ? sor.playerSpawnPositions[0].position : sor.middleOfShipNode.position;
             p.isInElevator = true; p.isInHangarShipRoom = true; p.isInsideFactory = false;
             p.averageVelocity = 0f; p.velocityLastFrame = Vector3.zero;
+            var was = p.transform.position;
             p.TeleportPlayer(to, false, 0f, false, true);
+            TestLog.Log("RECALL", $"teleported from={TestLog.P(was)} to={TestLog.P(to)} kept_items={lvl >= 2}");
         }
 
         static IEnumerator Stim(PlayerControllerB p, int lvl)
         {
             p.sprintMeter = 1f;
             float boost = 1f + 0.15f * lvl, t = 6f + 2f * lvl;
+            TestLog.Log("STIM", $"speed_before={p.movementSpeed:0.00} boost={boost:0.00} seconds={t:0}");
             p.movementSpeed *= boost;
             float until = Time.time + t;
             while (Time.time < until && p != null && !p.isPlayerDead) { p.sprintMeter = Mathf.Max(p.sprintMeter, 0.6f); yield return null; }
@@ -432,6 +442,7 @@ namespace CompanyRnD
                     float range = 12f + 4f * lvl, time = 6f + 3f * lvl;
                     var turrets = Object.FindObjectsOfType<Turret>().Where(t => t.turretActive && Vector3.Distance(t.transform.position, at) < range).ToList();
                     var mines = Object.FindObjectsOfType<Landmine>().Where(m => m.mineActivated && Vector3.Distance(m.transform.position, at) < range).ToList();
+                    TestLog.Log("JAMMER", $"range={range:0} seconds={time:0} turrets={turrets.Count} mines={mines.Count}");
                     foreach (var t in turrets) t.ToggleTurretServerRpc(false);
                     foreach (var m in mines) m.ToggleMineServerRpc(false);
                     Net.NoticeAllRaw(new Reply { Type = "jam", Pos = new[] { at.x, at.y, at.z, range, time } });
@@ -444,6 +455,7 @@ namespace CompanyRnD
                     foreach (var e in Object.FindObjectsOfType<EnemyAI>())
                         if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < range) Weapons.StunAll(e, time);
                     RoundManager.Instance.PlayAudibleNoise(at, 30f, 1f, 0, false, 0);
+                    TestLog.Log("SCARE", $"range={range:0} stun={time:0.0} enemies_in_range={Object.FindObjectsOfType<EnemyAI>().Count(e => !e.isEnemyDead && Vector3.Distance(e.transform.position, at) < range)}");
                     break;
                 }
                 case "flare":

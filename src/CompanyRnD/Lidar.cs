@@ -30,6 +30,7 @@ namespace CompanyRnD
                 if (Physics.Raycast(from, dir, out var hit, range, mask, QueryTriggerInteraction.Ignore))
                     hits.Add(hit.point + hit.normal * 0.02f);
             }
+            TestLog.Log("LIDAR", $"rays={rays} hits={hits.Count} range={range:0}");
             if (hits.Count == 0) return;
             var go = new GameObject("CompanyRnD.LidarDots");
             go.AddComponent<MeshFilter>().sharedMesh = Dots(hits, 0.045f);

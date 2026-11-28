@@ -42,6 +42,7 @@ namespace CompanyRnD
 
         static string Page(string sub)
         {
+            TestLog.Log("TERMINAL", $"page=\"rnd {sub}\"");
             var S = Store.S;
             var sb = new StringBuilder();
             switch (sub)
