@@ -103,6 +103,20 @@ namespace CompanyRnD
                     Say($"Added {added} robots, one in each colour ({Store.S.Robots.Count} now).");
                     break;
                 }
+                case "turn":
+                {
+                    // turn the model of the gear item you're holding, live, to find the right angle (logged, so it can be saved)
+                    var held = StartOfRound.Instance.localPlayerController.currentlyHeldObjectServer;
+                    var look = held != null ? held.transform.Find("Look") : null;
+                    if (look == null || a.Length < 4 || !float.TryParse(a[1], out var x) || !float.TryParse(a[2], out var y) || !float.TryParse(a[3], out var z))
+                    { Say("Hold a gear item, then: crd turn <x> <y> <z> (degrees), e.g. crd turn 90 0 0"); break; }
+                    var turn = look.Find("Turn") ?? look; // the turret gun has an inner "Turn"; other models turn whole
+                    turn.localRotation = Quaternion.Euler(x, y, z);
+                    if (held is GearItem gi && gi.GearId == "smg") UsableItems.TurretTurn = new Vector3(x, y, z);
+                    Say($"Turned to {x} {y} {z}.");
+                    TestLog.Log("MODEL", $"turn item=\"{held.itemProperties.itemName}\" euler=({x},{y},{z})");
+                    break;
+                }
                 case "limited":
                     Store.S.DebugUnlimited = false; Store.Save(); Net.BroadcastState();
                     Say("Gear uses count down again.");
@@ -149,7 +163,7 @@ namespace CompanyRnD
                     Say("crd test = test scrap into the ship + fly to the Company and land\n" +
                         "crd scrap | crd company | crd finish (finish all research now)\n" +
                         "crd brokenbot [n] (broken robot scrap in the ship)\n" +
-                        "crd enemy <name> (spawn a creature to test on) | crd limited (uses count again)\n" +
+                        "crd turn <x> <y> <z> (turn the held gear's model) | crd enemy <name> (spawn a creature to test on) | crd limited (uses count again)\n" +
                         "crd unlock (unlock all gear) | crd gear <id> (e.g. recall, lidar, arc, frag)\n" +
                         "crd credits <n> | crd robot (add a robot) | crd where (find the robots) | crd here (move station 0 to you) | crd paint <colour> | crd lineup (one robot per colour)");
                     break;

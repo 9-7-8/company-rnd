@@ -132,6 +132,7 @@ Turn them on in the config with `[Debug] Commands = true`. Only the host can use
 |---|---|
 | `crd test` | Puts one of every research scrap and one of every gear item and weapon in the ship, turns on **unlimited uses**, then flies to the Company |
 | `crd limited` | Gear uses count down again |
+| `crd turn <x> <y> <z>` | Turn the model of the gear item you're holding (degrees), to find the right angle |
 | `crd enemy <name>` | Spawns a creature in front of you to test gear on, even at the Company (`crd enemy` alone lists them) |
 | `crd scrap` | Just the research scrap |
 | `crd brokenbot [n]` | Puts broken robot scrap in the ship (1 by default) |

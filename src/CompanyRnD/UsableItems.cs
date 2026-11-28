@@ -155,6 +155,9 @@ namespace CompanyRnD
             }
         }
 
+        /// <summary>How the turret gun is turned inside the Turret SMG; adjustable live with "crd turn x y z" while holding it.</summary>
+        public static Vector3 TurretTurn = new Vector3(90f, 0f, 0f);
+
         /// <summary>The map turret's gun without its legs (Isabel, 2026-11-27), sized to carry: about 0.6 m long.</summary>
         static GameObject TurretGun()
         {
@@ -179,7 +182,8 @@ namespace CompanyRnD
             // centre it on the item's pivot, then shrink
             var holder = new GameObject("TurretGun");
             var turn = new GameObject("Turn"); turn.transform.SetParent(holder.transform, false);
-            turn.transform.localRotation = Quaternion.Euler(0f, -90f, 0f); // turned 90 degrees left (Isabel, 2026-11-27)
+            // the turret's rod stands its gun upright; tip it flat so the barrel points forward (Isabel, 2026-11-27: "upright, should be flat")
+            turn.transform.localRotation = Quaternion.Euler(TurretTurn);
             gun.transform.SetParent(turn.transform, false);
             gun.transform.localPosition = -b.Value.center;
             holder.transform.localScale = Vector3.one * k;
@@ -189,7 +193,7 @@ namespace CompanyRnD
         static readonly Dictionary<(Material, Color), Material> tinted = new Dictionary<(Material, Color), Material>();
         /// <summary>Battery guns all borrow the pro-flashlight, so a tint alone can look like a plain flashlight
         /// (Isabel, 2026-11-27): they also glow in their colour.</summary>
-        static bool GlowsFor(string gearId) => Catalog.Get(gearId)?.Battery > 0;
+        static bool GlowsFor(string gearId) { var d = Catalog.Get(gearId); return d != null && d.Battery > 0 && d.Tint != Color.white; } // not the uncoloured Turret SMG
 
         static Material Tint(Material src, Color tint) => Tint(src, tint, false);
         static Material Tint(Material src, Color tint, bool glow)
