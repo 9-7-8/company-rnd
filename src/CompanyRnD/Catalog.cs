@@ -155,10 +155,9 @@ namespace CompanyRnD
                 Items = new[] { "Large axle", "Big bolt" }, Tags = new[] { "metal" }, BasePrice = 80, MaxEffect = 1, SpawnItem = Weapons.HammerName,
                 DescribeLevel = l => "hits twice as hard as a shovel, breaks locks" },
             new GearDef {
-                Id = "mine", Name = "Portable Mine", Effect = "Place a landmine. Enemies set it off too.",
-                Items = new[] { "Easter egg" }, Tags = new[] { "explosive" }, BasePrice = 50, MaxEffect = 1, Cooldown = 3f,
-                Look = "Stun grenade", Tint = new UnityEngine.Color(1f, 0.5f, 0.2f),
-                DescribeLevel = l => "a landmine anyone or anything can trigger" },
+                Id = "mine", Name = Weapons.MineName, Effect = "Pull the pin and throw it like a stun grenade; it arms as a landmine where it lands. Enemies set it off too.",
+                Items = new[] { "Easter egg" }, Tags = new[] { "explosive" }, BasePrice = 50, MaxEffect = 1, SpawnItem = Weapons.MineName,
+                DescribeLevel = l => "a thrown landmine anyone or anything can trigger" },
             new GearDef {
                 Id = "frag", Name = Weapons.FragName, Effect = "A grenade that explodes instead of flashing.",
                 Items = new[] { "Easter egg" }, Tags = new[] { "explosive" }, Requires = "mine", BasePrice = 40, MaxEffect = 4, SpawnItem = Weapons.FragName,

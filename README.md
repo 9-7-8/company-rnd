@@ -42,7 +42,7 @@ Carried like any item; **LMB** uses it. Bought or taken, it appears at your feet
 | Scare Horn | a red air horn | A blast that stuns nearby enemies for a moment | Airhorn, Clown horn, `noisy` |
 | Stim Shot | a small green bottle | Full stamina and a burst of speed | Flask, Chemical jug, `chemical` |
 | Flare Pack | a red old phone | Drops a bright flare that everyone can see | Old phone, `light` |
-| Portable Mine | an orange stun grenade | Places a real landmine that enemies set off too | Easter egg, `explosive` |
+| Portable Mine | an orange stun grenade | Pull the pin and throw it like a stun grenade; it arms as a real landmine where it lands, and enemies set it off too | Easter egg, `explosive` |
 
 **Tracks:** **effect** makes it stronger, **duration** gives more uses (1, 3, 5…, unlimited once permanent), **yield** gives more per purchase or production run, and **cooldown** shortens the wait between uses (never under 1 s).
 
