@@ -60,6 +60,8 @@ namespace CompanyRnD
                 foreach (var sn in go.GetComponentsInChildren<ScanNodeProperties>(true)) sn.headerText = c.Name;
                 foreach (var r in go.GetComponentsInChildren<Renderer>(true))
                     r.sharedMaterials = r.sharedMaterials.Select(m => Tint(m, c.Tint)).ToArray();
+                var sg = go.GetComponent<StunGrenadeItem>();
+                if (sg != null) sg.DestroyGrenade = true; // no useless spent shell left behind
                 if (c.GearId == "hammer")
                 {
                     var sh = go.GetComponent<Shovel>(); if (sh != null) sh.shovelHitForce = 2;
@@ -106,13 +108,31 @@ namespace CompanyRnD
         // ---------------- grenades ----------------
         static bool fragExploding;
 
+        /// <summary>A Portable Mine skips the grenade's explosion entirely (sound, flash, effect): when its timer runs out it
+        /// quietly becomes a landmine where it lies, and the thrown item disappears.</summary>
+        [HarmonyPatch(typeof(StunGrenadeItem), "ExplodeStunGrenade")]
+        internal static class MineArmsPatch
+        {
+            [HarmonyPriority(Priority.First)]
+            static bool Prefix(StunGrenadeItem __instance)
+            {
+                if (!Is(__instance, MineName)) return true;
+                if (__instance.hasExploded) return false;
+                __instance.hasExploded = true;
+                if (Net.IsHost) PlaceMine(__instance.transform.position);
+                if (__instance.playerThrownBy != null) __instance.playerThrownBy.activatingItem = false;
+                __instance.DestroyObjectInHand(__instance.playerThrownBy);
+                return false;
+            }
+        }
+
         [HarmonyPatch(typeof(StunGrenadeItem), "ExplodeStunGrenade")]
         internal static class GrenadePatch
         {
             static void Prefix(StunGrenadeItem __instance, out bool __state)
             {
                 __state = !__instance.hasExploded; // only act on the real explosion
-                if (__state && (Is(__instance, FragName) || Is(__instance, MineName))) fragExploding = true; // no flash
+                if (__state && Is(__instance, FragName)) fragExploding = true; // no flash
             }
 
             static System.Exception Finalizer(System.Exception __exception) { fragExploding = false; return __exception; }
@@ -128,7 +148,6 @@ namespace CompanyRnD
                     // every player's game runs this, the way landmines do: each handles its own player and the enemies
                     Landmine.SpawnExplosion(at, true, 2f + 0.5f * lvl, 5f + lvl, 40 + 10 * lvl, 0f, null, false);
                 }
-                else if (Is(__instance, MineName)) { if (Net.IsHost) PlaceMine(__instance.transform.position); }
                 else if (__instance.itemProperties?.itemName == "Stun grenade") VanillaUpgrades.OnStunGrenade(__instance, at);
                 else if (Is(__instance, StunPlusName))
                 {
