@@ -46,6 +46,7 @@ namespace CompanyRnD
         public ConfigEntry<bool> AnyoneCanUse;
         public ConfigEntry<float> CostCurveBase;
         public ConfigEntry<bool> Spoilers;
+        public ConfigEntry<bool> BuyStockVersion;
         public ConfigEntry<float> PriceMultiplier;
         public ConfigEntry<string> ExtraTags;
         public ConfigEntry<bool> DebugCommands;
@@ -57,6 +58,7 @@ namespace CompanyRnD
             KeepUpgrades = c.Bind("Getting fired", "KeepUpgrades", true, "Keep research unlocks and levels when fired.");
             KeepCosmetics = c.Bind("Getting fired", "KeepCosmetics", true, "Keep shelves and displays when fired. (Arrives in a later version.)");
             FiredResearch = c.Bind("Getting fired", "ResearchInProgress", ResearchOnFiring.Keep, "What happens to research in progress when fired: Keep, Restart (starts its timer again) or Delete.");
+            BuyStockVersion = c.Bind("Upgrades", "BuyStockVersion", false, "Upgrading a piece of vanilla gear upgrades every copy. If true, the store also sells an un-upgraded \"(stock)\" copy of each. Restart to apply.");
             AnyoneCanUse = c.Bind("Multiplayer", "AnyoneCanUse", true, "If false, only the host can start, cancel or rename research. Anyone can still buy gear for themselves.");
             CostCurveBase = c.Bind("Balance", "CostCurveBase", 2f, "Improvement step n needs CostCurveBase^(n-1) copies of the scrap (2 = 1, 2, 4, 8...). Restart to apply.");
             PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price (when buying gear instead of having a robot make it).");

@@ -30,6 +30,7 @@ namespace CompanyRnD
         {
             if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); }
             ResearchHints.Tick(Local);
+            VanillaUpgrades.Tick();
 
             var sor = StartOfRound.Instance;
             // as soon as the Company moon is loaded (during the landing), not after touchdown
@@ -140,7 +141,7 @@ namespace CompanyRnD
 
             // holding researchable scrap at an idle bench: E puts it down, R picks the project
             var held = p.currentlyHeldObjectServer;
-            var options = !robot.Busy && CanManage && held?.itemProperties != null && held.itemProperties.isScrap
+            var options = !robot.Busy && CanManage && held?.itemProperties != null && Researchable(held)
                 ? Options(held.itemProperties.itemName) : new List<(GearDef g, string track, string label)>();
             if (options.Count > 0)
             {
@@ -161,7 +162,7 @@ namespace CompanyRnD
 
             prompt = $"Use bench : {E}";
             bool emptyHanded = held == null;
-            tips = held?.itemProperties != null && held.itemProperties.isScrap && !robot.Busy
+            tips = held?.itemProperties != null && Researchable(held) && !robot.Busy
                 ? new[] { $"{robot.Name}", $"{held.itemProperties.itemName} can't be researched" }
                 : emptyHanded && CanManage ? new[] { $"{robot.Name}", $"Move : {Keys.Label("BuildMode", "B")}" } : new[] { $"{robot.Name}" };
             if (Pressed(Key.E)) OpenMenu(p, lookRobot);
@@ -182,6 +183,10 @@ namespace CompanyRnD
             shownTips = tips;
         }
 
+        /// <summary>Scrap, or any item a recipe asks for (vanilla gear for its upgrades, stun grenades, specimens). Not our own gear.</summary>
+        static bool Researchable(GrabbableObject held) =>
+            held != null && !(held is GearItem) && (held.itemProperties.isScrap || Catalog.GearFedBy(held.itemProperties.itemName).Any());
+
         /// <summary>Every project this item could start, in a sensible order: unlocks first.</summary>
         static List<(GearDef g, string track, string label)> Options(string itemName)
         {
@@ -190,6 +195,17 @@ namespace CompanyRnD
             {
                 if (g.Id == "robot") { list.Add((g, "repair", "Repair into a new robot")); continue; }
                 var pr = Store.S.Progress(g.Id);
+                if (g.Vanilla != null)
+                {
+                    // vanilla gear: straight to its upgrade tracks
+                    if (Catalog.Has(g, "effect") && pr.EffectLevel < g.MaxEffect)
+                        list.Add((g, "effect", $"{g.Vanilla}: stronger ({pr.EffectCopies + 1}/{Research.CopiesNeeded(pr.EffectLevel)} to level {pr.EffectLevel + 1})"));
+                    if (Catalog.Has(g, "duration") && pr.DurationLevel < VanillaUpgrades.MaxDuration)
+                        list.Add((g, "duration", $"{g.Vanilla}: lasts longer ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {VanillaUpgrades.Lasts(g, pr.DurationLevel + 1):0.#}x)"));
+                    if (Catalog.Has(g, "cooldown") && pr.CooldownLevel < VanillaUpgrades.MaxCooldown)
+                        list.Add((g, "cooldown", $"{g.Vanilla}: faster ({pr.CooldownCopies + 1}/{Research.CopiesNeeded(pr.CooldownLevel + 1)} to level {pr.CooldownLevel + 1})"));
+                    continue;
+                }
                 if (!pr.Unlocked)
                 {
                     if (g.Requires == null || Store.S.Progress(g.Requires).Unlocked) list.Add((g, "unlock", $"Unlock {g.Name}"));

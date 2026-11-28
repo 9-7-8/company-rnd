@@ -46,6 +46,7 @@ namespace CompanyRnD
                 .Concat((cfg.NetworkPrefabsLists ?? new List<NetworkPrefabsList>()).Where(l => l != null).SelectMany(l => l.PrefabList))
                 .Select(p => p?.Prefab).Where(p => p != null).Distinct().ToList();
             made = true;
+            VanillaUpgrades.MakeStockCopies(prefabs);
             foreach (var c in copies)
             {
                 var src = prefabs.FirstOrDefault(p => p.GetComponent<GrabbableObject>()?.itemProperties?.itemName == c.From);
@@ -126,6 +127,7 @@ namespace CompanyRnD
                     // every player's game runs this, the way landmines do: each handles its own player and the enemies
                     Landmine.SpawnExplosion(at, true, 2f + 0.5f * lvl, 5f + lvl, 40 + 10 * lvl, 0f, null, false);
                 }
+                else if (__instance.itemProperties?.itemName == "Stun grenade") VanillaUpgrades.OnStunGrenade(__instance, at);
                 else if (Is(__instance, StunPlusName))
                 {
                     // every player's game runs this (like the vanilla flash), so enemies whichever player runs them get stunned
