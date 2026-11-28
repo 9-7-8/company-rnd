@@ -131,11 +131,11 @@ Type **`RND`** on the ship terminal (it's listed under `HELP`). The terminal pag
 Turn them on in the config with `[Debug] Commands = true`. Only the host can use them. Press **/** to open chat and type:
 | Command | Does |
 |---|---|
-| `crd test` | Puts one of every research scrap and one of every gear item and weapon in the ship, turns on **unlimited uses**, then flies to the Company |
+| `crd test` | The test kit for `TESTING.md`: unlocks all gear, sets 5000 credits, puts every gear item and weapon (with **unlimited uses**) and the vanilla gear the tests use in the ship, then flies to the Company |
+| `crd scrap` | One of every research scrap (the full set for research tests) |
 | `crd limited` | Gear uses count down again |
 | `crd turn <x> <y> <z>` | Turn the model of the gear item you're holding (degrees), to find the right angle |
 | `crd enemy <name>` | Spawns a creature in front of you to test gear on, even at the Company (`crd enemy` alone lists them) |
-| `crd scrap` | Just the research scrap |
 | `crd brokenbot [n]` | Puts broken robot scrap in the ship (1 by default) |
 | `crd company` | Just fly to the Company and land |
 | `crd finish` | Finish all research in progress now |
