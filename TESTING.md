@@ -27,7 +27,6 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 | You do | Log shows |
 |---|---|
 | Finish a vanilla upgrade (shovel "stronger" or "faster", then `crd finish`), then hit something with a shovel | `RESEARCH complete gear=v_shovel …`, then `UPGRADE shovel force=2` or `UPGRADE wait id=v_shovel … now=…` |
-| Rename a robot and press Space while typing | **(look):** no jump |
 | A long bench menu | **(look):** it scrolls, the selection stays in view, and the footer shows "^/v n MORE" |
 | `RND CODEX recall` (one entry) on the terminal; and tell me whether the RND pages you've seen read sensibly | `TERMINAL page="rnd codex recall"` **(look)** |
 | Start a project, fly to a moon and back | **(look):** the scrap is still on the bench, locked |
