@@ -1,0 +1,86 @@
+# Company R&D
+
+**A late-game progression mod: upgrade every item in the game by hunting down the right scrap.**
+
+The Company moon becomes your research base. Robots stand at benches outside the ship. Bring them the right scrap and they research it into upgrades, new gear and weapons. That makes scrap you'd normally sell worth chasing, and gives you a reason to revisit moons: the one you skipped might have exactly what you need.
+
+Works with other mods out of the box. Modded scrap and moons are picked up automatically, though not always perfectly (see below).
+
+---
+
+## How it works
+1. **Find the scrap you want.** Every recipe asks for particular scrap, such as a hairdryer, a magnifying glass, the apparatus or road signs, or for a kind of scrap ("anything metal", "anything that makes light"). The terminal shows which moons each one turns up on.
+2. **Put it on a research bench.** At the Company, hold the scrap and look at an idle bench: **E** puts it down, then **R** picks what it goes towards. Giving up the scrap is the cost; there's no credit fee. Changed your mind? Take it back the same day.
+3. **It's done on deadline day.** Research finishes on the next 100% buying day, so every quota becomes a checkpoint.
+4. **Then get the gear**, two ways: **buy** it at the bench with ship credits, or let the robot **make** it for free, ready by the next deadline.
+
+**Research again to make it better.** Each piece of gear can be made stronger, longer-lasting, faster to recharge, or come several at a time. There's no cap: each step just needs more of the scrap (1, then 2, then 4, then 8…). Go on long enough and your shovel hits absurdly hard and swings absurdly fast.
+
+## What you can research
+**Every vanilla item:** shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster reloads), zap gun, stun grenade, jetpack, walkie-talkie, boombox, extension ladder, lockpicker, TZP-Inhalant, spray paint, weed killer and radar booster. Put the item itself on a bench.
+
+**Gear you wear:**
+- **Featherfall:** less fall damage, down to none.
+- **Plating:** less damage taken.
+- **Hushed Steps:** enemies hear you from less far away.
+- **Low Profile:** enemies see you from less far away.
+- **Headlamp:** a hands-free light; **H** turns it on and off.
+- **Wayfinder:** a compass bar that points to the exits.
+- **Fog Vision:** see further in fog.
+- **Float Vest:** you sink more slowly.
+- **Hoarding Exoskeleton:** what you carry feels lighter.
+
+**Gear you use:**
+- **Recall Beacon:** teleports you to the ship.
+- **Relay Beacon:** mark a spot, then teleport back to it.
+- **LIDAR Pulse:** lights up every wall around you.
+- **Trap Jammer:** shuts off turrets and mines for a while.
+- **Scare Horn:** stuns everything nearby.
+- **Stim Shot:** full stamina and a burst of speed.
+- **Flare Pack:** a red light that burns for a long time.
+
+**Weapons:**
+- **Breaching Hammer:** a heavy shovel that breaks locked doors open.
+- **Portable Mine:** thrown; enemies set it off too.
+- **Frag Grenade.**
+- **Turret SMG.**
+- **Arc Rifle.**
+- **Shrink Ray:** shrunk enemies are easier to catch.
+- **Freeze Ray:** enough hits freeze an enemy solid, and frozen enemies take double damage.
+
+**Specimens:** research the **Specimen Jar** to catch small creatures and take tissue samples from big ones. They research into:
+- **Spore Bomb:** enemies can't see anyone inside its cloud.
+- **Slime Trap.**
+- **Ceiling Hook:** a grapple.
+- **Shade Cloak:** enemies can't see you for a while.
+- **Stasis Mine.**
+- **Music Box Decoy.**
+
+## Your base
+- **Robots have personality:** they watch you, work at their benches, sleep when idle and celebrate when they finish. There are 164 colours, and you can add your own.
+- **More robots:** **broken robots** turn up as scrap; repair one to get another robot.
+- **Storage:** items you leave at the Company stay there between visits.
+- **Furniture:** ship furniture can be placed outside at the Company (build mode, **B**).
+- **Deliveries:** the drop ship opens by itself when you land at the Company.
+- **Terminal:** type `RND` for your robots, unlocked gear, which scrap researches into what and where it's found, a codex, and your specimen collection.
+
+## Playing with other mods
+- **Modded scrap** gets research uses automatically from its name, so a modded "toaster" counts as electronic, for example. These guesses won't always be right.
+- **Modded moons** show up in the terminal's moon listing on their own.
+- **For mod authors:** a `CompanyRnD.json` in your mod's folder can say exactly what your scrap researches into (format on GitHub).
+- **For players:** you can add or fix scrap tags yourself in the config.
+- **Tested alongside** More Company and Lategame Upgrades. Similar effects stack.
+- **Large modpacks** may have rough edges. Please report them.
+
+## Good to know
+- **Everyone in the lobby needs the mod.** The host's save holds the research.
+- **Getting fired:** by default you keep your research. What you keep is set in the config.
+- **Settings:** config file `BepInEx/config/user.companyrnd.cfg`.
+- **Known rough edges in 0.3:**
+  - The Turret SMG model can look see-through or sit at an odd angle.
+  - Most creature interactions have only been tested lightly.
+
+## Links
+- **Source, full documentation and bug reports:** [github.com/9-7-8/company-rnd](https://github.com/9-7-8/company-rnd)
+- **Credits:** 3D models by Andrei Milin (robot, CC BY 4.0), Percy (bench, CC BY-NC-SA 4.0), Shaz (grapple gun, CC BY 4.0), and CC0 models by Quaternius, FlakDeau, GualtierisGG, Kenney and CreativeTrio. Full list in CREDITS.md.
+- **Licence:** code GPL-3.0. Free, and it will stay free.

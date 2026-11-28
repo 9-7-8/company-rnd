@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-11-27)
+- **Store page:** rewritten for players. It says what the mod is (late-game progression: upgrade everything by hunting the right scrap), how it plays, and how it works with other mods.
+- **Code:** no changes since 0.3.0.
+
 ## 0.3.0 (2026-11-27): first public release
 - **Research robots** at benches on the Company moon. Bring scrap home, put it on a bench, and research finishes on the next deadline day. You pick the project after placing the item, with R.
 - **Research tracks:** stronger, lasts longer or more uses, more at a time, recharges faster. There's no cap; each step costs more copies of the item.
