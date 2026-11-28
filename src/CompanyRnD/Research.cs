@@ -197,7 +197,7 @@ namespace CompanyRnD
 
                 case "buy":
                 {
-                    // or pay ship credits for one right now (Isabel, 2026-11-27: both ways)
+                    // or pay ship credits for one right now (the user, 2026-11-27: both ways)
                     var g = Catalog.Get(r.GearId);
                     var term = UnityEngine.Object.FindObjectOfType<Terminal>();
                     if (g == null || term == null || !AtCompany || string.IsNullOrEmpty(r.Player)) return;
@@ -250,7 +250,7 @@ namespace CompanyRnD
         public static int Yield() => Mathf.Max(1, StartOfRound.Instance != null ? StartOfRound.Instance.connectedPlayersAmount + 1 : 1);
         public static int Yield(string gearId) { var g = Catalog.Get(gearId); return Yield() + (g != null && Catalog.Has(g, "yield") ? Store.S.Progress(gearId).YieldLevel : 0); }
 
-        /// <summary>What researching this track changes, in plain words, now -> after (Isabel, 2026-11-27: labels like
+        /// <summary>What researching this track changes, in plain words, now -> after (the user, 2026-11-27: labels like
         /// "effect" didn't say what they meant). Also how many copies of the item it takes.</summary>
         public static string Explain(GearDef g, string track)
         {

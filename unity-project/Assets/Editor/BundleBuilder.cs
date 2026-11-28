@@ -163,7 +163,7 @@ public static class BundleBuilder
         var bm = (GameObject)PrefabUtility.InstantiatePrefab(benchModel);
         bm.transform.SetParent(holder.transform, false);
         foreach (var r in bm.GetComponentsInChildren<Renderer>()) r.sharedMaterial = benchMat;
-        // turn the cart so its open side faces the robot (Isabel, 2026-11-27: it was on the robot's right)
+        // turn the cart so its open side faces the robot (the user, 2026-11-27: it was on the robot's right)
         bm.transform.rotation = Quaternion.Euler(0, BenchTurn, 0) * bm.transform.rotation;
         var bb = BoundsFresh(holder);
         // stretch to a long, narrow table (holder's axes are the station's axes)

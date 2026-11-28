@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Hoarding Exoskeleton (Isabel, 2026-11-27: replaces the Hoarder Satchel; hoarding bug specimens feed a
+    /// <summary>Hoarding Exoskeleton (the user, 2026-11-27: replaces the Hoarder Satchel; hoarding bug specimens feed a
     /// weight-reduction path). While the game updates a player, what they carry counts as lighter; the real weight is
     /// put back straight after, so picking up and dropping items keeps adding and subtracting the true amounts.</summary>
     [HarmonyPatch(typeof(PlayerControllerB), "Update")]

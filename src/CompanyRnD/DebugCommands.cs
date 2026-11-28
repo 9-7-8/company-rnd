@@ -170,7 +170,7 @@ namespace CompanyRnD
             }
         }
 
-        /// <summary>crd test: everything TESTING.md still asks for (Isabel, 2026-11-27: "in line with what you need me to
+        /// <summary>crd test: everything TESTING.md still asks for (the user, 2026-11-27: "in line with what you need me to
         /// test"). Gear is unlocked (so buying, passive gear and the exoskeleton can be tested), credits are set, every
         /// gear item and weapon comes with unlimited uses, plus the vanilla gear that has upgrade or research tests and two
         /// heavy pieces of scrap for the exoskeleton. The full research-scrap set is still "crd scrap".</summary>
@@ -182,7 +182,7 @@ namespace CompanyRnD
             if (term != null) { term.groupCredits = Mathf.Max(term.groupCredits, 5000); term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship); }
             SpawnTestGear();
             foreach (var (name, n) in TestVanilla) SpawnInShip(name, n, quiet: true);
-            // the Hoarding Exoskeleton is already on (Isabel, 2026-11-27), permanently, for whoever typed crd test
+            // the Hoarding Exoskeleton is already on (the user, 2026-11-27), permanently, for whoever typed crd test
             var me = StartOfRound.Instance.localPlayerController;
             if (me != null)
             {
@@ -209,7 +209,7 @@ namespace CompanyRnD
             foreach (var name in TestScrap) SpawnInShip(name, 1);
         }
 
-        /// <summary>One of every usable gear item in the ship, each with unlimited uses (Isabel, 2026-11-27: for testing).
+        /// <summary>One of every usable gear item in the ship, each with unlimited uses (the user, 2026-11-27: for testing).
         /// Effect, cooldown and yield still follow the research levels; nothing in the save changes.</summary>
         static void SpawnTestGear()
         {

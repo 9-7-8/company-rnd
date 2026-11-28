@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Freeze Ray, "chill, then shatter" (Isabel, 2026-11-27, so it isn't just a ranged zap gun):
+    /// <summary>Freeze Ray, "chill, then shatter" (the user, 2026-11-27, so it isn't just a ranged zap gun):
     /// each hit chills an enemy and slows it more; enough hits in a row freeze it solid for a few seconds, and a frozen
     /// enemy takes double damage from anything. Chill wears off 6 s after the last hit.</summary>
     internal static class FreezeRay
@@ -50,7 +50,7 @@ namespace CompanyRnD
             chilled[id] = (hits, Time.time + ChillFor);
             float share = Mathf.Clamp01(hits / Mathf.Max(1f, needed));
             Frost(e, 0.6f + share, ChillFor, new Color(0.55f, 0.85f, 1f));
-            Blue(e, 0.25f + 0.5f * share); // bluer with every hit (Isabel, 2026-11-27: couldn't tell it was working)
+            Blue(e, 0.25f + 0.5f * share); // bluer with every hit (the user, 2026-11-27: couldn't tell it was working)
             if (!running) StartOfRound.Instance.StartCoroutine(SlowWhileChilled(e, id));
         }
 

@@ -156,7 +156,7 @@ namespace CompanyRnD
             }
         }
 
-        /// <summary>Our grenades are gone once they go off (Isabel, 2026-11-27: thrown ones were left lying there). A thrown
+        /// <summary>Our grenades are gone once they go off (the user, 2026-11-27: thrown ones were left lying there). A thrown
         /// grenade isn't in anyone's hand, so the game's own clean-up doesn't remove it: hide it in every game at once, and
         /// the host deletes it a moment later (after its sound).</summary>
         static void Vanish(GrabbableObject g)
@@ -184,7 +184,7 @@ namespace CompanyRnD
 
         // ---------------- Portable Mine ----------------
         static GameObject minePrefab;
-        /// <summary>Where a Portable Mine arms (Isabel, 2026-11-27: it armed under her and killed her). If it never left the
+        /// <summary>Where a Portable Mine arms (the user, 2026-11-27: it armed under her and killed her). If it never left the
         /// thrower's hands, or landed right by them, it goes 2.5 m ahead of them instead (short of any wall).</summary>
         static Vector3 SafeSpot(StunGrenadeItem g)
         {

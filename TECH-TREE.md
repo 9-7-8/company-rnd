@@ -5,18 +5,18 @@ reviewed: no
 date: 2026-11-27
 ---
 
-# Company R&D: design spec, fourth draft (Claude's draft, from Isabel's answers)
+# Company R&D: design spec, fourth draft (Claude's draft, from the user's answers)
 
-Isabel's notes and answers are kept word for word in `notes/`:
-- `2026-11-27-isabel-tech-tree-notes.md`
-- `2026-11-27b-isabel-tech-tree-notes.md`
-- `2026-11-27c-isabel-answers.md` (answers to questions R1–X3)
+The user's notes and answers are kept word for word in `notes/`:
+- `2026-11-27-user-tech-tree-notes.md`
+- `2026-11-27b-user-tech-tree-notes.md`
+- `2026-11-27c-user-answers.md` (answers to questions R1–X3)
 
 Gear names and numbers are placeholders. Every **(config)** marks a setting in the config file. Some settings only apply after a restart.
 
-Mod name: **Company R&D** (Isabel, 2026-11-27). It was renamed from "Late Game Research Projects" so it isn't mixed up with Lategame Upgrades.
+Mod name: **Company R&D** (the user, 2026-11-27). It was renamed from "Late Game Research Projects" so it isn't mixed up with Lategame Upgrades.
 
-## Design goals (Isabel, 2026-11-27)
+## Design goals (the user, 2026-11-27)
 - **Finding a particular kind of scrap should be exciting.** Scrap shouldn't all come down to its credit value.
 - **Some moons should be worth more than others** because of the research inputs they hold.
 - **Modded runs shouldn't be 99% useless scrap.**
@@ -37,8 +37,8 @@ Mod name: **Company R&D** (Isabel, 2026-11-27). It was renamed from "Late Game R
 - **Getting fired (R2) (config):** in-progress research is **kept** by default. The other choices are *reset to just started* or *deleted*.
 - **Unlocks are crew-wide.**
 - **Interface (I3):** a **screen at the bench on the Company moon**, and it can **only** be used there. It does not run from the ship terminal.
-- **Ship terminal (Isabel, 2026-11-27):** read-only `RND` pages listed under HELP: status, unlocked gear, and the scrap-to-research table (it follows the spoiler setting).
-- **Menu-minimal (Isabel, 2026-11-27):** research starts by pressing **E** with scrap at an idle bench, and **R** cycles the project. The bench menu, styled like the game's terminal, is only for renaming, moving the station and buying gear.
+- **Ship terminal (the user, 2026-11-27):** read-only `RND` pages listed under HELP: status, unlocked gear, and the scrap-to-research table (it follows the spoiler setting).
+- **Menu-minimal (the user, 2026-11-27):** research starts by pressing **E** with scrap at an idle bench, and **R** cycles the project. The bench menu, styled like the game's terminal, is only for renaming, moving the station and buying gear.
 
 ## Modded scrap (R7)
 Modded scrap gets its tags in three ways, in order of priority:
@@ -51,19 +51,19 @@ There is **no Salvage catch-all** (R8). Scrap that nothing covers simply has no 
 ## Robots
 - You start with **one robot**. It does **one job at a time**: research **or** production.
 - Robots **stay at their benches** (B1) and can't be hurt or lost (B4).
-- **Bench layout (Isabel, 2026-11-27):** each robot stands at its own narrow bench, a 0.42 m wide cart, so many can stand side by side. While researching, **the input scrap rests on the bench** and the robot's hands touch it (the "Working" animation).
-- **Cancelling by picking it up (Isabel, 2026-11-27):** on the day research starts, the scrap on the bench is the real item. **Picking it back up cancels the research.** Once you leave the Company that day it's **locked** to the bench (it can't be grabbed), and it's used up when research finishes. This replaces the cancel button and keeps R3's same-day rule.
-- **Robot behaviour (Isabel, 2026-11-27):** an idle robot stares at the nearest player within about 25 m, expectantly. A working robot only looks up at someone close (about 6 m) in front of it, then goes back to its scrap. New robots line up to the first robot's left.
+- **Bench layout (the user, 2026-11-27):** each robot stands at its own narrow bench, a 0.42 m wide cart, so many can stand side by side. While researching, **the input scrap rests on the bench** and the robot's hands touch it (the "Working" animation).
+- **Cancelling by picking it up (the user, 2026-11-27):** on the day research starts, the scrap on the bench is the real item. **Picking it back up cancels the research.** Once you leave the Company that day it's **locked** to the bench (it can't be grabbed), and it's used up when research finishes. This replaces the cancel button and keeps R3's same-day rule.
+- **Robot behaviour (the user, 2026-11-27):** an idle robot stares at the nearest player within about 25 m, expectantly. A working robot only looks up at someone close (about 6 m) in front of it, then goes back to its scrap. New robots line up to the first robot's left.
 - **Benches are movable:** players can move and rotate a **robot and its bench together, as one unit** (look at it empty-handed: `Move : [B]`, like ship furniture), anywhere on the Company moon, like decorations. The positions are saved. *My reading:* Company moon only, since benches only work there.
 - **Names:** each robot starts with a **random name**: three letters, a dash, three numbers, with at least one vowel and one consonant among the letters, and **Y counts as a consonant**. So `DOG-523` is fine and `FHG-523` isn't. Players can **rename** a robot to anything up to **36 characters**, using letters, numbers and punctuation.
-- **Broken robots** are new scrap: palette swaps of the bench robot, **curled up into a ball** (Isabel, 2026-11-27; pose still to finish). The colour is **looks only** (B2). **Repairing one takes one quota** (B3) and gives you another robot.
+- **Broken robots** are new scrap: palette swaps of the bench robot, **curled up into a ball** (the user, 2026-11-27; pose still to finish). The colour is **looks only** (B2). **Repairing one takes one quota** (B3) and gives you another robot.
 - **No cap** on robots.
-- **Two ways to get gear (Isabel, 2026-11-27):** *Buy* one with ship credits at the bench, or have a robot *Make* it for free (one per player per run, ready on the deadline day) and *Take* one that's ready.
+- **Two ways to get gear (the user, 2026-11-27):** *Buy* one with ship credits at the bench, or have a robot *Make* it for free (one per player per run, ready on the deadline day) and *Take* one that's ready.
 - **Production:**
   - A robot builds gear you've already researched, for **free**; building just takes its time.
   - Built gear appears **on the shelf next to its bench** (P2).
   - Jobs **repeat every quota by default** (P3), so no robot sits forgotten.
-- Isabel is choosing the robot model (B6).
+- The user is choosing the robot model (B6).
 
 ## Gear tracks
 Each piece of gear has up to four things you can improve by researching its inputs again. **You pick which track to improve when you start the project** (L4).
@@ -145,7 +145,7 @@ Built (2026-11-27): all of them. The Breaching Hammer, Frag Grenade and Stun Gre
 | **Shrink Ray** | Shrinks an enemy for a while: smaller, slower, weaker, and **easier to catch in the Specimen Jar**. Needs Arc Rifle. | Apparatus (v) + Magnifying glass (v) or [optics] |
 | **Freeze Ray** | Freezes an enemy solid for a few seconds; the hit stacks with more shots. Needs Arc Rifle. | Apparatus (v) + Chemical jug (v) or [chemical], or Coil-head specimen |
 
-(Shrink Ray and Freeze Ray were added at Isabel's request on 2026-11-27. The inputs and the jar link are my suggestions. Her note is kept in git history.)
+(Shrink Ray and Freeze Ray were added at the user's request on 2026-11-27. The inputs and the jar link are my suggestions. Her note is kept in git history.)
 
 ## Specimens
 - **Live capture uses the Specimen Jar** for every creature (S3). Dead specimens count the same as live ones.
@@ -167,16 +167,16 @@ Built (2026-11-27): all of them. The Breaching Hammer, Frag Grenade and Stun Gre
 | Coil-head | **Stasis Mine**: freezes the first enemy that steps on it | Restraint frame |
 | Jester | **Music Box Decoy**: plays a tune that draws enemies to it | Giant cage |
 
-Built (2026-11-27): the Specimen Jar (catches dead, stunned or shrunk small creatures; at effect level 3, awake ones too), specimen and tissue-sample items, and Spore Bomb, Slime Trap, Ceiling Hook, Shade Cloak, Stasis Mine and Music Box Decoy. The collection page is `RND COLLECTION`. **Changed (Isabel, 2026-11-27):** the Hoarder Satchel is dropped; hoarding bug specimens research into a **Hoarding Exoskeleton** (carried weight feels lighter). **Displays are cut**, and with them dead big specimens carried as bodies.
+Built (2026-11-27): the Specimen Jar (catches dead, stunned or shrunk small creatures; at effect level 3, awake ones too), specimen and tissue-sample items, and Spore Bomb, Slime Trap, Ceiling Hook, Shade Cloak, Stasis Mine and Music Box Decoy. The collection page is `RND COLLECTION`. **Changed (the user, 2026-11-27):** the Hoarder Satchel is dropped; hoarding bug specimens research into a **Hoarding Exoskeleton** (carried weight feels lighter). **Displays are cut**, and with them dead big specimens carried as bodies.
 
 ### Big creatures: tissue samples
 Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect whole. Instead you **take a tissue sample (hair, skin or a scale) from a living one** by getting right up close. That's a reason to get good at going near the scariest monsters. Their samples feed top-end projects, especially **Hushed Steps** and **Low Profile**. **You take the sample with the Specimen Jar**, holding it right up to the living creature (decided 2026-11-27).
 
 ## Base (Company moon)
-- **No annex** (Isabel, 2026-11-27: there's plenty of room). Stations stand on the ground in front of the ship, backed against the wall.
+- **No annex** (the user, 2026-11-27: there's plenty of room). Stations stand on the ground in front of the ship, backed against the wall.
 - **Stackable shelves:** up to **3 high**. Items sit on them the way they do on the ship's shelf (K2). Bought with credits. They hold stored gear and the robots' production output.
-- **Ship furniture at the Company (Isabel, 2026-11-27, later):** *existing* ship furniture and decorations can be moved out of the ship with build mode (B) and placed anywhere at the Company, and they stay there between visits. This is needed to use the Company as a storage base (for example, shelves). *New* decorations remain out of scope. Built: pieces placed outside are saved at their Company spot, hidden while away and back when you land. Items left on them still vanish when the ship leaves (the game deletes items outside the ship) until Phase 3 storage saves and respawns them.
-- **Scope (Isabel, 2026-11-27):** no new decorations. Flat images, lamps and placing ship furniture are **cut**, because the images raise licensing problems and decor is out of scope. The mod sticks to what makes late-game progression feel better.
+- **Ship furniture at the Company (the user, 2026-11-27, later):** *existing* ship furniture and decorations can be moved out of the ship with build mode (B) and placed anywhere at the Company, and they stay there between visits. This is needed to use the Company as a storage base (for example, shelves). *New* decorations remain out of scope. Built: pieces placed outside are saved at their Company spot, hidden while away and back when you land. Items left on them still vanish when the ship leaves (the game deletes items outside the ship) until Phase 3 storage saves and respawns them.
+- **Scope (the user, 2026-11-27):** no new decorations. Flat images, lamps and placing ship furniture are **cut**, because the images raise licensing problems and decor is out of scope. The mod sticks to what makes late-game progression feel better.
   - *My reading:* specimen displays stay, because choosing between displaying and researching is part of progression. Shelves stay because they're storage.
 
 ## Information on the bench screen

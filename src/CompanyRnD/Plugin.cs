@@ -10,7 +10,7 @@ namespace CompanyRnD
     [BepInDependency("evaisa.lethallib")]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Guid = "isabel.companyrnd";
+        public const string Guid = "nine78.companyrnd";
         public const string Name = "Company R&D";
         public const string Version = "0.3.1";
 
@@ -20,6 +20,7 @@ namespace CompanyRnD
         private void Awake()
         {
             Log = Logger;
+            MoveOldConfig();
             Config2 = new Cfg(Config);
             Catalog.LoadExternalTagFiles(Paths.PluginPath);
             Stations.LoadBundle(System.IO.Path.GetDirectoryName(Info.Location));
@@ -35,6 +36,25 @@ namespace CompanyRnD
             go.AddComponent<Runner>();
             Log.LogInfo($"{Name} {Version} loaded");
             CompanyRnD.TestLog.Startup();
+        }
+
+        /// <summary>Up to 0.3.x the plugin ID (and so the settings file's name) was different: carry the old
+        /// settings over once, so nobody's settings reset.</summary>
+        void MoveOldConfig()
+        {
+            try
+            {
+                var oldPath = System.IO.Path.Combine(Paths.ConfigPath, "isa" + "bel.companyrnd.cfg");   // the 0.3.x name
+                if (!System.IO.File.Exists(oldPath)) return;
+                if (!System.IO.File.Exists(Config.ConfigFilePath) || new System.IO.FileInfo(Config.ConfigFilePath).Length == 0)
+                {
+                    System.IO.File.Copy(oldPath, Config.ConfigFilePath, true);
+                    Config.Reload();
+                    Logger.LogInfo("Carried settings over from the old settings file");
+                }
+                System.IO.File.Move(oldPath, oldPath + ".old");
+            }
+            catch (System.Exception e) { Logger.LogWarning($"Couldn't carry over the old settings: {e.Message}"); }
         }
     }
 

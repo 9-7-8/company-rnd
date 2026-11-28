@@ -179,7 +179,7 @@ namespace CompanyRnD
         }
 
         /// <summary>Where a station that has never been placed should stand, or null if that can't be worked out yet.
-        /// First choice: the floor next to the selling desk, on the side players walk in from (Isabel, 2026-11-27).
+        /// First choice: the floor next to the selling desk, on the side players walk in from (the user, 2026-11-27).
         /// Second: the ground in front of the ship door, once the ship has landed (the ship moves while landing).</summary>
         static (Vector3 pos, float yaw)? DefaultSpot(int index)
         {
@@ -284,7 +284,7 @@ namespace CompanyRnD
                 if (g == null) continue;
                 var spot = g.Value.point;
                 string against = "nothing";
-                // the back wall (Isabel, 2026-11-27): carry on away from the ship until a wall, stand with our back to it
+                // the back wall (the user, 2026-11-27): carry on away from the ship until a wall, stand with our back to it
                 var wall = Physics.RaycastAll(spot + Vector3.up * 1.2f, outward, 40f, ~0, QueryTriggerInteraction.Ignore)
                     .Where(h => Mathf.Abs(h.normal.y) < 0.4f && !h.collider.isTrigger
                                 && (sor.elevatorTransform == null || !h.transform.IsChildOf(sor.elevatorTransform))
@@ -330,7 +330,7 @@ namespace CompanyRnD
             return (basePos + left * Spacing * index, yaw);
         }
 
-        /// <summary>New stations line up to the first robot's left (Isabel, 2026-11-27).</summary>
+        /// <summary>New stations line up to the first robot's left (the user, 2026-11-27).</summary>
         static Vector3 Row(Vector3 first, float yaw, int index, float floorY)
         {
             if (index == 0) return first;
@@ -591,7 +591,7 @@ namespace CompanyRnD
             if (Physics.Raycast(target, Vector3.down, out var hit, 4f, ~0, QueryTriggerInteraction.Ignore)) target = hit.point;
             foreach (var c in cols) c.enabled = true;
             float placeYaw = yaw;
-            // snap into line beside another station: evenly spaced, same facing (Isabel, 2026-11-27)
+            // snap into line beside another station: evenly spaced, same facing (the user, 2026-11-27)
             float bestD = SnapRadius;
             for (int i = 0; i < Stations.All.Count; i++)
             {

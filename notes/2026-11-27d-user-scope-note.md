@@ -5,18 +5,18 @@ reviewed: no
 date: 2026-11-27
 ---
 
-# Company R&D: design spec, fourth draft (Claude's draft, from Isabel's answers)
+# Company R&D: design spec, fourth draft (Claude's draft, from the user's answers)
 
-Isabel's notes and answers are kept word for word in `notes/`:
-- `2026-11-27-isabel-tech-tree-notes.md`
-- `2026-11-27b-isabel-tech-tree-notes.md`
-- `2026-11-27c-isabel-answers.md` (answers to questions R1–X3)
+The user's notes and answers are kept word for word in `notes/`:
+- `2026-11-27-user-tech-tree-notes.md`
+- `2026-11-27b-user-tech-tree-notes.md`
+- `2026-11-27c-user-answers.md` (answers to questions R1–X3)
 
 Gear names and numbers are placeholders. Every **(config)** marks a setting in the config file. Some settings only apply after a restart.
 
-Mod name: **Company R&D** (Isabel, 2026-11-27). It was renamed from "Late Game Research Projects" so it isn't mixed up with Lategame Upgrades.
+Mod name: **Company R&D** (the user, 2026-11-27). It was renamed from "Late Game Research Projects" so it isn't mixed up with Lategame Upgrades.
 
-## Design goals (Isabel, 2026-11-27)
+## Design goals (the user, 2026-11-27)
 - **Finding a particular kind of scrap should be exciting.** Scrap shouldn't all come down to its credit value.
 - **Some moons should be worth more than others** because of the research inputs they hold.
 - **Modded runs shouldn't be 99% useless scrap.**
@@ -56,7 +56,7 @@ There is **no Salvage catch-all** (R8). Scrap that nothing covers simply has no 
   - A robot builds gear you've already researched, for **free**; building just takes its time.
   - Built gear appears **on the shelf next to its bench** (P2).
   - Jobs **repeat every quota by default** (P3), so no robot sits forgotten.
-- Isabel is choosing the robot model (B6).
+- The user is choosing the robot model (B6).
 
 ## Gear tracks
 Each piece of gear has up to four things you can improve by researching its inputs again. **You pick which track to improve when you start the project** (L4).
@@ -133,7 +133,7 @@ The Recall Beacons can go up the whole duration and cooldown ladder like everyth
 | **Shrink Ray** | Shrinks an enemy for a while: smaller, slower, weaker, and **easier to catch in the Specimen Jar**. Needs Arc Rifle. | Apparatus (v) + Magnifying glass (v) or [optics] |
 | **Freeze Ray** | Freezes an enemy solid for a few seconds; the hit stacks with more shots. Needs Arc Rifle. | Apparatus (v) + Chemical jug (v) or [chemical], or Coil-head specimen |
 
-(Shrink Ray and Freeze Ray were added at Isabel's request on 2026-11-27. The inputs and the jar link are my suggestions. Her note is kept in git history.)
+(Shrink Ray and Freeze Ray were added at the user's request on 2026-11-27. The inputs and the jar link are my suggestions. Her note is kept in git history.)
 
 ## Specimens
 - **Live capture uses the Specimen Jar** for every creature (S3). Dead specimens count the same as live ones.
@@ -165,7 +165,7 @@ Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect 
 - **Cosmetics cost credits** (S4).
 - **Decorations (K3):**
   - **Lamps**, like the ones on some vanilla moons.
-  - **Flat-image decor**: signs, stickers and rugs made from images Isabel picks (folder: `decor-images/`).
+  - **Flat-image decor**: signs, stickers and rugs made from images the user picks (folder: `decor-images/`).
   - **Ship decorations** you've stored.
 
 ## Information on the bench screen
@@ -182,5 +182,5 @@ Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect 
 - **It starts as friends-only, with the aim of publishing on Thunderstore later** (X2). Models and images therefore have to be under licences that allow publishing from the start (see MODELS.md).
 
 ## Still open
-- Nothing in the design. Next: Isabel picks the robot model and drops decor images.
-ISABEL'S NOTE: The images are going to cause licensing issues + they feel out of scope for this mod, so lets scrap that part and stick JUST to the stuff that really connects to the core mentality of "company r&d". Just stuff which improves how the late-game progression feels.
+- Nothing in the design. Next: The user picks the robot model and drops decor images.
+USER NOTE: The images are going to cause licensing issues + they feel out of scope for this mod, so lets scrap that part and stick JUST to the stuff that really connects to the core mentality of "company r&d". Just stuff which improves how the late-game progression feels.

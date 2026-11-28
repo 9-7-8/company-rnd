@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Test log (Isabel, 2026-11-27): one line per thing that happened, each starting "[RNDTEST]", so a test run
+    /// <summary>Test log (the user, 2026-11-27): one line per thing that happened, each starting "[RNDTEST]", so a test run
     /// can be checked afterwards from BepInEx\LogOutput.log. Format:
     ///   [RNDTEST] t=123.4 host|client AREA event key=value key=value
     /// Switched by [Debug] TestLog (on by default while the mod is in testing). Noisy events are rate-limited per key.</summary>

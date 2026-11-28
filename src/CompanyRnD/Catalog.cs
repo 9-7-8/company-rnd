@@ -134,7 +134,7 @@ namespace CompanyRnD
                 Id = "flare", Name = "Flare Pack", Effect = "Drops a bright flare that burns for a while.",
                 Items = new[] { "Old phone" }, Tags = new[] { "light" }, BasePrice = 20, Look = "Old phone", Tint = new UnityEngine.Color(1f, 0.45f, 0.35f),
                 DescribeLevel = l => $"burns {60 + 30 * l} s" },
-            // ---- upgrade paths for vanilla gear (Isabel, 2026-11-27): research the item itself ----
+            // ---- upgrade paths for vanilla gear (the user, 2026-11-27): research the item itself ----
             V("v_shovel", "Shovel", new[] { "effect", "cooldown" }, "Hits harder; swings come round faster.", l => $"hits {l}x as hard"),
             V("v_knife", "Kitchen knife", new[] { "effect", "cooldown" }, "Hits harder; stabs come faster.", l => $"+{l - 1} damage a hit"),
             V("v_flashlight", "Flashlight", new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1)}% light"),

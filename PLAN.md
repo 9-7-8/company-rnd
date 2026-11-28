@@ -9,7 +9,7 @@ date: 2026-11-27
 
 The mod is named **Company R&D** (2026-11-27). Its full design is in TECH-TREE.md, which takes precedence over anything here.
 
-## The idea (Isabel, 2026-11-27, in her words, lightly trimmed)
+## The idea (the user, 2026-11-27, in her words, lightly trimmed)
 > "I want to do macro progression through research which unlocks better gear, and the research is gated behind finding specific mobs or scrap items on the planet."
 
 - The Company moon (71 Gordion) is a **home base where you research things you bring back**. You pay, and a little robot researches them. It works like an extraction shooter.
@@ -55,7 +55,7 @@ The tension in the loop is the extraction-shooter one: **every research item is 
 4. **Specimens.** A capture tool, specimen jars, research from specimens, and display tanks at the base.
 5. ~~Base dressing~~: **cut on 2026-11-27.** No decorations. Specimen displays and shelves stay (see TECH-TREE.md).
 
-## Decisions (Isabel, 2026-11-27)
+## Decisions (the user, 2026-11-27)
 - **What survives a firing:** set in the config file. There are four on/off settings, all on by default: **gear**, **scrap**, **upgrades**, **cosmetics**. Each one switches off separately.
   - My reading of how they map: *gear* = stored and bought gear, *scrap* = stored scrap and specimens, *upgrades* = research unlocks, *cosmetics* = decorations.
 - **Currency:** normal ship credits.
@@ -79,6 +79,6 @@ The tension in the loop is the extraction-shooter one: **every research item is 
 - **Research consumes the item.** You either sell it or research it.
 - **Research takes in-game days**, 1–3 depending on tier, while you're out on runs.
 
-## Setup (Isabel, 2026-11-27)
-- **Profile `HomeBase-dev` built on disk on 2026-11-27** (Isabel chose that over clicking it herself) at `%APPDATA%\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\HomeBase-dev`. It has BepInExPack 5.4.2305, Lategame Upgrades 3.14.3, and the mods Lategame Upgrades needs: LethalLib 1.2.0, CSync 5.0.1, InputUtils 0.7.14, Interactive Terminal API 1.3.3, HookGenPatcher 0.0.5, FixPluginTypesSerialization 1.1.4, MonoDetour and MonoDetour_BepInEx_5 0.7.1900. All are the latest versions on Thunderstore. I also wrote the manager's `mods.yml` by hand. Not yet launched in-game. The script that built it was a one-off in the session scratchpad.
+## Setup (the user, 2026-11-27)
+- **Profile `HomeBase-dev` built on disk on 2026-11-27** (the user chose that over clicking it herself) at `%APPDATA%\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\HomeBase-dev`. It has BepInExPack 5.4.2305, Lategame Upgrades 3.14.3, and the mods Lategame Upgrades needs: LethalLib 1.2.0, CSync 5.0.1, InputUtils 0.7.14, Interactive Terminal API 1.3.3, HookGenPatcher 0.0.5, FixPluginTypesSerialization 1.1.4, MonoDetour and MonoDetour_BepInEx_5 0.7.1900. All are the latest versions on Thunderstore. I also wrote the manager's `mods.yml` by hand. Not yet launched in-game. The script that built it was a one-off in the session scratchpad.
 - Lethal Company is installed on **Perdix**. It may already have mods. Wiping them is OK, but she'd rather have a **new profile in her Overwolf mod manager (CurseForge) with only Lategame Upgrades and this mod**.

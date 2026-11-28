@@ -1,6 +1,6 @@
 """python -I tools/find_models.py <out.md>
 Searches Sketchfab's public API for free, downloadable, CC0 / CC-BY models for each model the mod still needs,
-and writes a shortlist (low-poly first). Downloads still need Isabel's Sketchfab login."""
+and writes a shortlist (low-poly first). Downloads still need the user's Sketchfab login."""
 import json, sys, urllib.parse, urllib.request
 
 WANTED = [

@@ -138,7 +138,7 @@ namespace CompanyRnD
                         prompt = "[Hands full]";
                     else
                     {
-                        // Isabel, 2026-11-27: the project is chosen AFTER placing, with R, shown in the centre of the screen
+                        // The user, 2026-11-27: the project is chosen AFTER placing, with R, shown in the centre of the screen
                         var opts = Options(pr.InputItem, pr);
                         int cur = Mathf.Max(0, opts.FindIndex(o => o.g.Id == pr.GearId && o.track == pr.Track));
                         var label = opts.Count > 0 ? opts[cur].label : $"{Catalog.Get(pr.GearId)?.Name} ({Research.TrackName(pr.Track)})";
@@ -325,7 +325,7 @@ namespace CompanyRnD
                 rows.Add(new TerminalMenu.Row { Text = "Move station", OnChoose = () => { CloseMenu(); Mover.Begin(i); } });
             }
             Line("");
-            // gear is made by the robots, for free (Isabel, 2026-11-27): take what's ready, or have this robot make more
+            // gear is made by the robots, for free (the user, 2026-11-27): take what's ready, or have this robot make more
             var term = Object.FindObjectOfType<Terminal>();
             Line("Gear  (buy one now, or have this robot make them for free)");
             bool any = false;

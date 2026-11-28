@@ -34,7 +34,7 @@ def local_q(bone, axis, deg):
 
 def fix_facing(spec):
     """2026-11-27: the robot's real front (chest plate, feet) is -Y. The poses below were written for +Y,
-    so flip every X rotation except the legs'. (The head needs no turn: Isabel checked in game.)"""
+    so flip every X rotation except the legs'. (The head needs no turn: the user checked in game.)"""
     out = {}
     for b, rots in spec.items():
         if b == "_lift":

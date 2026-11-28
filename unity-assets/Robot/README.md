@@ -1,6 +1,6 @@
 # Robot: Unity-ready files
 
-Made 2026-11-27 from Isabel's pick, "Robot M.A.N.U.L." by Andrei Milin (CC Attribution, see CREDITS.md). Source: `assets-source/robot/`.
+Made 2026-11-27 from the user's pick, "Robot M.A.N.U.L." by Andrei Milin (CC Attribution, see CREDITS.md). Source: `assets-source/robot/`.
 
 | File | What |
 |---|---|

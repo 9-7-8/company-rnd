@@ -4,7 +4,7 @@ using GameNetcodeStuff;
 
 namespace CompanyRnD
 {
-    /// <summary>Isabel, 2026-11-27: picking up scrap that could be researched but never has been shows a tip on the
+    /// <summary>The user, 2026-11-27: picking up scrap that could be researched but never has been shows a tip on the
     /// right of the screen saying so. Once per kind of item per session, so it doesn't nag.</summary>
     internal static class ResearchHints
     {

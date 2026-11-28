@@ -156,7 +156,7 @@ namespace CompanyRnD
             if (typing) { rows.Add(new Row { Text = "" }); rows.Add(new Row { Text = $"New name: {typed}_" }); }
             if (selected >= rows.Count || (selected >= 0 && !rows[selected].Selectable)) selected = rows.FindIndex(r => r.Selectable);
             title.text = header.ToUpperInvariant();
-            // only VisibleRows fit in the box (Isabel, 2026-11-27: long menus overflowed): show a window that scrolls
+            // only VisibleRows fit in the box (the user, 2026-11-27: long menus overflowed): show a window that scrolls
             if (typing) scroll = rows.Count - VisibleRows;                       // the name being typed is at the bottom
             else if (followSelection && selected >= 0)
             {
@@ -274,7 +274,7 @@ namespace CompanyRnD
 namespace CompanyRnD
 {
     /// <summary>While the robot menu is open: Esc closes it instead of opening the pause menu, and Space doesn't jump
-    /// (Isabel, 2026-11-27). The game handles both keys before the mod's own update sees them.</summary>
+    /// (the user, 2026-11-27). The game handles both keys before the mod's own update sees them.</summary>
     [HarmonyLib.HarmonyPatch(typeof(QuickMenuManager), nameof(QuickMenuManager.OpenQuickMenu))]
     internal static class MenuEscPatch
     {

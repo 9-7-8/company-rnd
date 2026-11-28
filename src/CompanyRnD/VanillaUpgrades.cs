@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 
 namespace CompanyRnD
 {
-    /// <summary>Upgrade paths for every piece of vanilla gear (Isabel, 2026-11-27). Researching a vanilla item upgrades
+    /// <summary>Upgrade paths for every piece of vanilla gear (the user, 2026-11-27). Researching a vanilla item upgrades
     /// every copy of it the crew has or buys ("upgrades replace vanilla"). Tracks:
     ///   effect   = stronger (shovel hits, light range, jetpack thrust, walkie range, stun time)
     ///   duration = lasts longer (battery, fuel, paint, how long a ladder stays up)
@@ -155,7 +155,7 @@ namespace CompanyRnD
         }
 
         // ---------------- a stun grenade stuns longer ----------------
-        // (Isabel, 2026-11-27: Stun Grenade+ is folded into this upgrade path)
+        // (the user, 2026-11-27: Stun Grenade+ is folded into this upgrade path)
         public static float StunRadius(int lvl) => 12f + 2f * (lvl - 1);
         public static float StunSeconds(int lvl) => 5f + 1.5f * (lvl - 1);
 
@@ -190,7 +190,7 @@ namespace CompanyRnD
         {
             var owner = OwnerOf(stateMachine);
             if (owner == null || IdFor(owner) != id) return new WaitForSeconds(seconds); // a "(stock)" copy stays vanilla
-            // the zap gun gets faster with its effect level (Isabel, 2026-11-27); the rest with their cooldown level
+            // the zap gun gets faster with its effect level (the user, 2026-11-27); the rest with their cooldown level
             float scaled = id == "v_zap" ? seconds / Strength(id) : seconds * TimeShare(id);
             TestLog.Log("UPGRADE", $"wait id={id} vanilla={seconds:0.00}s now={scaled:0.000}s", 5f, "wait" + id + seconds);
             return new WaitForSeconds(scaled);
@@ -222,7 +222,7 @@ namespace CompanyRnD
             }
         }
 
-        // ---------------- the shotgun holds more shells (Isabel, 2026-11-27: "lasts longer" on the shotgun) ----------------
+        // ---------------- the shotgun holds more shells (the user, 2026-11-27: "lasts longer" on the shotgun) ----------------
         /// <summary>Shells a shotgun holds: 2, plus one per duration level.</summary>
         public static int MaxShells() => 2 + Store.S.Progress("v_shotgun").DurationLevel;
 

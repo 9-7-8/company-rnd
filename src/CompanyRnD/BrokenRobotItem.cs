@@ -142,7 +142,7 @@ namespace CompanyRnD
 
 namespace CompanyRnD
 {
-    /// <summary>Isabel, 2026-11-27: the broken robot sat too low in your hands. After the game places a held item each
+    /// <summary>The user, 2026-11-27: the broken robot sat too low in your hands. After the game places a held item each
     /// frame, lift a held broken robot a little (in world space, so it's "up" however the hands are turned).</summary>
     [HarmonyLib.HarmonyPatch(typeof(GrabbableObject), "LateUpdate")]
     internal static class BrokenRobotHoldHigher

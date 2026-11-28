@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Ship furniture and decorations placed outside the ship at the Company stay there (Isabel, 2026-11-27).
+    /// <summary>Ship furniture and decorations placed outside the ship at the Company stay there (the user, 2026-11-27).
     /// Build mode (B) works outside the ship while landed at the Company. A piece placed outside is recorded at its
     /// Company position; while the Company isn't loaded it's hidden (it really rides along with the ship, as the game
     /// expects), and while it is (landing, standing there, taking off) it's held at its spot. Moving it back inside the

@@ -18,7 +18,7 @@ date: 2026-11-27
 Blender 4.4 is on Perdix, so I can convert anything to the format Unity needs myself. Unity itself isn't installed yet. We'll need Unity 2022.3.62 before models go into the game.
 
 ## Where to put it
-One folder per model under `C:\Users\isabe\Claude\lethal-company\assets-source\`, named after what it's for:
+One folder per model under `assets-source\\`, named after what it's for:
 
 ```
 assets-source\
@@ -48,7 +48,7 @@ licence: <exactly as shown, e.g. CC Attribution>
 
 ## Licences: check before downloading
 - **Fine:** CC0, CC Attribution (CC-BY). CC-BY means crediting the artist; I'll keep a credits file from the `source.txt` files.
-- **Fine: NonCommercial (NC) and ShareAlike (SA)** (corrected 2026-11-27, Isabel). The mod is free, with its source public, so it counts as noncommercial. It must never be sold or paywalled. With SA, our changed version of the model stays under the same licence; note that in CREDITS.md.
+- **Fine: NonCommercial (NC) and ShareAlike (SA)** (corrected 2026-11-27, the user). The mod is free, with its source public, so it counts as noncommercial. It must never be sold or paywalled. With SA, our changed version of the model stays under the same licence; note that in CREDITS.md.
 - **Not fine:** NoDerivatives (ND), because we have to change the model. Also avoid Sketchfab Store purchases ("Standard" or "Editorial" licence), because their terms limit redistribution. Mod files can be unpacked, so treat them as redistributed.
 
 ## Models still needed (updated 2026-11-27, later)

@@ -12,7 +12,7 @@ namespace CompanyRnD
 {
     /// <summary>Gear you carry and use (LMB): Recall Beacon, Trap Jammer, Scare Horn, Stim Shot, Flare Pack; and the
     /// broken teleporter core scrap. Until real models exist, each borrows a vanilla item's model, recoloured
-    /// (Isabel, 2026-11-27). Prefabs are made when the mod loads (so every player's game knows them); the borrowed
+    /// (the user, 2026-11-27). Prefabs are made when the mod loads (so every player's game knows them); the borrowed
     /// look is put on once the game's own items exist.</summary>
     internal static class UsableItems
     {
@@ -57,7 +57,7 @@ namespace CompanyRnD
             item.itemSpawnsOnGround = true;  // like vanilla items: without it a newly spawned item does not land where it was put (a caught specimen vanished, 2026-11-27)
             var def = gearId != null ? Catalog.Get(gearId) : null;
             item.toolTips = gearId != null ? new[] { def != null && def.Battery > 0 ? "Fire : [LMB]" : "Use : [LMB]" } : new string[0];
-            // battery guns use the battery bar for their charge; other gear uses it to show the cooldown (Isabel, 2026-11-27)
+            // battery guns use the battery bar for their charge; other gear uses it to show the cooldown (the user, 2026-11-27)
             if (def != null) { item.requiresBattery = true; item.batteryUsage = 100000f; }
             item.saveItemVariable = gearId != null; // uses left
             item.meshVariants = new Mesh[0]; item.materialVariants = new Material[0]; item.clinkAudios = new AudioClip[0];
@@ -165,14 +165,14 @@ namespace CompanyRnD
         /// <summary>How the turret gun is turned inside the Turret SMG; adjustable live with "crd turn x y z" while holding it.</summary>
         public static Vector3 TurretTurn = new Vector3(90f, 0f, 0f);
 
-        /// <summary>The map turret's gun without its legs (Isabel, 2026-11-27), sized to carry: about 0.6 m long.</summary>
+        /// <summary>The map turret's gun without its legs (the user, 2026-11-27), sized to carry: about 0.6 m long.</summary>
         static GameObject TurretGun()
         {
             var turret = StartOfRound.Instance?.levels?.SelectMany(l => l?.spawnableMapObjects ?? new SpawnableMapObject[0])
                 .Select(o => o?.prefabToSpawn?.GetComponentInChildren<Turret>(true)).FirstOrDefault(t => t != null);
             if (turret?.turretRod == null) { Plugin.Log.LogWarning("Turret SMG: no turret found to copy"); return null; }
             var gun = Stations.VisualCopy(turret.turretRod.gameObject);
-            // leave out see-through parts (laser, light cone, glass): they made the gun look translucent (Isabel, 2026-11-27)
+            // leave out see-through parts (laser, light cone, glass): they made the gun look translucent (the user, 2026-11-27)
             foreach (var mr in gun.GetComponentsInChildren<MeshRenderer>(true).ToList())
             {
                 var mats = mr.sharedMaterials;
@@ -194,11 +194,11 @@ namespace CompanyRnD
             }
             if (b == null) { Object.Destroy(gun); return null; }
             float longest = Mathf.Max(b.Value.size.x, Mathf.Max(b.Value.size.y, b.Value.size.z));
-            float k = longest > 0.001f ? 1.2f / longest : 1f; // Isabel, 2026-11-27: twice the first size
+            float k = longest > 0.001f ? 1.2f / longest : 1f; // the user, 2026-11-27: twice the first size
             // centre it on the item's pivot, then shrink
             var holder = new GameObject("TurretGun");
             var turn = new GameObject("Turn"); turn.transform.SetParent(holder.transform, false);
-            // the turret's rod stands its gun upright; tip it flat so the barrel points forward (Isabel, 2026-11-27: "upright, should be flat")
+            // the turret's rod stands its gun upright; tip it flat so the barrel points forward (the user, 2026-11-27: "upright, should be flat")
             turn.transform.localRotation = Quaternion.Euler(TurretTurn);
             gun.transform.SetParent(turn.transform, false);
             gun.transform.localPosition = -b.Value.center;
@@ -208,7 +208,7 @@ namespace CompanyRnD
 
         static readonly Dictionary<(Material, Color), Material> tinted = new Dictionary<(Material, Color), Material>();
         /// <summary>Battery guns all borrow the pro-flashlight, so a tint alone can look like a plain flashlight
-        /// (Isabel, 2026-11-27): they also glow in their colour.</summary>
+        /// (the user, 2026-11-27): they also glow in their colour.</summary>
         static bool GlowsFor(string gearId) { var d = Catalog.Get(gearId); return d != null && d.Battery > 0 && d.Tint != Color.white; } // not the uncoloured Turret SMG
 
         static Material Tint(Material src, Color tint) => Tint(src, tint, false);
@@ -320,7 +320,7 @@ namespace CompanyRnD
             GearUse.Use(this);
         }
 
-        /// <summary>The tips at the top right, plus how many uses are left (Isabel, 2026-11-27: like the shotgun's shells).</summary>
+        /// <summary>The tips at the top right, plus how many uses are left (the user, 2026-11-27: like the shotgun's shells).</summary>
         public override void SetControlTipsForItem()
         {
             var tips = itemProperties?.toolTips ?? new string[0];
@@ -431,7 +431,7 @@ namespace CompanyRnD
                     break;
                 case "stim":
                     p.StartCoroutine(Stim(p, lvl));
-                    // feedback (Isabel, 2026-11-27): a hiss, a jolt, a wobble, and green sparks everyone sees
+                    // feedback (the user, 2026-11-27): a hiss, a jolt, a wobble, and green sparks everyone sees
                     if (StimClip != null && p.itemAudio != null) p.itemAudio.PlayOneShot(StimClip);
                     HUDManager.Instance?.ShakeCamera(ScreenShakeType.Small);
                     p.drunkness = Mathf.Max(p.drunkness, 0.35f);

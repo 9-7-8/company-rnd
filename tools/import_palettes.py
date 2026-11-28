@@ -1,6 +1,6 @@
 """python tools/import_palettes.py <new_robot_colors.txt> <extra palettes json>
 
-Reads Isabel's colour lists (a name line, then CSS custom properties; or a `.palette-name { ... }` block)
+Reads the user's colour lists (a name line, then CSS custom properties; or a `.palette-name { ... }` block)
 and turns each into a robot palette. If the colours are labelled --panels, --trim and --metal, those are used
 as given. Otherwise: trim = the most vivid colour, panels = the next strongest colour,
 metal = the most neutral colour when there are 3 or more (otherwise the original silver).

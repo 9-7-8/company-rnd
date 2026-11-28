@@ -256,7 +256,7 @@ namespace CompanyRnD
             var lr = go.AddComponent<LineRenderer>();
             lr.sharedMaterial = mat; lr.widthMultiplier = 0.025f; lr.positionCount = 2; lr.useWorldSpace = true;
             lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            // the claw that flies is the gun's own claw (Isabel, 2026-11-27): it leaves the gun, and comes back to it
+            // the claw that flies is the gun's own claw (the user, 2026-11-27): it leaves the gun, and comes back to it
             GameObject claw; Mesh cm = null; Renderer[] hidden = null; Vector3 clawOffset = Vector3.zero;
             if (handClaw != null)
             {
