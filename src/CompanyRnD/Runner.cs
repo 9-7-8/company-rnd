@@ -399,7 +399,22 @@ namespace CompanyRnD
                 // slot 50 is the game's utility-belt slot, where one-handed tools like the boombox go
                 var held = p == null ? null : r.Slot == 50 ? p.ItemOnlySlot
                     : p.ItemSlots != null && r.Slot >= 0 && r.Slot < p.ItemSlots.Length ? p.ItemSlots[r.Slot] : null;
-                if (held != null && held.itemProperties.itemName == r.Item) { p.DestroyItemInSlotAndSync(r.Slot); TestLog.Log("RESEARCH", $"consumed item=\"{r.Item}\" slot={r.Slot}"); }
+                if (held != null && held.itemProperties.itemName == r.Item)
+                {
+                    try
+                    {
+                        if (r.Slot == 50)
+                        {
+                            // the game's own "destroy item in slot" crashes on the belt slot (2026-11-27): drop it, then the host deletes it
+                            var id = held.NetworkObjectId;
+                            if (p.currentlyHeldObjectServer == held) p.DiscardHeldObject();
+                            Net.Send(new Request { Type = "despawn", Name = id.ToString() });
+                        }
+                        else p.DestroyItemInSlotAndSync(r.Slot);
+                        TestLog.Log("RESEARCH", $"consumed item=\"{r.Item}\" slot={r.Slot}");
+                    }
+                    catch (System.Exception e) { TestLog.Log("RESEARCH", $"consume_error item=\"{r.Item}\" slot={r.Slot} {e.GetType().Name}"); Plugin.Log.LogError(e); }
+                }
                 else TestLog.Log("RESEARCH", $"consume_failed item=\"{r.Item}\" slot={r.Slot} found=\"{held?.itemProperties?.itemName}\"");
             }
             else if (r.Type == "grab")
