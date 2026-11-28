@@ -323,7 +323,7 @@ namespace CompanyRnD
         public static void StunHere(EnemyAI e, float seconds)
         {
             if (e == null || e.isEnemyDead) return;
-            e.postStunInvincibilityTimer = 0f;
+            e.postStunInvincibilityTimer = -1f; // the game only accepts a stun while this is below 0 (0 blocked every stun, 2026-11-27)
             e.SetEnemyStunned(true, seconds, null);
         }
         public static void StunHere(ulong id, float seconds)
