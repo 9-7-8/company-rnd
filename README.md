@@ -101,7 +101,10 @@ Type **`RND`** on the ship terminal (it's listed under `HELP`). The terminal pag
 | `RND` | The list of Company R&D pages |
 | `RND STATUS` | Your robots, what each is researching or making, and gear ready to take |
 | `RND UNLOCKED` | Gear you've researched, with its level, duration, price and how many are ready |
-| `RND ITEMS` | Which scrap researches into what (only scrap you've used at a bench, unless `Spoilers = true`) |
+| `RND ITEMS` | Which scrap researches into what, and which moons it turns up on (only scrap you've used at a bench, unless `Spoilers = true`) |
+| `RND MOONS` | Each moon's research scrap and its share of that moon's scrap (worked out from the game, so modded moons count) |
+| `RND CODEX` | Notes on every piece of gear you've unlocked; `RND CODEX <name>` reads one |
+| `RND COLLECTION` | The creatures and tissue samples you've researched |
 
 ## Debug commands (for testing)
 Turn them on in the config with `[Debug] Commands = true`. Only the host can use them. Press **/** to open chat and type:

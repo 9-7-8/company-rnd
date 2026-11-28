@@ -125,6 +125,10 @@ namespace CompanyRnD
                     break;
                 }
 
+                case "collection":
+                    sb.Append(Codex.Collection());
+                    break;
+
                 case "codex":
                 case var c when c.StartsWith("codex "):
                 {
@@ -154,7 +158,8 @@ namespace CompanyRnD
                     sb.AppendLine(">RND UNLOCKED\nGear you've researched, with level and duration.\n");
                     sb.AppendLine(">RND ITEMS\nWhich scrap researches into what, and where it's found.\n");
                     sb.AppendLine(">RND MOONS\nWhich moons hold research scrap.\n");
-                    sb.AppendLine(">RND CODEX\nNotes on each piece of gear.");
+                    sb.AppendLine(">RND CODEX\nNotes on each piece of gear.\n");
+                    sb.AppendLine(">RND COLLECTION\nThe creatures you've researched.");
                     break;
             }
             return sb.ToString().TrimEnd();

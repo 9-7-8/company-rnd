@@ -78,8 +78,39 @@ namespace CompanyRnD
             ["scare"] = "An air horn, overclocked. Everything nearby flinches, including you.",
             ["stim"] = "Industrial-grade stimulant in a small green bottle. Do not read the label. There is no label.",
             ["flare"] = "A phone battery wired to burn red for a very long time. Everyone will know where you are. Everything will too.",
+            ["mine"] = "A landmine with a carrying handle. The Company reminds you which end goes down.",
+            ["hammer"] = "A shovel that went to the gym. Doors are now a suggestion.",
+            ["frag"] = "A stun grenade with the flash swapped for something less forgiving.",
+            ["stunplus"] = "A stun grenade with a second, louder opinion.",
+            ["shotgun"] = "Confiscated from a Nutcracker, inspected, approved and resold to you at a modest markup.",
+            ["smg"] = "A turret, gently convinced to work for you. It still thinks everything is an intruder.",
+            ["arc"] = "An apparatus in a gun-shaped housing. Point away from face.",
+            ["shrink"] = "The apparatus, focused through a lens. Things come out smaller. The Company is not liable for what comes out of the jar later.",
+            ["freeze"] = "The apparatus, run through chemical coolant. Each shot buys you a few more seconds of silence.",
+            ["jar"] = "A pickle jar, emptied and blessed by R&D. It holds anything small enough and anything too tired to argue.",
+            ["sporebomb"] = "A spore lizard's defensive puff, bottled. Breathe through your mouth.",
+            ["slimetrap"] = "A thimble of hygrodere, spread thin. Enemies wade; you don't.",
+            ["hook"] = "A snare flea's silk, wound on a spool. It wants to go up. Let it.",
+            ["cloak"] = "Bracken hide, cured and hooded. While you wear it, things forget you were ever there.",
+            ["stasis"] = "A coil-head's spring, wound tight and pointed upward. Don't look away from it either.",
+            ["decoy"] = "A jester's music box, tuned to stop just before the last note.",
         };
 
         public static string For(string id) => Lore.TryGetValue(id, out var s) ? s : "";
+
+        /// <summary>The specimen collection (TECH-TREE S7): which creatures you've researched, and samples taken.</summary>
+        public static string Collection()
+        {
+            var sb = new System.Text.StringBuilder("COMPANY R&D: SPECIMEN COLLECTION\n\n");
+            int have = 0;
+            foreach (var k in Specimens.Kinds)
+            {
+                bool got = Store.S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(k.Item));
+                if (got) have++;
+                sb.AppendLine($"[{(got ? "x" : " ")}] {(got || Plugin.Config2.Spoilers.Value ? k.Name : "???")}{(k.Big ? " (tissue sample)" : "")}");
+            }
+            sb.AppendLine($"\n{have}/{Specimens.Kinds.Length} researched." + (have == Specimens.Kinds.Length ? " A complete collection. The Company is mildly impressed." : ""));
+            return sb.ToString();
+        }
     }
 }
