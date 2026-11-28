@@ -62,14 +62,14 @@ Only what hasn't been confirmed yet. What's already confirmed is in [docs/test-r
 Do these on Gordion with `crd enemy hoarding` (or another), or on a moon:
 | You do | Log shows |
 |---|---|
-| **Arc Rifle**, **Turret SMG** at an enemy | `GUN … target=<enemy>`, `DAMAGE enemy=… force=…`, `STUN …` |
+| **Turret SMG** at an enemy; **Arc Rifle** again for its stun (its damage is confirmed) | `GUN … target=<enemy>`, `DAMAGE enemy=… force=…`, `STUN … timer=` above 0 |
 | **Shrink Ray** at an enemy | `SHRINK start enemy=…`, later `SHRINK end` |
 | **Freeze Ray** 4 times at one enemy, then hit it with a shovel | `FREEZE chill … 1/4`…`FREEZE frozen`, then `FREEZE shatter force=1->2` |
 | **Frag Grenade** next to an enemy | `FRAG exploded … enemies_within_hurt=1+`, `DAMAGE …` |
 | **Specimen Jar** on a stunned, shrunk or dead small creature | `JAR host_catch …`, `JAR specimen_spawned` |
 | Upgraded **shotgun** (more shells or damage): reload, fire at an enemy | `SHOTGUN reloaded shells=N max=N`, `SHOTGUN hit force=a->b` |
 | Upgraded **stun grenade** near an enemy | `STUNGRENADE upgraded …`, `STUN …` |
-| **Scare Horn** near an enemy | `SCARE … enemies_in_range=1+`, `STUN …` |
+| **Scare Horn** near an enemy (again: every stun was being ignored, now fixed) | `SCARE … enemies_in_range=1+`, `STUN … timer=` above 0, and the enemy stops |
 
 ## 5. Moon only
 | Where | You do | Log shows |
