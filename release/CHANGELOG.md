@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.3.2 (not released yet)
+## 0.3.2 (2026-11-27)
 - **Fix:** the Portable Mine had no scan node, so the game logged an error every time one appeared.
+- **Tested by machine:** an automated in-game self-test now checks research, buying and making gear, robot repair, every weapon on a real enemy, the Specimen Jar, every gadget inside and outside the facility, the Relay and Recall Beacons, and that one-moon effects run out (47 checks, all passing).
 
 ## 0.3.1 (2026-11-27)
 - **Store page:** rewritten for players. It says what the mod is (late-game progression: upgrade everything by hunting the right scrap), how it plays, and how it works with other mods.
