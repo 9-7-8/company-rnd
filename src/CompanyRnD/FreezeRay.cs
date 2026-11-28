@@ -50,6 +50,7 @@ namespace CompanyRnD
             chilled[id] = (hits, Time.time + ChillFor);
             float share = Mathf.Clamp01(hits / Mathf.Max(1f, needed));
             Frost(e, 0.6f + share, ChillFor, new Color(0.55f, 0.85f, 1f));
+            Blue(e, 0.25f + 0.5f * share); // bluer with every hit (Isabel, 2026-11-27: couldn't tell it was working)
             if (!running) StartOfRound.Instance.StartCoroutine(SlowWhileChilled(e, id));
         }
 
@@ -58,7 +59,11 @@ namespace CompanyRnD
             frozen[id] = Time.time + seconds;
             chilled.Remove(id);
             if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(id, out var no) && no.GetComponent<EnemyAI>() is EnemyAI e)
+            {
                 Frost(e, 2.2f, seconds, new Color(0.75f, 0.95f, 1f));
+                Blue(e, 1f);
+                StartOfRound.Instance.StartCoroutine(UnblueAfter(e, id, seconds));
+            }
         }
 
         static IEnumerator SlowWhileChilled(EnemyAI e, ulong id)
@@ -76,6 +81,31 @@ namespace CompanyRnD
                 yield return null;
             }
             chilled.Remove(id);
+            if (e != null && !IsFrozen(e)) Blue(e, 0f);
+        }
+
+        static IEnumerator UnblueAfter(EnemyAI e, ulong id, float seconds)
+        {
+            yield return new WaitForSeconds(seconds);
+            if (e != null && !IsFrozen(e) && !chilled.ContainsKey(id)) Blue(e, 0f);
+        }
+
+        /// <summary>Tints a monster towards icy blue (0 = its own colours, 1 = frozen blue), per renderer, without
+        /// touching the shared materials other monsters use.</summary>
+        static void Blue(EnemyAI e, float amount)
+        {
+            if (e == null) return;
+            var ice = new Color(0.45f, 0.75f, 1f);
+            foreach (var r in e.GetComponentsInChildren<Renderer>())
+            {
+                if (r == null || !(r is MeshRenderer || r is SkinnedMeshRenderer)) continue;
+                if (amount <= 0f) { r.SetPropertyBlock(null); continue; }
+                var mat = r.sharedMaterial; if (mat == null) continue;
+                var block = new MaterialPropertyBlock();
+                if (mat.HasProperty("_BaseColor")) block.SetColor("_BaseColor", Color.Lerp(mat.GetColor("_BaseColor"), ice, amount));
+                if (mat.HasProperty("_EmissiveColor")) block.SetColor("_EmissiveColor", ice * (0.6f * amount));
+                r.SetPropertyBlock(block);
+            }
         }
 
         /// <summary>Icy dots around the enemy for a while (more for more chill).</summary>
