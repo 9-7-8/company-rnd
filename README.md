@@ -71,7 +71,8 @@ Every piece of vanilla store gear has an upgrade path. Put the item itself on a 
 | Jetpack | more thrust | fuel | |
 | Stun grenade | stuns every enemy further away and for longer (replaces Stun Grenade+) | | |
 | Zap gun | locks on and stuns faster | battery | |
-| Boombox, Radar-booster | | battery | |
+| Boombox | | battery | |
+| Radar-booster | | | flash recharges faster |
 | Extension ladder | | stays up longer | |
 | TZP-Inhalant, Spray paint, Weed killer | | each can lasts longer | |
 | Lockpicker | | | picks faster |

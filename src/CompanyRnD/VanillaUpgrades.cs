@@ -138,6 +138,22 @@ namespace CompanyRnD
             }
         }
 
+        // ---------------- the radar booster's flash recharges faster ----------------
+        [HarmonyPatch(typeof(RadarBoosterItem), "Update")]
+        internal static class RadarFlashPatch
+        {
+            static void Postfix(RadarBoosterItem __instance)
+            {
+                if (__instance.flashCooldown <= 0f || IdFor(__instance) == null) return;
+                float share = TimeShare("v_radar");
+                if (share < 1f)
+                {
+                    __instance.flashCooldown = Mathf.Max(0f, __instance.flashCooldown - Time.deltaTime * (1f / share - 1f));
+                    TestLog.Log("UPGRADE", $"radar flash_cooldown={__instance.flashCooldown:0.0} speed={1f / share:0.00}x", 2f, "radar");
+                }
+            }
+        }
+
         // ---------------- a stun grenade stuns longer ----------------
         // (the user, 2026-11-27: Stun Grenade+ is folded into this upgrade path)
         public static float StunRadius(int lvl) => 12f + 2f * (lvl - 1);
