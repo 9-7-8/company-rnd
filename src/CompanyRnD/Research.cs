@@ -142,6 +142,14 @@ namespace CompanyRnD
                     Net.NoticeAllRaw(new Reply { Type = "lamp", NetId = (ulong)r.Slot, Slot = r.Value });
                     return;
 
+                case "despawn":
+                {
+                    // an item used up for research that the game couldn't delete from the player's slot itself
+                    if (ulong.TryParse(r.Name, out var did) && NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(did, out var dobj) && dobj.IsSpawned)
+                    { dobj.Despawn(true); TestLog.Log("RESEARCH", $"despawned id={did}"); }
+                    return;
+                }
+
                 case "spend":
                 {
                     // the host keeps each gear item's real number of uses (it's what gets saved) and tells everyone
