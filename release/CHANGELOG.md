@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (not released yet)
+## 0.4.0 (2026-11-28)
 - **Per-item settings for modpack makers.** The defaults play exactly as before.
   - Turn off any item the mod adds (gear, weapons, scrap, specimens, robot repair), or any vanilla item's upgrades. Research is kept in case you turn it back on.
   - For every upgrade path of every item, set how much each level gives (`Gain`, where 0 turns the path off) and how fast its scrap cost grows (`CostCurve`).
