@@ -242,7 +242,7 @@ namespace CompanyRnD
             bug.postStunInvincibilityTimer = -1f;
             LookAt(bug.transform.position);
             yield return new WaitForSecondsRealtime(0.3f);
-            bool can = Specimens.CanJar(p, Mathf.Max(1, Store.S.Progress("jar").EffectLevel), out var target, out var why);
+            bool can = Specimens.CanJar(p, Rules.Effect("jar", Store.S.Progress("jar").EffectLevel), out var target, out var why);
             if (!can) { Fail("Specimen Jar", $"can't catch the stunned bug: {why} ({State(bug)}, {Vector3.Distance(p.transform.position, bug.transform.position):0.0} m)"); Kill(bug); yield break; }
             var it = SpawnGear("jar");
             int errs = errors.Count;

@@ -29,18 +29,20 @@ namespace CompanyRnD
     /// <summary>Host-authoritative messaging with named messages (no network prefabs needed).</summary>
     internal static class Net
     {
-        const string MState = "CompanyRnD.State", MReq = "CompanyRnD.Req", MReply = "CompanyRnD.Reply";
+        const string MState = "CompanyRnD.State", MReq = "CompanyRnD.Req", MReply = "CompanyRnD.Reply", MRules = "CompanyRnD.Rules";
 
         static NetworkManager NM => NetworkManager.Singleton;
         public static bool IsHost => NM != null && NM.IsServer;
+        public static bool InSession => NM != null && NM.IsListening;
 
         public static void Init()
         {
             var cm = NM?.CustomMessagingManager;
             if (cm == null) return;
-            foreach (var n in new[] { MState, MReq, MReply }) cm.UnregisterNamedMessageHandler(n);
+            foreach (var n in new[] { MState, MReq, MReply, MRules }) cm.UnregisterNamedMessageHandler(n);
             // the host owns the state: never overwrite it with a (possibly older) copy of its own broadcast
             cm.RegisterNamedMessageHandler(MState, (id, r) => { if (IsHost) return; r.ReadValueSafe(out string s); Store.FromJson(s); });
+            cm.RegisterNamedMessageHandler(MRules, (id, r) => { if (IsHost) return; r.ReadValueSafe(out string s); Rules.FromJson(s); });
             cm.RegisterNamedMessageHandler(MReply, (id, r) => { r.ReadValueSafe(out string s); Runner.OnReply(JsonConvert.DeserializeObject<Reply>(s)); });
             cm.RegisterNamedMessageHandler(MReq, (id, r) =>
             {
@@ -76,9 +78,19 @@ namespace CompanyRnD
                 NM.CustomMessagingManager.SendNamedMessageToAll(n, w, NetworkDelivery.ReliableFragmentedSequenced));
         }
 
+        /// <summary>Host → everyone: the per-item settings in force.</summary>
+        public static void BroadcastRules()
+        {
+            if (!IsHost || NM.CustomMessagingManager == null) return;
+            Write(MRules, Rules.ToJson(), (n, w) =>
+                NM.CustomMessagingManager.SendNamedMessageToAll(n, w, NetworkDelivery.ReliableFragmentedSequenced));
+        }
+
         public static void SendStateTo(ulong client)
         {
             if (!IsHost || client == NM.LocalClientId) return;
+            Write(MRules, Rules.ToJson(), (n, w) => // first: what the state means depends on the rules
+                NM.CustomMessagingManager.SendNamedMessage(n, client, w, NetworkDelivery.ReliableFragmentedSequenced));
             Write(MState, Store.ToJson(), (n, w) =>
                 NM.CustomMessagingManager.SendNamedMessage(n, client, w, NetworkDelivery.ReliableFragmentedSequenced));
         }

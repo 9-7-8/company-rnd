@@ -327,7 +327,7 @@ namespace CompanyRnD
             var g = Catalog.Get(GearId);
             if (Plugin.Config2.ShowUsesLeft.Value && g != null && g.Battery <= 0)
             {
-                int left = Store.S.DebugUnlimited ? int.MaxValue : UsesLeft >= 0 ? UsesLeft : GearUse.UsesFor(Store.S.Progress(GearId).DurationLevel);
+                int left = Store.S.DebugUnlimited ? int.MaxValue : UsesLeft >= 0 ? UsesLeft : GearUse.UsesFor(GearId, Store.S.Progress(GearId).DurationLevel);
                 tips = tips.Concat(new[] { left == int.MaxValue ? "Uses left : unlimited" : $"Uses left : {left}" }).ToArray();
             }
             HUDManager.Instance?.ChangeControlTipMultiple(tips, true, itemProperties);
@@ -368,15 +368,26 @@ namespace CompanyRnD
         }
 
         /// <summary>Uses come from the duration track: 1, 3, 5, ... and unlimited once it's permanent.</summary>
-        public static int UsesFor(int durationLevel) => durationLevel >= 11 ? int.MaxValue : 1 + 2 * durationLevel;
+        public static int UsesFor(string gearId, int durationLevel)
+        {
+            float steps = Rules.Steps(gearId, "duration", durationLevel);
+            return steps >= Research.Permanent ? int.MaxValue : Rules.Whole(1f + 2f * steps);
+        }
 
         public static void Use(GearItem it)
         {
             var p = it.playerHeldBy;
-            var prog = Store.S.Progress(it.GearId);
-            int lvl = Mathf.Max(1, prog.EffectLevel);
-            if (it.UsesLeft < 0) it.UsesLeft = UsesFor(prog.DurationLevel);
             var g = Catalog.Get(it.GearId);
+            if (!Rules.On(it.GearId))
+            {
+                HUDManager.Instance?.DisplayTip(g?.Name, "The host has turned this item off.", false, false, "");
+                TestLog.Log("USE", $"gear={it.GearId} blocked=turned_off");
+                return;
+            }
+            var prog = Store.S.Progress(it.GearId);
+            int raw = Mathf.Max(1, prog.EffectLevel);      // the researched level (what's sent to the host)
+            float lvl = Rules.Effect(it.GearId, raw);      // what it gives here
+            if (it.UsesLeft < 0) it.UsesLeft = UsesFor(it.GearId, prog.DurationLevel);
             TestLog.Log("USE", $"gear={it.GearId} lvl={lvl} uses_before={it.UsesLeft} unlimited={Store.S.DebugUnlimited} at={TestLog.P(p.transform.position)} inside={p.isInsideFactory} cooling={(Time.time < it.NextUse)}");
             if (g != null && g.Battery > 0)
             {
@@ -424,10 +435,10 @@ namespace CompanyRnD
                 case "recall": Recall(p, lvl); break;
                 case "relay": Relay(p, lvl, it.Mark, it.MarkInside); break;
                 case "lidar": Lidar.Pulse(p.gameplayCamera.transform.position, lvl); break;
-                case "jammer": Net.Send(new Request { Type = "use", GearId = "jammer", Value = lvl, Pos = V(at) }); break;
+                case "jammer": Net.Send(new Request { Type = "use", GearId = "jammer", Value = raw, Pos = V(at) }); break;
                 case "scare":
                     if (HornClip != null && p.itemAudio != null) p.itemAudio.PlayOneShot(HornClip);
-                    Net.Send(new Request { Type = "use", GearId = "scare", Value = lvl, Pos = V(at) });
+                    Net.Send(new Request { Type = "use", GearId = "scare", Value = raw, Pos = V(at) });
                     break;
                 case "stim":
                     p.StartCoroutine(Stim(p, lvl));
@@ -437,13 +448,13 @@ namespace CompanyRnD
                     p.drunkness = Mathf.Max(p.drunkness, 0.35f);
                     Net.Send(new Request { Type = "beam", GearId = "stim", Pos = new[] { at.x, at.y + 1.2f, at.z, at.x, at.y, at.z } });
                     break;
-                case "flare": Net.Send(new Request { Type = "use", GearId = "flare", Value = lvl, Pos = V(at + fwd * 0.6f) }); break;
-                case "mine": Net.Send(new Request { Type = "use", GearId = "mine", Value = lvl, Pos = V(at + fwd * 1.2f) }); break;
-                case "jar": Net.Send(new Request { Type = "use", GearId = "jar", Value = lvl, Pos = V(at), Name = jarTarget.NetworkObjectId.ToString() }); break;
+                case "flare": Net.Send(new Request { Type = "use", GearId = "flare", Value = raw, Pos = V(at + fwd * 0.6f) }); break;
+                case "mine": Net.Send(new Request { Type = "use", GearId = "mine", Value = raw, Pos = V(at + fwd * 1.2f) }); break;
+                case "jar": Net.Send(new Request { Type = "use", GearId = "jar", Value = raw, Pos = V(at), Name = jarTarget.NetworkObjectId.ToString() }); break;
                 case "sporebomb": case "slimetrap": case "stasis": case "decoy":
-                    Net.Send(new Request { Type = "use", GearId = it.GearId, Value = lvl, Pos = V(at + fwd * (it.GearId == "sporebomb" ? 0f : 1.2f)) }); break;
+                    Net.Send(new Request { Type = "use", GearId = it.GearId, Value = raw, Pos = V(at + fwd * (it.GearId == "sporebomb" ? 0f : 1.2f)) }); break;
                 case "cloak":
-                    Net.Send(new Request { Type = "use", GearId = "cloak", Value = lvl, Pos = V(at), Slot = (int)p.playerClientId });
+                    Net.Send(new Request { Type = "use", GearId = "cloak", Value = raw, Pos = V(at), Slot = (int)p.playerClientId });
                     HUDManager.Instance?.DisplayTip(g?.Name, $"Enemies can't see you for {Specimens.CloakSeconds(lvl):0} s.", false, false, "");
                     break;
                 case "hook": Specimens.Hook(p, lvl); break;
@@ -454,7 +465,7 @@ namespace CompanyRnD
         }
 
         /// <summary>Back to the spot the Relay Beacon marked. Level 1 drops what you carry; level 2+ keeps it.</summary>
-        static void Relay(PlayerControllerB p, int lvl, Vector3 to, bool inside)
+        static void Relay(PlayerControllerB p, float lvl, Vector3 to, bool inside)
         {
             if (lvl < 2) p.DropAllHeldItemsAndSyncNonexact();
             p.isInsideFactory = inside;
@@ -470,7 +481,7 @@ namespace CompanyRnD
         static float[] V(Vector3 v) => new[] { v.x, v.y, v.z, 0f };
 
         /// <summary>Back to the ship, the way the ship teleporter does it. Level 1 drops what you carry; level 2+ keeps it.</summary>
-        static void Recall(PlayerControllerB p, int lvl)
+        static void Recall(PlayerControllerB p, float lvl)
         {
             var sor = StartOfRound.Instance;
             if (lvl < 2) p.DropAllHeldItemsAndSyncNonexact();
@@ -483,7 +494,7 @@ namespace CompanyRnD
             TestLog.Log("RECALL", $"teleported from={TestLog.P(was)} to={TestLog.P(to)} kept_items={lvl >= 2}");
         }
 
-        static IEnumerator Stim(PlayerControllerB p, int lvl)
+        static IEnumerator Stim(PlayerControllerB p, float lvl)
         {
             p.sprintMeter = 1f;
             float boost = 1f + 0.15f * lvl, t = 6f + 2f * lvl;
@@ -498,7 +509,7 @@ namespace CompanyRnD
         public static void OnHost(Request r)
         {
             var at = new Vector3(r.Pos[0], r.Pos[1], r.Pos[2]);
-            int lvl = Mathf.Max(1, r.Value);
+            float lvl = Rules.Effect(r.GearId, Mathf.Max(1, r.Value));
             switch (r.GearId)
             {
                 case "smg": case "arc": case "shrink": case "freeze": Weapons.OnHostHit(r); break;

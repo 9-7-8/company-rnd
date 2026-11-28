@@ -12,17 +12,25 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 `sh tools/selftest.sh` starts the game itself (profile RnD-SelfTest: only Company R&D and LethalLib; any other profile
 can be named), hosts LAN on a throwaway save that is deleted afterwards, runs scripted checks and quits. Results go to
 `BepInEx/CompanyRnD-selftest.txt` in the profile. It refuses to start while the game is open, and gives up after 15 min.
-Checks (2026-11-27, 47, all passing):
+Checks (2026-11-28, 62, all passing):
 - **Experimentation, first:** landing, each battery weapon (Arc Rifle, Turret SMG, Shrink Ray, Freeze Ray) on a spawned
   Hoarding bug, the Specimen Jar on a stunned one, every usable gadget outside, the Lidar and Jammer inside the facility,
   the Relay Beacon (mark and return) and the Recall Beacon (from inside back to the ship), take-off.
 - **Orbit:** catalog, robot names, save file round trip, every gear item spawns visibly.
 - **The Company:** landing, stations, research start / unlock / effect / cancel, buying, making and taking gear,
   repairing a broken robot and its new station, save round trip.
+- **Per-item config** (changes the real settings while the game runs, then puts them back): every item and path has its
+  settings, the defaults change nothing, items that are off can't be researched, bought, made, felt or used, gains, caps,
+  costs, vanilla upgrades and batteries going back to normal, scrap spawn chances, what's sent to clients (packed and
+  unpacked in one game, not over a real connection), and every description at an odd gain.
 - **After the Company:** leaving doesn't use up a one-moon effect; landing on a moon again; the effect runs out after it.
 - No Company R&D errors in the log.
 It can't judge looks, sounds, feel or multiplayer; those stay on the list below. (It hosts through the same call as the
 Host button: an earlier shortcut skipped it, and every moon landing hung.)
+
+## Needs a second player
+- **Host's config wins:** give the host and a client different per-item settings (for example, Plating off and the LIDAR's
+  `YieldGain` at 3 for the host only). The client's bench should match the host's. Join late as well.
 
 ## How a test run works
 1. **You** do the steps below.

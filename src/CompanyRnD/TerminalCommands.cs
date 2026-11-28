@@ -58,7 +58,7 @@ namespace CompanyRnD
                         sb.AppendLine($"* {r.Name}: {g?.Name} ({Research.TrackName(r.Current.Track)})");
                         sb.AppendLine($"  using {r.Current.InputItem}, done " + (left == 0 ? "this quota's deadline day" : $"in {left + 1} deadline days"));
                     }
-                    var ready = S.Robots.SelectMany(rb => rb.Ready.Where(kv => kv.Value > 0).Select(kv => $"{Catalog.Get(kv.Key)?.Name} x{kv.Value} ({rb.Name})")).ToList();
+                    var ready = S.Robots.SelectMany(rb => rb.Ready.Where(kv => kv.Value > 0 && Rules.On(kv.Key)).Select(kv => $"{Catalog.Get(kv.Key)?.Name} x{kv.Value} ({rb.Name})")).ToList();
                     sb.AppendLine(ready.Count > 0 ? "\nReady to take: " + string.Join(", ", ready) : "\nNothing made and waiting yet.");
                     sb.AppendLine("Research and making are started at a bench on the Company moon.");
                     break;
@@ -66,7 +66,7 @@ namespace CompanyRnD
                 case "unlocked":
                     sb.AppendLine("COMPANY R&D: UNLOCKED\n");
                     bool any = false;
-                    foreach (var g in Catalog.Gear)
+                    foreach (var g in Catalog.Active)
                     {
                         var p = S.Progress(g.Id);
                         if (g.Vanilla != null)
@@ -82,7 +82,7 @@ namespace CompanyRnD
                         int inStock = S.Robots.Sum(rb => rb.Ready.TryGetValue(g.Id, out var c) ? c : 0);
                         sb.AppendLine($"* {g.Name}  ${Research.Price(g, p)}" + (inStock > 0 ? $"  ({inStock} ready, free)" : ""));
                         sb.AppendLine($"  {Catalog.Summary(g, p)}");
-                        sb.AppendLine($"  effect level {p.EffectLevel} ({p.EffectCopies}/{Research.CopiesNeeded(p.EffectLevel)} to next)");
+                        sb.AppendLine($"  effect level {p.EffectLevel} ({p.EffectCopies}/{Research.CopiesNeeded(g.Id, "effect", p.EffectLevel)} to next)");
                     }
                     if (!any) sb.AppendLine("Nothing yet. Bring scrap to a research bench.");
                     else sb.AppendLine("\nBuy gear, or have a robot make it for free, at any bench on the Company moon.");
@@ -93,7 +93,7 @@ namespace CompanyRnD
                     // scrap first, then what it researches into and what that does
                     bool spoil = Plugin.Config2.Spoilers.Value;
                     sb.AppendLine("COMPANY R&D: SCRAP -> RESEARCH\n");
-                    var allScrap = Catalog.Gear.SelectMany(g => g.Items).Concat(S.SeenItems)
+                    var allScrap = Catalog.Active.SelectMany(g => g.Items).Concat(S.SeenItems)
                         .GroupBy(Catalog.Norm).Select(grp => grp.First()).OrderBy(x => x).ToList();
                     int hidden = 0, shown = 0;
                     foreach (var item in allScrap)
@@ -108,7 +108,7 @@ namespace CompanyRnD
                         foreach (var g in feeds) sb.AppendLine($"  -> {g.Name}: {g.Effect}");
                     }
                     if (spoil)
-                        foreach (var g in Catalog.Gear.Where(g => g.Tags.Length > 0))
+                        foreach (var g in Catalog.Active.Where(g => g.Tags.Length > 0))
                             sb.AppendLine($"* any [{string.Join(", ", g.Tags)}] scrap\n  -> {g.Name}: {g.Effect}");
                     if (shown == 0 && !spoil) sb.AppendLine("Nothing discovered yet.");
                     if (!spoil) sb.AppendLine(hidden > 0 ? $"\n{hidden} more to discover. Hold scrap at a bench to find out." : "\nYou've found them all.");
@@ -142,7 +142,7 @@ namespace CompanyRnD
                 case var c when c.StartsWith("codex "):
                 {
                     var q = sub.Length > 5 ? sub.Substring(6).Trim() : "";
-                    var unlocked = Catalog.Gear.Where(g => S.Progress(g.Id).Unlocked || g.Id == "robot" || Plugin.Config2.Spoilers.Value).ToList();
+                    var unlocked = Catalog.Active.Where(g => S.Progress(g.Id).Unlocked || g.Id == "robot" || Plugin.Config2.Spoilers.Value).ToList();
                     if (q == "")
                     {
                         sb.AppendLine("COMPANY R&D: CODEX\n");

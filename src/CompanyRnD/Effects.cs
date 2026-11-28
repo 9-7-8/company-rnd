@@ -7,17 +7,20 @@ namespace CompanyRnD
 {
     internal static class Effects
     {
-        public static float FeatherfallMult(int level) => level >= 5 ? 0f : Mathf.Pow(0.6f, level);
-        public static float PlatingMult(int level) => Mathf.Pow(0.85f, level);
+        public static float FeatherfallMult(float level) => level >= 5 ? 0f : Mathf.Pow(0.6f, level);
+        public static float PlatingMult(float level) => Mathf.Pow(0.85f, level);
 
         public static string PlayerKey(PlayerControllerB p) =>
             p == null ? null : p.playerSteamId != 0 ? p.playerSteamId.ToString() : p.playerUsername;
 
-        public static int LevelOf(PlayerControllerB p, string gearId)
+        /// <summary>The level a player's gear works at (0 = they don't have it, or it's turned off).</summary>
+        public static float LevelOf(PlayerControllerB p, string gearId)
         {
+            if (!Rules.On(gearId)) return 0f;
             var key = PlayerKey(p);
             if (key == null || !Store.S.Players.TryGetValue(key, out var list)) return 0;
-            return list.Where(e => e.GearId == gearId).Select(e => e.Level).DefaultIfEmpty(0).Max();
+            int level = list.Where(e => e.GearId == gearId).Select(e => e.Level).DefaultIfEmpty(0).Max();
+            return level <= 0 ? 0f : Rules.Effect(gearId, level);
         }
     }
 
@@ -31,10 +34,10 @@ namespace CompanyRnD
             float mult = 1f;
             if (fallDamage || causeOfDeath == CauseOfDeath.Gravity)
             {
-                int f = Effects.LevelOf(__instance, "featherfall");
+                float f = Effects.LevelOf(__instance, "featherfall");
                 if (f > 0) mult *= Effects.FeatherfallMult(f);
             }
-            int pl = Effects.LevelOf(__instance, "plating");
+            float pl = Effects.LevelOf(__instance, "plating");
             if (pl > 0) mult *= Effects.PlatingMult(pl);
             if (mult < 1f) damageNumber = Mathf.Max(0, Mathf.RoundToInt(damageNumber * mult));
         }
@@ -59,6 +62,7 @@ namespace CompanyRnD
         static void Postfix()
         {
             if (Net.IsHost) Store.Load(); else Store.S = Store.NewState();
+            Rules.StartSession();
             Net.Init();
             Runner.LogItemNamesOnce();
         }

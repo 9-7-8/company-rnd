@@ -14,10 +14,10 @@ namespace CompanyRnD
     /// Fog Vision and Float Vest. Each works only for the player who bought it (TECH-TREE L7).</summary>
     internal static class GearEffects
     {
-        public static float HushedMult(int l) => Mathf.Pow(0.75f, l);          // how far enemies hear you
-        public static float LowProfileMult(int l) => Mathf.Pow(0.8f, l); // how far enemies see you (no floor: no cap)
-        public static float FogMult(int l) => 1f + 1.5f * l;                    // how much thinner the fog is
-        public static float FloatMult(int l) => Mathf.Pow(0.6f, l);             // how fast you sink and run out of air
+        public static float HushedMult(float l) => Mathf.Pow(0.75f, l);          // how far enemies hear you
+        public static float LowProfileMult(float l) => Mathf.Pow(0.8f, l); // how far enemies see you (no floor: no cap)
+        public static float FogMult(float l) => 1f + 1.5f * l;                    // how much thinner the fog is
+        public static float FloatMult(float l) => Mathf.Pow(0.6f, l);             // how fast you sink and run out of air
 
         static PlayerControllerB Local => GameNetworkManager.Instance?.localPlayerController;
 
@@ -50,7 +50,7 @@ namespace CompanyRnD
             foreach (var pl in players)
             {
                 if (pl == null) continue;
-                int lvl = pl.isPlayerControlled && !pl.isPlayerDead ? Effects.LevelOf(pl, "headlamp") : 0;
+                float lvl = pl.isPlayerControlled && !pl.isPlayerDead ? Effects.LevelOf(pl, "headlamp") : 0;
                 lamps.TryGetValue(pl, out var lamp);
                 if (lvl <= 0 || LampOff.Contains(pl.playerClientId)) { if (lamp != null) lamp.enabled = false; continue; }
                 if (lamp == null)
@@ -73,11 +73,11 @@ namespace CompanyRnD
 
         // ---------------- Fog Vision: the fog is thinner, for you only ----------------
         static readonly Dictionary<Object, float> fogOriginal = new Dictionary<Object, float>();
-        static float fogTimer; static int fogApplied;
+        static float fogTimer, fogApplied;
         static void FogVision()
         {
             var me = Local;
-            int lvl = me != null && !me.isPlayerDead && !Research.AtCompany ? Effects.LevelOf(me, "fogvision") : 0;
+            float lvl = me != null && !me.isPlayerDead && !Research.AtCompany ? Effects.LevelOf(me, "fogvision") : 0;
             if ((fogTimer -= Time.deltaTime) > 0f && lvl == fogApplied) return;
             fogTimer = 2f;
             if (lvl == 0) { RestoreFog(); fogApplied = 0; return; }
@@ -111,7 +111,7 @@ namespace CompanyRnD
         {
             var me = Local;
             if (me == null || me.isPlayerDead) { lastSink = lastAir = -1f; return; }
-            int lvl = Effects.LevelOf(me, "floatvest");
+            float lvl = Effects.LevelOf(me, "floatvest");
             if (lvl > 0)
             {
                 float m = FloatMult(lvl);
@@ -133,7 +133,7 @@ namespace CompanyRnD
             foreach (var pl in players)
             {
                 if (pl == null || !pl.isPlayerControlled || (pl.transform.position - noisePosition).sqrMagnitude > 2.25f) continue;
-                int lvl = Effects.LevelOf(pl, "hushed");
+                float lvl = Effects.LevelOf(pl, "hushed");
                 if (lvl <= 0) return;
                 float m = GearEffects.HushedMult(lvl);
                 noiseRange *= m; noiseLoudness *= m;
@@ -150,7 +150,7 @@ namespace CompanyRnD
         {
             if (pl == null) return false;
             if (Specimens.Unseen(pl)) { TestLog.Log("UNSEEN", $"enemy={TestLog.E(ai)} ignored_player={pl.playerClientId} (cloak or spore cloud)", 2f, "unseen" + ai.NetworkObjectId); return true; }
-            int lvl = Effects.LevelOf(pl, "lowprofile");
+            float lvl = Effects.LevelOf(pl, "lowprofile");
             if (lvl <= 0) return false;
             var eye = ai.eye != null ? ai.eye.position : ai.transform.position;
             return Vector3.Distance(eye, pl.gameplayCamera.transform.position) > range * GearEffects.LowProfileMult(lvl);
@@ -198,7 +198,7 @@ namespace CompanyRnD
         public static void Update()
         {
             var me = GameNetworkManager.Instance?.localPlayerController;
-            int lvl = me != null && !me.isPlayerDead && StartOfRound.Instance != null && !StartOfRound.Instance.inShipPhase && !Research.AtCompany
+            float lvl = me != null && !me.isPlayerDead && StartOfRound.Instance != null && !StartOfRound.Instance.inShipPhase && !Research.AtCompany
                 ? Effects.LevelOf(me, "wayfinder") : 0;
             if (lvl <= 0) { if (canvasGo != null) canvasGo.SetActive(false); return; }
             Ensure();

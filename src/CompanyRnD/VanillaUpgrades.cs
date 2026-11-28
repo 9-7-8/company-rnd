@@ -20,17 +20,16 @@ namespace CompanyRnD
     /// Config Upgrades/BuyStockVersion (default off) also sells an un-upgraded "(stock)" copy of each in the store.</summary>
     internal static class VanillaUpgrades
     {
-        public const int MaxDuration = int.MaxValue, MaxCooldown = int.MaxValue; // no caps: each step just costs more
-
-        public static int EffectLevel(string id) => Mathf.Max(1, Store.S.Progress(id).EffectLevel);
+        // Everything below goes through Rules, so an item whose upgrades are turned off counts as not upgraded.
+        public static float EffectLevel(string id) => Rules.Effect(id, Store.S.Progress(id).EffectLevel);
         /// <summary>Strength multiplier: +25% per effect level above 1.</summary>
         public static float Strength(string id) => 1f + 0.25f * (EffectLevel(id) - 1);
         /// <summary>How much longer things last: +50% per duration level.</summary>
-        public static float Lasts(string id) => 1f + 0.5f * Store.S.Progress(id).DurationLevel;
-        public static float Lasts(GearDef g, int lvl) => 1f + 0.5f * lvl;
+        public static float Lasts(string id) => 1f + 0.5f * Rules.Steps(id, "duration", Store.S.Progress(id).DurationLevel);
+        public static float Lasts(GearDef g, int lvl) => 1f + 0.5f * Rules.Steps(g.Id, "duration", lvl);
         /// <summary>Time taken, as a share of vanilla: 20% less per cooldown level.</summary>
-        public static float TimeShare(string id) => Mathf.Pow(0.8f, Store.S.Progress(id).CooldownLevel);
-        public static float TimeShare(int lvl) => Mathf.Pow(0.8f, lvl);
+        public static float TimeShare(string id) => Mathf.Pow(0.8f, Rules.Steps(id, "cooldown", Store.S.Progress(id).CooldownLevel));
+        public static float TimeShare(GearDef g, int lvl) => Mathf.Pow(0.8f, Rules.Steps(g.Id, "cooldown", lvl));
 
         static GearDef Def(string itemName) => Catalog.Gear.FirstOrDefault(g => g.Vanilla == itemName);
         static string IdFor(GrabbableObject o) => o?.itemProperties != null ? Def(o.itemProperties.itemName)?.Id : null;
@@ -60,7 +59,8 @@ namespace CompanyRnD
         static void Refresh()
         {
             // batteries last longer: the item's battery time is shared by every copy
-            foreach (var g in Catalog.Gear.Where(x => x.Vanilla != null && Catalog.Has(x, "duration")))
+            // (AllTracks, not Has: one that has just been turned off has to be put back to normal)
+            foreach (var g in Catalog.Gear.Where(x => x.Vanilla != null && Catalog.AllTracks(x).Contains("duration")))
             {
                 var item = StartOfRound.Instance.allItemsList?.itemsList?.FirstOrDefault(i => i != null && i.itemName == g.Vanilla);
                 if (item == null || !item.requiresBattery) continue;
@@ -69,13 +69,13 @@ namespace CompanyRnD
                 TestLog.Log("UPGRADE", $"battery item=\"{item.itemName}\" seconds={item.batteryUsage:0} base={b:0}", 60f, "bat" + item.itemName);
             }
             foreach (var s in Object.FindObjectsOfType<Shovel>())
-                if (s.itemProperties?.itemName == "Shovel") { s.shovelHitForce = EffectLevel(IdFor(s) ?? "v_shovel"); TestLog.Log("UPGRADE", $"shovel force={s.shovelHitForce} swing_time_share={TimeShare("v_shovel"):0.00}", 60f, "shovel"); }
+                if (s.itemProperties?.itemName == "Shovel") { s.shovelHitForce = Rules.Whole(EffectLevel(IdFor(s) ?? "v_shovel")); TestLog.Log("UPGRADE", $"shovel force={s.shovelHitForce} swing_time_share={TimeShare("v_shovel"):0.00}", 60f, "shovel"); }
             foreach (var k in Object.FindObjectsOfType<KnifeItem>())
             {
                 var id = IdFor(k); if (id == null) continue;
                 int key = k.GetInstanceID();
                 if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = k.knifeHitForce;
-                k.knifeHitForce = Mathf.RoundToInt(b) + EffectLevel(id) - 1;
+                k.knifeHitForce = Mathf.RoundToInt(b) + Rules.Whole(EffectLevel(id)) - 1;
                 TestLog.Log("UPGRADE", $"knife force={k.knifeHitForce} base={b:0}", 60f, "knife");
             }
             foreach (var f in Object.FindObjectsOfType<FlashlightItem>())
@@ -156,13 +156,13 @@ namespace CompanyRnD
 
         // ---------------- a stun grenade stuns longer ----------------
         // (the user, 2026-11-27: Stun Grenade+ is folded into this upgrade path)
-        public static float StunRadius(int lvl) => 12f + 2f * (lvl - 1);
-        public static float StunSeconds(int lvl) => 5f + 1.5f * (lvl - 1);
+        public static float StunRadius(float lvl) => 12f + 2f * (lvl - 1);
+        public static float StunSeconds(float lvl) => 5f + 1.5f * (lvl - 1);
 
         public static void OnStunGrenade(StunGrenadeItem g, Vector3 at)
         {
             if (g.itemProperties?.itemName != "Stun grenade") return;
-            int lvl = EffectLevel("v_stun");
+            float lvl = EffectLevel("v_stun");
             if (lvl <= 1) return;
             // every player's game runs this, like the vanilla flash, so enemies whichever game runs them are stunned
             TestLog.Log("STUNGRENADE", $"upgraded lvl={lvl} radius={StunRadius(lvl):0} seconds={StunSeconds(lvl):0.0}");
@@ -224,7 +224,8 @@ namespace CompanyRnD
 
         // ---------------- the shotgun holds more shells (the user, 2026-11-27: "lasts longer" on the shotgun) ----------------
         /// <summary>Shells a shotgun holds: 2, plus one per duration level.</summary>
-        public static int MaxShells() => 2 + Store.S.Progress("v_shotgun").DurationLevel;
+        public static int MaxShells() => Shells(Store.S.Progress("v_shotgun").DurationLevel);
+        public static int Shells(int durationLevel) => 2 + Rules.Whole(Rules.Steps("v_shotgun", "duration", durationLevel));
 
         /// <summary>The game hard-codes 2 shells in the reload check and the two clamps; swap each 2 for MaxShells().</summary>
         static IEnumerable<CodeInstruction> MoreShells(IEnumerable<CodeInstruction> code)
@@ -252,7 +253,7 @@ namespace CompanyRnD
         /// <summary>A player's shotgun hits harder: +1 per effect level above 1 (a nutcracker's gun, held by no player, stays vanilla).</summary>
         public static bool HitHarder(IHittable target, int force, Vector3 dir, GameNetcodeStuff.PlayerControllerB by, bool sfx, int hitId)
         {
-            if (by != null) { TestLog.Log("SHOTGUN", $"hit force={force}->{force + EffectLevel("v_shotgun") - 1}"); force += EffectLevel("v_shotgun") - 1; }
+            if (by != null) { int more = Rules.Whole(EffectLevel("v_shotgun")) - 1; TestLog.Log("SHOTGUN", $"hit force={force}->{force + more}"); force += more; }
             return target.Hit(force, dir, by, sfx, hitId);
         }
 

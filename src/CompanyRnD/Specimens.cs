@@ -45,10 +45,10 @@ namespace CompanyRnD
         }
 
         // ---------------- the jar ----------------
-        public static float Reach(int lvl) => 2.2f + 0.4f * lvl;
+        public static float Reach(float lvl) => 2.2f + 0.4f * lvl;
 
         /// <summary>Local: is there something to catch right in front? Explains why not, if not.</summary>
-        public static bool CanJar(PlayerControllerB p, int lvl, out EnemyAI target, out string why)
+        public static bool CanJar(PlayerControllerB p, float lvl, out EnemyAI target, out string why)
         {
             target = null; why = "Nothing close enough to catch.";
             var cam = p.gameplayCamera.transform;
@@ -64,6 +64,7 @@ namespace CompanyRnD
             if (target == null) return false;
             var k = KindOf(target);
             if (k == null) { why = "The jar doesn't know what that is."; target = null; return false; }
+            if (!Rules.ItemOn(k.Item)) { why = "The host has turned this specimen off."; target = null; return false; }
             if (k.Big)
             {
                 if (target.isEnemyDead) { why = "Samples have to come from a living one."; target = null; return false; }
@@ -80,7 +81,7 @@ namespace CompanyRnD
         {
             if (!ulong.TryParse(r.Name, out var id) || !NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(id, out var no)) return;
             var e = no.GetComponent<EnemyAI>(); var k = KindOf(e);
-            if (e == null || k == null) return;
+            if (e == null || k == null || !Rules.ItemOn(k.Item)) return;
             var at = new Vector3(r.Pos[0], r.Pos[1], r.Pos[2]);
             TestLog.Log("JAR", $"host_catch enemy={TestLog.E(e)} kind={k.Key} big={k.Big} dead={e.isEnemyDead} stunned={e.stunNormalizedTimer > 0f} shrunk={Weapons.IsShrunk(e)}");
             if (k.Big)
@@ -114,26 +115,27 @@ namespace CompanyRnD
             return false;
         }
 
-        public static float CloudRadius(int l) => 4f + l;
-        public static float CloudSeconds(int l) => 10f + 5f * l;
-        public static float SlimeSeconds(int l) => 20f + 10f * l;
-        public static float HookReach(int l) => 10f + 4f * l;
-        public static float CloakSeconds(int l) => 5f + 2.5f * l;
-        public static float StasisSeconds(int l) => 8f + 4f * l;
-        public static float DecoySeconds(int l) => 15f + 5f * l;
+        public static float CloudRadius(float l) => 4f + l;
+        public static float CloudSeconds(float l) => 10f + 5f * l;
+        public static float SlimeSeconds(float l) => 20f + 10f * l;
+        public static float HookReach(float l) => 10f + 4f * l;
+        public static float CloakSeconds(float l) => 5f + 2.5f * l;
+        public static float StasisSeconds(float l) => 8f + 4f * l;
+        public static float DecoySeconds(float l) => 15f + 5f * l;
 
         /// <summary>Host: a specimen gear item was used.</summary>
         public static void OnHost(Request r)
         {
             var at = new Vector3(r.Pos[0], r.Pos[1], r.Pos[2]);
-            int lvl = Mathf.Max(1, r.Value);
+            int raw = Mathf.Max(1, r.Value); // the researched level is sent; each game works out what it gives
+            float lvl = Rules.Effect(r.GearId, raw);
             switch (r.GearId)
             {
                 case "jar": HostJar(r); return;
                 case "cloak": Net.NoticeAllRaw(new Reply { Type = "cloak", NetId = (ulong)r.Slot, Pos = new[] { CloakSeconds(lvl), 0f, 0f, 0f } }); return;
             }
             float secs = r.GearId == "sporebomb" ? CloudSeconds(lvl) : r.GearId == "slimetrap" ? SlimeSeconds(lvl) : r.GearId == "decoy" ? DecoySeconds(lvl) : 600f;
-            Net.NoticeAllRaw(new Reply { Type = "placed", Item = r.GearId, Slot = lvl, NetId = ++placedCount, Pos = new[] { at.x, at.y, at.z, secs } });
+            Net.NoticeAllRaw(new Reply { Type = "placed", Item = r.GearId, Slot = raw, NetId = ++placedCount, Pos = new[] { at.x, at.y, at.z, secs } });
         }
         static ulong placedCount;
 
@@ -147,8 +149,9 @@ namespace CompanyRnD
         }
 
         /// <summary>Every player's game: show a placed thing; the host also runs what it does.</summary>
-        public static void Placed(string gearId, int lvl, float[] pos, ulong id)
+        public static void Placed(string gearId, int rawLevel, float[] pos, ulong id)
         {
+            float lvl = Rules.Effect(gearId, rawLevel);
             var at = new Vector3(pos[0], pos[1], pos[2]);
             if (Physics.Raycast(at + Vector3.up * 0.5f, Vector3.down, out var hit, 3f, StartOfRound.Instance.collidersAndRoomMaskAndDefault)) at = hit.point;
             float secs = pos[3];
@@ -183,7 +186,7 @@ namespace CompanyRnD
 
         internal class PlacedThing : MonoBehaviour
         {
-            public string GearId; public int Level; public float Until; public ulong Id; float next; bool fired;
+            public string GearId; public float Level, Until; public ulong Id; float next; bool fired;
             void LateUpdate()
             {
                 // gone when its time is up, or when the ship leaves the moon
@@ -227,7 +230,7 @@ namespace CompanyRnD
         }
 
         // ---------------- Ceiling Hook: pulls you to where you're looking ----------------
-        public static void Hook(PlayerControllerB p, int lvl)
+        public static void Hook(PlayerControllerB p, float lvl)
         {
             var cam = p.gameplayCamera.transform;
             if (!Physics.Raycast(cam.position, cam.forward, out var hit, HookReach(lvl), StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore))
