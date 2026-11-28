@@ -139,22 +139,22 @@ namespace CompanyRnD
             new GearDef {
                 Id = "smg", Name = "Turret SMG", Effect = "A reprogrammed turret. Low damage, but enemies flinch back. Runs on a battery.",
                 Items = new[] { "Shotgun" }, Tags = new[] { "electronic" }, BasePrice = 150, MaxEffect = 1, Battery = 0.04f, Cooldown = 0.15f,
-                Look = "Zap gun", Tint = new UnityEngine.Color(0.55f, 0.55f, 0.6f),
+                Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.55f, 0.55f, 0.6f),
                 DescribeLevel = l => "1 damage a shot, enemies flinch" },
             new GearDef {
                 Id = "arc", Name = "Arc Rifle", Effect = "An electric shot that damages and stuns. Kills small enemies.",
                 Items = new[] { "Apparatus" }, BasePrice = 200, MaxEffect = 4, Battery = 0.12f, Cooldown = 0.8f,
-                Look = "Zap gun", Tint = new UnityEngine.Color(0.35f, 0.55f, 1f),
+                Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.35f, 0.55f, 1f),
                 DescribeLevel = l => $"{1 + l} damage, stuns {1.5f + 0.5f * l:0.#} s" },
             new GearDef {
                 Id = "shrink", Name = "Shrink Ray", Effect = "Shrinks an enemy to half size: slower, and easy to catch in a Specimen Jar.",
                 Items = new[] { "Apparatus", "Magnifying glass" }, Tags = new[] { "optics" }, Requires = "arc", BasePrice = 220, MaxEffect = 4, Battery = 0.2f, Cooldown = 1f,
-                Look = "Zap gun", Tint = new UnityEngine.Color(0.4f, 1f, 0.4f),
+                Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.4f, 1f, 0.4f),
                 DescribeLevel = l => $"half size for {15 + 10 * l} s" },
             new GearDef {
                 Id = "freeze", Name = "Freeze Ray", Effect = "Freezes an enemy solid; more hits keep it frozen longer.",
                 Items = new[] { "Apparatus", "Chemical jug" }, Tags = new[] { "chemical" }, Requires = "arc", BasePrice = 220, MaxEffect = 4, Battery = 0.15f, Cooldown = 0.8f,
-                Look = "Zap gun", Tint = new UnityEngine.Color(0.55f, 0.95f, 1f),
+                Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.55f, 0.95f, 1f),
                 DescribeLevel = l => $"+{2 + l} s frozen per hit, up to 20 s" },
             // ---- specimens ----
             new GearDef {

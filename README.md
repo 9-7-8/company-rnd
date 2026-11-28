@@ -53,10 +53,10 @@ Carried like any item; **LMB** uses it. Bought or taken, it appears at your feet
 | Frag Grenade | a green stun grenade | Explodes instead of flashing. Needs Portable Mine | Easter egg, `explosive` |
 | Stun Grenade+ | a blue stun grenade | Stuns every enemy around it for longer. Needs Portable Mine | Stun grenade |
 | Company Shotgun | the vanilla shotgun | A shotgun and two shells | Shotgun, Ammo |
-| Turret SMG | a grey zap gun | Quick shots: 1 damage each, enemies flinch back | Shotgun, `electronic` |
-| Arc Rifle | a blue zap gun | Damages and stuns; kills small enemies | Apparatus |
-| Shrink Ray | a green zap gun | Shrinks an enemy to half size for a while. Needs Arc Rifle | Apparatus, Magnifying glass, `optics` |
-| Freeze Ray | a pale blue zap gun | Freezes an enemy; more hits keep it frozen longer (up to 20 s). Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
+| Turret SMG | a grey flashlight | Quick shots: 1 damage each, enemies flinch back | Shotgun, `electronic` |
+| Arc Rifle | a blue flashlight | Damages and stuns; kills small enemies | Apparatus |
+| Shrink Ray | a green flashlight | Shrinks an enemy to half size for a while. Needs Arc Rifle | Apparatus, Magnifying glass, `optics` |
+| Freeze Ray | a pale blue flashlight | Freezes an enemy; more hits keep it frozen longer (up to 20 s). Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
 
 The four guns run on a **battery** (the battery is the magazine) and recharge on the ship's charger. Their **effect** track raises damage, and their **battery** track gives more shots per charge.
 
