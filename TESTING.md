@@ -37,7 +37,7 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 |---|---|
 | Hold the **Turret SMG** | `MODEL mirrored_part …` if the mirrored-parts guess was right **(look):** solid, not see-through; flat with the barrel forward. If the angle is off: `crd turn 0 90 0` (or similar) |
 | Hold the **Stim Shot** | **(look):** it's visible in your hand (its sound and sparks are confirmed) |
-| Use any gear item | **(look):** uses left at the top right; the battery bar empties and refills with the cooldown |
+| Use a gear item with `crd limited` on | **(look):** uses left counts down at the top right (the cooldown bar is confirmed) |
 | Hold the ray guns | **(look):** Arc green, Shrink magenta, Freeze blue, all glowing |
 | Freeze Ray on a spawned monster | **(look):** it turns bluer with each hit, icy blue when frozen |
 | Carry the large axle and V-type engine (`crd test` turns the **Hoarding Exoskeleton** on for you) | `EXO … real_weight=… feels=…` (feels lower) |
