@@ -113,6 +113,8 @@ namespace CompanyRnD
                 if (__state && Is(__instance, FragName)) fragExploding = true;
             }
 
+            static System.Exception Finalizer(System.Exception __exception) { fragExploding = false; return __exception; }
+
             static void Postfix(StunGrenadeItem __instance, bool __state)
             {
                 fragExploding = false;
@@ -124,11 +126,12 @@ namespace CompanyRnD
                     // every player's game runs this, the way landmines do: each handles its own player and the enemies
                     Landmine.SpawnExplosion(at, true, 2f + 0.5f * lvl, 5f + lvl, 40 + 10 * lvl, 0f, null, false);
                 }
-                else if (Is(__instance, StunPlusName) && Net.IsHost)
+                else if (Is(__instance, StunPlusName))
                 {
+                    // every player's game runs this (like the vanilla flash), so enemies whichever player runs them get stunned
                     int lvl = Level("stunplus");
                     foreach (var e in Object.FindObjectsOfType<EnemyAI>())
-                        if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < 12f + 2f * lvl) e.SetEnemyStunned(true, 4f + lvl, __instance.playerThrownBy);
+                        if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < 12f + 2f * lvl) StunHere(e, 4f + lvl);
                 }
             }
         }
@@ -230,12 +233,11 @@ namespace CompanyRnD
             int lvl = Mathf.Max(1, r.Value);
             switch (r.GearId)
             {
-                case "smg": e.SetEnemyStunned(true, 0.5f, null); break;                 // flinch: most enemies back off
-                case "arc": e.SetEnemyStunned(true, 1.5f + 0.5f * lvl, null); break;
+                case "smg": StunAll(e, 0.5f); break;                 // flinch: most enemies back off
+                case "arc": StunAll(e, 1.5f + 0.5f * lvl); break;
                 case "freeze":
                     // stacks: each hit adds to the time it's already frozen
-                    float left = e.stunNormalizedTimer > 0 && e.enemyType != null ? e.stunNormalizedTimer * e.enemyType.stunTimeMultiplier : 0f;
-                    e.SetEnemyStunned(true, Mathf.Min(20f, left + 2f + lvl), null);
+                    StunAll(e, Mathf.Min(20f, Mathf.Max(0f, e.stunNormalizedTimer) + 2f + lvl));
                     break;
                 case "shrink":
                     Net.NoticeAllRaw(new Reply { Type = "shrink", NetId = id, Slot = 15 + 10 * lvl });
@@ -243,27 +245,46 @@ namespace CompanyRnD
             }
         }
 
-        /// <summary>Every player's game: shrink an enemy to half size for a while.</summary>
+        /// <summary>Host: stun an enemy in every player's game (its AI may run on any of them).</summary>
+        public static void StunAll(EnemyAI e, float seconds)
+        {
+            if (e == null) return;
+            Net.NoticeAllRaw(new Reply { Type = "stun", NetId = e.NetworkObjectId, Pos = new[] { seconds, 0f, 0f, 0f } });
+        }
+
+        /// <summary>This player's game: stun it, even right after another stun (the game ignores stuns for a moment otherwise).</summary>
+        public static void StunHere(EnemyAI e, float seconds)
+        {
+            if (e == null || e.isEnemyDead) return;
+            e.postStunInvincibilityTimer = 0f;
+            e.SetEnemyStunned(true, seconds, null);
+        }
+        public static void StunHere(ulong id, float seconds)
+        {
+            if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(id, out var no)) StunHere(no.GetComponent<EnemyAI>(), seconds);
+        }
+
+        /// <summary>Every player's game: shrink an enemy to half size for a while. Shrinking it again only adds time.</summary>
         public static void Shrink(ulong id, int seconds)
         {
             if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(id, out var no)) return;
             var e = no.GetComponent<EnemyAI>();
             if (e == null) return;
+            bool running = Shrunk.ContainsKey(id);
             Shrunk[id] = Time.time + seconds;
-            StartOfRound.Instance.StartCoroutine(ShrinkFor(e, id, seconds));
+            if (!running) StartOfRound.Instance.StartCoroutine(ShrinkFor(e, id));
         }
         public static readonly Dictionary<ulong, float> Shrunk = new Dictionary<ulong, float>();
         public static bool IsShrunk(EnemyAI e) => e != null && Shrunk.TryGetValue(e.NetworkObjectId, out var until) && Time.time < until;
 
-        static IEnumerator ShrinkFor(EnemyAI e, ulong id, int seconds)
+        static IEnumerator ShrinkFor(EnemyAI e, ulong id)
         {
             var t = e.transform; var full = t.localScale;
-            float speed0 = e.agent != null ? e.agent.speed : 0f;
-            for (float k = 0; k < 1f; k += Time.deltaTime * 3f) { if (t == null) yield break; t.localScale = full * Mathf.Lerp(1f, 0.5f, k); yield return null; }
-            float end = Time.time + seconds;
-            while (Time.time < end && e != null && !e.isEnemyDead)
+            for (float k = 0; k < 1f; k += Time.deltaTime * 3f) { if (t == null) { Shrunk.Remove(id); yield break; } t.localScale = full * Mathf.Lerp(1f, 0.5f, k); yield return null; }
+            while (e != null && !e.isEnemyDead && Shrunk.TryGetValue(id, out var until) && Time.time < until)
             {
-                if (e.agent != null && Net.IsHost) e.agent.speed = Mathf.Min(e.agent.speed, Mathf.Max(1f, speed0 * 0.6f));
+                // the enemy sets its own speed every frame; whichever game runs its AI slows it again right after
+                if (e.agent != null && e.IsOwner) e.agent.speed = Mathf.Min(e.agent.speed, 2.5f);
                 yield return null;
             }
             if (t != null) t.localScale = full;

@@ -321,7 +321,10 @@ namespace CompanyRnD
         {
             if (r == null) return;
             if (r.Type == "shrink") { Weapons.Shrink(r.NetId, r.Slot); return; }
-            if (r.Type == "placed" && r.Pos != null && r.Pos.Length >= 4) { Specimens.Placed(r.Item, r.Slot, r.Pos); return; }
+            if (r.Type == "stun" && r.Pos != null && r.Pos.Length > 0) { Weapons.StunHere(r.NetId, r.Pos[0]); return; }
+            if (r.Type == "cloak" && r.Pos != null && r.Pos.Length > 0) { Specimens.Cloak(r.NetId, r.Pos[0]); return; }
+            if (r.Type == "placedgone") { Specimens.Gone(r.NetId); return; }
+            if (r.Type == "placed" && r.Pos != null && r.Pos.Length >= 4) { Specimens.Placed(r.Item, r.Slot, r.Pos, r.NetId); return; }
             if (r.Type == "sampled") { Specimens.MarkSampled(r.NetId); return; }
             if (r.Type == "uses")
             {
@@ -329,7 +332,12 @@ namespace CompanyRnD
                 if (Unity.Netcode.NetworkManager.Singleton != null && Unity.Netcode.NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(r.NetId, out var no))
                 {
                     var gi = no.GetComponent<GearItem>();
-                    if (gi != null) gi.UsesLeft = r.Slot;
+                    if (gi != null)
+                    {
+                        gi.UsesLeft = r.Slot;
+                        // someone who thought it had uses left (joined late, or was handed it) finds out it's empty
+                        if (r.Slot <= 0 && gi.playerHeldBy != null && gi.playerHeldBy == Local && Local.currentlyHeldObjectServer == gi) Local.DespawnHeldObject();
+                    }
                 }
                 return;
             }
