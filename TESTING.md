@@ -77,7 +77,6 @@ Do these on Gordion with `crd enemy hoarding` (or another), or on a moon:
 | Moon, inside | **Breaching Hammer** on a locked door | `HAMMER broke_lock`, `DOOR unlocked` |
 | Moon, inside | **Lockpicker** with its upgrade | `UPGRADE lockpick speed=…x` |
 | Moon, inside | **Zap gun** with its upgrade on an enemy | `UPGRADE wait id=v_zap …` |
-| Moon, inside | **Portable Mine** where an enemy walks | `MINE detonated … ours=True` with no player nearby |
 | Moon, inside | **Stasis Mine**, **Slime Trap**, **Music Box Decoy** where enemies walk | `STASIS triggered`, `SLIME slowing`, and enemies come to the decoy **(look)** |
 | Moon, inside | **Shade Cloak**, or stand in a **Spore Bomb** cloud near an enemy | `UNSEEN enemy=… ignored_player=…` |
 | Moon, outside | **Specimen Jar** on a living Forest Keeper, Eyeless dog, Old Bird or Earth Leviathan | `JAR … big=True`, `JAR sample_spawned` |
