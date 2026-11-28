@@ -14,7 +14,7 @@ date: 2026-11-27
 ## The big build-out (2026-11-27, untested)
 The quickest start is **`crd test`** in orbit. It puts one of every research scrap and one of every gear item and weapon in the ship (usable gear with unlimited uses), then flies to the Company. `crd unlock` unlocks every recipe; `crd gear <id>` drops one item at your feet. The ids are: recall, relay, lidar, jammer, scare, stim, flare, mine, jar, sporebomb, slimetrap, hook, cloak, stasis, decoy, hammer, frag, stunplus, shotgun, smg, arc, shrink, freeze.
 
-**Confirmed (2026-11-27):** the Frag Grenade (pull the pin, throw, it explodes; damage not tested yet), Portable Mine (worked as a placed mine; now thrown), Spore Bomb (at Gordion), Ceiling Hook (works; model to replace).
+**Confirmed (2026-11-27):** no more pink textures; a broken robot keeps its colours on the bench while it's repaired; the Frag Grenade (pull the pin, throw, it explodes; damage not tested yet), Portable Mine (worked as a placed mine; now thrown), Spore Bomb (at Gordion), Ceiling Hook (works; model to replace).
 
 **Likeliest to break** (new kinds of code):
 1. **The game starts with the mod** and the log shows "Made Breaching Hammer from the vanilla Shovel" (and the same for the two grenades). If those lines are missing, the hammer and grenades won't exist.

@@ -71,8 +71,19 @@ namespace CompanyRnD
 
         static readonly Dictionary<Color, Material> glows = new Dictionary<Color, Material>();
         /// <summary>A glowing copy of one of our bundle materials in one colour (they already use the game's own Lit shader).</summary>
-        internal static Material Glow(Color c)
+        internal static Material Glow(Color c) => Glow(c, 6f);
+        static readonly Dictionary<(Color, float), Material> glowsBy = new Dictionary<(Color, float), Material>();
+        internal static Material Glow(Color c, float emission)
         {
+            if (emission != 6f)
+            {
+                if (glowsBy.TryGetValue((c, emission), out var d) && d != null) return d;
+                var b = Glow(c, 6f); if (b == null) return null;
+                d = new Material(b) { name = "CompanyRnD_Dim" };
+                d.SetColor("_EmissiveColor", c * emission);
+                glowsBy[(c, emission)] = d;
+                return d;
+            }
             if (glows.TryGetValue(c, out var m) && m != null) return m;
             Stations.FixShaders();
             var src = Stations.Bundle?.LoadAsset<Material>("Prop_TeleporterCore");

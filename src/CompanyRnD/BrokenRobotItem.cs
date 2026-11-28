@@ -139,3 +139,20 @@ namespace CompanyRnD
         static void Postfix() { Stations.FixShaders(); BrokenRobotItem.BorrowFromVanilla(); }
     }
 }
+
+namespace CompanyRnD
+{
+    /// <summary>the user, 2026-11-27: the broken robot sat too low in your hands. After the game places a held item each
+    /// frame, lift a held broken robot a little (in world space, so it's "up" however the hands are turned).</summary>
+    [HarmonyLib.HarmonyPatch(typeof(GrabbableObject), "LateUpdate")]
+    internal static class BrokenRobotHoldHigher
+    {
+        public const float Lift = 0.18f;
+        static void Postfix(GrabbableObject __instance)
+        {
+            if (__instance.isHeld && !__instance.isPocketed && __instance.itemProperties != null
+                && __instance.itemProperties.itemName == BrokenRobotItem.ItemName)
+                __instance.transform.position += UnityEngine.Vector3.up * Lift;
+        }
+    }
+}
