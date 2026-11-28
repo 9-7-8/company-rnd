@@ -107,6 +107,12 @@ namespace CompanyRnD
             }
 
             FindLookTarget(p);
+            if (Pressed(Key.R))
+            {
+                var h = p.currentlyHeldObjectServer;
+                TestLog.Log("KEY", $"R lookRobot={lookRobot} lookScrap={lookScrap} lookReady={lookReady} held=\"{h?.itemProperties?.itemName}\" " +
+                    $"researchable={(h != null && Researchable(h))} options={(h != null ? Options(h.itemProperties.itemName).Count : 0)} busy={(lookRobot >= 0 && Store.S.Robots[lookRobot].Busy)}");
+            }
             if (lookRobot < 0 || p.inTerminalMenu || p.isTypingChat) return;
             var robot = Store.S.Robots[lookRobot];
 
