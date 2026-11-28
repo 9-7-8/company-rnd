@@ -190,7 +190,7 @@ namespace CompanyRnD
         /// upgraded vanilla gear in use, the shotgun and stun grenade upgrades, and heavy scrap for the exoskeleton.</summary>
         static readonly (string, int)[] TestVanilla =
         {
-            ("Boombox", 1), ("Shovel", 2), ("Shotgun", 2), ("Ammo", 4), ("Stun grenade", 2), ("Lockpicker", 1), ("Zap gun", 1),
+            ("Shovel", 3), ("Shotgun", 2), ("Ammo", 4), ("Stun grenade", 2), ("Lockpicker", 1), ("Zap gun", 1),
             ("Flashlight", 1), ("Pro-flashlight", 1), ("Jetpack", 1), ("Walkie-talkie", 1), ("Radar-booster", 1), ("Kitchen knife", 1),
             ("V-type engine", 1), ("Large axle", 1),
         };

@@ -16,7 +16,7 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 **Setup:** in orbit, `crd test` sets up the whole kit, then flies you to Gordion:
 - all gear unlocked and 5000 credits;
 - every gear item and weapon, with unlimited uses;
-- the vanilla gear the tests use;
+- the vanilla gear the tests use: three shovels (to research, to hit with, for shatter), shotguns and shells, stun grenades, lockpicker, zap gun, flashlights, jetpack, walkie, radar booster and knife;
 - heavy scrap.
 
 `crd enemy <name>` spawns a monster in front of you; `crd gear <id>` gives one item.
@@ -26,7 +26,7 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 ## 1. On Gordion: the bench and menus
 | You do | Log shows |
 |---|---|
-| Put a **Shovel** on an idle bench (E), then look at it and press **R** a few times | `RESEARCH cycle …` and `RESEARCH retarget …` for each press **(look):** the centre of the screen names the project, says in plain words what it changes (now -> after), and shows "Next project : [R]" |
+| Put a **Shovel** on an idle bench (E), then look at it **on the bench** and press **R** a few times (R before placing is gone) | `RESEARCH cycle …` and `RESEARCH retarget …` for each press **(look):** the centre of the screen names the project, says in plain words what it changes (now -> after), and shows "Next project : [R]" |
 | Finish a vanilla upgrade (shovel "stronger" or "faster", then `crd finish`), then hit something with a shovel | `RESEARCH complete gear=v_shovel …`, then `UPGRADE shovel force=2` or `UPGRADE wait id=v_shovel … now=…` |
 | Rename a robot and press Space while typing | **(look):** no jump |
 | A long bench menu | **(look):** it scrolls, the selection stays in view, and the footer shows "^/v n MORE" |
@@ -37,7 +37,7 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 ## 2. On Gordion: looks
 | You do | Log shows |
 |---|---|
-| Hold the **Turret SMG** | `MODEL turret_part … kept=…` lines **(look):** flat, barrel forward, not see-through. If the angle is off: `crd turn 0 90 0` (or similar) until it's right |
+| Hold the **Turret SMG** | `MODEL mirrored_part …` if the mirrored-parts guess was right **(look):** solid, not see-through; flat with the barrel forward. If the angle is off: `crd turn 0 90 0` (or similar) |
 | Use the **Stim Shot** | **(look):** visible in your hand; hiss, jolt, green sparks |
 | Use any gear item | **(look):** uses left at the top right; the battery bar empties and refills with the cooldown |
 | Hold the ray guns | **(look):** Arc green, Shrink magenta, Freeze blue, all glowing |
@@ -51,11 +51,10 @@ Use `crd enemy hoarding`.
 |---|---|
 | **Arc Rifle** and **Turret SMG** at it (the Scare Horn's stun is confirmed) | `STUN enemy=… timer=` **above 0** |
 | **Freeze Ray** 4 times, then hit it with a shovel | `FREEZE frozen`, a `STUN … timer=` above 0, then `FREEZE shatter force=1->2` |
-| **Frag Grenade** next to it | `FRAG exploded … enemies_within_hurt=1`, `DAMAGE …` |
-| Stun it (or shrink it, or kill it), then use the **Specimen Jar** on it | `JAR host_catch …`, `JAR specimen_spawned` |
+| Kill or stun it, then use the **Specimen Jar** on it (the catch works; check the specimen now lands at your feet) | `JAR specimen_spawned` **(look):** a coloured jar appears in front of you |
 | Research the shotgun's "more shells" and "more damage", then reload and fire at it | `SHOTGUN reloaded shells=3 max=3`, `SHOTGUN hit force=a->b` |
 | Research the stun grenade's upgrade, then throw one at it | `STUNGRENADE upgraded …`, `STUN …` |
-| **Relay Beacon**: use it, walk away, use it again | `RELAY teleported … to=` the marked spot |
+| **Relay Beacon**: use it once (marks the spot), walk away, then **use it a second time** | `RELAY teleported … to=` the marked spot (marking alone is already confirmed) |
 | **Flare Pack** | `USE gear=flare` **(look):** a red light that burns |
 
 ## 4. On a moon
