@@ -134,7 +134,7 @@ namespace CompanyRnD
 
                 case "beam":
                     // a ray gun's shot: everyone sees the beam
-                    if (r.Pos != null && r.Pos.Length >= 6) Net.NoticeAllRaw(new Reply { Type = "beam", Item = r.GearId, Pos = r.Pos });
+                    if (r.Pos != null && r.Pos.Length >= 6) Net.NoticeAllRaw(new Reply { Type = "beam", Item = r.GearId, Pos = r.Pos, Slot = r.Slot });
                     return;
 
                 case "spend":

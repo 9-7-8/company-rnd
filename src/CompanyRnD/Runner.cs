@@ -339,7 +339,20 @@ namespace CompanyRnD
         {
             if (r == null) return;
             if (r.Type == "shrink") { Weapons.Shrink(r.NetId, r.Slot); return; }
-            if (r.Type == "beam" && r.Pos != null && r.Pos.Length >= 6) { Weapons.Beam(r.Item, r.Pos); return; }
+            if (r.Type == "beam" && r.Pos != null && r.Pos.Length >= 6)
+            {
+                if (r.Item == "hook")
+                {
+                    if (Local != null && (int)Local.playerClientId != r.Slot)
+                    {
+                        var holder = new GameObject("CompanyRnD.RopeStart"); holder.transform.position = new Vector3(r.Pos[0], r.Pos[1], r.Pos[2]);
+                        Object.Destroy(holder, 2f);
+                        StartOfRound.Instance.StartCoroutine(Specimens.Rope(holder.transform, new Vector3(r.Pos[3], r.Pos[4], r.Pos[5]), 1f));
+                    }
+                    return;
+                }
+                Weapons.Beam(r.Item, r.Pos); return;
+            }
             if (r.Type == "jam" && r.Pos != null && r.Pos.Length >= 5) { GearUse.Jam(r.Pos); return; }
             if (r.Type == "stun" && r.Pos != null && r.Pos.Length > 0) { Weapons.StunHere(r.NetId, r.Pos[0]); return; }
             if (r.Type == "chill" && r.Pos != null && r.Pos.Length > 0) { FreezeRay.Chill(r.NetId, r.Slot, r.Pos[0]); return; }

@@ -127,7 +127,7 @@ namespace CompanyRnD
                 DescribeLevel = l => $"{10 + 3 * l} m, {1.5f + 0.75f * l:0.#} s stun" },
             new GearDef {
                 Id = "stim", Name = "Stim Shot", Effect = "Full stamina and a burst of speed.",
-                Items = new[] { "Flask", "Chemical jug" }, Tags = new[] { "chemical" }, BasePrice = 30, Look = "Flask", Model = "StimShot", Tint = new UnityEngine.Color(0.5f, 1f, 0.45f),
+                Items = new[] { "Flask", "Chemical jug" }, Tags = new[] { "chemical" }, BasePrice = 30, Look = "TZP-Inhalant", Model = "StimShot", Tint = new UnityEngine.Color(0.5f, 1f, 0.45f),
                 DescribeLevel = l => $"+{15 * l}% speed for {6 + 2 * l} s" },
             new GearDef {
                 Id = "flare", Name = "Flare Pack", Effect = "Drops a bright flare that burns for a while.",
