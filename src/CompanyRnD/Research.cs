@@ -296,7 +296,7 @@ namespace CompanyRnD
         {
             if (!Net.IsHost || TimeOfDay.Instance == null) return;
             bool changed = false;
-            foreach (var robot in Store.S.Robots)
+            foreach (var robot in Store.S.Robots.ToList())   // a finished repair adds a robot to the list
             {
                 var pr = robot.Current;
                 if (pr == null || !QuotaReached(pr.FinishQuota)) continue;

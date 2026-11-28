@@ -8,6 +8,14 @@ date: 2026-11-27
 # Still to test (Claude's draft)
 Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results.md](docs/test-results.md).
 
+## Automated self-test
+`sh tools/selftest.sh` starts the game itself (HomeBase-dev profile, LAN, a throwaway save that is deleted afterwards),
+runs scripted checks and quits; results go to `BepInEx/CompanyRnD-selftest.txt` in the profile. It refuses to start
+while the game is open. Checks (2026-11-27, 20, all passing): catalog, robot names, save round trips, every gear item
+spawns visibly, landing at the Company, stations, research start / unlock / effect / cancel, buying, making and taking
+gear, repairing a broken robot (and its new station), and no Company R&D errors in the log.
+It can't judge looks, sounds, feel or multiplayer; those stay on the list below.
+
 ## How a test run works
 1. **You** do the steps below.
 2. **Then just tell me you're done.** I read the `[RNDTEST]` lines from `BepInEx\CompanyRnD-tests.log` in the HomeBase-dev profile, which keeps every session.
