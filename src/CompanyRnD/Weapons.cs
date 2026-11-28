@@ -202,7 +202,17 @@ namespace CompanyRnD
             if (clip != null) p.itemAudio?.PlayOneShot(clip, it.GearId == "smg" ? 0.45f : 0.8f);
 
             int lvl = Mathf.Max(1, prog.EffectLevel);
-            var e = Aim(p, it.GearId == "smg" ? 30f : 25f);
+            float range = it.GearId == "smg" ? 30f : 25f;
+            var e = Aim(p, range);
+            if (it.GearId != "smg")
+            {
+                // the beam: to the enemy hit, or to whatever wall is in the way
+                var cam = p.gameplayCamera.transform;
+                var from = it.transform.position + cam.forward * 0.25f;
+                var to = e != null ? e.transform.position + Vector3.up * 0.8f
+                    : Physics.Raycast(cam.position, cam.forward, out var wh, range, StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore) ? wh.point : cam.position + cam.forward * range;
+                Net.Send(new Request { Type = "beam", GearId = it.GearId, Pos = new[] { from.x, from.y, from.z, to.x, to.y, to.z } });
+            }
             if (e == null) return;
             switch (it.GearId)
             {
@@ -293,9 +303,44 @@ namespace CompanyRnD
             Shrunk.Remove(id);
         }
 
+        /// <summary>Every player's game: a jagged beam of light for a ray gun's shot (like the zap gun's, in the gun's colour).</summary>
+        public static void Beam(string gearId, float[] p)
+        {
+            var col = gearId == "freeze" ? new Color(0.35f, 0.75f, 1f) : gearId == "shrink" ? new Color(1f, 0.3f, 0.9f) : new Color(1f, 0.9f, 0.4f);
+            var mat = Lidar.Glow(col);
+            if (mat == null) return;
+            var from = new Vector3(p[0], p[1], p[2]); var to = new Vector3(p[3], p[4], p[5]);
+            var go = new GameObject("CompanyRnD.Beam");
+            var lr = go.AddComponent<LineRenderer>();
+            lr.sharedMaterial = mat; lr.widthMultiplier = 0.05f; lr.useWorldSpace = true;
+            lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            StartOfRound.Instance.StartCoroutine(Crackle(lr, from, to, 0.25f));
+        }
+
+        static IEnumerator Crackle(LineRenderer lr, Vector3 from, Vector3 to, float seconds)
+        {
+            int n = Mathf.Clamp(Mathf.CeilToInt(Vector3.Distance(from, to) / 0.6f), 4, 40);
+            lr.positionCount = n;
+            float end = Time.time + seconds;
+            while (lr != null && Time.time < end)
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    float t = i / (n - 1f);
+                    var jitter = i == 0 || i == n - 1 ? Vector3.zero : Random.insideUnitSphere * 0.12f;
+                    lr.SetPosition(i, Vector3.Lerp(from, to, t) + jitter);
+                }
+                yield return new WaitForSeconds(0.04f);
+            }
+            if (lr != null) Object.Destroy(lr.gameObject);
+        }
+
         /// <summary>Sounds borrowed from the vanilla shotgun and zap gun once the game's items exist.</summary>
         public static void BorrowSounds()
         {
+            var mine = StartOfRound.Instance?.levels?.SelectMany(l => l?.spawnableMapObjects ?? new SpawnableMapObject[0])
+                .Select(m => m?.prefabToSpawn?.GetComponentInChildren<Landmine>(true)).FirstOrDefault(m => m != null);
+            if (mine != null) GearUse.JamClip = mine.mineDeactivate;
             var all = StartOfRound.Instance?.allItemsList?.itemsList;
             if (all == null) return;
             var sg = all.FirstOrDefault(i => i?.spawnPrefab?.GetComponent<ShotgunItem>() != null)?.spawnPrefab.GetComponent<ShotgunItem>();

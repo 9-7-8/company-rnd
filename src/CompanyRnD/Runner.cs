@@ -337,6 +337,8 @@ namespace CompanyRnD
         {
             if (r == null) return;
             if (r.Type == "shrink") { Weapons.Shrink(r.NetId, r.Slot); return; }
+            if (r.Type == "beam" && r.Pos != null && r.Pos.Length >= 6) { Weapons.Beam(r.Item, r.Pos); return; }
+            if (r.Type == "jam" && r.Pos != null && r.Pos.Length >= 5) { GearUse.Jam(r.Pos); return; }
             if (r.Type == "stun" && r.Pos != null && r.Pos.Length > 0) { Weapons.StunHere(r.NetId, r.Pos[0]); return; }
             if (r.Type == "cloak" && r.Pos != null && r.Pos.Length > 0) { Specimens.Cloak(r.NetId, r.Pos[0]); return; }
             if (r.Type == "placedgone") { Specimens.Gone(r.NetId); return; }
@@ -351,6 +353,7 @@ namespace CompanyRnD
                     if (gi != null)
                     {
                         gi.UsesLeft = r.Slot;
+                        gi.RefreshTips();
                         // someone who thought it had uses left (joined late, or was handed it) finds out it's empty
                         if (r.Slot <= 0 && gi.playerHeldBy != null && gi.playerHeldBy == Local && Local.currentlyHeldObjectServer == gi) Local.DespawnHeldObject();
                     }

@@ -25,7 +25,8 @@ namespace CompanyRnD
         public string[] VTracks;                 // which tracks that vanilla item has
         public string Requires;                  // another gear that has to be unlocked before this one can be researched
         public float Cooldown = 10f;             // usable gear: seconds between uses at cooldown level 0
-        public string Model;                     // usable gear: our own prop model (Props/<Model>), used instead of the borrowed look when present
+        public string Model;
+        public string ModelFrom;                 // "Turret": copy the map turret's gun (no legs) as the model; Look still sets how it's held                     // usable gear: our own prop model (Props/<Model>), used instead of the borrowed look when present
     }
 
     internal static class Catalog
@@ -172,23 +173,23 @@ namespace CompanyRnD
                 DescribeLevel = l => "a shotgun and two shells" },
             new GearDef {
                 Id = "smg", Name = "Turret SMG", Effect = "A reprogrammed turret. Low damage, but enemies flinch back. Runs on a battery.",
-                Items = new[] { "Shotgun" }, Tags = new[] { "electronic" }, BasePrice = 150, MaxEffect = 1, Battery = 0.04f, Cooldown = 0.15f,
-                Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.55f, 0.55f, 0.6f),
+                Items = new[] { "Shotgun" }, Tags = new[] { "electronic" }, BasePrice = 150, MaxEffect = 1, Battery = 0.04f, Cooldown = 0.15f, ModelFrom = "Turret",
+                Look = "Pro-flashlight", Tint = UnityEngine.Color.white,
                 DescribeLevel = l => "1 damage a shot, enemies flinch" },
             new GearDef {
                 Id = "arc", Name = "Arc Rifle", Effect = "An electric shot that damages and stuns. Kills small enemies.",
                 Items = new[] { "Apparatus" }, BasePrice = 200, MaxEffect = 4, Battery = 0.12f, Cooldown = 0.8f,
-                Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.35f, 0.55f, 1f),
+                Look = "Pro-flashlight", Tint = new UnityEngine.Color(1f, 0.85f, 0.25f),
                 DescribeLevel = l => $"{1 + l} damage, stuns {1.5f + 0.5f * l:0.#} s" },
             new GearDef {
                 Id = "shrink", Name = "Shrink Ray", Effect = "Shrinks an enemy to half size: slower, and easy to catch in a Specimen Jar.",
                 Items = new[] { "Apparatus", "Magnifying glass" }, Tags = new[] { "optics" }, Requires = "arc", BasePrice = 220, MaxEffect = 4, Battery = 0.2f, Cooldown = 1f,
-                Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.4f, 1f, 0.4f),
+                Look = "Pro-flashlight", Tint = new UnityEngine.Color(1f, 0.3f, 0.9f),
                 DescribeLevel = l => $"half size for {15 + 10 * l} s" },
             new GearDef {
                 Id = "freeze", Name = "Freeze Ray", Effect = "Freezes an enemy solid; more hits keep it frozen longer.",
                 Items = new[] { "Apparatus", "Chemical jug" }, Tags = new[] { "chemical" }, Requires = "arc", BasePrice = 220, MaxEffect = 4, Battery = 0.15f, Cooldown = 0.8f,
-                Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.55f, 0.95f, 1f),
+                Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.3f, 0.7f, 1f),
                 DescribeLevel = l => $"+{2 + l} s frozen per hit, up to 20 s" },
             new GearDef {
                 Id = "exo", Name = "Hoarding Exoskeleton", Effect = "What you carry feels lighter.",

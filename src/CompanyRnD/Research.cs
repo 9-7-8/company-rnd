@@ -132,6 +132,11 @@ namespace CompanyRnD
                     GearUse.OnHost(r);
                     return; // nothing saved changes
 
+                case "beam":
+                    // a ray gun's shot: everyone sees the beam
+                    if (r.Pos != null && r.Pos.Length >= 6) Net.NoticeAllRaw(new Reply { Type = "beam", Item = r.GearId, Pos = r.Pos });
+                    return;
+
                 case "spend":
                 {
                     // the host keeps each gear item's real number of uses (it's what gets saved) and tells everyone
@@ -139,7 +144,7 @@ namespace CompanyRnD
                     var gi = nobj.GetComponent<GearItem>();
                     if (gi == null) return;
                     if (gi.UsesLeft < 0) gi.UsesLeft = GearUse.UsesFor(S.Progress(gi.GearId).DurationLevel);
-                    if (gi.UsesLeft != int.MaxValue) gi.UsesLeft = Mathf.Max(0, gi.UsesLeft - 1);
+                    if (gi.UsesLeft != int.MaxValue && !S.DebugUnlimited) gi.UsesLeft = Mathf.Max(0, gi.UsesLeft - 1);
                     Net.NoticeAllRaw(new Reply { Type = "uses", NetId = nid, Slot = gi.UsesLeft });
                     return;
                 }
