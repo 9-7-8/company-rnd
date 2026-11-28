@@ -13,6 +13,8 @@ namespace CompanyRnD
     internal static class TestLog
     {
         static readonly Dictionary<string, float> lastAt = new Dictionary<string, float>();
+        static string session;
+        static string KeptPath => System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-tests.log");
         public static bool On => Plugin.Config2?.TestLog?.Value ?? false;
 
         public static void Log(string area, string what, float every = 0f, string key = null)
@@ -24,7 +26,15 @@ namespace CompanyRnD
                 if (lastAt.TryGetValue(key, out var t) && Time.realtimeSinceStartup - t < every) return;
                 lastAt[key] = Time.realtimeSinceStartup;
             }
-            Plugin.Log.LogInfo($"[RNDTEST] t={Time.realtimeSinceStartup:0.0} {(Net.IsHost ? "host" : "client")} {area} {what}");
+            var line = $"[RNDTEST] t={Time.realtimeSinceStartup:0.0} {(Net.IsHost ? "host" : "client")} {area} {what}";
+            Plugin.Log.LogInfo(line);
+            // also kept across launches (LogOutput.log is wiped every time the game starts)
+            try
+            {
+                if (session == null) { session = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"); System.IO.File.AppendAllText(KeptPath, $"\n===== session {session} =====\n"); }
+                System.IO.File.AppendAllText(KeptPath, $"{System.DateTime.Now:HH:mm:ss} {line}\n");
+            }
+            catch { }
         }
 
         public static string P(Vector3 v) => $"({v.x:0.0},{v.y:0.0},{v.z:0.0})";
