@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json;
+using UnityEngine;
 
 namespace CompanyRnD
 {
@@ -156,6 +157,10 @@ namespace CompanyRnD
                 Items = new[] { "Apparatus", "Chemical jug" }, Tags = new[] { "chemical" }, Requires = "arc", BasePrice = 220, MaxEffect = 4, Battery = 0.15f, Cooldown = 0.8f,
                 Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.55f, 0.95f, 1f),
                 DescribeLevel = l => $"+{2 + l} s frozen per hit, up to 20 s" },
+            new GearDef {
+                Id = "exo", Name = "Hoarding Exoskeleton", Effect = "What you carry feels lighter.",
+                Items = new[] { Specimens.ItemOf("hoarder") }, BasePrice = 70, MaxEffect = 5,
+                DescribeLevel = l => $"carried weight feels {Mathf.RoundToInt(100 * (1 - Exoskeleton.Mult(l)))}% lighter" },
             // ---- specimens ----
             new GearDef {
                 Id = "jar", Name = "Specimen Jar", Effect = "Catch a small creature (dead, stunned or shrunk), or take a tissue sample from a living big one.",
