@@ -11,7 +11,7 @@ using NetworkPrefabs = LethalLib.Modules.NetworkPrefabs;
 namespace CompanyRnD
 {
     /// <summary>Weapons (TECH-TREE "Weapons").
-    /// - Breaching Hammer, Frag Grenade, Stun Grenade+: recoloured copies of the vanilla shovel and stun grenade,
+    /// - Breaching Hammer, Frag Grenade, Portable Mine: recoloured copies of the vanilla shovel and stun grenade,
     ///   made when the game starts its network (copies of game objects can only be made once they exist).
     /// - Company Shotgun: the vanilla shotgun plus shells.
     /// - Portable Mine: places a real vanilla landmine, which enemies can set off too.
