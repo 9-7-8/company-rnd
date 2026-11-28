@@ -30,6 +30,7 @@ Only what hasn't been confirmed yet. What's already confirmed is in [docs/test-r
 ## 1. Research and the bench (Gordion)
 | You do | Log shows |
 |---|---|
+| Hold a **Boombox** (it sits on the utility belt) at an idle bench, press E | `RESEARCH consumed item="Boombox" slot=50`, and it's gone from your hands |
 | Hold a **Shovel** at a bench and press **R** a few times | `RESEARCH cycle … option=2/2 …` **(look):** the centre prompt names the project and changes |
 | Buy something at a bench | `RESEARCH buy gear=… price=…` |
 | Finish a vanilla upgrade: shovel "stronger" or "faster", then `crd finish` | `RESEARCH complete gear=v_shovel …`, then hitting something shows `UPGRADE shovel force=2` or `UPGRADE wait id=v_shovel … now=…` |
