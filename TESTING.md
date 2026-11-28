@@ -63,7 +63,6 @@ Do these on Gordion with `crd enemy hoarding` (or another), or on a moon:
 | You do | Log shows |
 |---|---|
 | **Turret SMG** at an enemy; **Arc Rifle** again for its stun (its damage is confirmed) | `GUN … target=<enemy>`, `DAMAGE enemy=… force=…`, `STUN … timer=` above 0 |
-| **Shrink Ray** at an enemy | `SHRINK start enemy=…`, later `SHRINK end` |
 | **Freeze Ray** 4 times at one enemy, then hit it with a shovel | `FREEZE chill … 1/4`…`FREEZE frozen`, then `FREEZE shatter force=1->2` |
 | **Frag Grenade** next to an enemy | `FRAG exploded … enemies_within_hurt=1+`, `DAMAGE …` |
 | **Specimen Jar** on a stunned, shrunk or dead small creature | `JAR host_catch …`, `JAR specimen_spawned` |
