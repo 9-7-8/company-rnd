@@ -29,6 +29,7 @@ namespace CompanyRnD
         void Update()
         {
             if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); }
+            ResearchHints.Tick(Local);
 
             var sor = StartOfRound.Instance;
             // as soon as the Company moon is loaded (during the landing), not after touchdown
