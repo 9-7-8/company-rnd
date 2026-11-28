@@ -94,7 +94,7 @@ Have the friend use a few items while you host. Both logs show the same `PLACED`
 ## Confirmed so far (2026-11-27)
 - **Research:** start research, take back the same day, and `crd finish`.
 - **The Company as a base:** items left at the Company stay; the drop ship opens by itself; ship furniture placed outside stays through takeoffs and landings and only exists at the Company.
-- **Looks:** no pink textures. A broken robot keeps its colours on the bench.
+- **Looks:** no pink textures. A broken robot keeps its colours on the bench, and the apparatus shows on the bench while it's researched.
 - **Gear and weapons:** the Frag Grenade explodes (damage untested). The Portable Mine works, but its placement has changed since. The Spore Bomb works at Gordion. The Ceiling Hook pulls you up (it has a new model since).
 
 ## If something goes wrong
