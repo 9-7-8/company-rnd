@@ -69,7 +69,7 @@ namespace CompanyRnD
             CostCurveBase = c.Bind("Balance", "CostCurveBase", 2f, "Improvement step n needs CostCurveBase^(n-1) copies of the scrap (2 = 1, 2, 4, 8...). Restart to apply.");
             PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price (when buying gear instead of having a robot make it).");
             Spoilers = c.Bind("Interface", "Spoilers", false, "If true, the bench lists every project and its inputs from the start. If false, you only see projects for items you've held at the bench.");
-            TestLog = c.Bind("Debug", "TestLog", true, "Write a [RNDTEST] line to the log for everything gear, weapons and research do, so a test run can be checked afterwards.");
+            TestLog = c.Bind("Debug", "TestLog", false, "Write a [RNDTEST] line to the log for everything gear, weapons and research do, so a test run can be checked afterwards.");
             DebugCommands = c.Bind("Debug", "Commands", false, "Testing shortcuts typed into chat (open it with /), host only. Type 'crd help' in chat for the list.");
             ExtraTags = c.Bind("Modded scrap", "ExtraTags", "", "Give research tags to any scrap, e.g.  Golden Spoon=metal; Leaf Blower=air,noisy");
         }

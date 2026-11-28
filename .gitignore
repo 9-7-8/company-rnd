@@ -24,3 +24,4 @@ unity-assets/**/_mask-debug.png
 unity-assets/Robot/Textures/Robot_BaseColor_*.png
 !unity-assets/Robot/Textures/Robot_BaseColor_factory.png
 unity-assets/Robot/Textures/Robot_MaskMap_*.png
+release/*.zip
