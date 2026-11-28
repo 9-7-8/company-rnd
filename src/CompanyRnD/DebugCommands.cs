@@ -231,7 +231,7 @@ namespace CompanyRnD
             var spawned = new System.Collections.Generic.List<NetworkObject>();
             var sor = StartOfRound.Instance;
             var item = sor?.allItemsList?.itemsList?.FirstOrDefault(x => x != null && x.itemName == itemName);
-            if (item?.spawnPrefab == null) { Say($"No item called {itemName}."); return spawned; }
+            if (item?.spawnPrefab == null) { Say($"No item called {itemName}."); TestLog.Log("SPAWN", $"missing item=\"{itemName}\""); return spawned; }
             var refs = new System.Collections.Generic.List<NetworkObjectReference>(); var vals = new System.Collections.Generic.List<int>();
             for (int i = 0; i < count; i++)
             {
@@ -247,9 +247,22 @@ namespace CompanyRnD
             }
             RoundManager.Instance.SyncScrapValuesClientRpc(refs.ToArray(), vals.ToArray());
             if (!quiet) Say($"Spawned {count} {itemName} in the ship.");
+            foreach (var no in spawned) StartOfRound.Instance.StartCoroutine(LogWhereItLands(no, itemName));
             return spawned;
         }
         static int spawnSlot;
+
+        /// <summary>Test log: where a spawned item ended up two seconds later, relative to the ship (to find lost items).</summary>
+        static System.Collections.IEnumerator LogWhereItLands(NetworkObject no, string itemName)
+        {
+            yield return new WaitForSeconds(2f);
+            if (no == null) { TestLog.Log("SPAWN", $"gone item=\"{itemName}\""); yield break; }
+            var sor = StartOfRound.Instance;
+            var local = sor.elevatorTransform.InverseTransformPoint(no.transform.position);
+            bool inShip = sor.shipInnerRoomBounds != null && sor.shipInnerRoomBounds.bounds.Contains(no.transform.position);
+            var g = no.GetComponent<GrabbableObject>();
+            TestLog.Log("SPAWN", $"item=\"{itemName}\" ship_local={TestLog.P(local)} in_ship={inShip} renderers_on={g?.GetComponentsInChildren<Renderer>().Count(r => r.enabled) ?? 0}");
+        }
 
         static void GoToCompany()
         {
