@@ -381,8 +381,11 @@ namespace CompanyRnD
             if (r.Type == "consume")
             {
                 var p = Local;
-                var held = p?.ItemSlots != null && r.Slot >= 0 && r.Slot < p.ItemSlots.Length ? p.ItemSlots[r.Slot] : null;
-                if (held != null && held.itemProperties.itemName == r.Item) p.DestroyItemInSlotAndSync(r.Slot);
+                // slot 50 is the game's utility-belt slot, where one-handed tools like the boombox go
+                var held = p == null ? null : r.Slot == 50 ? p.ItemOnlySlot
+                    : p.ItemSlots != null && r.Slot >= 0 && r.Slot < p.ItemSlots.Length ? p.ItemSlots[r.Slot] : null;
+                if (held != null && held.itemProperties.itemName == r.Item) { p.DestroyItemInSlotAndSync(r.Slot); TestLog.Log("RESEARCH", $"consumed item=\"{r.Item}\" slot={r.Slot}"); }
+                else TestLog.Log("RESEARCH", $"consume_failed item=\"{r.Item}\" slot={r.Slot} found=\"{held?.itemProperties?.itemName}\"");
             }
             else if (r.Type == "grab")
             {
