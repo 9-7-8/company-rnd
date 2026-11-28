@@ -209,7 +209,7 @@ namespace CompanyRnD
                 DescribeLevel = l => $"lasts {Specimens.SlimeSeconds(l):0} s" },
             new GearDef {
                 Id = "hook", Name = "Ceiling Hook", Effect = "A short grapple: pulls you up to the ledge or ceiling you're looking at.",
-                Items = new[] { Specimens.ItemOf("flea") }, BasePrice = 80, MaxEffect = 4, Cooldown = 5f, Look = "Spray paint", Tint = new UnityEngine.Color(0.6f, 0.6f, 0.65f),
+                Items = new[] { Specimens.ItemOf("flea") }, BasePrice = 80, MaxEffect = 4, Cooldown = 5f, Look = "Spray paint", Model = "GrappleHook",
                 DescribeLevel = l => $"reach {Specimens.HookReach(l):0} m" },
             new GearDef {
                 Id = "cloak", Name = "Shade Cloak", Effect = "Enemies can't see you for a short time.",
