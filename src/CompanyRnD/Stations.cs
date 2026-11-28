@@ -488,8 +488,23 @@ namespace CompanyRnD
             var go = new GameObject("part");
             go.transform.SetParent(root.transform, false);
             go.transform.localPosition = Vector3.Scale(m.GetColumn(3), rootScale);
-            go.transform.localRotation = m.rotation;
-            go.transform.localScale = Vector3.Scale(m.lossyScale, rootScale);
+            if (m.determinant < 0f)
+            {
+                // a mirrored part (negative scale): splitting it into rotation and scale loses the mirroring and turns the
+                // part inside out, so you see through it (the Turret SMG looked "weirdly transparent", 2026-11-27).
+                // Take the mirror off one axis first, then put it back as a negative scale.
+                var flip = Matrix4x4.Scale(new Vector3(-1f, 1f, 1f));
+                var m2 = m * flip;
+                go.transform.localRotation = m2.rotation;
+                var sc = m2.lossyScale; sc.x = -sc.x;
+                go.transform.localScale = Vector3.Scale(sc, rootScale);
+                TestLog.Log("MODEL", $"mirrored_part mesh=\"{mesh?.name}\" kept_mirrored=True");
+            }
+            else
+            {
+                go.transform.localRotation = m.rotation;
+                go.transform.localScale = Vector3.Scale(m.lossyScale, rootScale);
+            }
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             go.AddComponent<MeshRenderer>().sharedMaterials = mats;
         }
