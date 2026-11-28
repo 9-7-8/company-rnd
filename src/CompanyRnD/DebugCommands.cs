@@ -226,7 +226,7 @@ namespace CompanyRnD
         }
 
         /// <summary>Spawns scrap inside the ship the way the game restores saved scrap.</summary>
-        static System.Collections.Generic.List<NetworkObject> SpawnInShip(string itemName, int count, bool quiet = false)
+        internal static System.Collections.Generic.List<NetworkObject> SpawnInShip(string itemName, int count, bool quiet = false)
         {
             var spawned = new System.Collections.Generic.List<NetworkObject>();
             var sor = StartOfRound.Instance;
@@ -264,7 +264,7 @@ namespace CompanyRnD
             TestLog.Log("SPAWN", $"item=\"{itemName}\" ship_local={TestLog.P(local)} in_ship={inShip} renderers_on={g?.GetComponentsInChildren<Renderer>().Count(r => r.enabled) ?? 0}");
         }
 
-        static void GoToCompany()
+        internal static void GoToCompany()
         {
             var sor = StartOfRound.Instance;
             if (sor == null) return;

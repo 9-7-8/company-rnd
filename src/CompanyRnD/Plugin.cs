@@ -33,7 +33,8 @@ namespace CompanyRnD
             var go = new GameObject("CompanyRnD.Runner");
             DontDestroyOnLoad(go);
             go.hideFlags = HideFlags.HideAndDontSave;
-            go.AddComponent<Runner>();
+            var runner = go.AddComponent<Runner>();
+            SelfTest.Start(runner);   // only with --rnd-selftest
             Log.LogInfo($"{Name} {Version} loaded");
             CompanyRnD.TestLog.Startup();
         }

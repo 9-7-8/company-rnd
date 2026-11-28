@@ -1,0 +1,29 @@
+#!/bin/sh
+# Runs Company R&D's in-game self-test: starts Lethal Company through Steam with the HomeBase-dev profile and
+# --rnd-selftest, waits for the mod to write its results and quit, then prints them.
+# Never runs while the game is already open (someone may be playing).
+# Usage: sh tools/selftest.sh [profile]   (default HomeBase-dev)
+PROFILE="${1:-HomeBase-dev}"
+BASE="$APPDATA/Thunderstore Mod Manager/DataFolder/LethalCompany/profiles/$PROFILE"
+RESULTS="$BASE/BepInEx/CompanyRnD-selftest.txt"
+STEAM="/c/Program Files (x86)/Steam/steam.exe"
+running() { tasklist //FI "IMAGENAME eq Lethal Company.exe" //NH | grep -qi "lethal company"; }
+
+if running; then echo "Lethal Company is already running: not starting a self-test."; exit 2; fi
+[ -d "$BASE" ] || { echo "No profile $PROFILE"; exit 2; }
+rm -f "$RESULTS"
+PRELOADER="$(cygpath -w "$BASE/BepInEx/core/BepInEx.Preloader.dll")"
+echo "Starting Lethal Company ($PROFILE) for the self-test..."
+"$STEAM" -applaunch 1966720 --doorstop-enabled true --doorstop-target-assembly "$PRELOADER" --rnd-selftest &
+
+# wait for the game to start, then for the results (the mod gives up and quits by itself after 8 minutes)
+for i in $(seq 1 60); do running && break; sleep 2; done
+running || { echo "The game didn't start."; exit 1; }
+for i in $(seq 1 300); do
+  if [ -f "$RESULTS" ] && ! head -1 "$RESULTS" | grep -q '^RUNNING'; then break; fi
+  running || break
+  sleep 2
+done
+for i in $(seq 1 30); do running || break; sleep 2; done
+if [ -f "$RESULTS" ]; then cat "$RESULTS"; else echo "No results file: the game closed before the self-test finished. See $BASE/BepInEx/LogOutput.log"; exit 1; fi
+head -1 "$RESULTS" | grep -q '^ALL PASSED'
