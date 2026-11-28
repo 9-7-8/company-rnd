@@ -73,7 +73,7 @@ namespace CompanyRnD
             Catalog.AllTracks(g).Where(t => t != "repair" && !(t == "effect" && g.MaxEffect == 1));
 
         /// <summary>Scrap and specimens this mod adds.</summary>
-        static IEnumerable<string> OwnItems => new[] { BrokenRobotItem.ItemName, UsableItems.CoreName, UsableItems.ThrusterName }.Concat(Specimens.Kinds.Select(k => k.Item));
+        static IEnumerable<string> OwnItems => new[] { BrokenRobotItem.ItemName, UsableItems.CoreName, UsableItems.ThrusterName }.Concat(Specimens.Kinds.Select(k => k.Item)).Concat(TrapItems.Names);
 
         public static ConfigFile File { get; private set; }
 
@@ -105,6 +105,7 @@ namespace CompanyRnD
             foreach (var name in OwnItems)
                 itemOn[name] = c.Bind(ItemSection, name, true, Specimens.Kinds.Any(k => k.Item == name)
                     ? "If off, the Specimen Jar can't collect this. The host's setting applies to everyone."
+                    : TrapItems.Names.Contains(name) ? "If off, these can't be packed up. Any you already have can still be researched. The host's setting applies to everyone."
                     : "If off, this scrap doesn't spawn on moons. Any you already have can still be researched. The host's setting applies to everyone.");
             c.Save();
             c.SaveOnConfigSet = saveEach;
@@ -186,6 +187,7 @@ namespace CompanyRnD
         public static void Use(RuleSet r)
         {
             Current = r ?? new RuleSet();
+            ScrapMatch.Reset();
             Codex.Reset(); // which scrap is worth listing depends on what's on
             ApplyScrap();
         }

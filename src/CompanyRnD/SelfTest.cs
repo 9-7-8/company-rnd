@@ -96,8 +96,10 @@ namespace CompanyRnD
 
             // 5. checks in orbit
             Check("catalog", CatalogOk);
+            Check("every scrap can be researched", ScrapOk);
             Check("names", NamesOk);
             Check("save round trip", SaveRoundTrip);
+            yield return ShipSaveFlow();
             yield return SpawnEveryGear();
 
             // 5. fly to the Company and land
@@ -112,6 +114,7 @@ namespace CompanyRnD
             yield return ResearchFlow();
             yield return BuyAndMake();
             yield return RepairFlow();
+            yield return StorageFlow();
             yield return RulesFlow();
             Check("save round trip at the Company", SaveRoundTrip);
 
@@ -147,6 +150,50 @@ namespace CompanyRnD
             return problems.Count == 0 ? null : string.Join("; ", problems);
         }
 
+        /// <summary>Every scrap in this game (modded too) has a project that never runs out, and every upgradeable vanilla
+        /// item can be researched from scrap that isn't itself.</summary>
+        static string ScrapOk()
+        {
+            var problems = new List<string>();
+            var all = ScrapMatch.All();
+            var known = new HashSet<string>(ScrapMatch.VanillaNames.Select(Catalog.Norm));
+            foreach (var name in all)
+            {
+                var feeds = Catalog.GearFedBy(name).ToList();
+                if (!feeds.Any(ScrapMatch.OpenEnded)) problems.Add($"{name}: nothing it can always go towards");
+                if (!feeds.Any(g => Catalog.AllTracks(g).Append("unlock").Any(t => Research.CanResearch(g, t)))) problems.Add($"{name}: nothing to research right now");
+                if (feeds.Any(g => !Catalog.Feeds(g, name)) || feeds.Distinct().Count() != feeds.Count) problems.Add($"{name}: the bench and the host disagree, or it's listed twice");
+                if (known.Contains(Catalog.Norm(name)))
+                {
+                    if (ScrapMatch.Extra(name).Count > 0) problems.Add($"{name}: vanilla scrap shouldn't need a closest match");
+                }
+                else
+                {
+                    var closest = ScrapMatch.Extra(name);
+                    Note($"scrap \"{name}\": {string.Join(", ", feeds.Select(g => g.Name))}{(closest.Count > 0 ? " (closest match)" : "")}");
+                }
+            }
+            var here = new HashSet<string>(all.Select(Catalog.Norm));
+            var gone = ScrapMatch.VanillaNames.Where(v => !here.Contains(Catalog.Norm(v))).ToList();
+            if (gone.Count > 0) problems.Add("vanilla scrap not in the game: " + string.Join(", ", gone));
+            foreach (var g in Catalog.Gear.Where(x => x.Vanilla != null))
+                if (!g.Items.Any(i => Catalog.Norm(i) != Catalog.Norm(g.Vanilla) && here.Contains(Catalog.Norm(i)))) problems.Add($"{g.Vanilla}: no scrap of its own");
+            foreach (var (item, metal, twoHanded, want) in new[] { ("Cracked Magic Orb", false, false, "Magic 7 ball"), ("Rusty Register", true, true, "Cash register"), ("Zzyx", true, true, "") })
+            {
+                var got = ScrapMatch.Closest(item, metal, twoHanded);
+                if (got == null || want != "" && got != want || got == "Apparatus" || got == "Shotgun" || got == "Kitchen knife") problems.Add($"closest match for {item}: {got ?? "none"}");
+                else Note($"closest match for a made-up \"{item}\": {got}");
+            }
+            var used = new HashSet<string>(Catalog.Gear.SelectMany(g => g.Tags));
+            if (Catalog.Patches.Count < 400) problems.Add($"only {Catalog.Patches.Count} scrap mod patches loaded");
+            foreach (var p in Catalog.Patches.Where(p => !p.Value.Any(t => Catalog.Gear.Any(g => g.Tags.Contains(t) && ScrapMatch.OpenEnded(g))) || p.Value.Any(t => !used.Contains(t))))
+                problems.Add($"patch {p.Key} has an unknown tag, or nothing it can always go towards");
+            Note($"scrap mod patches: {Catalog.Patches.Count}");
+            if (ScrapMatch.IsScrap("Body")) problems.Add("players' bodies count as scrap");
+            Note($"scrap: {all.Count} kinds, {all.Count(a => !known.Contains(Catalog.Norm(a)))} not vanilla");
+            return problems.Count == 0 ? null : string.Join("; ", problems.Take(8));
+        }
+
         static string NamesOk()
         {
             for (int i = 0; i < 50; i++)
@@ -167,6 +214,70 @@ namespace CompanyRnD
             var onDisk = Newtonsoft.Json.JsonConvert.DeserializeObject<SaveState>(System.IO.File.ReadAllText(path));
             var after = Newtonsoft.Json.JsonConvert.SerializeObject(onDisk);
             return before == after ? null : "the saved file doesn't match the state";
+        }
+
+        /// <summary>Our items in the ship are really saved and loaded by the game itself: each kind of item prefab, spawned
+        /// in the ship, saved by SaveItemsInShip, removed, and loaded back by LoadShipGrabbableItems (throwaway save only).</summary>
+        static IEnumerator ShipSaveFlow()
+        {
+            var sor = StartOfRound.Instance;
+            string gearName = Catalog.Get("recall").Name;
+            var names = new[] { BrokenRobotItem.ItemName, UsableItems.CoreName, TrapItems.TurretName, TrapItems.MineName, Specimens.Kinds[0].Item, gearName, Weapons.HammerName };
+            var made = new List<NetworkObject>();
+            foreach (var n in names) made.AddRange(DebugCommands.SpawnInShip(n, 1, quiet: true));
+            yield return new WaitForSecondsRealtime(2f);
+            var found = UnityEngine.Object.FindObjectsOfType<GrabbableObject>();
+            Check("ship save: the game's searches find our items", () =>
+            {
+                var lost = made.Where(no => no == null || !found.Contains(no.GetComponent<GrabbableObject>())).Select(no => no == null ? "(gone)" : no.GetComponent<GrabbableObject>().itemProperties.itemName).ToList();
+                return made.Count != names.Length ? $"only {made.Count} of {names.Length} spawned" : lost.Count == 0 ? null : "not found: " + string.Join(", ", lost);
+            });
+            var gear = made.Select(no => no != null ? no.GetComponent<GearItem>() : null).FirstOrDefault(g => g != null);
+            if (gear != null) gear.UsesLeft = 2;
+            string err = null;
+            try { GameNetworkManager.Instance.SaveItemsInShip(); } catch (Exception e) { err = e.GetBaseException().Message; }
+            foreach (var no in made) if (no != null && no.IsSpawned) no.Despawn(true);
+            yield return new WaitForSecondsRealtime(1f);
+            var before = new HashSet<NetworkObject>(NetworkManager.Singleton.SpawnManager.SpawnedObjects.Values);
+            if (err == null) try { sor.LoadShipGrabbableItems(); } catch (Exception e) { err = e.GetBaseException().Message; }
+            yield return new WaitForSecondsRealtime(2f);
+            var back = NetworkManager.Singleton.SpawnManager.SpawnedObjects.Values.Where(no => no != null && !before.Contains(no) && no.GetComponent<GrabbableObject>() != null).ToList();
+            Check("ship save: our items come back after saving and loading", () =>
+            {
+                if (err != null) return err;
+                var missing = names.Where(n => !back.Any(no => no.GetComponent<GrabbableObject>().itemProperties.itemName == n)).ToList();
+                return missing.Count == 0 ? null : "missing: " + string.Join(", ", missing);
+            });
+            Check("ship save: gear keeps its uses", () =>
+            {
+                var g = back.Select(no => no.GetComponent<GearItem>()).FirstOrDefault(x => x != null && x.itemProperties.itemName == gearName);
+                return g == null ? "no gear came back" : g.UsesLeft == 2 ? null : $"{g.UsesLeft} uses, expected 2";
+            });
+            foreach (var no in back) if (no != null && no.IsSpawned) no.Despawn(true); // the loaded copies of everything
+            yield return new WaitForSecondsRealtime(1f);
+        }
+
+        /// <summary>Gear and scrap left outside at the Company are written down, with the gear's uses. (Putting them back
+        /// happens on the next landing, which isn't tested here.)</summary>
+        static IEnumerator StorageFlow()
+        {
+            string gearName = Catalog.Get("recall").Name;
+            var made = DebugCommands.SpawnInShip(gearName, 1, quiet: true);
+            made.AddRange(DebugCommands.SpawnInShip(UsableItems.CoreName, 1, quiet: true));
+            yield return new WaitForSecondsRealtime(2f);
+            foreach (var no in made)
+            {
+                var g = no.GetComponent<GrabbableObject>();
+                g.isInShipRoom = g.isInElevator = false; // as if it had been left outside
+                if (g is GearItem gi) gi.UsesLeft = 2;
+            }
+            var kept = CompanyStorage.Snapshot();
+            Check("Company storage: keeps our items, and gear's uses", () =>
+            {
+                var gear = kept.FirstOrDefault(s => s.Name == gearName);
+                return !kept.Any(s => s.Name == UsableItems.CoreName) ? "the scrap isn't kept" : gear == null ? "the gear isn't kept" : gear.Data == 2 ? null : $"kept with {gear.Data?.ToString() ?? "no"} uses";
+            });
+            foreach (var no in made) if (no != null && no.IsSpawned) no.Despawn(true);
         }
 
         static IEnumerator SpawnEveryGear()
@@ -266,16 +377,114 @@ namespace CompanyRnD
             Check("stop making", () => S.Robots[0].Making == null ? null : "still making");
         }
 
+        /// <summary>The whole repair, as a player does it: pick up a real broken robot, hand it in at a bench, wait for
+        /// deadline day (the mod's own timer finishes the repair), then check the new robot works: its looks, its bench,
+        /// research, making gear and being saved.</summary>
         static IEnumerator RepairFlow()
         {
             var S = Store.S;
-            int before = S.Robots.Count;
-            Research.Handle(new Request { Type = "start", Robot = 0, GearId = "robot", Track = "repair", Item = BrokenRobotItem.ItemName, Palette = "factory" }, Me);
-            bool started = S.Robots[0].Current?.Track == "repair";
-            Finish(0);
+            var p = P;
+            var time = TimeOfDay.Instance;
+            int before = S.Robots.Count, days = time.daysUntilDeadline;
+            time.daysUntilDeadline = 2; // not deadline day yet
+
+            // pick up a real one, with the game's own grab
+            if (p.currentlyHeldObjectServer != null) { p.DiscardHeldObject(); yield return new WaitForSecondsRealtime(1.5f); }
+            // follow the exact one that was made, and say what happens to it
+            var from = p.transform.position + p.transform.forward * 1.2f;
+            var broken = UsableItems.SpawnScrapByName(BrokenRobotItem.ItemName, from);
+            Note($"repair: made a broken robot at {from}: {(broken == null ? "no object" : $"{broken.GetType().Name} \"{broken.itemProperties?.itemName}\" active={broken.gameObject.activeInHierarchy}")}; player at {p.transform.position}, in the ship={p.isInHangarShipRoom}");
+            for (int i = 0; i < 8; i++)
+            {
+                yield return new WaitForSecondsRealtime(0.25f);
+                if (broken == null) { Note($"repair: it was destroyed within {(i + 1) * 0.25f:0.00} s"); break; }
+            }
+            if (broken != null) Note($"repair: after 2 s it's at {broken.transform.position}, active={broken.gameObject.activeInHierarchy}, spawned={broken.IsSpawned}, name \"{broken.itemProperties?.itemName}\", findable={UnityEngine.Object.FindObjectsOfType<GrabbableObject>().Contains(broken)}");
+            if (broken == null) { time.daysUntilDeadline = days; Fail("repair: spawn a broken robot", "it didn't stay (see the notes above)"); yield break; }
+            ulong id = broken.NetworkObjectId;
+            string colour = BrokenRobotItem.PaletteFor(id);
+            yield return Runner.GrabReturned(p, id);
+            for (float t = 0; t < 5 && p.currentlyHeldObjectServer != broken; t += 0.25f) yield return new WaitForSecondsRealtime(0.25f);
+            Check("repair: pick up a broken robot", () => p.currentlyHeldObjectServer == broken ? null : $"holding {p.currentlyHeldObjectServer?.itemProperties?.itemName ?? "nothing"}");
+            if (p.currentlyHeldObjectServer != broken) { if (broken.NetworkObject.IsSpawned) broken.NetworkObject.Despawn(true); time.daysUntilDeadline = days; yield break; }
+
+            // hand it in: the bench's own choice of project, and the request its E key sends
+            var options = Runner.Researchable(broken) ? Runner.Options(broken.itemProperties.itemName) : new List<(GearDef g, string track, string label)>();
+            Check("repair: the bench offers it", () => options.Count == 1 && options[0].g.Id == "robot" && options[0].track == "repair" ? null : $"{options.Count} options");
+            int slot = p.currentItemSlot;
+            Net.Send(new Request { Type = "start", Robot = 0, GearId = "robot", Track = "repair", Item = broken.itemProperties.itemName, Value = broken.scrapValue, Slot = slot, Palette = colour });
             yield return new WaitForSecondsRealtime(3f);
-            Check("repair a broken robot", () => !started ? "repair didn't start" : S.Robots.Count == before + 1 ? null : $"robots {before} -> {S.Robots.Count}");
+            Check("repair: starts in its own colour", () => S.Robots[0].Current?.Track == "repair" && S.Robots[0].Current.Palette == colour ? null : $"track {S.Robots[0].Current?.Track ?? "none"}, colour {S.Robots[0].Current?.Palette}, expected {colour}");
+            Check("repair: the broken robot leaves your hands", () => broken != null && p.ItemSlots.Contains(broken) ? "still carried" : p.currentlyHeldObjectServer != null ? "still holding something" : null);
+            Check("repair: it's shown on the bench", () => Stations.All[0].ScrapVisual != null ? null : "nothing on the bench");
+            yield return new WaitForSecondsRealtime(5f);
+            Check("repair: waits for deadline day", () => S.Robots.Count == before && S.Robots[0].Current != null ? null : "it finished early");
+
+            // deadline day: the mod's own timer has to finish it
+            time.daysUntilDeadline = 0;
+            for (float t = 0; t < 10 && S.Robots.Count == before; t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
+            time.daysUntilDeadline = 2;
+            Check("repair a broken robot", () => S.Robots.Count == before + 1 ? null : $"robots {before} -> {S.Robots.Count}");
+            if (S.Robots.Count != before + 1) { time.daysUntilDeadline = days; yield break; }
+            Check("repair: the first robot is free again", () => S.Robots[0].Busy ? "still busy" : null);
+
+            // the new robot itself
+            int n = before;
+            var bot = S.Robots[n];
+            for (float t = 0; t < 15 && !(Stations.All.Count > n && Stations.All[n].Root.activeInHierarchy && bot.Placed); t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
+            yield return new WaitForSecondsRealtime(2f);
             Check("new robot gets a station", () => Stations.All.Count >= S.Robots.Count ? null : $"{Stations.All.Count} stations for {S.Robots.Count} robots");
+            Check("new robot: name and colour", () => string.IsNullOrEmpty(bot.Name) ? "no name" : bot.Palette == colour ? null : $"colour {bot.Palette}, expected {colour}");
+            if (Stations.All.Count <= n) { time.daysUntilDeadline = days; yield break; }
+            var st = Stations.All[n];
+            Check("new robot: standing there, painted and animated", () =>
+                !st.Root.activeInHierarchy ? "not shown" : !bot.Placed ? "has no saved spot"
+                : st.Palette != colour ? $"painted {st.Palette}" : !st.Root.GetComponentsInChildren<Renderer>().Any(r => r.enabled) ? "invisible"
+                : st.Anim == null ? "no animator" : !st.Anim.isActiveAndEnabled ? "not animated" : null);
+            Check("new robot: has its own spot", () =>
+            {
+                for (int i = 0; i < Stations.All.Count; i++)
+                    if (i != n && Vector3.Distance(Stations.All[i].Root.transform.position, st.Root.transform.position) < 0.35f) return $"it overlaps station {i}";
+                return null;
+            });
+            Check("new robot: its bench can be looked at", () =>
+            {
+                if (st.BenchCol == null || !st.BenchCol.enabled) return "no bench collider";
+                var at = st.BenchCol.bounds.center;
+                return st.BenchCol.Raycast(new Ray(at + Vector3.up * 2f, Vector3.down), out _, 3f) ? null : "looking at it does nothing";
+            });
+
+            // it does real work: research with scrap (a dust pan, for the shovel)...
+            var shovel = S.Progress("v_shovel");
+            int level = shovel.EffectLevel, copies = shovel.EffectCopies;
+            Net.Send(new Request { Type = "start", Robot = n, GearId = "v_shovel", Track = "effect", Item = "Dust pan", Value = 10, Slot = -1 });
+            yield return new WaitForSecondsRealtime(2f);
+            Check("new robot: starts research", () => bot.Current?.GearId == "v_shovel" ? S.Robots[0].Busy ? "it made the first robot busy too" : null : "didn't start");
+            Check("new robot: works at its bench", () => st.ScrapVisual == null ? "no scrap on its bench" : st.State != "Working" ? $"animation is {st.State}" : null);
+            time.daysUntilDeadline = 0;
+            for (float t = 0; t < 10 && bot.Current != null && bot.Current.FinishQuota >= 0; t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
+            time.daysUntilDeadline = 2;
+            Check("new robot: finishes research", () => bot.Current != null ? "still researching" : shovel.EffectLevel > level || shovel.EffectCopies > copies ? null : "nothing improved");
+
+            // ...and making gear
+            var make = FirstPlainGear();
+            Net.Send(new Request { Type = "make", Robot = n, GearId = make.Id });
+            yield return new WaitForSecondsRealtime(1.5f);
+            Check("new robot: starts making gear", () => bot.Making?.GearId == make.Id ? null : "didn't start");
+            time.daysUntilDeadline = 0;
+            for (float t = 0; t < 10 && !bot.Ready.ContainsKey(make.Id); t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
+            time.daysUntilDeadline = days;
+            yield return new WaitForSecondsRealtime(1f);
+            Check("new robot: makes gear, ready on its bench", () => !bot.Ready.TryGetValue(make.Id, out var have) || have < 1 ? "nothing ready" : st.ReadyVisual == null ? "no package on its bench" : null);
+            Research.Handle(new Request { Type = "stopmake", Robot = n }, Me);
+
+            Check("new robot: is saved", () =>
+            {
+                Store.Save();
+                var path = System.IO.Path.Combine(Application.persistentDataPath, "CompanyRnD", GameNetworkManager.Instance.currentSaveFileName + ".json");
+                var saved = Newtonsoft.Json.JsonConvert.DeserializeObject<SaveState>(System.IO.File.ReadAllText(path));
+                return saved.Robots.Count == before + 1 && saved.Robots[n].Name == bot.Name && saved.Robots[n].Palette == colour && saved.Robots[n].Placed ? null : "the save doesn't match it";
+            });
         }
 
         // ------------------------------------------------------------ results

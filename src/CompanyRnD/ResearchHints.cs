@@ -21,7 +21,8 @@ namespace CompanyRnD
             var key = Catalog.Norm(name);
             if (shown.Contains(key)) return;
             var feeds = Catalog.GearFedBy(name).ToList();
-            if (feeds.Count == 0) return;
+            // every scrap has a use, so only point out what makes new gear, or vanilla gear that can be upgraded
+            if (!Catalog.DirectlyFedBy(name).Any(g => g.Vanilla == null || Catalog.Norm(g.Vanilla) == key)) return;
             if (Store.S.SeenItems.Any(x => Catalog.Norm(x) == key)) return; // already researched once
             shown.Add(key);
             string what = Plugin.Config2.Spoilers.Value || feeds.Count == 1 && feeds[0].Id == "robot"

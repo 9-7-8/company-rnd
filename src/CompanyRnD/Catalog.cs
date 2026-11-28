@@ -32,9 +32,10 @@ namespace CompanyRnD
 
     internal static class Catalog
     {
-        static GearDef V(string id, string item, string[] tracks, string effect, Func<float, string> describe) => new GearDef
+        /// <summary>Upgrades for a vanilla item: researched from the item itself, from its own scrap, or from any scrap with its tag.</summary>
+        static GearDef V(string id, string item, string tag, string[] scrap, string[] tracks, string effect, Func<float, string> describe) => new GearDef
         {
-            Id = id, Name = item + " upgrades", Vanilla = item, VTracks = tracks, Items = new[] { item }, Effect = effect, BasePrice = 0,
+            Id = id, Name = item + " upgrades", Vanilla = item, VTracks = tracks, Items = new[] { item }.Concat(scrap).ToArray(), Tags = new[] { tag }, Effect = effect, BasePrice = 0,
             MaxEffect = 0, DescribeLevel = describe ?? (l => effect),
         };
 
@@ -138,24 +139,24 @@ namespace CompanyRnD
                 Id = "flare", Name = "Flare Pack", Effect = "Drops a bright flare that burns for a while.",
                 Items = new[] { "Old phone" }, Tags = new[] { "light" }, BasePrice = 20, Look = "Old phone", Tint = new UnityEngine.Color(1f, 0.45f, 0.35f),
                 DescribeLevel = l => $"burns {60 + 30 * l:0} s" },
-            // ---- upgrade paths for vanilla gear (the user, 2026-11-27): research the item itself ----
-            V("v_shovel", "Shovel", new[] { "effect", "cooldown" }, "Hits harder; swings come round faster.", l => $"hits {Rules.Whole(l)}x as hard"),
-            V("v_knife", "Kitchen knife", new[] { "effect", "cooldown" }, "Hits harder; stabs come faster.", l => $"+{Rules.Whole(l) - 1} damage a hit"),
-            V("v_flashlight", "Flashlight", new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% light"),
-            V("v_proflashlight", "Pro-flashlight", new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% light"),
-            V("v_walkie", "Walkie-talkie", new[] { "effect", "duration" }, "Picks up voices from further away; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% pickup range"),
-            V("v_boombox", "Boombox", new[] { "duration" }, "The battery lasts longer.", null),
-            V("v_jetpack", "Jetpack", new[] { "effect", "duration" }, "More thrust; the fuel lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% thrust"),
-            V("v_ladder", "Extension ladder", new[] { "duration" }, "Stays up longer.", null),
-            V("v_lockpicker", "Lockpicker", new[] { "cooldown" }, "Picks locks faster.", null),
-            V("v_tzp", "TZP-Inhalant", new[] { "duration" }, "Each can lasts longer.", null),
-            V("v_radar", "Radar-booster", new[] { "cooldown" }, "Its flash recharges faster.", null),
-            V("v_spray", "Spray paint", new[] { "duration" }, "Each can holds more paint.", null),
-            V("v_weed", "Weed killer", new[] { "duration" }, "Each bottle holds more.", null),
-            V("v_stun", "Stun grenade", new[] { "effect" }, "Stuns every enemy around it, further away and for longer.",
+            // ---- upgrade paths for vanilla gear (the user, 2026-11-27): research the item itself, or scrap like it (2026-11-28) ----
+            V("v_shovel", "Shovel", "digging", new[] { "Dust pan", "Garbage lid", "Stop sign", "Yield sign" }, new[] { "effect", "cooldown" }, "Hits harder; swings come round faster.", l => $"hits {Rules.Whole(l)}x as hard"),
+            V("v_knife", "Kitchen knife", "blade", new[] { "Teeth", "Egg beater", "Cookie pan", "Bone" }, new[] { "effect", "cooldown" }, "Hits harder; stabs come faster.", l => $"+{Rules.Whole(l) - 1} damage a hit"),
+            V("v_flashlight", "Flashlight", "lighting", new[] { "Fancy lamp" }, new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% light"),
+            V("v_proflashlight", "Pro-flashlight", "lighting", new[] { "Laser pointer", "Magnifying glass" }, new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% light"),
+            V("v_walkie", "Walkie-talkie", "speech", new[] { "Old phone", "Ear", "Tongue" }, new[] { "effect", "duration" }, "Picks up voices from further away; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% pickup range"),
+            V("v_boombox", "Boombox", "music", new[] { "Bell", "Airhorn", "Clown horn", "Cash register", "Zed Dog" }, new[] { "duration" }, "The battery lasts longer.", null),
+            V("v_jetpack", "Jetpack", "engine", new[] { "V-type engine", "Hairdryer", "Toy train", UsableItems.ThrusterName }, new[] { "effect", "duration" }, "More thrust; the fuel lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% thrust"),
+            V("v_ladder", "Extension ladder", "climbing", new[] { "Large axle", "Metal sheet", "Knee", "Foot" }, new[] { "duration" }, "Stays up longer.", null),
+            V("v_lockpicker", "Lockpicker", "lock", new[] { "Toy cube", "Gift", "Hand", "Big bolt" }, new[] { "cooldown" }, "Picks locks faster.", null),
+            V("v_tzp", "TZP-Inhalant", "medicine", new[] { "Pill bottle", "Perfume bottle", "Candy", "Red soda", "Heart" }, new[] { "duration" }, "Each can lasts longer.", null),
+            V("v_radar", "Radar-booster", "signal", new[] { "Clock", "Control pad", "Remote", "Magic 7 ball", "Steering wheel" }, new[] { "cooldown" }, "Its flash recharges faster.", null),
+            V("v_spray", "Spray paint", "paint", new[] { "Painting", "Brush", "Toothpaste" }, new[] { "duration" }, "Each can holds more paint.", null),
+            V("v_weed", "Weed killer", "garden", new[] { "Bottles", "Chemical jug", "Mug", "Plastic cup", "Tea kettle" }, new[] { "duration" }, "Each bottle holds more.", null),
+            V("v_stun", "Stun grenade", "thrown", new[] { "Homemade flashbang", "Soccer ball", "Easter egg", "Egg" }, new[] { "effect" }, "Stuns every enemy around it, further away and for longer.",
                 l => l <= 1 ? "vanilla stun" : $"stuns everything within {VanillaUpgrades.StunRadius(l):0} m for {VanillaUpgrades.StunSeconds(l):0.#} s"),
-            V("v_zap", "Zap gun", new[] { "effect", "duration" }, "Locks on and stuns faster; the battery lasts longer.", l => $"locks on {100 + 25 * (l - 1):0.#}% as fast"),
-            V("v_shotgun", "Shotgun", new[] { "effect", "duration", "cooldown" }, "More damage a shot; holds more shells; reloads faster.", l => $"+{Rules.Whole(l) - 1} damage a shot"),
+            V("v_zap", "Zap gun", "precious", new[] { "Hive", "Gold bar", "Golden cup", "Ring", "Toy robot" }, new[] { "effect", "duration" }, "Locks on and stuns faster; the battery lasts longer.", l => $"locks on {100 + 25 * (l - 1):0.#}% as fast"),
+            V("v_shotgun", "Shotgun", "gun", new[] { "Homemade flashbang", "Ribcage" }, new[] { "effect", "duration", "cooldown" }, "More damage a shot; holds more shells; reloads faster.", l => $"+{Rules.Whole(l) - 1} damage a shot"),
             // ---- weapons ----
             new GearDef {
                 Id = "hammer", Name = Weapons.HammerName, Effect = "A slower, heavier shovel that also breaks locked doors open.",
@@ -163,7 +164,7 @@ namespace CompanyRnD
                 DescribeLevel = l => "hits twice as hard as a shovel, breaks locks" },
             new GearDef {
                 Id = "mine", Name = Weapons.MineName, Effect = "Pull the pin and throw it like a stun grenade; it arms as a landmine where it lands. Enemies set it off too.",
-                Items = new[] { "Easter egg" }, Tags = new[] { "explosive" }, BasePrice = 50, MaxEffect = 1, SpawnItem = Weapons.MineName,
+                Items = new[] { "Easter egg", TrapItems.MineName }, Tags = new[] { "explosive" }, BasePrice = 50, MaxEffect = 1, SpawnItem = Weapons.MineName,
                 DescribeLevel = l => "a thrown landmine anyone or anything can trigger" },
             new GearDef {
                 Id = "frag", Name = Weapons.FragName, Effect = "A grenade that explodes instead of flashing.",
@@ -175,7 +176,7 @@ namespace CompanyRnD
                 DescribeLevel = l => "a shotgun and two shells" },
             new GearDef {
                 Id = "smg", Name = "Turret SMG", Effect = "A reprogrammed turret. Low damage, but enemies flinch back. Runs on a battery.",
-                Items = new[] { "Shotgun" }, Tags = new[] { "electronic" }, BasePrice = 150, MaxEffect = 1, Battery = 0.04f, Cooldown = 0.15f, ModelFrom = "Turret",
+                Items = new[] { "Shotgun", TrapItems.TurretName }, Tags = new[] { "electronic" }, BasePrice = 150, MaxEffect = 1, Battery = 0.04f, Cooldown = 0.15f, ModelFrom = "Turret",
                 Look = "Pro-flashlight", Tint = UnityEngine.Color.white,
                 DescribeLevel = l => "1 damage a shot, enemies flinch" },
             new GearDef {
@@ -240,7 +241,7 @@ namespace CompanyRnD
         {
             ["air"] = new[] { "dryer", "fan", "blower", "thruster", "jetpack", "balloon" },
             ["metal"] = new[] { "metal", "steel", "iron", "sheet", "sign", "bolt", "axle", "pipe", "wrench", "girder" },
-            ["soft"] = new[] { "cushion", "pillow", "plush", "paper", "towel", "sock", "blanket" },
+            ["soft"] = new[] { "cushion", "pillow", "plush", "fumo", "nesoberi", "paper", "towel", "sock", "blanket" },
             ["disguise"] = new[] { "mask", "costume", "wig", "comedy", "tragedy", "disguise" },
             ["light"] = new[] { "lamp", "lantern", "bulb", "flashlight", "candle", "torch" },
             ["navigation"] = new[] { "compass", "map", "wheel", "globe", "sextant" },
@@ -248,7 +249,7 @@ namespace CompanyRnD
             ["floaty"] = new[] { "duck", "float", "buoy", "raft", "inflat", "pool" },
             ["electronic"] = new[] { "remote", "radio", "phone", "circuit", "chip", "battery", "console", "controller" },
             ["noisy"] = new[] { "horn", "bell", "whistle", "siren", "drum", "speaker", "cymbal" },
-            ["explosive"] = new[] { "egg", "grenade", "bomb", "dynamite", "mine", "explosive", "tnt", "firework" },
+            ["explosive"] = new[] { "egg", "grenade", "bomb", "dynamite", "nuke", "mine", "explosive", "tnt", "firework" },
             ["chemical"] = new[] { "flask", "chemical", "jug", "vial", "potion", "beaker", "bottle" },
         };
 
@@ -278,6 +279,25 @@ namespace CompanyRnD
             catch (Exception e) { Plugin.Log.LogWarning($"Couldn't read CompanyRnD.json files: {e.Message}"); }
         }
 
+        /// <summary>Tags this mod gives popular scrap mods' items (Resources/scrap_patches.json). By Norm(item name).</summary>
+        static Dictionary<string, HashSet<string>> patches;
+        public static Dictionary<string, HashSet<string>> Patches => patches ?? (patches = LoadPatches());
+
+        static Dictionary<string, HashSet<string>> LoadPatches()
+        {
+            var all = new Dictionary<string, HashSet<string>>();
+            try
+            {
+                using (var stream = typeof(Catalog).Assembly.GetManifestResourceStream("CompanyRnD.scrap_patches.json"))
+                using (var reader = new StreamReader(stream))
+                    foreach (var mod in JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(reader.ReadToEnd()))
+                        foreach (var item in mod.Value)
+                            all[Norm(item.Key)] = new HashSet<string>(item.Value.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries));
+            }
+            catch (Exception e) { Plugin.Log.LogWarning($"Couldn't read the scrap mod patches: {e.Message}"); }
+            return all;
+        }
+
         #pragma warning disable CS0649
         class ExternalTags { public Dictionary<string, string[]> items; }
 #pragma warning restore CS0649
@@ -294,21 +314,34 @@ namespace CompanyRnD
             }
         }
 
-        /// <summary>Tags for an item: mod files and config first; name guesses only if those give none.</summary>
+        /// <summary>Tags for an item: other mods' files and the config first, then our patches for popular scrap mods, and
+        /// guesses from its name only if those give none.</summary>
         public static HashSet<string> TagsFor(string itemName)
         {
             ParseConfigTags();
             if (explicitTags.TryGetValue(Norm(itemName), out var set)) return set;
+            if (Patches.TryGetValue(Norm(itemName), out var patch)) return patch;
             var n = Norm(itemName);
-            return new HashSet<string>(guessWords.Where(kv => kv.Value.Any(w => n.Contains(w))).Select(kv => kv.Key));
+            return new HashSet<string>(guessWords.Where(kv => kv.Value.Any(w => n.Contains(w))).Select(kv => kv.Key).Concat(ScrapMatch.WordTags(itemName)));
         }
 
-        public static bool Feeds(GearDef g, string itemName)
+        /// <summary>Is this item on the gear's own list (by exact name)?</summary>
+        public static bool Lists(GearDef g, string itemName)
         {
             var n = Norm(itemName);
-            return g.Items.Any(i => Norm(i) == n) || TagsFor(itemName).Overlaps(g.Tags);
+            return g.Items.Any(i => Norm(i) == n);
         }
 
-        public static IEnumerable<GearDef> GearFedBy(string itemName) => Active.Where(g => Feeds(g, itemName));
+        /// <summary>Gear this item feeds by name or tag, before any closest match (ScrapMatch).</summary>
+        public static IEnumerable<GearDef> DirectlyFedBy(string itemName)
+        {
+            var tags = TagsFor(itemName);
+            return Active.Where(g => Lists(g, itemName) || tags.Overlaps(g.Tags));
+        }
+
+        public static bool Feeds(GearDef g, string itemName) =>
+            Lists(g, itemName) || TagsFor(itemName).Overlaps(g.Tags) || ScrapMatch.Extra(itemName).Contains(g);
+
+        public static IEnumerable<GearDef> GearFedBy(string itemName) => DirectlyFedBy(itemName).Concat(ScrapMatch.Extra(itemName));
     }
 }

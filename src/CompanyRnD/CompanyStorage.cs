@@ -17,7 +17,7 @@ namespace CompanyRnD
         static float saveSnapshotGuard;
 
         /// <summary>Everything lying outside the ship at the Company right now.</summary>
-        static List<StoredItem> Snapshot()
+        internal static List<StoredItem> Snapshot()
         {
             var list = new List<StoredItem>();
             foreach (var g in Object.FindObjectsOfType<GrabbableObject>())
@@ -30,9 +30,17 @@ namespace CompanyRnD
                     Name = g.itemProperties.itemName, Value = g.scrapValue,
                     X = t.position.x, Y = t.position.y, Z = t.position.z, RX = e.x, RY = e.y, RZ = e.z,
                     Charge = g.insertedBattery != null ? g.insertedBattery.charge : -1f,
+                    Data = DataOf(g),
                 });
             }
             return list;
+        }
+
+        static int? DataOf(GrabbableObject g)
+        {
+            if (!g.itemProperties.saveItemVariable) return null;
+            try { return g.GetItemDataToSave(); }
+            catch (System.Exception e) { Plugin.Log.LogWarning($"Company storage: {g.itemProperties.itemName} couldn't save its data: {e.Message}"); return null; }
         }
 
         /// <summary>Host, just before the game deletes items at the end of a visit.</summary>
@@ -83,6 +91,7 @@ namespace CompanyRnD
                                             RoundManager.Instance.spawnedScrapContainer);
                 var g = go.GetComponent<GrabbableObject>();
                 g.fallTime = 0f;
+                if (s.Data.HasValue && item.saveItemVariable) g.LoadItemSaveData(s.Data.Value); // before it spawns, as the game does
                 var no = go.GetComponent<NetworkObject>();
                 no.Spawn();
                 if (item.isScrap) { g.SetScrapValue(s.Value); refs.Add(no); vals.Add(s.Value); }
@@ -114,7 +123,7 @@ namespace CompanyRnD
         }
     }
 
-    internal class StoredItem { public string Name; public int Value; public float X, Y, Z, RX, RY, RZ; public float Charge = -1f; }
+    internal class StoredItem { public int? Data; /* what the item saves about itself (gear: uses left); null in older saves */ public string Name; public int Value; public float X, Y, Z, RX, RY, RZ; public float Charge = -1f; }
 
     [HarmonyPatch(typeof(RoundManager), nameof(RoundManager.DespawnPropsAtEndOfRound))]
     internal static class StorageDespawnPatch

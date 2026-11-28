@@ -14,7 +14,8 @@ Get it from Thunderstore: **[9_7_8-CompanyRnD](https://thunderstore.io/c/lethal-
 - **The scrap is the cost.** There's no credit fee: you give up the scrap instead of selling it. Changed your mind? Take it back off the bench (**E**) before you leave that day.
 - **Getting gear, two ways.** At a bench (**E** with empty hands), either **Buy** one with ship credits straight away, or have the robot **make** it for free: by the deadline day there's one per player, wrapped up on its bench. Look at the package and press **E** to take one. The robot keeps making more each quota until you stop it.
 - **Improving gear:** researching the same thing again improves one **track**: **effect** (stronger), **duration** (lasts longer: one moon → one quota → several quotas → permanent, or more uses for usable gear), **yield** (more per purchase or production run) or **cooldown** (shorter wait between uses). Each step needs more copies of the scrap: 1, 2, 4, 8…
-- **Research hints:** the first time you pick up something researchable that you've never researched, a "Research this!" tip says so.
+- **Every piece of scrap has a use**, modded scrap included, and each one has at least one project that never runs out (unless the settings turn all of those off). Players' bodies can't be researched.
+- **Research hints:** the first time you pick up something you've never researched, a "Research this!" tip says so if it can go towards the mod's own gear or robots, or if it's vanilla gear that can be upgraded.
 - **Moving stations:** look at a station empty-handed and press **B** (like moving ship furniture). **R** rotates and **B** or a click places it. Stations snap into an even row beside each other.
 - **Robots have personality:** idle robots watch the nearest player, expectantly. Working robots look up if you come close, then go back to their scrap. They celebrate when a project's done.
 - **Multiplayer:** the host decides, and everyone sees the same thing.
@@ -50,10 +51,10 @@ Carried like any item (into your hands, not the utility belt); **LMB** uses it. 
 | Weapon | What it is | Does | Researched from |
 |---|---|---|---|
 | Breaching Hammer | an orange shovel | Hits twice as hard as a shovel and breaks locked doors open | Large axle, Big bolt, `metal` |
-| Portable Mine | an orange stun grenade | Pull the pin and throw it like a stun grenade; when its timer runs out it quietly arms as a real landmine where it lies. Enemies set it off too | Easter egg, `explosive` |
+| Portable Mine | an orange stun grenade | Pull the pin and throw it like a stun grenade; when its timer runs out it quietly arms as a real landmine where it lies. Enemies set it off too | Easter egg, Disarmed landmine, `explosive` |
 | Frag Grenade | a green stun grenade | Explodes instead of flashing. Needs Portable Mine | Easter egg, `explosive` |
 | Company Shotgun | the vanilla shotgun | A shotgun and two shells | Shotgun, Ammo |
-| Turret SMG | the turret's gun, without its legs | Quick shots with a muzzle flash: 1 damage each, enemies flinch back | Shotgun, `electronic` |
+| Turret SMG | the turret's gun, without its legs | Quick shots with a muzzle flash: 1 damage each, enemies flinch back | Shotgun, Disarmed turret, `electronic` |
 | Arc Rifle | a glowing green flashlight | A green crackling beam that damages and stuns; kills small enemies | Apparatus |
 | Shrink Ray | a glowing magenta flashlight | A magenta beam that shrinks an enemy to half size for a while. Needs Arc Rifle | Apparatus, Magnifying glass, `optics` |
 | Freeze Ray | a glowing blue flashlight | A blue beam. Each hit chills an enemy and slows it more; enough hits (4, fewer with upgrades) freeze it solid for a few seconds, and a frozen enemy takes **double damage** from anything. Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
@@ -61,7 +62,27 @@ Carried like any item (into your hands, not the utility belt); **LMB** uses it. 
 The four guns run on a **battery** (the battery is the magazine) and recharge on the ship's charger. Their **effect** track raises damage, and their **battery** track gives more shots per charge.
 
 ### Upgrading vanilla gear
-Every piece of vanilla store gear has an upgrade path. Put the item itself on a bench (no unlock needed). Upgrades apply to **every** copy the crew has or buys.
+Every piece of vanilla store gear has an upgrade path. Put the item itself on a bench, **or scrap that goes with it** (no unlock needed). Upgrades apply to **every** copy the crew has or buys.
+
+| Item | Vanilla scrap (and ours) | Also any scrap tagged |
+|---|---|---|
+| Shovel | Dust pan, Garbage lid, Stop sign, Yield sign | `digging` |
+| Kitchen knife | Teeth, Egg beater, Cookie pan, Bone | `blade` |
+| Flashlight | Fancy lamp | `lighting` |
+| Pro-flashlight | Laser pointer, Magnifying glass | `lighting` |
+| Walkie-talkie | Old phone, Ear, Tongue | `speech` |
+| Boombox | Bell, Airhorn, Clown horn, Cash register, Zed Dog | `music` |
+| Jetpack | V-type engine, Hairdryer, Toy train, Cracked jetpack thruster | `engine` |
+| Extension ladder | Large axle, Metal sheet, Knee, Foot | `climbing` |
+| Lockpicker | Toy cube, Gift, Hand, Big bolt | `lock` |
+| TZP-Inhalant | Pill bottle, Perfume bottle, Candy, Red soda, Heart | `medicine` |
+| Radar-booster | Clock, Control pad, Remote, Magic 7 ball, Steering wheel | `signal` |
+| Spray paint | Painting, Brush, Toothpaste | `paint` |
+| Weed killer | Bottles, Chemical jug, Mug, Plastic cup, Tea kettle | `garden` |
+| Stun grenade | Homemade flashbang, Soccer ball, Easter egg, Egg | `thrown` |
+| Zap gun | Hive, Gold bar, Golden cup, Ring, Toy robot | `precious` |
+| Shotgun | Homemade flashbang, Ribcage | `gun` |
+
 | Item | Stronger (effect) | Lasts longer (duration) | Faster (cooldown) |
 |---|---|---|---|
 | Shovel | hits harder | | swings faster |
@@ -98,9 +119,11 @@ Research the **Specimen Jar** (from a Jar of pickles), then hold it up to a crea
 
 There are no specimen displays (cut 2026-11-27); `RND COLLECTION` on the terminal is the collection.
 
-**Research hints:** the first time you pick up scrap that can be researched but never has been, a tip on the right says so.
+**Research hints:** all scrap can be researched, so the tip on the right only appears for things you've never researched that can go towards the mod's own gear or robots, and for upgradeable vanilla gear.
 
-**New scrap:** **broken teleporter cores** (a glowing purple crystal) and **cracked jetpack thrusters** (feed Featherfall) turn up on moons.
+**New scrap:** **broken teleporter cores** (a glowing purple crystal) and **cracked jetpack thrusters** (feed Featherfall and Jetpack upgrades) turn up on moons.
+
+**Bringing back turrets and landmines:** switch one off with the Trap Jammer or its code at the ship's terminal, look at it from close up (about 3 m) and hold the interact key (E by default) for 1.5 seconds. It's replaced by a heavy two-handed item, a **Disarmed turret** (for the Turret SMG) or a **Disarmed landmine** (for the Portable Mine), that you can research or sell. The host checks that it's off and that you're close enough. Portable Mines can't be packed up.
 
 ### Broken robots
 Broken robots are new scrap: curled-up robots found on moons, in one of the robot colours. They're heavy and carried two-handed. Research one at a bench (**Repair into a new robot**), and by the deadline it's another research robot, in the same colour.
@@ -191,11 +214,18 @@ Hand-painted colours replace the whole colour texture. The eye glow, shine and b
 - `tools/robot_palettes.py` also renders preview PNGs for checking.
 
 ## Modded scrap
-Other mods can make their scrap researchable by shipping a `CompanyRnD.json` anywhere in their plugin folder:
+All modded scrap can be researched. The mod works out its tags in this order, and stops at the first one that has any:
+1. Other mods' `CompanyRnD.json` files and the `ExtraTags` setting.
+2. Our patches for popular scrap mods, in `src/CompanyRnD/Resources/scrap_patches.json` (item names and tags only). `tools/check_scrap_patches.py` checks them.
+3. Guesses from the item's name.
+
+It also matches any item a recipe asks for by name. If all that gives the scrap no project that never runs out, it also counts as the **closest vanilla scrap**. That's decided by the words and spelling of its name, whether it's conductive metal and whether it's two-handed (`ScrapMatch.cs`). It's never matched to the Apparatus, Shotgun or Kitchen knife, so those stay special. The result is meant to be the same on every PC with the same mods and tags.
+
+Other mods can choose their scrap's uses by shipping a `CompanyRnD.json` anywhere in their plugin folder:
 ```json
 { "items": { "Golden Spoon": ["metal"], "Leaf Blower": ["air", "noisy"] } }
 ```
-The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`, `navigation`, `optics`, `floaty`, `electronic`, `noisy`, `chemical` and `explosive`. Players can also add tags in the config (`ExtraTags`), and the mod guesses tags from item names when nothing else covers an item.
+The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`, `navigation`, `optics`, `floaty`, `electronic`, `noisy`, `chemical` and `explosive`, plus one for each kind of vanilla gear (in the table under "Upgrading vanilla gear"). Players can also add tags in the config (`ExtraTags`), and the mod guesses tags from item names when nothing else covers an item.
 
 ## Config
 `BepInEx/config/nine78.companyrnd.cfg` has these settings:
@@ -215,7 +245,7 @@ The defaults play exactly like the mod without them. **The host's settings apply
 |---|---|---|
 | `Gear - <name>` | `Enabled` | Off: it can't be researched, bought, made or used, and passive effects stop. |
 | `Vanilla - <item>` | `Enabled` | Off: that item works like vanilla, even if it was upgraded before. |
-| `Scrap and specimens` | one per item | Off: the scrap doesn't spawn, or the Specimen Jar can't collect that specimen. Any you already have can still be researched. |
+| `Scrap and specimens` | one per item | Off: the scrap doesn't spawn, the Specimen Jar can't collect that specimen, or that trap can't be packed up. Any you already have can still be researched. |
 | both item sections | `<Path>Gain` (0 to 100, default 1) | Multiplies what each level gives. 2 = each level counts as two, 0.5 = as half, **0 = turns that path off**. |
 | both item sections | `<Path>CostCurve` (0 to 100, default 0) | Scrap cost: step *n* takes curve^(n-1) pieces, so 1 = always one piece and 3 = 1, 3, 9... Values below 1 count as 1, except **0, which uses `CostCurveBase`** from `[Balance]`. |
 

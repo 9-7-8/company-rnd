@@ -86,6 +86,7 @@ namespace CompanyRnD
             foreach (var id in Gadgets)
                 yield return GadgetTest(id, "outside");
             yield return RelayTest();
+            yield return TrapTest();
 
             // inside the facility
             var node = RoundManager.Instance.insideAINodes?.FirstOrDefault(n => n != null);
@@ -126,6 +127,101 @@ namespace CompanyRnD
             for (float t = 0; t < 90 && !sor.inShipPhase; t += 1f) yield return new WaitForSecondsRealtime(1f);
             yield return new WaitForSecondsRealtime(6f);
             if (sor.inShipPhase) Pass($"take off from {where}", ""); else Fail($"take off from {where}", "still not in orbit after 90 s");
+        }
+
+        /// <summary>Packing up traps: only when they're off (by the Trap Jammer or the terminal), never a Portable Mine.
+        /// Checks the prompt's own aiming, the host's decision, that the trap goes and the item appears, and what it's for.</summary>
+        static IEnumerator TrapTest()
+        {
+            yield return TrapCase("turret", TrapItems.Prefab<Turret>(), TrapItems.TurretName, "smg", byTerminal: false);
+            yield return TrapCase("landmine", TrapItems.Prefab<Landmine>(), TrapItems.MineName, "mine", byTerminal: true);
+
+            // our own mine: free to make, so it can't become scrap
+            var old = new HashSet<Landmine>(UnityEngine.Object.FindObjectsOfType<Landmine>());
+            Weapons.PlaceMine(P.transform.position + P.transform.forward * 1.8f);
+            yield return new WaitForSecondsRealtime(1f);
+            var ours = UnityEngine.Object.FindObjectsOfType<Landmine>().FirstOrDefault(m => !old.Contains(m));
+            if (ours == null) { Fail("pack up: Portable Mine", "it wasn't placed"); yield break; }
+            ours.ToggleMineServerRpc(false);
+            yield return new WaitForSecondsRealtime(1f);
+            Net.Send(new Request { Type = "packup", Name = ours.NetworkObjectId.ToString() });
+            yield return new WaitForSecondsRealtime(1.5f);
+            Check("pack up: a Portable Mine is refused", () => ours != null && ours.NetworkObject.IsSpawned ? null : "it was packed up");
+            if (ours != null && ours.NetworkObject.IsSpawned) ours.NetworkObject.Despawn(true);
+        }
+
+        static IEnumerator TrapCase(string name, GameObject prefab, string itemName, string gear, bool byTerminal)
+        {
+            if (prefab == null) { Fail($"pack up a {name}", "the game has none to copy"); yield break; }
+            var at = P.transform.position + P.transform.forward * 1.8f;
+            if (Physics.Raycast(at + Vector3.up * 2f, Vector3.down, out var floor, 6f, StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore)) at = floor.point;
+            var go = UnityEngine.Object.Instantiate(prefab, at, Quaternion.identity, RoundManager.Instance.mapPropsContainer?.transform);
+            var no = go.GetComponent<NetworkObject>();
+            no.Spawn(true);
+            yield return new WaitForSecondsRealtime(2f);
+            ulong id = no.NetworkObjectId;
+            string why = null;
+            Check($"pack up a {name}: not while it's on", () => TrapItems.ItemFor(no, out why) == itemName && why != null ? null : $"item {TrapItems.ItemFor(no, out _) ?? "none"}, reason {why ?? "none"}");
+            Net.Send(new Request { Type = "packup", Name = id.ToString() });
+            yield return new WaitForSecondsRealtime(1.5f);
+            Check($"pack up a {name}: the host refuses while it's on", () => no != null && no.IsSpawned ? null : "it was packed up");
+            if (no == null || !no.IsSpawned) yield break;
+
+            if (byTerminal)
+            {
+                var code = go.GetComponentInChildren<TerminalAccessibleObject>(true);
+                if (code == null) { Fail($"pack up a {name}: terminal", "it has no terminal code"); no.Despawn(true); yield break; }
+                code.CallFunctionFromTerminal();
+            }
+            else GearUse.OnHost(new Request { Type = "use", GearId = "jammer", Value = 1, Pos = new[] { at.x, at.y, at.z } });
+            yield return new WaitForSecondsRealtime(1f);
+            why = null;
+            Check($"pack up a {name}: ready once the {(byTerminal ? "terminal" : "Trap Jammer")} switches it off", () => TrapItems.ItemFor(no, out why) == itemName && why == null ? null : why ?? "can't be packed up");
+
+            // the prompt's own aiming: look straight at it
+            var cam = P.gameplayCamera.transform; var keep = cam.rotation;
+            var turret = go.GetComponentInChildren<Turret>(true);
+            var middle = turret != null && turret.centerPoint != null ? turret.centerPoint.position : go.GetComponentInChildren<Landmine>(true)?.transform.position ?? at;
+            cam.rotation = Quaternion.LookRotation(middle - cam.position);
+            var aimed = TrapItems.Target(P, refresh: true);
+            cam.rotation = Quaternion.LookRotation(cam.position - middle);
+            var away = TrapItems.Target(P);
+            cam.rotation = keep;
+            Check($"pack up a {name}: found when you look at it, not away", () => aimed != no ? $"looking at it finds {(aimed == null ? "nothing" : aimed.name)} ({Vector3.Distance(cam.position, middle):0.0} m away)" : away == no ? "found while looking away" : null);
+
+            var old = new HashSet<GrabbableObject>(UnityEngine.Object.FindObjectsOfType<GrabbableObject>());
+            Net.Send(new Request { Type = "packup", Name = id.ToString() });
+            Net.Send(new Request { Type = "packup", Name = id.ToString() }); // twice, as if two players finished together
+            yield return new WaitForSecondsRealtime(2.5f);
+            var items = UnityEngine.Object.FindObjectsOfType<GrabbableObject>().Where(g => !old.Contains(g) && g.itemProperties.itemName == itemName).ToList();
+            Check($"pack up a {name}: the trap is gone", () => go == null && !NetworkManager.Singleton.SpawnManager.SpawnedObjects.ContainsKey(id) ? null : "still there");
+            Check($"pack up a {name}: the game's searches find it", () => items.Count == 0 ? "not found" : null);
+            Check($"pack up a {name}: exactly one item appears", () => items.Count == 1 ? null : $"{items.Count} items");
+            if (items.Count > 0)
+            {
+                var it = items[0];
+                var box = it.GetComponent<BoxCollider>();
+                var rends = it.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled).ToList();
+                Check($"pack up a {name}: it looks right, and is heavy scrap worth something", () =>
+                    rends.Count == 0 ? "invisible" : rends.Any(r => r.sharedMaterials.Any(m => m == null || m.shader == null || m.shader.name.Contains("Error"))) ? "pink"
+                    : it.transform.Find("Look")?.GetComponent<MeshFilter>() != null ? "still the stand-in box"
+                    : !it.itemProperties.twoHanded || !it.itemProperties.isScrap || it.scrapValue <= 0 ? $"two-handed {it.itemProperties.twoHanded}, scrap {it.itemProperties.isScrap}, value {it.scrapValue}"
+                    : box.size.magnitude > 2.5f || box.size.magnitude < 0.15f ? $"odd size {box.size}" : null);
+                Check($"pack up a {name}: it stays near where the trap was", () => Vector3.Distance(it.transform.position, at) < 2.5f ? null : $"{Vector3.Distance(it.transform.position, at):0.0} m away");
+                Note($"{itemName}: size {box.size}, value {it.scrapValue}, {Vector3.Distance(it.transform.position, at):0.0} m from the trap");
+
+                // really pick it up
+                if (P.currentlyHeldObjectServer != null) { P.DiscardHeldObject(); yield return new WaitForSecondsRealtime(1.5f); }
+                yield return Runner.GrabReturned(P, it.NetworkObjectId);
+                for (float t = 0; t < 4 && P.currentlyHeldObjectServer != it; t += 0.25f) yield return new WaitForSecondsRealtime(0.25f);
+                Check($"pack up a {name}: you can carry it", () => P.currentlyHeldObjectServer == it ? null : "couldn't pick it up");
+                if (P.currentlyHeldObjectServer == it) { P.DiscardHeldObject(); yield return new WaitForSecondsRealtime(1.5f); }
+                if (it != null && it.NetworkObject.IsSpawned) it.NetworkObject.Despawn(true);
+            }
+            Check($"pack up a {name}: it researches into the right gear", () =>
+                !Catalog.GearFedBy(itemName).Any(g => g.Id == gear) ? $"doesn't feed {gear}" : null);
+            if (!byTerminal) yield return new WaitForSecondsRealtime(10f); // the jammer tries to switch the packed-up turret back on: that must not cause an error
+            if (no != null && no.IsSpawned) no.Despawn(true);
         }
 
         // ------------------------------------------------------------ helpers

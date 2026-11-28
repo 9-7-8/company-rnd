@@ -12,7 +12,7 @@ namespace CompanyRnD
     {
         public const string Guid = "nine78.companyrnd";
         public const string Name = "Company R&D";
-        public const string Version = "0.4.0";
+        public const string Version = "0.5.0";
 
         internal static ManualLogSource Log;
         internal static Cfg Config2;
@@ -28,6 +28,7 @@ namespace CompanyRnD
             BrokenRobotItem.Register(Stations.Bundle);
             UsableItems.Register();
             Specimens.Register();
+            TrapItems.Register();   // last: saves store items by their place in the list
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
 
             // A persistent object that runs the bench, research checks and the menu
@@ -46,8 +47,12 @@ namespace CompanyRnD
         {
             try
             {
-                var oldPath = System.IO.Path.Combine(Paths.ConfigPath, "isa" + "bel.companyrnd.cfg");   // the 0.3.x name
-                if (!System.IO.File.Exists(oldPath)) return;
+                // the 0.3.x file: the other one whose name ends the same way
+                const string End = ".companyrnd.cfg";
+                var oldPath = System.Array.Find(System.IO.Directory.GetFiles(Paths.ConfigPath, "*" + End), f =>
+                    f.EndsWith(End, System.StringComparison.OrdinalIgnoreCase)
+                    && !string.Equals(System.IO.Path.GetFileName(f), Guid + ".cfg", System.StringComparison.OrdinalIgnoreCase));
+                if (oldPath == null) return;
                 if (!System.IO.File.Exists(Config.ConfigFilePath) || new System.IO.FileInfo(Config.ConfigFilePath).Length == 0)
                 {
                     System.IO.File.Copy(oldPath, Config.ConfigFilePath, true);
