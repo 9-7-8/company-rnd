@@ -9,14 +9,13 @@ namespace CompanyRnD
     /// Only the player who used it sees the dots.</summary>
     internal static class Lidar
     {
-        static Material dotMat;
 
         public static float Range(int lvl) => 15f + 5f * lvl;
         public static float Seconds(int lvl) => 4f + 2f * lvl;
 
         public static void Pulse(Vector3 from, int lvl)
         {
-            var mat = DotMaterial();
+            var mat = Glow(new Color(0.3f, 0.95f, 1f));
             if (mat == null) { Plugin.Log.LogWarning("LIDAR: no material for the dots"); return; }
             int rays = 600 + 200 * lvl;
             float range = Range(lvl);
@@ -53,7 +52,7 @@ namespace CompanyRnD
         }
 
         /// <summary>A small octahedron at every point, all in one mesh (8 triangles each).</summary>
-        static Mesh Dots(List<Vector3> pts, float s)
+        internal static Mesh Dots(List<Vector3> pts, float s)
         {
             var v = new List<Vector3>(pts.Count * 6); var t = new List<int>(pts.Count * 24);
             int[] faces = { 0, 2, 4, 2, 1, 4, 1, 3, 4, 3, 0, 4, 2, 0, 5, 1, 2, 5, 3, 1, 5, 0, 3, 5 };
@@ -70,19 +69,20 @@ namespace CompanyRnD
             return m;
         }
 
-        /// <summary>A glowing cyan copy of one of our bundle materials (they already use the game's own Lit shader).</summary>
-        static Material DotMaterial()
+        static readonly Dictionary<Color, Material> glows = new Dictionary<Color, Material>();
+        /// <summary>A glowing copy of one of our bundle materials in one colour (they already use the game's own Lit shader).</summary>
+        internal static Material Glow(Color c)
         {
-            if (dotMat != null) return dotMat;
+            if (glows.TryGetValue(c, out var m) && m != null) return m;
             Stations.FixShaders();
             var src = Stations.Bundle?.LoadAsset<Material>("Prop_TeleporterCore");
             if (src == null) return null;
-            dotMat = new Material(src) { name = "CompanyRnD_LidarDot" };
-            var cyan = new Color(0.3f, 0.95f, 1f);
-            dotMat.SetTexture("_BaseColorMap", null); dotMat.SetColor("_BaseColor", cyan);
-            dotMat.SetTexture("_EmissiveColorMap", null);
-            dotMat.SetColor("_EmissiveColor", cyan * 6f); dotMat.SetColor("_EmissiveColorLDR", cyan);
-            return dotMat;
+            m = new Material(src) { name = "CompanyRnD_Glow" };
+            m.SetTexture("_BaseColorMap", null); m.SetColor("_BaseColor", c);
+            m.SetTexture("_EmissiveColorMap", null);
+            m.SetColor("_EmissiveColor", c * 6f); m.SetColor("_EmissiveColorLDR", c);
+            glows[c] = m;
+            return m;
         }
     }
 }

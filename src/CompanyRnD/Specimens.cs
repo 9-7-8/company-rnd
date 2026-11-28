@@ -1,0 +1,232 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using GameNetcodeStuff;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace CompanyRnD
+{
+    /// <summary>Specimens (TECH-TREE "Specimens"): the Specimen Jar catches small creatures (dead, stunned or shrunk;
+    /// at effect level 3 anything small, even awake) and takes tissue samples from living big ones. Specimens and
+    /// samples are research inputs for the specimen gear, which is placed or used here too.</summary>
+    internal static class Specimens
+    {
+        internal class Kind { public string Key, Name; public string[] Enemy; public bool Big; public string Item => Big ? $"{Name} tissue sample" : $"{Name} specimen"; }
+        public static readonly Kind[] Kinds =
+        {
+            new Kind { Key = "hoarder", Name = "Hoarding bug", Enemy = new[] { "hoarding bug", "hoarderbug" } },
+            new Kind { Key = "spore", Name = "Spore lizard", Enemy = new[] { "puffer", "spore lizard" } },
+            new Kind { Key = "blob", Name = "Hygrodere", Enemy = new[] { "blob", "hygrodere" } },
+            new Kind { Key = "flea", Name = "Snare flea", Enemy = new[] { "centipede", "snare flea" } },
+            new Kind { Key = "bracken", Name = "Bracken", Enemy = new[] { "flowerman", "bracken" } },
+            new Kind { Key = "coil", Name = "Coil-head", Enemy = new[] { "spring", "coil-head", "coilhead" } },
+            new Kind { Key = "jester", Name = "Jester", Enemy = new[] { "jester" } },
+            new Kind { Key = "worm", Name = "Earth Leviathan", Big = true, Enemy = new[] { "earth leviathan", "sandworm" } },
+            new Kind { Key = "giant", Name = "Forest Keeper", Big = true, Enemy = new[] { "forestgiant", "forest giant", "forest keeper" } },
+            new Kind { Key = "oldbird", Name = "Old Bird", Big = true, Enemy = new[] { "radmech", "old bird" } },
+            new Kind { Key = "dog", Name = "Eyeless dog", Big = true, Enemy = new[] { "mouthdog", "eyeless dog" } },
+        };
+        public static string ItemOf(string key) => Kinds.First(k => k.Key == key).Item;
+        public static string[] TissueItems => Kinds.Where(k => k.Big).Select(k => k.Item).ToArray();
+
+        public static Kind KindOf(EnemyAI e)
+        {
+            var n = (e?.enemyType?.enemyName ?? "").Trim().ToLowerInvariant();
+            return n == "" ? null : Kinds.FirstOrDefault(k => k.Enemy.Contains(n));
+        }
+
+        /// <summary>The specimen and sample items: our jar model (or a small bottle for samples).</summary>
+        public static void Register()
+        {
+            foreach (var k in Kinds)
+                UsableItems.Make(null, k.Item, k.Big ? "Flask" : "Jar of pickles", k.Big ? "StimShot" : "SpecimenJar",
+                    Color.white, scrap: true, rarity: 0, min: k.Big ? 60 : 40, max: k.Big ? 120 : 90, weight: k.Big ? 1.03f : 1.1f);
+        }
+
+        // ---------------- the jar ----------------
+        public static float Reach(int lvl) => 2.2f + 0.4f * lvl;
+
+        /// <summary>Local: is there something to catch right in front? Explains why not, if not.</summary>
+        public static bool CanJar(PlayerControllerB p, int lvl, out EnemyAI target, out string why)
+        {
+            target = null; why = "Nothing close enough to catch.";
+            var cam = p.gameplayCamera.transform;
+            float best = float.MaxValue;
+            foreach (var e in RoundManager.Instance.SpawnedEnemies)
+            {
+                if (e == null) continue;
+                var to = e.transform.position + Vector3.up * 0.4f - cam.position;
+                float d = to.magnitude;
+                if (d > Reach(lvl) + (KindOf(e)?.Big == true ? 2f : 0f) || Vector3.Angle(cam.forward, to) > 55f || d >= best) continue;
+                best = d; target = e;
+            }
+            if (target == null) return false;
+            var k = KindOf(target);
+            if (k == null) { why = "The jar doesn't know what that is."; target = null; return false; }
+            if (k.Big)
+            {
+                if (target.isEnemyDead) { why = "Samples have to come from a living one."; target = null; return false; }
+                if (sampled.Contains(target.NetworkObjectId)) { why = "You already took a sample from this one."; target = null; return false; }
+                return true;
+            }
+            if (target.isEnemyDead || target.stunNormalizedTimer > 0f || Weapons.IsShrunk(target) || lvl >= 3) return true;
+            why = "It's too lively. Stun it, shrink it or kill it first."; target = null; return false;
+        }
+        static readonly HashSet<ulong> sampled = new HashSet<ulong>();
+
+        /// <summary>Host: catch it (or take a sample) and put the item at the player's feet.</summary>
+        public static void HostJar(Request r)
+        {
+            if (!ulong.TryParse(r.Name, out var id) || !NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(id, out var no)) return;
+            var e = no.GetComponent<EnemyAI>(); var k = KindOf(e);
+            if (e == null || k == null) return;
+            var at = new Vector3(r.Pos[0], r.Pos[1], r.Pos[2]);
+            if (k.Big)
+            {
+                if (e.isEnemyDead || !sampled.Add(id)) return;
+                Net.NoticeAllRaw(new Reply { Type = "sampled", NetId = id });
+                UsableItems.SpawnScrapByName(k.Item, at);
+                Net.NoticeAll($"Got a {k.Item}!");
+                return;
+            }
+            UsableItems.SpawnScrapByName(k.Item, at);
+            Net.NoticeAll($"Caught a {k.Name}!");
+            if (!e.isEnemyDead) e.KillEnemyOnOwnerClient(true); // gone into the jar
+            else if (e.NetworkObject.IsSpawned) e.NetworkObject.Despawn(true);
+        }
+        public static void MarkSampled(ulong id) => sampled.Add(id);
+
+        // ---------------- specimen gear ----------------
+        /// <summary>Bracken: players the enemies can't see right now (host), by client id.</summary>
+        static readonly Dictionary<ulong, float> cloaked = new Dictionary<ulong, float>();
+        /// <summary>Spore lizard: clouds enemies can't see into (host).</summary>
+        static readonly List<(Vector3 at, float r, float until)> clouds = new List<(Vector3, float, float)>();
+
+        public static bool Unseen(PlayerControllerB p)
+        {
+            if (p == null) return false;
+            if (cloaked.TryGetValue(p.playerClientId, out var until) && Time.time < until) return true;
+            var pos = p.transform.position;
+            foreach (var c in clouds) if (Time.time < c.until && Vector3.Distance(pos, c.at) < c.r) return true;
+            return false;
+        }
+
+        public static float CloudRadius(int l) => 4f + l;
+        public static float CloudSeconds(int l) => 10f + 5f * l;
+        public static float SlimeSeconds(int l) => 20f + 10f * l;
+        public static float HookReach(int l) => 10f + 4f * l;
+        public static float CloakSeconds(int l) => 5f + 2.5f * l;
+        public static float StasisSeconds(int l) => 8f + 4f * l;
+        public static float DecoySeconds(int l) => 15f + 5f * l;
+
+        /// <summary>Host: a specimen gear item was used.</summary>
+        public static void OnHost(Request r)
+        {
+            var at = new Vector3(r.Pos[0], r.Pos[1], r.Pos[2]);
+            int lvl = Mathf.Max(1, r.Value);
+            switch (r.GearId)
+            {
+                case "jar": HostJar(r); return;
+                case "cloak": cloaked[(ulong)r.Slot] = Time.time + CloakSeconds(lvl); return;
+                case "sporebomb": clouds.RemoveAll(c => Time.time > c.until); clouds.Add((at, CloudRadius(lvl), Time.time + CloudSeconds(lvl))); break;
+            }
+            float secs = r.GearId == "sporebomb" ? CloudSeconds(lvl) : r.GearId == "slimetrap" ? SlimeSeconds(lvl) : r.GearId == "decoy" ? DecoySeconds(lvl) : 600f;
+            Net.NoticeAllRaw(new Reply { Type = "placed", Item = r.GearId, Slot = lvl, Pos = new[] { at.x, at.y, at.z, secs } });
+        }
+
+        /// <summary>Every player's game: show a placed thing; the host also runs what it does.</summary>
+        public static void Placed(string gearId, int lvl, float[] pos)
+        {
+            var at = new Vector3(pos[0], pos[1], pos[2]);
+            if (Physics.Raycast(at + Vector3.up * 0.5f, Vector3.down, out var hit, 3f, StartOfRound.Instance.collidersAndRoomMaskAndDefault)) at = hit.point;
+            float secs = pos[3];
+            var go = new GameObject("CompanyRnD." + gearId);
+            go.transform.position = at;
+            Color col; List<Vector3> pts;
+            switch (gearId)
+            {
+                case "sporebomb": col = new Color(0.55f, 1f, 0.35f); pts = Cloud(at + Vector3.up * 1f, CloudRadius(lvl), 260); break;
+                case "slimetrap": col = new Color(0.3f, 1f, 0.5f); pts = Disc(at, 2.5f, 140); break;
+                case "stasis": col = new Color(0.5f, 0.9f, 1f); pts = Ring(at, 0.6f, 40); break;
+                default: col = new Color(1f, 0.45f, 0.8f); pts = Ring(at, 0.4f, 30); break; // decoy
+            }
+            var mat = Lidar.Glow(col);
+            if (mat != null)
+            {
+                var mf = go.AddComponent<MeshFilter>(); mf.sharedMesh = Lidar.Dots(pts.Select(p => p - at).ToList(), gearId == "sporebomb" ? 0.06f : 0.04f);
+                var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = mat; mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            if (gearId == "decoy" && JesterTune != null)
+            {
+                var a = go.AddComponent<AudioSource>(); a.clip = JesterTune; a.loop = true; a.spatialBlend = 1f; a.maxDistance = 30f; a.rolloffMode = AudioRolloffMode.Linear; a.Play();
+            }
+            var b = go.AddComponent<PlacedThing>(); b.GearId = gearId; b.Level = lvl; b.Until = Time.time + secs;
+        }
+
+        static List<Vector3> Cloud(Vector3 c, float r, int n) { var l = new List<Vector3>(); for (int i = 0; i < n; i++) l.Add(c + Random.insideUnitSphere * r * 0.8f); return l; }
+        static List<Vector3> Disc(Vector3 c, float r, int n) { var l = new List<Vector3>(); for (int i = 0; i < n; i++) { var v = Random.insideUnitCircle * r; l.Add(c + new Vector3(v.x, 0.03f, v.y)); } return l; }
+        static List<Vector3> Ring(Vector3 c, float r, int n) { var l = new List<Vector3>(); for (int i = 0; i < n; i++) { float a = i * Mathf.PI * 2f / n; l.Add(c + new Vector3(Mathf.Cos(a) * r, 0.05f, Mathf.Sin(a) * r)); } return l; }
+
+        internal class PlacedThing : MonoBehaviour
+        {
+            public string GearId; public int Level; public float Until; float next;
+            void Update()
+            {
+                if (Time.time > Until) { var mf = GetComponent<MeshFilter>(); if (mf) Destroy(mf.sharedMesh); Destroy(gameObject); return; }
+                if (!Net.IsHost || Time.time < next) return;
+                next = Time.time + 0.2f;
+                var enemies = RoundManager.Instance?.SpawnedEnemies;
+                if (enemies == null) return;
+                switch (GearId)
+                {
+                    case "slimetrap":
+                        foreach (var e in enemies)
+                            if (e != null && !e.isEnemyDead && e.agent != null && Vector3.Distance(e.transform.position, transform.position) < 2.5f)
+                                e.agent.speed = Mathf.Min(e.agent.speed, 1.2f);
+                        break;
+                    case "stasis":
+                        foreach (var e in enemies)
+                            if (e != null && !e.isEnemyDead && Vector3.Distance(e.transform.position, transform.position) < 1.3f)
+                            { e.SetEnemyStunned(true, StasisSeconds(Level), null); Until = Time.time + 1f; enabled = false; Invoke(nameof(Gone), 1f); return; }
+                        break;
+                    case "decoy":
+                        if (Time.frameCount % 5 == 0) RoundManager.Instance.PlayAudibleNoise(transform.position, 30f, 0.9f, 0, false, 0);
+                        break;
+                }
+            }
+            void Gone() { var mf = GetComponent<MeshFilter>(); if (mf) Destroy(mf.sharedMesh); Destroy(gameObject); }
+        }
+
+        // ---------------- Ceiling Hook: pulls you to where you're looking ----------------
+        public static void Hook(PlayerControllerB p, int lvl)
+        {
+            var cam = p.gameplayCamera.transform;
+            if (!Physics.Raycast(cam.position, cam.forward, out var hit, HookReach(lvl), StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore))
+            { HUDManager.Instance?.DisplayTip("Ceiling Hook", "Nothing in reach to hook onto.", false, false, ""); return; }
+            p.StartCoroutine(Pull(p, hit.point + hit.normal * 0.6f));
+        }
+
+        static IEnumerator Pull(PlayerControllerB p, Vector3 to)
+        {
+            float end = Time.time + 1.2f;
+            while (Time.time < end && p != null && !p.isPlayerDead)
+            {
+                var d = to - p.transform.position;
+                if (d.magnitude < 0.4f) break;
+                p.thisController.Move(Vector3.ClampMagnitude(d, 18f * Time.deltaTime));
+                p.fallValue = 0f; p.fallValueUncapped = 0f;
+                yield return null;
+            }
+            if (p != null) { p.fallValue = 0f; p.fallValueUncapped = 0f; }
+        }
+
+        public static AudioClip JesterTune;
+        public static void BorrowSounds()
+        {
+            var jester = StartOfRound.Instance?.levels?.SelectMany(l => (l?.Enemies ?? new List<SpawnableEnemyWithRarity>()).Concat(l?.OutsideEnemies ?? new List<SpawnableEnemyWithRarity>()))
+                .Select(s => s?.enemyType?.enemyPrefab?.GetComponent<JesterAI>()).FirstOrDefault(j => j != null);
+            if (jester != null) JesterTune = jester.popGoesTheWeaselTheme;
+        }
+    }
+}

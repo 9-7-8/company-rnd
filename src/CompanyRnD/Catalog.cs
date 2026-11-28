@@ -65,11 +65,11 @@ namespace CompanyRnD
                 DescribeLevel = l => $"{Math.Round(100 * (1 - Effects.PlatingMult(l)))}% less damage" },
             new GearDef {
                 Id = "hushed", Name = "Hushed Steps", Effect = "Enemies hear you from less far away.",
-                Items = new[] { "Whoopie cushion", "Toilet paper" }, Tags = new[] { "soft" }, BasePrice = 50, MaxEffect = 5,
+                Items = new[] { "Whoopie cushion", "Toilet paper", "Earth Leviathan tissue sample", "Forest Keeper tissue sample", "Old Bird tissue sample", "Eyeless dog tissue sample" }, Tags = new[] { "soft" }, BasePrice = 50, MaxEffect = 5,
                 DescribeLevel = l => $"heard {Math.Round(100 * (1 - GearEffects.HushedMult(l)))}% less far" },
             new GearDef {
                 Id = "lowprofile", Name = "Low Profile", Effect = "Enemies see you from less far away.",
-                Items = new[] { "Comedy", "Tragedy" }, Tags = new[] { "disguise" }, BasePrice = 70, MaxEffect = 5,
+                Items = new[] { "Comedy", "Tragedy", "Earth Leviathan tissue sample", "Forest Keeper tissue sample", "Old Bird tissue sample", "Eyeless dog tissue sample" }, Tags = new[] { "disguise" }, BasePrice = 70, MaxEffect = 5,
                 DescribeLevel = l => $"seen {Math.Round(100 * (1 - GearEffects.LowProfileMult(l)))}% less far" },
             new GearDef {
                 Id = "headlamp", Name = "Headlamp", Effect = "A hands-free light that's always on.",
@@ -156,6 +156,35 @@ namespace CompanyRnD
                 Items = new[] { "Apparatus", "Chemical jug" }, Tags = new[] { "chemical" }, Requires = "arc", BasePrice = 220, MaxEffect = 4, Battery = 0.15f, Cooldown = 0.8f,
                 Look = "Zap gun", Tint = new UnityEngine.Color(0.55f, 0.95f, 1f),
                 DescribeLevel = l => $"+{2 + l} s frozen per hit, up to 20 s" },
+            // ---- specimens ----
+            new GearDef {
+                Id = "jar", Name = "Specimen Jar", Effect = "Catch a small creature (dead, stunned or shrunk), or take a tissue sample from a living big one.",
+                Items = new[] { "Jar of pickles" }, BasePrice = 60, MaxEffect = 3, Cooldown = 2f, Look = "Jar of pickles", Model = "SpecimenJar",
+                DescribeLevel = l => $"reach {Specimens.Reach(l):0.#} m" + (l >= 3 ? ", catches small creatures even awake" : "") },
+            new GearDef {
+                Id = "sporebomb", Name = "Spore Bomb", Effect = "Bursts into a spore cloud. Enemies can't see anyone inside it.",
+                Items = new[] { Specimens.ItemOf("spore") }, BasePrice = 70, MaxEffect = 4, Cooldown = 20f, Look = "Easter egg", Tint = new UnityEngine.Color(0.55f, 1f, 0.4f),
+                DescribeLevel = l => $"{Specimens.CloudRadius(l):0} m cloud for {Specimens.CloudSeconds(l):0} s" },
+            new GearDef {
+                Id = "slimetrap", Name = "Slime Trap", Effect = "Leaves a sticky puddle that slows enemies down.",
+                Items = new[] { Specimens.ItemOf("blob") }, BasePrice = 60, MaxEffect = 4, Cooldown = 10f, Look = "Jar of pickles", Tint = new UnityEngine.Color(0.35f, 1f, 0.5f),
+                DescribeLevel = l => $"lasts {Specimens.SlimeSeconds(l):0} s" },
+            new GearDef {
+                Id = "hook", Name = "Ceiling Hook", Effect = "A short grapple: pulls you up to the ledge or ceiling you're looking at.",
+                Items = new[] { Specimens.ItemOf("flea") }, BasePrice = 80, MaxEffect = 4, Cooldown = 5f, Look = "Spray paint", Tint = new UnityEngine.Color(0.6f, 0.6f, 0.65f),
+                DescribeLevel = l => $"reach {Specimens.HookReach(l):0} m" },
+            new GearDef {
+                Id = "cloak", Name = "Shade Cloak", Effect = "Enemies can't see you for a short time.",
+                Items = new[] { Specimens.ItemOf("bracken") }, BasePrice = 120, MaxEffect = 4, Cooldown = 30f, Look = "Tragedy", Tint = new UnityEngine.Color(0.3f, 0.3f, 0.38f),
+                DescribeLevel = l => $"unseen for {Specimens.CloakSeconds(l):0.#} s" },
+            new GearDef {
+                Id = "stasis", Name = "Stasis Mine", Effect = "Freezes the first enemy that steps on it.",
+                Items = new[] { Specimens.ItemOf("coil") }, BasePrice = 90, MaxEffect = 4, Cooldown = 5f, Look = "Stun grenade", Tint = new UnityEngine.Color(0.5f, 0.9f, 1f),
+                DescribeLevel = l => $"frozen for {Specimens.StasisSeconds(l):0} s" },
+            new GearDef {
+                Id = "decoy", Name = "Music Box Decoy", Effect = "Plays a tune that draws enemies to it.",
+                Items = new[] { Specimens.ItemOf("jester") }, BasePrice = 90, MaxEffect = 4, Cooldown = 20f, Look = "Toy robot", Tint = new UnityEngine.Color(1f, 0.5f, 0.8f),
+                DescribeLevel = l => $"plays for {Specimens.DecoySeconds(l):0} s" },
             new GearDef {
                 Id = "floatvest", Name = "Float Vest", Effect = "Sink more slowly and hold your breath longer.",
                 Items = new[] { "Rubber Ducky", "Plastic fish" }, Tags = new[] { "floaty" }, BasePrice = 35, MaxEffect = 4,

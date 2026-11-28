@@ -60,6 +60,23 @@ Carried like any item; **LMB** uses it. Bought or taken, it appears at your feet
 
 The four guns run on a **battery** (the battery is the magazine) and recharge on the ship's charger. Their **effect** track raises damage, and their **battery** track gives more shots per charge.
 
+### Specimens
+Research the **Specimen Jar** (from a Jar of pickles), then hold it up to a creature and press **LMB**:
+- **Small creatures** go into the jar if they're dead, stunned or shrunk (at effect level 3, even awake). The creature is gone and a **specimen** appears at your feet.
+- **Big creatures** (Earth Leviathan, Forest Keeper, Old Bird, Eyeless dog) give a **tissue sample** instead. They have to be alive, and each one only gives one sample. Samples feed Hushed Steps and Low Profile.
+
+| Specimen | Researches into | Does |
+|---|---|---|
+| Spore lizard | Spore Bomb | A cloud of spores; enemies can't see anyone inside it |
+| Hygrodere | Slime Trap | A sticky puddle that slows enemies |
+| Snare flea | Ceiling Hook | Pulls you up to the ledge or ceiling you're looking at |
+| Bracken | Shade Cloak | Enemies can't see you for a few seconds |
+| Coil-head | Stasis Mine | Freezes the first enemy that steps on it |
+| Jester | Music Box Decoy | Plays the jester's tune and draws enemies to it |
+| Hoarding bug | Hoarder Satchel (not built yet) | |
+
+Live displays (keeping specimens in tanks at the base) aren't built yet.
+
 **Research hints:** the first time you pick up scrap that can be researched but never has been, a tip on the right says so.
 
 **New scrap:** **broken teleporter cores** (a glowing purple crystal) and **cracked jetpack thrusters** (feed Featherfall) turn up on moons.

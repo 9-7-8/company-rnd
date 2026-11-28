@@ -138,6 +138,7 @@ namespace CompanyRnD
         static bool Hidden(EnemyAI ai, PlayerControllerB pl, int range)
         {
             if (pl == null) return false;
+            if (Specimens.Unseen(pl)) return true; // Shade Cloak, or inside a Spore Bomb cloud
             int lvl = Effects.LevelOf(pl, "lowprofile");
             if (lvl <= 0) return false;
             var eye = ai.eye != null ? ai.eye.position : ai.transform.position;
