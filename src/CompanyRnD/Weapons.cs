@@ -98,6 +98,7 @@ namespace CompanyRnD
                     var door = h.collider.GetComponentInParent<DoorLock>() ?? h.collider.GetComponentInChildren<DoorLock>();
                     if (door == null || !door.isLocked) continue;
                     door.UnlockDoorSyncWithServer();
+                    TestLog.Log("HAMMER", $"broke_lock at={TestLog.P(door.transform.position)}");
                     HUDManager.Instance?.DisplayTip(HammerName, "The lock gives way.", false, false, "");
                     break;
                 }
@@ -145,6 +146,7 @@ namespace CompanyRnD
                 {
                     int lvl = Level("frag");
                     // every player's game runs this, the way landmines do: each handles its own player and the enemies
+                    TestLog.Log("FRAG", $"exploded at={TestLog.P(at)} kill_m={2f + 0.5f * lvl:0.0} hurt_m={5f + lvl:0} lvl={lvl} enemies_within_hurt={Object.FindObjectsOfType<EnemyAI>().Count(x => !x.isEnemyDead && Vector3.Distance(x.transform.position, at) < 5f + lvl)}");
                     Landmine.SpawnExplosion(at, true, 2f + 0.5f * lvl, 5f + lvl, 40 + 10 * lvl, 0f, null, false);
                 }
                 else if (__instance.itemProperties?.itemName == "Stun grenade") VanillaUpgrades.OnStunGrenade(__instance, at);
@@ -169,7 +171,8 @@ namespace CompanyRnD
             var who = g.playerThrownBy ?? g.playerHeldBy;
             if (who == null) return at;
             var feet = who.transform.position;
-            if (!g.isHeld && Vector3.Distance(new Vector3(at.x, feet.y, at.z), feet) > 2f) return at;
+            if (!g.isHeld && Vector3.Distance(new Vector3(at.x, feet.y, at.z), feet) > 2f) { TestLog.Log("MINE", $"lands_where_thrown at={TestLog.P(at)} from_player={Vector3.Distance(at, feet):0.0}"); return at; }
+            TestLog.Log("MINE", $"moved_ahead held={g.isHeld} landed={TestLog.P(at)} player={TestLog.P(feet)}");
             var fwd = Vector3.ProjectOnPlane(who.transform.forward, Vector3.up).normalized;
             float dist = 2.5f;
             if (Physics.Raycast(feet + Vector3.up * 0.5f, fwd, out var wall, dist, StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore))
@@ -186,6 +189,7 @@ namespace CompanyRnD
             if (minePrefab == null) { Plugin.Log.LogWarning("Portable Mine: no landmine found in the game's moons"); return; }
             var parent = RoundManager.Instance?.mapPropsContainer != null ? RoundManager.Instance.mapPropsContainer.transform : null;
             if (Physics.Raycast(at + Vector3.up * 0.5f, Vector3.down, out var hit, 3f, StartOfRound.Instance.collidersAndRoomMaskAndDefault)) at = hit.point;
+            TestLog.Log("MINE", $"placed at={TestLog.P(at)}");
             var go = Object.Instantiate(minePrefab, at, Quaternion.identity, parent);
             go.GetComponent<NetworkObject>().Spawn(true);
             go.AddComponent<EnemyTripsMine>();
@@ -239,6 +243,7 @@ namespace CompanyRnD
                 HUDManager.Instance?.DisplayTip(g.Name, "Battery empty. Charge it on the ship.", false, false, "");
                 return;
             }
+            TestLog.Log("GUN", $"gear={it.GearId} battery_before={bat.charge:0.000} cost={cost:0.000}");
             bat.charge -= cost;
             if (bat.charge <= 0.001f) { bat.charge = 0f; bat.empty = true; }
             it.SyncBatteryServerRpc(Mathf.RoundToInt(bat.charge * 100f));
@@ -248,6 +253,7 @@ namespace CompanyRnD
             int lvl = Mathf.Max(1, prog.EffectLevel);
             float range = it.GearId == "smg" ? 30f : 25f;
             var e = Aim(p, range);
+            TestLog.Log("GUN", $"gear={it.GearId} target={TestLog.E(e)} battery_after={bat.charge:0.000}");
             if (it.GearId == "smg")
             {
                 // muzzle flash, seen by everyone
@@ -294,6 +300,7 @@ namespace CompanyRnD
             var e = no.GetComponent<EnemyAI>();
             if (e == null || e.isEnemyDead) return;
             int lvl = Mathf.Max(1, r.Value);
+            TestLog.Log("GUN", $"host_hit gear={r.GearId} enemy={TestLog.E(e)} lvl={lvl}");
             switch (r.GearId)
             {
                 case "smg": StunAll(e, 0.5f); break;                 // flinch: most enemies back off
@@ -340,6 +347,7 @@ namespace CompanyRnD
         static IEnumerator ShrinkFor(EnemyAI e, ulong id)
         {
             var t = e.transform; var full = t.localScale;
+            TestLog.Log("SHRINK", $"start enemy={TestLog.E(e)} scale={full.x:0.00}");
             for (float k = 0; k < 1f; k += Time.deltaTime * 3f) { if (t == null) { Shrunk.Remove(id); yield break; } t.localScale = full * Mathf.Lerp(1f, 0.5f, k); yield return null; }
             while (e != null && !e.isEnemyDead && Shrunk.TryGetValue(id, out var until) && Time.time < until)
             {
@@ -349,6 +357,7 @@ namespace CompanyRnD
             }
             if (t != null) t.localScale = full;
             Shrunk.Remove(id);
+            TestLog.Log("SHRINK", $"end enemy={TestLog.E(e)}");
         }
 
         /// <summary>Every player's game: a jagged beam of light for a ray gun's shot (like the zap gun's, in the gun's colour).</summary>

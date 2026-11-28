@@ -33,9 +33,11 @@ namespace CompanyRnD
                 float secs = FrozenSeconds(lvl);
                 Weapons.StunAll(e, secs);
                 Net.NoticeAllRaw(new Reply { Type = "frozen", NetId = id, Pos = new[] { secs, 0f, 0f, 0f } });
+                TestLog.Log("FREEZE", $"frozen enemy={TestLog.E(e)} seconds={secs:0} after_hits={hits}");
                 return;
             }
             chill[id] = (hits, Time.time + ChillFor);
+            TestLog.Log("FREEZE", $"chill enemy={TestLog.E(e)} hits={hits}/{HitsToFreeze(lvl)}");
             Net.NoticeAllRaw(new Reply { Type = "chill", NetId = id, Slot = hits, Pos = new[] { (float)HitsToFreeze(lvl), 0f, 0f, 0f } });
         }
 
@@ -69,6 +71,7 @@ namespace CompanyRnD
                 {
                     if (baseSpeed < 0f) baseSpeed = e.agent.speed;
                     e.agent.speed = Mathf.Min(e.agent.speed, Mathf.Max(0.5f, baseSpeed * (1f - 0.2f * c.hits)));
+                    TestLog.Log("FREEZE", $"slowing enemy={TestLog.E(e)} speed={e.agent.speed:0.0} base={baseSpeed:0.0}", 2f, "slow" + id);
                 }
                 yield return null;
             }
@@ -96,7 +99,12 @@ namespace CompanyRnD
         [HarmonyPatch(typeof(EnemyAI), nameof(EnemyAI.HitEnemyOnLocalClient))]
         internal static class ShatterPatch
         {
-            static void Prefix(EnemyAI __instance, ref int force) { if (IsFrozen(__instance) && force > 0) force *= 2; }
+            static void Prefix(EnemyAI __instance, ref int force)
+            {
+                if (!IsFrozen(__instance) || force <= 0) return;
+                TestLog.Log("FREEZE", $"shatter enemy={TestLog.E(__instance)} force={force}->{force * 2}");
+                force *= 2;
+            }
         }
     }
 }

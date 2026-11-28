@@ -85,6 +85,7 @@ namespace CompanyRnD
                     if (!S.SeenItems.Contains(r.Item)) S.SeenItems.Add(r.Item);
                     Net.ReplyTo(sender, new Reply { Type = "consume", Slot = r.Slot, Item = r.Item });
                     Net.NoticeAll($"{robot.Name} started researching {g.Name} ({TrackName(r.Track)}).");
+                    TestLog.Log("RESEARCH", $"start robot={r.Robot} gear={g.Id} track={r.Track} item=\"{r.Item}\" finish_quota={robot.Current.FinishQuota}");
                     break;
                 }
 
@@ -172,6 +173,7 @@ namespace CompanyRnD
                     var p = S.Progress(g.Id);
                     int price = Price(g, p);
                     if (!p.Unlocked || term.groupCredits < price) return;
+                    TestLog.Log("RESEARCH", $"buy gear={g.Id} price={price} credits_before={term.groupCredits}");
                     term.groupCredits -= price;
                     term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship);
                     int n = Catalog.Has(g, "yield") ? 1 + p.YieldLevel : 1;
@@ -297,6 +299,7 @@ namespace CompanyRnD
                 else what = $"{g.Name} duration: {p.DurationCopies}/{need} samples toward {DurationName(g, p.DurationLevel + 1)}";
             }
             Net.NoticeAll($"{robot.Name} finished! {what}.", Store.S.Robots.IndexOf(robot), "Celebrate");
+            TestLog.Log("RESEARCH", $"complete gear={g.Id} track={pr.Track} effect={p.EffectLevel} duration={p.DurationLevel} yield={p.YieldLevel} cooldown={p.CooldownLevel} unlocked={p.Unlocked}");
         }
 
         /// <summary>Ship left a moon. Clears cancel rights and counts down one-moon effects.</summary>

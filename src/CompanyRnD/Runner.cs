@@ -30,6 +30,7 @@ namespace CompanyRnD
         {
             if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); }
             ResearchHints.Tick(Local);
+            TestLog.TickHeld(Local);
             VanillaUpgrades.Tick();
 
             var sor = StartOfRound.Instance;

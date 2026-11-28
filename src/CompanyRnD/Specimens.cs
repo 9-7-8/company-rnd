@@ -82,15 +82,18 @@ namespace CompanyRnD
             var e = no.GetComponent<EnemyAI>(); var k = KindOf(e);
             if (e == null || k == null) return;
             var at = new Vector3(r.Pos[0], r.Pos[1], r.Pos[2]);
+            TestLog.Log("JAR", $"host_catch enemy={TestLog.E(e)} kind={k.Key} big={k.Big} dead={e.isEnemyDead} stunned={e.stunNormalizedTimer > 0f} shrunk={Weapons.IsShrunk(e)}");
             if (k.Big)
             {
                 if (e.isEnemyDead || !sampled.Add(id)) return;
                 Net.NoticeAllRaw(new Reply { Type = "sampled", NetId = id });
                 UsableItems.SpawnScrapByName(k.Item, at);
+                TestLog.Log("JAR", $"sample_spawned item=\"{k.Item}\"");
                 Net.NoticeAll($"Got a {k.Item}!");
                 return;
             }
             UsableItems.SpawnScrapByName(k.Item, at);
+            TestLog.Log("JAR", $"specimen_spawned item=\"{k.Item}\" enemy_removed=true");
             Net.NoticeAll($"Caught a {k.Name}!");
             if (e.NetworkObject.IsSpawned) e.NetworkObject.Despawn(true); // gone into the jar (works whoever runs its AI)
         }
@@ -135,7 +138,7 @@ namespace CompanyRnD
         static ulong placedCount;
 
         /// <summary>Every player's game: this player can't be seen for a while (enemy AI may run in any game).</summary>
-        public static void Cloak(ulong clientId, float seconds) => cloaked[clientId] = Time.time + seconds;
+        public static void Cloak(ulong clientId, float seconds) { cloaked[clientId] = Time.time + seconds; TestLog.Log("CLOAK", $"player={clientId} seconds={seconds:0.0}"); }
 
         /// <summary>Every player's game: a placed thing was used up (a Stasis Mine went off).</summary>
         public static void Gone(ulong id)
@@ -169,6 +172,7 @@ namespace CompanyRnD
             {
                 var a = go.AddComponent<AudioSource>(); a.clip = JesterTune; a.loop = true; a.spatialBlend = 1f; a.maxDistance = 30f; a.rolloffMode = AudioRolloffMode.Linear; a.Play();
             }
+            TestLog.Log("PLACED", $"gear={gearId} lvl={lvl} at={TestLog.P(at)} seconds={secs:0} id={id}");
             var b = go.AddComponent<PlacedThing>(); b.GearId = gearId; b.Level = lvl; b.Until = Time.time + secs; b.Id = id;
             if (gearId == "sporebomb") { clouds.RemoveAll(c => Time.time > c.until); clouds.Add((at, CloudRadius(lvl), Time.time + secs)); }
         }
@@ -192,7 +196,10 @@ namespace CompanyRnD
                     // every frame, in whichever game runs that enemy (enemies reset their own speed each frame)
                     foreach (var e in enemies)
                         if (e != null && e.IsOwner && !e.isEnemyDead && e.agent != null && Vector3.Distance(e.transform.position, transform.position) < 2.5f)
+                        {
                             e.agent.speed = Mathf.Min(e.agent.speed, 1.2f);
+                            TestLog.Log("SLIME", $"slowing enemy={TestLog.E(e)}", 2f, "slime" + e.NetworkObjectId);
+                        }
                     return;
                 }
                 if (!Net.IsHost || fired || Time.time < next) return;
@@ -204,6 +211,7 @@ namespace CompanyRnD
                             if (e != null && !e.isEnemyDead && Vector3.Distance(e.transform.position, transform.position) < 1.3f)
                             {
                                 fired = true;
+                                TestLog.Log("STASIS", $"triggered enemy={TestLog.E(e)} seconds={StasisSeconds(Level):0}");
                                 Weapons.StunAll(e, StasisSeconds(Level));
                                 Net.NoticeAllRaw(new Reply { Type = "placedgone", NetId = Id });
                                 return;
@@ -211,6 +219,7 @@ namespace CompanyRnD
                         break;
                     case "decoy":
                         RoundManager.Instance.PlayAudibleNoise(transform.position, 30f, 0.9f, 0, false, 0);
+                        TestLog.Log("DECOY", $"noise at={TestLog.P(transform.position)} tune={(JesterTune != null)}", 5f);
                         next = Time.time + 1f;
                         break;
                 }
@@ -222,7 +231,8 @@ namespace CompanyRnD
         {
             var cam = p.gameplayCamera.transform;
             if (!Physics.Raycast(cam.position, cam.forward, out var hit, HookReach(lvl), StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore))
-            { HUDManager.Instance?.DisplayTip("Ceiling Hook", "Nothing in reach to hook onto.", false, false, ""); return; }
+            { HUDManager.Instance?.DisplayTip("Ceiling Hook", "Nothing in reach to hook onto.", false, false, ""); TestLog.Log("HOOK", "no_anchor_in_reach"); return; }
+            TestLog.Log("HOOK", $"anchor={TestLog.P(hit.point)} distance={hit.distance:0.0} reach={HookReach(lvl):0}");
             var item = p.currentlyHeldObjectServer;
             p.StartCoroutine(Rope(item != null ? item.transform : p.gameplayCamera.transform, hit.point, 1.4f));
             var from = item != null ? item.transform.position : cam.position;
@@ -288,7 +298,7 @@ namespace CompanyRnD
                 p.fallValue = 0f; p.fallValueUncapped = 0f;
                 yield return null;
             }
-            if (p != null) { p.fallValue = 0f; p.fallValueUncapped = 0f; }
+            if (p != null) { p.fallValue = 0f; p.fallValueUncapped = 0f; TestLog.Log("HOOK", $"pull_done at={TestLog.P(p.transform.position)} left_to_go={Vector3.Distance(p.transform.position, to):0.0}"); }
         }
 
         public static AudioClip JesterTune;
