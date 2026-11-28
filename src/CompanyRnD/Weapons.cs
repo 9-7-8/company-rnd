@@ -206,7 +206,14 @@ namespace CompanyRnD
             int lvl = Mathf.Max(1, prog.EffectLevel);
             float range = it.GearId == "smg" ? 30f : 25f;
             var e = Aim(p, range);
-            if (it.GearId != "smg")
+            if (it.GearId == "smg")
+            {
+                // muzzle flash, seen by everyone
+                var cam = p.gameplayCamera.transform;
+                var muzzle = it.transform.position + cam.forward * 0.65f;
+                Net.Send(new Request { Type = "beam", GearId = "smg", Pos = new[] { muzzle.x, muzzle.y, muzzle.z, muzzle.x, muzzle.y, muzzle.z } });
+            }
+            else
             {
                 // the beam: to the enemy hit, or to whatever wall is in the way
                 var cam = p.gameplayCamera.transform;
@@ -308,6 +315,7 @@ namespace CompanyRnD
         /// <summary>Every player's game: a jagged beam of light for a ray gun's shot (like the zap gun's, in the gun's colour).</summary>
         public static void Beam(string gearId, float[] p)
         {
+            if (gearId == "smg") { MuzzleFlash(new Vector3(p[0], p[1], p[2])); return; }
             var col = gearId == "freeze" ? new Color(0.35f, 0.75f, 1f) : gearId == "shrink" ? new Color(1f, 0.3f, 0.9f) : new Color(1f, 0.9f, 0.4f);
             var mat = Lidar.Glow(col);
             if (mat == null) return;
@@ -317,6 +325,29 @@ namespace CompanyRnD
             lr.sharedMaterial = mat; lr.widthMultiplier = 0.05f; lr.useWorldSpace = true;
             lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             StartOfRound.Instance.StartCoroutine(Crackle(lr, from, to, 0.25f));
+        }
+
+        /// <summary>A quick yellow flash: a burst of glowing dots and a light, gone in a blink.</summary>
+        static void MuzzleFlash(Vector3 at)
+        {
+            var col = new Color(1f, 0.8f, 0.3f);
+            var mat = Lidar.Glow(col);
+            var go = new GameObject("CompanyRnD.MuzzleFlash"); go.transform.position = at;
+            if (mat != null)
+            {
+                var pts = new List<Vector3>(); for (int i = 0; i < 14; i++) pts.Add(Random.insideUnitSphere * 0.07f);
+                go.AddComponent<MeshFilter>().sharedMesh = Lidar.Dots(pts, 0.03f);
+                var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = mat; mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            // a copy of the game's own helmet light, so it lights up the room the way the game's lights do
+            var helmet = StartOfRound.Instance?.localPlayerController?.allHelmetLights?.FirstOrDefault();
+            if (helmet != null)
+            {
+                var l = Object.Instantiate(helmet.gameObject, go.transform, false).GetComponent<Light>();
+                l.transform.localPosition = Vector3.zero; l.type = LightType.Point; l.color = col; l.range = 6f; l.enabled = true;
+                l.gameObject.SetActive(true);
+            }
+            Object.Destroy(go, 0.06f);
         }
 
         static IEnumerator Crackle(LineRenderer lr, Vector3 from, Vector3 to, float seconds)

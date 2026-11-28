@@ -174,10 +174,12 @@ namespace CompanyRnD
             }
             if (b == null) { Object.Destroy(gun); return null; }
             float longest = Mathf.Max(b.Value.size.x, Mathf.Max(b.Value.size.y, b.Value.size.z));
-            float k = longest > 0.001f ? 0.6f / longest : 1f;
+            float k = longest > 0.001f ? 1.2f / longest : 1f; // Isabel, 2026-11-27: twice the first size
             // centre it on the item's pivot, then shrink
             var holder = new GameObject("TurretGun");
-            gun.transform.SetParent(holder.transform, false);
+            var turn = new GameObject("Turn"); turn.transform.SetParent(holder.transform, false);
+            turn.transform.localRotation = Quaternion.Euler(0f, -90f, 0f); // turned 90 degrees left (Isabel, 2026-11-27)
+            gun.transform.SetParent(turn.transform, false);
             gun.transform.localPosition = -b.Value.center;
             holder.transform.localScale = Vector3.one * k;
             return holder;
