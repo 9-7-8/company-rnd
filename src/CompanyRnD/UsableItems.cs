@@ -122,7 +122,7 @@ namespace CompanyRnD
                     look.name = "Look";
                     look.transform.SetParent(m.Prefab.transform, false);
                     foreach (var r in look.GetComponentsInChildren<MeshRenderer>())
-                        r.sharedMaterials = r.sharedMaterials.Select(mat => Tint(mat, m.Tint)).ToArray();
+                        r.sharedMaterials = r.sharedMaterials.Select(mat => Tint(mat, m.Tint, GlowsFor(m.Id))).ToArray();
                     var rends = look.GetComponentsInChildren<MeshRenderer>(true);
                     if (rends.Length > 0) m.Prefab.GetComponent<GrabbableObject>().mainObjectRenderer = rends[0];
                     // bounds from the meshes themselves: renderer bounds are empty while the prefab is inactive
@@ -187,8 +187,26 @@ namespace CompanyRnD
         }
 
         static readonly Dictionary<(Material, Color), Material> tinted = new Dictionary<(Material, Color), Material>();
-        static Material Tint(Material src, Color tint)
+        /// <summary>Battery guns all borrow the pro-flashlight, so a tint alone can look like a plain flashlight
+        /// (the user, 2026-11-27): they also glow in their colour.</summary>
+        static bool GlowsFor(string gearId) => Catalog.Get(gearId)?.Battery > 0;
+
+        static Material Tint(Material src, Color tint) => Tint(src, tint, false);
+        static Material Tint(Material src, Color tint, bool glow)
         {
+            if (glow)
+            {
+                var gt = Tint(src, tint, false);
+                if (gt == null) return null;
+                if (tinted.TryGetValue((gt, tint), out var gg)) return gg;
+                gg = new Material(gt) { name = gt.name + "_glow" };
+                if (gg.HasProperty("_EmissiveColor")) { gg.SetColor("_EmissiveColor", tint * 2.5f); gg.SetColor("_EmissiveColorLDR", tint); }
+                if (gg.HasProperty("_EmissionColor")) gg.SetColor("_EmissionColor", tint * 2.5f);
+                gg.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+                tinted[(gt, tint)] = gg;
+                if (shadersFixed) { var game = Shader.Find(gg.shader.name); if (game != null) gg.shader = game; }
+                return gg;
+            }
             if (src == null) return null;
             if (tinted.TryGetValue((src, tint), out var t)) return t;
             t = new Material(src) { name = src.name + "_rnd" };

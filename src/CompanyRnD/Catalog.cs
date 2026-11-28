@@ -176,7 +176,7 @@ namespace CompanyRnD
             new GearDef {
                 Id = "arc", Name = "Arc Rifle", Effect = "An electric shot that damages and stuns. Kills small enemies.",
                 Items = new[] { "Apparatus" }, BasePrice = 200, MaxEffect = 0, Battery = 0.12f, Cooldown = 0.8f,
-                Look = "Pro-flashlight", Tint = new UnityEngine.Color(1f, 0.85f, 0.25f),
+                Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.3f, 1f, 0.35f),
                 DescribeLevel = l => $"{1 + l} damage, stuns {1.5f + 0.5f * l:0.#} s" },
             new GearDef {
                 Id = "shrink", Name = "Shrink Ray", Effect = "Shrinks an enemy to half size: slower, and easy to catch in a Specimen Jar.",
