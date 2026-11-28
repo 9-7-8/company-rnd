@@ -57,6 +57,15 @@ namespace CompanyRnD
                 item.itemName = c.Name; item.spawnPrefab = go; item.isScrap = false; item.creditsWorth = 0;
                 go.GetComponent<GrabbableObject>().itemProperties = item;
                 foreach (var sn in go.GetComponentsInChildren<ScanNodeProperties>(true)) sn.headerText = c.Name;
+                if (go.GetComponentInChildren<ScanNodeProperties>(true) == null)
+                {
+                    // some vanilla items (the stun grenade) have no scan node; the game logs an error for every copy without one
+                    var scan = new GameObject("ScanNode"); scan.transform.SetParent(go.transform, false);
+                    int scanLayer = LayerMask.NameToLayer("ScanNode"); if (scanLayer >= 0) scan.layer = scanLayer;
+                    var sc = scan.AddComponent<BoxCollider>(); sc.isTrigger = true; sc.size = Vector3.one * 0.4f;
+                    var node = scan.AddComponent<ScanNodeProperties>();
+                    node.headerText = c.Name; node.subText = "Company R&D gear"; node.nodeType = 0; node.maxRange = 13; node.minRange = 1; node.requiresLineOfSight = true;
+                }
                 foreach (var r in go.GetComponentsInChildren<Renderer>(true))
                     r.sharedMaterials = r.sharedMaterials.Select(m => Tint(m, c.Tint)).ToArray();
                 var sg = go.GetComponent<StunGrenadeItem>();

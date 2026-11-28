@@ -14,11 +14,11 @@ namespace CompanyRnD
     /// runs scripted checks in orbit and at the Company, writes BepInEx/CompanyRnD-selftest.txt and quits the game.
     /// It checks what a script can: state, saves, spawns, research steps, errors in the log. Looks and feel still need
     /// a person.</summary>
-    internal static class SelfTest
+    internal static partial class SelfTest
     {
         public const string Flag = "--rnd-selftest";
         const string SaveName = "RnDSelfTest";
-        const float Deadline = 480f;   // seconds: whatever happens, write the results and quit by then
+        const float Deadline = 900f;   // seconds: whatever happens, write the results and quit by then
 
         public static bool Requested => Environment.GetCommandLineArgs().Any(a => a.Equals(Flag, StringComparison.OrdinalIgnoreCase));
 
@@ -76,7 +76,7 @@ namespace CompanyRnD
             gnm.currentSaveFileName = SaveName;
             gnm.lobbyHostSettings = new HostSettings("RnD self-test", false);
             Plugin.Log.LogInfo($"[SELFTEST] hosting LAN on save {SaveName}");
-            menu.StartHosting();
+            gnm.StartHost();   // what the Host button does (it marks this game as the host; skipping it made landings hang)
 
             // 3. wait for the ship
             for (float t = 0; t < 90; t += 0.5f)
@@ -89,7 +89,12 @@ namespace CompanyRnD
             yield return new WaitForSecondsRealtime(5f);
             Pass("host", $"in the ship, save {gnm.currentSaveFileName}, host={Net.IsHost}");
 
-            // 4. checks in orbit
+            // 4. a real moon first, before anything else touches the game (after a short settle, as a player would)
+            yield return new WaitForSecondsRealtime(10f);
+            yield return MoonLeg();
+            for (float t = 0; t < 60 && UnityEngine.SceneManagement.SceneManager.sceneCount > 1; t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
+
+            // 5. checks in orbit
             Check("catalog", CatalogOk);
             Check("names", NamesOk);
             Check("save round trip", SaveRoundTrip);
@@ -108,6 +113,9 @@ namespace CompanyRnD
             yield return BuyAndMake();
             yield return RepairFlow();
             Check("save round trip at the Company", SaveRoundTrip);
+
+            // 7. back to a moon after the Company
+            yield return AfterCompany();
 
             yield return new WaitForSecondsRealtime(3f);
             Check("no Company R&D errors in the log", () => errors.Count == 0 ? null : $"{errors.Count} error(s); first: {errors[0]}");
@@ -154,9 +162,10 @@ namespace CompanyRnD
         {
             Store.Save();
             var before = Store.ToJson();
-            Store.Load();
-            var after = Store.ToJson();
-            return before == after ? null : "saved and loaded state differ";
+            var path = System.IO.Path.Combine(Application.persistentDataPath, "CompanyRnD", GameNetworkManager.Instance.currentSaveFileName + ".json");
+            var onDisk = Newtonsoft.Json.JsonConvert.DeserializeObject<SaveState>(System.IO.File.ReadAllText(path));
+            var after = Newtonsoft.Json.JsonConvert.SerializeObject(onDisk);
+            return before == after ? null : "the saved file doesn't match the state";
         }
 
         static IEnumerator SpawnEveryGear()
