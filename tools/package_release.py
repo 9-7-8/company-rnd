@@ -11,22 +11,13 @@ manifest = {
     "name": "CompanyRnD",
     "version_number": version,
     "website_url": "https://github.com/9-7-8/company-rnd",
-    "description": "Turn the Company moon into a research base: robots research the scrap you bring home into new gear, weapons, specimen tools and upgrades for all vanilla gear.",
+    "description": "Late-game progression: upgrade every item in the game by hunting the right scrap. Research robots at the Company turn it into upgrades, new gear and weapons. Works with modded scrap and moons.",
     "dependencies": ["BepInEx-BepInExPack-5.4.2305", "Evaisa-LethalLib-1.2.0"],
 }
 assert len(manifest["description"]) <= 250
 
-# README for players: the repo README without the developer sections, links made absolute
-readme = open(os.path.join(R, "README.md"), encoding="utf-8").read()
-for dev in ["## Building", "### Adding to the mod's built-in colours (developers)"]:
-    i = readme.find(dev)
-    if i >= 0:
-        j = readme.find("\n## ", i + len(dev))
-        readme = readme[:i] + (readme[j + 1:] if j >= 0 else "")
-gh = "https://github.com/9-7-8/company-rnd/blob/master/"
-readme = re.sub(r"\]\((?!https?://)([^)#]+)\)", lambda m: f"]({gh}{m.group(1)})", readme)
-readme = readme.replace("> **Status: early development.** It's playable and being tested. Expect rough edges.",
-                        "> **Status: early release (0.x).** Playable and tested on the Company moon; please report bugs on GitHub.")
+# README for players: release/README.md (the repo README is the developer one)
+readme = open(os.path.join(R, "release/README.md"), encoding="utf-8").read()
 
 dll = os.path.join(R, "src/CompanyRnD/bin/Release/netstandard2.1/CompanyRnD.dll")
 bundle = os.path.join(R, "unity-project/Build/companyrnd")
