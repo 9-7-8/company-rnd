@@ -81,7 +81,6 @@ namespace CompanyRnD
             ["mine"] = "A landmine with a carrying handle. The Company reminds you which end goes down.",
             ["hammer"] = "A shovel that went to the gym. Doors are now a suggestion.",
             ["frag"] = "A stun grenade with the flash swapped for something less forgiving.",
-            ["stunplus"] = "A stun grenade with a second, louder opinion.",
             ["shotgun"] = "Confiscated from a Nutcracker, inspected, approved and resold to you at a modest markup.",
             ["smg"] = "A turret, gently convinced to work for you. It still thinks everything is an intruder.",
             ["arc"] = "An apparatus in a gun-shaped housing. Point away from face.",

@@ -19,12 +19,11 @@ namespace CompanyRnD
     internal static class Weapons
     {
         internal class Copy { public string GearId, Name, From; public Color Tint; public Item Item; public GameObject Prefab; }
-        public const string HammerName = "Breaching Hammer", FragName = "Frag Grenade", StunPlusName = "Stun Grenade+", MineName = "Portable Mine";
+        public const string HammerName = "Breaching Hammer", FragName = "Frag Grenade", MineName = "Portable Mine";
         static readonly List<Copy> copies = new List<Copy>
         {
             new Copy { GearId = "hammer", Name = HammerName, From = "Shovel", Tint = new Color(1f, 0.55f, 0.25f) },
             new Copy { GearId = "frag", Name = FragName, From = "Stun grenade", Tint = new Color(0.45f, 0.6f, 0.3f) },
-            new Copy { GearId = "stunplus", Name = StunPlusName, From = "Stun grenade", Tint = new Color(0.5f, 0.8f, 1f) },
             new Copy { GearId = "mine", Name = MineName, From = "Stun grenade", Tint = new Color(1f, 0.5f, 0.15f) },
         };
         static bool made;
@@ -149,13 +148,7 @@ namespace CompanyRnD
                     Landmine.SpawnExplosion(at, true, 2f + 0.5f * lvl, 5f + lvl, 40 + 10 * lvl, 0f, null, false);
                 }
                 else if (__instance.itemProperties?.itemName == "Stun grenade") VanillaUpgrades.OnStunGrenade(__instance, at);
-                else if (Is(__instance, StunPlusName))
-                {
-                    // every player's game runs this (like the vanilla flash), so enemies whichever player runs them get stunned
-                    int lvl = Level("stunplus");
-                    foreach (var e in Object.FindObjectsOfType<EnemyAI>())
-                        if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < 12f + 2f * lvl) StunHere(e, 4f + lvl);
-                }
+
             }
         }
 

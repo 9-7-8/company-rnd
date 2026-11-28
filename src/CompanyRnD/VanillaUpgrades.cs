@@ -134,13 +134,18 @@ namespace CompanyRnD
         }
 
         // ---------------- a stun grenade stuns longer ----------------
+        // (Isabel, 2026-11-27: Stun Grenade+ is folded into this upgrade path)
+        public static float StunRadius(int lvl) => 12f + 2f * (lvl - 1);
+        public static float StunSeconds(int lvl) => 5f + 1.5f * (lvl - 1);
+
         public static void OnStunGrenade(StunGrenadeItem g, Vector3 at)
         {
             if (g.itemProperties?.itemName != "Stun grenade") return;
             int lvl = EffectLevel("v_stun");
             if (lvl <= 1) return;
+            // every player's game runs this, like the vanilla flash, so enemies whichever game runs them are stunned
             foreach (var e in Object.FindObjectsOfType<EnemyAI>())
-                if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < 12f) Weapons.StunHere(e, 5f + 1.5f * (lvl - 1));
+                if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < StunRadius(lvl)) Weapons.StunHere(e, StunSeconds(lvl));
         }
 
         // ---------------- the knife can deal damage again sooner (vanilla: 0.43 s between hits) ----------------

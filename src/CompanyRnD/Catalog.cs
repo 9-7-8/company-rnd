@@ -147,7 +147,8 @@ namespace CompanyRnD
             V("v_radar", "Radar-booster", new[] { "duration" }, "The battery lasts longer.", null),
             V("v_spray", "Spray paint", new[] { "duration" }, "Each can holds more paint.", null),
             V("v_weed", "Weed killer", new[] { "duration" }, "Each bottle holds more.", null),
-            V("v_stun", "Stun grenade", new[] { "effect" }, "Stuns enemies for longer.", l => l <= 1 ? "vanilla stun" : $"stuns {5 + 1.5f * (l - 1):0.#} s"),
+            V("v_stun", "Stun grenade", new[] { "effect" }, "Stuns every enemy around it, further away and for longer.",
+                l => l <= 1 ? "vanilla stun" : $"stuns everything within {VanillaUpgrades.StunRadius(l):0} m for {VanillaUpgrades.StunSeconds(l):0.#} s"),
             V("v_zap", "Zap gun", new[] { "effect", "duration" }, "Locks on and stuns faster; the battery lasts longer.", l => $"locks on {100 + 25 * (l - 1)}% as fast"),
             V("v_shotgun", "Shotgun", new[] { "effect", "duration", "cooldown" }, "More damage a shot; holds more shells; reloads faster.", l => $"+{l - 1} damage a shot"),
             // ---- weapons ----
@@ -163,10 +164,6 @@ namespace CompanyRnD
                 Id = "frag", Name = Weapons.FragName, Effect = "A grenade that explodes instead of flashing.",
                 Items = new[] { "Easter egg" }, Tags = new[] { "explosive" }, Requires = "mine", BasePrice = 40, MaxEffect = 4, SpawnItem = Weapons.FragName,
                 DescribeLevel = l => $"kills within {2 + 0.5f * l:0.#} m, hurts within {5 + l} m" },
-            new GearDef {
-                Id = "stunplus", Name = Weapons.StunPlusName, Effect = "A stronger stun grenade that stuns every enemy around it for longer.",
-                Items = new[] { "Stun grenade" }, Requires = "mine", BasePrice = 35, MaxEffect = 4, SpawnItem = Weapons.StunPlusName,
-                DescribeLevel = l => $"stuns enemies within {12 + 2 * l} m for {4 + l} s" },
             new GearDef {
                 Id = "shotgun", Name = "Company Shotgun", Effect = "A shotgun from the Company, with shells.",
                 Items = new[] { "Shotgun", "Ammo" }, BasePrice = 250, MaxEffect = 1, SpawnItem = "Shotgun", SpawnExtra = "Ammo", SpawnExtraCount = 2,
