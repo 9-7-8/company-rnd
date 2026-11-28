@@ -70,3 +70,4 @@ Read from `[RNDTEST]` lines; no errors from the mod in that session.
 - **Renaming:** a space in a robot's name types fine, and you don't jump.
 - **Stim Shot feedback:** the hiss and the visual effects play.
 - **Hoarding Exoskeleton:** works (level 1: real weight 1.15 felt as 1.13).
+- **Cooldown on the battery bar:** empties and refills for various gear items.
