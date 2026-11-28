@@ -118,7 +118,7 @@ namespace CompanyRnD
                 if (!Is(__instance, MineName)) return true;
                 if (__instance.hasExploded) return false;
                 __instance.hasExploded = true;
-                if (Net.IsHost) PlaceMine(__instance.transform.position);
+                if (Net.IsHost) PlaceMine(SafeSpot(__instance));
                 if (__instance.playerThrownBy != null) __instance.playerThrownBy.activatingItem = false;
                 __instance.DestroyObjectInHand(__instance.playerThrownBy);
                 return false;
@@ -161,6 +161,22 @@ namespace CompanyRnD
 
         // ---------------- Portable Mine ----------------
         static GameObject minePrefab;
+        /// <summary>Where a Portable Mine arms (Isabel, 2026-11-27: it armed under her and killed her). If it never left the
+        /// thrower's hands, or landed right by them, it goes 2.5 m ahead of them instead (short of any wall).</summary>
+        static Vector3 SafeSpot(StunGrenadeItem g)
+        {
+            var at = g.transform.position;
+            var who = g.playerThrownBy ?? g.playerHeldBy;
+            if (who == null) return at;
+            var feet = who.transform.position;
+            if (!g.isHeld && Vector3.Distance(new Vector3(at.x, feet.y, at.z), feet) > 2f) return at;
+            var fwd = Vector3.ProjectOnPlane(who.transform.forward, Vector3.up).normalized;
+            float dist = 2.5f;
+            if (Physics.Raycast(feet + Vector3.up * 0.5f, fwd, out var wall, dist, StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore))
+                dist = Mathf.Max(1.3f, wall.distance - 0.4f);
+            return feet + fwd * dist + Vector3.up * 0.3f;
+        }
+
         public static void PlaceMine(Vector3 at)
         {
             if (!Net.IsHost) return;
@@ -173,6 +189,20 @@ namespace CompanyRnD
             var go = Object.Instantiate(minePrefab, at, Quaternion.identity, parent);
             go.GetComponent<NetworkObject>().Spawn(true);
             go.AddComponent<EnemyTripsMine>();
+            var mine = go.GetComponentInChildren<Landmine>();
+            if (mine != null) StartOfRound.Instance.StartCoroutine(ArmWhenClear(mine));
+        }
+
+        /// <summary>A new mine stays off until nobody is standing on or right beside it (up to 10 s), then arms.</summary>
+        static IEnumerator ArmWhenClear(Landmine mine)
+        {
+            mine.ToggleMineServerRpc(false);
+            yield return new WaitForSeconds(1f);
+            float give = Time.time + 10f;
+            while (mine != null && Time.time < give &&
+                   StartOfRound.Instance.allPlayerScripts.Any(pl => pl != null && pl.isPlayerControlled && !pl.isPlayerDead && Vector3.Distance(pl.transform.position, mine.transform.position) < 1.6f))
+                yield return new WaitForSeconds(0.25f);
+            if (mine != null && !mine.hasExploded) mine.ToggleMineServerRpc(true);
         }
 
         /// <summary>Host only: an enemy standing on one of our mines sets it off (vanilla mines only react to players).</summary>
