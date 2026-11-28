@@ -18,7 +18,12 @@ Only what hasn't been confirmed yet. What's already confirmed is in [docs/test-r
 
 **Setup:**
 - Make sure `[Debug] Commands = true` and `TestLog = true` are set in the config.
-- In orbit, `crd test` gives you everything, with unlimited uses, and flies you to Gordion.
+- In orbit, `crd test` sets up the whole kit for this list, then flies you to Gordion:
+  - all gear unlocked (for buying, passive gear and the exoskeleton) and 5000 credits;
+  - every gear item and weapon, with unlimited uses;
+  - the vanilla gear the tests use (boombox, two shovels, shotguns and shells, stun grenades, lockpicker, zap gun, flashlights, jetpack, walkie, radar booster, knife);
+  - two heavy pieces of scrap.
+- `crd scrap` adds one of every research scrap if you want more to research.
 - `crd enemy <name>` spawns a creature in front of you. Enemies may not walk around properly on Gordion, so tests that need one *moving* are marked Moon.
 - `crd finish` completes research, `crd credits 5000` sets credits, `crd gear <id>` gives you one item.
 

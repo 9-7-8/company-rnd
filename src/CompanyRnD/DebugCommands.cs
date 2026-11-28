@@ -45,7 +45,7 @@ namespace CompanyRnD
             if (cmd != "help" && !Net.IsHost) { Say("Only the host can run debug commands."); return; }
             switch (cmd)
             {
-                case "test": SpawnTestScrap(); SpawnTestGear(); GoToCompany(); break;
+                case "test": TestKit(); GoToCompany(); break;
                 case "scrap": SpawnTestScrap(); break;
                 case "brokenbot":
                 {
@@ -169,6 +169,31 @@ namespace CompanyRnD
                     break;
             }
         }
+
+        /// <summary>crd test: everything TESTING.md still asks for (the user, 2026-11-27: "in line with what you need me to
+        /// test"). Gear is unlocked (so buying, passive gear and the exoskeleton can be tested), credits are set, every
+        /// gear item and weapon comes with unlimited uses, plus the vanilla gear that has upgrade or research tests and two
+        /// heavy pieces of scrap for the exoskeleton. The full research-scrap set is still "crd scrap".</summary>
+        static void TestKit()
+        {
+            foreach (var gd in Catalog.Gear.Where(x => x.Id != "robot" && x.Vanilla == null)) Store.S.Progress(gd.Id).Unlocked = true;
+            Store.Save(); Net.BroadcastState();
+            var term = Object.FindObjectOfType<Terminal>();
+            if (term != null) { term.groupCredits = Mathf.Max(term.groupCredits, 5000); term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship); }
+            SpawnTestGear();
+            foreach (var (name, n) in TestVanilla) SpawnInShip(name, n, quiet: true);
+            Say("Test kit: all gear unlocked, 5000 credits, every gear item and weapon (unlimited uses), and the vanilla gear to test. Flying to the Company.");
+            TestLog.Log("DEBUG", "crd test kit spawned");
+        }
+
+        /// <summary>Vanilla items the remaining tests use: the bench tests (boombox on the belt, shovel R cycle and upgrade),
+        /// upgraded vanilla gear in use, the shotgun and stun grenade upgrades, and heavy scrap for the exoskeleton.</summary>
+        static readonly (string, int)[] TestVanilla =
+        {
+            ("Boombox", 1), ("Shovel", 2), ("Shotgun", 2), ("Ammo", 4), ("Stun grenade", 2), ("Lockpicker", 1), ("Zap gun", 1),
+            ("Flashlight", 1), ("Pro-flashlight", 1), ("Jetpack", 1), ("Walkie-talkie", 1), ("Radar-booster", 1), ("Kitchen knife", 1),
+            ("V-type engine", 1), ("Large axle", 1),
+        };
 
         static void SpawnTestScrap()
         {
