@@ -120,6 +120,7 @@ namespace CompanyRnD
                 Plugin.Log.LogInfo($"Material {m.name}: shader '{before.name}' (supported={before.isSupported}) -> game copy found={game != null}, supported={m.shader.isSupported}");
             }
             PaintShop.FixPaintedShaders(); // colours painted before this point copied the old shader
+            UsableItems.FixTintedShaders();  // and so did tinted gear and specimen models
         }
 
         public static string Describe(int i)
