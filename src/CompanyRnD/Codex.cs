@@ -56,6 +56,8 @@ namespace CompanyRnD
 
         public static string WhereLine(string item, int max = 3)
         {
+            if (item == TrapItems.TurretName) return "a turret on a moon: switch it off, then hold the interact key";
+            if (item == TrapItems.MineName) return "a landmine on a moon: switch it off, then hold the interact key";
             var w = Where(item);
             if (w.Count == 0) return "not found on any moon's scrap list";
             return string.Join(", ", w.Take(max).Select(x => $"{x.moon} {x.pct:0.#}%")) + (w.Count > max ? $" (+{w.Count - max} more)" : "");

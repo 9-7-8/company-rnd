@@ -48,6 +48,8 @@ Modded scrap gets its tags in three ways, in order of priority:
 
 There is **no Salvage catch-all** (R8). Scrap that nothing covers simply has no research use.
 
+> **Replaced (the user, 2026-11-28, version 0.5.0):** **every** piece of scrap can be used in at least one research project. Modded scrap is matched to its closest match, and all vanilla gear has at least one piece of scrap connected to it, so nobody has to keep buying shovels to research shovels. Patches for popular scrap mods come between the config and the automatic guesses. There's still no separate "Salvage" project: unmatched scrap counts as the closest vanilla scrap.
+
 ## Robots
 - You start with **one robot**. It does **one job at a time**: research **or** production.
 - Robots **stay at their benches** (B1) and can't be hurt or lost (B4).
@@ -132,6 +134,8 @@ The Recall Beacons can go up the whole duration and cooldown ladder like everyth
 | **Specimen Jar** | Collects **every** specimen, alive or dead, even the Bracken. It's simpler, and it's funny (S2). | Jar of pickles (v) |
 
 ### Weapons
+> **Added (the user, 2026-11-28, version 0.5.0):** turrets and landmines can be picked up, as in the original notes. Switch one off with the Trap Jammer or at the terminal, then hold the interact key. The 2026-11-27 build left this out and changed the recipes instead. Those recipes (Shotgun or [electronic], and Easter egg or [explosive]) still work too.
+
 Built (2026-11-27): all of them. The Breaching Hammer, Frag Grenade and Stun Grenade+ are recoloured copies of the vanilla shovel and stun grenade. The Company Shotgun is the vanilla shotgun with two shells (no bigger tube yet). The Turret SMG, Arc Rifle, Shrink Ray and Freeze Ray are battery guns that use a recoloured pro-flashlight's look: their effect track is damage and their cooldown track is shots per charge. The duration track (spare magazines) isn't used. Inputs differ where the design's input can't be picked up in vanilla: the Turret SMG uses Shotgun or [electronic], and the Portable Mine and Frag Grenade use Easter egg or [explosive].
 | Gear | Effect | Inputs |
 |---|---|---|

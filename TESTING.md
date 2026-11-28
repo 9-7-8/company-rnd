@@ -12,13 +12,19 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 `sh tools/selftest.sh` starts the game itself (profile RnD-SelfTest: only Company R&D and LethalLib; any other profile
 can be named), hosts LAN on a throwaway save that is deleted afterwards, runs scripted checks and quits. Results go to
 `BepInEx/CompanyRnD-selftest.txt` in the profile. It refuses to start while the game is open, and gives up after 15 min.
-Checks (2026-11-28, 62, all passing):
+Checks (2026-11-28, version 0.5.0, 107, all passing on RnD-SelfTest):
 - **Experimentation, first:** landing, each battery weapon (Arc Rifle, Turret SMG, Shrink Ray, Freeze Ray) on a spawned
   Hoarding bug, the Specimen Jar on a stunned one, every usable gadget outside, the Lidar and Jammer inside the facility,
   the Relay Beacon (mark and return) and the Recall Beacon (from inside back to the ship), take-off.
-- **Orbit:** catalog, robot names, save file round trip, every gear item spawns visibly.
+- **Packing up traps:** a turret (switched off by the Trap Jammer) and a landmine (by its terminal code): refused while on,
+  aimed at and found, replaced by exactly one carryable scrap item that feeds the right research, even if the request comes
+  twice. A Portable Mine is refused. It sends the request itself, without holding the key.
+- **Orbit:** catalog, robot names, save file round trip, every gear item spawns visibly. Every kind of scrap has a project
+  that never runs out. The game saves seven of our items in the ship and loads them back, and gear keeps its uses.
 - **The Company:** landing, stations, research start / unlock / effect / cancel, buying, making and taking gear,
-  repairing a broken robot and its new station, save round trip.
+  save round trip. A full robot repair: picking up a real broken robot, handing it in (with the bench's own request, not
+  the key), and waiting for deadline day. Then the new robot's name, colour, spot and bench, its research and gear-making,
+  and whether it's written to the save. Company storage keeps our items and gear's uses (not putting them back).
 - **Per-item config** (changes the real settings while the game runs, then puts them back): every item and path has its
   settings, the defaults change nothing, items that are off can't be researched, bought, made, felt or used, gains, caps,
   costs, vanilla upgrades and batteries going back to normal, scrap spawn chances, what's sent to clients (packed and
@@ -28,7 +34,20 @@ Checks (2026-11-28, 62, all passing):
 It can't judge looks, sounds, feel or multiplayer; those stay on the list below. (It hosts through the same call as the
 Host button: an earlier shortcut skipped it, and every moon landing hung.)
 
+Also run on RnD-ScrapTest (the same plus Boom_Scraps, HSRScrapLIB, UsualScrap, ReindogAndFriends and the mods they need):
+255 kinds of scrap, 186 not vanilla, all with a project that never runs out. That was an earlier 0.5.0 build, before traps
+could be packed up and before the hidden-item fix.
+
+## Not tested since the hidden-item fix
+- [ ] Quit to the menu, reload the save, and check that our items in the ship are still there. A broken robot's colour
+  comes from its network number, so it may change.
+- [ ] Leave our items at the Company, land there again, and check that they're back and gear has the same uses left.
+- [ ] Leave our items outside on a moon: they should be lost, like vanilla items.
+- [ ] Pack up a turret and a landmine by holding the key, and check how they look in your hands and on the ground.
+
 ## Needs a second player
+- **Packing up traps:** a client packs up a turret and a landmine. Both players should see the trap go and one item appear.
+- **Modded scrap:** a client (not the host) starts research with modded scrap. The host should accept the same project.
 - **Host's config wins:** give the host and a client different per-item settings (for example, Plating off and the LIDAR's
   `YieldGain` at 3 for the host only). The client's bench should match the host's. Join late as well.
 

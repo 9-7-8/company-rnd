@@ -52,6 +52,7 @@ namespace CompanyRnD
             PaintShop.Pump();
             CompanyStorage.Tick(atBase);
             if (atBase && p != null) Decide(p);
+            TrapItems.Tick(atBase ? null : p);
             ApplyTips(p);
         }
 
@@ -209,8 +210,8 @@ namespace CompanyRnD
         }
 
         /// <summary>Scrap, or any item a recipe asks for (vanilla gear for its upgrades, stun grenades, specimens). Not our own gear.</summary>
-        static bool Researchable(GrabbableObject held) =>
-            held != null && !(held is GearItem) && (held.itemProperties.isScrap || Catalog.GearFedBy(held.itemProperties.itemName).Any());
+        internal static bool Researchable(GrabbableObject held) =>
+            held != null && !(held is GearItem) && !(held is RagdollGrabbableObject) && (held.itemProperties.isScrap || Catalog.GearFedBy(held.itemProperties.itemName).Any());
 
         /// <summary>Every project this item could start, in a sensible order: unlocks first.</summary>
         static List<(GearDef g, string track, string label)> Options(string itemName, Project onBench)
@@ -219,7 +220,7 @@ namespace CompanyRnD
             return Options(itemName);
         }
 
-        static List<(GearDef g, string track, string label)> Options(string itemName)
+        internal static List<(GearDef g, string track, string label)> Options(string itemName)
         {
             var list = new List<(GearDef, string, string)>();
             foreach (var g in Catalog.GearFedBy(itemName))
@@ -437,7 +438,7 @@ namespace CompanyRnD
         }
 
         /// <summary>The host put the scrap back on the bench; pick it up the normal way (you're looking right at it).</summary>
-        static System.Collections.IEnumerator GrabReturned(PlayerControllerB p, ulong id)
+        internal static System.Collections.IEnumerator GrabReturned(PlayerControllerB p, ulong id)
         {
             var sm = Unity.Netcode.NetworkManager.Singleton?.SpawnManager;
             float until = Time.time + 3f;
@@ -464,7 +465,7 @@ namespace CompanyRnD
         }
 
         /// <summary>What the crosshair hover tip should say this frame (shown by HoverTipPatch, in the game's own style).</summary>
-        public static string HoverTip => atBase && !TerminalMenu.IsOpen ? prompt : null;
+        public static string HoverTip => TerminalMenu.IsOpen ? null : atBase ? prompt : TrapItems.Prompt;
 
         static class Styles
         {

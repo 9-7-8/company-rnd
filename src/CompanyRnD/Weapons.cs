@@ -52,6 +52,7 @@ namespace CompanyRnD
                 var src = prefabs.FirstOrDefault(p => p.GetComponent<GrabbableObject>()?.itemProperties?.itemName == c.From);
                 if (src == null) { Plugin.Log.LogWarning($"Weapons: no vanilla '{c.From}' to copy for {c.Name}"); continue; }
                 var go = NetworkPrefabs.CloneNetworkPrefab(src, "CompanyRnD_" + c.GearId);
+                go.AddComponent<Findable>();
                 var item = Object.Instantiate(src.GetComponent<GrabbableObject>().itemProperties);
                 item.name = "CompanyRnD_" + c.GearId + "Item";
                 item.itemName = c.Name; item.spawnPrefab = go; item.isScrap = false; item.creditsWorth = 0;
@@ -214,8 +215,7 @@ namespace CompanyRnD
         {
             if (!Net.IsHost) return;
             if (minePrefab == null)
-                minePrefab = StartOfRound.Instance?.levels?.SelectMany(l => l?.spawnableMapObjects ?? new SpawnableMapObject[0])
-                    .Select(m => m?.prefabToSpawn).FirstOrDefault(p => p != null && p.GetComponentInChildren<Landmine>(true) != null);
+                minePrefab = TrapItems.Prefab<Landmine>();
             if (minePrefab == null) { Plugin.Log.LogWarning("Portable Mine: no landmine found in the game's moons"); return; }
             var parent = RoundManager.Instance?.mapPropsContainer != null ? RoundManager.Instance.mapPropsContainer.transform : null;
             if (Physics.Raycast(at + Vector3.up * 0.5f, Vector3.down, out var hit, 3f, StartOfRound.Instance.collidersAndRoomMaskAndDefault)) at = hit.point;
@@ -450,8 +450,7 @@ namespace CompanyRnD
         /// <summary>Sounds borrowed from the vanilla shotgun and zap gun once the game's items exist.</summary>
         public static void BorrowSounds()
         {
-            var mine = StartOfRound.Instance?.levels?.SelectMany(l => l?.spawnableMapObjects ?? new SpawnableMapObject[0])
-                .Select(m => m?.prefabToSpawn?.GetComponentInChildren<Landmine>(true)).FirstOrDefault(m => m != null);
+            var mine = TrapItems.Prefab<Landmine>()?.GetComponentInChildren<Landmine>(true);
             if (mine != null) GearUse.JamClip = mine.mineDeactivate;
             var all = StartOfRound.Instance?.allItemsList?.itemsList;
             if (all == null) return;

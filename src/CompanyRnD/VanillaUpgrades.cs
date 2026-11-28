@@ -324,6 +324,7 @@ namespace CompanyRnD
                 var orig = src.GetComponent<GrabbableObject>().itemProperties;
                 if (orig.creditsWorth <= 0) continue; // not sold in the store
                 var go = NetworkPrefabs.CloneNetworkPrefab(src, "CompanyRnD_stock_" + g.Id);
+                go.AddComponent<Findable>();
                 var item = Object.Instantiate(orig);
                 item.name = "CompanyRnD_stock_" + g.Id + "Item";
                 item.itemName = g.Vanilla + " (stock)"; item.spawnPrefab = go;

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0 (2026-11-28)
+- **Every piece of scrap can be researched**, including modded scrap. Each one has at least one project that never runs out (unless the settings turn all of those off). Players' bodies don't count as scrap.
+- **Vanilla gear can be researched with scrap**, so you don't have to keep buying shovels to upgrade shovels. All 16 upgradeable items have their own scrap: a dust pan for the Shovel, a V-type engine for the Jetpack, a painting for Spray paint, and so on. Researching the item itself still works.
+- **Modded scrap** is matched by its tags and name. If that doesn't give it a project that never runs out, it also counts as the vanilla scrap it's closest to.
+- **Bring back turrets and landmines:** switch one off with the Trap Jammer or its code at the ship's terminal, look at it up close and hold the interact key (E by default) to pack it up. It becomes a heavy scrap item that you can research into the Turret SMG or Portable Mine, or sell. Their old recipes still work. Portable Mines can't be packed up. You can turn this off for turrets, landmines or both in the config.
+- **Fix: the game can now find the mod's items.** They were marked as hidden, so the game's own item searches skipped them. The game uses those searches to save the ship's items, clear items left behind after a round and add up scrap. That affected every item the mod adds: gear, weapons, broken robots, teleporter cores, thrusters, specimens, tissue samples and (stock) gear. It means they now follow the game's usual rules: the ones in the ship are saved, and ones left behind on a moon are lost.
+- **Fix:** items left at the Company keep what they save about themselves, such as how many uses gear has left.
+- **More reliable:** the Turret SMG's model and the Portable Mine now also use the game's newer trap list.
+- **Made for popular scrap mods:** scrap from 16 of them now has hand-picked research uses: ImmersiveScrap, UsualScrap, LCGoldScrapMod, PremiumScraps, ChillaxScraps, FumoCompany, TerrasScrap, Tokucade_Scrap, Generic_Scraps, MoreScraps, VoidLeak, Boom_Scraps, HSRScrapLIB, YippeeScrap, Groan_Tube_Scrap and Maxwell_ScrapItem. Mod authors' own `CompanyRnD.json` files and your `ExtraTags` setting still come first.
+- **Tips:** the "Research this!" tip now appears only for items that can go towards the mod's own gear or robots, and for upgradeable vanilla gear, because all scrap has a use now.
+- Cleaned up the build: the DLL no longer includes debug information. Nothing changes in the game.
+
 ## 0.4.0 (2026-11-28)
 - **Per-item settings for modpack makers.** The defaults play exactly as before.
   - Turn off any item the mod adds (gear, weapons, scrap, specimens, robot repair), or any vanilla item's upgrades. Research is kept in case you turn it back on.

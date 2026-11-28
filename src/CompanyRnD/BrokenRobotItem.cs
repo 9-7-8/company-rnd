@@ -79,6 +79,7 @@ namespace CompanyRnD
             var audio = prefab.AddComponent<AudioSource>();
             audio.playOnAwake = false; audio.spatialBlend = 1f; audio.rolloffMode = AudioRolloffMode.Linear; audio.maxDistance = 25f;
 
+            prefab.AddComponent<Findable>();
             NetworkPrefabs.RegisterNetworkPrefab(prefab);
             Items.RegisterScrap(Item, Rarity, Levels.LevelTypes.All);
             Plugin.Log.LogInfo("Broken robot scrap registered");

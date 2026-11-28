@@ -4,7 +4,7 @@
 
 The Company moon becomes your research base. Robots stand at benches outside the ship. Bring them the right scrap and they research it into upgrades, new gear and weapons. That makes scrap you'd normally sell worth chasing, and gives you a reason to revisit moons: the one you skipped might have exactly what you need.
 
-Works with other mods out of the box. Modded scrap and moons are picked up automatically, though not always perfectly (see below).
+**Every piece of scrap can be researched, including modded scrap.** Modded moons are picked up automatically too. See below for how it all works with other mods.
 
 ---
 
@@ -17,7 +17,7 @@ Works with other mods out of the box. Modded scrap and moons are picked up autom
 **Research again to make it better.** Each piece of gear can be made stronger, longer-lasting, faster to recharge, or come several at a time. There's no cap: each step just needs more of the scrap (1, then 2, then 4, then 8…). Go on long enough and your shovel hits absurdly hard and swings absurdly fast.
 
 ## What you can research
-**Every vanilla item:** shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster reloads), zap gun, stun grenade, jetpack, walkie-talkie, boombox, extension ladder, lockpicker, TZP-Inhalant, spray paint, weed killer and radar booster. Put the item itself on a bench.
+**Every vanilla item:** shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster reloads), zap gun, stun grenade, jetpack, walkie-talkie, boombox, extension ladder, lockpicker, TZP-Inhalant, spray paint, weed killer and radar booster. Put the item itself on a bench, **or scrap that goes with it**: a dust pan for the shovel, a V-type engine for the jetpack, a painting for spray paint. No more buying shovels just to upgrade shovels.
 
 **Gear you wear:**
 - **Featherfall:** less fall damage, down to none.
@@ -41,9 +41,9 @@ Works with other mods out of the box. Modded scrap and moons are picked up autom
 
 **Weapons:**
 - **Breaching Hammer:** a heavy shovel that breaks locked doors open.
-- **Portable Mine:** thrown; enemies set it off too.
+- **Portable Mine:** thrown; enemies set it off too. You can research it from a real landmine.
 - **Frag Grenade.**
-- **Turret SMG.**
+- **Turret SMG:** bring back a real turret, and a robot can reprogram it. Other scrap works too.
 - **Arc Rifle.**
 - **Shrink Ray:** shrunk enemies are easier to catch.
 - **Freeze Ray:** enough hits freeze an enemy solid, and frozen enemies take double damage.
@@ -56,6 +56,8 @@ Works with other mods out of the box. Modded scrap and moons are picked up autom
 - **Stasis Mine.**
 - **Music Box Decoy.**
 
+**Bring back turrets and landmines:** switch one off with the Trap Jammer or at the ship's terminal, look at it up close and hold your interact key (E by default). It becomes heavy scrap you can carry back to research or sell.
+
 ## Your base
 - **Robots have personality:** they watch you, work at their benches, sleep when idle and celebrate when they finish. There are 164 colours, and you can add your own.
 - **More robots:** **broken robots** turn up as scrap; repair one to get another robot.
@@ -65,7 +67,8 @@ Works with other mods out of the box. Modded scrap and moons are picked up autom
 - **Terminal:** type `RND` for your robots, unlocked gear, which scrap researches into what and where it's found, a codex, and your specimen collection.
 
 ## Playing with other mods
-- **Modded scrap** gets research uses automatically from its name, so a modded "toaster" counts as electronic, for example. These guesses won't always be right.
+- **Popular scrap mods have hand-picked research uses:** ImmersiveScrap, UsualScrap, LCGoldScrapMod, PremiumScraps, ChillaxScraps, FumoCompany, TerrasScrap, Tokucade_Scrap, Generic_Scraps, MoreScraps, VoidLeak, Boom_Scraps, HSRScrapLIB, YippeeScrap, Groan_Tube_Scrap and Maxwell_ScrapItem. Most plushies share one use.
+- **All other modded scrap works too.** Its uses come from its name. If that doesn't give it a project that never runs out, it also counts as the vanilla scrap it's most like. These guesses won't always be right.
 - **Modded moons** show up in the terminal's moon listing on their own.
 - **For mod authors:** a `CompanyRnD.json` in your mod's folder can say exactly what your scrap researches into (format on GitHub).
 - **For players:** you can add or fix scrap tags yourself in the config.
