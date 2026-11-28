@@ -31,6 +31,11 @@ namespace CompanyRnD
             if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); }
             ResearchHints.Tick(Local);
             TestLog.TickHeld(Local);
+            // Headlamp on/off key (not while typing in chat, at the terminal or in the bench menu)
+            var me = Local;
+            if (me != null && !me.isTypingChat && !me.inTerminalMenu && !TerminalMenu.IsOpen && Effects.LevelOf(me, "headlamp") > 0
+                && System.Enum.TryParse<Key>(Plugin.Config2.HeadlampKey.Value, true, out var lampKey) && Keyboard.current != null && Keyboard.current[lampKey].wasPressedThisFrame)
+                GearEffects.ToggleLamp(me);
             VanillaUpgrades.Tick();
 
             var sor = StartOfRound.Instance;
@@ -345,6 +350,7 @@ namespace CompanyRnD
         {
             if (r == null) return;
             if (r.Type == "shrink") { Weapons.Shrink(r.NetId, r.Slot); return; }
+            if (r.Type == "lamp") { GearEffects.SetLamp(r.NetId, r.Slot != 0); return; }
             if (r.Type == "beam" && r.Pos != null && r.Pos.Length >= 6)
             {
                 if (r.Item == "hook")

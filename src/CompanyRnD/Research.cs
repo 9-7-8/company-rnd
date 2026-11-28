@@ -138,6 +138,10 @@ namespace CompanyRnD
                     if (r.Pos != null && r.Pos.Length >= 6) Net.NoticeAllRaw(new Reply { Type = "beam", Item = r.GearId, Pos = r.Pos, Slot = r.Slot });
                     return;
 
+                case "lamp":
+                    Net.NoticeAllRaw(new Reply { Type = "lamp", NetId = (ulong)r.Slot, Slot = r.Value });
+                    return;
+
                 case "spend":
                 {
                     // the host keeps each gear item's real number of uses (it's what gets saved) and tells everyone

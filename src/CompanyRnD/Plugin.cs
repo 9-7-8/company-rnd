@@ -49,6 +49,7 @@ namespace CompanyRnD
         public ConfigEntry<bool> Spoilers;
         public ConfigEntry<bool> BuyStockVersion;
         public ConfigEntry<bool> ShowUsesLeft;
+        public ConfigEntry<string> HeadlampKey;
         public ConfigEntry<float> PriceMultiplier;
         public ConfigEntry<string> ExtraTags;
         public ConfigEntry<bool> DebugCommands;
@@ -61,6 +62,7 @@ namespace CompanyRnD
             KeepUpgrades = c.Bind("Getting fired", "KeepUpgrades", true, "Keep research unlocks and levels when fired.");
             KeepCosmetics = c.Bind("Getting fired", "KeepCosmetics", true, "Keep shelves and displays when fired. (Arrives in a later version.)");
             FiredResearch = c.Bind("Getting fired", "ResearchInProgress", ResearchOnFiring.Keep, "What happens to research in progress when fired: Keep, Restart (starts its timer again) or Delete.");
+            HeadlampKey = c.Bind("Interface", "HeadlampKey", "H", "Key that turns your Headlamp on and off (a key name like H, L or F1).");
             ShowUsesLeft = c.Bind("Interface", "ShowUsesLeft", true, "Show how many uses a held gear item has left, in the tips at the top right.");
             BuyStockVersion = c.Bind("Upgrades", "BuyStockVersion", false, "Upgrading a piece of vanilla gear upgrades every copy. If true, the store also sells an un-upgraded \"(stock)\" copy of each. Restart to apply.");
             AnyoneCanUse = c.Bind("Multiplayer", "AnyoneCanUse", true, "If false, only the host can start, cancel or rename research. Anyone can still buy gear for themselves.");

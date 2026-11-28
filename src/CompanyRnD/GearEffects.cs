@@ -32,6 +32,17 @@ namespace CompanyRnD
 
         // ---------------- Headlamp: a hands-free light on your head, seen by everyone ----------------
         static readonly Dictionary<PlayerControllerB, Light> lamps = new Dictionary<PlayerControllerB, Light>();
+        /// <summary>Players who switched their Headlamp off (the user, 2026-11-27: needs an on/off key). Everyone's game knows.</summary>
+        public static readonly HashSet<ulong> LampOff = new HashSet<ulong>();
+
+        /// <summary>Local: the headlamp key was pressed.</summary>
+        public static void ToggleLamp(PlayerControllerB me)
+        {
+            bool turnOff = !LampOff.Contains(me.playerClientId);
+            Net.Send(new Request { Type = "lamp", Slot = (int)me.playerClientId, Value = turnOff ? 0 : 1 });
+            TestLog.Log("HEADLAMP", $"toggle on={!turnOff}");
+        }
+        public static void SetLamp(ulong clientId, bool on) { if (on) LampOff.Remove(clientId); else LampOff.Add(clientId); }
         static void Headlamps()
         {
             var players = StartOfRound.Instance?.allPlayerScripts;
@@ -41,7 +52,7 @@ namespace CompanyRnD
                 if (pl == null) continue;
                 int lvl = pl.isPlayerControlled && !pl.isPlayerDead ? Effects.LevelOf(pl, "headlamp") : 0;
                 lamps.TryGetValue(pl, out var lamp);
-                if (lvl <= 0) { if (lamp != null) lamp.enabled = false; continue; }
+                if (lvl <= 0 || LampOff.Contains(pl.playerClientId)) { if (lamp != null) lamp.enabled = false; continue; }
                 if (lamp == null)
                 {
                     // copy the game's own helmet light (already set up for its lighting), so it looks like a flashlight

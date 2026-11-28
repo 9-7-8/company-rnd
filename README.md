@@ -27,7 +27,7 @@ Each piece of gear only works for the player who took it.
 | Plating | Less damage taken | Metal sheet, Stop sign, Yield sign, `metal` |
 | Hushed Steps | Enemies hear you from less far away | Whoopie cushion, Toilet paper, `soft` |
 | Low Profile | Enemies have to be closer to spot you | Comedy and Tragedy masks, `disguise` |
-| Headlamp | A hands-free light on your head | Fancy lamp, `light` |
+| Headlamp | A hands-free light on your head; **H** turns it on and off (`HeadlampKey` in the config) | Fancy lamp, `light` |
 | Wayfinder | A compass bar pointing to the exits: main entrance, then fire exits, then distances | Steering wheel, `navigation` |
 | Fog Vision | See further in fog | Magnifying glass, `optics` |
 | Float Vest | Sink more slowly, hold your breath longer | Rubber Ducky, Plastic fish, `floaty` |
