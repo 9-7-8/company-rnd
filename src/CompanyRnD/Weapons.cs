@@ -1,0 +1,288 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using GameNetcodeStuff;
+using HarmonyLib;
+using LethalLib.Modules;
+using Unity.Netcode;
+using UnityEngine;
+using NetworkPrefabs = LethalLib.Modules.NetworkPrefabs;
+
+namespace CompanyRnD
+{
+    /// <summary>Weapons (TECH-TREE "Weapons").
+    /// - Breaching Hammer, Frag Grenade, Stun Grenade+: recoloured copies of the vanilla shovel and stun grenade,
+    ///   made when the game starts its network (copies of game objects can only be made once they exist).
+    /// - Company Shotgun: the vanilla shotgun plus shells.
+    /// - Portable Mine: places a real vanilla landmine, which enemies can set off too.
+    /// - Turret SMG, Arc Rifle, Shrink Ray, Freeze Ray: battery guns (GearItem), recharged on the ship's charger.</summary>
+    internal static class Weapons
+    {
+        internal class Copy { public string GearId, Name, From; public Color Tint; public Item Item; public GameObject Prefab; }
+        public const string HammerName = "Breaching Hammer", FragName = "Frag Grenade", StunPlusName = "Stun Grenade+";
+        static readonly List<Copy> copies = new List<Copy>
+        {
+            new Copy { GearId = "hammer", Name = HammerName, From = "Shovel", Tint = new Color(1f, 0.55f, 0.25f) },
+            new Copy { GearId = "frag", Name = FragName, From = "Stun grenade", Tint = new Color(0.45f, 0.6f, 0.3f) },
+            new Copy { GearId = "stunplus", Name = StunPlusName, From = "Stun grenade", Tint = new Color(0.5f, 0.8f, 1f) },
+        };
+        static bool made;
+
+        [HarmonyPatch(typeof(GameNetworkManager), "Start")]
+        internal static class MakeCopiesPatch
+        {
+            // a prefix, so the copies are registered before LethalLib hands its list to the network
+            [HarmonyPrefix] static void Prefix() => MakeCopies();
+        }
+
+        static void MakeCopies()
+        {
+            if (made) return;
+            var nm = NetworkManager.Singleton;
+            var cfg = nm?.NetworkConfig?.Prefabs;
+            if (cfg == null) { Plugin.Log.LogWarning("Weapons: network prefab list not ready; hammer and grenades unavailable"); return; }
+            // the game's prefabs sit in its prefab lists; the flat list may only be filled once the network starts
+            var prefabs = (cfg.Prefabs ?? new List<NetworkPrefab>())
+                .Concat((cfg.NetworkPrefabsLists ?? new List<NetworkPrefabsList>()).Where(l => l != null).SelectMany(l => l.PrefabList))
+                .Select(p => p?.Prefab).Where(p => p != null).Distinct().ToList();
+            made = true;
+            foreach (var c in copies)
+            {
+                var src = prefabs.FirstOrDefault(p => p.GetComponent<GrabbableObject>()?.itemProperties?.itemName == c.From);
+                if (src == null) { Plugin.Log.LogWarning($"Weapons: no vanilla '{c.From}' to copy for {c.Name}"); continue; }
+                var go = NetworkPrefabs.CloneNetworkPrefab(src, "CompanyRnD_" + c.GearId);
+                var item = Object.Instantiate(src.GetComponent<GrabbableObject>().itemProperties);
+                item.name = "CompanyRnD_" + c.GearId + "Item";
+                item.itemName = c.Name; item.spawnPrefab = go; item.isScrap = false; item.creditsWorth = 0;
+                go.GetComponent<GrabbableObject>().itemProperties = item;
+                foreach (var sn in go.GetComponentsInChildren<ScanNodeProperties>(true)) sn.headerText = c.Name;
+                foreach (var r in go.GetComponentsInChildren<Renderer>(true))
+                    r.sharedMaterials = r.sharedMaterials.Select(m => Tint(m, c.Tint)).ToArray();
+                if (c.GearId == "hammer")
+                {
+                    var sh = go.GetComponent<Shovel>(); if (sh != null) sh.shovelHitForce = 2;
+                    item.weight = Mathf.Max(item.weight, 1.12f); // heavier than a shovel
+                }
+                Items.RegisterItem(item);
+                c.Item = item; c.Prefab = go;
+                Plugin.Log.LogInfo($"Made {c.Name} from the vanilla {c.From}.");
+            }
+        }
+
+        static Material Tint(Material src, Color tint)
+        {
+            if (src == null) return null;
+            var t = new Material(src) { name = src.name + "_rnd" };
+            if (t.HasProperty("_BaseColor")) t.SetColor("_BaseColor", src.GetColor("_BaseColor") * tint);
+            return t;
+        }
+
+        static bool Is(GrabbableObject g, string name) => g != null && g.itemProperties != null && g.itemProperties.itemName == name;
+        static int Level(string gearId) => Mathf.Max(1, Store.S.Progress(gearId).EffectLevel);
+
+        // ---------------- Breaching Hammer: also breaks locked doors open ----------------
+        [HarmonyPatch(typeof(Shovel), "HitShovel")]
+        internal static class HammerPatch
+        {
+            static void Postfix(Shovel __instance, bool cancel)
+            {
+                if (cancel || !Is(__instance, HammerName)) return;
+                var p = __instance.playerHeldBy;
+                if (p == null || p != StartOfRound.Instance?.localPlayerController) return;
+                var cam = p.gameplayCamera.transform;
+                foreach (var h in Physics.SphereCastAll(cam.position, 0.4f, cam.forward, 2.2f, ~0, QueryTriggerInteraction.Collide))
+                {
+                    var door = h.collider.GetComponentInParent<DoorLock>() ?? h.collider.GetComponentInChildren<DoorLock>();
+                    if (door == null || !door.isLocked) continue;
+                    door.UnlockDoorSyncWithServer();
+                    HUDManager.Instance?.DisplayTip(HammerName, "The lock gives way.", false, false, "");
+                    break;
+                }
+            }
+        }
+
+        // ---------------- grenades ----------------
+        static bool fragExploding;
+
+        [HarmonyPatch(typeof(StunGrenadeItem), "ExplodeStunGrenade")]
+        internal static class GrenadePatch
+        {
+            static void Prefix(StunGrenadeItem __instance, out bool __state)
+            {
+                __state = !__instance.hasExploded; // only act on the real explosion
+                if (__state && Is(__instance, FragName)) fragExploding = true;
+            }
+
+            static void Postfix(StunGrenadeItem __instance, bool __state)
+            {
+                fragExploding = false;
+                if (!__state) return;
+                var at = __instance.transform.position + Vector3.up * 0.2f;
+                if (Is(__instance, FragName))
+                {
+                    int lvl = Level("frag");
+                    // every player's game runs this, the way landmines do: each handles its own player and the enemies
+                    Landmine.SpawnExplosion(at, true, 2f + 0.5f * lvl, 5f + lvl, 40 + 10 * lvl, 0f, null, false);
+                }
+                else if (Is(__instance, StunPlusName) && Net.IsHost)
+                {
+                    int lvl = Level("stunplus");
+                    foreach (var e in Object.FindObjectsOfType<EnemyAI>())
+                        if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < 12f + 2f * lvl) e.SetEnemyStunned(true, 4f + lvl, __instance.playerThrownBy);
+                }
+            }
+        }
+
+        /// <summary>A frag grenade blows up instead of flashing.</summary>
+        [HarmonyPatch(typeof(StunGrenadeItem), "StunExplosion")]
+        internal static class NoFlashPatch
+        {
+            static bool Prefix() => !fragExploding;
+        }
+
+        // ---------------- Portable Mine ----------------
+        static GameObject minePrefab;
+        public static void PlaceMine(Vector3 at)
+        {
+            if (!Net.IsHost) return;
+            if (minePrefab == null)
+                minePrefab = StartOfRound.Instance?.levels?.SelectMany(l => l?.spawnableMapObjects ?? new SpawnableMapObject[0])
+                    .Select(m => m?.prefabToSpawn).FirstOrDefault(p => p != null && p.GetComponentInChildren<Landmine>(true) != null);
+            if (minePrefab == null) { Plugin.Log.LogWarning("Portable Mine: no landmine found in the game's moons"); return; }
+            var parent = RoundManager.Instance?.mapPropsContainer != null ? RoundManager.Instance.mapPropsContainer.transform : null;
+            if (Physics.Raycast(at + Vector3.up * 0.5f, Vector3.down, out var hit, 3f, StartOfRound.Instance.collidersAndRoomMaskAndDefault)) at = hit.point;
+            var go = Object.Instantiate(minePrefab, at, Quaternion.identity, parent);
+            go.GetComponent<NetworkObject>().Spawn(true);
+            go.AddComponent<EnemyTripsMine>();
+        }
+
+        /// <summary>Host only: an enemy standing on one of our mines sets it off (vanilla mines only react to players).</summary>
+        internal class EnemyTripsMine : MonoBehaviour
+        {
+            Landmine mine; float next;
+            void Start() { mine = GetComponentInChildren<Landmine>(); }
+            void Update()
+            {
+                if (mine == null || mine.hasExploded || !mine.mineActivated || Time.time < next) return;
+                next = Time.time + 0.25f;
+                foreach (var e in RoundManager.Instance.SpawnedEnemies)
+                    if (e != null && !e.isEnemyDead && Vector3.Distance(e.transform.position, mine.transform.position) < 1.3f)
+                    { mine.ExplodeMineServerRpc(); enabled = false; return; }
+            }
+        }
+
+        // ---------------- battery guns ----------------
+        public static AudioClip ShotClip, ZapClip, EmptyClip;
+        static readonly int EnemyMask = 1 << 19; // the game's "Enemies" layer
+
+        /// <summary>Battery used per shot: 25% less per cooldown level (TECH-TREE: the battery is the magazine).</summary>
+        public static float Cost(GearDef g, int lvl) => Mathf.Max(0.01f, g.Battery * Mathf.Pow(0.75f, lvl));
+        public static int Shots(GearDef g, int lvl) => Mathf.FloorToInt(1f / Cost(g, lvl));
+        public const int MaxBatteryLevel = 5;
+
+        public static void Fire(GearItem it, PlayerControllerB p, GearDef g, GearProgress prog)
+        {
+            var bat = it.insertedBattery;
+            float cost = Cost(g, prog.CooldownLevel);
+            if (bat == null || bat.empty || bat.charge < cost)
+            {
+                if (EmptyClip != null) p.itemAudio?.PlayOneShot(EmptyClip);
+                HUDManager.Instance?.DisplayTip(g.Name, "Battery empty. Charge it on the ship.", false, false, "");
+                return;
+            }
+            bat.charge -= cost;
+            if (bat.charge <= 0.001f) { bat.charge = 0f; bat.empty = true; }
+            it.SyncBatteryServerRpc(Mathf.RoundToInt(bat.charge * 100f));
+            var clip = it.GearId == "smg" ? ShotClip : ZapClip;
+            if (clip != null) p.itemAudio?.PlayOneShot(clip, it.GearId == "smg" ? 0.45f : 0.8f);
+
+            int lvl = Mathf.Max(1, prog.EffectLevel);
+            var e = Aim(p, it.GearId == "smg" ? 30f : 25f);
+            if (e == null) return;
+            switch (it.GearId)
+            {
+                case "smg": e.HitEnemyOnLocalClient(1, p.gameplayCamera.transform.forward, p, true, -1); break;
+                case "arc": e.HitEnemyOnLocalClient(1 + lvl, p.gameplayCamera.transform.forward, p, true, -1); break;
+            }
+            Net.Send(new Request { Type = "use", GearId = it.GearId, Value = lvl, Pos = new[] { e.transform.position.x, e.transform.position.y, e.transform.position.z, 0f }, Name = e.NetworkObjectId.ToString() });
+        }
+
+        /// <summary>The enemy under the crosshair, if no wall is in the way.</summary>
+        static EnemyAI Aim(PlayerControllerB p, float range)
+        {
+            var cam = p.gameplayCamera.transform;
+            int walls = StartOfRound.Instance.collidersAndRoomMaskAndDefault;
+            float wallAt = Physics.Raycast(cam.position, cam.forward, out var w, range, walls, QueryTriggerInteraction.Ignore) ? w.distance : range;
+            foreach (var h in Physics.SphereCastAll(cam.position, 0.3f, cam.forward, wallAt, EnemyMask, QueryTriggerInteraction.Collide).OrderBy(h => h.distance))
+            {
+                var det = h.collider.GetComponent<EnemyAICollisionDetect>();
+                if (det?.mainScript != null && !det.mainScript.isEnemyDead) return det.mainScript;
+            }
+            return null;
+        }
+
+        /// <summary>Host: what a battery gun does to the enemy it hit.</summary>
+        public static void OnHostHit(Request r)
+        {
+            if (!ulong.TryParse(r.Name, out var id) || !NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(id, out var no)) return;
+            var e = no.GetComponent<EnemyAI>();
+            if (e == null || e.isEnemyDead) return;
+            int lvl = Mathf.Max(1, r.Value);
+            switch (r.GearId)
+            {
+                case "smg": e.SetEnemyStunned(true, 0.5f, null); break;                 // flinch: most enemies back off
+                case "arc": e.SetEnemyStunned(true, 1.5f + 0.5f * lvl, null); break;
+                case "freeze":
+                    // stacks: each hit adds to the time it's already frozen
+                    float left = e.stunNormalizedTimer > 0 && e.enemyType != null ? e.stunNormalizedTimer * e.enemyType.stunTimeMultiplier : 0f;
+                    e.SetEnemyStunned(true, Mathf.Min(20f, left + 2f + lvl), null);
+                    break;
+                case "shrink":
+                    Net.NoticeAllRaw(new Reply { Type = "shrink", NetId = id, Slot = 15 + 10 * lvl });
+                    break;
+            }
+        }
+
+        /// <summary>Every player's game: shrink an enemy to half size for a while.</summary>
+        public static void Shrink(ulong id, int seconds)
+        {
+            if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(id, out var no)) return;
+            var e = no.GetComponent<EnemyAI>();
+            if (e == null) return;
+            Shrunk[id] = Time.time + seconds;
+            StartOfRound.Instance.StartCoroutine(ShrinkFor(e, id, seconds));
+        }
+        public static readonly Dictionary<ulong, float> Shrunk = new Dictionary<ulong, float>();
+        public static bool IsShrunk(EnemyAI e) => e != null && Shrunk.TryGetValue(e.NetworkObjectId, out var until) && Time.time < until;
+
+        static IEnumerator ShrinkFor(EnemyAI e, ulong id, int seconds)
+        {
+            var t = e.transform; var full = t.localScale;
+            float speed0 = e.agent != null ? e.agent.speed : 0f;
+            for (float k = 0; k < 1f; k += Time.deltaTime * 3f) { if (t == null) yield break; t.localScale = full * Mathf.Lerp(1f, 0.5f, k); yield return null; }
+            float end = Time.time + seconds;
+            while (Time.time < end && e != null && !e.isEnemyDead)
+            {
+                if (e.agent != null && Net.IsHost) e.agent.speed = Mathf.Min(e.agent.speed, Mathf.Max(1f, speed0 * 0.6f));
+                yield return null;
+            }
+            if (t != null) t.localScale = full;
+            Shrunk.Remove(id);
+        }
+
+        /// <summary>Sounds borrowed from the vanilla shotgun and zap gun once the game's items exist.</summary>
+        public static void BorrowSounds()
+        {
+            var all = StartOfRound.Instance?.allItemsList?.itemsList;
+            if (all == null) return;
+            var sg = all.FirstOrDefault(i => i?.spawnPrefab?.GetComponent<ShotgunItem>() != null)?.spawnPrefab.GetComponent<ShotgunItem>();
+            if (sg != null && sg.gunShootSFX != null && sg.gunShootSFX.Length > 0) ShotClip = sg.gunShootSFX[0];
+            var zap = all.FirstOrDefault(i => i?.spawnPrefab?.GetComponent<PatcherTool>() != null)?.spawnPrefab.GetComponent<PatcherTool>();
+            if (zap != null)
+            {
+                if (zap.beginShockClips != null && zap.beginShockClips.Length > 0) ZapClip = zap.beginShockClips[0];
+                EmptyClip = zap.outOfBatteriesClip;
+            }
+        }
+    }
+}

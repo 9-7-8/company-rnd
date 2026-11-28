@@ -17,6 +17,9 @@ namespace CompanyRnD
         public Func<int, string> DescribeLevel;  // text for an effect level
         public string Look;                      // usable gear: the vanilla item whose model it borrows (null = passive effect)
         public UnityEngine.Color Tint = UnityEngine.Color.white;
+        public float Battery;                    // battery guns: share of a full charge one shot uses (0 = not a battery gun)
+        public string SpawnItem;                 // gear that is a ready-made item (vanilla or a copy): its item name
+        public string SpawnExtra; public int SpawnExtraCount; // and something that comes with it (shells)
         public string Requires;                  // another gear that has to be unlocked before this one can be researched
         public float Cooldown = 10f;             // usable gear: seconds between uses at cooldown level 0
         public string Model;                     // usable gear: our own prop model (Props/<Model>), used instead of the borrowed look when present
@@ -24,6 +27,27 @@ namespace CompanyRnD
 
     internal static class Catalog
     {
+        /// <summary>Which research tracks a piece of gear has (TECH-TREE "Gear tracks").</summary>
+        public static string[] Tracks(GearDef g)
+        {
+            if (g.Id == "robot") return new[] { "repair" };
+            if (g.Battery > 0) return new[] { "effect", "cooldown" };          // damage, battery per shot
+            if (g.SpawnItem != null) return new[] { "effect", "yield" };
+            if (g.Look != null) return new[] { "effect", "duration", "yield", "cooldown" };
+            return new[] { "effect", "duration" };
+        }
+        public static bool Has(GearDef g, string track) => System.Array.IndexOf(Tracks(g), track) >= 0;
+
+        /// <summary>One line on what a piece of gear does at its current levels.</summary>
+        public static string Summary(GearDef g, GearProgress p)
+        {
+            var d = g.DescribeLevel != null ? g.DescribeLevel(p.EffectLevel) : g.Effect;
+            if (g.Battery > 0) return $"{d}, {Weapons.Shots(g, p.CooldownLevel)} shots per charge";
+            if (g.SpawnItem != null) return p.YieldLevel > 0 ? $"{d}, {1 + p.YieldLevel} at a time" : d;
+            if (g.Look != null) return $"{d}, {Research.UsesName(p.DurationLevel)}, {1 + p.YieldLevel} at a time, {Research.CooldownFor(g, p.CooldownLevel):0.#} s recharge";
+            return $"{d}, lasts {Research.DurationName(p.DurationLevel)}";
+        }
+
         // Version 1 gear: two passive effects bought at the bench, applied to the buyer.
         public static readonly List<GearDef> Gear = new List<GearDef>
         {
@@ -90,6 +114,48 @@ namespace CompanyRnD
                 Id = "flare", Name = "Flare Pack", Effect = "Drops a bright flare that burns for a while.",
                 Items = new[] { "Old phone" }, Tags = new[] { "light" }, BasePrice = 20, Look = "Old phone", Tint = new UnityEngine.Color(1f, 0.45f, 0.35f),
                 DescribeLevel = l => $"burns {60 + 30 * l} s" },
+            // ---- weapons ----
+            new GearDef {
+                Id = "hammer", Name = Weapons.HammerName, Effect = "A slower, heavier shovel that also breaks locked doors open.",
+                Items = new[] { "Large axle", "Big bolt" }, Tags = new[] { "metal" }, BasePrice = 80, MaxEffect = 1, SpawnItem = Weapons.HammerName,
+                DescribeLevel = l => "hits twice as hard as a shovel, breaks locks" },
+            new GearDef {
+                Id = "mine", Name = "Portable Mine", Effect = "Place a landmine. Enemies set it off too.",
+                Items = new[] { "Easter egg" }, Tags = new[] { "explosive" }, BasePrice = 50, MaxEffect = 1, Cooldown = 3f,
+                Look = "Stun grenade", Tint = new UnityEngine.Color(1f, 0.5f, 0.2f),
+                DescribeLevel = l => "a landmine anyone or anything can trigger" },
+            new GearDef {
+                Id = "frag", Name = Weapons.FragName, Effect = "A grenade that explodes instead of flashing.",
+                Items = new[] { "Easter egg" }, Tags = new[] { "explosive" }, Requires = "mine", BasePrice = 40, MaxEffect = 4, SpawnItem = Weapons.FragName,
+                DescribeLevel = l => $"kills within {2 + 0.5f * l:0.#} m, hurts within {5 + l} m" },
+            new GearDef {
+                Id = "stunplus", Name = Weapons.StunPlusName, Effect = "A stronger stun grenade that stuns every enemy around it for longer.",
+                Items = new[] { "Stun grenade" }, Requires = "mine", BasePrice = 35, MaxEffect = 4, SpawnItem = Weapons.StunPlusName,
+                DescribeLevel = l => $"stuns enemies within {12 + 2 * l} m for {4 + l} s" },
+            new GearDef {
+                Id = "shotgun", Name = "Company Shotgun", Effect = "A shotgun from the Company, with shells.",
+                Items = new[] { "Shotgun", "Ammo" }, BasePrice = 250, MaxEffect = 1, SpawnItem = "Shotgun", SpawnExtra = "Ammo", SpawnExtraCount = 2,
+                DescribeLevel = l => "a shotgun and two shells" },
+            new GearDef {
+                Id = "smg", Name = "Turret SMG", Effect = "A reprogrammed turret. Low damage, but enemies flinch back. Runs on a battery.",
+                Items = new[] { "Shotgun" }, Tags = new[] { "electronic" }, BasePrice = 150, MaxEffect = 1, Battery = 0.04f, Cooldown = 0.15f,
+                Look = "Zap gun", Tint = new UnityEngine.Color(0.55f, 0.55f, 0.6f),
+                DescribeLevel = l => "1 damage a shot, enemies flinch" },
+            new GearDef {
+                Id = "arc", Name = "Arc Rifle", Effect = "An electric shot that damages and stuns. Kills small enemies.",
+                Items = new[] { "Apparatus" }, BasePrice = 200, MaxEffect = 4, Battery = 0.12f, Cooldown = 0.8f,
+                Look = "Zap gun", Tint = new UnityEngine.Color(0.35f, 0.55f, 1f),
+                DescribeLevel = l => $"{1 + l} damage, stuns {1.5f + 0.5f * l:0.#} s" },
+            new GearDef {
+                Id = "shrink", Name = "Shrink Ray", Effect = "Shrinks an enemy to half size: slower, and easy to catch in a Specimen Jar.",
+                Items = new[] { "Apparatus", "Magnifying glass" }, Tags = new[] { "optics" }, Requires = "arc", BasePrice = 220, MaxEffect = 4, Battery = 0.2f, Cooldown = 1f,
+                Look = "Zap gun", Tint = new UnityEngine.Color(0.4f, 1f, 0.4f),
+                DescribeLevel = l => $"half size for {15 + 10 * l} s" },
+            new GearDef {
+                Id = "freeze", Name = "Freeze Ray", Effect = "Freezes an enemy solid; more hits keep it frozen longer.",
+                Items = new[] { "Apparatus", "Chemical jug" }, Tags = new[] { "chemical" }, Requires = "arc", BasePrice = 220, MaxEffect = 4, Battery = 0.15f, Cooldown = 0.8f,
+                Look = "Zap gun", Tint = new UnityEngine.Color(0.55f, 0.95f, 1f),
+                DescribeLevel = l => $"+{2 + l} s frozen per hit, up to 20 s" },
             new GearDef {
                 Id = "floatvest", Name = "Float Vest", Effect = "Sink more slowly and hold your breath longer.",
                 Items = new[] { "Rubber Ducky", "Plastic fish" }, Tags = new[] { "floaty" }, BasePrice = 35, MaxEffect = 4,
@@ -112,6 +178,7 @@ namespace CompanyRnD
             ["floaty"] = new[] { "duck", "float", "buoy", "raft", "inflat", "pool" },
             ["electronic"] = new[] { "remote", "radio", "phone", "circuit", "chip", "battery", "console", "controller" },
             ["noisy"] = new[] { "horn", "bell", "whistle", "siren", "drum", "speaker", "cymbal" },
+            ["explosive"] = new[] { "egg", "grenade", "bomb", "dynamite", "mine", "explosive", "tnt", "firework" },
             ["chemical"] = new[] { "flask", "chemical", "jug", "vial", "potion", "beaker", "bottle" },
         };
 
