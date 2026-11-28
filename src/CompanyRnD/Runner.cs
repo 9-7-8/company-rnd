@@ -321,6 +321,8 @@ namespace CompanyRnD
         {
             if (r == null) return;
             if (r.Type == "shrink") { Weapons.Shrink(r.NetId, r.Slot); return; }
+            if (r.Type == "placed" && r.Pos != null && r.Pos.Length >= 4) { Specimens.Placed(r.Item, r.Slot, r.Pos); return; }
+            if (r.Type == "sampled") { Specimens.MarkSampled(r.NetId); return; }
             if (r.Type == "uses")
             {
                 // the host set how many uses a gear item has (crd test: unlimited)

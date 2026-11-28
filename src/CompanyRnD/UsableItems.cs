@@ -31,7 +31,7 @@ namespace CompanyRnD
                 Make(g.Id, g.Name, g.Look, g.Model, g.Tint, scrap: false, rarity: 0, min: 0, max: 0, weight: 1.05f);
         }
 
-        static void Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight)
+        internal static void Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight)
         {
             var prefab = NetworkPrefabs.CreateNetworkPrefab("CompanyRnD_" + name.Replace(" ", ""));
             int props = LayerMask.NameToLayer("Props");
@@ -86,8 +86,8 @@ namespace CompanyRnD
             }
 
             NetworkPrefabs.RegisterNetworkPrefab(prefab);
-            if (scrap) Items.RegisterScrap(item, rarity, Levels.LevelTypes.All);
-            else Items.RegisterItem(item);
+            if (scrap && rarity > 0) Items.RegisterScrap(item, rarity, Levels.LevelTypes.All);
+            else Items.RegisterItem(item); // specimens: scrap with a value, but never found lying around
             made.Add(new Made { Id = gearId, Look = look, Tint = tint, Item = item, Prefab = prefab, Scrap = scrap, HasModel = own != null });
         }
 
@@ -96,6 +96,7 @@ namespace CompanyRnD
         public static void BorrowLooks()
         {
             Weapons.BorrowSounds();
+            Specimens.BorrowSounds();
             var all = StartOfRound.Instance?.allItemsList?.itemsList;
             if (all == null) return;
             foreach (var m in made)
@@ -156,6 +157,19 @@ namespace CompanyRnD
         }
 
         public static bool IsItemGear(string gearId) => made.Any(x => x.Id == gearId);
+
+        /// <summary>The host spawns scrap by name at a spot, with a value in its range.</summary>
+        public static void SpawnScrapByName(string itemName, Vector3 at)
+        {
+            var item = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(i => i != null && i.itemName == itemName);
+            if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"No item called {itemName}"); return; }
+            var go = Object.Instantiate(item.spawnPrefab, at + Vector3.up * 0.4f, Quaternion.identity, RoundManager.Instance.spawnedScrapContainer);
+            var g = go.GetComponent<GrabbableObject>(); g.fallTime = 0f;
+            var no = go.GetComponent<NetworkObject>(); no.Spawn();
+            int v = Random.Range(item.minValue, item.maxValue + 1);
+            g.SetScrapValue(v);
+            RoundManager.Instance.SyncScrapValuesClientRpc(new NetworkObjectReference[] { no }, new[] { v });
+        }
 
         /// <summary>The host spawns any item by name (vanilla, or our copies) at a spot.</summary>
         public static void SpawnByName(string itemName, Vector3 at)
@@ -222,6 +236,15 @@ namespace CompanyRnD
             }
             it.NextUse = Time.time + Research.CooldownFor(g, prog.CooldownLevel);
 
+            // the Specimen Jar only gets used up when there's something to catch
+            EnemyAI jarTarget = null;
+            if (it.GearId == "jar" && !Specimens.CanJar(p, lvl, out jarTarget, out var why))
+            {
+                HUDManager.Instance?.DisplayTip(g?.Name, why, false, false, "");
+                it.NextUse = Time.time + 0.5f;
+                return;
+            }
+
             // the Relay Beacon's first use only marks the spot, and costs nothing
             if (it.GearId == "relay" && !it.HasMark)
             {
@@ -248,6 +271,14 @@ namespace CompanyRnD
                 case "stim": p.StartCoroutine(Stim(p, lvl)); break;
                 case "flare": Net.Send(new Request { Type = "use", GearId = "flare", Value = lvl, Pos = V(at + fwd * 0.6f) }); break;
                 case "mine": Net.Send(new Request { Type = "use", GearId = "mine", Value = lvl, Pos = V(at + fwd * 1.2f) }); break;
+                case "jar": Net.Send(new Request { Type = "use", GearId = "jar", Value = lvl, Pos = V(at), Name = jarTarget.NetworkObjectId.ToString() }); break;
+                case "sporebomb": case "slimetrap": case "stasis": case "decoy":
+                    Net.Send(new Request { Type = "use", GearId = it.GearId, Value = lvl, Pos = V(at + fwd * (it.GearId == "sporebomb" ? 0f : 1.2f)) }); break;
+                case "cloak":
+                    Net.Send(new Request { Type = "use", GearId = "cloak", Value = lvl, Pos = V(at), Slot = (int)p.playerClientId });
+                    HUDManager.Instance?.DisplayTip(g?.Name, $"Enemies can't see you for {Specimens.CloakSeconds(lvl):0} s.", false, false, "");
+                    break;
+                case "hook": Specimens.Hook(p, lvl); break;
             }
             if (gone) HUDManager.Instance?.DisplayTip(g?.Name, "Used up.", false, false, "");
             else if (it.UsesLeft != int.MaxValue) HUDManager.Instance?.DisplayTip(g?.Name, $"{it.UsesLeft} use{(it.UsesLeft == 1 ? "" : "s")} left.", false, false, "");
@@ -296,6 +327,7 @@ namespace CompanyRnD
             {
                 case "smg": case "arc": case "shrink": case "freeze": Weapons.OnHostHit(r); break;
                 case "mine": Weapons.PlaceMine(at); break;
+                case "jar": case "cloak": case "sporebomb": case "slimetrap": case "stasis": case "decoy": Specimens.OnHost(r); break;
                 case "jammer":
                 {
                     float range = 12f + 4f * lvl, time = 6f + 3f * lvl;

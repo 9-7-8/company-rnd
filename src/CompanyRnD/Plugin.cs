@@ -25,6 +25,7 @@ namespace CompanyRnD
             Stations.LoadBundle(System.IO.Path.GetDirectoryName(Info.Location));
             BrokenRobotItem.Register(Stations.Bundle);
             UsableItems.Register();
+            Specimens.Register();
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
 
             // A persistent object that runs the bench, research checks and the menu

@@ -111,7 +111,7 @@ Inputs: (v) = vanilla, (new) = new scrap the mod adds. A [tag] means any scrap w
 Built (2026-11-27): Featherfall, Plating, Hushed Steps, Low Profile, Headlamp, Wayfinder, Fog Vision and Float Vest. Wayfinder's effect levels (my reading): level 1 = main entrance, level 2 = adds fire exits, level 3 = adds distances.
 
 ### Activated tools
-Built (2026-11-27) with recoloured vanilla models until real ones exist: Recall Beacon (I and II are one item: effect level 2 keeps your items), Trap Jammer, Scare Horn (stuns rather than makes enemies flee, for now), Stim Shot, Flare Pack (no radar blip yet). The duration track gives uses: 1, 3, 5… and unlimited at permanent. Not built yet: Relay Beacon, LIDAR Pulse.
+Built (2026-11-27): all of them, including the Relay Beacon and LIDAR Pulse. Recall Beacon I and II are one item (effect level 2 keeps your items). The Scare Horn stuns rather than makes enemies flee, and the Flare Pack has no radar blip yet. The duration track gives uses (1, 3, 5…, unlimited at permanent), yield gives more per purchase, and cooldown shortens the wait between uses.
 
 | Gear | Effect | Inputs |
 |---|---|---|
@@ -132,6 +132,7 @@ The Recall Beacons can go up the whole duration and cooldown ladder like everyth
 | **Specimen Jar** | Collects **every** specimen, alive or dead, even the Bracken. It's simpler, and it's funny (S2). | Jar of pickles (v) |
 
 ### Weapons
+Built (2026-11-27): all of them. The Breaching Hammer, Frag Grenade and Stun Grenade+ are recoloured copies of the vanilla shovel and stun grenade. The Company Shotgun is the vanilla shotgun with two shells (no bigger tube yet). The Turret SMG, Arc Rifle, Shrink Ray and Freeze Ray are battery guns that use the zap gun's look: their effect track is damage and their cooldown track is shots per charge. The duration track (spare magazines) isn't used. Inputs differ where the design's input can't be picked up in vanilla: the Turret SMG uses Shotgun or [electronic], and the Portable Mine and Frag Grenade use Easter egg or [explosive].
 | Gear | Effect | Inputs |
 |---|---|---|
 | **Breaching Hammer** | A slower, heavier shovel that breaks locked doors | Large axle (v), Big bolt (v), [metal] |
@@ -165,6 +166,8 @@ The Recall Beacons can go up the whole duration and cooldown ladder like everyth
 | Bracken | **Shade Cloak**: enemies can't see you for a short time | Giant cage |
 | Coil-head | **Stasis Mine**: freezes the first enemy that steps on it | Restraint frame |
 | Jester | **Music Box Decoy**: plays a tune that draws enemies to it | Giant cage |
+
+Built (2026-11-27): the Specimen Jar (catches dead, stunned or shrunk small creatures; at effect level 3, awake ones too), specimen and tissue-sample items, and Spore Bomb, Slime Trap, Ceiling Hook, Shade Cloak, Stasis Mine and Music Box Decoy. Not built yet: Hoarder Satchel, live displays, the collection page, and dead big specimens carried as bodies.
 
 ### Big creatures: tissue samples
 Earth Leviathan, Forest Keeper, Old Bird and Eyeless dog are too big to collect whole. Instead you **take a tissue sample (hair, skin or a scale) from a living one** by getting right up close. That's a reason to get good at going near the scariest monsters. Their samples feed top-end projects, especially **Hushed Steps** and **Low Profile**. **You take the sample with the Specimen Jar**, holding it right up to the living creature (decided 2026-11-27).
