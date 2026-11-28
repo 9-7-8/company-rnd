@@ -54,3 +54,14 @@ Read from `[RNDTEST]` lines; no errors from the mod in that session.
 - **Research from the utility belt:** the boombox goes onto the bench and leaves your hands (after the drop-then-delete fix).
 - **Scare Horn stun** (after the stun fix): stunned a blob twice (`STUN … timer=2.25`).
 - **Specimen Jar catch:** took a dead hoarding bug and created the specimen (it didn't land at the player's feet: fixed, to recheck).
+
+## Confirmed from the log (2026-11-27, third Gordion session, 17:53)
+- **Frag Grenade damage:** 6 damage; it killed a hoarding bug.
+- **Specimen Jar:** caught a dead hoarding bug and created its specimen. The specimen didn't land at the player's feet; that's fixed and needs rechecking.
+- **Scare Horn stun:** stunned a blob for 2.3 s, twice.
+- **Research:** the Shotgun went onto a bench three times; the Boombox from the utility belt was consumed and despawned.
+- **R before placing** (the old flow) cycled 5 Shotgun projects. In that build, R did nothing while looking at an already-placed item (logged with no options). That's what the new "pick after placing" flow fixes.
+- **Portable Mine** thrown 10 m: armed where it landed.
+- **Music Box Decoy, Slime Trap, Spore Bomb, LIDAR, Ceiling Hook, Shade Cloak and Trap Jammer** all used and logged. Their effects on monsters still need a moon.
+- **Errors:** none from the mod. One game error came from a hoarding bug's AI on Gordion, which has no walkable map.
+
