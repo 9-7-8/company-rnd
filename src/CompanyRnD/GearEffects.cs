@@ -153,6 +153,18 @@ namespace CompanyRnD
         static void Closest(EnemyAI __instance, int range, ref PlayerControllerB __result)
         { if (Hidden(__instance, __result, range)) __result = null; }
 
+        [HarmonyPostfix, HarmonyPatch(nameof(EnemyAI.GetAllPlayersInLineOfSightNonAlloc),
+            new[] { typeof(PlayerControllerB[]), typeof(float), typeof(int), typeof(Transform), typeof(float), typeof(int) })]
+        static void AllNonAlloc(EnemyAI __instance, PlayerControllerB[] playersArray, int range, ref int __result)
+        {
+            if (playersArray == null || __result <= 0) return;
+            int n = 0;
+            for (int i = 0; i < __result && i < playersArray.Length; i++)
+                if (!Hidden(__instance, playersArray[i], range)) playersArray[n++] = playersArray[i];
+            for (int i = n; i < __result && i < playersArray.Length; i++) playersArray[i] = null;
+            __result = n;
+        }
+
         [HarmonyPostfix, HarmonyPatch(nameof(EnemyAI.GetAllPlayersInLineOfSight))]
         static void All(EnemyAI __instance, int range, ref PlayerControllerB[] __result)
         {

@@ -61,7 +61,11 @@ namespace CompanyRnD
             item.spawnPositionTypes = new List<ItemGroup>();
 
             GrabbableObject g;
-            if (gearId != null) { var c = prefab.AddComponent<GearItem>(); c.GearId = gearId; g = c; }
+            if (gearId != null)
+            {
+                var c = prefab.AddComponent<GearItem>(); c.GearId = gearId; g = c;
+                if (def != null && def.Battery > 0) c.insertedBattery = new Battery(false, 1f); // copies start fully charged
+            }
             else g = prefab.AddComponent<PhysicsProp>();
             g.grabbable = true; g.grabbableToEnemies = true; g.itemProperties = item;
             g.mainObjectRenderer = placeholder.GetComponent<MeshRenderer>();
@@ -113,13 +117,24 @@ namespace CompanyRnD
                     look.transform.SetParent(m.Prefab.transform, false);
                     foreach (var r in look.GetComponentsInChildren<MeshRenderer>())
                         r.sharedMaterials = r.sharedMaterials.Select(mat => Tint(mat, m.Tint)).ToArray();
-                    var rends = look.GetComponentsInChildren<MeshRenderer>();
-                    if (rends.Length > 0)
+                    var rends = look.GetComponentsInChildren<MeshRenderer>(true);
+                    if (rends.Length > 0) m.Prefab.GetComponent<GrabbableObject>().mainObjectRenderer = rends[0];
+                    // bounds from the meshes themselves: renderer bounds are empty while the prefab is inactive
+                    Bounds? b = null;
+                    foreach (var mf in look.GetComponentsInChildren<MeshFilter>(true))
                     {
-                        var b = new Bounds(m.Prefab.transform.InverseTransformPoint(rends[0].bounds.center), Vector3.zero);
-                        foreach (var r in rends) { b.Encapsulate(m.Prefab.transform.InverseTransformPoint(r.bounds.min)); b.Encapsulate(m.Prefab.transform.InverseTransformPoint(r.bounds.max)); }
-                        var box = m.Prefab.GetComponent<BoxCollider>(); box.center = b.center; box.size = b.size;
-                        m.Prefab.GetComponent<GrabbableObject>().mainObjectRenderer = rends[0];
+                        if (mf.sharedMesh == null) continue;
+                        var mb = mf.sharedMesh.bounds;
+                        for (int cx = -1; cx <= 1; cx += 2) for (int cy = -1; cy <= 1; cy += 2) for (int cz = -1; cz <= 1; cz += 2)
+                        {
+                            var corner = m.Prefab.transform.InverseTransformPoint(mf.transform.TransformPoint(mb.center + Vector3.Scale(mb.extents, new Vector3(cx, cy, cz))));
+                            if (b == null) b = new Bounds(corner, Vector3.zero); else { var x = b.Value; x.Encapsulate(corner); b = x; }
+                        }
+                    }
+                    if (b != null)
+                    {
+                        var box = m.Prefab.GetComponent<BoxCollider>(); box.center = b.Value.center; box.size = Vector3.Max(b.Value.size, Vector3.one * 0.08f);
+                        var scanBox = m.Prefab.transform.Find("ScanNode")?.GetComponent<BoxCollider>(); if (scanBox != null) scanBox.size = box.size + Vector3.one * 0.15f;
                     }
                 }
                 var it = m.Item;
@@ -197,12 +212,6 @@ namespace CompanyRnD
             GearUse.Use(this);
         }
 
-        public override void Start()
-        {
-            base.Start();
-            if (itemProperties != null && itemProperties.requiresBattery && insertedBattery == null) insertedBattery = new Battery(false, 1f);
-        }
-
         public override int GetItemDataToSave() => UsesLeft;
         public override void LoadItemSaveData(int saveData) { UsesLeft = saveData; }
     }
@@ -257,6 +266,7 @@ namespace CompanyRnD
             var at = p.transform.position; var fwd = p.transform.forward;
             if (it.UsesLeft != int.MaxValue) it.UsesLeft--;
             bool gone = it.UsesLeft <= 0;
+            Net.Send(new Request { Type = "spend", Name = it.NetworkObjectId.ToString() }); // the host keeps the real count
             if (gone) p.DespawnHeldObject();
             switch (it.GearId)
             {
@@ -287,8 +297,9 @@ namespace CompanyRnD
         /// <summary>Back to the spot the Relay Beacon marked. Level 1 drops what you carry; level 2+ keeps it.</summary>
         static void Relay(PlayerControllerB p, int lvl, Vector3 to, bool inside)
         {
-            if (lvl < 2) p.DropAllHeldItems(true, false, false, false, default, default, default, default, default);
+            if (lvl < 2) p.DropAllHeldItemsAndSyncNonexact();
             p.isInsideFactory = inside;
+            StartOfRound.Instance.SwitchIsInsideFactoryRpc((int)p.playerClientId, inside);
             bool inShip = StartOfRound.Instance.shipInnerRoomBounds != null && StartOfRound.Instance.shipInnerRoomBounds.bounds.Contains(to);
             p.isInElevator = inShip; p.isInHangarShipRoom = inShip;
             p.averageVelocity = 0f; p.velocityLastFrame = Vector3.zero;
@@ -301,7 +312,8 @@ namespace CompanyRnD
         static void Recall(PlayerControllerB p, int lvl)
         {
             var sor = StartOfRound.Instance;
-            if (lvl < 2) p.DropAllHeldItems(true, false, false, false, default, default, default, default, default);
+            if (lvl < 2) p.DropAllHeldItemsAndSyncNonexact();
+            if (p.isInsideFactory) sor.SwitchIsInsideFactoryRpc((int)p.playerClientId, false);
             var to = sor.playerSpawnPositions != null && sor.playerSpawnPositions.Length > 0 ? sor.playerSpawnPositions[0].position : sor.middleOfShipNode.position;
             p.isInElevator = true; p.isInHangarShipRoom = true; p.isInsideFactory = false;
             p.averageVelocity = 0f; p.velocityLastFrame = Vector3.zero;
@@ -342,7 +354,7 @@ namespace CompanyRnD
                 {
                     float range = 10f + 3f * lvl, time = 1.5f + 0.75f * lvl;
                     foreach (var e in Object.FindObjectsOfType<EnemyAI>())
-                        if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < range) e.SetEnemyStunned(true, time, null);
+                        if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < range) Weapons.StunAll(e, time);
                     RoundManager.Instance.PlayAudibleNoise(at, 30f, 1f, 0, false, 0);
                     break;
                 }

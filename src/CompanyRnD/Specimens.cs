@@ -92,8 +92,7 @@ namespace CompanyRnD
             }
             UsableItems.SpawnScrapByName(k.Item, at);
             Net.NoticeAll($"Caught a {k.Name}!");
-            if (!e.isEnemyDead) e.KillEnemyOnOwnerClient(true); // gone into the jar
-            else if (e.NetworkObject.IsSpawned) e.NetworkObject.Despawn(true);
+            if (e.NetworkObject.IsSpawned) e.NetworkObject.Despawn(true); // gone into the jar (works whoever runs its AI)
         }
         public static void MarkSampled(ulong id) => sampled.Add(id);
 
@@ -128,15 +127,24 @@ namespace CompanyRnD
             switch (r.GearId)
             {
                 case "jar": HostJar(r); return;
-                case "cloak": cloaked[(ulong)r.Slot] = Time.time + CloakSeconds(lvl); return;
-                case "sporebomb": clouds.RemoveAll(c => Time.time > c.until); clouds.Add((at, CloudRadius(lvl), Time.time + CloudSeconds(lvl))); break;
+                case "cloak": Net.NoticeAllRaw(new Reply { Type = "cloak", NetId = (ulong)r.Slot, Pos = new[] { CloakSeconds(lvl), 0f, 0f, 0f } }); return;
             }
             float secs = r.GearId == "sporebomb" ? CloudSeconds(lvl) : r.GearId == "slimetrap" ? SlimeSeconds(lvl) : r.GearId == "decoy" ? DecoySeconds(lvl) : 600f;
-            Net.NoticeAllRaw(new Reply { Type = "placed", Item = r.GearId, Slot = lvl, Pos = new[] { at.x, at.y, at.z, secs } });
+            Net.NoticeAllRaw(new Reply { Type = "placed", Item = r.GearId, Slot = lvl, NetId = ++placedCount, Pos = new[] { at.x, at.y, at.z, secs } });
+        }
+        static ulong placedCount;
+
+        /// <summary>Every player's game: this player can't be seen for a while (enemy AI may run in any game).</summary>
+        public static void Cloak(ulong clientId, float seconds) => cloaked[clientId] = Time.time + seconds;
+
+        /// <summary>Every player's game: a placed thing was used up (a Stasis Mine went off).</summary>
+        public static void Gone(ulong id)
+        {
+            foreach (var t in Object.FindObjectsOfType<PlacedThing>()) if (t.Id == id) t.Until = 0f;
         }
 
         /// <summary>Every player's game: show a placed thing; the host also runs what it does.</summary>
-        public static void Placed(string gearId, int lvl, float[] pos)
+        public static void Placed(string gearId, int lvl, float[] pos, ulong id)
         {
             var at = new Vector3(pos[0], pos[1], pos[2]);
             if (Physics.Raycast(at + Vector3.up * 0.5f, Vector3.down, out var hit, 3f, StartOfRound.Instance.collidersAndRoomMaskAndDefault)) at = hit.point;
@@ -161,7 +169,8 @@ namespace CompanyRnD
             {
                 var a = go.AddComponent<AudioSource>(); a.clip = JesterTune; a.loop = true; a.spatialBlend = 1f; a.maxDistance = 30f; a.rolloffMode = AudioRolloffMode.Linear; a.Play();
             }
-            var b = go.AddComponent<PlacedThing>(); b.GearId = gearId; b.Level = lvl; b.Until = Time.time + secs;
+            var b = go.AddComponent<PlacedThing>(); b.GearId = gearId; b.Level = lvl; b.Until = Time.time + secs; b.Id = id;
+            if (gearId == "sporebomb") { clouds.RemoveAll(c => Time.time > c.until); clouds.Add((at, CloudRadius(lvl), Time.time + secs)); }
         }
 
         static List<Vector3> Cloud(Vector3 c, float r, int n) { var l = new List<Vector3>(); for (int i = 0; i < n; i++) l.Add(c + Random.insideUnitSphere * r * 0.8f); return l; }
@@ -170,32 +179,42 @@ namespace CompanyRnD
 
         internal class PlacedThing : MonoBehaviour
         {
-            public string GearId; public int Level; public float Until; float next;
-            void Update()
+            public string GearId; public int Level; public float Until; public ulong Id; float next; bool fired;
+            void LateUpdate()
             {
-                if (Time.time > Until) { var mf = GetComponent<MeshFilter>(); if (mf) Destroy(mf.sharedMesh); Destroy(gameObject); return; }
-                if (!Net.IsHost || Time.time < next) return;
-                next = Time.time + 0.2f;
+                // gone when its time is up, or when the ship leaves the moon
+                if (Time.time > Until || StartOfRound.Instance == null || StartOfRound.Instance.inShipPhase)
+                { var mf = GetComponent<MeshFilter>(); if (mf) Destroy(mf.sharedMesh); Destroy(gameObject); return; }
                 var enemies = RoundManager.Instance?.SpawnedEnemies;
                 if (enemies == null) return;
+                if (GearId == "slimetrap")
+                {
+                    // every frame, in whichever game runs that enemy (enemies reset their own speed each frame)
+                    foreach (var e in enemies)
+                        if (e != null && e.IsOwner && !e.isEnemyDead && e.agent != null && Vector3.Distance(e.transform.position, transform.position) < 2.5f)
+                            e.agent.speed = Mathf.Min(e.agent.speed, 1.2f);
+                    return;
+                }
+                if (!Net.IsHost || fired || Time.time < next) return;
+                next = Time.time + 0.2f;
                 switch (GearId)
                 {
-                    case "slimetrap":
-                        foreach (var e in enemies)
-                            if (e != null && !e.isEnemyDead && e.agent != null && Vector3.Distance(e.transform.position, transform.position) < 2.5f)
-                                e.agent.speed = Mathf.Min(e.agent.speed, 1.2f);
-                        break;
                     case "stasis":
                         foreach (var e in enemies)
                             if (e != null && !e.isEnemyDead && Vector3.Distance(e.transform.position, transform.position) < 1.3f)
-                            { e.SetEnemyStunned(true, StasisSeconds(Level), null); Until = Time.time + 1f; enabled = false; Invoke(nameof(Gone), 1f); return; }
+                            {
+                                fired = true;
+                                Weapons.StunAll(e, StasisSeconds(Level));
+                                Net.NoticeAllRaw(new Reply { Type = "placedgone", NetId = Id });
+                                return;
+                            }
                         break;
                     case "decoy":
-                        if (Time.frameCount % 5 == 0) RoundManager.Instance.PlayAudibleNoise(transform.position, 30f, 0.9f, 0, false, 0);
+                        RoundManager.Instance.PlayAudibleNoise(transform.position, 30f, 0.9f, 0, false, 0);
+                        next = Time.time + 1f;
                         break;
                 }
             }
-            void Gone() { var mf = GetComponent<MeshFilter>(); if (mf) Destroy(mf.sharedMesh); Destroy(gameObject); }
         }
 
         // ---------------- Ceiling Hook: pulls you to where you're looking ----------------
