@@ -171,6 +171,15 @@ namespace CompanyRnD
                 .Select(o => o?.prefabToSpawn?.GetComponentInChildren<Turret>(true)).FirstOrDefault(t => t != null);
             if (turret?.turretRod == null) { Plugin.Log.LogWarning("Turret SMG: no turret found to copy"); return null; }
             var gun = Stations.VisualCopy(turret.turretRod.gameObject);
+            // leave out see-through parts (laser, light cone, glass): they made the gun look translucent (Isabel, 2026-11-27)
+            foreach (var mr in gun.GetComponentsInChildren<MeshRenderer>(true).ToList())
+            {
+                var mats = mr.sharedMaterials;
+                bool seeThrough = mats.Any(m => m != null && (m.renderQueue >= 2501 || m.name.ToLowerInvariant().Contains("laser")
+                    || m.name.ToLowerInvariant().Contains("glass") || m.name.ToLowerInvariant().Contains("light") || m.name.ToLowerInvariant().Contains("beam")));
+                TestLog.Log("MODEL", $"turret_part mesh=\"{mr.GetComponent<MeshFilter>()?.sharedMesh?.name}\" mats=\"{string.Join(",", mats.Where(m => m != null).Select(m => m.name + ":" + m.renderQueue))}\" kept={!seeThrough}");
+                if (seeThrough) Object.DestroyImmediate(mr.gameObject);
+            }
             Bounds? b = null;
             foreach (var mf in gun.GetComponentsInChildren<MeshFilter>(true))
             {

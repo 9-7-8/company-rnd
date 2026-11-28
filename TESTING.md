@@ -43,7 +43,6 @@ Only what hasn't been confirmed yet. What's already confirmed is in [docs/test-r
 | You do | Log shows |
 |---|---|
 | Hold the **Turret SMG** | **(look):** flat, barrel forward, not translucent. If it's wrong, try `crd turn 0 90 0` or similar until it's right; I'll save the angle from the log (`MODEL turn …`) |
-| **Ceiling Hook** at a ceiling | `HOOK anchor…` **(look):** the claw leaves the gun on the rope and comes back |
 | **Stim Shot** | `STIM …` **(look):** it's visible in your hand; hiss, jolt, green sparks |
 | Use any gear item | **(look):** uses left shows at the top right; the battery bar empties and refills with the cooldown |
 | Ray guns side by side | **(look):** Arc green, Shrink magenta, Freeze blue, all glowing |
