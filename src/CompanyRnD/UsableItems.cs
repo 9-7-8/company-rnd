@@ -150,6 +150,8 @@ namespace CompanyRnD
                 it.verticalOffset = v.verticalOffset; it.floorYOffset = v.floorYOffset; it.twoHanded = false; it.twoHandedAnimation = false;
                 if (v.clinkAudios != null) it.clinkAudios = v.clinkAudios;
                 // the Scare Horn honks like the air horn
+                var tzp = v.spawnPrefab.GetComponent<TetraChemicalItem>();
+                if (tzp != null && tzp.releaseGasSFX != null) GearUse.StimClip = tzp.releaseGasSFX;
                 var horn = v.spawnPrefab.GetComponent<NoisemakerProp>();
                 if (horn != null && horn.noiseSFX != null && horn.noiseSFX.Length > 0) GearUse.HornClip = horn.noiseSFX[0];
             }
@@ -327,7 +329,26 @@ namespace CompanyRnD
 
     internal static class GearUse
     {
-        public static AudioClip HornClip;
+        public static AudioClip HornClip, StimClip;
+
+        /// <summary>Every player's game: a quick burst of green sparks around someone who used a Stim Shot.</summary>
+        public static void StimBurst(Vector3 at)
+        {
+            var mat = Lidar.Glow(new Color(0.45f, 1f, 0.4f)); if (mat == null) return;
+            var go = new GameObject("CompanyRnD.Stim"); go.transform.position = at;
+            var pts = new List<Vector3>(); for (int i = 0; i < 40; i++) pts.Add(Random.onUnitSphere * Random.Range(0.3f, 0.7f));
+            var mesh = Lidar.Dots(pts, 0.035f);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = mat; mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            StartOfRound.Instance.StartCoroutine(Expand(go, mesh));
+        }
+
+        static IEnumerator Expand(GameObject go, Mesh mesh)
+        {
+            for (float t = 0f; t < 0.6f && go != null; t += Time.deltaTime) { go.transform.localScale = Vector3.one * (1f + t * 2.5f); yield return null; }
+            if (go != null) Object.Destroy(go);
+            Object.Destroy(mesh);
+        }
 
         /// <summary>Uses come from the duration track: 1, 3, 5, ... and unlimited once it's permanent.</summary>
         public static int UsesFor(int durationLevel) => durationLevel >= 11 ? int.MaxValue : 1 + 2 * durationLevel;
@@ -391,7 +412,14 @@ namespace CompanyRnD
                     if (HornClip != null && p.itemAudio != null) p.itemAudio.PlayOneShot(HornClip);
                     Net.Send(new Request { Type = "use", GearId = "scare", Value = lvl, Pos = V(at) });
                     break;
-                case "stim": p.StartCoroutine(Stim(p, lvl)); break;
+                case "stim":
+                    p.StartCoroutine(Stim(p, lvl));
+                    // feedback (Isabel, 2026-11-27): a hiss, a jolt, a wobble, and green sparks everyone sees
+                    if (StimClip != null && p.itemAudio != null) p.itemAudio.PlayOneShot(StimClip);
+                    HUDManager.Instance?.ShakeCamera(ScreenShakeType.Small);
+                    p.drunkness = Mathf.Max(p.drunkness, 0.35f);
+                    Net.Send(new Request { Type = "beam", GearId = "stim", Pos = new[] { at.x, at.y + 1.2f, at.z, at.x, at.y, at.z } });
+                    break;
                 case "flare": Net.Send(new Request { Type = "use", GearId = "flare", Value = lvl, Pos = V(at + fwd * 0.6f) }); break;
                 case "mine": Net.Send(new Request { Type = "use", GearId = "mine", Value = lvl, Pos = V(at + fwd * 1.2f) }); break;
                 case "jar": Net.Send(new Request { Type = "use", GearId = "jar", Value = lvl, Pos = V(at), Name = jarTarget.NetworkObjectId.ToString() }); break;
