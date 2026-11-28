@@ -54,6 +54,7 @@ namespace CompanyRnD
             item.itemName = name; item.spawnPrefab = prefab; item.isScrap = scrap; item.weight = weight;
             item.minValue = min; item.maxValue = max; item.canBeGrabbedBeforeGameStart = true;
             item.disallowUtilitySlot = true; // picked up into your hands like other gear, not onto the utility belt
+            item.itemSpawnsOnGround = true;  // like vanilla items: without it a newly spawned item does not land where it was put (a caught specimen vanished, 2026-11-27)
             var def = gearId != null ? Catalog.Get(gearId) : null;
             item.toolTips = gearId != null ? new[] { def != null && def.Battery > 0 ? "Fire : [LMB]" : "Use : [LMB]" } : new string[0];
             // battery guns use the battery bar for their charge; other gear uses it to show the cooldown (the user, 2026-11-27)
