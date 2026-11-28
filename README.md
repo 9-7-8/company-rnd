@@ -66,6 +66,7 @@ Every piece of vanilla store gear has an upgrade path. Put the item itself on a 
 | Item | Stronger (effect) | Lasts longer (duration) | Faster (cooldown) |
 |---|---|---|---|
 | Shovel | hits harder | | swings faster |
+| Kitchen knife | hits harder | | can hit again sooner |
 | Flashlight, Pro-flashlight | brighter, further | battery | |
 | Walkie-talkie | picks up voices from further | battery | |
 | Jetpack | more thrust | fuel | |
