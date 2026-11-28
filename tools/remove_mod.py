@@ -12,7 +12,8 @@ for ident in sys.argv[2:]:
         if os.path.isdir(d): shutil.rmtree(d); print("removed", d)
     # one entry runs from its "- manifestVersion" line to the next one
     entries = re.split(r"(?m)^(?=- manifestVersion)", text)
-    kept = [e for e in entries if f'  name: "{ident}"\n' not in e]
+    pat = re.compile(rf'(?m)^  name: "?{re.escape(ident)}"?\s*$')  # quoted (ours) or unquoted (the mod manager's)
+    kept = [e for e in entries if not pat.search(e)]
     if len(kept) == len(entries): print("not in mods.yml:", ident)
     text = "".join(kept)
 open(yml, "w", encoding="utf-8", newline="\n").write(text)
