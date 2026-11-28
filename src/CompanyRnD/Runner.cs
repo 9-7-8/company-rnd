@@ -194,15 +194,17 @@ namespace CompanyRnD
                     if (g.Requires == null || Store.S.Progress(g.Requires).Unlocked) list.Add((g, "unlock", $"Unlock {g.Name}"));
                     continue;
                 }
-                if (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect)
-                    list.Add((g, "effect", $"{g.Name} effect ({pr.EffectCopies + 1}/{Research.CopiesNeeded(pr.EffectLevel)} to level {pr.EffectLevel + 1})"));
-                if (pr.DurationLevel < 11)
-                    list.Add((g, "duration", $"{g.Name} {(UsableItems.IsItemGear(g.Id) ? "uses" : "duration")} ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {Research.DurationName(g, pr.DurationLevel + 1)})"));
-                if (UsableItems.IsItemGear(g.Id))
+                if (Catalog.Has(g, "effect") && (g.MaxEffect == 0 || pr.EffectLevel < g.MaxEffect))
+                    list.Add((g, "effect", $"{g.Name} {(g.Battery > 0 ? "damage" : "effect")} ({pr.EffectCopies + 1}/{Research.CopiesNeeded(pr.EffectLevel)} to level {pr.EffectLevel + 1})"));
+                if (Catalog.Has(g, "duration") && pr.DurationLevel < 11)
+                    list.Add((g, "duration", $"{g.Name} {(g.Look != null ? "uses" : "duration")} ({pr.DurationCopies + 1}/{Research.CopiesNeeded(pr.DurationLevel + 1)} to {Research.DurationName(g, pr.DurationLevel + 1)})"));
+                if (Catalog.Has(g, "yield") && pr.YieldLevel < Research.MaxYield)
+                    list.Add((g, "yield", $"{g.Name} yield ({pr.YieldCopies + 1}/{Research.CopiesNeeded(pr.YieldLevel + 1)} to +{pr.YieldLevel + 1} each time)"));
+                if (Catalog.Has(g, "cooldown"))
                 {
-                    if (pr.YieldLevel < Research.MaxYield)
-                        list.Add((g, "yield", $"{g.Name} yield ({pr.YieldCopies + 1}/{Research.CopiesNeeded(pr.YieldLevel + 1)} to +{pr.YieldLevel + 1} each time)"));
-                    if (Research.CooldownFor(g, pr.CooldownLevel) > 1f)
+                    if (g.Battery > 0 && pr.CooldownLevel < Weapons.MaxBatteryLevel)
+                        list.Add((g, "cooldown", $"{g.Name} battery ({pr.CooldownCopies + 1}/{Research.CopiesNeeded(pr.CooldownLevel + 1)} to {Weapons.Shots(g, pr.CooldownLevel + 1)} shots)"));
+                    else if (g.Battery <= 0 && Research.CooldownFor(g, pr.CooldownLevel) > 1f)
                         list.Add((g, "cooldown", $"{g.Name} cooldown ({pr.CooldownCopies + 1}/{Research.CopiesNeeded(pr.CooldownLevel + 1)} to {Research.CooldownFor(g, pr.CooldownLevel + 1):0.#} s)"));
                 }
             }
@@ -285,7 +287,7 @@ namespace CompanyRnD
                 any = true;
                 var gear = g;
                 int mine = Effects.LevelOf(p, g.Id);
-                string about = $"{g.DescribeLevel(pr.EffectLevel)}, {Research.DurationName(g, pr.DurationLevel)}{(UsableItems.IsItemGear(g.Id) ? $", {1 + pr.YieldLevel} at a time, {Research.CooldownFor(g, pr.CooldownLevel):0.#} s recharge" : "")}";
+                string about = Catalog.Summary(g, pr);
                 Line($"{g.Name}  // {about}" + (mine > 0 ? "  [you have it]" : ""));
                 int price = Research.Price(g, pr);
                 rows.Add(new TerminalMenu.Row
@@ -317,6 +319,7 @@ namespace CompanyRnD
         public static void OnReply(Reply r)
         {
             if (r == null) return;
+            if (r.Type == "shrink") { Weapons.Shrink(r.NetId, r.Slot); return; }
             if (r.Type == "uses")
             {
                 // the host set how many uses a gear item has (crd test: unlimited)

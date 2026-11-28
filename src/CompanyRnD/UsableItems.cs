@@ -53,7 +53,9 @@ namespace CompanyRnD
             item.name = "CompanyRnD_" + name.Replace(" ", "") + "Item";
             item.itemName = name; item.spawnPrefab = prefab; item.isScrap = scrap; item.weight = weight;
             item.minValue = min; item.maxValue = max; item.canBeGrabbedBeforeGameStart = true;
-            item.toolTips = gearId != null ? new[] { "Use : [LMB]" } : new string[0];
+            var def = gearId != null ? Catalog.Get(gearId) : null;
+            item.toolTips = gearId != null ? new[] { def != null && def.Battery > 0 ? "Fire : [LMB]" : "Use : [LMB]" } : new string[0];
+            if (def != null && def.Battery > 0) { item.requiresBattery = true; item.batteryUsage = 600f; }
             item.saveItemVariable = gearId != null; // uses left
             item.meshVariants = new Mesh[0]; item.materialVariants = new Material[0]; item.clinkAudios = new AudioClip[0];
             item.spawnPositionTypes = new List<ItemGroup>();
@@ -93,6 +95,7 @@ namespace CompanyRnD
         /// sounds, icon and how it's held.</summary>
         public static void BorrowLooks()
         {
+            Weapons.BorrowSounds();
             var all = StartOfRound.Instance?.allItemsList?.itemsList;
             if (all == null) return;
             foreach (var m in made)
@@ -153,6 +156,16 @@ namespace CompanyRnD
         }
 
         public static bool IsItemGear(string gearId) => made.Any(x => x.Id == gearId);
+
+        /// <summary>The host spawns any item by name (vanilla, or our copies) at a spot.</summary>
+        public static void SpawnByName(string itemName, Vector3 at)
+        {
+            var item = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(i => i != null && i.itemName == itemName);
+            if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"No item called {itemName} to give"); return; }
+            var go = Object.Instantiate(item.spawnPrefab, at + Vector3.up * 0.4f, Quaternion.identity, RoundManager.Instance.spawnedScrapContainer);
+            go.GetComponent<GrabbableObject>().fallTime = 0f;
+            go.GetComponent<NetworkObject>().Spawn();
+        }
     }
 
     /// <summary>A piece of usable gear. LMB uses it; it has a number of uses that's kept when the game saves.</summary>
@@ -168,6 +181,12 @@ namespace CompanyRnD
             base.ItemActivate(used, buttonDown);
             if (!buttonDown || playerHeldBy == null || !IsOwner) return;
             GearUse.Use(this);
+        }
+
+        public override void Start()
+        {
+            base.Start();
+            if (itemProperties != null && itemProperties.requiresBattery && insertedBattery == null) insertedBattery = new Battery(false, 1f);
         }
 
         public override int GetItemDataToSave() => UsesLeft;
@@ -188,6 +207,14 @@ namespace CompanyRnD
             int lvl = Mathf.Max(1, prog.EffectLevel);
             if (it.UsesLeft < 0) it.UsesLeft = UsesFor(prog.DurationLevel);
             var g = Catalog.Get(it.GearId);
+            if (g != null && g.Battery > 0)
+            {
+                // battery guns: no uses, just a short wait between shots
+                if (Time.time < it.NextUse) return;
+                it.NextUse = Time.time + g.Cooldown;
+                Weapons.Fire(it, p, g, prog);
+                return;
+            }
             if (Time.time < it.NextUse)
             {
                 HUDManager.Instance?.DisplayTip(g?.Name, $"Recharging: {it.NextUse - Time.time:0.#} s.", false, false, "");
@@ -220,6 +247,7 @@ namespace CompanyRnD
                     break;
                 case "stim": p.StartCoroutine(Stim(p, lvl)); break;
                 case "flare": Net.Send(new Request { Type = "use", GearId = "flare", Value = lvl, Pos = V(at + fwd * 0.6f) }); break;
+                case "mine": Net.Send(new Request { Type = "use", GearId = "mine", Value = lvl, Pos = V(at + fwd * 1.2f) }); break;
             }
             if (gone) HUDManager.Instance?.DisplayTip(g?.Name, "Used up.", false, false, "");
             else if (it.UsesLeft != int.MaxValue) HUDManager.Instance?.DisplayTip(g?.Name, $"{it.UsesLeft} use{(it.UsesLeft == 1 ? "" : "s")} left.", false, false, "");
@@ -266,6 +294,8 @@ namespace CompanyRnD
             int lvl = Mathf.Max(1, r.Value);
             switch (r.GearId)
             {
+                case "smg": case "arc": case "shrink": case "freeze": Weapons.OnHostHit(r); break;
+                case "mine": Weapons.PlaceMine(at); break;
                 case "jammer":
                 {
                     float range = 12f + 4f * lvl, time = 6f + 3f * lvl;

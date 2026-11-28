@@ -32,18 +32,35 @@ Each piece of gear only works for the player who took it.
 | Float Vest | Sink more slowly, hold your breath longer | Rubber Ducky, Plastic fish, `floaty` |
 
 ### Usable gear
-Carried like any item; **LMB** uses it. Bought or taken, it appears at your feet. Until real models exist, each one is a recoloured vanilla item.
+Carried like any item; **LMB** uses it. Bought or taken, it appears at your feet. Some have their own small models; the rest are recoloured vanilla items for now.
 | Gear | Looks like | Does | Researched from |
 |---|---|---|---|
-| Recall Beacon | a cyan remote | Teleports you to the ship. At level 1 you drop what you're carrying; from level 2 you keep it | Broken teleporter core (new scrap) |
-| Trap Jammer | a yellow laser pointer | Shuts off nearby turrets and mines for a while | Remote, `electronic` |
+| Recall Beacon | an old brick phone | Teleports you to the ship. At level 1 you drop what you're carrying; from level 2 you keep it | Broken teleporter core (new scrap) |
+| Relay Beacon | a little radio | First use marks the spot; the next use teleports you back to it. Needs Recall Beacon | Broken teleporter core |
+| LIDAR Pulse | a camera | Covers every wall, floor and ceiling around you in glowing dots for a few seconds (only you see them) | Laser pointer, `optics` |
+| Trap Jammer | an MP3 player | Shuts off nearby turrets and mines for a while | Remote, `electronic` |
 | Scare Horn | a red air horn | A blast that stuns nearby enemies for a moment | Airhorn, Clown horn, `noisy` |
-| Stim Shot | a green flask | Full stamina and a burst of speed | Flask, Chemical jug, `chemical` |
+| Stim Shot | a small green bottle | Full stamina and a burst of speed | Flask, Chemical jug, `chemical` |
 | Flare Pack | a red old phone | Drops a bright flare that everyone can see | Old phone, `light` |
+| Portable Mine | an orange stun grenade | Places a real landmine that enemies set off too | Easter egg, `explosive` |
 
-**Uses:** improving a usable item's **duration** gives it more uses (1, 3, 5…), and unlimited once it's permanent. Improving its **effect** makes it stronger.
+**Tracks:** **effect** makes it stronger, **duration** gives more uses (1, 3, 5…, unlimited once permanent), **yield** gives more per purchase or production run, and **cooldown** shortens the wait between uses (never under 1 s).
 
-**Broken teleporter cores** are new scrap found on moons (for now they look like a cyan Magic 7 ball).
+### Weapons
+| Weapon | What it is | Does | Researched from |
+|---|---|---|---|
+| Breaching Hammer | an orange shovel | Hits twice as hard as a shovel and breaks locked doors open | Large axle, Big bolt, `metal` |
+| Frag Grenade | a green stun grenade | Explodes instead of flashing. Needs Portable Mine | Easter egg, `explosive` |
+| Stun Grenade+ | a blue stun grenade | Stuns every enemy around it for longer. Needs Portable Mine | Stun grenade |
+| Company Shotgun | the vanilla shotgun | A shotgun and two shells | Shotgun, Ammo |
+| Turret SMG | a grey zap gun | Quick shots: 1 damage each, enemies flinch back | Shotgun, `electronic` |
+| Arc Rifle | a blue zap gun | Damages and stuns; kills small enemies | Apparatus |
+| Shrink Ray | a green zap gun | Shrinks an enemy to half size for a while. Needs Arc Rifle | Apparatus, Magnifying glass, `optics` |
+| Freeze Ray | a pale blue zap gun | Freezes an enemy; more hits keep it frozen longer (up to 20 s). Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
+
+The four guns run on a **battery** (the battery is the magazine) and recharge on the ship's charger. Their **effect** track raises damage, and their **battery** track gives more shots per charge.
+
+**New scrap:** **broken teleporter cores** (a glowing purple crystal) and **cracked jetpack thrusters** (feed Featherfall) turn up on moons.
 
 ### Broken robots
 Broken robots are new scrap: curled-up robots found on moons, in one of the robot colours. They're heavy and carried two-handed. Research one at a bench (**Repair into a new robot**), and by the deadline it's another research robot, in the same colour.
@@ -132,7 +149,7 @@ Other mods can make their scrap researchable by shipping a `CompanyRnD.json` any
 ```json
 { "items": { "Golden Spoon": ["metal"], "Leaf Blower": ["air", "noisy"] } }
 ```
-The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`, `navigation`, `optics`, `floaty`, `electronic`, `noisy` and `chemical`. Players can also add tags in the config (`ExtraTags`), and the mod guesses tags from item names when nothing else covers an item.
+The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`, `navigation`, `optics`, `floaty`, `electronic`, `noisy`, `chemical` and `explosive`. Players can also add tags in the config (`ExtraTags`), and the mod guesses tags from item names when nothing else covers an item.
 
 ## Config
 `BepInEx/config/user.companyrnd.cfg` has these settings:

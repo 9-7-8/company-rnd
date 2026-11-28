@@ -111,8 +111,12 @@ namespace CompanyRnD
                 case "gear":
                 {
                     var id = a.Length > 1 ? a[1].ToLowerInvariant() : "";
-                    if (!UsableItems.IsItemGear(id)) { Say("Usable gear: recall, relay, lidar, jammer, scare, stim, flare"); break; }
-                    UsableItems.SpawnFor(id, StartOfRound.Instance.localPlayerController.transform.position);
+                    var gd = Catalog.Get(id);
+                    if (gd == null || (!UsableItems.IsItemGear(id) && gd.SpawnItem == null))
+                    { Say("Gear items: " + string.Join(", ", Catalog.Gear.Where(x => UsableItems.IsItemGear(x.Id) || x.SpawnItem != null).Select(x => x.Id))); break; }
+                    var here = StartOfRound.Instance.localPlayerController.transform.position;
+                    if (gd.SpawnItem != null) { UsableItems.SpawnByName(gd.SpawnItem, here); for (int i = 0; i < gd.SpawnExtraCount; i++) UsableItems.SpawnByName(gd.SpawnExtra, here); }
+                    else UsableItems.SpawnFor(id, here);
                     Say($"Here's a {Catalog.Get(id)?.Name}.");
                     break;
                 }
@@ -125,7 +129,7 @@ namespace CompanyRnD
                     Say("crd test = test scrap into the ship + fly to the Company and land\n" +
                         "crd scrap | crd company | crd finish (finish all research now)\n" +
                         "crd brokenbot [n] (broken robot scrap in the ship)\n" +
-                        "crd unlock (unlock all gear) | crd gear <recall|relay|lidar|jammer|scare|stim|flare>\n" +
+                        "crd unlock (unlock all gear) | crd gear <id> (e.g. recall, lidar, arc, frag)\n" +
                         "crd credits <n> | crd robot (add a robot) | crd where (find the robots) | crd here (move station 0 to you) | crd paint <colour> | crd lineup (one robot per colour)");
                     break;
             }
@@ -143,7 +147,12 @@ namespace CompanyRnD
             foreach (var g in Catalog.Gear.Where(x => UsableItems.IsItemGear(x.Id)))
                 foreach (var no in SpawnInShip(g.Name, 1, quiet: true))
                     Net.NoticeAllRaw(new Reply { Type = "uses", NetId = no.NetworkObjectId, Slot = int.MaxValue });
-            Say("Spawned one of every usable gear item, with unlimited uses.");
+            foreach (var g in Catalog.Gear.Where(x => x.SpawnItem != null))
+            {
+                SpawnInShip(g.SpawnItem, 1, quiet: true);
+                if (g.SpawnExtra != null) SpawnInShip(g.SpawnExtra, g.SpawnExtraCount, quiet: true);
+            }
+            Say("Spawned one of every gear item and weapon (usable gear with unlimited uses).");
         }
 
         /// <summary>Spawns scrap inside the ship the way the game restores saved scrap.</summary>

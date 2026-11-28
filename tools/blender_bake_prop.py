@@ -63,13 +63,14 @@ for v in obj.data.vertices: v.co = (v.co - c) * s
 
 # bake: new UVs, one image
 old_uv = obj.data.uv_layers.active
+old_uv_name = old_uv.name if old_uv is not None else None  # layer references go stale once a layer is added
 bake_uv = obj.data.uv_layers.new(name="bake")
 obj.data.uv_layers.active = bake_uv
 bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
 bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=0.02)
 bpy.ops.object.mode_set(mode="OBJECT")
-if old_uv is not None:
-    for l in obj.data.uv_layers: l.active_render = (l.name == (old_uv.name if old_uv else ""))
+if old_uv_name is not None:
+    for l in obj.data.uv_layers: l.active_render = (l.name == old_uv_name)
     # materials read textures through their own UV map nodes or the render-active map
 baked = bpy.data.images.new(name + "_tex", px, px, alpha=False)
 for m in obj.data.materials:
@@ -80,8 +81,8 @@ for m in obj.data.materials:
     n.select = True; m.node_tree.nodes.active = n
     # textures sample the original UVs
     for t in [x for x in m.node_tree.nodes if x.type == "TEX_IMAGE" and x is not n]:
-        if old_uv is not None and not t.inputs["Vector"].is_linked:
-            uvn = m.node_tree.nodes.new("ShaderNodeUVMap"); uvn.uv_map = old_uv.name
+        if old_uv_name is not None and not t.inputs["Vector"].is_linked:
+            uvn = m.node_tree.nodes.new("ShaderNodeUVMap"); uvn.uv_map = old_uv_name
             m.node_tree.links.new(uvn.outputs["UV"], t.inputs["Vector"])
 if not obj.data.materials:
     m = bpy.data.materials.new("flat"); m.use_nodes = True; obj.data.materials.append(m)
@@ -96,7 +97,7 @@ png = os.path.join(out, name + ".png")
 baked.filepath_raw = png; baked.file_format = "PNG"; baked.save()
 
 # one material, only the bake UVs
-for l in [l for l in obj.data.uv_layers if l.name != "bake"]: obj.data.uv_layers.remove(l)
+for nm in [l.name for l in obj.data.uv_layers if l.name != "bake"]: obj.data.uv_layers.remove(obj.data.uv_layers[nm])
 obj.data.uv_layers["bake"].name = "UVMap"
 obj.data.materials.clear()
 mat = bpy.data.materials.new(name); mat.use_nodes = True

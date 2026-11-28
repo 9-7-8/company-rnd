@@ -32,7 +32,7 @@ namespace CompanyRnD
 
         /// <summary>Duration in words; usable gear counts uses instead.</summary>
         public static string DurationName(GearDef g, int level) =>
-            g != null && UsableItems.IsItemGear(g.Id) ? UsesName(level) : DurationName(level);
+            g != null && g.Look != null && g.Battery <= 0 ? UsesName(level) : DurationName(level);
         public static string UsesName(int level) { int u = GearUse.UsesFor(level); return u == int.MaxValue ? "unlimited uses" : u == 1 ? "1 use" : $"{u} uses"; }
 
         public static string DurationName(int level) =>
@@ -70,9 +70,9 @@ namespace CompanyRnD
                         if (r.Track == "unlock" && g.Requires != null && !S.Progress(g.Requires).Unlocked) return;
                         if (r.Track == "effect" && g.MaxEffect > 0 && p.EffectLevel >= g.MaxEffect) return;
                         if (r.Track == "duration" && p.DurationLevel >= 11) return;
-                        if ((r.Track == "yield" || r.Track == "cooldown") && !UsableItems.IsItemGear(g.Id)) return;
+                        if (r.Track != "unlock" && !Catalog.Has(g, r.Track)) return;
                         if (r.Track == "yield" && p.YieldLevel >= MaxYield) return;
-                        if (r.Track == "cooldown" && CooldownFor(g, p.CooldownLevel) <= 1f) return;
+                        if (r.Track == "cooldown" && (g.Battery > 0 ? p.CooldownLevel >= Weapons.MaxBatteryLevel : CooldownFor(g, p.CooldownLevel) <= 1f)) return;
                     }
                     robot.Current = new Project
                     {
@@ -154,7 +154,7 @@ namespace CompanyRnD
                     if (!p.Unlocked || term.groupCredits < price) return;
                     term.groupCredits -= price;
                     term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship);
-                    int n = UsableItems.IsItemGear(g.Id) ? 1 + p.YieldLevel : 1;
+                    int n = Catalog.Has(g, "yield") ? 1 + p.YieldLevel : 1;
                     for (int i = 0; i < n; i++) Give(r.Player, g, p);
                     Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"Bought {(n > 1 ? n + " " : "")}{g.Name} for {price} credits ({DurationName(g, p.DurationLevel)})." });
                     break;
@@ -168,11 +168,17 @@ namespace CompanyRnD
         /// <summary>Gives a player a piece of gear at its current level and duration (replacing any they had).</summary>
         static void Give(string player, GearDef g, GearProgress p)
         {
-            if (UsableItems.IsItemGear(g.Id))
+            if (UsableItems.IsItemGear(g.Id) || g.SpawnItem != null)
             {
-                // usable gear is a real item: it appears at the player's feet
+                // usable gear and weapons are real items: they appear at the player's feet
                 var pl = StartOfRound.Instance?.allPlayerScripts?.FirstOrDefault(x => x != null && x.isPlayerControlled && Effects.PlayerKey(x) == player);
-                UsableItems.SpawnFor(g.Id, pl != null ? pl.transform.position : (StartOfRound.Instance?.elevatorTransform.position ?? Vector3.zero));
+                var at = pl != null ? pl.transform.position : (StartOfRound.Instance?.elevatorTransform.position ?? Vector3.zero);
+                if (g.SpawnItem != null)
+                {
+                    UsableItems.SpawnByName(g.SpawnItem, at);
+                    for (int i = 0; i < g.SpawnExtraCount; i++) UsableItems.SpawnByName(g.SpawnExtra, at);
+                }
+                else UsableItems.SpawnFor(g.Id, at);
                 return;
             }
             var list = Store.S.EffectsOf(player);
@@ -189,7 +195,7 @@ namespace CompanyRnD
 
         /// <summary>How many a production run makes: one per player in the lobby (TECH-TREE P1).</summary>
         public static int Yield() => Mathf.Max(1, StartOfRound.Instance != null ? StartOfRound.Instance.connectedPlayersAmount + 1 : 1);
-        public static int Yield(string gearId) => Yield() + (UsableItems.IsItemGear(gearId) ? Store.S.Progress(gearId).YieldLevel : 0);
+        public static int Yield(string gearId) { var g = Catalog.Get(gearId); return Yield() + (g != null && Catalog.Has(g, "yield") ? Store.S.Progress(gearId).YieldLevel : 0); }
 
         public static string TrackName(string t) => t == "unlock" ? "unlock" : t == "effect" ? "improve effect" : t == "repair" ? "repair"
             : t == "yield" ? "improve yield" : t == "cooldown" ? "improve cooldown" : "improve duration";
@@ -256,8 +262,12 @@ namespace CompanyRnD
             {
                 p.CooldownCopies++;
                 int need = CopiesNeeded(p.CooldownLevel + 1);
-                if (p.CooldownCopies >= need) { p.CooldownLevel++; p.CooldownCopies = 0; what = $"{g.Name} now recharges in {CooldownFor(g, p.CooldownLevel):0.#} s"; }
-                else what = $"{g.Name} cooldown: {p.CooldownCopies}/{need} samples toward {CooldownFor(g, p.CooldownLevel + 1):0.#} s";
+                if (p.CooldownCopies >= need)
+                {
+                    p.CooldownLevel++; p.CooldownCopies = 0;
+                    what = g.Battery > 0 ? $"{g.Name} now gets {Weapons.Shots(g, p.CooldownLevel)} shots per charge" : $"{g.Name} now recharges in {CooldownFor(g, p.CooldownLevel):0.#} s";
+                }
+                else what = $"{g.Name} {(g.Battery > 0 ? "battery" : "cooldown")}: {p.CooldownCopies}/{need} samples toward the next level";
             }
             else
             {
