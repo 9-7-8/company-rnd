@@ -17,7 +17,7 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 - all gear unlocked and 5000 credits;
 - every gear item and weapon, with unlimited uses;
 - the vanilla gear the tests use: three shovels (to research, to hit with, for shatter), shotguns and shells, stun grenades, lockpicker, zap gun, flashlights, jetpack, walkie, radar booster and knife;
-- heavy scrap.
+- heavy scrap, and the Hoarding Exoskeleton already on.
 
 `crd enemy <name>` spawns a monster in front of you; `crd gear <id>` gives one item.
 
@@ -42,7 +42,7 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 | Use any gear item | **(look):** uses left at the top right; the battery bar empties and refills with the cooldown |
 | Hold the ray guns | **(look):** Arc green, Shrink magenta, Freeze blue, all glowing |
 | Freeze Ray on a spawned monster | **(look):** it turns bluer with each hit, icy blue when frozen |
-| Buy the **Hoarding Exoskeleton**, then carry the large axle and V-type engine | `EXO … real_weight=… feels=…` (feels lower) |
+| Carry the large axle and V-type engine (`crd test` turns the **Hoarding Exoskeleton** on for you) | `EXO … real_weight=… feels=…` (feels lower) |
 | **Headlamp** (bought): press **H** | `HEADLAMP toggle on=False/True` **(look):** it switches |
 
 ## 3. On Gordion: a spawned monster as a target

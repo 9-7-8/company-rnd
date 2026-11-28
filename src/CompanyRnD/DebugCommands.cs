@@ -182,7 +182,16 @@ namespace CompanyRnD
             if (term != null) { term.groupCredits = Mathf.Max(term.groupCredits, 5000); term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship); }
             SpawnTestGear();
             foreach (var (name, n) in TestVanilla) SpawnInShip(name, n, quiet: true);
-            Say("Test kit: all gear unlocked, 5000 credits, every gear item and weapon (unlimited uses), and the vanilla gear to test. Flying to the Company.");
+            // the Hoarding Exoskeleton is already on (the user, 2026-11-27), permanently, for whoever typed crd test
+            var me = StartOfRound.Instance.localPlayerController;
+            if (me != null)
+            {
+                var list = Store.S.EffectsOf(Effects.PlayerKey(me));
+                list.RemoveAll(e => e.GearId == "exo");
+                list.Add(new ActiveEffect { GearId = "exo", Level = Mathf.Max(1, Store.S.Progress("exo").EffectLevel), Permanent = true });
+                Store.Save(); Net.BroadcastState();
+            }
+            Say("Test kit: all gear unlocked, 5000 credits, every gear item and weapon (unlimited uses), the vanilla gear to test, and the Hoarding Exoskeleton on. Flying to the Company.");
             TestLog.Log("DEBUG", "crd test kit spawned");
         }
 
