@@ -88,6 +88,12 @@ namespace CompanyRnD
             if (all.Count == 0) sb.AppendLine("Nothing for sale yet. Unlock gear by researching scrap at a bench.");
             else
             {
+                if (all.Any(e => Rules.IsGlobal(e.Id)) && Rules.GlobalPriceNow != 1f)
+                {
+                    int n = Mathf.Max(1, Store.S.PricePlayers);
+                    sb.AppendLine($"\nWhole-crew upgrades cost {Rules.GlobalPriceNow:0.##}x"
+                        + (Rules.Current.GlobalPerPlayer ? $" ({n} player{(n == 1 ? "" : "s")} at the last landing or takeoff)." : "."));
+                }
                 sb.AppendLine("\nTo order: CRD STORE <name> <amount>");
                 sb.AppendLine("Passive gear comes as a kit: pick it up and use it.");
                 sb.AppendLine("Robots can make any gear you've unlocked for free.");

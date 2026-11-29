@@ -51,6 +51,7 @@ namespace CompanyRnD
                 {
                     var sec = Rules.SectionFor(g);
                     if (!Rules.File.TryGetEntry<bool>(sec, "Enabled", out _)) return $"[{sec}] has no Enabled";
+                    if (Rules.File.TryGetEntry<GearScope>(sec, "Scope", out _) != Kits.Passive.Contains(g)) return $"[{sec}] {(Kits.Passive.Contains(g) ? "has no Scope" : "shouldn't have a Scope")}";
                     foreach (var t in Rules.ConfigTracks(g))
                     {
                         var n = char.ToUpperInvariant(t[0]) + t.Substring(1);
@@ -225,15 +226,83 @@ namespace CompanyRnD
                 return before.SequenceEqual(after) ? null : $"before {string.Join(", ", before)}, after {string.Join(", ", after)}";
             });
 
+            CheckWith("config: each passive upgrade can be individual or global", () =>
+            {
+                var gear = Kits.Passive.ToList();
+                foreach (var g in gear)
+                {
+                    foreach (var l in S.Players.Values) l.RemoveAll(e => e.GearId == g.Id);
+                    var p = S.Progress(g.Id); p.Unlocked = true; p.EffectLevel = 1; p.DurationLevel = 0;
+                    S.EffectsOf("self-test crewmate").Add(new ActiveEffect { GearId = g.Id, Level = 2, Permanent = true });
+                    bool Shown() => EffectsHud.Lines(P).Any(x => x.StartsWith(g.Name + " (crew)"));
+                    string Individual(string when) => Effects.LevelOf(P, g.Id) != 0f ? $"{g.Id}: {when}, a crewmate's works for you" : Shown() ? $"{g.Id}: {when}, it's on your effects list"
+                        : !Research.WouldImprove(MyKey, g) ? $"{g.Id}: {when}, you can't turn on your own" : null;
+                    var problem = Individual("individual");
+                    if (problem != null) return problem;
+                    SetFor(g.Id, "Scope", GearScope.Global);
+                    if (Effects.LevelOf(P, g.Id) != Rules.Effect(g.Id, 2)) return $"{g.Id}: global, a crewmate's doesn't work for you";
+                    if (!Shown()) return $"{g.Id}: global, it's not on your effects list";
+                    if (Research.WouldImprove(MyKey, g)) return $"{g.Id}: global, you could waste a kit";
+                    if (gear.Any(o => o != g && Rules.IsGlobal(o.Id))) return $"{g.Id}: it made other gear global too";
+                    // a robot's spare stays on its bench
+                    S.Robots[0].Ready[g.Id] = 1;
+                    Research.Handle(new Request { Type = "take", Robot = 0, GearId = g.Id, Player = MyKey }, Me);
+                    if (!S.Robots[0].Ready.TryGetValue(g.Id, out var left) || left != 1) return $"{g.Id}: global, a robot's spare was wasted";
+                    S.Robots[0].Ready.Remove(g.Id);
+                    SetFor(g.Id, "Scope", GearScope.Individual);
+                    problem = Individual("individual again");
+                    if (problem != null) return problem;
+                    if (!S.EffectsOf("self-test crewmate").Any(e => e.GearId == g.Id)) return $"{g.Id}: switching lost the crewmate's effect";
+                }
+                return null;
+            });
+
+            Check("config: reads every kind of GlobalPriceMultiplier", () =>
+            {
+                string Read(string text, bool ok, float number, bool perPlayer) =>
+                    Rules.ReadMultiplier(text, out var gotN, out var gotP) == ok && Mathf.Abs(gotN - number) < 0.001f && gotP == perPlayer
+                        ? null : $"\"{text}\" gave {gotN}{(gotP ? "n" : "")}";
+                return First(Read("n", true, 1, true), Read(" N ", true, 1, true), Read("2", true, 2, false), Read("1.5", true, 1.5f, false), Read("0", true, 0, false),
+                    Read("0.5n", true, 0.5f, true), Read("0.5 * n", true, 0.5f, true), Read("n*2", true, 2, true),
+                    Read("", false, 1, true), Read("lots", false, 1, true), Read("-2", false, 1, true), Read("NaN", false, 1, true), Read("nn", false, 1, true), Read("1,5", false, 1, true));
+            });
+
+            CheckWith("config: global upgrades cost more, and only them", () =>
+            {
+                var g = Catalog.Get("hushed"); var other = Catalog.Get("plating");
+                int players = S.PricePlayers;
+                try
+                {
+                    var p = S.Progress("hushed"); p.Unlocked = true; p.DurationLevel = 0;
+                    var q = S.Progress("plating"); q.Unlocked = true; q.DurationLevel = 0;
+                    S.PricePlayers = 4;
+                    Set("Balance", "GlobalPriceMultiplier", "n");
+                    string Prices(string when, int want, int wantOther) => First(Want($"{when}: Hushed Steps", Research.Price(g, p), want), Want($"{when}: Plating", Research.Price(other, q), wantOther),
+                        Want($"{when}: Hushed Steps in the store", Shop.Entries().First(e => e.Id == "hushed").Price, want));
+                    var problem = Prices("individual", 50, 60);
+                    SetFor("hushed", "Scope", GearScope.Global);
+                    problem = problem ?? Prices("n, 4 players", 200, 60);
+                    Set("Balance", "GlobalPriceMultiplier", "0.5n"); problem = problem ?? Prices("0.5n", 100, 60);
+                    Set("Balance", "GlobalPriceMultiplier", "3"); problem = problem ?? Prices("3", 150, 60);
+                    Set("Balance", "GlobalPriceMultiplier", "n"); Set("Balance", "PriceMultiplier", 2f); problem = problem ?? Prices("with PriceMultiplier 2", 400, 120);
+                    Research.CountPlayers();
+                    return problem ?? Want("players counted", S.PricePlayers, StartOfRound.Instance.connectedPlayersAmount + 1) ?? Prices("counted again, 1 player", 100, 120);
+                }
+                finally { S.PricePlayers = players; }
+            });
+
             CheckWith("config: what a client receives matches the host", () =>
             {
+                Set("Balance", "PriceMultiplier", 3f); Set("Balance", "GlobalPriceMultiplier", "0.5n");
+                SetFor("hushed", "Scope", GearScope.Global);
                 SetFor("plating", "Enabled", false); SetFor("lidar", "YieldGain", 2.5f); SetFor("hushed", "EffectCostCurve", 4f);
                 Set("Scrap and specimens", Specimens.ItemOf("jester"), false); Set("Balance", "CostCurveBase", 1.5f);
                 var sent = Rules.ToJson();
                 Rules.Use(new RuleSet()); // a client before the host's rules arrive
                 if (!Rules.On("plating")) return "a client doesn't start from the defaults";
                 Rules.FromJson(sent);
-                return First(Rules.ToJson() == sent ? null : "it changed on the way", Rules.On("plating") ? "plating is on" : null,
+                return First(Rules.ToJson() == sent ? null : "it changed on the way", Rules.On("plating") ? "plating is on" : null, Rules.IsGlobal("hushed") ? null : "hushed isn't global",
+                    Want("price multiplier", Rules.Current.Price, 3), Want("global price", Rules.Current.GlobalPrice, 0.5f), Rules.Current.GlobalPerPlayer ? null : "the global price isn't per player",
                     Want("lidar yield gain", Rules.Gain("lidar", "yield"), 2.5f), Want("hushed cost", Rules.Curve("hushed", "effect"), 4), Want("shared curve", Rules.Curve("plating", "duration"), 1.5f),
                     Rules.ItemOn(Specimens.ItemOf("jester")) ? "jester specimens are on" : null);
             });

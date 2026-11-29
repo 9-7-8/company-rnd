@@ -96,6 +96,7 @@ Each piece of gear has up to four things you can improve by researching its inpu
 
 - **A longer duration replaces the old version** in the store.
 - Duration only counts down as quotas pass in the game, never in real time (L6, explained in my reply).
+> **Added (the user, 2026-11-28, version 0.5.1):** for each upgrade where it makes sense, a setting makes it global (more like Lategame Upgrades) or individual (more like vanilla). *Claude's choices:* it's for the 9 passive upgrades, called `Scope`; Individual is the default. **Price (the user, 2026-11-28):** Global ones cost more, by a multiplier in the config. The default is n, the number of players in the lobby, counted whenever the ship moves (going into orbit or landing). *Claude's choices:* it's called `GlobalPriceMultiplier`, and it also takes a number or a number times n. The last count is saved with the game. A new save starts with whoever's in the lobby then. The rule below is still the default.
 - **Gear belongs to whoever holds or uses it**, like a shovel or flashlight (L7). One person's Fog Vision is not the whole crew's.
 
 ## Gear list

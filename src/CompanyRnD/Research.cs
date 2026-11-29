@@ -207,6 +207,11 @@ namespace CompanyRnD
                     var p = S.Progress(g.Id);
                     var ready = S.Robots[r.Robot].Ready;
                     if (!p.Unlocked || !ready.TryGetValue(g.Id, out var have) || have <= 0) return;
+                    if (Rules.IsGlobal(g.Id) && !WouldImprove(r.Player, g))
+                    {
+                        Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"The crew already has {g.Name}, and it's at least as good. This one stays on the bench for later." });
+                        return;
+                    }
                     if (have == 1) ready.Remove(g.Id); else ready[g.Id] = have - 1;
                     Give(r.Player, g, p);
                     Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"You took {g.Name} ({DurationName(g, p.DurationLevel)})." });
@@ -257,12 +262,12 @@ namespace CompanyRnD
             list.Add(NewEffect(g, p, FinishQuotaFor(1)));
         }
 
-        /// <summary>Would turning this on now be stronger or last longer than what the player has? Every game can answer.</summary>
+        /// <summary>Would turning this on now be stronger or last longer than what the player (or, if it's Global, the crew)
+        /// has? Every game can answer.</summary>
         internal static bool WouldImprove(string player, GearDef g)
         {
-            if (player == null || !Store.S.Players.TryGetValue(player, out var list)) return true;
             var fresh = NewEffect(g, Store.S.Progress(g.Id), Store.S.NextDeadline);
-            return !list.Any(e => e.GearId == g.Id && e.Level >= fresh.Level && Lasting(e) >= Lasting(fresh));
+            return !Effects.Affecting(player, g.Id).Any(e => e.Level >= fresh.Level && Lasting(e) >= Lasting(fresh));
         }
 
         /// <summary>For comparing how long effects last: moons, then quotas, then permanent.</summary>
@@ -279,7 +284,19 @@ namespace CompanyRnD
         }
 
         public static int Price(GearDef g, GearProgress p) =>
-            Mathf.RoundToInt(g.BasePrice * (1 + 0.5f * Rules.Steps(g.Id, "duration", p.DurationLevel)) * Plugin.Config2.PriceMultiplier.Value);
+            Mathf.RoundToInt(g.BasePrice * (1 + 0.5f * Rules.Steps(g.Id, "duration", p.DurationLevel)) * Rules.Current.Price
+                * (Rules.IsGlobal(g.Id) ? Rules.GlobalPriceNow : 1f));
+
+        /// <summary>Host, when the ship lands or goes into orbit: count the players, for the price of Global upgrades.</summary>
+        public static void CountPlayers()
+        {
+            if (!Net.IsHost || StartOfRound.Instance == null) return;
+            int n = StartOfRound.Instance.connectedPlayersAmount + 1;
+            TestLog.Log("SHOP", $"players_counted={n} before={Store.S.PricePlayers}");
+            if (n == Store.S.PricePlayers) return;
+            Store.S.PricePlayers = n;
+            Store.Save(); Net.BroadcastState();
+        }
 
         /// <summary>How many a production run makes: one per player in the lobby (TECH-TREE P1).</summary>
         public static int Yield() => Mathf.Max(1, StartOfRound.Instance != null ? StartOfRound.Instance.connectedPlayersAmount + 1 : 1);
