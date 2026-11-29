@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.2 (not released yet)
+## 0.5.2 (2026-11-28)
 - **For other mods:** a small public interface, `CompanyRnD.Api`, lists the gear you can carry, what it costs, and whether its battery bar shows real charge. It doesn't change how the mod plays.
 
 ## 0.5.1 (2026-11-28)

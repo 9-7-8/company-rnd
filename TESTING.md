@@ -49,8 +49,9 @@ Also run on RnD-ScrapTest (the same plus Boom_Scraps, HSRScrapLIB, UsualScrap, R
 255 kinds of scrap, 186 not vanilla, all with a project that never runs out. That was an earlier 0.5.0 build, before traps
 could be packed up and before the hidden-item fix.
 
-## Not tested: 0.5.2 (not released)
-- [ ] `CompanyRnD.Api` (`GetCarriedGear`, `GetPrice`, `HasCharge`). It builds, but hasn't been run in game.
+## 0.5.2
+- [x] `CompanyRnD.Api` (`GetCarriedGear`, `GetPrice`, `HasCharge`): checked in game by Crew Expendable's self-test, 83 of 83 (2026-11-28, one player), with unlocked and locked gear, prices and battery charge. It also loaded in a modpack with 171 plugins. Company R&D's own self-test wasn't run again: nothing else changed.
+- [ ] Other players.
 
 ## Not tested: 0.5.1
 - [ ] `GlobalPriceMultiplier`. With other players: the price should change only when the ship lands
