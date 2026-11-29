@@ -130,7 +130,7 @@ namespace CompanyRnD
                     what = g.Id == "v_shotgun" ? "how many more shells each level adds (normally +1)"
                         : g.Vanilla != null ? "how much longer each level makes it last (normally +50%)"
                         : g.Look != null ? "how many more uses each level adds (normally +2; unlimited after 11 normal levels' worth)"
-                        : "how much longer each level makes it last once bought (normally +1 quota; permanent after 11 normal levels' worth)";
+                        : "how much longer each level makes it last once you turn it on (normally +1 quota; permanent after 11 normal levels' worth)";
                     break;
                 case "yield": what = "how many more you get at a time per level (normally +1)"; break;
                 default:

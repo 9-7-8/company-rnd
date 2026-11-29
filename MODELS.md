@@ -51,7 +51,29 @@ licence: <exactly as shown, e.g. CC Attribution>
 - **Fine: NonCommercial (NC) and ShareAlike (SA)** (corrected 2026-11-27, the user). The mod is free, with its source public, so it counts as noncommercial. It must never be sold or paywalled. With SA, our changed version of the model stays under the same licence; note that in CREDITS.md.
 - **Not fine:** NoDerivatives (ND), because we have to change the model. Also avoid Sketchfab Store purchases ("Standard" or "Editorial" licence), because their terms limit redistribution. Mod files can be unpacked, so treat them as redistributed.
 
-## Models still needed (updated 2026-11-27, later)
+## Still recoloured game items (2026-11-28)
+Checked in the code. Claude on the main PC was asked for these on 2026-11-28, under the licence rules above. "Looks like" is the game item each one borrows.
+
+| Item | Looks like | Folder |
+|---|---|---|
+| Arc Rifle | Pro-flashlight | `arc-rifle` |
+| Freeze Ray | Pro-flashlight | `freeze-ray` |
+| Shrink Ray | Pro-flashlight | `shrink-ray` |
+| Breaching Hammer | Shovel | `breaching-hammer` |
+| Frag Grenade | Stun grenade | `frag-grenade` |
+| Portable Mine | Stun grenade | `portable-mine` |
+| Stasis Mine | Stun grenade | `stasis-mine` |
+| Kits for passive gear (9, new in 0.6.0; one model for all) | Gift box, not recoloured | `gear-kit` |
+| Scare Horn | Airhorn | `scare-horn` |
+| Flare Pack | Old phone | `flare-pack` |
+| Spore Bomb | Easter egg | `spore-bomb` |
+| Slime Trap | Jar of pickles | `slime-trap` |
+| Shade Cloak | Tragedy mask | `shade-cloak` |
+| Music Box Decoy | Toy robot | `music-box-decoy` |
+
+**Recolours of our own models:** the 7 specimens share the Specimen Jar's model, and the 4 tissue samples share the Stim Shot's bottle (a separate vial is optional). **Copied from the game on purpose:** the Turret SMG, Disarmed turret, Disarmed landmine, Company Shotgun and (stock) items.
+
+## Models still needed (2026-11-27, replaced by the list above)
 Usable gear currently borrows recoloured vanilla models (remote, laser pointer, air horn, flask, old phone, Magic 7 ball). A real model replaces each one when found. Also not needed: a shelf (ship furniture moved outside does that job).
 Not needed after all: an upgrade-module model, because passive gear (Featherfall, Plating, Hushed Steps and so on) is bought at the bench as an effect, not carried. The research bench and the robot (and the broken robot, made from it) are done.
 

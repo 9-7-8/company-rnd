@@ -38,7 +38,7 @@ Mod name: **Company R&D** (the user, 2026-11-27). It was renamed from "Late Game
 - **Unlocks are crew-wide.**
 - **Interface (I3):** a **screen at the bench on the Company moon**, and it can **only** be used there. It does not run from the ship terminal.
 - **Ship terminal (the user, 2026-11-27):** read-only `RND` pages listed under HELP: status, unlocked gear, and the scrap-to-research table (it follows the spoiler setting).
-- **Menu-minimal (the user, 2026-11-27):** research starts by pressing **E** with scrap at an idle bench, and **R** cycles the project. The bench menu, styled like the game's terminal, is only for renaming, moving the station and buying gear.
+- **Menu-minimal (the user, 2026-11-27):** research starts by pressing **E** with scrap at an idle bench, and **R** cycles the project. The bench menu, styled like the game's terminal, is only for renaming, moving the station and having the robot make gear (buying moved to the terminal on 2026-11-28, below).
 
 ## Modded scrap (R7)
 Modded scrap gets its tags in three ways, in order of priority:
@@ -60,7 +60,9 @@ There is **no Salvage catch-all** (R8). Scrap that nothing covers simply has no 
 - **Names:** each robot starts with a **random name**: three letters, a dash, three numbers, with at least one vowel and one consonant among the letters, and **Y counts as a consonant**. So `DOG-523` is fine and `FHG-523` isn't. Players can **rename** a robot to anything up to **36 characters**, using letters, numbers and punctuation.
 - **Broken robots** are new scrap: palette swaps of the bench robot, **curled up into a ball** (the user, 2026-11-27; pose still to finish). The colour is **looks only** (B2). **Repairing one takes one quota** (B3) and gives you another robot.
 - **No cap** on robots.
-- **Two ways to get gear (the user, 2026-11-27):** *Buy* one with ship credits at the bench, or have a robot *Make* it for free (one per player per run, ready on the deadline day) and *Take* one that's ready.
+> **Changed (the user, 2026-11-28, version 0.6.0):** `CRD STORE` on the ship's terminal sells everything that's unique to this mod, and it comes by dropship. Robots don't sell anything; they only make things for free. A HUD element shows active effects and the seconds, moons or quotas left, with a key to hide it for now and config settings to hide it for good or change the key.
+> *Claude's choices:* passive gear you buy comes as a kit you use, because the dropship can only bring items. Passive gear made by a robot still turns on when taken. (stock) copies moved to `CRD STORE` too. The default key is J.
+- **Two ways to get gear (the user, 2026-11-27; buying replaced above):** *Buy* one with ship credits at the bench, or have a robot *Make* it for free (one per player per run, ready on the deadline day) and *Take* one that's ready.
 - **Production:**
   - A robot builds gear you've already researched, for **free**; building just takes its time.
   - Built gear appears **on the shelf next to its bench** (P2).

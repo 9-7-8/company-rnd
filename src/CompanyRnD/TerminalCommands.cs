@@ -5,8 +5,9 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Read-only Company R&D pages on the ship terminal, listed under HELP:
-    /// RND (the list), RND STATUS, RND UNLOCKED, RND ITEMS. Starting research still happens at the bench.</summary>
+    /// <summary>Company R&D on the ship terminal, listed under HELP: CRD STORE, which sells gear (delivered by dropship),
+    /// and the read-only pages RND (the list), RND STATUS, RND UNLOCKED, RND ITEMS... CRD and RND both work for all of
+    /// them. Starting research still happens at the bench.</summary>
     [HarmonyPatch(typeof(Terminal))]
     internal static class TerminalCommands
     {
@@ -14,8 +15,8 @@ namespace CompanyRnD
         static void AddToHelp(Terminal __instance)
         {
             var help = __instance.terminalNodes?.allKeywords?.FirstOrDefault(k => k != null && k.word == "help")?.specialKeywordResult;
-            if (help == null || help.displayText.Contains(">RND")) return;
-            const string line = ">RND\nCompany R&D: robots, research and what scrap is for.\n\n";
+            if (help == null || help.displayText.Contains(">CRD STORE")) return;
+            const string line = ">CRD STORE\nBuy Company R&D gear, delivered by dropship.\n\n>RND\nCompany R&D: robots, research and what scrap is for.\n\n";
             int at = help.displayText.IndexOf("[numberOfItemsOnRoute]");
             help.displayText = at >= 0 ? help.displayText.Insert(at, line) : help.displayText.TrimEnd('\n') + "\n\n" + line;
         }
@@ -26,9 +27,72 @@ namespace CompanyRnD
             var all = __instance.screenText?.text;
             if (all == null || __instance.textAdded <= 0 || all.Length < __instance.textAdded) return true;
             var typed = all.Substring(all.Length - __instance.textAdded).Trim().ToLowerInvariant();
-            if (typed != "rnd" && !typed.StartsWith("rnd ")) return true;
-            __result = Node(Page(typed.Substring(3).Trim()));
+            // answering our own "confirm or deny?" page (never the game's)
+            if (confirmNode != null && __instance.currentNode == confirmNode && typed != "")
+            {
+                if ("confirm".StartsWith(typed)) { __result = Node(Confirm()); confirmNode = null; return false; }
+                if ("deny".StartsWith(typed)) { __result = Node("Order cancelled."); confirmNode = null; return false; }
+            }
+            confirmNode = null;
+            var word = typed.Split(' ')[0];
+            if (word != "rnd" && word != "crd") return true;
+            var sub = typed.Substring(3).Trim();
+            if (sub.StartsWith("store ")) __result = Order(__instance, sub.Substring(6).Trim());
+            else __result = Node(Page(sub));
             return false;
+        }
+
+        // ---------------- buying ----------------
+        static TerminalNode confirmNode;       // the page that's waiting for an answer
+        static Request order;                  // and what it's about
+
+        /// <summary>"crd store NAME [amount]": the confirm page, or what's wrong.</summary>
+        static TerminalNode Order(Terminal term, string what)
+        {
+            int amount = 1;
+            int gap = what.LastIndexOf(' ');
+            if (gap > 0 && int.TryParse(what.Substring(gap + 1), out var n)) { amount = n; what = what.Substring(0, gap); }
+            TestLog.Log("TERMINAL", $"order=\"{what}\" amount={amount}");
+            if (amount < 1 || amount > Shop.MaxAmount) return Node($"You can order 1 to {Shop.MaxAmount} at a time.");
+            var found = Shop.Find(what);
+            if (found.Count == 0) return Node($"Nothing for sale matches \"{what}\".\n\nType CRD STORE for the list.");
+            if (found.Count > 1) return Node("Which one?\n\n" + string.Join("\n", found.Select(e => "* " + e.Name)) + "\n\nType CRD STORE and more of its name.");
+            var entry = found[0];
+            int total = entry.Price * amount;
+            if (term.groupCredits < total) return Node($"You can't afford that.\n{amount} x {entry.Name} costs ${total}. You have ${term.groupCredits}.");
+            order = new Request { Type = "buy", GearId = entry.Id, Value = amount, Slot = total };
+            int pieces = entry.Items.Count * amount;
+            confirmNode = Node($"Order {amount} x {entry.Name}?\nTotal: ${total} of your ${term.groupCredits}.\n{entry.About}\n"
+                + $"{pieces} item{(pieces == 1 ? "" : "s")}, delivered by dropship.\n\nPlease CONFIRM or DENY.");
+            return confirmNode;
+        }
+
+        static string Confirm()
+        {
+            Net.Send(order); // the host checks it again and answers with a tip
+            return "Order sent. You'll see a message when it goes through.\n\nIt comes by dropship once you're landed on a moon.";
+        }
+
+        static string StorePage()
+        {
+            var sb = new StringBuilder();
+            var term = Object.FindObjectOfType<Terminal>();
+            sb.AppendLine("COMPANY R&D STORE\n");
+            sb.AppendLine($"Credits: ${(term != null ? term.groupCredits : 0)}" + (Store.S.OnTheWay > 0 ? $"   On the way: {Store.S.OnTheWay}" : "") + "\n");
+            var all = Shop.Entries();
+            foreach (var e in all)
+            {
+                sb.AppendLine($"* {e.Name}  ${e.Price}" + (e.Items.Count > 1 ? $"  ({e.Items.Count} items)" : ""));
+                sb.AppendLine($"  {e.About}");
+            }
+            if (all.Count == 0) sb.AppendLine("Nothing for sale yet. Unlock gear by researching scrap at a bench.");
+            else
+            {
+                sb.AppendLine("\nTo order: CRD STORE <name> <amount>");
+                sb.AppendLine("Passive gear comes as a kit: pick it up and use it.");
+                sb.AppendLine("Robots can make any gear you've unlocked for free.");
+            }
+            return sb.ToString().TrimEnd();
         }
 
         static TerminalNode Node(string text)
@@ -43,6 +107,7 @@ namespace CompanyRnD
         static string Page(string sub)
         {
             TestLog.Log("TERMINAL", $"page=\"rnd {sub}\"");
+            if (sub == "store") return StorePage();
             var S = Store.S;
             var sb = new StringBuilder();
             switch (sub)
@@ -51,7 +116,7 @@ namespace CompanyRnD
                     sb.AppendLine("COMPANY R&D: ROBOTS\n");
                     foreach (var r in S.Robots)
                     {
-                        if (r.Making != null) { sb.AppendLine($"* {r.Name}: making {Catalog.Get(r.Making.GearId)?.Name} ({Research.Yield()} per run)"); continue; }
+                        if (r.Making != null) { sb.AppendLine($"* {r.Name}: making {Catalog.Get(r.Making.GearId)?.Name} ({Research.Yield(r.Making.GearId)} per run)"); continue; }
                         if (r.Current == null) { sb.AppendLine($"* {r.Name}: idle"); continue; }
                         var g = Catalog.Get(r.Current.GearId);
                         int left = Mathf.Max(0, r.Current.FinishQuota - Research.QuotaIndex);
@@ -85,7 +150,7 @@ namespace CompanyRnD
                         sb.AppendLine($"  effect level {p.EffectLevel} ({p.EffectCopies}/{Research.CopiesNeeded(g.Id, "effect", p.EffectLevel)} to next)");
                     }
                     if (!any) sb.AppendLine("Nothing yet. Bring scrap to a research bench.");
-                    else sb.AppendLine("\nBuy gear, or have a robot make it for free, at any bench on the Company moon.");
+                    else sb.AppendLine("\nBuy gear with CRD STORE, or have a robot make it for free at its bench on the Company moon.");
                     break;
 
                 case "items":
@@ -163,6 +228,7 @@ namespace CompanyRnD
 
                 default:
                     sb.AppendLine("COMPANY R&D\n");
+                    sb.AppendLine(">CRD STORE\nBuy gear, delivered by dropship.\n");
                     sb.AppendLine(">RND STATUS\nYour research robots and what they're working on.\n");
                     sb.AppendLine(">RND UNLOCKED\nGear you've researched, with level and duration.\n");
                     sb.AppendLine(">RND ITEMS\nWhich scrap researches into what, and where it's found.\n");

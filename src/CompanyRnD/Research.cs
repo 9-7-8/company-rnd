@@ -53,7 +53,7 @@ namespace CompanyRnD
 
         public const int Permanent = 11; // duration steps after which gear lasts for good (or never runs out of uses)
 
-        /// <summary>How many come at a time when buying usable gear (or ready-made items).</summary>
+        /// <summary>How many come at a time when ordering usable gear (or ready-made items).</summary>
         public static int AtATime(GearDef g, GearProgress p) => 1 + ExtraYield(g.Id, p.YieldLevel);
         static int ExtraYield(string gearId, int level) => Rules.Whole(Rules.Steps(gearId, "yield", level));
 
@@ -215,21 +215,15 @@ namespace CompanyRnD
 
                 case "buy":
                 {
-                    // or pay ship credits for one right now (the user, 2026-11-27: both ways)
-                    var g = Catalog.Get(r.GearId);
-                    var term = UnityEngine.Object.FindObjectOfType<Terminal>();
-                    if (g == null || !Rules.On(g.Id) || term == null || !AtCompany || string.IsNullOrEmpty(r.Player)) return;
-                    var p = S.Progress(g.Id);
-                    int price = Price(g, p);
-                    if (!p.Unlocked || term.groupCredits < price) return;
-                    TestLog.Log("RESEARCH", $"buy gear={g.Id} price={price} credits_before={term.groupCredits}");
-                    term.groupCredits -= price;
-                    term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship);
-                    int n = Catalog.Has(g, "yield") ? AtATime(g, p) : 1;
-                    for (int i = 0; i < n; i++) Give(r.Player, g, p);
-                    Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"Bought {(n > 1 ? n + " " : "")}{g.Name} for {price} credits ({DurationName(g, p.DurationLevel)})." });
+                    // CRD STORE on the ship's terminal, from anywhere; it comes by dropship (the user, 2026-11-28)
+                    if (!Shop.Buy(r, sender)) return;
                     break;
                 }
+
+                case "usekit":
+                    if (!Kits.OnHost(r, sender)) return;
+                    break;
+
                 default: return;
             }
             Store.Save();
@@ -252,14 +246,36 @@ namespace CompanyRnD
                 else UsableItems.SpawnFor(g.Id, at);
                 return;
             }
+            GiveEffect(player, g, p);
+        }
+
+        /// <summary>Turns passive gear on for a player (replacing any they had).</summary>
+        internal static void GiveEffect(string player, GearDef g, GearProgress p)
+        {
             var list = Store.S.EffectsOf(player);
             list.RemoveAll(e => e.GearId == g.Id);
+            list.Add(NewEffect(g, p, FinishQuotaFor(1)));
+        }
+
+        /// <summary>Would turning this on now be stronger or last longer than what the player has? Every game can answer.</summary>
+        internal static bool WouldImprove(string player, GearDef g)
+        {
+            if (player == null || !Store.S.Players.TryGetValue(player, out var list)) return true;
+            var fresh = NewEffect(g, Store.S.Progress(g.Id), Store.S.NextDeadline);
+            return !list.Any(e => e.GearId == g.Id && e.Level >= fresh.Level && Lasting(e) >= Lasting(fresh));
+        }
+
+        /// <summary>For comparing how long effects last: moons, then quotas, then permanent.</summary>
+        internal static int Lasting(ActiveEffect e) => e.Permanent ? int.MaxValue : e.UntilQuota >= 0 ? 1000 + e.UntilQuota : e.MoonsLeft;
+
+        static ActiveEffect NewEffect(GearDef g, GearProgress p, int nextDeadline)
+        {
             var eff = new ActiveEffect { GearId = g.Id, Level = p.EffectLevel };
             int quotas = Quotas(g.Id, p.DurationLevel);
             if (quotas >= Permanent) eff.Permanent = true;
             else if (quotas <= 0) eff.MoonsLeft = 1;
-            else eff.UntilQuota = FinishQuotaFor(quotas);
-            list.Add(eff);
+            else eff.UntilQuota = nextDeadline + quotas - 1;
+            return eff;
         }
 
         public static int Price(GearDef g, GearProgress p) =>
@@ -325,7 +341,8 @@ namespace CompanyRnD
         public static void Tick()
         {
             if (!Net.IsHost || TimeOfDay.Instance == null) return;
-            bool changed = false;
+            bool changed = Store.S.NextDeadline != FinishQuotaFor(1);
+            Store.S.NextDeadline = FinishQuotaFor(1);
             foreach (var robot in Store.S.Robots.ToList())   // a finished repair adds a robot to the list
             {
                 var pr = robot.Current;
@@ -422,6 +439,7 @@ namespace CompanyRnD
             if (!c.KeepUpgrades.Value) Store.S.Gear.Clear();
             if (!c.KeepGear.Value) Store.S.Players.Clear();
             CompanyStorage.OnFired();
+            Delivery.OnFired();
             foreach (var r in Store.S.Robots)
             {
                 if (r.Current == null) continue;

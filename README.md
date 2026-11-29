@@ -12,7 +12,9 @@ Get it from Thunderstore: **[9_7_8-CompanyRnD](https://thunderstore.io/c/lethal-
 - **Starting research:** hold a piece of scrap (or any item a recipe asks for, such as vanilla gear or a specimen), look at an idle bench and press **E** to put it down. Then look at it on the bench: the middle of the screen says which project it's going to and what that changes. If it can go to more than one, **R** switches the project, until you leave that day. The scrap sits on the bench while the robot works on it.
 - **Timing:** research finishes on the next **100% buying day**, the quota deadline.
 - **The scrap is the cost.** There's no credit fee: you give up the scrap instead of selling it. Changed your mind? Take it back off the bench (**E**) before you leave that day.
-- **Getting gear, two ways.** At a bench (**E** with empty hands), either **Buy** one with ship credits straight away, or have the robot **make** it for free: by the deadline day there's one per player, wrapped up on its bench. Look at the package and press **E** to take one. The robot keeps making more each quota until you stop it.
+- **Getting gear, two ways.** **Buy** it with ship credits by typing `CRD STORE` on the ship's terminal, from anywhere, and it comes by dropship. Or have a robot **make** it for free at its bench (**E** with empty hands): by the deadline day there's one per player, wrapped up on its bench. Look at the package and press **E** to take one. The robot keeps making more each quota until you stop it.
+- **Kits:** passive gear you buy (Featherfall, Plating and so on) comes as a kit. Pick it up and use it (**LMB**) to turn the effect on for yourself, at the levels researched when you use it. It won't let you waste one on an effect you already have that's at least as good. Passive gear made by a robot turns on when you take it.
+- **Effects list:** the left of the screen shows which of the mod's effects are on you and how long each has left: seconds for short ones (Stim Shot, Shade Cloak, spore cloud cover, and the LIDAR Pulse and Trap Jammer you used), otherwise moons or quotas. **J** hides or shows it. The config can turn it off for good or change the key.
 - **Improving gear:** researching the same thing again improves one **track**: **effect** (stronger), **duration** (lasts longer: one moon → one quota → several quotas → permanent, or more uses for usable gear), **yield** (more per purchase or production run) or **cooldown** (shorter wait between uses). Each step needs more copies of the scrap: 1, 2, 4, 8…
 - **Every piece of scrap has a use**, modded scrap included, and each one has at least one project that never runs out (unless the settings turn all of those off). Players' bodies can't be researched.
 - **Research hints:** the first time you pick up something you've never researched, a "Research this!" tip says so if it can go towards the mod's own gear or robots, or if it's vanilla gear that can be upgraded.
@@ -34,7 +36,7 @@ Each piece of gear only works for the player who took it.
 | Float Vest | Sink more slowly, hold your breath longer | Rubber Ducky, Plastic fish, `floaty` |
 
 ### Usable gear
-Carried like any item (into your hands, not the utility belt); **LMB** uses it. Bought or taken, it appears at your feet. How many **uses** are left shows in the tips at the top right, and the **battery bar shows the cooldown** refilling after each use. Some have their own small models; the rest are recoloured vanilla items, and no two items look alike.
+Carried like any item (into your hands, not the utility belt); **LMB** uses it. Bought gear comes by dropship; gear a robot made appears at your feet when you take it. How many **uses** are left shows in the tips at the top right, and the **battery bar shows the cooldown** refilling after each use. Some have their own small models; the rest are recoloured vanilla items, and no two items look alike.
 | Gear | Looks like | Does | Researched from |
 |---|---|---|---|
 | Recall Beacon | a big old brick phone | Teleports you to the ship. At level 1 you drop what you're carrying; from level 2 you keep it | Broken teleporter core (new scrap) |
@@ -139,9 +141,11 @@ There are **164** built-in colours, and you can add your own (see below). Each r
 The full design (specimens, weapons, recall beacons and more) is in [TECH-TREE.md](TECH-TREE.md). How the interface should look is in [STYLEBOOK.md](STYLEBOOK.md).
 
 ## Terminal
-Type **`RND`** on the ship terminal (it's listed under `HELP`). The terminal pages are read-only; everything is done at the benches.
+Type **`CRD STORE`** to buy gear, or **`RND`** for the other pages (both are listed under `HELP`). `CRD` and `RND` both work for every page. Apart from the store, the pages are read-only; research and making gear are done at the benches.
 | Command | Shows |
 |---|---|
+| `CRD STORE` | Everything you can buy from the mod, with prices and how many items are on the way |
+| `CRD STORE <name> <amount>` | Order gear (part of the name is enough; 1 if you leave out the amount, up to 10), then `CONFIRM` or `DENY` |
 | `RND` | The list of Company R&D pages |
 | `RND STATUS` | Your robots, what each is researching or making, and gear ready to take |
 | `RND UNLOCKED` | Gear you've researched, with its level, duration, price and how many are ready |
@@ -232,8 +236,8 @@ The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`,
 - **Getting fired:** what survives (gear, scrap and items left at the Company, research unlocks, furniture) and what happens to research in progress
 - **Multiplayer:** whether anyone or only the host can manage research
 - **Balance:** the cost curve for improvements, and a gear price multiplier
-- **Interface:** spoilers, and whether to show uses left at the top right (`ShowUsesLeft`, on)
-- **Upgrades:** `BuyStockVersion` (off): also sell un-upgraded "(stock)" vanilla gear once you've upgraded it
+- **Interface:** spoilers, and whether to show uses left at the top right (`ShowUsesLeft`, on); the effects list (`ShowEffects`, on) and the key that hides or shows it (`EffectsKey`, J)
+- **Upgrades:** `BuyStockVersion` (off): also sell un-upgraded "(stock)" vanilla gear in `CRD STORE`
 - **Modded scrap:** extra tags
 - **Debug:** the `crd` chat commands
 - **Gear - ..., Vanilla - ... and Scrap and specimens:** settings for each item (see below)

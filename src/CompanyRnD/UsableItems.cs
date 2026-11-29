@@ -31,7 +31,7 @@ namespace CompanyRnD
                 Make(g.Id, g.Name, g.Look, g.Model, g.Tint, scrap: false, rarity: 0, min: 0, max: 0, weight: 1.05f);
         }
 
-        internal static Made Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight)
+        internal static Made Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight, string kitFor = null)
         {
             var prefab = NetworkPrefabs.CreateNetworkPrefab("CompanyRnD_" + name.Replace(" ", ""));
             int props = LayerMask.NameToLayer("Props");
@@ -57,6 +57,7 @@ namespace CompanyRnD
             item.itemSpawnsOnGround = true;  // like vanilla items: without it a newly spawned item does not land where it was put (a caught specimen vanished, 2026-11-27)
             var def = gearId != null ? Catalog.Get(gearId) : null;
             item.toolTips = gearId != null ? new[] { def != null && def.Battery > 0 ? "Fire : [LMB]" : "Use : [LMB]" } : new string[0];
+            if (kitFor != null) item.toolTips = new[] { "Use kit : [LMB]" };
             // battery guns use the battery bar for their charge; other gear uses it to show the cooldown (the user, 2026-11-27)
             if (def != null) { item.requiresBattery = true; item.batteryUsage = 100000f; }
             item.saveItemVariable = gearId != null; // uses left
@@ -69,6 +70,7 @@ namespace CompanyRnD
                 var c = prefab.AddComponent<GearItem>(); c.GearId = gearId; g = c;
                 if (def != null) c.insertedBattery = new Battery(false, 1f); // copies start fully charged / ready
             }
+            else if (kitFor != null) { var k = prefab.AddComponent<KitItem>(); k.GearId = kitFor; g = k; }
             else g = prefab.AddComponent<PhysicsProp>();
             g.grabbable = true; g.grabbableToEnemies = true; g.itemProperties = item;
             g.mainObjectRenderer = placeholder.GetComponent<MeshRenderer>();
@@ -458,7 +460,7 @@ namespace CompanyRnD
                 case "recall": Recall(p, lvl); break;
                 case "relay": Relay(p, lvl, it.Mark, it.MarkInside); break;
                 case "lidar": Lidar.Pulse(p.gameplayCamera.transform.position, lvl); break;
-                case "jammer": Net.Send(new Request { Type = "use", GearId = "jammer", Value = raw, Pos = V(at) }); break;
+                case "jammer": EffectsHud.Start("jammer", JamSeconds(lvl)); Net.Send(new Request { Type = "use", GearId = "jammer", Value = raw, Pos = V(at) }); break;
                 case "scare":
                     if (HornClip != null && p.itemAudio != null) p.itemAudio.PlayOneShot(HornClip);
                     Net.Send(new Request { Type = "use", GearId = "scare", Value = raw, Pos = V(at) });
@@ -501,6 +503,7 @@ namespace CompanyRnD
             TestLog.Log("RELAY", $"teleported from={TestLog.P(was)} to={TestLog.P(to)} inside={inside} kept_items={lvl >= 2}");
         }
 
+        static float JamSeconds(float lvl) => 6f + 3f * lvl;
         static float[] V(Vector3 v) => new[] { v.x, v.y, v.z, 0f };
 
         /// <summary>Back to the ship, the way the ship teleporter does it. Level 1 drops what you carry; level 2+ keeps it.</summary>
@@ -523,6 +526,7 @@ namespace CompanyRnD
             float boost = 1f + 0.15f * lvl, t = 6f + 2f * lvl;
             TestLog.Log("STIM", $"speed_before={p.movementSpeed:0.00} boost={boost:0.00} seconds={t:0}");
             p.movementSpeed *= boost;
+            EffectsHud.Start("stim", t);
             float until = Time.time + t;
             while (Time.time < until && p != null && !p.isPlayerDead) { p.sprintMeter = Mathf.Max(p.sprintMeter, 0.6f); yield return null; }
             if (p != null) p.movementSpeed /= boost;
@@ -540,7 +544,7 @@ namespace CompanyRnD
                 case "jar": case "cloak": case "sporebomb": case "slimetrap": case "stasis": case "decoy": Specimens.OnHost(r); break;
                 case "jammer":
                 {
-                    float range = 12f + 4f * lvl, time = 6f + 3f * lvl;
+                    float range = 12f + 4f * lvl, time = JamSeconds(lvl);
                     var turrets = Object.FindObjectsOfType<Turret>().Where(t => t.turretActive && Vector3.Distance(t.transform.position, at) < range).ToList();
                     var mines = Object.FindObjectsOfType<Landmine>().Where(m => m.mineActivated && Vector3.Distance(m.transform.position, at) < range).ToList();
                     TestLog.Log("JAMMER", $"range={range:0} seconds={time:0} turrets={turrets.Count} mines={mines.Count}");

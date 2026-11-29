@@ -17,7 +17,7 @@ namespace CompanyRnD
             if (held == last) return;
             last = held;
             var name = held?.itemProperties?.itemName;
-            if (string.IsNullOrEmpty(name) || held is GearItem) return;
+            if (string.IsNullOrEmpty(name) || held is GearItem || held is KitItem) return;
             var key = Catalog.Norm(name);
             if (shown.Contains(key)) return;
             var feeds = Catalog.GearFedBy(name).ToList();

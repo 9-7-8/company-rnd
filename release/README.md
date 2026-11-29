@@ -12,7 +12,7 @@ The Company moon becomes your research base. Robots stand at benches outside the
 1. **Find the scrap you want.** Every recipe asks for particular scrap, such as a hairdryer, a magnifying glass, the apparatus or road signs, or for a kind of scrap ("anything metal", "anything that makes light"). The terminal shows which moons each one turns up on.
 2. **Put it on a research bench.** At the Company, hold the scrap and look at an idle bench: **E** puts it down, then **R** picks what it goes towards. Giving up the scrap is the cost; there's no credit fee. Changed your mind? Take it back the same day.
 3. **It's done on deadline day.** Research finishes on the next 100% buying day, so every quota becomes a checkpoint.
-4. **Then get the gear**, two ways: **buy** it at the bench with ship credits, or let the robot **make** it for free, ready by the next deadline.
+4. **Then get the gear**, two ways: **buy** it with ship credits (type `CRD STORE` on the terminal) and it comes by **dropship**, or let a robot **make** it for free, ready by the next deadline.
 
 **Research again to make it better.** Each piece of gear can be made stronger, longer-lasting, faster to recharge, or come several at a time. There's no cap: each step just needs more of the scrap (1, then 2, then 4, then 8…). Go on long enough and your shovel hits absurdly hard and swings absurdly fast.
 
@@ -64,6 +64,8 @@ The Company moon becomes your research base. Robots stand at benches outside the
 - **Storage:** items you leave at the Company stay there between visits.
 - **Furniture:** ship furniture can be placed outside at the Company (build mode, **B**).
 - **Deliveries:** the drop ship opens by itself when you land at the Company.
+- **Store:** type `CRD STORE` on the terminal to buy gear you've unlocked. Passive gear comes as a kit you pick up and use.
+- **Effects list:** see which of the mod's effects are on you and how many seconds, moons or quotas each has left. Press **J** to hide or show it; the config can turn it off or change the key.
 - **Terminal:** type `RND` for your robots, unlocked gear, which scrap researches into what and where it's found, a codex, and your specimen collection.
 
 ## Playing with other mods

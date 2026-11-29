@@ -32,7 +32,7 @@ namespace CompanyRnD
         internal static class MakeCopiesPatch
         {
             // a prefix, so the copies are registered before LethalLib hands its list to the network
-            [HarmonyPrefix] static void Prefix() => MakeCopies();
+            [HarmonyPrefix] static void Prefix() { MakeCopies(); Kits.Register(); }
         }
 
         static void MakeCopies()

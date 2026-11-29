@@ -63,6 +63,7 @@ namespace CompanyRnD
         {
             if (Net.IsHost) Store.Load(); else Store.S = Store.NewState();
             Rules.StartSession();
+            Delivery.StartSession();
             Net.Init();
             Runner.LogItemNamesOnce();
         }
@@ -77,7 +78,7 @@ namespace CompanyRnD
     [HarmonyPatch(typeof(GameNetworkManager), nameof(GameNetworkManager.SaveGame))]
     internal static class SavePatch
     {
-        static void Postfix() { if (Net.IsHost) Store.Save(); }
+        static void Postfix() { if (Net.IsHost) { Delivery.OnGameSaved(); Store.Save(); } }
     }
 
     [HarmonyPatch(typeof(StartOfRound), nameof(StartOfRound.ShipHasLeft))]

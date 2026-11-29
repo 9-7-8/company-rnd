@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 (not released yet)
+- **New: `CRD STORE` on the ship's terminal** sells all the gear you've unlocked, from anywhere. Type `CRD STORE` for the list, `CRD STORE <name> <amount>` to order (up to 10 at a time), then `CONFIRM`. Everything comes by **dropship**. As with normal orders, anything left on the dropship when it leaves is lost, and getting fired cancels orders that haven't arrived.
+- **Robots no longer sell gear.** At their benches you can only have them make it, for free.
+- **Passive gear you buy** (Featherfall, Plating, Headlamp and so on) comes as a **kit**. Pick it up and use it to turn the effect on for yourself. It won't let you waste one on an effect you already have that's at least as good. Passive gear made by a robot still turns on when you take it.
+- **New: effects list** on the left of the screen, showing which of the mod's effects are on you and how long each has left, in seconds, moons or quotas. It includes the Stim Shot, Shade Cloak and spore cloud cover, and the LIDAR Pulse and Trap Jammer you used. Press **J** to hide or show it. In the config, `ShowEffects` turns it off for good and `EffectsKey` changes the key.
+- If `BuyStockVersion` is on, the (stock) items are now sold in `CRD STORE` instead of the normal store. This changes where items sit in the game's item list, so with that setting on, modded items in an existing ship save may load as different items. Back up the save first.
+- All the `RND` terminal pages also work with `CRD`.
+- **Everyone in the lobby needs the same version.**
+
 ## 0.5.0 (2026-11-28)
 - **Every piece of scrap can be researched**, including modded scrap. Each one has at least one project that never runs out (unless the settings turn all of those off). Players' bodies don't count as scrap.
 - **Vanilla gear can be researched with scrap**, so you don't have to keep buying shovels to upgrade shovels. All 16 upgradeable items have their own scrap: a dust pan for the Shovel, a V-type engine for the Jetpack, a painting for Spray paint, and so on. Researching the item itself still works.

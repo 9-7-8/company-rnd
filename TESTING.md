@@ -12,6 +12,14 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 `sh tools/selftest.sh` starts the game itself (profile RnD-SelfTest: only Company R&D and LethalLib; any other profile
 can be named), hosts LAN on a throwaway save that is deleted afterwards, runs scripted checks and quits. Results go to
 `BepInEx/CompanyRnD-selftest.txt` in the profile. It refuses to start while the game is open, and gives up after 15 min.
+**Version 0.6.0 hasn't been run in game yet.** It builds. New self-test checks (also not run yet):
+- **`CRD STORE`:** unlocked gear is listed and found by name, and the passive gear and its kits aren't in the game's own store. An order
+  with the wrong total is refused; a real one is charged and queued, and nothing is given early. Orders aren't saved while landed.
+- **Delivery:** the dropship lands at the Company with only our order, opens by itself and brings the kit.
+- **Kits:** visible, not research scrap, turn the effect on, work only once, and are saved with the ship's items. The test sends the
+  kit's request itself instead of picking it up and clicking.
+- **Effects list:** its text for seconds, moons, quotas and permanent. It doesn't check how it looks, or the key.
+
 Checks (2026-11-28, version 0.5.0, 107, all passing on RnD-SelfTest):
 - **Experimentation, first:** landing, each battery weapon (Arc Rifle, Turret SMG, Shrink Ray, Freeze Ray) on a spawned
   Hoarding bug, the Specimen Jar on a stunned one, every usable gadget outside, the Lidar and Jammer inside the facility,
@@ -38,6 +46,16 @@ Also run on RnD-ScrapTest (the same plus Boom_Scraps, HSRScrapLIB, UsualScrap, R
 255 kinds of scrap, 186 not vanilla, all with a project that never runs out. That was an earlier 0.5.0 build, before traps
 could be packed up and before the hidden-item fix.
 
+## Not tested: 0.6.0
+- [ ] Type `CRD STORE`, `CRD STORE feather 2`, then `CONFIRM`; try `DENY`, a name that matches several things, and not having enough
+  credits. Then check that buying from the normal store still works, including its own `CONFIRM`.
+- [ ] Order from `CRD STORE` in orbit, then land on a moon (not the Company) and open the dropship. Also with a normal order, with a
+  vehicle order, and leaving the dropship unopened (the items should be lost, with a message).
+- [ ] Order in orbit, quit and reload: the order should still be coming. Order on a moon, then quit: credits and order both go back.
+- [ ] Buy a kit, pick it up and use it: it disappears and the effect starts. A second one says you already have it.
+- [ ] The effects list: where it sits, whether it's readable, whether it overlaps anything, **J**, and both settings.
+- [ ] The bench menu has no buy buttons.
+
 ## Not tested since the hidden-item fix
 - [ ] Quit to the menu, reload the save, and check that our items in the ship are still there. A broken robot's colour
   comes from its network number, so it may change.
@@ -46,6 +64,8 @@ could be packed up and before the hidden-item fix.
 - [ ] Pack up a turret and a landmine by holding the key, and check how they look in your hands and on the ground.
 
 ## Needs a second player
+- **`CRD STORE`:** a client orders something. Credits change for everyone, the dropship brings it, and either player can use the kit.
+  Have the client join late: their effects list should show the right number of quotas.
 - **Packing up traps:** a client packs up a turret and a landmine. Both players should see the trap go and one item appear.
 - **Modded scrap:** a client (not the host) starts research with modded scrap. The host should accept the same project.
 - **Host's config wins:** give the host and a client different per-item settings (for example, Plating off and the LIDAR's
