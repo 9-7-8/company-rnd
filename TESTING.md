@@ -49,6 +49,9 @@ Also run on RnD-ScrapTest (the same plus Boom_Scraps, HSRScrapLIB, UsualScrap, R
 255 kinds of scrap, 186 not vanilla, all with a project that never runs out. That was an earlier 0.5.0 build, before traps
 could be packed up and before the hidden-item fix.
 
+## Not tested: 0.5.2 (not released)
+- [ ] `CompanyRnD.Api` (`GetCarriedGear`, `GetPrice`, `HasCharge`). It builds, but hasn't been run in game.
+
 ## Not tested: 0.5.1
 - [ ] `GlobalPriceMultiplier`. With other players: the price should change only when the ship lands
   or goes into orbit, not when someone joins or leaves. Everyone should see the host's price and be able to buy, even with a

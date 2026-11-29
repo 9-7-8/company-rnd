@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.2 (not released yet)
+- **For other mods:** a small public interface, `CompanyRnD.Api`, lists the gear you can carry, what it costs, and whether its battery bar shows real charge. It doesn't change how the mod plays.
+
 ## 0.5.1 (2026-11-28)
 - **New: `CRD STORE` on the ship's terminal** sells all the gear you've unlocked, from anywhere. Type `CRD STORE` for the list, `CRD STORE <name> <amount>` to order (up to 10 at a time), then `CONFIRM`. Everything comes by **dropship**. As with normal orders, anything left on the dropship when it leaves is lost, and getting fired cancels orders that haven't arrived.
 - **Robots no longer sell gear.** At their benches you can only have them make it, for free.
