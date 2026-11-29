@@ -1,0 +1,10 @@
+item: music-box-decoy
+file: music-box-decoy.glb (Sketchfab's GLB, 1024 px textures; untouched)
+model: Music Box Prop
+url: https://sketchfab.com/3d-models/none-d93e0f676d9d41c1a7e33930befc366f
+author: Nabbakadnashr
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 464
+credit: "Music Box Prop" (https://sketchfab.com/3d-models/none-d93e0f676d9d41c1a7e33930befc366f) by Nabbakadnashr is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).
+checked: Description: "Prop for a music box". No NoAI tag; no commission or client mentioned.

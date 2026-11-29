@@ -36,7 +36,7 @@ Each piece of gear only works for the player who took it.
 | Float Vest | Sink more slowly, hold your breath longer | Rubber Ducky, Plastic fish, `floaty` |
 
 ### Usable gear
-Carried like any item (into your hands, not the utility belt); **LMB** uses it. Bought gear comes by dropship; gear a robot made appears at your feet when you take it. How many **uses** are left shows in the tips at the top right, and the **battery bar shows the cooldown** refilling after each use. Most have their own small models; the rest are recoloured vanilla items.
+Carried like any item (into your hands, not the utility belt); **LMB** uses it. Bought gear comes by dropship; gear a robot made appears at your feet when you take it. How many **uses** are left shows in the tips at the top right, and the **battery bar shows the cooldown** refilling after each use. All but the Turret SMG have their own small models.
 | Gear | Looks like | Does | Researched from |
 |---|---|---|---|
 | Recall Beacon | a big old brick phone | Teleports you to the ship. At level 1 you drop what you're carrying; from level 2 you keep it | Broken teleporter core (new scrap) |
@@ -57,7 +57,7 @@ Carried like any item (into your hands, not the utility belt); **LMB** uses it. 
 | Frag Grenade | a round green grenade | Explodes instead of flashing. Needs Portable Mine | Easter egg, `explosive` |
 | Company Shotgun | the vanilla shotgun | A shotgun and two shells | Shotgun, Ammo |
 | Turret SMG | the turret's gun, without its legs | Quick shots with a muzzle flash: 1 damage each, enemies flinch back | Shotgun, Disarmed turret, `electronic` |
-| Arc Rifle | a glowing green flashlight | A green crackling beam that damages and stuns; kills small enemies | Apparatus |
+| Arc Rifle | a homemade Tesla coil gun | A green crackling beam that damages and stuns; kills small enemies | Apparatus |
 | Shrink Ray | a red retro ray gun | A magenta beam that shrinks an enemy to half size for a while. Needs Arc Rifle | Apparatus, Magnifying glass, `optics` |
 | Freeze Ray | a pale blue pistol | A blue beam. Each hit chills an enemy and slows it more; enough hits (4, fewer with upgrades) freeze it solid for a few seconds, and a frozen enemy takes **double damage** from anything. Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
 
@@ -281,6 +281,6 @@ The defaults play exactly like the mod without them. **The host's settings apply
 - **3D models and textures** (`unity-assets/` and the originals in `model-sources/`) are **not GPL**. The originals are included so anyone can change and rebuild them. Each `unity-assets/` folder has its own `LICENSE.md`, each original has a `source.txt`, and there are credits in [CREDITS.md](CREDITS.md):
   - Robot and broken robot: CC BY 4.0, by Andrei Milin
   - Bench: CC BY-NC-SA 4.0, by Percy
-  - Gear and scrap props (`unity-assets/Props/`): CC0 (Quaternius, FlakDeau, GualtierisGG, Kenney, CreativeTrio), the Ceiling Hook's grapple gun, CC BY 4.0, by Shaz, and 13 more CC BY 4.0 models (artists in CREDITS.md)
+  - Gear and scrap props (`unity-assets/Props/`): CC0 (Quaternius, FlakDeau, GualtierisGG, Kenney, CreativeTrio), the Ceiling Hook's grapple gun, CC BY 4.0, by Shaz, 14 more CC BY 4.0 models, and the Arc Rifle, **CC BY-NC 4.0** (noncommercial only) (artists in CREDITS.md)
 
   Because the bench is NonCommercial, this mod is and will stay **free**.

@@ -216,7 +216,7 @@ namespace CompanyRnD
 
         /// <summary>Scrap, or any item a recipe asks for (vanilla gear for its upgrades, stun grenades, specimens). Not our own gear.</summary>
         internal static bool Researchable(GrabbableObject held) =>
-            held != null && !(held is GearItem) && !(held is KitItem) && !(held is RagdollGrabbableObject) && (held.itemProperties.isScrap || Catalog.GearFedBy(held.itemProperties.itemName).Any());
+            held != null && !(held is GearItem) && !(held is KitItem) && !Weapons.IsCopy(held.itemProperties.itemName) && !(held is RagdollGrabbableObject) && (held.itemProperties.isScrap || Catalog.GearFedBy(held.itemProperties.itemName).Any());
 
         /// <summary>Every project this item could start, in a sensible order: unlocks first.</summary>
         static List<(GearDef g, string track, string label)> Options(string itemName, Project onBench)

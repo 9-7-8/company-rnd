@@ -40,8 +40,12 @@ namespace CompanyRnD
         public static void Register()
         {
             foreach (var k in Kinds)
-                UsableItems.Make(null, k.Item, k.Big ? "Flask" : "Jar of pickles", k.Big ? "SampleVial" : "SpecimenJar",
-                    k.Tint, scrap: true, rarity: 0, min: k.Big ? 60 : 40, max: k.Big ? 120 : 90, weight: k.Big ? 1.03f : 1.1f);
+            {
+                var made = UsableItems.Make(null, k.Item, k.Big ? "Flask" : "Jar of pickles", k.Big ? "SampleVial" : "SpecimenJar",
+                    k.Tint, scrap: true, rarity: 0, min: k.Big ? 60 : 40, max: k.Big ? 120 : 90, weight: k.Big ? 1.03f : 1.1f,
+                    turn: k.Big ? new Vector3(-47f, 94f, 82f) : Vector3.zero);
+                if (k.Big) made.Hold = "Easter egg"; // upright in the fingers
+            }
         }
 
         // ---------------- the jar ----------------

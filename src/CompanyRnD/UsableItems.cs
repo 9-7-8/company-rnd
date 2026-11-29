@@ -16,7 +16,7 @@ namespace CompanyRnD
     /// look is put on once the game's own items exist.</summary>
     internal static class UsableItems
     {
-        internal class Made { public string Id, Look; public Color Tint; public Item Item; public GameObject Prefab; public bool Scrap, HasModel; public System.Func<GameObject> OwnLook; public bool Heavy; }
+        internal class Made { public string Id, Look; public Color Tint; public Item Item; public GameObject Prefab; public bool Scrap, HasModel; public System.Func<GameObject> OwnLook; public bool Heavy; public string Model, Hold; /* held like this vanilla item instead of Look */ }
         static readonly List<Made> made = new List<Made>();
         public const string CoreName = "Broken teleporter core";
         public const string ThrusterName = "Cracked jetpack thruster";
@@ -31,7 +31,30 @@ namespace CompanyRnD
                 Make(g.Id, g.Name, g.Look, g.Model, g.Tint, scrap: false, rarity: 0, min: 0, max: 0, weight: 1.05f);
         }
 
-        internal static Made Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight, string kitFor = null)
+        /// <summary>Which of our models' own axes points up when it's on the ground (models not listed rest like the
+        /// vanilla item they borrow from).</summary>
+        internal static readonly Dictionary<string, Vector3> RestUp = new Dictionary<string, Vector3>
+        {
+            ["SporeBomb"] = Vector3.up, ["SlimeTrap"] = Vector3.up, ["StasisMine"] = Vector3.up, ["GearKit"] = Vector3.up, ["MusicBox"] = Vector3.up,
+            ["ArcRifle"] = Vector3.right, ["FreezeRay"] = Vector3.right, ["ShrinkRay"] = Vector3.right, ["FlarePack"] = Vector3.right, ["SampleVial"] = Vector3.right, // on their sides
+            ["ScareHorn"] = Vector3.forward, ["ShadeCloak"] = Vector3.forward,
+        };
+
+        /// <summary>Makes an item rest with that side of its model up, just touching the floor. On the ground the game turns
+        /// items by restingRotation's x and z (y is its own), and puts them verticalOffset + 4 cm above the floor.</summary>
+        static void SetRest(Made m)
+        {
+            var look = m.Prefab.transform.Find("Look");
+            if (!m.HasModel || m.Model == null || look == null || !RestUp.TryGetValue(m.Model, out var axis)) return;
+            var fit = MeshBounds(look.gameObject);
+            if (fit == null) return;
+            var a = look.localRotation * axis;
+            float z = Mathf.Atan2(a.x, a.y), r = Mathf.Sqrt(a.x * a.x + a.y * a.y);
+            m.Item.restingRotation = new Vector3(Mathf.Atan2(-a.z, r) * Mathf.Rad2Deg, 0f, z * Mathf.Rad2Deg);
+            m.Item.verticalOffset = Vector3.Dot(fit.Value.extents - fit.Value.center, axis) - 0.04f;
+        }
+
+        internal static Made Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight, string kitFor = null, Vector3 turn = default)
         {
             var prefab = NetworkPrefabs.CreateNetworkPrefab("CompanyRnD_" + name.Replace(" ", ""));
             int props = LayerMask.NameToLayer("Props");
@@ -82,12 +105,12 @@ namespace CompanyRnD
                 Object.DestroyImmediate(placeholder);
                 var lookGo = Object.Instantiate(own, prefab.transform, false);
                 lookGo.name = "Look";
-                if (gearId != null) lookGo.transform.localRotation = Quaternion.Euler(Catalog.Get(gearId).ModelTurn);
+                lookGo.transform.localRotation = Quaternion.Euler(gearId != null ? Catalog.Get(gearId).ModelTurn : turn);
                 var fit = MeshBounds(prefab); // in the item's own axes, however the model is turned
                 if (fit != null)
                 {
                     box.center = fit.Value.center;
-                    box.size = fit.Value.size;
+                    box.size = Vector3.Max(fit.Value.size, Vector3.one * 0.12f); // thin things (a flare on the floor) couldn't be picked up
                     sc.size = box.size + Vector3.one * 0.15f;
                 }
                 g.mainObjectRenderer = lookGo.GetComponentInChildren<MeshRenderer>();
@@ -104,7 +127,7 @@ namespace CompanyRnD
             NetworkPrefabs.RegisterNetworkPrefab(prefab);
             if (scrap && rarity > 0) Items.RegisterScrap(item, rarity, Levels.LevelTypes.All);
             else Items.RegisterItem(item); // specimens: scrap with a value, but never found lying around
-            var result = new Made { Id = gearId, Look = look, Tint = tint, Item = item, Prefab = prefab, Scrap = scrap, HasModel = own != null };
+            var result = new Made { Id = gearId, Look = look, Tint = tint, Item = item, Prefab = prefab, Scrap = scrap, HasModel = own != null, Model = model, Hold = gearId != null ? Catalog.Get(gearId).Hold : null };
             made.Add(result);
             return result;
         }
@@ -154,9 +177,11 @@ namespace CompanyRnD
                 }
                 var it = m.Item;
                 it.itemIcon = v.itemIcon; it.grabSFX = v.grabSFX; it.dropSFX = v.dropSFX; it.pocketSFX = v.pocketSFX; it.throwSFX = v.throwSFX;
+                if (m.Hold != null) v = all.FirstOrDefault(i => i != null && i.itemName == m.Hold && i.spawnPrefab != null) ?? v;
                 it.grabAnim = v.grabAnim; it.useAnim = v.useAnim; it.grabAnimationTime = v.grabAnimationTime;
                 it.positionOffset = v.positionOffset; it.rotationOffset = v.rotationOffset; it.restingRotation = v.restingRotation;
                 it.verticalOffset = v.verticalOffset; it.floorYOffset = v.floorYOffset; it.twoHanded = false; it.twoHandedAnimation = false;
+                SetRest(m);
                 if (m.Heavy)
                 {
                     // carried in both hands, and rests upright on the ground (its pivot is in the middle)

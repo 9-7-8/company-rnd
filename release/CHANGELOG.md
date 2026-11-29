@@ -7,7 +7,8 @@
 - **New: effects list** on the left of the screen, showing which of the mod's effects are on you and how long each has left, in seconds, moons or quotas. It includes the Stim Shot, Shade Cloak and spore cloud cover, and the LIDAR Pulse and Trap Jammer you used. Press **J** to hide or show it. In the config, `ShowEffects` turns it off for good and `EffectsKey` changes the key.
 - If `BuyStockVersion` is on, the (stock) items are now sold in `CRD STORE` instead of the normal store. This changes where items sit in the game's item list, so with that setting on, modded items in an existing ship save may load as different items. Back up the save first.
 - All the `RND` terminal pages also work with `CRD`.
-- **New models:** the Freeze Ray, Shrink Ray, Breaching Hammer, Frag Grenade, Portable Mine, Stasis Mine, Scare Horn, Flare Pack, Spore Bomb, Slime Trap, Shade Cloak, tissue samples and kits have their own models instead of recoloured ones. Credits are in CREDITS.md.
+- **New models:** the Arc Rifle, Music Box Decoy, Freeze Ray, Shrink Ray, Breaching Hammer, Frag Grenade, Portable Mine, Stasis Mine, Scare Horn, Flare Pack, Spore Bomb, Slime Trap, Shade Cloak, tissue samples and kits have their own models instead of recoloured ones. Credits are in CREDITS.md.
+- **Fix:** Breaching Hammers, Frag Grenades and Portable Mines can't be used for research any more. Robots make them for free, so they could be used for free research.
 - **Everyone in the lobby needs the same version.**
 
 ## 0.5.0 (2026-11-28)
