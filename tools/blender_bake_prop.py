@@ -21,7 +21,8 @@ elif ext == ".dae": bpy.ops.wm.collada_import(filepath=src)
 elif ext == ".obj": bpy.ops.wm.obj_import(filepath=src)
 else: bpy.ops.import_scene.gltf(filepath=src)
 
-meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+# not the helper shape the glTF importer makes for skeletons (it's hidden, so it can't be selected)
+meshes = [o for o in bpy.data.objects if o.type == "MESH" and o.visible_get()]
 # KEEP=mat1,mat2: bake only the parts using these materials, but size and centre them by the WHOLE model,
 # so several parts baked separately (a gun and its claw) still line up with each other.
 frame = None
@@ -78,6 +79,9 @@ for v in obj.data.vertices: v.co = (v.co - c) * s
 # bake: new UVs, one image
 old_uv = obj.data.uv_layers.active
 old_uv_name = old_uv.name if old_uv is not None else None  # layer references go stale once a layer is added
+# a mesh can have 8 UV layers at most: make room if it's full (losing the last one that isn't active)
+while len(obj.data.uv_layers) >= 8:
+    obj.data.uv_layers.remove(next(l for l in reversed(list(obj.data.uv_layers)) if l.name != old_uv_name))
 bake_uv = obj.data.uv_layers.new(name="bake")
 obj.data.uv_layers.active = bake_uv
 bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
@@ -103,10 +107,21 @@ if not obj.data.materials:
     n = m.node_tree.nodes.new("ShaderNodeTexImage"); n.image = baked; m.node_tree.nodes.active = n
 sc = bpy.context.scene
 sc.render.engine = "CYCLES"; sc.cycles.samples = 4; sc.cycles.device = "CPU"
-sc.render.bake.use_pass_direct = False; sc.render.bake.use_pass_indirect = False; sc.render.bake.use_pass_color = True
 sc.render.bake.margin = 4
 bpy.ops.object.select_all(action="DESELECT"); obj.select_set(True); bpy.context.view_layer.objects.active = obj
-bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"}, use_clear=True)
+# bake each material's base colour as light: a diffuse bake makes metal and glass black, and misses unlit materials
+for m in obj.data.materials:
+    if m is None or not m.use_nodes: continue
+    nt = m.node_tree
+    shader = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    inp = shader.inputs["Base Color"] if shader else next((n.inputs["Color"] for n in nt.nodes if n.type in ("EMISSION", "BACKGROUND")), None)
+    outn = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
+    if inp is None or outn is None: print("BAKE: no colour found in", m.name); continue
+    em = nt.nodes.new("ShaderNodeEmission")
+    if inp.is_linked: nt.links.new(inp.links[0].from_socket, em.inputs["Color"])
+    else: em.inputs["Color"].default_value = inp.default_value
+    nt.links.new(em.outputs["Emission"], outn.inputs["Surface"])
+bpy.ops.object.bake(type="EMIT", use_clear=True)
 png = os.path.join(out, name + ".png")
 baked.filepath_raw = png; baked.file_format = "PNG"; baked.save()
 

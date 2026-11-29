@@ -26,6 +26,7 @@ namespace CompanyRnD
         public string Requires;                  // another gear that has to be unlocked before this one can be researched
         public float Cooldown = 10f;             // usable gear: seconds between uses at cooldown level 0
         public string Model;
+        public UnityEngine.Vector3 ModelTurn;    // how our own model is turned in the item, in degrees ("crd turn x y z" finds it)
         public string ModelFrom;
         public string ModelPart;                 // a second prop that sits on the model as a separate moving part (the grapple's claw)                 // "Turret": copy the map turret's gun (no legs) as the model; Look still sets how it's held                     // usable gear: our own prop model (Props/<Model>), used instead of the borrowed look when present
     }
@@ -129,7 +130,7 @@ namespace CompanyRnD
                 DescribeLevel = l => $"{12 + 4 * l:0.#} m, {6 + 3 * l:0.#} s" },
             new GearDef {
                 Id = "scare", Name = "Scare Horn", Effect = "A blast that stuns nearby enemies for a moment.",
-                Items = new[] { "Airhorn", "Clown horn" }, Tags = new[] { "noisy" }, BasePrice = 45, Look = "Airhorn", Tint = new UnityEngine.Color(1f, 0.35f, 0.3f),
+                Items = new[] { "Airhorn", "Clown horn" }, Tags = new[] { "noisy" }, BasePrice = 45, Look = "Airhorn", Model = "ScareHorn", Tint = UnityEngine.Color.white,
                 DescribeLevel = l => $"{10 + 3 * l:0.#} m, {1.5f + 0.75f * l:0.#} s stun" },
             new GearDef {
                 Id = "stim", Name = "Stim Shot", Effect = "Full stamina and a burst of speed.",
@@ -137,7 +138,7 @@ namespace CompanyRnD
                 DescribeLevel = l => $"+{15 * l:0.#}% speed for {6 + 2 * l:0.#} s" },
             new GearDef {
                 Id = "flare", Name = "Flare Pack", Effect = "Drops a bright flare that burns for a while.",
-                Items = new[] { "Old phone" }, Tags = new[] { "light" }, BasePrice = 20, Look = "Old phone", Tint = new UnityEngine.Color(1f, 0.45f, 0.35f),
+                Items = new[] { "Old phone" }, Tags = new[] { "light" }, BasePrice = 20, Look = "Old phone", Model = "FlarePack", Tint = UnityEngine.Color.white,
                 DescribeLevel = l => $"burns {60 + 30 * l:0} s" },
             // ---- upgrade paths for vanilla gear (the user, 2026-11-27): research the item itself, or scrap like it (2026-11-28) ----
             V("v_shovel", "Shovel", "digging", new[] { "Dust pan", "Garbage lid", "Stop sign", "Yield sign" }, new[] { "effect", "cooldown" }, "Hits harder; swings come round faster.", l => $"hits {Rules.Whole(l)}x as hard"),
@@ -187,12 +188,12 @@ namespace CompanyRnD
             new GearDef {
                 Id = "shrink", Name = "Shrink Ray", Effect = "Shrinks an enemy to half size: slower, and easy to catch in a Specimen Jar.",
                 Items = new[] { "Apparatus", "Magnifying glass" }, Tags = new[] { "optics" }, Requires = "arc", BasePrice = 220, MaxEffect = 0, Battery = 0.2f, Cooldown = 1f,
-                Look = "Pro-flashlight", Tint = new UnityEngine.Color(1f, 0.3f, 0.9f),
+                Look = "Pro-flashlight", Model = "ShrinkRay", Tint = UnityEngine.Color.white,
                 DescribeLevel = l => $"half size for {15 + 10 * l:0} s" },
             new GearDef {
                 Id = "freeze", Name = "Freeze Ray", Effect = "Each hit chills an enemy and slows it more; enough hits freeze it solid, and a frozen enemy takes double damage.",
                 Items = new[] { "Apparatus", "Chemical jug" }, Tags = new[] { "chemical" }, Requires = "arc", BasePrice = 220, MaxEffect = 0, Battery = 0.15f, Cooldown = 0.8f,
-                Look = "Pro-flashlight", Tint = new UnityEngine.Color(0.3f, 0.7f, 1f),
+                Look = "Pro-flashlight", Model = "FreezeRay", Tint = new UnityEngine.Color(0.55f, 0.8f, 1f),
                 DescribeLevel = l => $"{FreezeRay.HitsToFreeze(l)} hits freeze it for {FreezeRay.FrozenSeconds(l):0} s, double damage while frozen" },
             new GearDef {
                 Id = "exo", Name = "Hoarding Exoskeleton", Effect = "What you carry feels lighter.",
@@ -205,11 +206,11 @@ namespace CompanyRnD
                 DescribeLevel = l => $"reach {Specimens.Reach(l):0.#} m" + (l >= 3 ? ", catches small creatures even awake" : "") },
             new GearDef {
                 Id = "sporebomb", Name = "Spore Bomb", Effect = "Bursts into a spore cloud. Enemies can't see anyone inside it.",
-                Items = new[] { Specimens.ItemOf("spore") }, BasePrice = 70, MaxEffect = 0, Cooldown = 20f, Look = "Easter egg", Tint = new UnityEngine.Color(0.55f, 1f, 0.4f),
+                Items = new[] { Specimens.ItemOf("spore") }, BasePrice = 70, MaxEffect = 0, Cooldown = 20f, Look = "Easter egg", Model = "SporeBomb", Tint = UnityEngine.Color.white,
                 DescribeLevel = l => $"{Specimens.CloudRadius(l):0} m cloud for {Specimens.CloudSeconds(l):0} s" },
             new GearDef {
                 Id = "slimetrap", Name = "Slime Trap", Effect = "Leaves a sticky puddle that slows enemies down.",
-                Items = new[] { Specimens.ItemOf("blob") }, BasePrice = 60, MaxEffect = 0, Cooldown = 10f, Look = "Jar of pickles", Tint = new UnityEngine.Color(0.35f, 1f, 0.5f),
+                Items = new[] { Specimens.ItemOf("blob") }, BasePrice = 60, MaxEffect = 0, Cooldown = 10f, Look = "Jar of pickles", Model = "SlimeTrap", Tint = UnityEngine.Color.white,
                 DescribeLevel = l => $"lasts {Specimens.SlimeSeconds(l):0} s" },
             new GearDef {
                 Id = "hook", Name = "Ceiling Hook", Effect = "A short grapple: pulls you up to the ledge or ceiling you're looking at.",
@@ -217,11 +218,11 @@ namespace CompanyRnD
                 DescribeLevel = l => $"reach {Specimens.HookReach(l):0} m" },
             new GearDef {
                 Id = "cloak", Name = "Shade Cloak", Effect = "Enemies can't see you for a short time.",
-                Items = new[] { Specimens.ItemOf("bracken") }, BasePrice = 120, MaxEffect = 0, Cooldown = 30f, Look = "Tragedy", Tint = new UnityEngine.Color(0.3f, 0.3f, 0.38f),
+                Items = new[] { Specimens.ItemOf("bracken") }, BasePrice = 120, MaxEffect = 0, Cooldown = 30f, Look = "Tragedy", Model = "ShadeCloak", Tint = new UnityEngine.Color(0.3f, 0.3f, 0.38f),
                 DescribeLevel = l => $"unseen for {Specimens.CloakSeconds(l):0.#} s" },
             new GearDef {
                 Id = "stasis", Name = "Stasis Mine", Effect = "Freezes the first enemy that steps on it.",
-                Items = new[] { Specimens.ItemOf("coil") }, BasePrice = 90, MaxEffect = 0, Cooldown = 5f, Look = "Stun grenade", Tint = new UnityEngine.Color(0.5f, 0.9f, 1f),
+                Items = new[] { Specimens.ItemOf("coil") }, BasePrice = 90, MaxEffect = 0, Cooldown = 5f, Look = "Stun grenade", Model = "StasisMine", Tint = UnityEngine.Color.white,
                 DescribeLevel = l => $"frozen for {Specimens.StasisSeconds(l):0} s" },
             new GearDef {
                 Id = "decoy", Name = "Music Box Decoy", Effect = "Plays a tune that draws enemies to it.",

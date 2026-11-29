@@ -1,0 +1,9 @@
+item: stasis-mine
+file: stasis-mine.glb (Sketchfab's GLB, smallest texture size offered: 1024 px; untouched)
+model: Proximity Mine
+url: https://sketchfab.com/3d-models/proximity-mine-2a3a5874cf8748de82b4af863d9a2e00
+author: clementvaugoyeau (@clementvaugoyeau)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 2573
+credit: "Proximity Mine" (https://sketchfab.com/3d-models/proximity-mine-2a3a5874cf8748de82b4af863d9a2e00) by clementvaugoyeau is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

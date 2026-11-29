@@ -1,0 +1,5 @@
+model: Big Crystal
+author: Quaternius
+url: https://poly.pizza/m/pf5lzmgr2J
+licence: CC0 1.0
+licence link: https://creativecommons.org/publicdomain/zero/1.0/

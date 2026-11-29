@@ -4,6 +4,7 @@
 set -e
 R="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$R"
+python tools/scrub_fbx.py   # no PC folder paths in the models
 rm -rf unity-project/Assets/CompanyRnD/Props
 for d in unity-assets/Props/*/; do
   n=$(basename "$d")

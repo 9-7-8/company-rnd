@@ -1,0 +1,9 @@
+item: shade-cloak
+file: shade-cloak.glb (Sketchfab's GLB, smallest texture size offered: 512 px; untouched)
+model: Red Hood - Arabian Knight
+url: https://sketchfab.com/3d-models/red-hood-arabian-knight-2d1f57965b934a4eb9b83f9579183d68
+author: Ricky Paul Club (@RickyPaulClub)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 5000
+credit: "Red Hood - Arabian Knight" (https://sketchfab.com/3d-models/red-hood-arabian-knight-2d1f57965b934a4eb9b83f9579183d68) by Ricky Paul Club is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

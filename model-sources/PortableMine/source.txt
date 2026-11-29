@@ -1,0 +1,9 @@
+item: portable-mine
+file: portable-mine.glb (Sketchfab's GLB, smallest texture size offered: 1024 px; untouched)
+model: Little Explosives - C4
+url: https://sketchfab.com/3d-models/little-explosives-c4-81c7ab09410046f09fac6e660f2816b9
+author: AJVFX (@ajvisualeffects)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 1358
+credit: "Little Explosives - C4" (https://sketchfab.com/3d-models/little-explosives-c4-81c7ab09410046f09fac6e660f2816b9) by AJVFX is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

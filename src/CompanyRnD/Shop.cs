@@ -199,7 +199,7 @@ namespace CompanyRnD
             if (registered) return;
             registered = true;
             foreach (var g in Passive)
-                UsableItems.Make(null, NameFor(g), "Gift", null, Color.white, scrap: false, rarity: 0, min: 0, max: 0, weight: 1.02f, kitFor: g.Id);
+                UsableItems.Make(null, NameFor(g), "Gift", "GearKit", Color.white, scrap: false, rarity: 0, min: 0, max: 0, weight: 1.02f, kitFor: g.Id);
         }
 
         /// <summary>Host: turn the kit's effect on, then have the player's game remove the kit.</summary>

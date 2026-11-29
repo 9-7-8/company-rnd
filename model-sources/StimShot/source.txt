@@ -1,0 +1,5 @@
+model: Green_Potion_1 (3D Low Poly Potions and Flasks)
+author: GualtierisGG
+url: https://gualtierisgg.itch.io/3d-low-poly-potions-and-flasks
+licence: CC0 1.0
+licence link: https://creativecommons.org/publicdomain/zero/1.0/

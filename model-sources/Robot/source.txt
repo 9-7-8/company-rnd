@@ -1,0 +1,5 @@
+model: Robot M.A.N.U.L.
+author: Andrei Milin
+url: https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d
+licence: CC Attribution 4.0
+licence link: https://creativecommons.org/licenses/by/4.0/

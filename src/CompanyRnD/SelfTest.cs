@@ -113,6 +113,7 @@ namespace CompanyRnD
             Check("stations", () => Stations.All.Count >= Store.S.Robots.Count ? null : $"{Stations.All.Count} stations for {Store.S.Robots.Count} robots");
             yield return ResearchFlow();
             yield return BuyAndMake();
+            yield return LooksFlow();
             yield return RepairFlow();
             yield return StorageFlow();
             yield return RulesFlow();
@@ -437,6 +438,54 @@ namespace CompanyRnD
             Check("take made gear", () => after == ready - 1 ? null : $"ready went {ready} -> {after}");
             Research.Handle(new Request { Type = "stopmake", Robot = 0 }, Me);
             Check("stop making", () => S.Robots[0].Making == null ? null : "still making");
+        }
+
+        /// <summary>Picks up each item that has its own model (with the game's own grab), checks that the model is the only
+        /// thing showing, and saves a screenshot of it in hand and one of the effects list, for a person to look at
+        /// (BepInEx/CompanyRnD-looks). Also notes which way the player faces in the item's own axes, to work out turns.</summary>
+        static IEnumerator LooksFlow()
+        {
+            var dir = Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-looks");
+            try { if (Directory.Exists(dir)) Directory.Delete(dir, true); Directory.CreateDirectory(dir); }
+            catch (Exception e) { Fail("looks: screenshot folder", e.GetBaseException().Message); yield break; }
+            var want = new List<(string item, string model)> { ("Shovel", null), ("Stun grenade", null), ("Pro-flashlight", null) }; // to compare with
+            want.AddRange(new[] { "scare", "flare", "shrink", "freeze", "sporebomb", "slimetrap", "cloak", "stasis" }.Select(id => (Catalog.Get(id).Name, Catalog.Get(id).Model)));
+            want.AddRange(new[] { (Weapons.HammerName, "BreachingHammer"), (Weapons.FragName, "FragGrenade"), (Weapons.MineName, "PortableMine"),
+                (Kits.NameFor(Catalog.Get("plating")), "GearKit"), (Specimens.TissueItems[0], "SampleVial") });
+            var p = P;
+            foreach (var w in want)
+            {
+                if (p.currentlyHeldObjectServer != null) { p.DiscardHeldObject(); yield return new WaitForSecondsRealtime(1f); }
+                var it = UsableItems.SpawnByName(w.item, p.transform.position + p.transform.forward * 1.2f);
+                if (it == null) { Fail($"look: {w.item}", "couldn't make one"); continue; }
+                yield return new WaitForSecondsRealtime(1.5f);
+                yield return Runner.GrabReturned(p, it.NetworkObjectId);
+                for (float t = 0; t < 5 && p.currentlyHeldObjectServer != it; t += 0.25f) yield return new WaitForSecondsRealtime(0.25f);
+                if (p.currentlyHeldObjectServer != it) Fail($"look: {w.item}", "couldn't pick it up");
+                else
+                {
+                    yield return new WaitForSecondsRealtime(1.5f);
+                    var cam = p.gameplayCamera.transform;
+                    var inv = Quaternion.Inverse(it.transform.rotation);
+                    Note($"look: {w.item}: ahead {(inv * cam.forward).ToString("F2")}, up {(inv * cam.up).ToString("F2")}, size {UsableItems.MeshBounds(it.gameObject)?.size.ToString("F2")}, scale {it.transform.lossyScale.ToString("F2")}");
+                    if (w.model != null)
+                        Check($"look: {w.item} shows only its own model", () =>
+                        {
+                            var names = it.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled).Select(r => r.GetComponent<MeshFilter>()?.sharedMesh?.name ?? "(no mesh)").Distinct().ToList();
+                            return names.Count == 1 && names[0] == w.model ? null : "shows " + string.Join(", ", names);
+                        });
+                    ScreenCapture.CaptureScreenshot(Path.Combine(dir, w.item.Replace(" ", "") + ".png"));
+                    yield return new WaitForSecondsRealtime(0.75f);
+                    p.DiscardHeldObject();
+                    yield return new WaitForSecondsRealtime(1f);
+                }
+                if (it != null && it.NetworkObject.IsSpawned) it.NetworkObject.Despawn(true);
+            }
+            EffectsHud.Start("stim", 30f); EffectsHud.Start("jammer", 12f);
+            yield return new WaitForSecondsRealtime(1f);
+            ScreenCapture.CaptureScreenshot(Path.Combine(dir, "EffectsList.png"));
+            yield return new WaitForSecondsRealtime(1f);
+            Check("looks: screenshots saved", () => Directory.GetFiles(dir, "*.png").Length > want.Count / 2 ? null : $"only {Directory.GetFiles(dir, "*.png").Length}");
         }
 
         /// <summary>The whole repair, as a player does it: pick up a real broken robot, hand it in at a bench, wait for

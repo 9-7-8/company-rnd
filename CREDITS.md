@@ -8,4 +8,18 @@
   - GualtierisGG, "3D Low Poly Potions and Flasks" (Stim Shot)
   - Kenney, "Factory Kit" (jetpack thruster)
   - CreativeTrio, "Jar" (Specimen Jar)
+- **More gear and item models:** each of these is licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes to all of them: rescaled, reduced where needed, and their colours baked into one small texture. Some are also tinted or given a new size in game.
+  - **Freeze Ray:** "Low Poly Freeze Ray" (https://sketchfab.com/3d-models/low-poly-freeze-ray-f4858d8ce737435e9723343f54e24166) by uriuck
+  - **Shrink Ray:** "Toy blaster" (https://sketchfab.com/3d-models/toy-blaster-a45bd2a5b2c04fbb9bc3c479ba8e8b19) by Madeleinone
+  - **Breaching Hammer:** "Sledgehammer" (https://sketchfab.com/3d-models/sledgehammer-47cd51a364154d10aaf794fa03ec4b5a) by MaX3Dd
+  - **Frag Grenade:** "Low-Poly M67" (https://sketchfab.com/3d-models/low-poly-m67-c233d27d001d4d19aab9f35bf171f1a5) by TastyTony
+  - **Portable Mine:** "Little Explosives - C4" (https://sketchfab.com/3d-models/little-explosives-c4-81c7ab09410046f09fac6e660f2816b9) by AJVFX
+  - **Stasis Mine:** "Proximity Mine" (https://sketchfab.com/3d-models/proximity-mine-2a3a5874cf8748de82b4af863d9a2e00) by clementvaugoyeau
+  - **Kits:** "Old Tool Box" (https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк
+  - **Scare Horn:** "Bullhorn" (https://sketchfab.com/3d-models/bullhorn-be73464ac679416ca30aefa1087050c2) by ilin
+  - **Flare Pack:** "Road Flare" (https://sketchfab.com/3d-models/road-flare-6feaf4983671498fb8bedaa7c8a9708e) by amt16
+  - **Spore Bomb:** "Grobbo Alien Egg" (https://sketchfab.com/3d-models/grobbo-alien-egg-9380040594d646d781675ae664673db7) by Daniel Hudson
+  - **Slime Trap:** "Jar of slime" (https://sketchfab.com/3d-models/jar-of-slime-b3750119a1bd4c808924c1028191c5f4) by tamminen. Also changed: its glass made solid green.
+  - **Shade Cloak:** "Red Hood - Arabian Knight" (https://sketchfab.com/3d-models/red-hood-arabian-knight-2d1f57965b934a4eb9b83f9579183d68) by Ricky Paul Club. Also changed: turned grey and tinted dark in game.
+  - **Tissue samples:** "Vial" (https://sketchfab.com/3d-models/vial-a2b74d30bacb448b9d9ee8667fb22b66) by Burnt_Squib. Also changed: its green made pale and tinted in game.
 - **Ceiling Hook model:** "Grapple Gun Low Poly / Claw" (https://skfb.ly/orEIO) by Shaz is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/). Changes: textures baked into one 128 px texture, rescaled.

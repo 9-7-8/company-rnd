@@ -1,0 +1,9 @@
+item: shrink-ray
+file: shrink-ray.glb (Sketchfab's GLB, smallest texture size offered: 1024 px; untouched)
+model: Toy blaster
+url: https://sketchfab.com/3d-models/toy-blaster-a45bd2a5b2c04fbb9bc3c479ba8e8b19
+author: Madeleinone (@Madeleinone)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 4159
+credit: "Toy blaster" (https://sketchfab.com/3d-models/toy-blaster-a45bd2a5b2c04fbb9bc3c479ba8e8b19) by Madeleinone is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

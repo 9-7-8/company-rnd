@@ -82,13 +82,12 @@ namespace CompanyRnD
                 Object.DestroyImmediate(placeholder);
                 var lookGo = Object.Instantiate(own, prefab.transform, false);
                 lookGo.name = "Look";
-                var mf = lookGo.GetComponentInChildren<MeshFilter>();
-                if (mf != null && mf.sharedMesh != null)
+                if (gearId != null) lookGo.transform.localRotation = Quaternion.Euler(Catalog.Get(gearId).ModelTurn);
+                var fit = MeshBounds(prefab); // in the item's own axes, however the model is turned
+                if (fit != null)
                 {
-                    var b = mf.sharedMesh.bounds; // the prop is centred on its pivot
-                    var tr = mf.transform;
-                    box.center = prefab.transform.InverseTransformPoint(tr.TransformPoint(b.center));
-                    box.size = Vector3.Scale(b.size, tr.lossyScale);
+                    box.center = fit.Value.center;
+                    box.size = fit.Value.size;
                     sc.size = box.size + Vector3.one * 0.15f;
                 }
                 g.mainObjectRenderer = lookGo.GetComponentInChildren<MeshRenderer>();
@@ -305,13 +304,14 @@ namespace CompanyRnD
         }
 
         /// <summary>The host spawns any item by name (vanilla, or our copies) at a spot.</summary>
-        public static void SpawnByName(string itemName, Vector3 at)
+        public static GrabbableObject SpawnByName(string itemName, Vector3 at)
         {
             var item = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(i => i != null && i.itemName == itemName);
-            if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"No item called {itemName} to give"); return; }
+            if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"No item called {itemName} to give"); return null; }
             var go = Object.Instantiate(item.spawnPrefab, at + Vector3.up * 0.4f, Quaternion.identity, RoundManager.Instance.spawnedScrapContainer);
-            go.GetComponent<GrabbableObject>().fallTime = 0f;
+            var g = go.GetComponent<GrabbableObject>(); g.fallTime = 0f;
             go.GetComponent<NetworkObject>().Spawn();
+            return g;
         }
     }
 

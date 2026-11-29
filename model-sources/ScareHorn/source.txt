@@ -1,0 +1,9 @@
+item: scare-horn
+file: scare-horn.glb (Sketchfab's GLB, smallest texture size offered: as uploaded px; untouched)
+model: Bullhorn
+url: https://sketchfab.com/3d-models/bullhorn-be73464ac679416ca30aefa1087050c2
+author: ilin (@ilin)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 1794
+credit: "Bullhorn" (https://sketchfab.com/3d-models/bullhorn-be73464ac679416ca30aefa1087050c2) by ilin is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).
