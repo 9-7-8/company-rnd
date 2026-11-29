@@ -89,6 +89,15 @@ namespace CompanyRnD
             yield return new WaitForSecondsRealtime(5f);
             Pass("host", $"in the ship, save {gnm.currentSaveFileName}, host={Net.IsHost}");
 
+            if (WikiOnly)
+            {
+                yield return new WaitForSecondsRealtime(5f);
+                yield return WikiRun();
+                Check("no Company R&D errors in the log", () => errors.Count == 0 ? null : $"{errors.Count} error(s); first: {errors[0]}");
+                Finish();
+                yield break;
+            }
+
             // 4. a real moon first, before anything else touches the game (after a short settle, as a player would)
             yield return new WaitForSecondsRealtime(10f);
             yield return MoonLeg();

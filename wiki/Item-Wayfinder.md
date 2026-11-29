@@ -31,6 +31,11 @@ These are all the vanilla and Company R&D items in the mod's lists that work, wi
 |---|---|---|
 | Steering wheel | Named in the recipe; tag `navigation`: "wheel" is in its name | Unlock and all its paths |
 
+### Other items
+| Item | Why it works | Works for |
+|---|---|---|
+| Mapper | Tag `navigation`: "map" is in its name. It's in the game's item list, but we don't know a normal way to get one | Unlock and all its paths |
+
 Other items, such as modded scrap, can also work if they have the tag `navigation`. Some modded scrap also works because its closest vanilla match is Steering wheel. See [Modded scrap list](Modded-Scrap-List.md) and [Other mods](Other-Mods.md).
 
 ## Best moons

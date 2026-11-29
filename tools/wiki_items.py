@@ -551,6 +551,11 @@ def check_no_closest_match(name):
         raise Stop(f"{name} needs a closest match (ScrapMatch.Closest), which tools/wiki_items.py doesn't work out. It has to be added before the pages can be right.")
 
 
+# In the game's own item list (v81, found by the wiki test), but not scrap, free, and not on any moon. The mod accepts them.
+HIDDEN = ["Binoculars", "Mapper"]
+HIDDEN_NOTE = "It's in the game's item list, but we don't know a normal way to get one"
+
+
 @src("Runner.cs:Runner.Researchable", "Runner.cs:Runner.Options", "Weapons.cs:Weapons.IsCopy")
 def accepts(g, scrap, others):
     """Everything that works for this gear: the bench takes scrap, and anything else that a recipe or tag covers. Which
@@ -866,7 +871,7 @@ def accepts_text(g, found):
     ps = paths(g)
     t = "These are all the vanilla and Company R&D items in the mod's lists that work, with default settings and no other mods. **Any of them can be mixed.**"
     t += f" They all work for {'the unlock and for ' if not g['vanilla'] else ''}{'every upgrade path' if len(ps) > 1 else 'its upgrade path'}."
-    row = lambda a: [link(a["item"]), cap("; ".join(a["why"])), ways_text(g, a["works_for"])]
+    row = lambda a: [link(a["item"]), cap("; ".join(a["why"])) + (f". {HIDDEN_NOTE}" if a["kind"] == "hidden" else ""), ways_text(g, a["works_for"])]
     t += "\n\n### Scrap\n" + (table(["Scrap", "Why it works", "Works for"], map(row, scrap)) if scrap else "No scrap works, except anything listed below.")
     if other: t += "\n\n### Other items\n" + table(["Item", "Why it works", "Works for"], map(row, other))
     if g["tags"]: t += f"\n\nOther items, such as modded scrap, can also work if they have the tag {' or '.join(f'`{x}`' for x in g['tags'])}. "
@@ -901,7 +906,7 @@ def moons_text(name, g, f, found):
         if not all(r["buildings_known"] for r in top + ([free] if free else [])): out.append("*Less certain* means there's no building data for that moon, so its numbers don't include any extra scrap from mineshafts.")
         if name == const("BrokenRobotItem.cs", "ItemName"): out.append("These numbers include the extra Broken robot that the mod adds if a moon would have none. That's why they're always 1 or more.")
     else:
-        others = [a["item"] for a in found if a["kind"] != "scrap"]
+        others = [a["item"] for a in found if a["kind"] not in ("scrap", "hidden")]
         out.append("**None of the scrap on the moons' normal lists works for this.**" + (f" You can use {either(list(map(link, others)))} instead." if others else ""))
         if "Finding it" in TEXTS[name]["parts"]: out.append(TEXTS[name]["parts"]["Finding it"])
     sep, unsure = [w for w in off if w in SEPARATE], [w for w in off if w not in SEPARATE]
@@ -1215,6 +1220,7 @@ def setup():
     others = [(f["name"], "collected", True) for f in FOUND if not f["spawn_weight"]]
     for n in [g["vanilla"] for g in GEAR if g["vanilla"]] + [i for g in GEAR for i in g["items"]]:
         if norm(n) not in known | {norm(o[0]) for o in others}: others.append((n, "item", False))
+    others += [(n, "hidden", False) for n in HIDDEN]
     for n, _, is_scrap in scrap + others:
         if is_scrap: check_no_closest_match(n)
     BENCH = (scrap, others)

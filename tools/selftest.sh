@@ -2,7 +2,9 @@
 # Runs Company R&D's in-game self-test: starts Lethal Company through Steam with a test profile and
 # --rnd-selftest, waits for the mod to write its results and quit, then prints them.
 # Never runs while the game is already open (someone may be playing).
-# Usage: sh tools/selftest.sh [profile]   (default RnD-SelfTest: only Company R&D and LethalLib, so other mods can't skew it)
+# With wiki, it only takes the wiki's pictures and numbers (BepInEx/CompanyRnD-wiki); see tools/wiki_game_check.py.
+# Usage: sh tools/selftest.sh wiki [profile], or sh tools/selftest.sh [profile]   (default RnD-SelfTest: only Company R&D and LethalLib, so other mods can't skew it)
+EXTRA=""; if [ "$1" = "wiki" ]; then EXTRA="--rnd-wiki"; shift; fi
 PROFILE="${1:-RnD-SelfTest}"
 BASE="$APPDATA/Thunderstore Mod Manager/DataFolder/LethalCompany/profiles/$PROFILE"
 RESULTS="$BASE/BepInEx/CompanyRnD-selftest.txt"
@@ -11,6 +13,9 @@ running() { tasklist //FI "IMAGENAME eq Lethal Company.exe" //NH | grep -qi "let
 
 if running; then echo "Lethal Company is already running: not starting a self-test."; exit 2; fi
 [ -d "$BASE" ] || { echo "No profile $PROFILE"; exit 2; }
+FREE=$(powershell -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" | tr -d '\r')
+echo "Memory available: $FREE MB"
+[ "$FREE" -ge 5500 ] || { echo "Not enough memory: not starting."; exit 3; }
 rm -f "$RESULTS"
 # test the build that's in the repo now: copy it into the profile first
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -19,7 +24,7 @@ cp "$REPO/src/CompanyRnD/bin/Release/netstandard2.1/CompanyRnD.dll" "$BASE/BepIn
 [ -f "$REPO/unity-project/Build/companyrnd" ] && cp "$REPO/unity-project/Build/companyrnd" "$BASE/BepInEx/plugins/CompanyRnD/"
 PRELOADER="$(cygpath -w "$BASE/BepInEx/core/BepInEx.Preloader.dll")"
 echo "Starting Lethal Company ($PROFILE) for the self-test..."
-"$STEAM" -applaunch 1966720 --doorstop-enabled true --doorstop-target-assembly "$PRELOADER" --rnd-selftest >/dev/null 2>&1 </dev/null &   # if this starts Steam itself, Steam must not hold our output open
+"$STEAM" -applaunch 1966720 --doorstop-enabled true --doorstop-target-assembly "$PRELOADER" --rnd-selftest $EXTRA >/dev/null 2>&1 </dev/null &   # if this starts Steam itself, Steam must not hold our output open
 
 # wait for the game to start, then for the results (the mod gives up and quits by itself after 15 minutes)
 for i in $(seq 1 60); do running && break; sleep 2; done
