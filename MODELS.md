@@ -50,7 +50,7 @@ licence: <exactly as shown, e.g. CC Attribution>
 - **Fine:** CC0, CC Attribution (CC-BY). CC-BY means crediting the artist; I'll keep a credits file from the `source.txt` files.
 - **Fine: NonCommercial (NC) and ShareAlike (SA)** (corrected 2026-11-27, the user). The mod is free, with its source public, so it counts as noncommercial. It must never be sold or paywalled. With SA, our changed version of the model stays under the same licence; note that in CREDITS.md.
 - **Originals go in the repo (the user, 2026-11-28: "Include the models in the repo if their license allows it, in the spirit of gpl"):** put each used model's untouched files in `model-sources/<Prop>/` with a `source.txt`. Leave out models we don't use.
-- **The bench is tagged NoAI** (found 2026-11-28, after it was already in the mod). The user hasn't decided whether to replace it. Don't convert or preview it with Claude.
+- **The bench is tagged NoAI** (found 2026-11-28, after it was already in the mod). The user chose to keep it, with the note in its `source.txt` (2026-11-28). Don't convert or preview it with Claude.
 - **Also skip (Claude's choice, 2026-11-28):** anything tagged **NoAI** (Claude does the conversion), and anything made on commission for someone else, because the client may own some of the rights.
 - **Not fine:** NoDerivatives (ND), because we have to change the model. Also avoid Sketchfab Store purchases ("Standard" or "Editorial" licence), because their terms limit redistribution. Mod files can be unpacked, so treat them as redistributed.
 
