@@ -93,7 +93,7 @@ namespace CompanyRnD
                     if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
                     var robot = S.Robots[r.Robot];
                     var g = Catalog.Get(r.GearId);
-                    if (robot.Busy || g == null || !Catalog.Feeds(g, r.Item)) return;
+                    if (robot.Busy || g == null || Weapons.IsCopy(r.Item) || !Catalog.Feeds(g, r.Item)) return; // not our own weapons: robots make those for free
                     if (!CanResearch(g, r.Track)) return;
                     robot.Current = new Project
                     {

@@ -55,7 +55,7 @@ licence: <exactly as shown, e.g. CC Attribution>
 - **Not fine:** NoDerivatives (ND), because we have to change the model. Also avoid Sketchfab Store purchases ("Standard" or "Editorial" licence), because their terms limit redistribution. Mod files can be unpacked, so treat them as redistributed.
 
 ## Recoloured game items (2026-11-28)
-**Two still need models: the Arc Rifle and the Music Box Decoy.** SKYFALLER's Claude found models for every item below. All are CC BY 4.0, and all but those two are in the mod: the Arc Rifle's model was tagged NoAI, and the music box was made on commission for another game. Replacements were asked for on 2026-11-28. "Looks like" is the game item each one used to borrow (those two still do).
+**Done: every item below has its own model**, found by SKYFALLER's Claude. All are CC BY 4.0 except the Arc Rifle (CC BY-NC 4.0). The first Arc Rifle model (tagged NoAI) and the first music box (made on commission for another game) weren't used. "Looks like" is the game item each one used to borrow.
 
 | Item | Looks like | Folder |
 |---|---|---|

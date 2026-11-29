@@ -22,4 +22,6 @@
   - **Slime Trap:** "Jar of slime" (https://sketchfab.com/3d-models/jar-of-slime-b3750119a1bd4c808924c1028191c5f4) by tamminen. Also changed: its glass made solid green.
   - **Shade Cloak:** "Red Hood - Arabian Knight" (https://sketchfab.com/3d-models/red-hood-arabian-knight-2d1f57965b934a4eb9b83f9579183d68) by Ricky Paul Club. Also changed: turned grey and tinted dark in game.
   - **Tissue samples:** "Vial" (https://sketchfab.com/3d-models/vial-a2b74d30bacb448b9d9ee8667fb22b66) by Burnt_Squib. Also changed: its green made pale and tinted in game.
+  - **Music Box Decoy:** "Music Box Prop" (https://sketchfab.com/3d-models/none-d93e0f676d9d41c1a7e33930befc366f) by Nabbakadnashr
+- **Arc Rifle model:** "Tesla Coil Gun" (https://sketchfab.com/3d-models/tesla-coil-gun-58edac47feff4743aa274935ea8d9b1f) by viktorpramberg (@raxzed), licensed under Creative Commons Attribution-NonCommercial 4.0 (https://creativecommons.org/licenses/by-nc/4.0/). **Noncommercial use only.** Changes: rescaled, reduced if needed, colours baked into one small texture.
 - **Ceiling Hook model:** "Grapple Gun Low Poly / Claw" (https://skfb.ly/orEIO) by Shaz is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/). Changes: textures baked into one 128 px texture, rescaled.

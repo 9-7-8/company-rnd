@@ -1,0 +1,10 @@
+item: arc-rifle
+file: arc-rifle.glb (Sketchfab's GLB, 1024 px textures; untouched)
+model: Tesla Coil Gun
+url: https://sketchfab.com/3d-models/tesla-coil-gun-58edac47feff4743aa274935ea8d9b1f
+author: viktorpramberg (@raxzed)
+licence: CC Attribution-NonCommercial
+licence link: http://creativecommons.org/licenses/by-nc/4.0/
+triangles: 1516
+credit: "Tesla Coil Gun" (https://sketchfab.com/3d-models/tesla-coil-gun-58edac47feff4743aa274935ea8d9b1f) by viktorpramberg (@raxzed) is licensed under CC Attribution-NonCommercial (http://creativecommons.org/licenses/by-nc/4.0/).
+checked: Its description: a modified version of the real tesla coil gun shown on SmarterEveryDay's YouTube channel (a real-world DIY build, not a game). No NoAI tag; no commission or client mentioned.

@@ -88,5 +88,5 @@ The Company moon becomes your research base. Robots stand at benches outside the
 
 ## Links
 - **Source, full documentation and bug reports:** [github.com/9-7-8/company-rnd](https://github.com/9-7-8/company-rnd)
-- **Credits:** 3D models by Andrei Milin (robot, CC BY 4.0), Percy (bench, CC BY-NC-SA 4.0), Shaz (grapple gun, CC BY 4.0), uriuck, Madeleinone, MaX3Dd, TastyTony, AJVFX, clementvaugoyeau, Марк, ilin, amt16, Daniel Hudson, tamminen, Ricky Paul Club, Burnt_Squib (gear and item models, CC BY 4.0), and CC0 models by Quaternius, FlakDeau, GualtierisGG, Kenney and CreativeTrio. Full list in CREDITS.md.
+- **Credits:** 3D models by Andrei Milin (robot, CC BY 4.0), Percy (bench, CC BY-NC-SA 4.0), Shaz (grapple gun, CC BY 4.0), uriuck, Madeleinone, MaX3Dd, TastyTony, AJVFX, clementvaugoyeau, Марк, ilin, amt16, Daniel Hudson, tamminen, Ricky Paul Club, Burnt_Squib, Nabbakadnashr (gear and item models, CC BY 4.0), viktorpramberg (Arc Rifle, CC BY-NC 4.0), and CC0 models by Quaternius, FlakDeau, GualtierisGG, Kenney and CreativeTrio. Full list in CREDITS.md.
 - **Licence:** code GPL-3.0. Free, and it will stay free.

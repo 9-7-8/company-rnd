@@ -18,13 +18,13 @@ namespace CompanyRnD
     /// - Turret SMG, Arc Rifle, Shrink Ray, Freeze Ray: battery guns (GearItem), recharged on the ship's charger.</summary>
     internal static class Weapons
     {
-        internal class Copy { public string GearId, Name, From, Model; public float Size = 1f; public Vector3 Turn; public Color Tint; public Item Item; public GameObject Prefab; }
+        internal class Copy { public string GearId, Name, From, Model; public float Size = 1f, Lift; /* higher off the ground, m: our models are thicker */ public Vector3 Turn; public Color Tint; public Item Item; public GameObject Prefab; }
         public const string HammerName = "Breaching Hammer", FragName = "Frag Grenade", MineName = "Portable Mine";
         static readonly List<Copy> copies = new List<Copy>
         {
-            new Copy { GearId = "hammer", Name = HammerName, From = "Shovel", Model = "BreachingHammer", Tint = new Color(1f, 0.55f, 0.25f) },
-            new Copy { GearId = "frag", Name = FragName, From = "Stun grenade", Model = "FragGrenade", Tint = new Color(0.45f, 0.6f, 0.3f) },
-            new Copy { GearId = "mine", Name = MineName, From = "Stun grenade", Model = "PortableMine", Size = 1.2f, Tint = new Color(1f, 0.5f, 0.15f) },
+            new Copy { GearId = "hammer", Name = HammerName, From = "Shovel", Model = "BreachingHammer", Lift = 0.06f, Tint = new Color(1f, 0.55f, 0.25f) },
+            new Copy { GearId = "frag", Name = FragName, From = "Stun grenade", Model = "FragGrenade", Lift = 0.03f, Size = 0.6f, Turn = new Vector3(-22f, -95f, -94f), Tint = new Color(0.45f, 0.6f, 0.3f) },
+            new Copy { GearId = "mine", Name = MineName, From = "Stun grenade", Model = "PortableMine", Size = 0.75f, Turn = new Vector3(22f, 85f, 94f), Tint = new Color(1f, 0.5f, 0.15f) },
         };
         static bool made;
 
@@ -67,7 +67,8 @@ namespace CompanyRnD
                     var node = scan.AddComponent<ScanNodeProperties>();
                     node.headerText = c.Name; node.subText = "Company R&D gear"; node.nodeType = 0; node.maxRange = 13; node.minRange = 1; node.requiresLineOfSight = true;
                 }
-                if (!UseModel(go, c))
+                if (UseModel(go, c)) item.verticalOffset += c.Lift;
+                else
                 foreach (var r in go.GetComponentsInChildren<Renderer>(true))
                     r.sharedMaterials = r.sharedMaterials.Select(m => Tint(m, c.Tint)).ToArray();
                 var sg = go.GetComponent<StunGrenadeItem>();
@@ -119,6 +120,8 @@ namespace CompanyRnD
             return t;
         }
 
+        /// <summary>One of our weapons made from a vanilla item (hammer, frag grenade, mine)?</summary>
+        public static bool IsCopy(string itemName) => copies.Any(c => c.Name == itemName);
         static bool Is(GrabbableObject g, string name) => g != null && g.itemProperties != null && g.itemProperties.itemName == name;
         static float Level(string gearId) => Rules.Effect(gearId, Store.S.Progress(gearId).EffectLevel);
 
