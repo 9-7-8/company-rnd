@@ -52,13 +52,15 @@ namespace CompanyRnD
             foreach (var s in secs.OrderBy(s => s.left)) lines.Add($"{s.name}: {Mathf.CeilToInt(s.left)} s");
 
             var key = Effects.PlayerKey(me);
-            if (key == null || !Store.S.Players.TryGetValue(key, out var mine)) return lines;
-            foreach (var e in mine.Where(e => Rules.On(e.GearId)).OrderBy(Research.Lasting))
+            if (key == null) return lines;
+            // one line for each: the strongest (the one that counts), then the longest lasting
+            var mine = Kits.Passive.Where(g => Rules.On(g.Id))
+                .Select(g => (g, e: Effects.Affecting(key, g.Id).OrderByDescending(e => e.Level).ThenByDescending(Research.Lasting).FirstOrDefault()))
+                .Where(x => x.e != null).OrderBy(x => Research.Lasting(x.e)).ToList();
+            foreach (var (g, e) in mine)
             {
-                var g = Catalog.Get(e.GearId);
-                if (g == null) continue;
                 bool off = e.GearId == "headlamp" && GearEffects.LampOff.Contains(me.playerClientId);
-                lines.Add($"{g.Name}{(off ? " (off)" : "")}: {Left(e)}");
+                lines.Add($"{g.Name}{(Rules.IsGlobal(g.Id) ? " (crew)" : "")}{(off ? " (off)" : "")}: {Left(e)}");
             }
             return lines;
         }

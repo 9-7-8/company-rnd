@@ -235,7 +235,7 @@ The tags the built-in gear uses are `air`, `metal`, `soft`, `disguise`, `light`,
 `BepInEx/config/nine78.companyrnd.cfg` has these settings:
 - **Getting fired:** what survives (gear, scrap and items left at the Company, research unlocks, furniture) and what happens to research in progress
 - **Multiplayer:** whether anyone or only the host can manage research
-- **Balance:** the cost curve for improvements, and a gear price multiplier
+- **Balance:** the cost curve for improvements, a price multiplier for all gear (`PriceMultiplier`), and another just for `Global` upgrades (`GlobalPriceMultiplier`). The second can be `n` (the default: the number of players in the lobby), a number such as `1` or `2`, or a number times n such as `0.5n`. Players are counted each time the ship lands or goes into orbit, so prices don't change with the number of players in between. The host's settings apply to everyone
 - **Interface:** spoilers, and whether to show uses left at the top right (`ShowUsesLeft`, on); the effects list (`ShowEffects`, on) and the key that hides or shows it (`EffectsKey`, J)
 - **Upgrades:** `BuyStockVersion` (off): also sell un-upgraded "(stock)" vanilla gear in `CRD STORE`
 - **Modded scrap:** extra tags
@@ -248,6 +248,7 @@ The defaults play exactly like the mod without them. **The host's settings apply
 | Section | Setting | What it does |
 |---|---|---|
 | `Gear - <name>` | `Enabled` | Off: it can't be researched, bought, made or used, and passive effects stop. |
+| `Gear - <name>` (passive gear only) | `Scope` | `Individual` (default, more like vanilla): it only works for the player who turned it on. `Global` (more like Lategame Upgrades): when one player turns it on, the whole crew gets it for as long as it lasts. By default it costs as many times more as there are players (`GlobalPriceMultiplier` in `[Balance]`), and you can switch at any time without losing effects. It's for Featherfall, Plating, Hushed Steps, Low Profile, Headlamp, Wayfinder, Fog Vision, Hoarding Exoskeleton and Float Vest. Carried gear and weapons already work for whoever holds them, and vanilla upgrades already apply to every copy. |
 | `Vanilla - <item>` | `Enabled` | Off: that item works like vanilla, even if it was upgraded before. |
 | `Scrap and specimens` | one per item | Off: the scrap doesn't spawn, the Specimen Jar can't collect that specimen, or that trap can't be packed up. Any you already have can still be researched. |
 | both item sections | `<Path>Gain` (0 to 100, default 1) | Multiplies what each level gives. 2 = each level counts as two, 0.5 = as half, **0 = turns that path off**. |

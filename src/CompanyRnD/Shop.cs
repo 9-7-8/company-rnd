@@ -232,7 +232,7 @@ namespace CompanyRnD
             if (g == null) return;
             var key = Effects.PlayerKey(playerHeldBy);
             string no = !Rules.On(GearId) ? "The host has turned this item off."
-                : !Research.WouldImprove(key, g) ? "You already have this, and it's at least as good. Keep the kit for later." : null;
+                : !Research.WouldImprove(key, g) ? $"{(Rules.IsGlobal(GearId) ? "The crew already has" : "You already have")} this, and it's at least as good. Keep the kit for later." : null;
             if (no != null) { HUDManager.Instance?.DisplayTip(g.Name, no, false, false, ""); return; }
             Net.Send(new Request { Type = "usekit", Name = NetworkObjectId.ToString(), Player = key, Slot = playerHeldBy.currentItemSlot });
         }

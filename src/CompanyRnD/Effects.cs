@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using GameNetcodeStuff;
 using HarmonyLib;
@@ -13,13 +14,20 @@ namespace CompanyRnD
         public static string PlayerKey(PlayerControllerB p) =>
             p == null ? null : p.playerSteamId != 0 ? p.playerSteamId.ToString() : p.playerUsername;
 
+        /// <summary>The effects from this gear that work for a player: their own, or anyone's if it's Global.</summary>
+        public static IEnumerable<ActiveEffect> Affecting(string playerKey, string gearId)
+        {
+            if (Rules.IsGlobal(gearId)) return Store.S.Players.Values.SelectMany(l => l).Where(e => e.GearId == gearId);
+            return playerKey != null && Store.S.Players.TryGetValue(playerKey, out var mine) ? mine.Where(e => e.GearId == gearId) : Enumerable.Empty<ActiveEffect>();
+        }
+
         /// <summary>The level a player's gear works at (0 = they don't have it, or it's turned off).</summary>
         public static float LevelOf(PlayerControllerB p, string gearId)
         {
             if (!Rules.On(gearId)) return 0f;
             var key = PlayerKey(p);
-            if (key == null || !Store.S.Players.TryGetValue(key, out var list)) return 0;
-            int level = list.Where(e => e.GearId == gearId).Select(e => e.Level).DefaultIfEmpty(0).Max();
+            if (key == null) return 0f;
+            int level = Affecting(key, gearId).Select(e => e.Level).DefaultIfEmpty(0).Max();
             return level <= 0 ? 0f : Rules.Effect(gearId, level);
         }
     }
@@ -64,6 +72,7 @@ namespace CompanyRnD
             if (Net.IsHost) Store.Load(); else Store.S = Store.NewState();
             Rules.StartSession();
             Delivery.StartSession();
+            if (Net.IsHost && Store.S.PricePlayers <= 0) Store.S.PricePlayers = StartOfRound.Instance.connectedPlayersAmount + 1; // nothing sent or saved while the game is still loading: a new save, or one from before this was counted
             Net.Init();
             Runner.LogItemNamesOnce();
         }
@@ -84,7 +93,13 @@ namespace CompanyRnD
     [HarmonyPatch(typeof(StartOfRound), nameof(StartOfRound.ShipHasLeft))]
     internal static class ShipLeftPatch
     {
-        static void Postfix() => Research.OnShipLeft(Research.AtCompany);
+        static void Postfix() { Research.OnShipLeft(Research.AtCompany); Research.CountPlayers(); }
+    }
+
+    [HarmonyPatch(typeof(StartOfRound), "OnShipLandedMiscEvents")]
+    internal static class ShipLandedPatch
+    {
+        static void Postfix() => Research.CountPlayers();
     }
 
     [HarmonyPatch(typeof(StartOfRound), "playersFiredGameOver")]

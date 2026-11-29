@@ -13,8 +13,8 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 can be named), hosts LAN on a throwaway save that is deleted afterwards, runs scripted checks and quits. Results go to
 `BepInEx/CompanyRnD-selftest.txt` in the profile. It refuses to start while the game is open, and gives up after 15 min.
 **Version 0.5.1:** an earlier build (numbered 0.6.0 then) passed all 118 checks on RnD-SelfTest (2026-11-28). Four more runs checked the 15 new models: 132 of 132, 135 of 135, 146 of 147
-(the Flare Pack couldn't be picked up off the floor, since fixed), then **152 of 152**. **Added after that, not run yet:** the guaranteed broken
-robot on every moon. Each item with a new model is picked up, checked to show only that model, and dropped to check that it
+(the Flare Pack couldn't be picked up off the floor, since fixed), then **152 of 152**. A fifth run, with the guaranteed broken robot and the scrap
+totals fix, passed **155 of 155**. **Added after that, not run yet:** `Scope` and `GlobalPriceMultiplier`. Each item with a new model is picked up, checked to show only that model, and dropped to check that it
 rests on the floor, with screenshots saved in `BepInEx/CompanyRnD-looks` in the profile. New in 0.5.1:
 - **`CRD STORE`:** unlocked gear is listed and found by name, and the passive gear and its kits aren't in the game's own store. An order
   with the wrong total is refused; a real one is charged and queued, and nothing is given early. Orders aren't saved while landed.
@@ -50,7 +50,13 @@ Also run on RnD-ScrapTest (the same plus Boom_Scraps, HSRScrapLIB, UsualScrap, R
 could be packed up and before the hidden-item fix.
 
 ## Not tested: 0.5.1
-- [ ] The guaranteed broken robot (the self-test for it hasn't been run yet). Also on a modded moon, and that another player
+- [ ] `GlobalPriceMultiplier` (its self-test hasn't been run yet). With other players: the price should change only when the ship lands
+  or goes into orbit, not when someone joins or leaves. Everyone should see the host's price and be able to buy, even with a
+  different `PriceMultiplier` from the host's. Quit and reload: the player count should stay the same until the ship moves.
+- [ ] `Scope` (its self-test hasn't been run yet). Set Hushed Steps or Headlamp to `Global` and test with another player, including one who
+  joins late: one player uses a kit and both get the effect. Then switch back to `Individual`.
+- [ ] With another player: catch a specimen and pack up a trap. Both should see the same value, and the end-of-day total should be right.
+- [ ] The guaranteed broken robot on a modded moon (the self-test passed on Experimentation), and that another player
   sees it with the same value.
 - [ ] Type `CRD STORE`, `CRD STORE feather 2`, then `CONFIRM`; try `DENY`, a name that matches several things, and not having enough
   credits. Then check that buying from the normal store still works, including its own `CONFIRM`.

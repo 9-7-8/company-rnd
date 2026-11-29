@@ -65,6 +65,7 @@ namespace CompanyRnD
         }
     }
 
+    internal enum GearScope { Individual, Global }
     internal enum ResearchOnFiring { Keep, Restart, Delete }
 
     internal class Cfg
@@ -79,6 +80,7 @@ namespace CompanyRnD
         public ConfigEntry<string> HeadlampKey, EffectsKey;
         public ConfigEntry<bool> ShowEffects;
         public ConfigEntry<float> PriceMultiplier;
+        public ConfigEntry<string> GlobalPriceMultiplier;
         public ConfigEntry<string> ExtraTags;
         public ConfigEntry<bool> DebugCommands;
         public ConfigEntry<bool> TestLog;
@@ -97,7 +99,8 @@ namespace CompanyRnD
             BuyStockVersion = c.Bind("Upgrades", "BuyStockVersion", false, "Upgrading a piece of vanilla gear upgrades every copy. If true, CRD STORE on the terminal also sells an un-upgraded \"(stock)\" copy of each. Restart to apply.");
             AnyoneCanUse = c.Bind("Multiplayer", "AnyoneCanUse", true, "If false, only the host can start, cancel or rename research. Anyone can still buy gear for themselves.");
             CostCurveBase = c.Bind("Balance", "CostCurveBase", 2f, "Improvement step n needs CostCurveBase^(n-1) copies of the scrap (2 = 1, 2, 4, 8...). Any upgrade path can have its own curve instead: see the CostCurve settings in each [Gear] and [Vanilla] section.");
-            PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price in CRD STORE (not the (stock) copies).");
+            PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price in CRD STORE (not the (stock) copies). The host's setting applies to everyone.");
+            GlobalPriceMultiplier = c.Bind("Balance", "GlobalPriceMultiplier", "n", "Also multiplies the price of passive upgrades whose Scope is Global. n = the number of players in the lobby, counted each time the ship lands or goes into orbit (the price stays the same in between). It can be n, a number (1 = no extra cost, 2 = double), or a number times n (0.5n = half the number of players). If it can't be read, n is used. The host's setting applies to everyone.");
             Spoilers = c.Bind("Interface", "Spoilers", false, "If true, the bench lists every project and its inputs from the start. If false, you only see projects for items you've held at the bench.");
             TestLog = c.Bind("Debug", "TestLog", false, "Write a [RNDTEST] line to the log for everything gear, weapons and research do, so a test run can be checked afterwards.");
             DebugCommands = c.Bind("Debug", "Commands", false, "Testing shortcuts typed into chat (open it with /), host only. Type 'crd help' in chat for the list.");

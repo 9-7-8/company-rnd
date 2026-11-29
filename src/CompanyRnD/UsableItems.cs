@@ -324,8 +324,25 @@ namespace CompanyRnD
             var no = go.GetComponent<NetworkObject>(); no.Spawn();
             int v = Random.Range(item.minValue, item.maxValue + 1);
             g.SetScrapValue(v);
-            RoundManager.Instance.SyncScrapValuesClientRpc(new NetworkObjectReference[] { no }, new[] { v });
+            // our own message: the game's SyncScrapValuesClientRpc is for a whole moon's scrap, and resets its totals
+            Net.NoticeAllRaw(new Reply { Type = "value", NetId = no.NetworkObjectId, Slot = v });
             return g;
+        }
+
+        /// <summary>Every player's game: the value of scrap the host just made (which may take a moment to appear here).</summary>
+        public static IEnumerator SetValue(ulong id, int value)
+        {
+            for (float until = Time.time + 10f; Time.time < until; )
+            {
+                var sm = NetworkManager.Singleton?.SpawnManager;
+                if (sm != null && sm.SpawnedObjects.TryGetValue(id, out var no))
+                {
+                    var g = no.GetComponent<GrabbableObject>();
+                    if (g != null) g.SetScrapValue(value);
+                    yield break;
+                }
+                yield return null;
+            }
         }
 
         /// <summary>The host spawns any item by name (vanilla, or our copies) at a spot.</summary>

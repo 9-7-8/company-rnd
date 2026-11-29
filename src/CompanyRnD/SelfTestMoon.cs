@@ -84,6 +84,17 @@ namespace CompanyRnD
             {
                 yield return new WaitForSecondsRealtime(15f); // the game sends scrap values about 11 s after spawning it
                 RobotCheck("a moon with no chance of a broken robot still has one", exactlyOne: true);
+                // scrap made during the day (specimens, samples, packed-up traps) leaves the moon's totals alone
+                var rm = RoundManager.Instance;
+                var total = rm.totalScrapValueInLevel; var collected = rm.scrapCollectedInLevel; var found = rm.valueOfFoundScrapItems;
+                rm.scrapCollectedInLevel = 7; rm.valueOfFoundScrapItems = 8;
+                var made = UsableItems.SpawnScrapByName(Specimens.Kinds[0].Item, P.transform.position + P.transform.forward);
+                yield return new WaitForSecondsRealtime(2f);
+                Check("new specimens don't change the moon's scrap totals", () => made == null || made.scrapValue <= 0 ? "no specimen, or it's worth nothing"
+                    : rm.totalScrapValueInLevel != total ? $"total {total} -> {rm.totalScrapValueInLevel}"
+                    : rm.scrapCollectedInLevel != 7 || rm.valueOfFoundScrapItems != 8 ? $"collected 7, 8 -> {rm.scrapCollectedInLevel}, {rm.valueOfFoundScrapItems}" : null);
+                rm.scrapCollectedInLevel = collected; rm.valueOfFoundScrapItems = found;
+                if (made != null && made.NetworkObject.IsSpawned) made.NetworkObject.Despawn(true);
             }
             if (!ok[0]) { if (!sor.inShipPhase) yield return LeaveMoon("the moon"); yield break; }
 
@@ -125,9 +136,17 @@ namespace CompanyRnD
             if (!sor.inShipPhase) yield break;
             if (oneMoon != null) Check("leaving the Company doesn't use up a one-moon effect", () => Store.S.EffectsOf(MyKey).Contains(oneMoon) ? null : "it was removed");
             var ok = new bool[1];
+            Store.S.PricePlayers = 9;
             yield return LandOnMoon("land on a moon after the Company", ok);
+            if (ok[0])
+            {
+                for (float t = 0; t < 10 && Store.S.PricePlayers == 9; t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
+                Check("landing counts the players (for Global prices)", () => Store.S.PricePlayers == 1 ? null : $"{Store.S.PricePlayers}");
+            }
+            Store.S.PricePlayers = 9;
             if (ok[0]) { yield return new WaitForSecondsRealtime(15f); RobotCheck("a moon with the normal chance has a broken robot", exactlyOne: false); }
             yield return LeaveMoon("the moon");
+            if (ok[0]) Check("going into orbit counts the players (for Global prices)", () => Store.S.PricePlayers == 1 ? null : $"{Store.S.PricePlayers}");
             if (oneMoon != null && ok[0]) Check("a one-moon effect runs out after a moon", () => Store.S.EffectsOf(MyKey).Contains(oneMoon) ? $"still there (moons left {oneMoon.MoonsLeft})" : null);
         }
 
