@@ -1,13 +1,15 @@
 # Research bench: Unity-ready files
 
-Made 2026-11-27 from "Tool Table" by Percy (CC BY-NC-SA, see CREDITS.md). Source: `assets-source/research-bench/`.
+Made 2026-11-29 from "Metal Table (FBX) 1K 10MB" by Combinators (CC BY 4.0, see CREDITS.md). The original is in `model-sources/Bench/`.
 
 | File | What |
 |---|---|
-| `Bench.fbx` | Static mesh, simplified from 69,678 to 5,999 triangles. **Narrowed to 0.42** × 0.63 × 0.95 m (width × depth × height), so benches can sit side by side, sitting on the floor, pivot centred, Unity axes. |
-| `Textures/Bench_BaseColor.png` | Base colour (1024 px) |
-| `Textures/Bench_Normal.png` | Normal map (OpenGL) |
-| `Textures/Bench_MaskMap.png` | HDRP mask map, repacked from the model's glTF-style ORM texture (R = AO, G = roughness, B = metallic) |
-| `Previews/bench.png` | Render |
+| `Bench.fbx` | One mesh with 732 triangles (736 in the original) and two materials, 0.95 x 0.67 x 1.00 m. It stands on the floor, with its pivot in the middle. `BundleBuilder.cs` turns it 90 degrees and stretches it to 0.66 x 1.1 x 1.0 m (width x depth x height). |
+| `Textures/Bench_0_*.png` | The metal (1024 px). **This texture repeats**, so it can't share a picture with the feet. |
+| `Textures/Bench_1_*.png` | The feet (256 px) |
 
-**Rebuild:** run `tools/blender_prop.py` (the usage line is at the top of the script) with 6000 triangles, 0.95 m tall and 0.42 m wide. The texture repack is the one-liner noted in the commit history.
+Each material has a base colour, a normal map (OpenGL) and a small mask map. The original only has one number each for roughness and metal, so the mask maps are plain.
+
+**Most of the original is inside out.** Sketchfab draws both sides of each face, but the game only draws the outside, so the top would be invisible and things would sink into it. `tools/blender_bench.py` turns every part the right way out, then checks that the tabletop is at the right height and faces up.
+
+**Rebuild:** `blender -b --factory-startup --disable-autoexec -P tools/blender_bench.py -- build model-sources/Bench/metal-table.glb <folder> 1.0 1024,256`, then copy `Bench.fbx` and `Textures` here **and** into `unity-project/Assets/CompanyRnD/Bench`, and run `python tools/scrub_fbx.py` on both copies.

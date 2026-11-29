@@ -272,7 +272,7 @@ The defaults play exactly like the mod without them. **The host's settings apply
   - `unity-project/Assets/Editor/BundleBuilder.cs` builds them into the `companyrnd` asset bundle headlessly.
   - The original downloads are in [`model-sources/`](model-sources/README.md), each with its source and licence. The scripts in `tools/` make `unity-assets/` from them:
     - Robot: [Robot M.A.N.U.L. on Sketchfab](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d)
-    - Bench: [Tool Table on Sketchfab](https://sketchfab.com/3d-models/tool-table-d0f262cd5b4f440fa3db4e5ab4595902)
+    - Bench: [Metal Table on Sketchfab](https://sketchfab.com/3d-models/metal-table-fbx-1k-10mb-f14cee677b8449dabb1b3cdd887afed1)
   - The robot's animations and the curled-up broken robot are posed by script in `tools/blender_robot_anim.py`.
   - Gear and scrap props are made with `tools/blender_bake_prop.py`: one mesh, a small triangle budget and one small texture each. `tools/glb_old_colours.py` first fixes the colours in some older .glb files; `tools/recolour_prop.py` makes a texture pale so it can be tinted in game.
   - `sh tools/build_all.sh` does everything: props into Unity, the bundle, then the mod. Unity Hub has to be running (it holds the licence). The build won't install into the profile while the game is running.
@@ -281,7 +281,7 @@ The defaults play exactly like the mod without them. **The host's settings apply
 - **Code** (everything in `src/`, `tools/` and `unity-project/Assets/Editor/`): **GPL-3.0**, see [LICENSE](LICENSE).
 - **3D models and textures** (`unity-assets/` and the originals in `model-sources/`) are **not GPL**. The originals are included so anyone can change and rebuild them. Each `unity-assets/` folder has its own `LICENSE.md`, each original has a `source.txt`, and there are credits in [CREDITS.md](CREDITS.md):
   - Robot and broken robot: CC BY 4.0, by Andrei Milin
-  - Bench: CC BY-NC-SA 4.0, by Percy
+  - Bench: CC BY 4.0, by Combinators
   - Gear and scrap props (`unity-assets/Props/`): CC0 (Quaternius, FlakDeau, GualtierisGG, Kenney, CreativeTrio), the Ceiling Hook's grapple gun, CC BY 4.0, by Shaz, 14 more CC BY 4.0 models, and the Arc Rifle, **CC BY-NC 4.0** (noncommercial only) (artists in CREDITS.md)
 
   Because the bench is NonCommercial, this mod is and will stay **free**.

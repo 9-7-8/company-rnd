@@ -1,3 +1,0 @@
-url: https://sketchfab.com/3d-models/tool-table-d0f262cd5b4f440fa3db4e5ab4595902
-author: Percy (@PercyLad)
-licence: CC Attribution-NonCommercial-ShareAlike

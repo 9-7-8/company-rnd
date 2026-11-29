@@ -1,7 +1,7 @@
 # Credits
 
 - **Robot model:** "Robot M.A.N.U.L." by Andrei Milin, https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Changes: rescaled, recoloured into palette variants, textures resized and repacked.
-- **Research bench:** "Tool Table" by Percy (@PercyLad), https://sketchfab.com/3d-models/tool-table-d0f262cd5b4f440fa3db4e5ab4595902, licensed CC Attribution-NonCommercial-ShareAlike (https://creativecommons.org/licenses/by-nc-sa/4.0/). Changes: simplified from about 70k to 6k triangles, rescaled, textures resized and repacked. **The changed model is shared under the same CC BY-NC-SA 4.0 licence.**
+- **Research bench:** "Metal Table (FBX) 1K 10MB" by Combinators (@combinators), https://sketchfab.com/3d-models/metal-table-fbx-1k-10mb-f14cee677b8449dabb1b3cdd887afed1, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Changes: its parts joined into one mesh and turned the right way out, duplicate points joined, shading smoothed, resized and stretched to fit, the feet's textures made smaller, and mask maps added for its roughness. The artist also asks people not to resell the model, or pass it off as their own without significant changes.
 - **Gear and scrap props** (see `unity-assets/Props/LICENSE.md`), all CC0 1.0, reduced and with their colours baked into one small texture:
   - Quaternius, "Big Crystal" (teleporter core)
   - FlakDeau, "200+ Free Low Poly Assets" (Recall Beacon, Trap Jammer, LIDAR device)
