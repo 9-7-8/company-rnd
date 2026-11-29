@@ -6,6 +6,14 @@ This is a working list for checking the wiki, so don't publish it as a wiki page
 
 **High** means someone could lose items or research, or get an important answer wrong. **Medium** means a main table or explanation depends on it. **Low** is for small details, or things you can only see.
 
+
+## Checked in the game (2026-11-29, Company R&D 0.5.2 on v81, with only LethalLib and what it needs)
+`tools/selftest.sh wiki` saves what the running game says, and `tools/wiki_game_check.py` compares it with the wiki. It doesn't use `wiki_items.py`, and it has 18 tests of its own.
+- **M1, partly:** every level up to 10 on all 111 upgrade paths: pieces, bench text, uses, waits, shots per charge and how many you get at a time. Also prices. **These come from the mod's own functions.** What each upgrade does while you play still needs checking, and so does level 11, which this run didn't save.
+- **M2, partly:** what each item can research, for every item in the game. This found two items the wiki didn't have: Binoculars and Mapper. They aren't scrap and have no price, and aren't on any moon's scrap list. We haven't checked every other way to get one. This run didn't ask the bench itself; the script left out the mod's own gear instead. The test now asks the bench, but that version hasn't been run yet.
+- **M3:** scrap chances on all 11 moons, including the mod's own scrap (12, 14 and 8), plus the lowest and highest amounts, building types and amount multiplier. **How much scrap really spawns still needs counting (M4, M5 and M6).**
+- **Found:** the Turret SMG and Disarmed turret only show as dark, see-through outlines. The cause isn't known yet.
+
 ## High
 | No. | Page | What to check | Short test |
 |---|---|---|---|

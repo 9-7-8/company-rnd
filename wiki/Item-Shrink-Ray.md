@@ -33,6 +33,11 @@ These are all the vanilla and Company R&D items in the mod's lists that work, wi
 | Apparatus | Named in the recipe | Unlock and all its paths |
 | Magnifying glass | Named in the recipe; tag `optics`: "magnif" is in its name | Unlock and all its paths |
 
+### Other items
+| Item | Why it works | Works for |
+|---|---|---|
+| Binoculars | Tag `optics`: "binocular" is in its name. It's in the game's item list, but we don't know a normal way to get one | Unlock and all its paths |
+
 Other items, such as modded scrap, can also work if they have the tag `optics`. Some modded scrap also works because its closest vanilla match is Magnifying glass. See [Modded scrap list](Modded-Scrap-List.md) and [Other mods](Other-Mods.md).
 
 ## Best moons

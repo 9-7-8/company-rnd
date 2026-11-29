@@ -2316,6 +2316,23 @@
       "effect",
       "duration"
      ]
+    },
+    {
+     "item": "Mapper",
+     "kind": "hidden",
+     "scrap": false,
+     "named": false,
+     "tags": [
+      "navigation"
+     ],
+     "why": [
+      "tag `navigation`: \"map\" is in its name"
+     ],
+     "works_for": [
+      "unlock",
+      "effect",
+      "duration"
+     ]
     }
    ],
    "best_moons": {
@@ -2604,6 +2621,23 @@
      "why": [
       "named in the recipe",
       "tag `optics`: \"magnif\" is in its name"
+     ],
+     "works_for": [
+      "unlock",
+      "effect",
+      "duration"
+     ]
+    },
+    {
+     "item": "Binoculars",
+     "kind": "hidden",
+     "scrap": false,
+     "named": false,
+     "tags": [
+      "optics"
+     ],
+     "why": [
+      "tag `optics`: \"binocular\" is in its name"
      ],
      "works_for": [
       "unlock",
@@ -4090,6 +4124,25 @@
      ],
      "why": [
       "tag `optics`: \"magnif\" is in its name"
+     ],
+     "works_for": [
+      "unlock",
+      "effect",
+      "duration",
+      "yield",
+      "cooldown"
+     ]
+    },
+    {
+     "item": "Binoculars",
+     "kind": "hidden",
+     "scrap": false,
+     "named": false,
+     "tags": [
+      "optics"
+     ],
+     "why": [
+      "tag `optics`: \"binocular\" is in its name"
      ],
      "works_for": [
       "unlock",
@@ -15302,6 +15355,23 @@
      "why": [
       "named in the recipe",
       "tag `optics`: \"magnif\" is in its name"
+     ],
+     "works_for": [
+      "unlock",
+      "effect",
+      "cooldown"
+     ]
+    },
+    {
+     "item": "Binoculars",
+     "kind": "hidden",
+     "scrap": false,
+     "named": false,
+     "tags": [
+      "optics"
+     ],
+     "why": [
+      "tag `optics`: \"binocular\" is in its name"
      ],
      "works_for": [
       "unlock",
