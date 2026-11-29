@@ -12,7 +12,9 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <GameManaged>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed</GameManaged>
+    <!-- HomeBase-dev is a real modpack: it's only read from, for BepInEx and the mods this builds against. Builds only go to TestProfile. -->
     <Profile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\HomeBase-dev</Profile>
+    <TestProfile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\RnD-SelfTest</TestProfile>
   </PropertyGroup>
 
   <ItemGroup>
@@ -47,7 +49,7 @@
     <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(GameManaged)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 
-  <!-- After each build, copy the plugin into the HomeBase-dev profile.
+  <!-- After each build, copy the plugin into the RnD-SelfTest profile.
        Never while the game is running: replacing the asset bundle under a running game crashes it (2026-11-27). -->
   <ItemGroup>
     <EmbeddedResource Include="Resources\scrap_patches.json" LogicalName="CompanyRnD.scrap_patches.json" />
@@ -58,8 +60,8 @@
       <Output TaskParameter="ConsoleOutput" PropertyName="GameRunning" />
     </Exec>
     <Warning Text="NOT DEPLOYED: Lethal Company is running. Close the game, then build again to install." Condition="$(GameRunning.Contains('Lethal Company.exe'))" />
-    <MakeDir Directories="$(Profile)\BepInEx\plugins\CompanyRnD" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Profile)\BepInEx\plugins\CompanyRnD" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
-    <Copy SourceFiles="..\..\unity-project\Build\companyrnd" DestinationFolder="$(Profile)\BepInEx\plugins\CompanyRnD" Condition="!$(GameRunning.Contains('Lethal Company.exe')) And Exists('..\..\unity-project\Build\companyrnd')" />
+    <MakeDir Directories="$(TestProfile)\BepInEx\plugins\CompanyRnD" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TestProfile)\BepInEx\plugins\CompanyRnD" Condition="!$(GameRunning.Contains('Lethal Company.exe'))" />
+    <Copy SourceFiles="..\..\unity-project\Build\companyrnd" DestinationFolder="$(TestProfile)\BepInEx\plugins\CompanyRnD" Condition="!$(GameRunning.Contains('Lethal Company.exe')) And Exists('..\..\unity-project\Build\companyrnd')" />
   </Target>
 </Project>
