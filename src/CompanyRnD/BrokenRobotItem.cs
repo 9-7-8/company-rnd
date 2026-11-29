@@ -118,6 +118,72 @@ namespace CompanyRnD
         }
     }
 
+    /// <summary>Every moon has at least one broken robot (the user, 2026-11-28). Host: the game has just spawned the moon's
+    /// scrap and is about to send everyone the list. If there's no broken robot in it, spawn one at one of the moon's
+    /// scrap spots and add it, so its value is sent and counted with the rest. The Company has no scrap, so it's left out,
+    /// and nothing is added if broken robots or their repair are turned off.</summary>
+    [HarmonyPatch(typeof(RoundManager), "waitForScrapToSpawnToSync")]
+    internal static class BrokenRobotOnEveryMoon
+    {
+        [HarmonyPriority(Priority.Last)] // after other mods have changed the list
+        static void Prefix(RoundManager __instance, ref NetworkObjectReference[] spawnedScrap, ref int[] scrapValues)
+        {
+            try
+            {
+                var item = BrokenRobotItem.Item;
+                if (!Net.IsHost || item == null || Research.AtCompany || spawnedScrap == null || scrapValues == null || spawnedScrap.Length != scrapValues.Length
+                    || !Rules.ItemOn(BrokenRobotItem.ItemName) || !Rules.On("robot")) return;
+                if (spawnedScrap.Any(r => r.TryGet(out var o) && o.GetComponent<GrabbableObject>()?.itemProperties == item)) return;
+
+                // its own random numbers, so the game's (and what else they decide) stay the same
+                var rng = new System.Random(StartOfRound.Instance.randomMapSeed + 978);
+                if (!Spot(__instance, rng, out var at)) { Plugin.Log.LogWarning("No place on this moon for a broken robot"); return; }
+                int value = (int)(rng.Next(item.minValue, item.maxValue) * __instance.scrapValueMultiplier);
+                var go = Object.Instantiate(item.spawnPrefab, at + Vector3.up * item.verticalOffset, Quaternion.Euler(item.restingRotation), __instance.spawnedScrapContainer);
+                var g = go.GetComponent<GrabbableObject>();
+                g.fallTime = 0f;
+                g.scrapValue = value;
+                var no = go.GetComponent<NetworkObject>();
+                no.Spawn();
+                spawnedScrap = spawnedScrap.Append((NetworkObjectReference)no).ToArray();
+                scrapValues = scrapValues.Append(value).ToArray();
+                Plugin.Log.LogInfo($"No broken robot on this moon: added one (${value})");
+                TestLog.Log("ROBOT", $"guaranteed at={TestLog.P(at)} value={value}");
+            }
+            catch (System.Exception e) { Plugin.Log.LogError($"Couldn't add a broken robot to this moon: {e}"); } // the game's own scrap still has to be sent
+        }
+
+        /// <summary>One of the moon's own scrap spots, an unused one if there is one; otherwise somewhere enemies walk.</summary>
+        static bool Spot(RoundManager rm, System.Random rng, out Vector3 at)
+        {
+            at = Vector3.zero;
+            var all = Object.FindObjectsOfType<RandomScrapSpawn>().Where(s => s != null).ToList();
+            // not the spots for an exact place (a shelf or cupboard) if there are others: it's a big item
+            var best = all.Where(s => !s.spawnUsed && !s.spawnedItemsCopyPosition).ToList();
+            if (best.Count == 0) best = all.Where(s => !s.spawnUsed).ToList();
+            if (best.Count == 0) best = all;
+            if (best.Count > 0)
+            {
+                var s = best[rng.Next(best.Count)];
+                if (s.spawnedItemsCopyPosition)
+                {
+                    s.spawnUsed = true;
+                    at = s.spawnWithParent != null ? s.spawnWithParent.position : s.transform.position;
+                }
+                else at = rm.GetRandomNavMeshPositionInBoxPredictable(s.transform.position, s.itemSpawnRange, rm.navHit, rng, -8193, 1f);
+                return true;
+            }
+            foreach (var nodes in new[] { rm.insideAINodes, GameObject.FindGameObjectsWithTag("OutsideAINode") })
+            {
+                var ok = (nodes ?? new GameObject[0]).Where(n => n != null).ToList();
+                if (ok.Count == 0) continue;
+                at = rm.GetRandomNavMeshPositionInBoxPredictable(ok[rng.Next(ok.Count)].transform.position, 5f, rm.navHit, rng, -8193, 1f);
+                return true;
+            }
+            return false;
+        }
+    }
+
     /// <summary>Paints a broken robot in its colour once that colour is ready.</summary>
     internal class BrokenRobotLook : MonoBehaviour
     {
