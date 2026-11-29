@@ -4,6 +4,8 @@ A Lethal Company mod that turns the Company moon into a home base. Bring scrap b
 
 > **Status: early development.** It's playable and being tested. Expect rough edges.
 
+**Stuck, or want every detail? [Read the wiki](wiki/Home.md).** It's full of spoilers: it explains every mechanic.
+
 ## Installing
 Get it from Thunderstore: **[9_7_8-CompanyRnD](https://thunderstore.io/c/lethal-company/p/9_7_8/CompanyRnD/)** (install with a mod manager such as r2modman or the Thunderstore app). Requires **BepInExPack** and **LethalLib**. Everyone in the lobby needs the mod. It's tested alongside **More Company** and **Lategame Upgrades**.
 

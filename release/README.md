@@ -12,6 +12,8 @@ The Company moon becomes your research base. Robots stand at benches outside the
 
 **Every piece of scrap can be researched, including modded scrap.** Modded moons are picked up automatically too. See below for how it all works with other mods.
 
+**Stuck? [The wiki](https://github.com/9-7-8/company-rnd/blob/master/wiki/Home.md) explains everything (spoilers!).**
+
 ---
 
 ## How it works
