@@ -84,6 +84,34 @@ This page shows what each item can research, using the default settings and no e
 
 None of these need a closest match. Each one already feeds a project that never runs out.
 
+## How the best moons are worked out
+Each [item page](All-Items.md) lists its best moons, if its scrap is in the moons' normal lists. The data comes from the game (v81) with no mods that change scrap or moons. Then this mod's scrap is added.
+
+For each moon:
+
+**average pieces x combined weight of the useful scrap / total weight of all the scrap**
+
+1. **Average pieces:** the game picks a random whole number, starting from the moon's minimum. **It never picks the maximum,** unless both are the same. It multiplies the number by its scrap amount multiplier, then cuts off any fraction. That multiplier is 1 in this data. We do this for every possible number, then work out the average.
+2. **Mineshafts have 6 more pieces,** added after the multiplier. The average uses the chance of the moon having a mineshaft. A visit to a mineshaft has more scrap than the same moon with a different building and the same random number. If there's no building data, we don't add any, and the moon is marked *less certain*.
+3. **Useful scrap:** every piece of scrap that works for the item, all added together. If scrap is listed twice on a moon, both weights count. Scrap with a weight of 0 isn't counted as being found there.
+4. **Scrap from this mod:** the [Broken teleporter core](Item-Broken-teleporter-core.md) (12), [Cracked jetpack thruster](Item-Cracked-jetpack-thruster.md) (14) and [Broken robot](Item-Broken-robot.md) (8) are added to each moon. This adds **34** to each moon's total, so the game's own scrap has a slightly smaller share.
+5. **The extra Broken robot:** this is only counted on the Broken robot page. If the normal scrap doesn't include one, the mod adds one on top. We add the chance of that happening to the average. This assumes each piece is picked separately, and that there's always somewhere to put the extra robot.
+
+The moons with the most useful pieces come first. **The route cost doesn't change the order,** except when there's a tie. If no free moon is in the top five, the best one is listed below. If the game has no route price for a moon, it says *Not known*, and comes after known prices in a tie.
+
+**Dine:** the game's data says it has 200 to 250 pieces, and many of them are body parts. With this data, it has many more useful pieces for recipes that use those. The game's code can use the same spot more than once, but **nobody has landed there to count the pieces for this wiki.** That's why its numbers say *from the game's data, not counted in the game*. They might not match a real visit.
+
+### What's left out
+- **Days with mostly one item.** The game picks 21 out of every 500 landings for this, but it cancels some of them.
+- **Challenge moons,** because they have their own rules.
+- **Anything the game places separately,** such as the Apparatus, bee hives and key items. If an item page says something is placed separately, it can still be on moons. It just isn't in the average.
+- **Anything inside gifts,** and anything enemies or other events might drop.
+- **Weather,** if it changes how much scrap there is.
+- **Creatures, turrets and landmines,** so specimens, tissue samples and packed-up traps aren't in these averages.
+- **Anything another mod changes,** and how hard scrap is to reach or carry.
+
+The game and other mods can also change the rules in an update. **These are averages, not promises. What you find each visit is random.**
+
 ## Vanilla gear
 Some gear has extra uses because of its name. The Kitchen knife and Shotgun count as scrap, so they're in the table above too.
 

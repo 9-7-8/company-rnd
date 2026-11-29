@@ -4,6 +4,8 @@
 
 You can upgrade 16 of the game's own items, and you don't need to unlock them first. Put the item itself on a bench, or use scrap from its recipe. Upgrades apply to every normal copy the crew has or finds.
 
+**Item pages:** [Boombox](Item-Boombox.md), [Extension ladder](Item-Extension-ladder.md), [Flashlight](Item-Flashlight.md), [Jetpack](Item-Jetpack.md), [Kitchen knife](Item-Kitchen-knife.md), [Lockpicker](Item-Lockpicker.md), [Pro-flashlight](Item-Pro-flashlight.md), [Radar-booster](Item-Radar-booster.md), [Shotgun](Item-Shotgun.md), [Shovel](Item-Shovel.md), [Spray paint](Item-Spray-paint.md), [Stun grenade](Item-Stun-grenade.md), [TZP-Inhalant](Item-TZP-Inhalant.md), [Walkie-talkie](Item-Walkie-talkie.md), [Weed killer](Item-Weed-killer.md), [Zap gun](Item-Zap-gun.md).
+
 ## Recipes
 A tag means any item with that tag. [Scrap list](Scrap-List.md) shows which vanilla items have each one. The last column shows which upgrade paths each item has.
 

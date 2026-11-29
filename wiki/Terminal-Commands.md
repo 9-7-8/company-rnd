@@ -20,6 +20,8 @@ Use these on the ship's terminal. Capital letters don't matter. `RND` and `CRD` 
 
 You can only order things from the store. The other pages just show information. To start research or make gear, go to a bench at the Company. See [Research](Research.md).
 
+[Messages and tips](Messages-and-Tips.md) explains the messages these pages can show.
+
 ## Ordering gear
 **Example:** once you've unlocked the Flare Pack, type `CRD STORE flare 3` to order three.
 

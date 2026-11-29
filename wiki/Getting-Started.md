@@ -57,4 +57,6 @@ If there's no tip, the scrap can still be useful. By default, the tip doesn't sa
 
 **If you've changed your interact key:** benches still use **E**, even though the prompt shows your own key. Packing up traps uses your own interact key, and moving stations uses your own build mode key.
 
-Next: [Research](Research.md)
+See [Keys and prompts](Keys-and-Prompts.md) for every key, and [Glossary](Glossary.md) for any new words.
+
+Next: [Research](Research.md), then [Planning your research](Planning-Your-Research.md)

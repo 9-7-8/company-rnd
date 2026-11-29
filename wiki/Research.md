@@ -2,6 +2,8 @@
 
 > **Spoilers:** this page explains how everything works.
 
+**Item pages:** [Broken robot](Item-Broken-robot.md), [Broken teleporter core](Item-Broken-teleporter-core.md), [Cracked jetpack thruster](Item-Cracked-jetpack-thruster.md).
+
 ## The rules
 ![A research bench from above](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/bench-above.jpg)
 

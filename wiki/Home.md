@@ -17,20 +17,29 @@ The bench in these pictures is new, and comes with the next update. Version 0.5.
 - [Research](Research.md): benches, timing and how costs grow.
 - [Scrap list](Scrap-List.md): what every piece of the game's scrap can research.
 - [Buying and making gear](Buying-and-Making-Gear.md): prices, the store, kits and free gear.
+- [Planning your research](Planning-Your-Research.md): long-term plans, total costs and what opens what.
+- [Glossary](Glossary.md): what the words on this wiki mean.
 
 ## Upgrades and gear
+- [All items](All-Items.md): a page for every item, with all its upgrade tables.
 - [Upgrading vanilla items](Upgrading-Vanilla-Items.md): shovels, flashlights, jetpacks and more.
 - [Wearable gear](Wearable-Gear.md): effects that stay on you.
 - [Usable gear](Usable-Gear.md): beacons, jammers and other gadgets.
 - [Weapons](Weapons.md): grenades, mines, a hammer and guns.
 - [Specimens](Specimens.md): catching creatures, and the gear they make.
+- [How things combine](How-Things-Combine.md): what stacks, what multiplies and what doesn't.
 
 ## The base
 - [Robots](Robots.md): finding, repairing, naming and colours.
 - [The Company base](The-Company-Base.md): storage, furniture and packed-up traps.
 - [Terminal commands](Terminal-Commands.md): the store and information pages.
+- [Keys and prompts](Keys-and-Prompts.md): every key, and what each prompt means.
+- [Messages and tips](Messages-and-Tips.md): why each message appears, and what to do.
+- [What you keep and lose](What-You-Keep-and-Lose.md): dying, getting fired, quitting, crashes and deleted saves.
+- [Playing together](Playing-Together.md): who can do what, joining late and changing hosts.
 
 ## Setting it up
+- [Problems and fixes](Problems-and-Fixes.md): adding or removing the mod, backups, fixes and reporting bugs.
 - [Settings](Settings.md): every config setting.
 - [Other mods](Other-Mods.md): modded scrap, and tags for mod authors.
 - [Modded scrap list](Modded-Scrap-List.md): scrap from 16 mods with hand-picked uses.
