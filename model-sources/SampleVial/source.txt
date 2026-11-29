@@ -1,0 +1,9 @@
+item: sample-vial
+file: sample-vial.glb (Sketchfab's GLB, smallest texture size offered: as uploaded px; untouched)
+model: Vial
+url: https://sketchfab.com/3d-models/vial-a2b74d30bacb448b9d9ee8667fb22b66
+author: Burnt_Squib (@Burnt_Squib)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 300
+credit: "Vial" (https://sketchfab.com/3d-models/vial-a2b74d30bacb448b9d9ee8667fb22b66) by Burnt_Squib is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

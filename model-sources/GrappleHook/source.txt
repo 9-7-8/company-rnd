@@ -1,0 +1,6 @@
+model: Grapple Gun Low Poly / Claw
+author: Shaz (@shaz13)
+url: https://sketchfab.com/3d-models/grapple-gun-low-poly-claw-24597965a6bd40da9e6c5f81a3bbfe9d
+licence: CC Attribution 4.0
+licence link: https://creativecommons.org/licenses/by/4.0/
+note: also used for GrappleClaw

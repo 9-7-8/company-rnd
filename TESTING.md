@@ -12,7 +12,8 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 `sh tools/selftest.sh` starts the game itself (profile RnD-SelfTest: only Company R&D and LethalLib; any other profile
 can be named), hosts LAN on a throwaway save that is deleted afterwards, runs scripted checks and quits. Results go to
 `BepInEx/CompanyRnD-selftest.txt` in the profile. It refuses to start while the game is open, and gives up after 15 min.
-**Version 0.5.1: all 118 checks pass on RnD-SelfTest (2026-11-28).** (That build was numbered 0.6.0. Only the version number has changed since.) New in 0.5.1:
+**Version 0.5.1:** an earlier build (numbered 0.6.0 then) passed all 118 checks on RnD-SelfTest (2026-11-28). **The new models were added after that, and their checks haven't been run yet:** each item with a new model is
+picked up and checked to show only that model, with screenshots saved in `BepInEx/CompanyRnD-looks` in the profile. New in 0.5.1:
 - **`CRD STORE`:** unlocked gear is listed and found by name, and the passive gear and its kits aren't in the game's own store. An order
   with the wrong total is refused; a real one is charged and queued, and nothing is given early. Orders aren't saved while landed.
 - **Delivery:** the dropship lands at the Company with only our order, opens by itself and brings the kit.
@@ -55,6 +56,8 @@ could be packed up and before the hidden-item fix.
 - [ ] Buy a kit, pick it up and use it: it disappears and the effect starts. A second one says you already have it.
 - [ ] The effects list: where it sits, whether it's readable, whether it overlaps anything, **J**, and both settings.
 - [ ] The bench menu has no buy buttons.
+- [ ] The new models: size and angle in hand, on the ground and on another player; swinging the hammer; pulling the pin on and
+  throwing the Frag Grenade and Portable Mine. `crd turn x y z` turns the held model.
 
 ## Not tested since the hidden-item fix
 - [ ] Quit to the menu, reload the save, and check that our items in the ship are still there. A broken robot's colour

@@ -1,0 +1,5 @@
+model: Jar
+author: CreativeTrio
+url: https://poly.pizza/m/XGe3q5zQ5s
+licence: CC0 1.0
+licence link: https://creativecommons.org/publicdomain/zero/1.0/

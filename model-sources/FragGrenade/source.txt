@@ -1,0 +1,9 @@
+item: frag-grenade
+file: frag-grenade.glb (Sketchfab's GLB, smallest texture size offered: as uploaded px; untouched)
+model: Low-Poly M67
+url: https://sketchfab.com/3d-models/low-poly-m67-c233d27d001d4d19aab9f35bf171f1a5
+author: TastyTony (@TastyTony)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 1046
+credit: "Low-Poly M67" (https://sketchfab.com/3d-models/low-poly-m67-c233d27d001d4d19aab9f35bf171f1a5) by TastyTony is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

@@ -11,20 +11,20 @@ using NetworkPrefabs = LethalLib.Modules.NetworkPrefabs;
 namespace CompanyRnD
 {
     /// <summary>Weapons (TECH-TREE "Weapons").
-    /// - Breaching Hammer, Frag Grenade, Portable Mine: recoloured copies of the vanilla shovel and stun grenade,
-    ///   made when the game starts its network (copies of game objects can only be made once they exist).
+    /// - Breaching Hammer, Frag Grenade, Portable Mine: copies of the vanilla shovel and stun grenade with our own
+    ///   models (recoloured if a model is missing), made when the game starts its network (copies of game objects can only be made once they exist).
     /// - Company Shotgun: the vanilla shotgun plus shells.
     /// - Portable Mine: places a real vanilla landmine, which enemies can set off too.
     /// - Turret SMG, Arc Rifle, Shrink Ray, Freeze Ray: battery guns (GearItem), recharged on the ship's charger.</summary>
     internal static class Weapons
     {
-        internal class Copy { public string GearId, Name, From; public Color Tint; public Item Item; public GameObject Prefab; }
+        internal class Copy { public string GearId, Name, From, Model; public float Size = 1f; public Vector3 Turn; public Color Tint; public Item Item; public GameObject Prefab; }
         public const string HammerName = "Breaching Hammer", FragName = "Frag Grenade", MineName = "Portable Mine";
         static readonly List<Copy> copies = new List<Copy>
         {
-            new Copy { GearId = "hammer", Name = HammerName, From = "Shovel", Tint = new Color(1f, 0.55f, 0.25f) },
-            new Copy { GearId = "frag", Name = FragName, From = "Stun grenade", Tint = new Color(0.45f, 0.6f, 0.3f) },
-            new Copy { GearId = "mine", Name = MineName, From = "Stun grenade", Tint = new Color(1f, 0.5f, 0.15f) },
+            new Copy { GearId = "hammer", Name = HammerName, From = "Shovel", Model = "BreachingHammer", Tint = new Color(1f, 0.55f, 0.25f) },
+            new Copy { GearId = "frag", Name = FragName, From = "Stun grenade", Model = "FragGrenade", Tint = new Color(0.45f, 0.6f, 0.3f) },
+            new Copy { GearId = "mine", Name = MineName, From = "Stun grenade", Model = "PortableMine", Size = 1.2f, Tint = new Color(1f, 0.5f, 0.15f) },
         };
         static bool made;
 
@@ -67,6 +67,7 @@ namespace CompanyRnD
                     var node = scan.AddComponent<ScanNodeProperties>();
                     node.headerText = c.Name; node.subText = "Company R&D gear"; node.nodeType = 0; node.maxRange = 13; node.minRange = 1; node.requiresLineOfSight = true;
                 }
+                if (!UseModel(go, c))
                 foreach (var r in go.GetComponentsInChildren<Renderer>(true))
                     r.sharedMaterials = r.sharedMaterials.Select(m => Tint(m, c.Tint)).ToArray();
                 var sg = go.GetComponent<StunGrenadeItem>();
@@ -81,6 +82,34 @@ namespace CompanyRnD
                 Plugin.Log.LogInfo($"Made {c.Name} from the vanilla {c.From}.");
             }
         }
+
+        /// <summary>Puts our model in place of the copied one: centred where that was, with its longest side the same length
+        /// (times Size). The old renderers are removed, not hidden: the game turns hidden ones back on whenever the item
+        /// is pocketed or taken out.</summary>
+        static bool UseModel(GameObject go, Copy c)
+        {
+            var own = Stations.Bundle?.LoadAsset<GameObject>("CompanyRnD_Prop_" + c.Model);
+            if (own == null) { Plugin.Log.LogWarning($"{c.Name}: no model {c.Model}; using a recoloured {c.From}"); return false; }
+            var copy = Stations.VisualCopy(go);
+            var was = UsableItems.MeshBounds(copy);
+            Object.DestroyImmediate(copy);
+            var look = Object.Instantiate(own);
+            var now = UsableItems.MeshBounds(look);
+            if (was == null || now == null) { Object.DestroyImmediate(look); return false; }
+            foreach (var r in go.GetComponentsInChildren<Renderer>(true))
+                if (r is MeshRenderer || r is SkinnedMeshRenderer) Object.DestroyImmediate(r, true);
+            look.name = "Look";
+            look.transform.SetParent(go.transform, false);
+            // the copied item's own scale applies to everything inside it: undo it, since "was" already includes it
+            var s = go.transform.localScale;
+            look.transform.localPosition = new Vector3(was.Value.center.x / s.x, was.Value.center.y / s.y, was.Value.center.z / s.z);
+            look.transform.localRotation = Quaternion.Euler(c.Turn);
+            look.transform.localScale = Vector3.one * (Longest(was.Value.size) / Longest(now.Value.size) * c.Size / s.x);
+            foreach (var t in look.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = go.layer;
+            go.GetComponent<GrabbableObject>().mainObjectRenderer = look.GetComponentInChildren<MeshRenderer>();
+            return true;
+        }
+        static float Longest(Vector3 v) => Mathf.Max(0.001f, v.x, v.y, v.z);
 
         static Material Tint(Material src, Color tint)
         {

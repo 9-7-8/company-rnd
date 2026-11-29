@@ -1,0 +1,9 @@
+item: flare-pack
+file: flare-pack.glb (Sketchfab's GLB, smallest texture size offered: 1024 px; untouched)
+model: Road Flare
+url: https://sketchfab.com/3d-models/road-flare-6feaf4983671498fb8bedaa7c8a9708e
+author: amt16 (@amt16)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 656
+credit: "Road Flare" (https://sketchfab.com/3d-models/road-flare-6feaf4983671498fb8bedaa7c8a9708e) by amt16 is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

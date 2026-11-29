@@ -1,0 +1,5 @@
+model: pipe-large-valve (Factory Kit)
+author: Kenney
+url: https://kenney.nl/assets/factory-kit
+licence: CC0 1.0
+licence link: https://creativecommons.org/publicdomain/zero/1.0/

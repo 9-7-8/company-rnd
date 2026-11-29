@@ -1,0 +1,9 @@
+item: breaching-hammer
+file: breaching-hammer.glb (Sketchfab's GLB, smallest texture size offered: 1024 px; untouched)
+model: Sledgehammer
+url: https://sketchfab.com/3d-models/sledgehammer-47cd51a364154d10aaf794fa03ec4b5a
+author: MaX3Dd (@MaX3Dd)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 626
+credit: "Sledgehammer" (https://sketchfab.com/3d-models/sledgehammer-47cd51a364154d10aaf794fa03ec4b5a) by MaX3Dd is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

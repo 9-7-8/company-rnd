@@ -1,0 +1,5 @@
+model: Mesh_Camera_02 (200+ Free Low Poly Assets)
+author: FlakDeau
+url: https://flakdeau19.itch.io/low-poly-asset-pack
+licence: CC0 1.0
+licence link: https://creativecommons.org/publicdomain/zero/1.0/

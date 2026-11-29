@@ -13,7 +13,7 @@ Get it from Thunderstore: **[9_7_8-CompanyRnD](https://thunderstore.io/c/lethal-
 - **Timing:** research finishes on the next **100% buying day**, the quota deadline.
 - **The scrap is the cost.** There's no credit fee: you give up the scrap instead of selling it. Changed your mind? Take it back off the bench (**E**) before you leave that day.
 - **Getting gear, two ways.** **Buy** it with ship credits by typing `CRD STORE` on the ship's terminal, from anywhere, and it comes by dropship. Or have a robot **make** it for free at its bench (**E** with empty hands): by the deadline day there's one per player, wrapped up on its bench. Look at the package and press **E** to take one. The robot keeps making more each quota until you stop it.
-- **Kits:** passive gear you buy (Featherfall, Plating and so on) comes as a kit. Pick it up and use it (**LMB**) to turn the effect on for yourself, at the levels researched when you use it. It won't let you waste one on an effect you already have that's at least as good. Passive gear made by a robot turns on when you take it.
+- **Kits:** passive gear you buy (Featherfall, Plating and so on) comes as a kit (a red toolbox). Pick it up and use it (**LMB**) to turn the effect on for yourself, at the levels researched when you use it. It won't let you waste one on an effect you already have that's at least as good. Passive gear made by a robot turns on when you take it.
 - **Effects list:** the left of the screen shows which of the mod's effects are on you and how long each has left: seconds for short ones (Stim Shot, Shade Cloak, spore cloud cover, and the LIDAR Pulse and Trap Jammer you used), otherwise moons or quotas. **J** hides or shows it. The config can turn it off for good or change the key.
 - **Improving gear:** researching the same thing again improves one **track**: **effect** (stronger), **duration** (lasts longer: one moon → one quota → several quotas → permanent, or more uses for usable gear), **yield** (more per purchase or production run) or **cooldown** (shorter wait between uses). Each step needs more copies of the scrap: 1, 2, 4, 8…
 - **Every piece of scrap has a use**, modded scrap included, and each one has at least one project that never runs out (unless the settings turn all of those off). Players' bodies can't be researched.
@@ -36,30 +36,30 @@ Each piece of gear only works for the player who took it.
 | Float Vest | Sink more slowly, hold your breath longer | Rubber Ducky, Plastic fish, `floaty` |
 
 ### Usable gear
-Carried like any item (into your hands, not the utility belt); **LMB** uses it. Bought gear comes by dropship; gear a robot made appears at your feet when you take it. How many **uses** are left shows in the tips at the top right, and the **battery bar shows the cooldown** refilling after each use. Some have their own small models; the rest are recoloured vanilla items, and no two items look alike.
+Carried like any item (into your hands, not the utility belt); **LMB** uses it. Bought gear comes by dropship; gear a robot made appears at your feet when you take it. How many **uses** are left shows in the tips at the top right, and the **battery bar shows the cooldown** refilling after each use. Most have their own small models; the rest are recoloured vanilla items.
 | Gear | Looks like | Does | Researched from |
 |---|---|---|---|
 | Recall Beacon | a big old brick phone | Teleports you to the ship. At level 1 you drop what you're carrying; from level 2 you keep it | Broken teleporter core (new scrap) |
 | Relay Beacon | a little radio | First use marks the spot; the next use teleports you back to it. Needs Recall Beacon | Broken teleporter core |
 | LIDAR Pulse | a camera | Covers every wall, floor and ceiling around you in glowing dots for a few seconds (only you see them) | Laser pointer, `optics` |
 | Trap Jammer | an MP3 player | Shuts off nearby turrets and mines for a while, with a whine, a yellow ring sweeping out and a ring around each thing it switched off | Remote, `electronic` |
-| Scare Horn | a red air horn | A blast that stuns nearby enemies for a moment | Airhorn, Clown horn, `noisy` |
+| Scare Horn | a megaphone | A blast that stuns nearby enemies for a moment | Airhorn, Clown horn, `noisy` |
 | Stim Shot | a green bottle | Full stamina and a burst of speed, with a hiss, a jolt and green sparks | Flask, Chemical jug, `chemical` |
-| Flare Pack | a red old phone | Drops a bright flare that everyone can see | Old phone, `light` |
+| Flare Pack | a road flare | Drops a bright flare that everyone can see | Old phone, `light` |
 
 **Tracks:** **effect** makes it stronger, **duration** gives more uses (1, 3, 5…, unlimited once permanent), **yield** gives more per purchase or production run, and **cooldown** shortens the wait between uses (never under 1 s).
 
 ### Weapons
 | Weapon | What it is | Does | Researched from |
 |---|---|---|---|
-| Breaching Hammer | an orange shovel | Hits twice as hard as a shovel and breaks locked doors open | Large axle, Big bolt, `metal` |
-| Portable Mine | an orange stun grenade | Pull the pin and throw it like a stun grenade; when its timer runs out it quietly arms as a real landmine where it lies. Enemies set it off too | Easter egg, Disarmed landmine, `explosive` |
-| Frag Grenade | a green stun grenade | Explodes instead of flashing. Needs Portable Mine | Easter egg, `explosive` |
+| Breaching Hammer | a sledgehammer | Hits twice as hard as a shovel and breaks locked doors open | Large axle, Big bolt, `metal` |
+| Portable Mine | a block of explosive with a keypad | Pull the pin and throw it like a stun grenade; when its timer runs out it quietly arms as a real landmine where it lies. Enemies set it off too | Easter egg, Disarmed landmine, `explosive` |
+| Frag Grenade | a round green grenade | Explodes instead of flashing. Needs Portable Mine | Easter egg, `explosive` |
 | Company Shotgun | the vanilla shotgun | A shotgun and two shells | Shotgun, Ammo |
 | Turret SMG | the turret's gun, without its legs | Quick shots with a muzzle flash: 1 damage each, enemies flinch back | Shotgun, Disarmed turret, `electronic` |
 | Arc Rifle | a glowing green flashlight | A green crackling beam that damages and stuns; kills small enemies | Apparatus |
-| Shrink Ray | a glowing magenta flashlight | A magenta beam that shrinks an enemy to half size for a while. Needs Arc Rifle | Apparatus, Magnifying glass, `optics` |
-| Freeze Ray | a glowing blue flashlight | A blue beam. Each hit chills an enemy and slows it more; enough hits (4, fewer with upgrades) freeze it solid for a few seconds, and a frozen enemy takes **double damage** from anything. Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
+| Shrink Ray | a red retro ray gun | A magenta beam that shrinks an enemy to half size for a while. Needs Arc Rifle | Apparatus, Magnifying glass, `optics` |
+| Freeze Ray | a pale blue pistol | A blue beam. Each hit chills an enemy and slows it more; enough hits (4, fewer with upgrades) freeze it solid for a few seconds, and a frozen enemy takes **double damage** from anything. Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
 
 The four guns run on a **battery** (the battery is the magazine) and recharge on the ship's charger. Their **effect** track raises damage, and their **battery** track gives more shots per charge.
 
@@ -269,18 +269,18 @@ The defaults play exactly like the mod without them. **The host's settings apply
 - **Models:** Blender 4.4 and Unity **2022.3.62f2** (the game's exact version).
   - The Unity-ready models are in `unity-assets/`.
   - `unity-project/Assets/Editor/BundleBuilder.cs` builds them into the `companyrnd` asset bundle headlessly.
-  - The scripts in `tools/` rebuild `unity-assets/` from the original downloads:
+  - The original downloads are in [`model-sources/`](model-sources/README.md), each with its source and licence. The scripts in `tools/` make `unity-assets/` from them:
     - Robot: [Robot M.A.N.U.L. on Sketchfab](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d)
     - Bench: [Tool Table on Sketchfab](https://sketchfab.com/3d-models/tool-table-d0f262cd5b4f440fa3db4e5ab4595902)
   - The robot's animations and the curled-up broken robot are posed by script in `tools/blender_robot_anim.py`.
-  - Gear and scrap props are made with `tools/blender_bake_prop.py`: one mesh, a small triangle budget and one 128 px texture each.
+  - Gear and scrap props are made with `tools/blender_bake_prop.py`: one mesh, a small triangle budget and one small texture each. `tools/glb_old_colours.py` first fixes the colours in some older .glb files; `tools/recolour_prop.py` makes a texture pale so it can be tinted in game.
   - `sh tools/build_all.sh` does everything: props into Unity, the bundle, then the mod. Unity Hub has to be running (it holds the licence). The build won't install into the profile while the game is running.
 
 ## Licence
 - **Code** (everything in `src/`, `tools/` and `unity-project/Assets/Editor/`): **GPL-3.0**, see [LICENSE](LICENSE).
-- **3D models and textures** (`unity-assets/`) are **not GPL**. Each folder has its own `LICENSE.md`, and there are credits in [CREDITS.md](CREDITS.md):
+- **3D models and textures** (`unity-assets/` and the originals in `model-sources/`) are **not GPL**. The originals are included so anyone can change and rebuild them. Each `unity-assets/` folder has its own `LICENSE.md`, each original has a `source.txt`, and there are credits in [CREDITS.md](CREDITS.md):
   - Robot and broken robot: CC BY 4.0, by Andrei Milin
   - Bench: CC BY-NC-SA 4.0, by Percy
-  - Gear and scrap props (`unity-assets/Props/`): CC0 (Quaternius, FlakDeau, GualtierisGG, Kenney, CreativeTrio), and the Ceiling Hook's grapple gun, CC BY 4.0, by Shaz
+  - Gear and scrap props (`unity-assets/Props/`): CC0 (Quaternius, FlakDeau, GualtierisGG, Kenney, CreativeTrio), the Ceiling Hook's grapple gun, CC BY 4.0, by Shaz, and 13 more CC BY 4.0 models (artists in CREDITS.md)
 
   Because the bench is NonCommercial, this mod is and will stay **free**.

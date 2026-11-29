@@ -1,0 +1,6 @@
+model: Tool Table
+author: Percy (@PercyLad)
+url: https://sketchfab.com/3d-models/tool-table-d0f262cd5b4f440fa3db4e5ab4595902
+licence: CC Attribution-NonCommercial-ShareAlike 4.0
+licence link: https://creativecommons.org/licenses/by-nc-sa/4.0/
+note: tagged NoAI by its author on Sketchfab (seen 2026-11-28). Please don't use it with generative AI or to train AI.

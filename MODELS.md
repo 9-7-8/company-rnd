@@ -49,10 +49,13 @@ licence: <exactly as shown, e.g. CC Attribution>
 ## Licences: check before downloading
 - **Fine:** CC0, CC Attribution (CC-BY). CC-BY means crediting the artist; I'll keep a credits file from the `source.txt` files.
 - **Fine: NonCommercial (NC) and ShareAlike (SA)** (corrected 2026-11-27, the user). The mod is free, with its source public, so it counts as noncommercial. It must never be sold or paywalled. With SA, our changed version of the model stays under the same licence; note that in CREDITS.md.
+- **Originals go in the repo (the user, 2026-11-28: "Include the models in the repo if their license allows it, in the spirit of gpl"):** put each used model's untouched files in `model-sources/<Prop>/` with a `source.txt`. Leave out models we don't use.
+- **The bench is tagged NoAI** (found 2026-11-28, after it was already in the mod). The user hasn't decided whether to replace it. Don't convert or preview it with Claude.
+- **Also skip (Claude's choice, 2026-11-28):** anything tagged **NoAI** (Claude does the conversion), and anything made on commission for someone else, because the client may own some of the rights.
 - **Not fine:** NoDerivatives (ND), because we have to change the model. Also avoid Sketchfab Store purchases ("Standard" or "Editorial" licence), because their terms limit redistribution. Mod files can be unpacked, so treat them as redistributed.
 
-## Still recoloured game items (2026-11-28)
-Checked in the code. Claude on the main PC was asked for these on 2026-11-28, under the licence rules above. "Looks like" is the game item each one borrows.
+## Recoloured game items (2026-11-28)
+**Two still need models: the Arc Rifle and the Music Box Decoy.** Claude on the main PC found models for every item below. All are CC BY 4.0, and all but those two are in the mod: the Arc Rifle's model was tagged NoAI, and the music box was made on commission for another game. Replacements were asked for on 2026-11-28. "Looks like" is the game item each one used to borrow (those two still do).
 
 | Item | Looks like | Folder |
 |---|---|---|
@@ -71,7 +74,7 @@ Checked in the code. Claude on the main PC was asked for these on 2026-11-28, un
 | Shade Cloak | Tragedy mask | `shade-cloak` |
 | Music Box Decoy | Toy robot | `music-box-decoy` |
 
-**Recolours of our own models:** the 7 specimens share the Specimen Jar's model, and the 4 tissue samples share the Stim Shot's bottle (a separate vial is optional). **Copied from the game on purpose:** the Turret SMG, Disarmed turret, Disarmed landmine, Company Shotgun and (stock) items.
+**Recolours of our own models:** the 7 specimens share the Specimen Jar's model, and the 4 tissue samples share a vial. **Copied from the game on purpose:** the Turret SMG, Disarmed turret, Disarmed landmine, Company Shotgun and (stock) items.
 
 ## Models still needed (2026-11-27, replaced by the list above)
 Usable gear currently borrows recoloured vanilla models (remote, laser pointer, air horn, flask, old phone, Magic 7 ball). A real model replaces each one when found. Also not needed: a shelf (ship furniture moved outside does that job).

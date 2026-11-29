@@ -1,0 +1,9 @@
+item: freeze-ray
+file: freeze-ray.glb (Sketchfab's GLB, smallest texture size offered: 1024 px; untouched)
+model: Low Poly Freeze Ray
+url: https://sketchfab.com/3d-models/low-poly-freeze-ray-f4858d8ce737435e9723343f54e24166
+author: uriuck (@uriuck)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 802
+credit: "Low Poly Freeze Ray" (https://sketchfab.com/3d-models/low-poly-freeze-ray-f4858d8ce737435e9723343f54e24166) by uriuck is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

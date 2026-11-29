@@ -1,0 +1,9 @@
+item: gear-kit
+file: gear-kit.glb (Sketchfab's GLB, smallest texture size offered: 1024 px; untouched)
+model: Old Tool Box
+url: https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305
+author: Марк (@Mark-kon)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 904
+credit: "Old Tool Box" (https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

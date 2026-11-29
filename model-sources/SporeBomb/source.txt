@@ -1,0 +1,9 @@
+item: spore-bomb
+file: spore-bomb.glb (Sketchfab's GLB, smallest texture size offered: 256 px; untouched)
+model: Grobbo Alien Egg
+url: https://sketchfab.com/3d-models/grobbo-alien-egg-9380040594d646d781675ae664673db7
+author: Daniel Hudson (@fireglowstudios)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 474
+credit: "Grobbo Alien Egg" (https://sketchfab.com/3d-models/grobbo-alien-egg-9380040594d646d781675ae664673db7) by Daniel Hudson is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

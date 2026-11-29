@@ -1,0 +1,9 @@
+item: slime-trap
+file: slime-trap.glb (Sketchfab's GLB, smallest texture size offered: 1024 px; untouched)
+model: Jar of slime
+url: https://sketchfab.com/3d-models/jar-of-slime-b3750119a1bd4c808924c1028191c5f4
+author: tamminen (@tamminen)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 3876
+credit: "Jar of slime" (https://sketchfab.com/3d-models/jar-of-slime-b3750119a1bd4c808924c1028191c5f4) by tamminen is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).

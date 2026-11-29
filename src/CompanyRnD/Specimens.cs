@@ -36,11 +36,11 @@ namespace CompanyRnD
             return n == "" ? null : Kinds.FirstOrDefault(k => k.Enemy.Contains(n));
         }
 
-        /// <summary>The specimen and sample items: our jar model (or a small bottle for samples).</summary>
+        /// <summary>The specimen and sample items: our jar model (or a vial for samples).</summary>
         public static void Register()
         {
             foreach (var k in Kinds)
-                UsableItems.Make(null, k.Item, k.Big ? "Flask" : "Jar of pickles", k.Big ? "StimShot" : "SpecimenJar",
+                UsableItems.Make(null, k.Item, k.Big ? "Flask" : "Jar of pickles", k.Big ? "SampleVial" : "SpecimenJar",
                     k.Tint, scrap: true, rarity: 0, min: k.Big ? 60 : 40, max: k.Big ? 120 : 90, weight: k.Big ? 1.03f : 1.1f);
         }
 
