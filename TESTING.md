@@ -90,7 +90,7 @@ could be packed up and before the hidden-item fix.
 
 ## How a test run works
 1. **You** do the steps below.
-2. **Then just tell me you're done.** I read the `[RNDTEST]` lines from `BepInEx\CompanyRnD-tests.log` in the HomeBase-dev profile, which keeps every session.
+2. **Then just tell me you're done.** I read the `[RNDTEST]` lines from `BepInEx\CompanyRnD-tests.log` in whichever profile you played (builds now go to RnD-SelfTest, not HomeBase-dev), which keeps every session.
 3. Things marked **(look)** only your eyes can judge: tell me what you saw.
 
 **Setup:** in orbit, `crd test` sets up the whole kit, then flies you to Gordion:
