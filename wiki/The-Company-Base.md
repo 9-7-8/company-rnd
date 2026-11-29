@@ -2,11 +2,13 @@
 
 > **Spoilers:** this page explains how everything works.
 
+**Item pages:** [Disarmed landmine](Item-Disarmed-landmine.md), [Disarmed turret](Item-Disarmed-turret.md).
+
 ## Storage
 Items you leave outside the ship at the Company are there again on your next visit.
 
 - The host's game saves where each item is, which way it's turned, its scrap value and its battery charge. It also saves anything that item normally saves about itself, such as its uses left.
-- It saves them when the ship leaves, and whenever the game saves while you're there. If the game closes before either of those, recent changes are lost.
+- It saves them when the ship leaves, and whenever the game saves while you're there. **If the game crashes before either of those, you could lose everything stored there,** because the saved list is emptied when the items are put back. See [What you keep and lose](What-You-Keep-and-Lose.md).
 - The items come back about 1.5 seconds after the Company's map loads. They appear 10 cm above where they were, then drop onto the floor or shelf below.
 - Anything in the ship, or that someone is carrying, isn't included.
 - If an item isn't in the game any more, such as after removing its mod, it doesn't come back. It's also removed from storage.

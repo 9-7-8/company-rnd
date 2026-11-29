@@ -1,0 +1,1707 @@
+{
+ "game": "v81",
+ "about": "From the running game (v81), 2026-11-29, with no mods that change scrap or moons. min_scrap and max_scrap are the game's own numbers: the maximum is never reached, and building type 4 (mineshaft) adds 6 pieces.",
+ "amount_multiplier": 1.0,
+ "moons": [
+  {
+   "name": "41 Experimentation",
+   "scene": "Level1Experimentation",
+   "cost": 0,
+   "risk": "D",
+   "min_scrap": 8,
+   "max_scrap": 12,
+   "buildings": [
+    {
+     "type": 0,
+     "rarity": 300
+    },
+    {
+     "type": 1,
+     "rarity": 1
+    },
+    {
+     "type": 4,
+     "rarity": 3
+    }
+   ],
+   "scrap": [
+    {
+     "item": "Airhorn",
+     "rarity": 3
+    },
+    {
+     "item": "Big bolt",
+     "rarity": 80
+    },
+    {
+     "item": "Bottles",
+     "rarity": 19
+    },
+    {
+     "item": "Candy",
+     "rarity": 2
+    },
+    {
+     "item": "Cash register",
+     "rarity": 3
+    },
+    {
+     "item": "Clown horn",
+     "rarity": 3
+    },
+    {
+     "item": "Cookie pan",
+     "rarity": 5
+    },
+    {
+     "item": "Dust pan",
+     "rarity": 32
+    },
+    {
+     "item": "Easter egg",
+     "rarity": 5
+    },
+    {
+     "item": "Egg beater",
+     "rarity": 10
+    },
+    {
+     "item": "Flask",
+     "rarity": 42
+    },
+    {
+     "item": "Gift",
+     "rarity": 17
+    },
+    {
+     "item": "Gold bar",
+     "rarity": 1
+    },
+    {
+     "item": "Homemade flashbang",
+     "rarity": 22
+    },
+    {
+     "item": "Jar of pickles",
+     "rarity": 10
+    },
+    {
+     "item": "Large axle",
+     "rarity": 80
+    },
+    {
+     "item": "Laser pointer",
+     "rarity": 4
+    },
+    {
+     "item": "Metal sheet",
+     "rarity": 88
+    },
+    {
+     "item": "Plastic fish",
+     "rarity": 12
+    },
+    {
+     "item": "Ring",
+     "rarity": 3
+    },
+    {
+     "item": "Steering wheel",
+     "rarity": 32
+    },
+    {
+     "item": "V-type engine",
+     "rarity": 90
+    },
+    {
+     "item": "Yield sign",
+     "rarity": 6
+    }
+   ]
+  },
+  {
+   "name": "220 Assurance",
+   "scene": "Level2Assurance",
+   "cost": 0,
+   "risk": "C",
+   "min_scrap": 13,
+   "max_scrap": 16,
+   "buildings": [
+    {
+     "type": 0,
+     "rarity": 300
+    },
+    {
+     "type": 1,
+     "rarity": 3
+    },
+    {
+     "type": 4,
+     "rarity": 40
+    }
+   ],
+   "scrap": [
+    {
+     "item": "Airhorn",
+     "rarity": 10
+    },
+    {
+     "item": "Bell",
+     "rarity": 16
+    },
+    {
+     "item": "Big bolt",
+     "rarity": 59
+    },
+    {
+     "item": "Bottles",
+     "rarity": 58
+    },
+    {
+     "item": "Bottles",
+     "rarity": 53
+    },
+    {
+     "item": "Brush",
+     "rarity": 26
+    },
+    {
+     "item": "Cash register",
+     "rarity": 3
+    },
+    {
+     "item": "Clown horn",
+     "rarity": 10
+    },
+    {
+     "item": "Comedy",
+     "rarity": 5
+    },
+    {
+     "item": "Control pad",
+     "rarity": 15
+    },
+    {
+     "item": "Cookie pan",
+     "rarity": 49
+    },
+    {
+     "item": "Easter egg",
+     "rarity": 32
+    },
+    {
+     "item": "Egg beater",
+     "rarity": 34
+    },
+    {
+     "item": "Flask",
+     "rarity": 12
+    },
+    {
+     "item": "Garbage lid",
+     "rarity": 31
+    },
+    {
+     "item": "Gift",
+     "rarity": 13
+    },
+    {
+     "item": "Hairdryer",
+     "rarity": 4
+    },
+    {
+     "item": "Homemade flashbang",
+     "rarity": 14
+    },
+    {
+     "item": "Jar of pickles",
+     "rarity": 20
+    },
+    {
+     "item": "Large axle",
+     "rarity": 30
+    },
+    {
+     "item": "Laser pointer",
+     "rarity": 8
+    },
+    {
+     "item": "Magnifying glass",
+     "rarity": 17
+    },
+    {
+     "item": "Metal sheet",
+     "rarity": 23
+    },
+    {
+     "item": "Mug",
+     "rarity": 12
+    },
+    {
+     "item": "Old phone",
+     "rarity": 7
+    },
+    {
+     "item": "Plastic cup",
+     "rarity": 19
+    },
+    {
+     "item": "Plastic fish",
+     "rarity": 10
+    },
+    {
+     "item": "Red soda",
+     "rarity": 12
+    },
+    {
+     "item": "Remote",
+     "rarity": 13
+    },
+    {
+     "item": "Soccer ball",
+     "rarity": 23
+    },
+    {
+     "item": "Steering wheel",
+     "rarity": 19
+    },
+    {
+     "item": "Stop sign",
+     "rarity": 34
+    },
+    {
+     "item": "Tea kettle",
+     "rarity": 32
+    },
+    {
+     "item": "Toilet paper",
+     "rarity": 19
+    },
+    {
+     "item": "Toy cube",
+     "rarity": 31
+    },
+    {
+     "item": "Toy robot",
+     "rarity": 6
+    },
+    {
+     "item": "Tragedy",
+     "rarity": 3
+    },
+    {
+     "item": "V-type engine",
+     "rarity": 40
+    },
+    {
+     "item": "Whoopie cushion",
+     "rarity": 11
+    },
+    {
+     "item": "Yield sign",
+     "rarity": 17
+    },
+    {
+     "item": "Zed Dog",
+     "rarity": 1
+    }
+   ]
+  },
+  {
+   "name": "56 Vow",
+   "scene": "Level3Vow",
+   "cost": 0,
+   "risk": "C",
+   "min_scrap": 12,
+   "max_scrap": 15,
+   "buildings": [
+    {
+     "type": 0,
+     "rarity": 300
+    },
+    {
+     "type": 1,
+     "rarity": 3
+    },
+    {
+     "type": 4,
+     "rarity": 192
+    }
+   ],
+   "scrap": [
+    {
+     "item": "Airhorn",
+     "rarity": 10
+    },
+    {
+     "item": "Bell",
+     "rarity": 33
+    },
+    {
+     "item": "Big bolt",
+     "rarity": 31
+    },
+    {
+     "item": "Bottles",
+     "rarity": 30
+    },
+    {
+     "item": "Bottles",
+     "rarity": 24
+    },
+    {
+     "item": "Brush",
+     "rarity": 46
+    },
+    {
+     "item": "Cash register",
+     "rarity": 5
+    },
+    {
+     "item": "Chemical jug",
+     "rarity": 46
+    },
+    {
+     "item": "Clown horn",
+     "rarity": 35
+    },
+    {
+     "item": "Control pad",
+     "rarity": 12
+    },
+    {
+     "item": "Cookie pan",
+     "rarity": 49
+    },
+    {
+     "item": "Easter egg",
+     "rarity": 28
+    },
+    {
+     "item": "Egg beater",
+     "rarity": 56
+    },
+    {
+     "item": "Flask",
+     "rarity": 30
+    },
+    {
+     "item": "Garbage lid",
+     "rarity": 27
+    },
+    {
+     "item": "Gift",
+     "rarity": 12
+    },
+    {
+     "item": "Homemade flashbang",
+     "rarity": 14
+    },
+    {
+     "item": "Jar of pickles",
+     "rarity": 27
+    },
+    {
+     "item": "Large axle",
+     "rarity": 25
+    },
+    {
+     "item": "Laser pointer",
+     "rarity": 8
+    },
+    {
+     "item": "Magnifying glass",
+     "rarity": 21
+    },
+    {
+     "item": "Metal sheet",
+     "rarity": 16
+    },
+    {
+     "item": "Mug",
+     "rarity": 18
+    },
+    {
+     "item": "Old phone",
+     "rarity": 7
+    },
+    {
+     "item": "Plastic cup",
+     "rarity": 22
+    },
+    {
+     "item": "Plastic fish",
+     "rarity": 30
+    },
+    {
+     "item": "Red soda",
+     "rarity": 12
+    },
+    {
+     "item": "Remote",
+     "rarity": 19
+    },
+    {
+     "item": "Rubber Ducky",
+     "rarity": 24
+    },
+    {
+     "item": "Soccer ball",
+     "rarity": 22
+    },
+    {
+     "item": "Steering wheel",
+     "rarity": 17
+    },
+    {
+     "item": "Stop sign",
+     "rarity": 40
+    },
+    {
+     "item": "Tea kettle",
+     "rarity": 40
+    },
+    {
+     "item": "Toilet paper",
+     "rarity": 34
+    },
+    {
+     "item": "Toy cube",
+     "rarity": 17
+    },
+    {
+     "item": "Toy robot",
+     "rarity": 6
+    },
+    {
+     "item": "V-type engine",
+     "rarity": 25
+    },
+    {
+     "item": "Whoopie cushion",
+     "rarity": 38
+    },
+    {
+     "item": "Yield sign",
+     "rarity": 16
+    },
+    {
+     "item": "Zed Dog",
+     "rarity": 1
+    }
+   ]
+  },
+  {
+   "name": "61 March",
+   "scene": "Level4March",
+   "cost": 0,
+   "risk": "B",
+   "min_scrap": 13,
+   "max_scrap": 17,
+   "buildings": [
+    {
+     "type": 3,
+     "rarity": 300
+    }
+   ],
+   "scrap": [
+    {
+     "item": "Airhorn",
+     "rarity": 34
+    },
+    {
+     "item": "Big bolt",
+     "rarity": 89
+    },
+    {
+     "item": "Bottles",
+     "rarity": 67
+    },
+    {
+     "item": "Candy",
+     "rarity": 3
+    },
+    {
+     "item": "Cash register",
+     "rarity": 3
+    },
+    {
+     "item": "Clown horn",
+     "rarity": 43
+    },
+    {
+     "item": "Control pad",
+     "rarity": 11
+    },
+    {
+     "item": "Cookie pan",
+     "rarity": 24
+    },
+    {
+     "item": "Easter egg",
+     "rarity": 65
+    },
+    {
+     "item": "Flask",
+     "rarity": 42
+    },
+    {
+     "item": "Garbage lid",
+     "rarity": 20
+    },
+    {
+     "item": "Gift",
+     "rarity": 24
+    },
+    {
+     "item": "Gold bar",
+     "rarity": 4
+    },
+    {
+     "item": "Large axle",
+     "rarity": 77
+    },
+    {
+     "item": "Laser pointer",
+     "rarity": 3
+    },
+    {
+     "item": "Magnifying glass",
+     "rarity": 4
+    },
+    {
+     "item": "Metal sheet",
+     "rarity": 83
+    },
+    {
+     "item": "Plastic cup",
+     "rarity": 27
+    },
+    {
+     "item": "Plastic fish",
+     "rarity": 28
+    },
+    {
+     "item": "Red soda",
+     "rarity": 2
+    },
+    {
+     "item": "Remote",
+     "rarity": 16
+    },
+    {
+     "item": "Soccer ball",
+     "rarity": 21
+    },
+    {
+     "item": "Stop sign",
+     "rarity": 29
+    },
+    {
+     "item": "Tea kettle",
+     "rarity": 24
+    },
+    {
+     "item": "Toilet paper",
+     "rarity": 32
+    },
+    {
+     "item": "Toy cube",
+     "rarity": 18
+    },
+    {
+     "item": "Toy robot",
+     "rarity": 2
+    },
+    {
+     "item": "V-type engine",
+     "rarity": 72
+    },
+    {
+     "item": "Yield sign",
+     "rarity": 8
+    },
+    {
+     "item": "Zed Dog",
+     "rarity": 1
+    }
+   ]
+  },
+  {
+   "name": "20 Adamance",
+   "scene": "Level10Adamance",
+   "cost": 0,
+   "risk": "B",
+   "min_scrap": 14,
+   "max_scrap": 17,
+   "buildings": [
+    {
+     "type": 0,
+     "rarity": 300
+    },
+    {
+     "type": 1,
+     "rarity": 8
+    },
+    {
+     "type": 4,
+     "rarity": 48
+    }
+   ],
+   "scrap": [
+    {
+     "item": "Airhorn",
+     "rarity": 13
+    },
+    {
+     "item": "Bell",
+     "rarity": 37
+    },
+    {
+     "item": "Big bolt",
+     "rarity": 31
+    },
+    {
+     "item": "Bottles",
+     "rarity": 44
+    },
+    {
+     "item": "Bottles",
+     "rarity": 24
+    },
+    {
+     "item": "Brush",
+     "rarity": 46
+    },
+    {
+     "item": "Cash register",
+     "rarity": 7
+    },
+    {
+     "item": "Chemical jug",
+     "rarity": 41
+    },
+    {
+     "item": "Clown horn",
+     "rarity": 9
+    },
+    {
+     "item": "Control pad",
+     "rarity": 16
+    },
+    {
+     "item": "Cookie pan",
+     "rarity": 40
+    },
+    {
+     "item": "Easter egg",
+     "rarity": 50
+    },
+    {
+     "item": "Egg beater",
+     "rarity": 50
+    },
+    {
+     "item": "Flask",
+     "rarity": 30
+    },
+    {
+     "item": "Garbage lid",
+     "rarity": 19
+    },
+    {
+     "item": "Gift",
+     "rarity": 23
+    },
+    {
+     "item": "Homemade flashbang",
+     "rarity": 21
+    },
+    {
+     "item": "Jar of pickles",
+     "rarity": 20
+    },
+    {
+     "item": "Large axle",
+     "rarity": 30
+    },
+    {
+     "item": "Laser pointer",
+     "rarity": 8
+    },
+    {
+     "item": "Magnifying glass",
+     "rarity": 21
+    },
+    {
+     "item": "Metal sheet",
+     "rarity": 16
+    },
+    {
+     "item": "Mug",
+     "rarity": 12
+    },
+    {
+     "item": "Old phone",
+     "rarity": 4
+    },
+    {
+     "item": "Plastic cup",
+     "rarity": 16
+    },
+    {
+     "item": "Plastic fish",
+     "rarity": 32
+    },
+    {
+     "item": "Red soda",
+     "rarity": 12
+    },
+    {
+     "item": "Remote",
+     "rarity": 24
+    },
+    {
+     "item": "Rubber Ducky",
+     "rarity": 25
+    },
+    {
+     "item": "Steering wheel",
+     "rarity": 12
+    },
+    {
+     "item": "Stop sign",
+     "rarity": 40
+    },
+    {
+     "item": "Tea kettle",
+     "rarity": 32
+    },
+    {
+     "item": "Toilet paper",
+     "rarity": 40
+    },
+    {
+     "item": "Toy cube",
+     "rarity": 17
+    },
+    {
+     "item": "Toy robot",
+     "rarity": 9
+    },
+    {
+     "item": "V-type engine",
+     "rarity": 40
+    },
+    {
+     "item": "Whoopie cushion",
+     "rarity": 20
+    },
+    {
+     "item": "Yield sign",
+     "rarity": 16
+    }
+   ]
+  },
+  {
+   "name": "85 Rend",
+   "scene": "Level5Rend",
+   "cost": 550,
+   "risk": "A",
+   "min_scrap": 18,
+   "max_scrap": 26,
+   "buildings": [
+    {
+     "type": 0,
+     "rarity": 5
+    },
+    {
+     "type": 1,
+     "rarity": 300
+    },
+    {
+     "type": 4,
+     "rarity": 28
+    }
+   ],
+   "scrap": [
+    {
+     "item": "Airhorn",
+     "rarity": 8
+    },
+    {
+     "item": "Bell",
+     "rarity": 48
+    },
+    {
+     "item": "Big bolt",
+     "rarity": 4
+    },
+    {
+     "item": "Bottles",
+     "rarity": 46
+    },
+    {
+     "item": "Brush",
+     "rarity": 25
+    },
+    {
+     "item": "Candy",
+     "rarity": 14
+    },
+    {
+     "item": "Cash register",
+     "rarity": 16
+    },
+    {
+     "item": "Clock",
+     "rarity": 35
+    },
+    {
+     "item": "Clown horn",
+     "rarity": 8
+    },
+    {
+     "item": "Comedy",
+     "rarity": 53
+    },
+    {
+     "item": "Control pad",
+     "rarity": 33
+    },
+    {
+     "item": "Easter egg",
+     "rarity": 57
+    },
+    {
+     "item": "Fancy lamp",
+     "rarity": 49
+    },
+    {
+     "item": "Foot",
+     "rarity": 2
+    },
+    {
+     "item": "Garbage lid",
+     "rarity": 7
+    },
+    {
+     "item": "Gift",
+     "rarity": 19
+    },
+    {
+     "item": "Golden cup",
+     "rarity": 24
+    },
+    {
+     "item": "Hairdryer",
+     "rarity": 43
+    },
+    {
+     "item": "Jar of pickles",
+     "rarity": 4
+    },
+    {
+     "item": "Large axle",
+     "rarity": 2
+    },
+    {
+     "item": "Laser pointer",
+     "rarity": 5
+    },
+    {
+     "item": "Magic 7 ball",
+     "rarity": 23
+    },
+    {
+     "item": "Magnifying glass",
+     "rarity": 35
+    },
+    {
+     "item": "Mug",
+     "rarity": 44
+    },
+    {
+     "item": "Old phone",
+     "rarity": 17
+    },
+    {
+     "item": "Painting",
+     "rarity": 56
+    },
+    {
+     "item": "Perfume bottle",
+     "rarity": 28
+    },
+    {
+     "item": "Pill bottle",
+     "rarity": 4
+    },
+    {
+     "item": "Plastic cup",
+     "rarity": 29
+    },
+    {
+     "item": "Plastic fish",
+     "rarity": 16
+    },
+    {
+     "item": "Red soda",
+     "rarity": 26
+    },
+    {
+     "item": "Ring",
+     "rarity": 19
+    },
+    {
+     "item": "Rubber Ducky",
+     "rarity": 16
+    },
+    {
+     "item": "Soccer ball",
+     "rarity": 28
+    },
+    {
+     "item": "Tea kettle",
+     "rarity": 25
+    },
+    {
+     "item": "Teeth",
+     "rarity": 31
+    },
+    {
+     "item": "Toilet paper",
+     "rarity": 13
+    },
+    {
+     "item": "Toothpaste",
+     "rarity": 24
+    },
+    {
+     "item": "Toy cube",
+     "rarity": 33
+    },
+    {
+     "item": "Toy robot",
+     "rarity": 46
+    },
+    {
+     "item": "Toy train",
+     "rarity": 35
+    },
+    {
+     "item": "Tragedy",
+     "rarity": 25
+    },
+    {
+     "item": "V-type engine",
+     "rarity": 2
+    },
+    {
+     "item": "Zed Dog",
+     "rarity": 2
+    }
+   ]
+  },
+  {
+   "name": "7 Dine",
+   "scene": "Level6Dine",
+   "cost": 600,
+   "risk": "S",
+   "min_scrap": 200,
+   "max_scrap": 250,
+   "buildings": [
+    {
+     "type": 0,
+     "rarity": 7
+    },
+    {
+     "type": 1,
+     "rarity": 300
+    },
+    {
+     "type": 4,
+     "rarity": 17
+    }
+   ],
+   "scrap": [
+    {
+     "item": "Bone",
+     "rarity": 79
+    },
+    {
+     "item": "Ear",
+     "rarity": 41
+    },
+    {
+     "item": "Easter egg",
+     "rarity": 1
+    },
+    {
+     "item": "Foot",
+     "rarity": 100
+    },
+    {
+     "item": "Hand",
+     "rarity": 100
+    },
+    {
+     "item": "Heart",
+     "rarity": 6
+    },
+    {
+     "item": "Knee",
+     "rarity": 55
+    },
+    {
+     "item": "Ribcage",
+     "rarity": 79
+    },
+    {
+     "item": "Tongue",
+     "rarity": 32
+    },
+    {
+     "item": "Whoopie cushion",
+     "rarity": 1
+    }
+   ]
+  },
+  {
+   "name": "21 Offense",
+   "scene": "Level7Offense",
+   "cost": 0,
+   "risk": "B",
+   "min_scrap": 14,
+   "max_scrap": 19,
+   "buildings": [
+    {
+     "type": 0,
+     "rarity": 64
+    },
+    {
+     "type": 1,
+     "rarity": 4
+    },
+    {
+     "type": 4,
+     "rarity": 300
+    }
+   ],
+   "scrap": [
+    {
+     "item": "Airhorn",
+     "rarity": 15
+    },
+    {
+     "item": "Big bolt",
+     "rarity": 89
+    },
+    {
+     "item": "Bottles",
+     "rarity": 46
+    },
+    {
+     "item": "Clock",
+     "rarity": 6
+    },
+    {
+     "item": "Clown horn",
+     "rarity": 18
+    },
+    {
+     "item": "Comedy",
+     "rarity": 10
+    },
+    {
+     "item": "Control pad",
+     "rarity": 40
+    },
+    {
+     "item": "Cookie pan",
+     "rarity": 6
+    },
+    {
+     "item": "Easter egg",
+     "rarity": 19
+    },
+    {
+     "item": "Flask",
+     "rarity": 40
+    },
+    {
+     "item": "Garbage lid",
+     "rarity": 31
+    },
+    {
+     "item": "Gift",
+     "rarity": 19
+    },
+    {
+     "item": "Homemade flashbang",
+     "rarity": 13
+    },
+    {
+     "item": "Large axle",
+     "rarity": 94
+    },
+    {
+     "item": "Laser pointer",
+     "rarity": 10
+    },
+    {
+     "item": "Magnifying glass",
+     "rarity": 20
+    },
+    {
+     "item": "Metal sheet",
+     "rarity": 65
+    },
+    {
+     "item": "Old phone",
+     "rarity": 8
+    },
+    {
+     "item": "Plastic cup",
+     "rarity": 19
+    },
+    {
+     "item": "Plastic fish",
+     "rarity": 28
+    },
+    {
+     "item": "Remote",
+     "rarity": 15
+    },
+    {
+     "item": "Stop sign",
+     "rarity": 27
+    },
+    {
+     "item": "Tea kettle",
+     "rarity": 24
+    },
+    {
+     "item": "Teeth",
+     "rarity": 11
+    },
+    {
+     "item": "Toilet paper",
+     "rarity": 18
+    },
+    {
+     "item": "Toy cube",
+     "rarity": 18
+    },
+    {
+     "item": "Toy robot",
+     "rarity": 9
+    },
+    {
+     "item": "Toy train",
+     "rarity": 6
+    },
+    {
+     "item": "V-type engine",
+     "rarity": 80
+    },
+    {
+     "item": "Yield sign",
+     "rarity": 28
+    },
+    {
+     "item": "Zed Dog",
+     "rarity": 1
+    }
+   ]
+  },
+  {
+   "name": "8 Titan",
+   "scene": "Level8Titan",
+   "cost": 700,
+   "risk": "S+",
+   "min_scrap": 28,
+   "max_scrap": 32,
+   "buildings": [
+    {
+     "type": 0,
+     "rarity": 300
+    },
+    {
+     "type": 1,
+     "rarity": 57
+    },
+    {
+     "type": 4,
+     "rarity": 115
+    }
+   ],
+   "scrap": [
+    {
+     "item": "Airhorn",
+     "rarity": 24
+    },
+    {
+     "item": "Bell",
+     "rarity": 37
+    },
+    {
+     "item": "Big bolt",
+     "rarity": 47
+    },
+    {
+     "item": "Bottles",
+     "rarity": 33
+    },
+    {
+     "item": "Brush",
+     "rarity": 31
+    },
+    {
+     "item": "Clown horn",
+     "rarity": 16
+    },
+    {
+     "item": "Comedy",
+     "rarity": 43
+    },
+    {
+     "item": "Fancy lamp",
+     "rarity": 27
+    },
+    {
+     "item": "Gift",
+     "rarity": 17
+    },
+    {
+     "item": "Golden cup",
+     "rarity": 27
+    },
+    {
+     "item": "Hairdryer",
+     "rarity": 30
+    },
+    {
+     "item": "Homemade flashbang",
+     "rarity": 9
+    },
+    {
+     "item": "Jar of pickles",
+     "rarity": 8
+    },
+    {
+     "item": "Large axle",
+     "rarity": 37
+    },
+    {
+     "item": "Laser pointer",
+     "rarity": 10
+    },
+    {
+     "item": "Magic 7 ball",
+     "rarity": 16
+    },
+    {
+     "item": "Magnifying glass",
+     "rarity": 25
+    },
+    {
+     "item": "Mug",
+     "rarity": 21
+    },
+    {
+     "item": "Old phone",
+     "rarity": 22
+    },
+    {
+     "item": "Painting",
+     "rarity": 34
+    },
+    {
+     "item": "Perfume bottle",
+     "rarity": 14
+    },
+    {
+     "item": "Pill bottle",
+     "rarity": 15
+    },
+    {
+     "item": "Plastic cup",
+     "rarity": 19
+    },
+    {
+     "item": "Plastic fish",
+     "rarity": 16
+    },
+    {
+     "item": "Red soda",
+     "rarity": 38
+    },
+    {
+     "item": "Ring",
+     "rarity": 27
+    },
+    {
+     "item": "Rubber Ducky",
+     "rarity": 24
+    },
+    {
+     "item": "Tea kettle",
+     "rarity": 30
+    },
+    {
+     "item": "Teeth",
+     "rarity": 21
+    },
+    {
+     "item": "Toilet paper",
+     "rarity": 8
+    },
+    {
+     "item": "Toothpaste",
+     "rarity": 36
+    },
+    {
+     "item": "Toy cube",
+     "rarity": 20
+    },
+    {
+     "item": "Toy robot",
+     "rarity": 35
+    },
+    {
+     "item": "Tragedy",
+     "rarity": 46
+    },
+    {
+     "item": "V-type engine",
+     "rarity": 40
+    },
+    {
+     "item": "Whoopie cushion",
+     "rarity": 26
+    }
+   ]
+  },
+  {
+   "name": "68 Artifice",
+   "scene": "Level9Artifice",
+   "cost": 1500,
+   "risk": "S++",
+   "min_scrap": 26,
+   "max_scrap": 31,
+   "buildings": [
+    {
+     "type": 0,
+     "rarity": 64
+    },
+    {
+     "type": 1,
+     "rarity": 151
+    },
+    {
+     "type": 4,
+     "rarity": 213
+    }
+   ],
+   "scrap": [
+    {
+     "item": "Airhorn",
+     "rarity": 39
+    },
+    {
+     "item": "Bell",
+     "rarity": 56
+    },
+    {
+     "item": "Big bolt",
+     "rarity": 26
+    },
+    {
+     "item": "Bottles",
+     "rarity": 16
+    },
+    {
+     "item": "Brush",
+     "rarity": 16
+    },
+    {
+     "item": "Cash register",
+     "rarity": 26
+    },
+    {
+     "item": "Clock",
+     "rarity": 39
+    },
+    {
+     "item": "Clown horn",
+     "rarity": 31
+    },
+    {
+     "item": "Comedy",
+     "rarity": 51
+    },
+    {
+     "item": "Easter egg",
+     "rarity": 19
+    },
+    {
+     "item": "Fancy lamp",
+     "rarity": 53
+    },
+    {
+     "item": "Garbage lid",
+     "rarity": 11
+    },
+    {
+     "item": "Gift",
+     "rarity": 15
+    },
+    {
+     "item": "Gold bar",
+     "rarity": 32
+    },
+    {
+     "item": "Golden cup",
+     "rarity": 55
+    },
+    {
+     "item": "Hairdryer",
+     "rarity": 55
+    },
+    {
+     "item": "Homemade flashbang",
+     "rarity": 13
+    },
+    {
+     "item": "Jar of pickles",
+     "rarity": 33
+    },
+    {
+     "item": "Large axle",
+     "rarity": 31
+    },
+    {
+     "item": "Laser pointer",
+     "rarity": 10
+    },
+    {
+     "item": "Magic 7 ball",
+     "rarity": 30
+    },
+    {
+     "item": "Magnifying glass",
+     "rarity": 42
+    },
+    {
+     "item": "Mug",
+     "rarity": 10
+    },
+    {
+     "item": "Old phone",
+     "rarity": 25
+    },
+    {
+     "item": "Painting",
+     "rarity": 62
+    },
+    {
+     "item": "Perfume bottle",
+     "rarity": 14
+    },
+    {
+     "item": "Pill bottle",
+     "rarity": 15
+    },
+    {
+     "item": "Plastic fish",
+     "rarity": 16
+    },
+    {
+     "item": "Red soda",
+     "rarity": 20
+    },
+    {
+     "item": "Ring",
+     "rarity": 42
+    },
+    {
+     "item": "Rubber Ducky",
+     "rarity": 60
+    },
+    {
+     "item": "Soccer ball",
+     "rarity": 39
+    },
+    {
+     "item": "Tea kettle",
+     "rarity": 30
+    },
+    {
+     "item": "Teeth",
+     "rarity": 27
+    },
+    {
+     "item": "Toilet paper",
+     "rarity": 20
+    },
+    {
+     "item": "Toothpaste",
+     "rarity": 42
+    },
+    {
+     "item": "Toy cube",
+     "rarity": 20
+    },
+    {
+     "item": "Toy robot",
+     "rarity": 64
+    },
+    {
+     "item": "Toy train",
+     "rarity": 22
+    },
+    {
+     "item": "Tragedy",
+     "rarity": 53
+    },
+    {
+     "item": "V-type engine",
+     "rarity": 30
+    },
+    {
+     "item": "Whoopie cushion",
+     "rarity": 43
+    },
+    {
+     "item": "Zed Dog",
+     "rarity": 1
+    }
+   ]
+  },
+  {
+   "name": "5 Embrion",
+   "scene": "Level11Embrion",
+   "cost": 150,
+   "risk": "S",
+   "min_scrap": 14,
+   "max_scrap": 17,
+   "buildings": [
+    {
+     "type": 0,
+     "rarity": 300
+    },
+    {
+     "type": 1,
+     "rarity": 10
+    },
+    {
+     "type": 4,
+     "rarity": 44
+    }
+   ],
+   "scrap": [
+    {
+     "item": "Airhorn",
+     "rarity": 23
+    },
+    {
+     "item": "Big bolt",
+     "rarity": 66
+    },
+    {
+     "item": "Bottles",
+     "rarity": 52
+    },
+    {
+     "item": "Clown horn",
+     "rarity": 18
+    },
+    {
+     "item": "Control pad",
+     "rarity": 14
+    },
+    {
+     "item": "Cookie pan",
+     "rarity": 52
+    },
+    {
+     "item": "Easter egg",
+     "rarity": 52
+    },
+    {
+     "item": "Gift",
+     "rarity": 17
+    },
+    {
+     "item": "Homemade flashbang",
+     "rarity": 9
+    },
+    {
+     "item": "Large axle",
+     "rarity": 81
+    },
+    {
+     "item": "Laser pointer",
+     "rarity": 6
+    },
+    {
+     "item": "Magnifying glass",
+     "rarity": 14
+    },
+    {
+     "item": "Metal sheet",
+     "rarity": 100
+    },
+    {
+     "item": "Old phone",
+     "rarity": 8
+    },
+    {
+     "item": "Plastic fish",
+     "rarity": 28
+    },
+    {
+     "item": "Remote",
+     "rarity": 28
+    },
+    {
+     "item": "Soccer ball",
+     "rarity": 26
+    },
+    {
+     "item": "Stop sign",
+     "rarity": 28
+    },
+    {
+     "item": "Tea kettle",
+     "rarity": 23
+    },
+    {
+     "item": "Teeth",
+     "rarity": 12
+    },
+    {
+     "item": "Toilet paper",
+     "rarity": 45
+    },
+    {
+     "item": "Toy cube",
+     "rarity": 25
+    },
+    {
+     "item": "Toy robot",
+     "rarity": 43
+    },
+    {
+     "item": "V-type engine",
+     "rarity": 80
+    },
+    {
+     "item": "Yield sign",
+     "rarity": 14
+    }
+   ]
+  }
+ ]
+}

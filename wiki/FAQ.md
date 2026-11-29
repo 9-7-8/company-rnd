@@ -31,6 +31,18 @@ The next step might need more pieces. If both benches were doing the same unlock
 **Do I need to use up a Shovel to upgrade Shovels?**
 No. You can use scrap from its recipe instead. See [Upgrading vanilla items](Upgrading-Vanilla-Items.md).
 
+**What should I research first?**
+That depends on what your crew wants. There's a list of suggestions for different aims, along with what unlocks what and what it all costs. See [Planning your research](Planning-Your-Research.md).
+
+**Should I use scrap for research or sell it?**
+If you use it for research, it counts as one piece. If you sell it, you get its value. There's a list of questions to help you choose. See [Planning your research](Planning-Your-Research.md).
+
+**How much research can my robots do each quota?**
+Each one can finish up to one project on each deadline day. See [Planning your research](Planning-Your-Research.md).
+
+**Where can I find the best scrap for an item?**
+Each item page lists its best moons, if its scrap is in the moons' normal lists. See [All items](All-Items.md).
+
 ## Gear
 **I've unlocked some gear. Where is it?**
 You need to buy it with `CRD STORE`, or have a robot make it for free. See [Buying and making gear](Buying-and-Making-Gear.md).
@@ -62,6 +74,12 @@ Small creatures must be dead, stunned or shrunk, unless your jar is at effect le
 **Why can't I pack up a trap?**
 It has to be switched off, and you need to be close with a clear view of it. You can't pack up Portable Mines. See [The Company base](The-Company-Base.md).
 
+**Do upgrades and effects stack?**
+Some multiply, some add together and some don't stack. See [How things combine](How-Things-Combine.md).
+
+**Where are all of an item's levels?**
+On its own page. See [All items](All-Items.md).
+
 ## Scrap and robots
 **How do I get more robots?**
 Repair Broken robots. Moons that spawn scrap the usual way have at least one each time you land. See [Robots](Robots.md).
@@ -76,7 +94,10 @@ Type `RND ITEMS` or `RND MOONS` on the terminal. By default, someone has to have
 That depends on its name and tags. If those don't give it a project that never runs out, it also gets its closest vanilla match's uses. See [Other mods](Other-Mods.md).
 
 **Will I lose items I leave at the Company?**
-They're there again on your next visit. If the game closes before it saves, recent changes are lost. See [The Company base](The-Company-Base.md).
+They normally come back on your next visit. **If the game crashes while you're at the Company, you could lose everything stored there.** See [What you keep and lose](What-You-Keep-and-Lose.md).
+
+**Can robots be hurt, or stop working?**
+Nothing in the mod's code can damage them. They keep working on moons too. See [Robots](Robots.md).
 
 ## Playing with others
 **Does everyone need the mod?**
@@ -95,7 +116,23 @@ By default, it's multiplied by the number of players. They're counted each time 
 Mostly the host's, but the `Interface` settings are your own. See [Settings](Settings.md) for the exceptions.
 
 **What happens if we get fired?**
-By default, you keep your research, projects in progress, wearable effects and stored items. Orders that haven't arrived are cancelled. Some jobs and effects can end **much later than you'd expect**. See [Settings](Settings.md).
+By default, you keep your research, projects in progress, wearable effects and stored items. Orders that haven't arrived are cancelled. Some jobs and effects can end **much later than you'd expect**. See [What you keep and lose](What-You-Keep-and-Lose.md).
 
 **Where is my research saved?**
-On the host's computer. There's one file for each save slot, in a `CompanyRnD` folder where the game keeps its saves. If you delete a save in the game's menu, its research is deleted too.
+On the host's computer. There's one file for each save slot, in a `CompanyRnD` folder where the game keeps its saves. If you delete a save in the game's menu, its research is deleted too. See [Playing together](Playing-Together.md) to move it to another computer.
+
+**Will I keep my effects if I leave and come back?**
+Yes, if you're recognised as the same player and they haven't run out. With Steam, this uses your Steam ID. Without a Steam ID, it uses your player name. See [Playing together](Playing-Together.md).
+
+**Can someone else host our research?**
+Only if you copy both the game's save and its research file. Back them up first. See [Playing together](Playing-Together.md).
+
+## Problems
+**Is it safe to add, update or remove the mod?**
+Back up first, because it can change the game's item list. See [Problems and fixes](Problems-and-Fixes.md).
+
+**Something isn't working. What should I do?**
+Look for the problem in [Problems and fixes](Problems-and-Fixes.md). That page also explains how to report it. For a message you don't understand, see [Messages and tips](Messages-and-Tips.md). For keys, see [Keys and prompts](Keys-and-Prompts.md).
+
+**What does a word on this wiki mean?**
+Look it up in the [Glossary](Glossary.md).

@@ -4,6 +4,8 @@
 
 There are eight weapons. Once you've unlocked one, you can buy it or have a robot make it. See [Buying and making gear](Buying-and-Making-Gear.md).
 
+**Item pages:** [Arc Rifle](Item-Arc-Rifle.md), [Breaching Hammer](Item-Breaching-Hammer.md), [Company Shotgun](Item-Company-Shotgun.md), [Frag Grenade](Item-Frag-Grenade.md), [Freeze Ray](Item-Freeze-Ray.md), [Portable Mine](Item-Portable-Mine.md), [Shrink Ray](Item-Shrink-Ray.md), [Turret SMG](Item-Turret-SMG.md).
+
 ## Recipes
 | Weapon | Items | Tag | Base price | Needs first | Paths |
 |---|---|---|---|---|---|

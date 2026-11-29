@@ -5,7 +5,7 @@ This is a planning list for the pages in `wiki/`. It isn't a wiki page, so don't
 | Group | Images |
 |---|---|
 | (a) Already in the repo | 30 |
-| (b) Could probably be captured automatically | 26 |
+| (b) Could probably be captured automatically | 41 |
 | (c) Needs a person | 31. Nine show the bench, and a script might be able to take those now (see below) |
 
 ## Read this first
@@ -38,6 +38,82 @@ Four of them are in `docs/wiki-images`; the rest are on the user's computer, out
 8. **pack-up-trap.png** (C30): shows how to bring back traps. *Needs a person.*
 
 [Scrap-List](wiki/Scrap-List.md), [Modded-Scrap-List](wiki/Modded-Scrap-List.md) and [FAQ](wiki/FAQ.md) don't need pictures. The first two are tables, and the FAQ links to pages that have them.
+
+## A picture for every item page
+Every one of the 63 item pages has at least one picture listed below. Put it under *What it does*, even if its main row says a different page. The rows' credits, limits and checks still apply. **Use the first picture if you can, and the next one as a backup.** They can be used together if both help.
+
+- **Wearable gear:** all nine kits use the same model, so A28 covers them all. Featherfall, Plating, Hushed Steps, Low Profile, the Hoarding Exoskeleton and the Float Vest don't show anything on their own, so they only have the kit. Headlamp, Wayfinder and Fog Vision also have a picture of their effect.
+- **Specimens and tissue samples:** one picture covers all 7 specimens (B19), and another covers all 4 samples (B20). Name each one in the caption.
+- **(Stock) versions:** these look like their normal items, so they don't need separate pictures.
+- **The Arc Rifle's pictures (A19 and C18) are noncommercial.** Read the note above before publishing them.
+- **New vanilla item pictures (B27 to B40), the Company Shotgun (B41) and other pictures of the game's models:** only use normal gameplay screenshots.
+- **Planning, problems, settings and glossary pages** are mostly tables, so they don't need new pictures. *Keys and prompts* can use C2, C3 and C6. *Messages and tips* can use C4, and *The Company base*'s C28 also suits *What you keep and lose*. *Playing together* can use C1, if everyone's names are kept out of it.
+
+| Item page | Pictures |
+|---|---|
+| Item-Arc-Rifle | C18 (`arc-rifle-beam.png`), A19 (`arc-rifle.png`) |
+| Item-Boombox | B31 (`item-boombox.png`) |
+| Item-Bracken-specimen | B19 (`specimens-row.png`) |
+| Item-Breaching-Hammer | A16 (`breaching-hammer.png`) |
+| Item-Broken-robot | B24 (`broken-robots-colours.png`), C27 (`broken-robot-on-moon.png`) |
+| Item-Broken-teleporter-core | B23 (`mod-scrap-in-game.png`), A29 (`teleporter-core.png`) |
+| Item-Ceiling-Hook | C23 (`ceiling-hook.png`), A25 (`grapple-hook.png`) |
+| Item-Coil-head-specimen | B19 (`specimens-row.png`) |
+| Item-Company-Shotgun | B41 (`item-company-shotgun.png`) |
+| Item-Cracked-jetpack-thruster | B23 (`mod-scrap-in-game.png`), A30 (`jet-thruster.png`) |
+| Item-Disarmed-landmine | C31 (`disarmed-traps.png`) |
+| Item-Disarmed-turret | C31 (`disarmed-traps.png`) |
+| Item-Earth-Leviathan-tissue-sample | B20 (`tissue-samples-row.png`) |
+| Item-Extension-ladder | B33 (`item-extension-ladder.png`) |
+| Item-Eyeless-dog-tissue-sample | B20 (`tissue-samples-row.png`) |
+| Item-Featherfall | A28 (`gear-kit.png`) |
+| Item-Flare-Pack | B13 (`flare-burning.png`), A15 (`flare-pack.png`) |
+| Item-Flashlight | C9 (`flashlight-upgrade.png`) |
+| Item-Float-Vest | A28 (`gear-kit.png`) |
+| Item-Fog-Vision | C12 (`fog-vision.png`), A28 (`gear-kit.png`) |
+| Item-Forest-Keeper-tissue-sample | B20 (`tissue-samples-row.png`) |
+| Item-Frag-Grenade | A18 (`frag-grenade.png`) |
+| Item-Freeze-Ray | C20 (`frozen-enemy.png`), B22 (`freeze-ray-in-game.png`) |
+| Item-Headlamp | C11 (`headlamp.png`), A28 (`gear-kit.png`) |
+| Item-Hoarding-bug-specimen | B19 (`specimens-row.png`) |
+| Item-Hoarding-Exoskeleton | A28 (`gear-kit.png`) |
+| Item-Hushed-Steps | A28 (`gear-kit.png`) |
+| Item-Hygrodere-specimen | B19 (`specimens-row.png`) |
+| Item-Jester-specimen | B19 (`specimens-row.png`) |
+| Item-Jetpack | B32 (`item-jetpack.png`) |
+| Item-Kitchen-knife | B28 (`item-kitchen-knife.png`) |
+| Item-LIDAR-Pulse | B12 (`lidar-dots.png`), A11 (`lidar-device.png`) |
+| Item-Lockpicker | B34 (`item-lockpicker.png`) |
+| Item-Low-Profile | A28 (`gear-kit.png`) |
+| Item-Music-Box-Decoy | B17 (`music-box-placed.png`), A27 (`music-box.png`) |
+| Item-Old-Bird-tissue-sample | B20 (`tissue-samples-row.png`) |
+| Item-Plating | A28 (`gear-kit.png`) |
+| Item-Portable-Mine | A17 (`portable-mine.png`), C16 (`mine-placed.png`) |
+| Item-Pro-flashlight | B29 (`item-pro-flashlight.png`) |
+| Item-Radar-booster | B36 (`item-radar-booster.png`) |
+| Item-Recall-Beacon | A9 (`recall-beacon.png`), B21 (`usable-gear-in-game.png`) |
+| Item-Relay-Beacon | C14 (`relay-beacon-marked.png`), A10 (`relay-beacon.png`) |
+| Item-Scare-Horn | A13 (`scare-horn.png`) |
+| Item-Shade-Cloak | B18 (`shade-cloak-held.png`) |
+| Item-Shotgun | C10 (`shotgun-shells.png`) |
+| Item-Shovel | B27 (`item-shovel.png`) |
+| Item-Shrink-Ray | C19 (`shrunk-enemy.png`), A20 (`shrink-ray.png`) |
+| Item-Slime-Trap | B15 (`slime-trap-puddle.png`), A24 (`slime-trap.png`) |
+| Item-Snare-flea-specimen | B19 (`specimens-row.png`) |
+| Item-Specimen-Jar | A22 (`specimen-jar.png`), C21 (`catching-specimen.png`) |
+| Item-Spore-Bomb | B14 (`spore-bomb-cloud.png`), A23 (`spore-bomb.png`) |
+| Item-Spore-lizard-specimen | B19 (`specimens-row.png`) |
+| Item-Spray-paint | B37 (`item-spray-paint.png`) |
+| Item-Stasis-Mine | B16 (`stasis-mine-ring.png`), A26 (`stasis-mine.png`) |
+| Item-Stim-Shot | C15 (`stim-sparks.png`), A14 (`stim-shot.png`) |
+| Item-Stun-grenade | B39 (`item-stun-grenade.png`) |
+| Item-Trap-Jammer | C13 (`jammed-trap.png`), A12 (`trap-jammer.png`) |
+| Item-Turret-SMG | C17 (`turret-smg-firing.png`) |
+| Item-TZP-Inhalant | B35 (`item-tzp-inhalant.png`) |
+| Item-Walkie-talkie | B30 (`item-walkie-talkie.png`) |
+| Item-Wayfinder | B9 (`wayfinder-bar.png`), A28 (`gear-kit.png`) |
+| Item-Weed-killer | B38 (`item-weed-killer.png`) |
+| Item-Zap-gun | B40 (`item-zap-gun.png`) |
 
 ## (a) Already in the repo
 All paths start from the repo's main folder. None of these need any setup in the game. *File name* is the name to give the copy for the wiki. For item models, the preview should show just that model, but nobody has opened the previews to check.
@@ -106,6 +182,21 @@ All paths start from the repo's main folder. None of these need any setup in the
 | B24 | Robots | Repairing one | `broken-robots-colours.png` | Several Broken robots in different colours | In orbit, `crd brokenbot 6`. Arrange them after their colours load. **Keep them away from stations.** | They stay still, but each colour depends on its network ID and is hard to predict |
 | B25 | Settings | Every gear and vanilla section | `settings-file.png` | One gear section and its explanations, in a plain text editor | Start the game once to make the settings file, then open `nine78.companyrnd.cfg`. Crop the picture so no folder path or username shows. | It's plain text, so it doesn't need to be captured in game |
 | B26 | Other-Mods | For mod authors: CompanyRnD.json | `example-mod-tags.png` | A `CompanyRnD.json` file in an example plugin folder. This is optional, because the page already has the text. | Use an example folder, and crop the picture so no username shows. | It's plain text, so it doesn't need to be captured in game |
+| B27 | Item-Shovel | What it does | `item-shovel.png` | The Shovel being held in the ship | `crd test` puts one in the ship, then lands at the Company. Pick up the Shovel and hold it in the ship. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B28 | Item-Kitchen-knife | What it does | `item-kitchen-knife.png` | The Kitchen knife being held in the ship | `crd test` puts one in the ship, then lands at the Company. Pick up the Kitchen knife and hold it in the ship. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B29 | Item-Pro-flashlight | What it does | `item-pro-flashlight.png` | The Pro-flashlight being held in the ship | `crd test` puts one in the ship, then lands at the Company. Pick up the Pro-flashlight and hold it in the ship. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B30 | Item-Walkie-talkie | What it does | `item-walkie-talkie.png` | The Walkie-talkie being held in the ship | `crd test` puts one in the ship, then lands at the Company. Pick up the Walkie-talkie and hold it in the ship. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B31 | Item-Boombox | What it does | `item-boombox.png` | The Boombox being held in the ship | In orbit, use `crd credits 5000` and buy one from the game's store if it's on sale. Otherwise, a test needs to spawn one by name. Pick it up in the ship after it's been delivered. Hold it where the background is plain. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B32 | Item-Jetpack | What it does | `item-jetpack.png` | The Jetpack being held in the ship | `crd test` puts one in the ship, then lands at the Company. Pick up the Jetpack and hold it in the ship. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B33 | Item-Extension-ladder | What it does | `item-extension-ladder.png` | The Extension ladder being held in the ship | In orbit, use `crd credits 5000` and buy one from the game's store if it's on sale. Otherwise, a test needs to spawn one by name. Pick it up in the ship after it's been delivered. Hold it where the background is plain. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B34 | Item-Lockpicker | What it does | `item-lockpicker.png` | The Lockpicker being held in the ship | `crd test` puts one in the ship, then lands at the Company. Pick up the Lockpicker and hold it in the ship. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B35 | Item-TZP-Inhalant | What it does | `item-tzp-inhalant.png` | The TZP-Inhalant being held in the ship | In orbit, use `crd credits 5000` and buy one from the game's store if it's on sale. Otherwise, a test needs to spawn one by name. Pick it up in the ship after it's been delivered. Hold it where the background is plain. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B36 | Item-Radar-booster | What it does | `item-radar-booster.png` | The Radar-booster being held in the ship | `crd test` puts one in the ship, then lands at the Company. Pick up the Radar-booster and hold it in the ship. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B37 | Item-Spray-paint | What it does | `item-spray-paint.png` | The Spray paint being held in the ship | In orbit, use `crd credits 5000` and buy one from the game's store if it's on sale. Otherwise, a test needs to spawn one by name. Pick it up in the ship after it's been delivered. Hold it where the background is plain. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B38 | Item-Weed-killer | What it does | `item-weed-killer.png` | The Weed killer being held in the ship | In orbit, use `crd credits 5000` and buy one from the game's store if it's on sale. Otherwise, a test needs to spawn one by name. Pick it up in the ship after it's been delivered. Hold it where the background is plain. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B39 | Item-Stun-grenade | What it does | `item-stun-grenade.png` | The Stun grenade being held in the ship | `crd test` puts one in the ship, then lands at the Company. Pick up the Stun grenade and hold it in the ship. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B40 | Item-Zap-gun | What it does | `item-zap-gun.png` | The Zap gun being held in the ship | `crd test` puts one in the ship, then lands at the Company. Pick up the Zap gun and hold it in the ship. | One still item that can be picked up and held. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
+| B41 | Item-Company-Shotgun | What it does | `item-company-shotgun.png` | A Shotgun and two Ammo side by side on the ship floor | In orbit, `crd gear shotgun`. Put them next to each other, then move back. | The items stay still. **The model belongs to the game's makers,** so only use a normal gameplay screenshot. Don't take the model or textures out of the game. |
 
 ## (c) Needs a person
 | No. | Page | Heading | File name | What it should show | How to set it up | Why it needs a person, and limits |

@@ -59,6 +59,7 @@ These are always kept:
 - your robots, with their names, colours and places
 - finished gear on their benches
 - the list of discovered scrap
+- the saved spots for furniture outside at the Company (the mod doesn't clear these, but the game might take the furniture away)
 
 Orders that haven't arrived are cancelled. If `KeepUpgrades` is off, you can't take finished gear until you've unlocked it again.
 
@@ -69,7 +70,7 @@ Orders that haven't arrived are cancelled. If `KeepUpgrades` is off, you can't t
 
 **`Keep` can take much longer than you'd expect.** Finish dates use the number of quotas you've met. A note in the code says the game sets that number back to 0 when you're fired. That means you might need to meet several quotas again before the project finishes.
 
-The same thing can happen to gear being made and to effects that last for quotas. `ResearchInProgress` doesn't change either of them. To reset a robot that's making gear, stop it and start it again. If `KeepGear` is off, all effects are removed.
+The same thing can happen to gear being made and to effects that last for quotas. `ResearchInProgress` doesn't change either of them. To reset a robot that's making gear, stop it and start it again. [What you keep and lose](What-You-Keep-and-Lose.md) has an example. If `KeepGear` is off, all effects are removed.
 
 ## Per-item settings
 The **host's** values count for everyone. If you keep the defaults, nothing changes.

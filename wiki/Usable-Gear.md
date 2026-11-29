@@ -4,6 +4,8 @@
 
 You carry these gadgets like any other item, and left-click to use them. This page covers seven of them. The Specimen Jar and six more gadgets are on [Specimens](Specimens.md). They follow the same rules for uses, waiting and yield.
 
+**Item pages:** [Flare Pack](Item-Flare-Pack.md), [LIDAR Pulse](Item-LIDAR-Pulse.md), [Recall Beacon](Item-Recall-Beacon.md), [Relay Beacon](Item-Relay-Beacon.md), [Scare Horn](Item-Scare-Horn.md), [Stim Shot](Item-Stim-Shot.md), [Trap Jammer](Item-Trap-Jammer.md).
+
 ## Recipes
 | Gear | Items | Tag | Base price | Needs first |
 |---|---|---|---|---|

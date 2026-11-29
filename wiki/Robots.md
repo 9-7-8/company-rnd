@@ -4,6 +4,8 @@
 
 You start with one robot, in the original `factory` colour. Each extra robot lets you do one more job at a time. The mod doesn't limit how many you can have.
 
+**Item pages:** [Broken robot](Item-Broken-robot.md).
+
 ## Finding Broken robots
 **Moons that spawn scrap the usual way have at least one Broken robot each time you land.** That includes modded moons, but not the Company.
 
@@ -48,6 +50,13 @@ You can type a name or get a new random one from the bench menu. Names can have 
 - **At any other time,** including while making gear, it watches players within 25 m. They can be up to 90 degrees to either side.
 - It watches the closest living player it can.
 - Each robot moves at its own speed, from 0.92 to 1.08 times normal. Robots also start their sleeping and working animations at different points. Both depend on the robot's name, so renaming one can change them.
+
+### Good to know
+- **There's no limit in the mod on how many robots you can have.** Each repair needs one Broken robot, and each robot adds a station at the Company.
+- **Nothing in the mod's code can hurt, steal or stop a robot.** They don't have health, and the mod doesn't make them something enemies can attack. You can't lose one by leaving it there, or by being fired.
+- **Their work carries on when nobody's at the Company.** The host's game checks the dates while that save is running. No real time passes while the game is closed. You only see the robots and their stations at the Company.
+- **You need to go there to give them a new research job.** Making gear repeats by itself, and finished gear stays on the bench until someone takes it.
+- **Names, colours, watching, waving, sleeping and celebrating are only for show.** A robot's name can also change how fast its animations play. None of these make it do its job faster.
 
 ## Where stations stand
 A station is one robot and its bench. The mod looks for a spot for the first one in this order:

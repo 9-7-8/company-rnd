@@ -4,6 +4,11 @@
 
 The **Specimen Jar** catches small creatures and takes tissue samples from big ones. The specimens and samples are scrap, so you can research or sell them.
 
+These item pages have every upgrade table:
+- **Specimen Jar and specimen gear:** [Ceiling Hook](Item-Ceiling-Hook.md), [Music Box Decoy](Item-Music-Box-Decoy.md), [Shade Cloak](Item-Shade-Cloak.md), [Slime Trap](Item-Slime-Trap.md), [Specimen Jar](Item-Specimen-Jar.md), [Spore Bomb](Item-Spore-Bomb.md), [Stasis Mine](Item-Stasis-Mine.md).
+- **Specimens:** [Bracken specimen](Item-Bracken-specimen.md), [Coil-head specimen](Item-Coil-head-specimen.md), [Hoarding bug specimen](Item-Hoarding-bug-specimen.md), [Hygrodere specimen](Item-Hygrodere-specimen.md), [Jester specimen](Item-Jester-specimen.md), [Snare flea specimen](Item-Snare-flea-specimen.md), [Spore lizard specimen](Item-Spore-lizard-specimen.md).
+- **Tissue samples:** [Earth Leviathan tissue sample](Item-Earth-Leviathan-tissue-sample.md), [Eyeless dog tissue sample](Item-Eyeless-dog-tissue-sample.md), [Forest Keeper tissue sample](Item-Forest-Keeper-tissue-sample.md), [Old Bird tissue sample](Item-Old-Bird-tissue-sample.md).
+
 ## Getting the jar
 Unlock and upgrade it with **Jars of pickles**. It doesn't have a tag. In `CRD STORE`, it costs 60 credits at duration level 0. Robots can also make it for free. See [Buying and making gear](Buying-and-Making-Gear.md).
 

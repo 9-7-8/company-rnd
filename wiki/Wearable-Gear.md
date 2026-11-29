@@ -4,6 +4,8 @@
 
 Wearable gear is an effect that stays on you, so it doesn't use an item slot. There are nine kinds. If you buy one, it comes as a kit. If a robot makes one, it turns on when you take it. See [Buying and making gear](Buying-and-Making-Gear.md).
 
+**Item pages:** [Featherfall](Item-Featherfall.md), [Float Vest](Item-Float-Vest.md), [Fog Vision](Item-Fog-Vision.md), [Headlamp](Item-Headlamp.md), [Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md), [Hushed Steps](Item-Hushed-Steps.md), [Low Profile](Item-Low-Profile.md), [Plating](Item-Plating.md), [Wayfinder](Item-Wayfinder.md).
+
 ## Recipes
 | Gear | Items | Tag | Base price |
 |---|---|---|---|
