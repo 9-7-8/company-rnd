@@ -12,7 +12,7 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 `sh tools/selftest.sh` starts the game itself (profile RnD-SelfTest: only Company R&D and LethalLib; any other profile
 can be named), hosts LAN on a throwaway save that is deleted afterwards, runs scripted checks and quits. Results go to
 `BepInEx/CompanyRnD-selftest.txt` in the profile. It refuses to start while the game is open, and gives up after 15 min.
-**Version 0.6.0: all 118 checks pass on RnD-SelfTest (2026-11-28).** New in 0.6.0:
+**Version 0.5.1: all 118 checks pass on RnD-SelfTest (2026-11-28).** (That build was numbered 0.6.0. Only the version number has changed since.) New in 0.5.1:
 - **`CRD STORE`:** unlocked gear is listed and found by name, and the passive gear and its kits aren't in the game's own store. An order
   with the wrong total is refused; a real one is charged and queued, and nothing is given early. Orders aren't saved while landed.
 - **Delivery:** the dropship lands at the Company with only our order, opens by itself and brings the kit.
@@ -46,7 +46,7 @@ Also run on RnD-ScrapTest (the same plus Boom_Scraps, HSRScrapLIB, UsualScrap, R
 255 kinds of scrap, 186 not vanilla, all with a project that never runs out. That was an earlier 0.5.0 build, before traps
 could be packed up and before the hidden-item fix.
 
-## Not tested: 0.6.0
+## Not tested: 0.5.1
 - [ ] Type `CRD STORE`, `CRD STORE feather 2`, then `CONFIRM`; try `DENY`, a name that matches several things, and not having enough
   credits. Then check that buying from the normal store still works, including its own `CONFIRM`.
 - [ ] Order from `CRD STORE` in orbit, then land on a moon (not the Company) and open the dropship. Also with a normal order, with a

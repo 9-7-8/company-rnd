@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 (not released yet)
+## 0.5.1 (not released yet)
 - **New: `CRD STORE` on the ship's terminal** sells all the gear you've unlocked, from anywhere. Type `CRD STORE` for the list, `CRD STORE <name> <amount>` to order (up to 10 at a time), then `CONFIRM`. Everything comes by **dropship**. As with normal orders, anything left on the dropship when it leaves is lost, and getting fired cancels orders that haven't arrived.
 - **Robots no longer sell gear.** At their benches you can only have them make it, for free.
 - **Passive gear you buy** (Featherfall, Plating, Headlamp and so on) comes as a **kit**. Pick it up and use it to turn the effect on for yourself. It won't let you waste one on an effect you already have that's at least as good. Passive gear made by a robot still turns on when you take it.

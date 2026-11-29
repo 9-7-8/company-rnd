@@ -63,7 +63,7 @@ Checked in the code. Claude on the main PC was asked for these on 2026-11-28, un
 | Frag Grenade | Stun grenade | `frag-grenade` |
 | Portable Mine | Stun grenade | `portable-mine` |
 | Stasis Mine | Stun grenade | `stasis-mine` |
-| Kits for passive gear (9, new in 0.6.0; one model for all) | Gift box, not recoloured | `gear-kit` |
+| Kits for passive gear (9, new in 0.5.1; one model for all) | Gift box, not recoloured | `gear-kit` |
 | Scare Horn | Airhorn | `scare-horn` |
 | Flare Pack | Old phone | `flare-pack` |
 | Spore Bomb | Easter egg | `spore-bomb` |
