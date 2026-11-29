@@ -12,7 +12,7 @@ Only what hasn't been confirmed yet. Confirmed results are in [docs/test-results
 `sh tools/selftest.sh` starts the game itself (profile RnD-SelfTest: only Company R&D and LethalLib; any other profile
 can be named), hosts LAN on a throwaway save that is deleted afterwards, runs scripted checks and quits. Results go to
 `BepInEx/CompanyRnD-selftest.txt` in the profile. It refuses to start while the game is open, and gives up after 15 min.
-**Version 0.6.0 hasn't been run in game yet.** It builds. New self-test checks (also not run yet):
+**Version 0.6.0: all 118 checks pass on RnD-SelfTest (2026-11-28).** New in 0.6.0:
 - **`CRD STORE`:** unlocked gear is listed and found by name, and the passive gear and its kits aren't in the game's own store. An order
   with the wrong total is refused; a real one is charged and queued, and nothing is given early. Orders aren't saved while landed.
 - **Delivery:** the dropship lands at the Company with only our order, opens by itself and brings the kit.
@@ -20,7 +20,7 @@ can be named), hosts LAN on a throwaway save that is deleted afterwards, runs sc
   kit's request itself instead of picking it up and clicking.
 - **Effects list:** its text for seconds, moons, quotas and permanent. It doesn't check how it looks, or the key.
 
-Checks (2026-11-28, version 0.5.0, 107, all passing on RnD-SelfTest):
+The rest, also in 0.5.0 (107 checks then):
 - **Experimentation, first:** landing, each battery weapon (Arc Rifle, Turret SMG, Shrink Ray, Freeze Ray) on a spawned
   Hoarding bug, the Specimen Jar on a stunned one, every usable gadget outside, the Lidar and Jammer inside the facility,
   the Relay Beacon (mark and return) and the Recall Beacon (from inside back to the ship), take-off.
@@ -28,7 +28,7 @@ Checks (2026-11-28, version 0.5.0, 107, all passing on RnD-SelfTest):
   aimed at and found, replaced by exactly one carryable scrap item that feeds the right research, even if the request comes
   twice. A Portable Mine is refused. It sends the request itself, without holding the key.
 - **Orbit:** catalog, robot names, save file round trip, every gear item spawns visibly. Every kind of scrap has a project
-  that never runs out. The game saves seven of our items in the ship and loads them back, and gear keeps its uses.
+  that never runs out. The game saves eight of our items in the ship and loads them back, and gear keeps its uses.
 - **The Company:** landing, stations, research start / unlock / effect / cancel, buying, making and taking gear,
   save round trip. A full robot repair: picking up a real broken robot, handing it in (with the bench's own request, not
   the key), and waiting for deadline day. Then the new robot's name, colour, spot and bench, its research and gear-making,
