@@ -1,0 +1,93 @@
+{
+ "package": "9_7_8/CompanyRnD",
+ "community": "lethal-company",
+ "repo": "9-7-8/company-rnd",
+ "branch": "master",
+ "pages": [
+  {
+   "file": "Home.md",
+   "title": "01 Home",
+   "id": null
+  },
+  {
+   "file": "Getting-Started.md",
+   "title": "02 Getting Started",
+   "id": null
+  },
+  {
+   "file": "Research.md",
+   "title": "03 Research",
+   "id": null
+  },
+  {
+   "file": "Scrap-List.md",
+   "title": "04 Scrap List",
+   "id": null
+  },
+  {
+   "file": "Buying-and-Making-Gear.md",
+   "title": "05 Buying and Making Gear",
+   "id": null
+  },
+  {
+   "file": "Upgrading-Vanilla-Items.md",
+   "title": "06 Upgrading Vanilla Items",
+   "id": null
+  },
+  {
+   "file": "Wearable-Gear.md",
+   "title": "07 Wearable Gear",
+   "id": null
+  },
+  {
+   "file": "Usable-Gear.md",
+   "title": "08 Usable Gear",
+   "id": null
+  },
+  {
+   "file": "Weapons.md",
+   "title": "09 Weapons",
+   "id": null
+  },
+  {
+   "file": "Specimens.md",
+   "title": "10 Specimens",
+   "id": null
+  },
+  {
+   "file": "Robots.md",
+   "title": "11 Robots",
+   "id": null
+  },
+  {
+   "file": "The-Company-Base.md",
+   "title": "12 The Company Base",
+   "id": null
+  },
+  {
+   "file": "Terminal-Commands.md",
+   "title": "13 Terminal Commands",
+   "id": null
+  },
+  {
+   "file": "Settings.md",
+   "title": "14 Settings",
+   "id": null
+  },
+  {
+   "file": "Other-Mods.md",
+   "title": "15 Other Mods",
+   "id": null
+  },
+  {
+   "file": "Modded-Scrap-List.md",
+   "title": "16 Modded Scrap List",
+   "id": null
+  },
+  {
+   "file": "FAQ.md",
+   "title": "17 FAQ",
+   "id": null
+  }
+ ]
+}
