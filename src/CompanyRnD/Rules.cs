@@ -106,6 +106,7 @@ namespace CompanyRnD
                 itemOn[name] = c.Bind(ItemSection, name, true, Specimens.Kinds.Any(k => k.Item == name)
                     ? "If off, the Specimen Jar can't collect this. The host's setting applies to everyone."
                     : TrapItems.Names.Contains(name) ? "If off, these can't be packed up. Any you already have can still be researched. The host's setting applies to everyone."
+                    : name == BrokenRobotItem.ItemName ? "If off, broken robots don't spawn on moons. If on (and robot repair is on too), every moon has at least one. Any you already have can still be researched. The host's setting applies to everyone."
                     : "If off, this scrap doesn't spawn on moons. Any you already have can still be researched. The host's setting applies to everyone.");
             c.Save();
             c.SaveOnConfigSet = saveEach;

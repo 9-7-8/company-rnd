@@ -73,8 +73,18 @@ namespace CompanyRnD
             sor.allowLocalPlayerDeath = false;
             Store.S.DebugUnlimited = true;
 
+            // no chance of a broken robot by luck, so one can only be there because every moon gets one
+            var robots = sor.levels.Where(l => l?.spawnableScrap != null).SelectMany(l => l.spawnableScrap)
+                .Where(s => s?.spawnableItem == BrokenRobotItem.Item).Select(s => (entry: s, was: s.rarity)).ToList();
+            foreach (var r in robots) r.entry.rarity = 0;
             var ok = new bool[1];
             yield return LandOnMoon("land on a moon", ok);
+            foreach (var r in robots) r.entry.rarity = r.was;
+            if (ok[0])
+            {
+                yield return new WaitForSecondsRealtime(15f); // the game sends scrap values about 11 s after spawning it
+                RobotCheck("a moon with no chance of a broken robot still has one", exactlyOne: true);
+            }
             if (!ok[0]) { if (!sor.inShipPhase) yield return LeaveMoon("the moon"); yield break; }
 
             // outside, on open ground near the ship
@@ -116,9 +126,24 @@ namespace CompanyRnD
             if (oneMoon != null) Check("leaving the Company doesn't use up a one-moon effect", () => Store.S.EffectsOf(MyKey).Contains(oneMoon) ? null : "it was removed");
             var ok = new bool[1];
             yield return LandOnMoon("land on a moon after the Company", ok);
+            if (ok[0]) { yield return new WaitForSecondsRealtime(15f); RobotCheck("a moon with the normal chance has a broken robot", exactlyOne: false); }
             yield return LeaveMoon("the moon");
             if (oneMoon != null && ok[0]) Check("a one-moon effect runs out after a moon", () => Store.S.EffectsOf(MyKey).Contains(oneMoon) ? $"still there (moons left {oneMoon.MoonsLeft})" : null);
         }
+
+        /// <summary>Is there a broken robot out on the moon (not in the ship), worth something, counted in the moon's total
+        /// and on ground you can walk on?</summary>
+        static void RobotCheck(string name, bool exactlyOne) => Check(name, () =>
+        {
+            var found = UnityEngine.Object.FindObjectsOfType<GrabbableObject>().Where(g => g.itemProperties == BrokenRobotItem.Item && !g.isInShipRoom).ToList();
+            if (found.Count == 0) return "none";
+            if (exactlyOne && found.Count != 1) return $"{found.Count} of them";
+            var g0 = found[0];
+            Note($"broken robots on the moon: {found.Count}; the first is at {g0.transform.position}, worth {g0.scrapValue}; the moon's total is {RoundManager.Instance.totalScrapValueInLevel}");
+            return found.Any(g => g.scrapValue <= 0) ? "worth nothing"
+                : RoundManager.Instance.totalScrapValueInLevel < found.Sum(g => g.scrapValue) ? "not counted in the moon's total"
+                : !UnityEngine.AI.NavMesh.SamplePosition(g0.transform.position, out _, 2f, UnityEngine.AI.NavMesh.AllAreas) ? $"not near walkable ground ({g0.transform.position})" : null;
+        });
 
         static IEnumerator LeaveMoon(string where)
         {

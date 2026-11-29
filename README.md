@@ -128,7 +128,7 @@ There are no specimen displays (cut 2026-11-27); `RND COLLECTION` on the termina
 **Bringing back turrets and landmines:** switch one off with the Trap Jammer or its code at the ship's terminal, look at it from close up (about 3 m) and hold the interact key (E by default) for 1.5 seconds. It's replaced by a heavy two-handed item, a **Disarmed turret** (for the Turret SMG) or a **Disarmed landmine** (for the Portable Mine), that you can research or sell. The host checks that it's off and that you're close enough. Portable Mines can't be packed up.
 
 ### Broken robots
-Broken robots are new scrap: curled-up robots found on moons, in one of the robot colours. They're heavy and carried two-handed. Research one at a bench (**Repair into a new robot**), and by the deadline it's another research robot, in the same colour.
+Broken robots are new scrap: curled-up robots in one of the robot colours. **Every moon has at least one each time you land** (except the Company, which has no scrap); if the normal scrap doesn't include one, the mod adds one. Turning off broken robots or robot repair in the config turns this off too. They're heavy and carried two-handed. Research one at a bench (**Repair into a new robot**), and by the deadline it's another research robot, in the same colour.
 
 ### The Company as a base
 - **Items left at the Company stay there.** Anything you leave on the ground (or on a shelf) is put back when you return, even after quitting.

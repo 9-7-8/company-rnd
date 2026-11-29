@@ -60,7 +60,7 @@ The Company moon becomes your research base. Robots stand at benches outside the
 
 ## Your base
 - **Robots have personality:** they watch you, work at their benches, sleep when idle and celebrate when they finish. There are 164 colours, and you can add your own.
-- **More robots:** **broken robots** turn up as scrap; repair one to get another robot.
+- **More robots:** **every moon has at least one broken robot** to find; repair one to get another robot.
 - **Storage:** items you leave at the Company stay there between visits.
 - **Furniture:** ship furniture can be placed outside at the Company (build mode, **B**).
 - **Deliveries:** the drop ship opens by itself when you land at the Company.
