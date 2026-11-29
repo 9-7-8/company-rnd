@@ -1,6 +1,11 @@
-model: Tool Table
-author: Percy (@PercyLad)
-url: https://sketchfab.com/3d-models/tool-table-d0f262cd5b4f440fa3db4e5ab4595902
-licence: CC Attribution-NonCommercial-ShareAlike 4.0
-licence link: https://creativecommons.org/licenses/by-nc-sa/4.0/
-note: tagged NoAI by its author on Sketchfab (seen 2026-11-28). Please don't use it with generative AI or to train AI.
+item: research-bench
+file: metal-table.glb (Sketchfab's GLB, 1k textures; untouched)
+model: Metal Table (FBX) 1K 10MB
+url: https://sketchfab.com/3d-models/metal-table-fbx-1k-10mb-f14cee677b8449dabb1b3cdd887afed1
+author: Combinators (@combinators)
+licence: CC Attribution
+licence link: http://creativecommons.org/licenses/by/4.0/
+triangles: 736
+credit: "Metal Table (FBX) 1K 10MB" (https://sketchfab.com/3d-models/metal-table-fbx-1k-10mb-f14cee677b8449dabb1b3cdd887afed1) by Combinators is licensed under CC Attribution (http://creativecommons.org/licenses/by/4.0/).
+checked: 2026-11-29, the full Sketchfab page and its API data. No NoAI tag or AI limits; no commission or client mentioned. Neither says how the model was made. The description says it's free to use in all creative projects, but not to resell it or pass it off as your own without significant modifications. Mentioning them is welcome but not required, though CC Attribution does need the credit above.
+replaced: the first bench, which was tagged NoAI (2026-11-29).

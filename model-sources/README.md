@@ -11,7 +11,6 @@ The original downloaded files for every downloaded model in the mod, so anyone c
 - **CC0:** no conditions.
 - **CC BY 4.0:** credit the artist, link the licence and say what you changed.
 - **CC BY-NC 4.0 (`ArcRifle` only):** the same as CC BY, plus noncommercial use only.
-- **CC BY-NC-SA 4.0 (`Bench` only):** the same as CC BY, plus noncommercial use only, and share changed versions under the same licence. Its artist also tagged it **NoAI**: please don't use it with generative AI or to train AI.
 
 **Not here:** models copied from the game while it's running (such as the turret and landmine), which belong to the game's makers and are never in this repo, and downloaded models the mod doesn't use.
 

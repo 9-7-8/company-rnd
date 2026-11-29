@@ -50,7 +50,7 @@ licence: <exactly as shown, e.g. CC Attribution>
 - **Fine:** CC0, CC Attribution (CC-BY). CC-BY means crediting the artist; I'll keep a credits file from the `source.txt` files.
 - **Fine: NonCommercial (NC) and ShareAlike (SA)** (corrected 2026-11-27, the user). The mod is free, with its source public, so it counts as noncommercial. It must never be sold or paywalled. With SA, our changed version of the model stays under the same licence; note that in CREDITS.md.
 - **Originals go in the repo (the user, 2026-11-28: "Include the models in the repo if their license allows it, in the spirit of gpl"):** put each used model's untouched files in `model-sources/<Prop>/` with a `source.txt`. Leave out models we don't use.
-- **The bench is tagged NoAI** (found 2026-11-28, after it was already in the mod). The user chose to keep it, with the note in its `source.txt` (2026-11-28). Don't convert or preview it with Claude.
+- **The bench was replaced on 2026-11-29,** at the user's request. The old one was tagged NoAI. The new one (Metal Table by Combinators, CC BY 4.0) has no NoAI tag or AI limits; its full Sketchfab page and API data were both checked that day. The old one is still in this repo's history and in releases up to 0.5.2, so **don't open, convert or preview it with AI, or use AI on pictures of it** (including older screenshots of the game).
 - **Also skip (Claude's choice, 2026-11-28):** anything tagged **NoAI** (Claude does the conversion), and anything made on commission for someone else, because the client may own some of the rights.
 - **Not fine:** NoDerivatives (ND), because we have to change the model. Also avoid Sketchfab Store purchases ("Standard" or "Editorial" licence), because their terms limit redistribution. Mod files can be unpacked, so treat them as redistributed.
 
@@ -85,7 +85,7 @@ Ordered by when they're needed. Where a vanilla model would work, I'll **reuse t
 **Version 2 (base and first gear)**
 | Folder | What | Look for |
 |---|---|---|
-| `research-bench` | The workstation each robot stands at | **Done 2026-11-27:** Tool Table by Percy, simplified to 6k triangles. See `unity-assets/Bench/README.md`. |
+| `research-bench` | The workstation each robot stands at | **Replaced 2026-11-29:** Metal Table by Combinators (CC BY 4.0), 732 triangles. See `unity-assets/Bench/README.md`. |
 | `broken-teleporter-core` | New scrap | Small glowing sci-fi core or capsule |
 | `recall-beacon` | Recall Beacon I and II and the Relay Beacon (recoloured) | Handheld beacon, puck or remote with an antenna |
 | `stim-shot` | Stim Shot | Syringe or auto-injector |

@@ -2,8 +2,8 @@
 
 The bench model and textures in this folder are **not** covered by the repository's GPL-3.0 licence.
 
-- **Original:** "Tool Table" by **Percy (@PercyLad)**, https://sketchfab.com/3d-models/tool-table-d0f262cd5b4f440fa3db4e5ab4595902
-- **Licence:** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0), https://creativecommons.org/licenses/by-nc-sa/4.0/
-- **Changes made for Company R&D:** simplified from about 70k to 6k triangles, narrowed to 0.42 m, rescaled, textures resized and repacked.
+- **Original:** "Metal Table (FBX) 1K 10MB" by **Combinators (@combinators)**, https://sketchfab.com/3d-models/metal-table-fbx-1k-10mb-f14cee677b8449dabb1b3cdd887afed1
+- **Licence:** Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+- **Changes made for Company R&D:** its parts joined into one mesh and turned the right way out, duplicate points joined, shading smoothed, resized to 1 m tall, the feet's textures made smaller, and mask maps added for its roughness. The mod then stretches it to 0.66 x 1.1 x 1.0 m (width x depth x height).
 
-As ShareAlike requires, **these changed files are released under CC BY-NC-SA 4.0**. Credit Percy, don't use them commercially, and share any changes under the same licence.
+If you use these files, credit Combinators. They also ask people not to resell the model, or pass it off as their own without significant changes.

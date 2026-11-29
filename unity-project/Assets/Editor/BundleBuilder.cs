@@ -16,10 +16,10 @@ public static class BundleBuilder
     static readonly string[] Loops = { "Idle", "Working", "Sleep" };
     const float RobotScale = 1.25f;                                   // 1.6 m model -> about 2 m
     static readonly Vector3 BenchSize = new Vector3(0.66f, 1.0f, 1.1f); // width, height, depth (front to back)
-    const float BenchOffset = 0.9f;
+    const float BenchOffset = 0.9f;                                   // bench centre in front of the robot
     const float EyeGlow = 6f;                                         // eye emission strength
     const float BrokenScale = 0.6f;                                   // curled robot as scrap, about 0.55 m
-    const float BenchTurn = 90f;                                      // degrees; open side towards the robot                                   // bench centre in front of the robot
+    const float BenchTurn = 90f;                                      // degrees; its long side runs front to back
     static readonly List<string> report = new List<string>();
 
     [Serializable] class Palette { public string name, file, maskmap; }
@@ -114,7 +114,10 @@ public static class BundleBuilder
         foreach (var f in new[] { "Robot_BaseColor_factory.png", "Robot_PaintMask.png", "Robot_MaskMap.png" })
             AssetImporter.GetAtPath(tex + f).SetAssetBundleNameAndVariant(BundleName, "");
         report.Add($"colours in list: {pals.Length} (painted in game)");
-        var benchMat = MakeMat("Bench", Root + "/Bench/Textures/Bench_BaseColor.png", Root + "/Bench/Textures/Bench_Normal.png", Root + "/Bench/Textures/Bench_MaskMap.png");
+        // the bench keeps its own materials, in the order tools/blender_bench.py numbered them
+        var benchMats = new List<Material>();
+        for (int i = 0; File.Exists($"{Root}/Bench/Textures/Bench_{i}_BaseColor.png"); i++)
+            benchMats.Add(MakeMat("Bench" + i, $"{Root}/Bench/Textures/Bench_{i}_BaseColor.png", $"{Root}/Bench/Textures/Bench_{i}_Normal.png", $"{Root}/Bench/Textures/Bench_{i}_MaskMap.png"));
 
         // ---- animator ----
         var clips = AssetDatabase.LoadAllAssetsAtPath(robotPath).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview")).ToList();
@@ -162,8 +165,12 @@ public static class BundleBuilder
         holder.transform.SetParent(benchRoot.transform, false);
         var bm = (GameObject)PrefabUtility.InstantiatePrefab(benchModel);
         bm.transform.SetParent(holder.transform, false);
-        foreach (var r in bm.GetComponentsInChildren<Renderer>()) r.sharedMaterial = benchMat;
-        // turn the cart so its open side faces the robot (the user, 2026-11-27: it was on the robot's right)
+        foreach (var r in bm.GetComponentsInChildren<Renderer>())
+        {
+            if (r.sharedMaterials.Length != benchMats.Count) throw new Exception($"the bench has {r.sharedMaterials.Length} materials, but there are textures for {benchMats.Count}");
+            r.sharedMaterials = benchMats.ToArray();
+        }
+        // turn the table so its long side runs from the robot towards you
         bm.transform.rotation = Quaternion.Euler(0, BenchTurn, 0) * bm.transform.rotation;
         var bb = BoundsFresh(holder);
         // stretch to a long, narrow table (holder's axes are the station's axes)
