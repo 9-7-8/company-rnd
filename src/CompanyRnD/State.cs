@@ -69,6 +69,9 @@ namespace CompanyRnD
         public List<string> SeenItems = new List<string>(); // for "no spoilers"
         public List<DecorSpot> CompanyDecor = new List<DecorSpot>(); // ship furniture placed outside at the Company
         public List<StoredItem> StoredItems = new List<StoredItem>(); // items left at the Company, put back next visit
+        public List<string> Orders = new List<string>();    // CRD STORE orders not delivered yet, as of the game's last save in orbit
+        public int OnTheWay;         // how many ordered items are on the way right now (for everyone's terminal)
+        public int NextDeadline;     // the quota the next deadline day ends, worked out by the host (players who join late don't get the game's count)
         public Dictionary<string, int> Stock = new Dictionary<string, int>(); // (old saves) moved onto robot 0's bench on load
 
         public GearProgress Progress(string id)

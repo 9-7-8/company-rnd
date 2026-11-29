@@ -22,6 +22,8 @@ namespace CompanyRnD
 
         static PlayerControllerB Local => GameNetworkManager.Instance?.localPlayerController;
         static bool Pressed(Key k) => Keyboard.current != null && Keyboard.current[k].wasPressedThisFrame;
+        /// <summary>A key named in the config (None, or a name that isn't a key: never pressed).</summary>
+        static bool Pressed(string name) => System.Enum.TryParse<Key>(name, true, out var k) && k != Key.None && System.Enum.IsDefined(typeof(Key), k) && Pressed(k);
         static bool CanManage => Plugin.Config2.AnyoneCanUse.Value || Net.IsHost;
 
         static string[] tips, shownTips; // top-right control tips while they apply
@@ -31,11 +33,13 @@ namespace CompanyRnD
             if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); }
             ResearchHints.Tick(Local);
             TestLog.TickHeld(Local);
-            // Headlamp on/off key (not while typing in chat, at the terminal or in the bench menu)
+            // Headlamp on/off and effects list keys (not while typing in chat, at the terminal or in the bench menu)
             var me = Local;
-            if (me != null && !me.isTypingChat && !me.inTerminalMenu && !TerminalMenu.IsOpen && Effects.LevelOf(me, "headlamp") > 0
-                && System.Enum.TryParse<Key>(Plugin.Config2.HeadlampKey.Value, true, out var lampKey) && Keyboard.current != null && Keyboard.current[lampKey].wasPressedThisFrame)
-                GearEffects.ToggleLamp(me);
+            if (me != null && !me.isTypingChat && !me.inTerminalMenu && !TerminalMenu.IsOpen )
+            {
+                if (Effects.LevelOf(me, "headlamp") > 0 && Pressed(Plugin.Config2.HeadlampKey.Value)) GearEffects.ToggleLamp(me);
+                if (Plugin.Config2.ShowEffects.Value && Pressed(Plugin.Config2.EffectsKey.Value)) EffectsHud.Toggle();
+            }
             VanillaUpgrades.Tick();
 
             var sor = StartOfRound.Instance;
@@ -61,6 +65,7 @@ namespace CompanyRnD
             if (atBase) Stations.LateTick();
             GearEffects.Tick(); // gear works on every moon, not only at the Company
             CompanyDecor.Tick();
+            EffectsHud.Tick(Local);
         }
 
         /// <summary>The game's build-mode key (B by default), read through its own input action so rebinds work.</summary>
@@ -211,7 +216,7 @@ namespace CompanyRnD
 
         /// <summary>Scrap, or any item a recipe asks for (vanilla gear for its upgrades, stun grenades, specimens). Not our own gear.</summary>
         internal static bool Researchable(GrabbableObject held) =>
-            held != null && !(held is GearItem) && !(held is RagdollGrabbableObject) && (held.itemProperties.isScrap || Catalog.GearFedBy(held.itemProperties.itemName).Any());
+            held != null && !(held is GearItem) && !(held is KitItem) && !(held is RagdollGrabbableObject) && (held.itemProperties.isScrap || Catalog.GearFedBy(held.itemProperties.itemName).Any());
 
         /// <summary>Every project this item could start, in a sensible order: unlocks first.</summary>
         static List<(GearDef g, string track, string label)> Options(string itemName, Project onBench)
@@ -285,7 +290,7 @@ namespace CompanyRnD
             if (robot.Making != null)
             {
                 var mg = Catalog.Get(robot.Making.GearId);
-                Line($"Status: making {mg?.Name} ({Research.Yield()} per run, ready on the deadline day, repeats)");
+                Line($"Status: making {mg?.Name} ({Research.Yield(robot.Making.GearId)} per run, ready on the deadline day, repeats)");
                 if (CanManage) rows.Add(new TerminalMenu.Row { Text = $"Stop making {mg?.Name}", OnChoose = () => Net.Send(new Request { Type = "stopmake", Robot = i }) });
             }
             else if (robot.Current != null)
@@ -308,9 +313,8 @@ namespace CompanyRnD
                 rows.Add(new TerminalMenu.Row { Text = "Move station", OnChoose = () => { CloseMenu(); Mover.Begin(i); } });
             }
             Line("");
-            // gear is made by the robots, for free (the user, 2026-11-27): take what's ready, or have this robot make more
-            var term = Object.FindObjectOfType<Terminal>();
-            Line("Gear  (buy one now, or have this robot make them for free)");
+            // robots only make gear, for free; buying is on the ship's terminal (the user, 2026-11-28)
+            Line("Gear this robot can make for free  (to buy gear, type CRD STORE on the ship's terminal)");
             bool any = false;
             foreach (var g in Catalog.Active)
             {
@@ -322,22 +326,14 @@ namespace CompanyRnD
                 float mine = Effects.LevelOf(p, g.Id);
                 string about = Catalog.Summary(g, pr);
                 Line($"{g.Name}  // {about}" + (mine > 0 ? "  [you have it]" : ""));
-                int price = Research.Price(g, pr);
-                rows.Add(new TerminalMenu.Row
-                {
-                    Text = $"  Buy one  ${price}",
-                    Enabled = term != null && term.groupCredits >= price,
-                    OnChoose = () => Net.Send(new Request { Type = "buy", GearId = gear.Id, Player = Effects.PlayerKey(p) }),
-                });
                 if (CanManage && !robot.Busy)
                     rows.Add(new TerminalMenu.Row
                     {
-                        Text = $"  Have {robot.Name} make it  ({Research.Yield()} per run, free, ready on the deadline day)",
+                        Text = $"  Have {robot.Name} make it  ({Research.Yield(g.Id)} per run, free, ready on the deadline day)",
                         OnChoose = () => Net.Send(new Request { Type = "make", Robot = i, GearId = gear.Id }),
                     });
             }
             if (!any) Line("  Nothing unlocked yet.");
-            else if (term != null) Line($"  Credits: ${term.groupCredits}");
 
             if (Plugin.Config2.Spoilers.Value)
             {

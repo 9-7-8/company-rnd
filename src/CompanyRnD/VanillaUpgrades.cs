@@ -313,6 +313,8 @@ namespace CompanyRnD
 
         // ---------------- config: also sell un-upgraded "(stock)" copies ----------------
         static bool stockMade;
+        /// <summary>The (stock) copies and their prices: sold in CRD STORE, not the game's own store.</summary>
+        public static readonly List<(string name, int price)> Stock = new List<(string, int)>();
         public static void MakeStockCopies(List<GameObject> prefabs)
         {
             if (stockMade || !Plugin.Config2.BuyStockVersion.Value) return;
@@ -330,7 +332,8 @@ namespace CompanyRnD
                 item.itemName = g.Vanilla + " (stock)"; item.spawnPrefab = go;
                 go.GetComponent<GrabbableObject>().itemProperties = item;
                 foreach (var sn in go.GetComponentsInChildren<ScanNodeProperties>(true)) sn.headerText = item.itemName;
-                Items.RegisterShopItem(item, orig.creditsWorth);
+                Items.RegisterItem(item);
+                Stock.Add((item.itemName, orig.creditsWorth));
             }
         }
     }

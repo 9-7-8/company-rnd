@@ -106,6 +106,11 @@ namespace CompanyRnD
         /// <summary>Spore lizard: clouds enemies can't see into (host).</summary>
         static readonly List<(Vector3 at, float r, float until)> clouds = new List<(Vector3, float, float)>();
 
+        /// <summary>Seconds left on this player's Shade Cloak, and in the spore cloud they're standing in (0 = none).</summary>
+        public static float CloakLeft(PlayerControllerB p) => p != null && cloaked.TryGetValue(p.playerClientId, out var until) ? Mathf.Max(0f, until - Time.time) : 0f;
+        public static float CoverLeft(PlayerControllerB p) => p == null ? 0f
+            : clouds.Where(c => Vector3.Distance(p.transform.position, c.at) < c.r).Select(c => Mathf.Max(0f, c.until - Time.time)).DefaultIfEmpty(0f).Max();
+
         public static bool Unseen(PlayerControllerB p)
         {
             if (p == null) return false;

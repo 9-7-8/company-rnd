@@ -12,7 +12,7 @@ namespace CompanyRnD
     {
         public const string Guid = "nine78.companyrnd";
         public const string Name = "Company R&D";
-        public const string Version = "0.5.0";
+        public const string Version = "0.6.0";
 
         internal static ManualLogSource Log;
         internal static Cfg Config2;
@@ -76,7 +76,8 @@ namespace CompanyRnD
         public ConfigEntry<bool> Spoilers;
         public ConfigEntry<bool> BuyStockVersion;
         public ConfigEntry<bool> ShowUsesLeft;
-        public ConfigEntry<string> HeadlampKey;
+        public ConfigEntry<string> HeadlampKey, EffectsKey;
+        public ConfigEntry<bool> ShowEffects;
         public ConfigEntry<float> PriceMultiplier;
         public ConfigEntry<string> ExtraTags;
         public ConfigEntry<bool> DebugCommands;
@@ -90,11 +91,13 @@ namespace CompanyRnD
             KeepCosmetics = c.Bind("Getting fired", "KeepCosmetics", true, "Keep shelves and displays when fired. (Arrives in a later version.)");
             FiredResearch = c.Bind("Getting fired", "ResearchInProgress", ResearchOnFiring.Keep, "What happens to research in progress when fired: Keep, Restart (starts its timer again) or Delete.");
             HeadlampKey = c.Bind("Interface", "HeadlampKey", "H", "Key that turns your Headlamp on and off (a key name like H, L or F1).");
+            ShowEffects = c.Bind("Interface", "ShowEffects", true, "Show the list of this mod's effects on you and how long each has left. If false, it never shows.");
+            EffectsKey = c.Bind("Interface", "EffectsKey", "J", "Key that hides or shows the list of effects until you press it again or restart the game (a key name like J, K or F2; None for no key).");
             ShowUsesLeft = c.Bind("Interface", "ShowUsesLeft", true, "Show how many uses a held gear item has left, in the tips at the top right.");
-            BuyStockVersion = c.Bind("Upgrades", "BuyStockVersion", false, "Upgrading a piece of vanilla gear upgrades every copy. If true, the store also sells an un-upgraded \"(stock)\" copy of each. Restart to apply.");
+            BuyStockVersion = c.Bind("Upgrades", "BuyStockVersion", false, "Upgrading a piece of vanilla gear upgrades every copy. If true, CRD STORE on the terminal also sells an un-upgraded \"(stock)\" copy of each. Restart to apply.");
             AnyoneCanUse = c.Bind("Multiplayer", "AnyoneCanUse", true, "If false, only the host can start, cancel or rename research. Anyone can still buy gear for themselves.");
             CostCurveBase = c.Bind("Balance", "CostCurveBase", 2f, "Improvement step n needs CostCurveBase^(n-1) copies of the scrap (2 = 1, 2, 4, 8...). Any upgrade path can have its own curve instead: see the CostCurve settings in each [Gear] and [Vanilla] section.");
-            PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price (when buying gear instead of having a robot make it).");
+            PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price in CRD STORE (not the (stock) copies).");
             Spoilers = c.Bind("Interface", "Spoilers", false, "If true, the bench lists every project and its inputs from the start. If false, you only see projects for items you've held at the bench.");
             TestLog = c.Bind("Debug", "TestLog", false, "Write a [RNDTEST] line to the log for everything gear, weapons and research do, so a test run can be checked afterwards.");
             DebugCommands = c.Bind("Debug", "Commands", false, "Testing shortcuts typed into chat (open it with /), host only. Type 'crd help' in chat for the list.");

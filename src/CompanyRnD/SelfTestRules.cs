@@ -36,6 +36,7 @@ namespace CompanyRnD
         }
 
         static string Want(string what, float got, float want) => Mathf.Abs(got - want) < 0.001f ? null : $"{what} is {got}, expected {want}";
+        static string Same(string what, string got, string want) => got == want ? null : $"{what} says \"{got}\", expected \"{want}\"";
         static string First(params string[] problems) => problems.FirstOrDefault(p => p != null);
 
         static IEnumerator RulesFlow()
@@ -83,7 +84,8 @@ namespace CompanyRnD
                 SetFor("plating", "Enabled", false);
                 var term = UnityEngine.Object.FindObjectOfType<Terminal>();
                 int credits = term.groupCredits = 5000;
-                Research.Handle(new Request { Type = "buy", GearId = "plating", Player = MyKey }, Me);
+                int ordered = Delivery.Orders.Count;
+                Research.Handle(new Request { Type = "buy", GearId = "plating", Value = 1, Slot = Research.Price(g, p) }, Me);
                 Research.Handle(new Request { Type = "make", Robot = 0, GearId = "plating" }, Me);
                 bool making = S.Robots[0].Making != null;
                 Research.Handle(new Request { Type = "start", Robot = 0, GearId = "plating", Track = "effect", Item = "Metal sheet", Value = 1 }, Me);
@@ -91,6 +93,7 @@ namespace CompanyRnD
                 S.Robots[0].Making = null; S.Robots[0].Current = null;
                 var problem = First(
                     Want("credits after trying to buy", term.groupCredits, credits),
+                    Want("orders after trying to buy", Delivery.Orders.Count, ordered),
                     making ? "a robot started making it" : null,
                     researching ? "a robot started researching it" : null,
                     Want("its effect", Effects.LevelOf(P, "plating"), 0),

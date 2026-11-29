@@ -36,6 +36,7 @@ namespace CompanyRnD
             go.AddComponent<MeshFilter>().sharedMesh = Dots(hits, 0.045f);
             var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = mat;
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; mr.receiveShadows = false;
+            EffectsHud.Start("lidar", Seconds(lvl));
             StartOfRound.Instance.StartCoroutine(FadeOut(go, Seconds(lvl)));
         }
 

@@ -7,7 +7,7 @@ namespace CompanyRnD
 {
     internal class Request
     {
-        public string Type;      // hello, start, cancel, rename, buy, move
+        public string Type;      // hello, start, cancel, rename, buy, usekit, move...
         public int Robot;
         public string GearId, Track, Item, Name, Player;
         public int Value, Slot;
