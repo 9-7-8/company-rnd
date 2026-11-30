@@ -2,7 +2,7 @@
 
 > **Spoilers:** this page explains how everything works.
 
-This page uses the default settings. It was written from the mod's code. An automatic test has checked parts of how stored items are saved (see *Quitting or crashing at the Company*). **The rest hasn't been confirmed by playing.** The two *quit* and *crash* columns are the least certain, because they also depend on when the game saves.
+This page uses the default settings. It was written from the mod's code. Automatic tests have checked stored items after a crash and after quitting (see *Quitting or crashing at the Company*). **The rest hasn't been confirmed by playing.** The two *quit* and *crash* columns are the least certain, because they also depend on when the game saves.
 
 ## How saving works
 There are two sets of saved data, and they don't always save at the same time:
@@ -58,7 +58,14 @@ Two things are different:
 
 If you quit or crash during a visit, stored items and items in the ship should go back to the last save in orbit. **You lose what you did with those items since then,** but moving them between the ship and the Company shouldn't lose or double them. Research and other changes save at different times (see *How saving works*, above), so they can still be out of step. The game's save and the mod's file are written one after the other, so a crash between them could still make them different.
 
-An automatic test with one player (Company R&D build after 0.5.2, v81) made two trips back to the Company. It saved during visits, as the game does when you quit, and checked the mod's file where a crash could matter. Nothing was lost or doubled. **It didn't really crash the game, or quit and load the save again.**
+**We tested this with one player** (a build after 0.5.2, v81). With two items stored at the Company and one in the ship, we swapped one stored item with the one in the ship. Then we ended the game in two ways and loaded the save again:
+
+| How the game ended | After loading |
+|---|---|
+| **It really crashed** | Everything was back where it was at the last save in orbit, with **nothing lost or doubled**. The gear in the ship still had its 2 uses |
+| **We quit, using the same code as the game's menu** | The same |
+
+Both times, the saved list was still right after visiting the Company and leaving again. **We haven't tested** a crash at the moment the game and the mod are saving, or multiplayer.
 
 ## When you get fired
 ### Why a project can finish very late
