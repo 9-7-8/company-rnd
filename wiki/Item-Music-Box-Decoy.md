@@ -7,6 +7,10 @@
 
 *Taken in the game (v81) with an extra light. The model is [Music Box Prop](https://sketchfab.com/3d-models/none-d93e0f676d9d41c1a7e33930befc366f) by Nabbakadnashr, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
 
+![Part of a ring of pink dots on the ground, with a music box beside it](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/music-box-decoy-in-use.jpg)
+
+*A Music Box Decoy's ring. Part of it is hidden by the ground. The music box is the item the test used. You won't normally see it there. Taken in the game (v81) with an extra light.*
+
 It plays a tune, and makes a noise that enemies can hear. How each enemy reacts depends on the game.
 
 ## At a glance

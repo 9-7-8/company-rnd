@@ -37,7 +37,7 @@ The best moons for finding any of the scrap listed above, all counted together. 
 
 | Moon | Useful pieces you can expect | Route cost | Most common useful scrap |
 |---|---|---|---|
-| 7 Dine (from the game's data, not counted in the game) | 33.64 | 600 credits | Ribcage |
+| 7 Dine (an average that includes hard-to-reach scrap) | 33.64 | 600 credits | Ribcage |
 | 41 Experimentation | 0.35 | Free | Homemade flashbang |
 | 20 Adamance | 0.34 | Free | Homemade flashbang |
 | 21 Offense | 0.31 | Free | Homemade flashbang |

@@ -40,6 +40,9 @@ namespace CompanyRnD
             ["ScareHorn"] = Vector3.forward, ["ShadeCloak"] = Vector3.forward,
         };
 
+        /// <summary>Items whose resting height (SetRest) expects the 4 cm the game adds when a player drops something.</summary>
+        internal static readonly HashSet<Item> rests = new HashSet<Item>();
+
         /// <summary>Makes an item rest with that side of its model up, just touching the floor. On the ground the game turns
         /// items by restingRotation's x and z (y is its own), and puts them verticalOffset + 4 cm above the floor.</summary>
         static void SetRest(Made m)
@@ -52,6 +55,7 @@ namespace CompanyRnD
             float z = Mathf.Atan2(a.x, a.y), r = Mathf.Sqrt(a.x * a.x + a.y * a.y);
             m.Item.restingRotation = new Vector3(Mathf.Atan2(-a.z, r) * Mathf.Rad2Deg, 0f, z * Mathf.Rad2Deg);
             m.Item.verticalOffset = Vector3.Dot(fit.Value.extents - fit.Value.center, axis) - 0.04f;
+            rests.Add(m.Item);
         }
 
         internal static Made Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight, string kitFor = null, Vector3 turn = default)
@@ -697,5 +701,21 @@ namespace CompanyRnD
     internal static class BorrowLooksPatch
     {
         static void Postfix() => UsableItems.BorrowLooks();
+    }
+
+    /// <summary>The game adds 4 cm when a player drops an item (GetItemFloorPosition), but not when one falls after it spawns
+    /// (FallToGround). Our resting heights expect it both times: without it, a spawned Flare Pack was buried (2026-11-29).</summary>
+    [HarmonyPatch(typeof(GrabbableObject), "FallToGround")]
+    internal static class SpawnedHeightPatch
+    {
+        static void Postfix(GrabbableObject __instance, bool justSpawned)
+        {
+            // when it has just spawned, the game only waits here, then calls this again
+            if (justSpawned || __instance.itemProperties == null || !UsableItems.rests.Contains(__instance.itemProperties)) return;
+            // the game's own ray (and the same layers): with no floor under it, the item stays where it is
+            if (!Physics.Raycast(__instance.transform.position, Vector3.down, 80f, 268437760)) return;
+            var parent = __instance.transform.parent;
+            __instance.targetFloorPosition += parent != null ? parent.InverseTransformVector(Vector3.up * 0.04f) : Vector3.up * 0.04f;
+        }
     }
 }

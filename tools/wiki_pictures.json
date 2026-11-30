@@ -47,7 +47,12 @@
  "LIDAR Pulse": {
   "file": "docs/wiki-images/items/lidar-pulse.jpg",
   "alt": "LIDAR Pulse, on the ground at the Company",
-  "caption": "Taken in the game (v81) with an extra light. The model is by FlakDeau (CC0)."
+  "caption": "Taken in the game (v81) with an extra light. The model is by FlakDeau (CC0).",
+  "in_use": {
+   "file": "docs/wiki-images/items/lidar-pulse-in-use.jpg",
+   "alt": "Pale blue dots on the walls and floor of a dark corridor",
+   "caption": "A LIDAR Pulse in a dark building, seen by the player who used it. Taken in the game (v81)."
+  }
  },
  "Trap Jammer": {
   "file": "docs/wiki-images/items/trap-jammer.jpg",
@@ -66,8 +71,13 @@
  },
  "Flare Pack": {
   "file": "docs/wiki-images/items/flare-pack.jpg",
-  "alt": "Flare Pack (a preview of the model, not a game picture)",
-  "caption": "This is a preview of the model, not a game picture. The item can look different in the game. The model is [Road Flare](https://sketchfab.com/3d-models/road-flare-6feaf4983671498fb8bedaa7c8a9708e) by amt16, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+  "alt": "Flare Pack, on the ground",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Road Flare](https://sketchfab.com/3d-models/road-flare-6feaf4983671498fb8bedaa7c8a9708e) by amt16, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).",
+  "in_use": {
+   "file": "docs/wiki-images/items/flare-pack-in-use.jpg",
+   "alt": "A flare giving off red light beside some plants",
+   "caption": "A burning flare. Taken in the game (v81) with an extra light."
+  }
  },
  "Shovel": {
   "file": "docs/wiki-images/items/shovel.jpg",
@@ -182,12 +192,22 @@
  "Shrink Ray": {
   "file": "docs/wiki-images/items/shrink-ray.jpg",
   "alt": "Shrink Ray, on the ground at the Company",
-  "caption": "Taken in the game (v81) with an extra light. The model is [Toy blaster](https://sketchfab.com/3d-models/toy-blaster-a45bd2a5b2c04fbb9bc3c479ba8e8b19) by Madeleinone, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+  "caption": "Taken in the game (v81) with an extra light. The model is [Toy blaster](https://sketchfab.com/3d-models/toy-blaster-a45bd2a5b2c04fbb9bc3c479ba8e8b19) by Madeleinone, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).",
+  "in_use": {
+   "file": "docs/wiki-images/items/shrink-ray-in-use.jpg",
+   "alt": "A small Hoarding bug beside one of normal size",
+   "caption": "A shrunk Hoarding bug beside a normal one. Taken in the game (v81) with an extra light."
+  }
  },
  "Freeze Ray": {
   "file": "docs/wiki-images/items/freeze-ray.jpg",
   "alt": "Freeze Ray, on the ground at the Company",
-  "caption": "Taken in the game (v81) with an extra light. The model is [Low Poly Freeze Ray](https://sketchfab.com/3d-models/low-poly-freeze-ray-f4858d8ce737435e9723343f54e24166) by uriuck, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+  "caption": "Taken in the game (v81) with an extra light. The model is [Low Poly Freeze Ray](https://sketchfab.com/3d-models/low-poly-freeze-ray-f4858d8ce737435e9723343f54e24166) by uriuck, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).",
+  "in_use": {
+   "file": "docs/wiki-images/items/freeze-ray-in-use.jpg",
+   "alt": "A Hoarding bug that has turned blue",
+   "caption": "A frozen Hoarding bug. Taken in the game (v81) with an extra light."
+  }
  },
  "Hoarding Exoskeleton": {
   "file": "docs/wiki-images/items/kit.jpg",
@@ -202,12 +222,22 @@
  "Spore Bomb": {
   "file": "docs/wiki-images/items/spore-bomb.jpg",
   "alt": "Spore Bomb, on the ground at the Company",
-  "caption": "Taken in the game (v81) with an extra light. The model is [Grobbo Alien Egg](https://sketchfab.com/3d-models/grobbo-alien-egg-9380040594d646d781675ae664673db7) by Daniel Hudson, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+  "caption": "Taken in the game (v81) with an extra light. The model is [Grobbo Alien Egg](https://sketchfab.com/3d-models/grobbo-alien-egg-9380040594d646d781675ae664673db7) by Daniel Hudson, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).",
+  "in_use": {
+   "file": "docs/wiki-images/items/spore-bomb-in-use.jpg",
+   "alt": "Yellow-green dots floating in a wide cloud",
+   "caption": "A Spore Bomb's cloud. Taken in the game (v81) with an extra light."
+  }
  },
  "Slime Trap": {
   "file": "docs/wiki-images/items/slime-trap.jpg",
   "alt": "Slime Trap, on the ground at the Company",
-  "caption": "Taken in the game (v81) with an extra light. The model is [Jar of slime](https://sketchfab.com/3d-models/jar-of-slime-b3750119a1bd4c808924c1028191c5f4) by tamminen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+  "caption": "Taken in the game (v81) with an extra light. The model is [Jar of slime](https://sketchfab.com/3d-models/jar-of-slime-b3750119a1bd4c808924c1028191c5f4) by tamminen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).",
+  "in_use": {
+   "file": "docs/wiki-images/items/slime-trap-in-use.jpg",
+   "alt": "Green dots spread over the ground, with a Slime Trap at the edge",
+   "caption": "A Slime Trap's puddle. The jar is the item the test used. You won't normally see it there. Taken in the game (v81) with an extra light."
+  }
  },
  "Ceiling Hook": {
   "file": "docs/wiki-images/items/ceiling-hook.jpg",
@@ -222,12 +252,22 @@
  "Stasis Mine": {
   "file": "docs/wiki-images/items/stasis-mine.jpg",
   "alt": "Stasis Mine, on the ground at the Company",
-  "caption": "Taken in the game (v81) with an extra light. The model is [Proximity Mine](https://sketchfab.com/3d-models/proximity-mine-2a3a5874cf8748de82b4af863d9a2e00) by clementvaugoyeau, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+  "caption": "Taken in the game (v81) with an extra light. The model is [Proximity Mine](https://sketchfab.com/3d-models/proximity-mine-2a3a5874cf8748de82b4af863d9a2e00) by clementvaugoyeau, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).",
+  "in_use": {
+   "file": "docs/wiki-images/items/stasis-mine-in-use.jpg",
+   "alt": "Three pale blue rings of dots on the ground, with a Stasis Mine beside them",
+   "caption": "A Stasis Mine's rings once it's placed. The mine beside them is the item the test used. You won't normally see it there. Taken in the game (v81) with an extra light."
+  }
  },
  "Music Box Decoy": {
   "file": "docs/wiki-images/items/music-box-decoy.jpg",
   "alt": "Music Box Decoy, on the ground at the Company",
-  "caption": "Taken in the game (v81) with an extra light. The model is [Music Box Prop](https://sketchfab.com/3d-models/none-d93e0f676d9d41c1a7e33930befc366f) by Nabbakadnashr, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+  "caption": "Taken in the game (v81) with an extra light. The model is [Music Box Prop](https://sketchfab.com/3d-models/none-d93e0f676d9d41c1a7e33930befc366f) by Nabbakadnashr, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).",
+  "in_use": {
+   "file": "docs/wiki-images/items/music-box-decoy-in-use.jpg",
+   "alt": "Part of a ring of pink dots on the ground, with a music box beside it",
+   "caption": "A Music Box Decoy's ring. Part of it is hidden by the ground. The music box is the item the test used. You won't normally see it there. Taken in the game (v81) with an extra light."
+  }
  },
  "Float Vest": {
   "file": "docs/wiki-images/items/kit.jpg",

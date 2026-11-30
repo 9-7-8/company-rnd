@@ -89,10 +89,10 @@ namespace CompanyRnD
             yield return new WaitForSecondsRealtime(5f);
             Pass("host", $"in the ship, save {gnm.currentSaveFileName}, host={Net.IsHost}");
 
-            if (WikiOnly)
+            if (WikiOnly || WikiPlay)
             {
                 yield return new WaitForSecondsRealtime(5f);
-                yield return WikiRun();
+                yield return WikiPlay ? WikiPlayRun() : WikiRun();
                 Check("no Company R&D errors in the log", () => errors.Count == 0 ? null : $"{errors.Count} error(s); first: {errors[0]}");
                 Finish();
                 yield break;
@@ -138,7 +138,7 @@ namespace CompanyRnD
 
         static IEnumerator Watchdog()
         {
-            yield return new WaitForSecondsRealtime(WikiOnly ? 1200f : Deadline);
+            yield return new WaitForSecondsRealtime(WikiPlay ? 1800f : WikiOnly ? 1200f : Deadline);
             if (!finished) { Fail("deadline", $"still running after {Deadline:0} s"); Finish(); }
         }
 

@@ -7,6 +7,10 @@
 
 *Taken in the game (v81) with an extra light. The model is [Jar of slime](https://sketchfab.com/3d-models/jar-of-slime-b3750119a1bd4c808924c1028191c5f4) by tamminen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
 
+![Green dots spread over the ground, with a Slime Trap at the edge](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/slime-trap-in-use.jpg)
+
+*A Slime Trap's puddle. The jar is the item the test used. You won't normally see it there. Taken in the game (v81) with an extra light.*
+
 It makes a puddle that slows enemies, but not players.
 
 ## At a glance

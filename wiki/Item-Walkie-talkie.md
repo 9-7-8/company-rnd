@@ -42,7 +42,7 @@ The best moons for finding any of the scrap listed above, all counted together. 
 
 | Moon | Useful pieces you can expect | Route cost | Most common useful scrap |
 |---|---|---|---|
-| 7 Dine (from the game's data, not counted in the game) | 31.08 | 600 credits | Ear |
+| 7 Dine (an average that includes hard-to-reach scrap) | 31.08 | 600 credits | Ear |
 | 8 Titan | 0.71 | 700 credits | Old phone |
 | 68 Artifice | 0.56 | 1500 credits | Old phone |
 | 85 Rend | 0.34 | 550 credits | Old phone |

@@ -3,8 +3,9 @@
 # --rnd-selftest, waits for the mod to write its results and quit, then prints them.
 # Never runs while the game is already open (someone may be playing).
 # With wiki, it only takes the wiki's pictures and numbers (BepInEx/CompanyRnD-wiki); see tools/wiki_game_check.py.
-# Usage: sh tools/selftest.sh wiki [profile], or sh tools/selftest.sh [profile]   (default RnD-SelfTest: only Company R&D and LethalLib, so other mods can't skew it)
-EXTRA=""; if [ "$1" = "wiki" ]; then EXTRA="--rnd-wiki"; shift; fi
+# With wikiplay, it takes pictures of gear in use and terminal pages, and counts scrap on seven landings (CompanyRnD-wiki-play).
+# Usage: sh tools/selftest.sh wiki|wikiplay [profile], or sh tools/selftest.sh [profile]   (default RnD-SelfTest: only Company R&D and LethalLib, so other mods can't skew it)
+EXTRA=""; if [ "$1" = "wiki" ]; then EXTRA="--rnd-wiki"; shift; elif [ "$1" = "wikiplay" ]; then EXTRA="--rnd-wiki-play"; shift; fi
 PROFILE="${1:-RnD-SelfTest}"
 BASE="$APPDATA/Thunderstore Mod Manager/DataFolder/LethalCompany/profiles/$PROFILE"
 RESULTS="$BASE/BepInEx/CompanyRnD-selftest.txt"
@@ -26,10 +27,10 @@ PRELOADER="$(cygpath -w "$BASE/BepInEx/core/BepInEx.Preloader.dll")"
 echo "Starting Lethal Company ($PROFILE) for the self-test..."
 "$STEAM" -applaunch 1966720 --doorstop-enabled true --doorstop-target-assembly "$PRELOADER" --rnd-selftest $EXTRA >/dev/null 2>&1 </dev/null &   # if this starts Steam itself, Steam must not hold our output open
 
-# wait for the game to start, then for the results (the mod gives up and quits by itself after 15 minutes, or 20 for the wiki test)
+# wait for the game to start, then for the results (the mod gives up and quits by itself after 15 minutes, 20 for the wiki test, or 30 for wikiplay)
 for i in $(seq 1 60); do running && break; sleep 2; done
 running || { echo "The game didn't start."; exit 1; }
-for i in $(seq 1 660); do
+for i in $(seq 1 960); do
   if [ -f "$RESULTS" ] && ! head -1 "$RESULTS" | grep -q '^RUNNING'; then break; fi
   running || break
   sleep 2
