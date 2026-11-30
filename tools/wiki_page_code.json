@@ -1,6 +1,7 @@
 {
  "What-You-Keep-and-Lose.md": [
   "Research.cs:Research.OnFired",
+  "Research.cs:Research.AfterFired",
   "Research.cs:Research.OnShipLeft",
   "Research.cs:Research.Tick",
   "Research.cs:Research.QuotaReached",

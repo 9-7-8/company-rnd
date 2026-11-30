@@ -116,7 +116,7 @@ By default, it's multiplied by the number of players. They're counted each time 
 Mostly the host's, but the `Interface` settings are your own. See [Settings](Settings.md) for the exceptions.
 
 **What happens if we get fired?**
-By default, you keep your research, projects in progress, wearable effects and stored items. Orders that haven't arrived are cancelled. Some jobs and effects can end **much later than you'd expect**. See [What you keep and lose](What-You-Keep-and-Lose.md).
+By default, you keep your research, projects in progress, wearable effects and stored items. Orders that haven't arrived are cancelled. In 0.5.2, some jobs and effects can end **much later than you'd expect**. This is fixed after 0.5.2. See [What you keep and lose](What-You-Keep-and-Lose.md).
 
 **Where is my research saved?**
 On the host's computer. There's one file for each save slot, in a `CompanyRnD` folder where the game keeps its saves. If you delete a save in the game's menu, its research is deleted too. See [Playing together](Playing-Together.md) to move it to another computer.

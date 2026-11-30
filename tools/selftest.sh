@@ -6,7 +6,7 @@
 # With wikiplay, it takes pictures of gear in use and terminal pages, and counts scrap on seven landings (CompanyRnD-wiki-play).
 # Usage: sh tools/selftest.sh wiki|wikiplay [profile], or sh tools/selftest.sh [profile]   (default RnD-SelfTest: only Company R&D and LethalLib, so other mods can't skew it)
 EXTRA=""; if [ "$1" = "wiki" ]; then EXTRA="--rnd-wiki"; shift; elif [ "$1" = "wikiplay" ]; then EXTRA="--rnd-wiki-play"; shift
-else case "$1" in reload-crash|reload-quit|reload-check|reload-fired) EXTRA="--rnd-$1"; shift;; esac; fi
+else case "$1" in reload-crash|reload-quit|reload-check|reload-fired|reload-fired-deadline) EXTRA="--rnd-$1"; shift;; esac; fi
 PROFILE="${1:-RnD-SelfTest}"
 BASE="$APPDATA/Thunderstore Mod Manager/DataFolder/LethalCompany/profiles/$PROFILE"
 RESULTS="$BASE/BepInEx/CompanyRnD-selftest.txt"
