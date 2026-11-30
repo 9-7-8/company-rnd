@@ -33,7 +33,7 @@ echo "Starting Lethal Company ($PROFILE) for the self-test..."
 for i in $(seq 1 60); do running && break; sleep 2; done
 running || { echo "The game didn't start."; exit 1; }
 for i in $(seq 1 960); do
-  if [ -f "$RESULTS" ] && ! head -1 "$RESULTS" | grep -q '^RUNNING'; then break; fi
+  if [ -f "$RESULTS" ] && head -1 "$RESULTS" | grep -qE '^(ALL PASSED|[0-9]+ FAILED)'; then break; fi   # the file can be empty while it's being rewritten
   running || break
   sleep 2
 done

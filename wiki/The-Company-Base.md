@@ -8,7 +8,7 @@
 Items you leave outside the ship at the Company are there again on your next visit.
 
 - The host's game saves where each item is, which way it's turned, its scrap value and its battery charge. It also saves anything that item normally saves about itself, such as its uses left.
-- **After 0.5.2,** it makes the list when the ship leaves, and saves it in orbit when the game saves the ship's items. If you quit or crash during a visit, they should go back to the last save in orbit. **In 0.5.2, a crash could lose everything stored there, and quitting during a visit could lose or double items.** See [What you keep and lose](What-You-Keep-and-Lose.md).
+- **In 0.5.3 and later,** it makes the list when the ship leaves, and saves it in orbit when the game saves the ship's items. If you quit or crash during a visit, they should go back to the last save in orbit. **In 0.5.2, a crash could lose everything stored there, and quitting during a visit could lose or double items.** See [What you keep and lose](What-You-Keep-and-Lose.md).
 - The items come back about 1.5 seconds after the Company's map loads. They appear 10 cm above where they were, then drop onto the floor or shelf below.
 - Anything in the ship, or that someone is carrying, isn't included.
 - If an item isn't in the game any more, such as after removing its mod, it doesn't come back. It's also removed from storage.

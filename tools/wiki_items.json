@@ -1,6 +1,6 @@
 {
  "about": "Made by tools/wiki_items.py: every number in the item pages. Don't edit it. Game numbers still need comparing with the real game.",
- "version": "0.5.2",
+ "version": "0.5.3",
  "default_settings": {
   "curve": 2.0,
   "price": 1.0,
@@ -12,7 +12,7 @@
   "items_on": "true",
   "stock": "false",
   "extra_tags": "",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "start_effect": 1,
   "start_duration": 0,
   "permanent": 11

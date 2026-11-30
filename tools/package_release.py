@@ -39,6 +39,6 @@ for i in zipfile.ZipFile(out).infolist(): print("  ", i.filename, i.file_size)
 with zipfile.ZipFile(out) as z:
     for i in z.infolist():
         data = z.read(i).lower()
-        for word in (b"is" + b"abe", b"ix" + b"ora"):
+        for word in (b"is" + b"abe", b"ix" + b"ora", b"herr" + b"ick"):
             assert word not in data and word.decode().encode("utf-16-le") not in data, (i.filename, "contains a private name")
 print("no private names in the package")

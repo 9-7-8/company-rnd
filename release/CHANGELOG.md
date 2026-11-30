@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.3 (2026-11-29)
+- **New: a wiki** that explains everything, with a page and pictures for every item. It's full of spoilers!
+- **New: the research benches have a new model.**
+- **Fix:** if the game crashes, or you quit, during a visit to the Company, the items stored there match your save when you load it again. Before, they could be lost or doubled. (A crash at the exact moment the game is saving could still cause problems.)
+- **Fix:** after the crew is fired, research and gear being made finish on the right deadline. Before, they could take far too long. Nothing finishes during the firing itself.
+- **Fix:** battery guns get exactly as many shots as their bench says, at every level we checked (0 to 10). At high levels, the Turret SMG's shots aren't free any more.
+- **Fix:** the Turret SMG and Disarmed turret models aren't see-through any more.
+- **Fix:** Flare Packs that spawn on the ground aren't partly buried any more.
+- **Everyone in the lobby needs the same version.**
+
 ## 0.5.2 (2026-11-28)
 - **For other mods:** a small public interface, `CompanyRnD.Api`, lists the gear you can carry, what it costs, and whether its battery bar shows real charge. It doesn't change how the mod plays.
 

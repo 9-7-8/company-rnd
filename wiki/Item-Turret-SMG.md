@@ -67,7 +67,7 @@ Left-click for each shot. A shot hits the closest living enemy along your aim, u
 These tables use the default settings. *Pieces* means accepted items. Each finished bench project uses one piece, and each path counts its own pieces. If a cell says *(no change)*, rounding or a limit means that number is the same as on the level before.
 
 ### Cooldown
-Each shot uses less battery. It doesn't make the gun fire faster. **After 0.5.2,** you get the number of shots in this table. We fired each gun until it was empty at levels 0 to 10, with one player, and they all matched. **In 0.5.2,** the game rounds the charge to a whole percentage after each shot, so you can get more or fewer shots than the table says. At levels 8 to 10, our test stopped the Turret SMG after it had fired more than twice as many, and from the code, those shots were free.
+Each shot uses less battery. It doesn't make the gun fire faster. **In 0.5.3 and later,** you get the number of shots in this table. We fired each gun until it was empty at levels 0 to 10, with one player, and they all matched. **In 0.5.2,** the game rounds the charge to a whole percentage after each shot, so you can get more or fewer shots than the table says. At levels 8 to 10, our test stopped the Turret SMG after it had fired more than twice as many, and from the code, those shots were free.
 
 | Level | Pieces for this step | Total pieces | Battery per shot | Shots per full charge |
 |---|---|---|---|---|
@@ -91,7 +91,7 @@ Each shot uses less battery. It doesn't make the gun fire faster. **After 0.5.2,
 - **[Specimen Jar](Item-Specimen-Jar.md):** you could catch a small creature during the stun, but it only lasts 0.5 seconds.
 
 ## Good to know
-Its model is copied from the game's turret. In 0.5.2, it can look see-through (fixed after that version). It can also sit at an odd angle.
+Its model is copied from the game's turret. In 0.5.2, it can look see-through (fixed in 0.5.3). It can also sit at an odd angle.
 
 ## Related pages
 - [Weapons](Weapons.md)
