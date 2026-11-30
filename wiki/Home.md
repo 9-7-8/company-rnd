@@ -4,13 +4,13 @@
 
 Company R&D turns the Company moon into a research base. You give scrap to robots, and they research it into upgrades, new gear and weapons. Most upgrades have no limit. Each step just costs more scrap.
 
-This wiki covers version 0.5.2. Numbers are for the default settings, and the host can change many of them. See [Settings](Settings.md).
+This wiki covers version 0.5.3. Numbers are for the default settings, and the host can change many of them. See [Settings](Settings.md).
 
 ![A research station at the Company: a robot and its bench](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/station.jpg)
 
 *Bench: [Metal Table](https://sketchfab.com/3d-models/metal-table-fbx-1k-10mb-f14cee677b8449dabb1b3cdd887afed1) by Combinators. Robot: [Robot M.A.N.U.L.](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d) by Andrei Milin. Both are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and were changed for this mod.*
 
-The bench in these pictures is new, and comes with the next update. Version 0.5.2 has a different one.
+The bench in these pictures is new in 0.5.3.
 
 ## Start here
 - [Getting started](Getting-Started.md): your first research, step by step.

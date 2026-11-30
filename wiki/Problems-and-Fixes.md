@@ -59,9 +59,9 @@ See [Settings](Settings.md).
 | **The station is somewhere you can't reach** | If you can look at its bench, try moving it. See [Robots](Robots.md). Each save has its own spots, so changing `CompanyRnD.spot.v3.json` won't move stations in a save you already have. Report the problem with your log. |
 | **There are plain boxes instead of stations** | The log says `No asset bundle`. The `companyrnd` file has to be in the same folder as the mod's DLL. Reinstall the whole mod, not just the DLL. Without that file, the Broken robot item is off too. |
 | **Models look pink** | The mod swaps its models' shaders for the game's. If that doesn't work, reinstall the mod, then check the log for shader or graphics mod errors. Try it without any graphics mods. |
-| **I can't see a Flare Pack that has just appeared** | In 0.5.2, ones that appear without being dropped by a player could be buried in the ground. This is fixed after 0.5.2. Our tests found that ones from the dropship, from a robot and left at the Company now rest on the ground. |
+| **I can't see a Flare Pack that has just appeared** | In 0.5.2, ones that appear without being dropped by a player could be buried in the ground. This is fixed in 0.5.3. Our tests found that ones from the dropship, from a robot and left at the Company now rest on the ground. |
 | **Items look plain, or like recoloured vanilla items** | A model is missing from the `companyrnd` file. Update or reinstall the whole mod. The Turret SMG, packed-up traps, Company Shotgun and (stock) items use the game's models on purpose. |
-| **The Turret SMG or Disarmed turret looks see-through** | This is fixed after 0.5.2. Update the mod if there's a newer version. |
+| **The Turret SMG or Disarmed turret looks see-through** | This is fixed in 0.5.3. Update the mod. |
 | **The Turret SMG is at an odd angle** | This is a known problem. See [Turret SMG](Item-Turret-SMG.md). |
 | **A robot is the wrong colour** | A new colour can take a moment to appear. If it's always `factory`, check that its colour file is in the right place and that the log doesn't have a warning. Everyone needs the same files. See [Robots](Robots.md). |
 | **A robot isn't moving** | Robots sleep when they don't have a job. Their movement is only for show. Check the bench menu or `RND STATUS` to see what it's doing. |
@@ -105,7 +105,7 @@ See [Settings](Settings.md).
 | **An upgrade didn't change my effect or item** | Wearable effects keep the levels they had when you turned them on. The number of uses on a usable item is set when you first use it. See [Buying and making gear](Buying-and-Making-Gear.md). |
 | **The effects list isn't there** | Press **J**, or your own key, then check `ShowEffects`. It's hidden if you don't have any effects or you're dead, at the terminal or in a bench menu. |
 | **The battery bar fills up by itself** | On most usable gear, this shows the wait between uses. Battery guns are different and need the ship's charger. See [Usable gear](Usable-Gear.md). |
-| **A battery gun fires more or fewer shots than its bench says** | In 0.5.2, the game rounds the charge after each shot, which changes how many you get. This is fixed after 0.5.2. If you pick up a gun someone else has fired, its charge starts from the rounded number, so it can be off by up to half a percent. |
+| **A battery gun fires more or fewer shots than its bench says** | In 0.5.2, the game rounds the charge after each shot, which changes how many you get. This is fixed in 0.5.3. If you pick up a gun someone else has fired, its charge starts from the rounded number, so it can be off by up to half a percent. |
 | **A Relay Beacon sent me somewhere odd** | It keeps its first spot, even if you change moons. Use a new one on each moon. See [Relay Beacon](Item-Relay-Beacon.md). |
 
 ### Stored items and saves

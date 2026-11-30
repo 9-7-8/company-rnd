@@ -37,7 +37,7 @@ Two things are different:
 | **Gear you're holding** | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules |
 | **Gear in the ship** | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules. Uses left are saved with the item. Waits and Relay Beacon spots aren't | Game's rules | Game's rules |
 | **Gear left on a moon** | Game's rules | Lost, as usual in the game | Lost, as usual in the game | Doesn't change it | Doesn't change it | Game's rules | Game's rules | Doesn't change it |
-| **Items left at the Company** | Kept if they're outside the ship when it leaves | Kept, if the game clears the Company's items in its usual way | Kept if they're outside the ship when it leaves | Kept | Kept. Lost if `KeepScrap` is off | After 0.5.2, back to the last save in orbit. 0.5.2 can lose or double some. See below | After 0.5.2, back to the last save in orbit. **In 0.5.2, you could lose them all.** See below | Deleted |
+| **Items left at the Company** | Kept if they're outside the ship when it leaves | Kept, if the game clears the Company's items in its usual way | Kept if they're outside the ship when it leaves | Kept | Kept. Lost if `KeepScrap` is off | In 0.5.3 and later, back to the last save in orbit. 0.5.2 can lose or double some. See below | In 0.5.3 and later, back to the last save in orbit. **In 0.5.2, you could lose them all.** See below | Deleted |
 | **Specimens and samples (the items)** | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules. If they're stored at the Company, use that row | Game's rules | Game's rules | Game's rules |
 | **Your collection** | Kept | Kept | Kept | Kept | Kept | Kept\* | Kept\* | Deleted |
 | **Robots, their names, colours and places** | Kept | Kept | Kept | Kept | Kept, whatever the settings | Kept\* | Kept\* | Deleted. A new save can use the same place for its first station |
@@ -47,18 +47,18 @@ Two things are different:
 *Deleted* means deleting the save in the game's menu while this mod is installed. If you delete it without the mod, see [Problems and fixes](Problems-and-Fixes.md). The mod's notes say its carried items follow the game's normal rules: items in the ship are saved, and items left behind on a moon are lost. The Company is the exception.
 
 ## Quitting or crashing at the Company
-**This changes in the version after 0.5.2.** Check your version in your mod manager.
+**This changed in 0.5.3.** Check your version in your mod manager.
 
 **In 0.5.2, you could lose everything stored there.** After putting your stored items back, the mod emptied its saved list. If the game crashed before the list was saved again, everything stored there could be lost. Quitting during a visit could also lose or double items that were moved between the ship and the Company. If you have 0.5.2, **leave the Company and wait for the game to save in orbit before you quit**. If an item matters to you, keep it in the ship.
 
-**After 0.5.2, both lists are saved around the same time:**
+**In 0.5.3 and later, both lists are saved around the same time:**
 1. When the ship leaves, the mod makes a new list of the items left outside.
 2. It saves that list in orbit, when the game saves the items in the ship.
 3. When you come back, your stored items are put back. The saved list is **kept** until the mod saves the next one.
 
 If you quit or crash during a visit, stored items and items in the ship should go back to the last save in orbit. **You lose what you did with those items since then,** but moving them between the ship and the Company shouldn't lose or double them. Research and other changes save at different times (see *How saving works*, above), so they can still be out of step. The game's save and the mod's file are written one after the other, so a crash between them could still make them different.
 
-**We tested this with one player** (a build after 0.5.2, v81). With two items stored at the Company and one in the ship, we swapped one stored item with the one in the ship. Then we ended the game in two ways and loaded the save again:
+**We tested this with one player** (a build between 0.5.2 and 0.5.3, v81). With two items stored at the Company and one in the ship, we swapped one stored item with the one in the ship. Then we ended the game in two ways and loaded the save again:
 
 | How the game ended | After loading |
 |---|---|
@@ -72,7 +72,7 @@ Items stored at the Company are kept (with `KeepScrap` on), and the ship's items
 
 Finish dates are stored as a number of quotas met, and the game sets that number back to 0 when you're fired. How the mod deals with that depends on your version:
 
-| What's kept | After 0.5.2 | In 0.5.2 |
+| What's kept | 0.5.3 or later | In 0.5.2 |
 |---|---|---|
 | Projects with `Keep` | They have **as many quotas left as before** | They keep their old date, so they can finish **several quotas late** |
 | Projects with `Restart` | They start again, and finish on the first deadline day | They're meant to start again. From the code, **they could finish straight away instead** (not tested) |
@@ -81,13 +81,13 @@ Finish dates are stored as a number of quotas met, and the game sets that number
 
 `Delete` removes the project and its scrap. One-moon and permanent effects don't use these dates.
 
-**Example after 0.5.2:** you've met 5 quotas, and a project is due at the next deadline. You're fired, so the number goes back to 0. The project finishes on your first deadline day. An effect with 2 quotas left still has 2.
+**Example, in 0.5.3 or later:** you've met 5 quotas, and a project is due at the next deadline. You're fired, so the number goes back to 0. The project finishes on your first deadline day. An effect with 2 quotas left still has 2.
 
 **The update can't fix a date that's already wrong** from being fired in 0.5.2 or earlier.
 
-**After 0.5.2, nothing finishes while you're being fired.** The game sets the number back to 0 about 24 seconds in, and the dates change once you're back in orbit. If the game crashes before they change, the mod checks when you load the save. They only change if you were really fired.
+**In 0.5.3 and later, nothing finishes while you're being fired.** The game sets the number back to 0 about 24 seconds in, and the dates change once you're back in orbit. If the game crashes before they change, the mod checks when you load the save. They only change if you were really fired.
 
-**We tested this with one player** (a build after 0.5.2, v81), using the game's own way to eject the crew. It runs the same sequence as being fired:
+**We tested this with one player** (a build between 0.5.2 and 0.5.3, v81), using the game's own way to eject the crew. It runs the same sequence as being fired:
 
 | Test | Result |
 |---|---|

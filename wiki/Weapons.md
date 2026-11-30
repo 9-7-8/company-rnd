@@ -66,7 +66,7 @@ These four guns use battery charge and don't have a limited number of uses. Rech
 
 Each shot picks the closest living enemy along your aim. Your aim is 0.3 m wide on each side, and walls block it.
 
-Cooldown upgrades don't make these guns shoot faster. Instead, each level makes a shot use 25% less battery. There's no limit. This table shows how many shots you get from a full charge (after 0.5.2; see each gun's page):
+Cooldown upgrades don't make these guns shoot faster. Instead, each level makes a shot use 25% less battery. There's no limit. This table shows how many shots you get from a full charge (0.5.3 or later; see each gun's page):
 
 | Gun | Battery used per shot at level 0 | Level 0 | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 |
 |---|---|---|---|---|---|---|---|

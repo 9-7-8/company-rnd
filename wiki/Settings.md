@@ -64,11 +64,11 @@ These are always kept:
 Orders that haven't arrived are cancelled. If `KeepUpgrades` is off, you can't take finished gear until you've unlocked it again.
 
 `ResearchInProgress` can be:
-- **Keep:** after 0.5.2, the project has as many quotas left as before. In 0.5.2, it keeps its old finish date, so it can finish several quotas late.
+- **Keep:** in 0.5.3 and later, the project has as many quotas left as before. In 0.5.2, it keeps its old finish date, so it can finish several quotas late.
 - **Restart:** the project finishes on the first deadline day after you're fired. From the code, it could finish straight away in 0.5.2 (not tested).
 - **Delete:** the project is removed, **and so is the item on the bench**.
 
-After 0.5.2, gear being made and effects that last for quotas also have as many quotas left as before. In 0.5.2, they can end several quotas late. `ResearchInProgress` doesn't change either of them. [What you keep and lose](What-You-Keep-and-Lose.md) has more details. If `KeepGear` is off, all effects are removed.
+In 0.5.3 and later, gear being made and effects that last for quotas also have as many quotas left as before. In 0.5.2, they can end several quotas late. `ResearchInProgress` doesn't change either of them. [What you keep and lose](What-You-Keep-and-Lose.md) has more details. If `KeepGear` is off, all effects are removed.
 
 ## Per-item settings
 The **host's** values count for everyone. If you keep the defaults, nothing changes.
