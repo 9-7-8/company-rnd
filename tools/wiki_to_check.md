@@ -13,7 +13,7 @@ This is a working list for checking the wiki, so don't publish it as a wiki page
 - **M2, partly:** what each item can research, for every item in the game. This found two items the wiki didn't have: Binoculars and Mapper. They aren't scrap and have no price, and aren't on any moon's scrap list. We haven't checked every other way to get one. Later runs asked the bench's own rule too, and still matched.
 - **M3:** scrap chances on all 11 moons, including the mod's own scrap (12, 14 and 8), plus the lowest and highest amounts, building types and amount multiplier. **How much scrap really spawns still needs counting (M4, M5 and M6).**
 - **Found and fixed after 0.5.2:** the Turret SMG and Disarmed turret could barely be seen. Setting a copied material's shader again changed its draw order from 2475 to 2000. Both show up properly with the fix.
-- **Found, not fixed:** on the ground, the Flare Pack was buried. Its lowest point was 4 cm below the ground, and it's only about 3 cm tall. Its wiki picture is a preview of the model.
+- **Found, not fixed:** a Flare Pack spawned on the ground was buried. Its lowest point was 4 cm below the ground, and it's only about 3 cm tall. The mod's resting heights expect the 4 cm that the game adds when a player drops something (`GetItemFloorPosition`), but the game doesn't add it when an item spawns (`FallToGround`). Other items that use those resting heights (`RestUp`) might also sit 4 cm too low after spawning, but they're big enough to see. Still to check: dropping one, and each way they can appear, such as by dropship, from a robot, or put back at the Company. Its wiki picture is a preview of the model.
 
 ## High
 | No. | Page | What to check | Short test |

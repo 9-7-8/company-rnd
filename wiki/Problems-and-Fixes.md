@@ -59,7 +59,7 @@ See [Settings](Settings.md).
 | **The station is somewhere you can't reach** | If you can look at its bench, try moving it. See [Robots](Robots.md). Each save has its own spots, so changing `CompanyRnD.spot.v3.json` won't move stations in a save you already have. Report the problem with your log. |
 | **There are plain boxes instead of stations** | The log says `No asset bundle`. The `companyrnd` file has to be in the same folder as the mod's DLL. Reinstall the whole mod, not just the DLL. Without that file, the Broken robot item is off too. |
 | **Models look pink** | The mod swaps its models' shaders for the game's. If that doesn't work, reinstall the mod, then check the log for shader or graphics mod errors. Try it without any graphics mods. |
-| **I can't find a Flare Pack I dropped** | It can sink into the ground so you can't see it. This isn't fixed yet. |
+| **I can't see a Flare Pack that has just appeared** | When an automatic test spawned one on the ground, it was buried. This could happen to ones that appear without being dropped by a player, but we haven't checked each way they can appear. From the game's code, ones dropped by a player should sit 4 cm higher, so you should be able to see them. Try scanning for it. This isn't fixed yet. |
 | **Items look plain, or like recoloured vanilla items** | A model is missing from the `companyrnd` file. Update or reinstall the whole mod. The Turret SMG, packed-up traps, Company Shotgun and (stock) items use the game's models on purpose. |
 | **The Turret SMG or Disarmed turret looks see-through** | This is fixed after 0.5.2. Update the mod if there's a newer version. |
 | **The Turret SMG is at an odd angle** | This is a known problem. See [Turret SMG](Item-Turret-SMG.md). |
