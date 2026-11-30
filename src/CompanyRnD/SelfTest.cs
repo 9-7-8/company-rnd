@@ -92,7 +92,7 @@ namespace CompanyRnD
             if (Reload)
             {
                 yield return new WaitForSecondsRealtime(5f);
-                yield return ReloadCheck ? ReloadCheckRun() : ReloadSetup();
+                yield return ReloadFired ? FiredRun() : ReloadCheck ? ReloadCheckRun() : ReloadSetup();
                 yield break;
             }
             if (WikiOnly || WikiPlay)

@@ -68,8 +68,19 @@ If you quit or crash during a visit, stored items and items in the ship should g
 Both times, the saved list was still right after visiting the Company and leaving again. **We haven't tested** a crash at the moment the game and the mod are saving, or multiplayer.
 
 ## When you get fired
+**We tested this with one player and the default settings** (a build after 0.5.2, v81). We used the game's own way to eject the crew, which runs the same sequence as being fired. With 5 quotas met, we had a project, a robot making gear and a quota effect, all due at the next deadline:
+
+| What | After being fired |
+|---|---|
+| Items stored at the Company | **Kept**, with one of each |
+| The item in the ship | Lost |
+| Quotas met | Back to **0** |
+| The end dates of the project, the robot's job and the effect | **Still 5.** They won't end until you've met 5 more quotas and reached the next deadline day |
+
+This is a known problem, and it isn't fixed yet. The sections below explain it. We haven't tested `Restart`, `Delete` or the other settings for being fired.
+
 ### Why a project can finish very late
-Finish dates are stored as a number of quotas met. A note in the mod's code says the game sets this number back to 0 when you're fired. With `ResearchInProgress` on `Keep`, the mod doesn't change the project's finish date.
+Finish dates are stored as a number of quotas met. The game sets this number back to 0 when you're fired. With `ResearchInProgress` on `Keep`, the mod doesn't change the project's finish date.
 
 **Example:** you've met 5 quotas, and the project is due on the next deadline day. You're fired, so the number goes back to 0. Now you need to meet 5 quotas again before you reach the deadline day when it finishes. `Restart` makes it finish on your first deadline day instead. `Delete` removes the project and its scrap.
 

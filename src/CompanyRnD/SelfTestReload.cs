@@ -19,7 +19,8 @@ namespace CompanyRnD
         internal static bool ReloadCrash => HasFlag("--rnd-reload-crash");
         internal static bool ReloadQuit => HasFlag("--rnd-reload-quit");
         internal static bool ReloadCheck => HasFlag("--rnd-reload-check");
-        internal static bool Reload => ReloadCrash || ReloadQuit || ReloadCheck;
+        internal static bool ReloadFired => HasFlag("--rnd-reload-fired");
+        internal static bool Reload => ReloadCrash || ReloadQuit || ReloadCheck || ReloadFired;
 
         static bool keepSave;   // the next launch needs it
 
@@ -110,6 +111,69 @@ namespace CompanyRnD
             yield return LeaveMoon("the Company (after loading)");
             yield return new WaitForSecondsRealtime(5f);
             Check("after loading, back in orbit: the list still has A and B", () => StoredNames(StoredOnDisk()) == both ? null : StoredNames(StoredOnDisk()));
+            Check("no Company R&D errors in the log", () => errors.Count == 0 ? null : $"{errors.Count} error(s); first: {errors[0]}");
+            Finish();
+        }
+
+        /// <summary>Being fired, with the default settings (the game's own way to eject the crew runs the same sequence).
+        /// Stored items should be kept, and the ship's items lost. It also checks what the wiki says about end dates: the
+        /// number of quotas met goes back to 0, but a project, a robot's job and a quota effect all keep theirs.</summary>
+        static IEnumerator FiredRun()
+        {
+            var sor = StartOfRound.Instance;
+            string both = $"[{ItemA}, {ItemB}]";
+            Check("fired: the settings are the defaults", () => Plugin.Config2.KeepScrap.Value && Plugin.Config2.KeepGear.Value && Plugin.Config2.KeepUpgrades.Value
+                && Plugin.Config2.FiredResearch.Value == ResearchOnFiring.Keep ? null : "they've been changed");
+            yield return BackToCompany();
+            if (!WikiSpot(out var spot)) { Fail("fired: a clear spot", "none found"); Finish(); yield break; }
+            UsableItems.SpawnByName(ItemA, spot + Vector3.left);
+            UsableItems.SpawnByName(ItemB, spot + Vector3.right);
+            yield return new WaitForSecondsRealtime(3f);
+            yield return LeaveMoon("the Company (fired)");
+            yield return new WaitForSecondsRealtime(5f);
+            Check("fired: A and B are stored first", () => StoredNames(StoredOnDisk()) == both ? null : StoredNames(StoredOnDisk()));
+            DebugCommands.SpawnInShip(ItemC, 1, quiet: true);
+            yield return new WaitForSecondsRealtime(3f);
+            Check("fired: C is in the ship first", () => Where(ItemC) == "1 in the ship, 0 outside" ? null : Where(ItemC));
+
+            // five quotas met, with a project, a robot's job and a quota effect all due at this quota's deadline
+            NeverFired();
+            TimeOfDay.Instance.timesFulfilledQuota = 5;
+            int due = Research.FinishQuotaFor(1);
+            Store.S.Robots[0].Making = null;
+            Store.S.Robots[0].Current = new Project { GearId = "plating", Track = "unlock", InputItem = "Metal sheet", FinishQuota = due };
+            var second = new Robot { Name = "Second", Making = new Production { GearId = "flare", FinishQuota = due } };
+            Store.S.Robots.Add(second);
+            var effect = new ActiveEffect { GearId = "plating", Level = 1, UntilQuota = due };
+            Store.S.EffectsOf(MyKey).Add(effect);
+            Store.Save();
+            yield return new WaitForSecondsRealtime(1f);
+            Check("fired: the quotas and end dates are set up", () => Research.QuotaIndex == 5 && due == 5 && Store.S.Robots[0].Current != null && second.Making != null
+                && Store.S.EffectsOf(MyKey).Contains(effect) ? null : $"quotas {Research.QuotaIndex}, due {due}");
+
+            sor.ManuallyEjectPlayersServerRpc();
+            yield return new WaitForSecondsRealtime(3f);
+            Check("fired: it has started", () => sor.firingPlayersCutsceneRunning ? null : "it hasn't");
+            for (float t = 0; t < 90 && (sor.firingPlayersCutsceneRunning || !sor.inShipPhase); t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
+            yield return new WaitForSecondsRealtime(8f);
+            Check("fired: it has finished, and the crew is back in orbit", () => !sor.firingPlayersCutsceneRunning && sor.inShipPhase ? null : "it's still going");
+            Check("fired: the game's number of quotas met goes back to 0", () => Research.QuotaIndex == 0 ? null : $"it's {Research.QuotaIndex}");
+            Check("fired: the ship's items are lost", () => Where(ItemC) == "0 in the ship, 0 outside" ? null : Where(ItemC));
+            Check("fired: the saved list still has A and B", () => StoredNames(StoredOnDisk()) == both ? null : StoredNames(StoredOnDisk()));
+            var r0 = Store.S.Robots.FirstOrDefault(); var r1 = Store.S.Robots.FirstOrDefault(r => r.Name == "Second");
+            var e = Store.S.EffectsOf(MyKey).FirstOrDefault(x => x.GearId == "plating");
+            Note($"fired: quotas met {Research.QuotaIndex}. Due at: project {r0?.Current?.FinishQuota.ToString() ?? "gone"}, robot's job {r1?.Making?.FinishQuota.ToString() ?? "gone"}, effect {e?.UntilQuota.ToString() ?? "gone"}");
+            // this is how it works now, not how it should: if it's ever fixed, these fail and the wiki needs changing too
+            Check("fired, as the wiki says: the project keeps its old end date (5)", () => r0?.Current?.FinishQuota == 5 ? null : "it doesn't");
+            Check("fired, as the wiki says: the robot's job keeps its old end date (5)", () => r1?.Making?.FinishQuota == 5 ? null : "it doesn't");
+            Check("fired, as the wiki says: the effect keeps its old end date (5)", () => e?.UntilQuota == 5 ? null : "it doesn't");
+
+            yield return BackToCompany();
+            Check("fired: A and B are still at the Company, with one of each", () => Where(ItemA) == "0 in the ship, 1 outside" && Where(ItemB) == "0 in the ship, 1 outside"
+                ? null : $"A: {Where(ItemA)}; B: {Where(ItemB)}");
+            yield return LeaveMoon("the Company (after being fired)");
+            yield return new WaitForSecondsRealtime(5f);
+            Check("fired: the next save still has A and B", () => StoredNames(StoredOnDisk()) == both ? null : StoredNames(StoredOnDisk()));
             Check("no Company R&D errors in the log", () => errors.Count == 0 ? null : $"{errors.Count} error(s); first: {errors[0]}");
             Finish();
         }
