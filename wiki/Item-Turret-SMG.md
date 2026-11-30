@@ -67,9 +67,9 @@ Left-click for each shot. A shot hits the closest living enemy along your aim, u
 These tables use the default settings. *Pieces* means accepted items. Each finished bench project uses one piece, and each path counts its own pieces. If a cell says *(no change)*, rounding or a limit means that number is the same as on the level before.
 
 ### Cooldown
-Each shot uses less battery. It doesn't make the gun fire faster. After each shot, the mod also sends the charge to the game's battery sync as a whole percentage. What the game does with that could change the real number of shots, so they might not match this table.
+Each shot uses less battery. It doesn't make the gun fire faster. **After 0.5.2,** you get the number of shots in this table. We fired each gun until it was empty at levels 0 to 10, with one player, and they all matched. **In 0.5.2,** the game rounds the charge to a whole percentage after each shot, so you can get more or fewer shots than the table says. At levels 8 to 10, our test stopped the Turret SMG after it had fired more than twice as many, and from the code, those shots were free.
 
-| Level | Pieces for this step | Total pieces | Battery per shot | Shots per full charge (as the mod works it out) |
+| Level | Pieces for this step | Total pieces | Battery per shot | Shots per full charge |
 |---|---|---|---|---|
 | 0 | Start | 0 | 4% | 25 |
 | 1 | 1 | 1 | 3% | 33 |

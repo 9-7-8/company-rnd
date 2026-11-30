@@ -292,22 +292,33 @@ namespace CompanyRnD
 
         /// <summary>Battery used per shot: 25% less per cooldown level (TECH-TREE: the battery is the magazine).</summary>
         public static float Cost(GearDef g, int lvl) => Mathf.Max(0.0001f, g.Battery * Mathf.Pow(0.75f, Rules.Steps(g.Id, "cooldown", lvl)));
-        public static int Shots(GearDef g, int lvl) => Mathf.FloorToInt(1f / Cost(g, lvl));
+        public static int Shots(GearDef g, int lvl) => Mathf.FloorToInt(1f / Cost(g, lvl) + 0.001f);
+        /// <summary>Is there enough charge for a shot? The tiny margin is for rounding: 25 shots of 4% should all fit in a full charge.</summary>
+        public static bool CanFire(float charge, float cost) => charge >= cost * 0.998f;
 
         public static void Fire(GearItem it, PlayerControllerB p, GearDef g, GearProgress prog)
         {
             var bat = it.insertedBattery;
             float cost = Cost(g, prog.CooldownLevel);
-            if (bat == null || bat.empty || bat.charge < cost)
+            float charge = bat == null ? 0f : it.Exact.Now(bat.charge);
+            if (bat == null || bat.empty || !CanFire(charge, cost))
             {
                 if (EmptyClip != null) p.itemAudio?.PlayOneShot(EmptyClip);
                 HUDManager.Instance?.DisplayTip(g.Name, "Battery empty. Charge it on the ship.", false, false, "");
                 return;
             }
             TestLog.Log("GUN", $"gear={it.GearId} battery_before={bat.charge:0.000} cost={cost:0.000}");
-            bat.charge -= cost;
-            if (bat.charge <= 0.001f) { bat.charge = 0f; bat.empty = true; }
-            it.SyncBatteryServerRpc(Mathf.RoundToInt(bat.charge * 100f));
+            charge = Mathf.Max(0f, charge - cost);
+            bool empty = charge <= 0.001f;
+            if (empty) charge = 0f;
+            bat.charge = charge; bat.empty = empty;
+            // The game sends the charge as a whole percentage, and that replaces the battery on every player's game, including
+            // this one. Never 0 unless it's really empty: the game wouldn't let you use it, even with a shot left.
+            int percent = empty ? 0 : Mathf.Max(1, Mathf.RoundToInt(charge * 100f));
+            it.Exact.Sent(charge, percent);
+            it.SyncBatteryServerRpc(percent);
+            bat = it.insertedBattery; // on the host, that has just replaced it
+            bat.charge = charge; bat.empty = empty;
             var clip = it.GearId == "smg" ? ShotClip : ZapClip;
             if (clip != null) p.itemAudio?.PlayOneShot(clip, it.GearId == "smg" ? 0.45f : 0.8f);
 
@@ -495,5 +506,32 @@ namespace CompanyRnD
                 EmptyClip = zap.outOfBatteriesClip;
             }
         }
+    }
+
+    /// <summary>A battery gun's exact charge, on the game of whoever is firing it. The game only syncs whole percentages, so after
+    /// each shot it would lose the rest, or give it back: from cooldown level 8, the Turret SMG's shots were free (2026-11-29).
+    /// The rounded charge comes back a moment later, or after more shots when you aren't the host. Any charge we sent
+    /// recently is only that, so it's ignored. Anything else is real, such as charging it or someone else firing it.</summary>
+    internal class ExactCharge
+    {
+        const float Recent = 3f, Near = 0.0055f; // seconds, and just over half a percent
+        float exact = -1f;
+        readonly System.Collections.Generic.List<(float at, float charge)> sent = new System.Collections.Generic.List<(float, float)>();
+
+        /// <summary>The real charge, given what the battery says now.</summary>
+        public float Now(float battery) => Now(battery, Time.time);
+        internal float Now(float battery, float time)
+        {
+            if (exact < 0f) return battery;
+            sent.RemoveAll(s => time - s.at > Recent);
+            if (Mathf.Abs(battery - exact) <= Near) return exact;
+            foreach (var s in sent) if (Mathf.Abs(battery - s.charge) < 0.001f) return exact;
+            exact = -1f; sent.Clear(); // it's been charged, or used by someone else
+            return battery;
+        }
+
+        /// <summary>A shot has left this much, and this percentage is being sent to everyone.</summary>
+        public void Sent(float left, int percent) => Sent(left, percent, Time.time);
+        internal void Sent(float left, int percent, float time) { exact = left; sent.Add((time, percent / 100f)); }
     }
 }

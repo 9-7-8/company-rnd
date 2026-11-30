@@ -314,10 +314,10 @@ def uses(level):
     n = None if steps(level) >= SET["permanent"] else whole(1 + 2 * steps(level))
     return n, "unlimited uses" if n is None else "1 use" if n == 1 else f"{n} uses"
 
-@src("Weapons.cs:Weapons.Cost", "Weapons.cs:Weapons.Shots")
+@src("Weapons.cs:Weapons.Cost", "Weapons.cs:Weapons.Shots", "Weapons.cs:Weapons.CanFire", "Weapons.cs:ExactCharge.Now", "Weapons.cs:ExactCharge.Sent")
 def battery(g, level):
     cost = F(max(F(0.0001), F(g["battery"]) * pow_(0.75, steps(level))))
-    return cost, floor_int(1 / cost)
+    return cost, floor_int(F(F(1 / cost) + F(0.001)))
 
 @src("VanillaUpgrades.cs:VanillaUpgrades.EffectLevel", "VanillaUpgrades.cs:VanillaUpgrades.Strength")
 def strength(l): return F(1 + F(0.25) * (l - 1))
@@ -481,7 +481,7 @@ def results(g, path, level):
         return [col("duration", "How long it lasts", (t := lasts_for(level)[1])[0].upper() + t[1:]), cost], t
     if g["battery"] > 0:
         c, n = battery(g, level)
-        return [col("battery_percent_per_shot", "Battery per shot", 100 * c, "%"), col("shots_per_charge", "Shots per full charge (as the mod works it out)", n)], str(n)
+        return [col("battery_percent_per_shot", "Battery per shot", 100 * c, "%"), col("shots_per_charge", "Shots per full charge", n)], str(n)
     if g["vanilla"]:
         share = time_share(level)
         out = [col("time_percent", VCOOLDOWN[g["id"]], 100 * share, "% of vanilla")]
@@ -755,7 +755,7 @@ def path_note(g, path):
         if g["look"]: return "Each item has more uses, and costs more. The number of uses is set when an item is first used."
         return "The effect lasts longer once it's turned on, and the kit costs more. The prices are for `Individual`. If the host makes it `Global`, the price is also multiplied by the number of players, before it's rounded."
     if path == "cooldown":
-        if g["battery"] > 0: return "Each shot uses less battery. It doesn't make the gun fire faster. After each shot, the mod also sends the charge to the game's battery sync as a whole percentage. What the game does with that could change the real number of shots, so they might not match this table."
+        if g["battery"] > 0: return "Each shot uses less battery. It doesn't make the gun fire faster. **After 0.5.2,** you get the number of shots in this table. We fired each gun until it was empty at levels 0 to 10, with one player, and they all matched. **In 0.5.2,** the game rounds the charge to a whole percentage after each shot, so you can get more or fewer shots than the table says. At levels 8 to 10, our test stopped the Turret SMG after it had fired more than twice as many, and from the code, those shots were free."
         if g["vanilla"]: return "It works faster. The vanilla time comes from the game, so the table shows the share of that time it takes." + (" The seconds use the 0.43 s wait in the mod's code." if g["id"] == "v_knife" else "")
         return "You don't wait as long between uses. The wait is never less than 1 second."
     return TEXTS[name_of(g)]["parts"].get("Effect path", "It gets stronger.")
