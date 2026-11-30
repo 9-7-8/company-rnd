@@ -376,6 +376,7 @@ namespace CompanyRnD
         public string GearId;
         public int UsesLeft = -1; // -1: not set yet (worked out from the research level on first use)
         public float NextUse;     // Time.time when it can be used again (cooldown track)
+        internal readonly ExactCharge Exact = new ExactCharge(); // battery guns
         float cooldownLength = 1f;
 
         /// <summary>Starts the wait before the next use; the battery bar shows it filling back up.</summary>
