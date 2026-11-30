@@ -26,12 +26,12 @@ Two things are different:
 | **Research and levels** | Kept | Kept | Kept | Kept | Kept. Lost if `KeepUpgrades` is off | Kept\* | Kept\* | Deleted |
 | **Projects in progress** | Kept | Kept | Kept | They finish when the deadline day starts | `ResearchInProgress` decides: `Keep`, `Restart` or `Delete`. See below | Kept\* | Kept\* | Deleted |
 | **Scrap on a bench** | It's part of its project | It's part of its project | It's part of its project | It's used up when the project finishes | Kept with its project. Lost with `Delete` | Kept with its project\* | Kept with its project\* | Deleted |
-| **Gear being made** | Kept | Kept | Kept | The batch finishes when the deadline day starts, then another one starts | Kept, but may finish late. See below | Kept\* | Kept\* | Deleted |
+| **Gear being made** | Kept | Kept | Kept | The batch finishes when the deadline day starts, then another one starts | Kept. In 0.5.2, it may finish late. See below | Kept\* | Kept\* | Deleted |
 | **Finished gear still on a bench** | Kept | Kept | Kept | Kept | Kept. If `KeepUpgrades` is off, unlock the gear again before you take it | Kept\* | Kept\* | Deleted |
 | **Orders waiting for a dropship** | Kept | Kept | Kept | Kept | Cancelled | Back to the game's last save in orbit | Back to the game's last save in orbit | Deleted |
 | **Gear on the dropship** | Kept until the dropship leaves | Lost when the dropship leaves | Lost when the dropship leaves | Doesn't change it | Lost | Not saved as being on the dropship. Its order goes back to the game's last save in orbit | Same as quitting | Deleted |
 | **Wearable effects: one moon** | Kept | Count down when the ship leaves | Count down when the ship leaves. It doesn't matter who was left behind | Kept | Kept. Removed if `KeepGear` is off | Kept\* | Kept\* | Deleted |
-| **Wearable effects: quotas** | Kept | Kept | Kept | End when their last deadline day starts | Kept, but may last longer. See below. Removed if `KeepGear` is off | Kept\* | Kept\* | Deleted |
+| **Wearable effects: quotas** | Kept | Kept | Kept | End when their last deadline day starts | Kept. In 0.5.2, they may last longer. See below. Removed if `KeepGear` is off | Kept\* | Kept\* | Deleted |
 | **Wearable effects: permanent** | Kept | Kept | Kept | Kept | Kept. Removed if `KeepGear` is off | Kept\* | Kept\* | Deleted |
 | **Timed effects and placed things** | See below | Placed things disappear in orbit | Placed things disappear in orbit | Doesn't change them | Not saved | Lost | Lost | Not saved |
 | **Gear you're holding** | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules |
@@ -68,26 +68,34 @@ If you quit or crash during a visit, stored items and items in the ship should g
 Both times, the saved list was still right after visiting the Company and leaving again. **We haven't tested** a crash at the moment the game and the mod are saving, or multiplayer.
 
 ## When you get fired
-**We tested this with one player and the default settings** (a build after 0.5.2, v81). We used the game's own way to eject the crew, which runs the same sequence as being fired. With 5 quotas met, we had a project, a robot making gear and a quota effect, all due at the next deadline:
+Items stored at the Company are kept (with `KeepScrap` on), and the ship's items are lost.
 
-| What | After being fired |
+Finish dates are stored as a number of quotas met, and the game sets that number back to 0 when you're fired. How the mod deals with that depends on your version:
+
+| What's kept | After 0.5.2 | In 0.5.2 |
+|---|---|---|
+| Projects with `Keep` | They have **as many quotas left as before** | They keep their old date, so they can finish **several quotas late** |
+| Projects with `Restart` | They start again, and finish on the first deadline day | They're meant to start again. From the code, **they could finish straight away instead** (not tested) |
+| Gear being made | As many quotas left as before | It can finish several quotas late. To fix it, stop the robot, then start the gear again |
+| Effects that last for quotas (with `KeepGear` on) | As many quotas left as before | They can last many more quotas |
+
+`Delete` removes the project and its scrap. One-moon and permanent effects don't use these dates.
+
+**Example after 0.5.2:** you've met 5 quotas, and a project is due at the next deadline. You're fired, so the number goes back to 0. The project finishes on your first deadline day. An effect with 2 quotas left still has 2.
+
+**The update can't fix a date that's already wrong** from being fired in 0.5.2 or earlier.
+
+**After 0.5.2, nothing finishes while you're being fired.** The game sets the number back to 0 about 24 seconds in, and the dates change once you're back in orbit. If the game crashes before they change, the mod checks when you load the save. They only change if you were really fired.
+
+**We tested this with one player** (a build after 0.5.2, v81), using the game's own way to eject the crew. It runs the same sequence as being fired:
+
+| Test | Result |
 |---|---|
-| Items stored at the Company | **Kept**, with one of each |
-| The item in the ship | Lost |
-| Quotas met | Back to **0** |
-| The end dates of the project, the robot's job and the effect | **Still 5.** They won't end until you've met 5 more quotas and reached the next deadline day |
+| `Keep`, partway through a quota | Everything had as many quotas left as before, including an effect with 2 left |
+| `Restart`, on deadline day | The project started again. The other dates were right, and nothing finished early |
+| Items stored at the Company, in both tests | Kept, with one of each |
 
-This is a known problem, and it isn't fixed yet. The sections below explain it. We haven't tested `Restart`, `Delete` or the other settings for being fired.
-
-### Why a project can finish very late
-Finish dates are stored as a number of quotas met. The game sets this number back to 0 when you're fired. With `ResearchInProgress` on `Keep`, the mod doesn't change the project's finish date.
-
-**Example:** you've met 5 quotas, and the project is due on the next deadline day. You're fired, so the number goes back to 0. Now you need to meet 5 quotas again before you reach the deadline day when it finishes. `Restart` makes it finish on your first deadline day instead. `Delete` removes the project and its scrap.
-
-**Gear being made has the same problem,** even with `Restart` or `Delete`. To fix it, stop the robot at its bench, then start making the gear again.
-
-### Why an effect can last too long
-Effects that last for quotas use the same numbers. If `KeepGear` is on, the mod doesn't change their end dates, so they can last for many more quotas. One-moon and permanent effects don't have this problem.
+For what happens after a crash, we set the saved numbers ourselves instead of crashing the game. We didn't play through the next quotas. **We haven't tested** being fired by missing a real quota, `Delete`, turning the other settings for being fired off, or multiplayer.
 
 ### Furniture
 The mod remembers where furniture was placed outside at the Company, even after you're fired. If you get the same piece again, **it might be hidden in the ship and appear at its old spot at the Company**. We haven't confirmed whether this happens. If it does, use build mode to move it back into the ship while you're at the Company.

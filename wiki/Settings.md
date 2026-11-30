@@ -64,13 +64,11 @@ These are always kept:
 Orders that haven't arrived are cancelled. If `KeepUpgrades` is off, you can't take finished gear until you've unlocked it again.
 
 `ResearchInProgress` can be:
-- **Keep:** the project keeps its old finish date.
-- **Restart:** the project finishes on the first deadline day after you're fired.
+- **Keep:** after 0.5.2, the project has as many quotas left as before. In 0.5.2, it keeps its old finish date, so it can finish several quotas late.
+- **Restart:** the project finishes on the first deadline day after you're fired. From the code, it could finish straight away in 0.5.2 (not tested).
 - **Delete:** the project is removed, **and so is the item on the bench**.
 
-**`Keep` can take much longer than you'd expect.** Finish dates use the number of quotas you've met. A note in the code says the game sets that number back to 0 when you're fired. That means you might need to meet several quotas again before the project finishes.
-
-The same thing can happen to gear being made and to effects that last for quotas. `ResearchInProgress` doesn't change either of them. To reset a robot that's making gear, stop it and start it again. [What you keep and lose](What-You-Keep-and-Lose.md) has an example. If `KeepGear` is off, all effects are removed.
+After 0.5.2, gear being made and effects that last for quotas also have as many quotas left as before. In 0.5.2, they can end several quotas late. `ResearchInProgress` doesn't change either of them. [What you keep and lose](What-You-Keep-and-Lose.md) has more details. If `KeepGear` is off, all effects are removed.
 
 ## Per-item settings
 The **host's** values count for everyone. If you keep the defaults, nothing changes.

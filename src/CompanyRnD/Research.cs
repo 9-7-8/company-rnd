@@ -357,7 +357,7 @@ namespace CompanyRnD
         /// <summary>Called on the host every couple of seconds.</summary>
         public static void Tick()
         {
-            if (!Net.IsHost || TimeOfDay.Instance == null) return;
+            if (!Net.IsHost || TimeOfDay.Instance == null || !AfterFired()) return;
             bool changed = Store.S.NextDeadline != FinishQuotaFor(1);
             Store.S.NextDeadline = FinishQuotaFor(1);
             foreach (var robot in Store.S.Robots.ToList())   // a finished repair adds a robot to the list
@@ -449,6 +449,33 @@ namespace CompanyRnD
             Store.Save(); Net.BroadcastState();
         }
 
+        /// <summary>Host: once the game's count of quotas met has gone back to 0, everything that was kept gets the same number
+        /// of quotas left as before (2026-11-29: end dates used to stay several quotas away). Returns false while the crew is
+        /// being fired, when nothing should finish. If the game crashed partway through, this runs after the save is loaded:
+        /// if the count didn't reset, the crew wasn't fired after all, so the dates don't move.</summary>
+        static bool AfterFired()
+        {
+            int met = Store.S.FiredFrom;
+            if (met < 0) return true;
+            if (StartOfRound.Instance == null || StartOfRound.Instance.firingPlayersCutsceneRunning) return false;
+            Store.S.FiredFrom = -1;
+            if (met == 0 || QuotaIndex < met)
+            {
+                int Left(int end) => Mathf.Max(0, end - met);
+                bool restart = Plugin.Config2.FiredResearch.Value == ResearchOnFiring.Restart;
+                foreach (var r in Store.S.Robots)
+                {
+                    if (r.Current != null) r.Current.FinishQuota = restart ? 0 : Left(r.Current.FinishQuota);
+                    if (r.Making != null) r.Making.FinishQuota = Left(r.Making.FinishQuota);
+                }
+                foreach (var e in Store.S.Players.Values.SelectMany(l => l))
+                    if (e.UntilQuota >= 0) e.UntilQuota = Left(e.UntilQuota);
+                Plugin.Log.LogInfo($"Fired after {met} quotas: end dates moved to match");
+            }
+            Store.Save(); Net.BroadcastState();
+            return true;
+        }
+
         public static void OnFired()
         {
             if (!Net.IsHost) return;
@@ -461,8 +488,10 @@ namespace CompanyRnD
             {
                 if (r.Current == null) continue;
                 if (c.FiredResearch.Value == ResearchOnFiring.Delete) r.Current = null;
-                else if (c.FiredResearch.Value == ResearchOnFiring.Restart) r.Current.FinishQuota = 0; // quota count resets to 0 when fired
             }
+            // The game only sets its count of quotas met back to 0 about 25 s from now (in ResetShip). Moving the dates
+            // before then could finish everything straight away, so AfterFired does it once the count has reset.
+            Store.S.FiredFrom = QuotaIndex;
             Store.Save(); Net.BroadcastState();
         }
 
