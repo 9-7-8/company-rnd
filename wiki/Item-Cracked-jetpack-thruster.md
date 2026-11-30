@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Cracked jetpack thruster, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/cracked-jetpack-thruster.jpg)
+
+*Taken in the game (v81) with an extra light. The model is by Kenney (CC0).*
+
 You can use it to research [Featherfall](Item-Featherfall.md) and [Jetpack](Item-Jetpack.md) upgrades, or sell it. You can't fly with it.
 
 ## At a glance

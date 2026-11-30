@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Coil-head specimen, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/coil-head-specimen.jpg)
+
+*Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0).*
+
 This specimen comes from catching a Coil-head. You can use it to research [Stasis Mine](Item-Stasis-Mine.md), or sell it.
 
 ## At a glance

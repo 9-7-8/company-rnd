@@ -59,8 +59,10 @@ See [Settings](Settings.md).
 | **The station is somewhere you can't reach** | If you can look at its bench, try moving it. See [Robots](Robots.md). Each save has its own spots, so changing `CompanyRnD.spot.v3.json` won't move stations in a save you already have. Report the problem with your log. |
 | **There are plain boxes instead of stations** | The log says `No asset bundle`. The `companyrnd` file has to be in the same folder as the mod's DLL. Reinstall the whole mod, not just the DLL. Without that file, the Broken robot item is off too. |
 | **Models look pink** | The mod swaps its models' shaders for the game's. If that doesn't work, reinstall the mod, then check the log for shader or graphics mod errors. Try it without any graphics mods. |
+| **I can't find a Flare Pack I dropped** | It can sink into the ground so you can't see it. This isn't fixed yet. |
 | **Items look plain, or like recoloured vanilla items** | A model is missing from the `companyrnd` file. Update or reinstall the whole mod. The Turret SMG, packed-up traps, Company Shotgun and (stock) items use the game's models on purpose. |
-| **The Turret SMG looks see-through or is at an odd angle** | This is a known problem. See [Turret SMG](Item-Turret-SMG.md). |
+| **The Turret SMG or Disarmed turret looks see-through** | This is fixed after 0.5.2. Update the mod if there's a newer version. |
+| **The Turret SMG is at an odd angle** | This is a known problem. See [Turret SMG](Item-Turret-SMG.md). |
 | **A robot is the wrong colour** | A new colour can take a moment to appear. If it's always `factory`, check that its colour file is in the right place and that the log doesn't have a warning. Everyone needs the same files. See [Robots](Robots.md). |
 | **A robot isn't moving** | Robots sleep when they don't have a job. Their movement is only for show. Check the bench menu or `RND STATUS` to see what it's doing. |
 | **There aren't any Broken robots** | Check that `Broken robot` and `Robot repair` are both turned on. If the mod can't find anywhere to put the extra one, or the moon doesn't spawn scrap in the usual way, there might not be one. It also might not be close by. Check the host's log. |
@@ -109,7 +111,7 @@ See [Settings](Settings.md).
 ### Stored items and saves
 | Problem | What might be causing it, and what to try |
 |---|---|
-| **Items left at the Company didn't come back** | Wait a few seconds after the map loads, then look on and below shelves. If a mod was removed, its items can't come back. If the log says an item was skipped, it's been removed from the list. A crash can remove **everything** stored there. `KeepScrap` might also have been off when you were fired. Use a backup if you have one. See [What you keep and lose](What-You-Keep-and-Lose.md). |
+| **Items left at the Company didn't come back** | Wait a few seconds after the map loads, then look on and below shelves. If a mod was removed, its items can't come back. If the log says an item was skipped, it's been removed from the list. In 0.5.2, a crash can remove **everything** stored there. `KeepScrap` might also have been off when you were fired. Use a backup if you have one. See [What you keep and lose](What-You-Keep-and-Lose.md). |
 | **Items turned into other items** | The game's item list might have changed, such as after adding, removing or updating mods, or changing `BuyStockVersion`. **Close the game without saving if you can.** Use your backup with the same mods, versions and settings as before. |
 | **Scrap or a kit came back after it was used, or research is missing its item** | The game's save and the research file might be out of step after a crash or quit. Use a matching pair of backups to fix this. Copying just one can make it worse. |
 | **A new save has old research** | The game's old save might have been deleted while this mod was removed, leaving its research file behind. Close the game and back up both files. Before you host that save, move its old research file somewhere else. **That save will then start with no research.** |

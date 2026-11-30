@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Scare Horn, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/scare-horn.jpg)
+
+*Taken in the game (v81) with an extra light. The model is [Bullhorn](https://sketchfab.com/3d-models/bullhorn-be73464ac679416ca30aefa1087050c2) by ilin, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
+
 It tries to stun every living enemy in range, even through walls. It also makes a loud noise.
 
 ## At a glance

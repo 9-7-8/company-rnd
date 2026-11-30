@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Snare flea specimen, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/snare-flea-specimen.jpg)
+
+*Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0).*
+
 This specimen comes from catching a Snare flea. You can use it to research [Ceiling Hook](Item-Ceiling-Hook.md), or sell it.
 
 ## At a glance

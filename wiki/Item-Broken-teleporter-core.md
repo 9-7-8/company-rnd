@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Broken teleporter core, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/broken-teleporter-core.jpg)
+
+*Taken in the game (v81) with an extra light. The model is by Quaternius (CC0).*
+
 You can use it to research the [Recall Beacon](Item-Recall-Beacon.md) and [Relay Beacon](Item-Relay-Beacon.md), or sell it. It doesn't teleport you by itself.
 
 ## At a glance

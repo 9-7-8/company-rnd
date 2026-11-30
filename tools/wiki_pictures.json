@@ -1,0 +1,317 @@
+{
+ "Featherfall": {
+  "file": "docs/wiki-images/items/kit.jpg",
+  "alt": "A kit: a red toolbox with worn paint",
+  "caption": "Taken in the game (v81) with an extra light. All wearable gear comes in a kit that looks like this. The model is [Old Tool Box](https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Plating": {
+  "file": "docs/wiki-images/items/kit.jpg",
+  "alt": "A kit: a red toolbox with worn paint",
+  "caption": "Taken in the game (v81) with an extra light. All wearable gear comes in a kit that looks like this. The model is [Old Tool Box](https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Hushed Steps": {
+  "file": "docs/wiki-images/items/kit.jpg",
+  "alt": "A kit: a red toolbox with worn paint",
+  "caption": "Taken in the game (v81) with an extra light. All wearable gear comes in a kit that looks like this. The model is [Old Tool Box](https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Low Profile": {
+  "file": "docs/wiki-images/items/kit.jpg",
+  "alt": "A kit: a red toolbox with worn paint",
+  "caption": "Taken in the game (v81) with an extra light. All wearable gear comes in a kit that looks like this. The model is [Old Tool Box](https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Headlamp": {
+  "file": "docs/wiki-images/items/kit.jpg",
+  "alt": "A kit: a red toolbox with worn paint",
+  "caption": "Taken in the game (v81) with an extra light. All wearable gear comes in a kit that looks like this. The model is [Old Tool Box](https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Wayfinder": {
+  "file": "docs/wiki-images/items/kit.jpg",
+  "alt": "A kit: a red toolbox with worn paint",
+  "caption": "Taken in the game (v81) with an extra light. All wearable gear comes in a kit that looks like this. The model is [Old Tool Box](https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Fog Vision": {
+  "file": "docs/wiki-images/items/kit.jpg",
+  "alt": "A kit: a red toolbox with worn paint",
+  "caption": "Taken in the game (v81) with an extra light. All wearable gear comes in a kit that looks like this. The model is [Old Tool Box](https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Recall Beacon": {
+  "file": "docs/wiki-images/items/recall-beacon.jpg",
+  "alt": "Recall Beacon, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by FlakDeau (CC0)."
+ },
+ "Relay Beacon": {
+  "file": "docs/wiki-images/items/relay-beacon.jpg",
+  "alt": "Relay Beacon, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by FlakDeau (CC0)."
+ },
+ "LIDAR Pulse": {
+  "file": "docs/wiki-images/items/lidar-pulse.jpg",
+  "alt": "LIDAR Pulse, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by FlakDeau (CC0)."
+ },
+ "Trap Jammer": {
+  "file": "docs/wiki-images/items/trap-jammer.jpg",
+  "alt": "Trap Jammer, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by FlakDeau (CC0)."
+ },
+ "Scare Horn": {
+  "file": "docs/wiki-images/items/scare-horn.jpg",
+  "alt": "Scare Horn, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Bullhorn](https://sketchfab.com/3d-models/bullhorn-be73464ac679416ca30aefa1087050c2) by ilin, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Stim Shot": {
+  "file": "docs/wiki-images/items/stim-shot.jpg",
+  "alt": "Stim Shot, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by GualtierisGG (CC0)."
+ },
+ "Flare Pack": {
+  "file": "docs/wiki-images/items/flare-pack.jpg",
+  "alt": "Flare Pack (a preview of the model, not a game picture)",
+  "caption": "This is a preview of the model, not a game picture. The item can look different in the game. The model is [Road Flare](https://sketchfab.com/3d-models/road-flare-6feaf4983671498fb8bedaa7c8a9708e) by amt16, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Shovel": {
+  "file": "docs/wiki-images/items/shovel.jpg",
+  "alt": "Shovel, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Kitchen knife": {
+  "file": "docs/wiki-images/items/kitchen-knife.jpg",
+  "alt": "Kitchen knife, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Flashlight": {
+  "file": "docs/wiki-images/items/flashlight.jpg",
+  "alt": "Flashlight, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Pro-flashlight": {
+  "file": "docs/wiki-images/items/pro-flashlight.jpg",
+  "alt": "Pro-flashlight, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Walkie-talkie": {
+  "file": "docs/wiki-images/items/walkie-talkie.jpg",
+  "alt": "Walkie-talkie, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Boombox": {
+  "file": "docs/wiki-images/items/boombox.jpg",
+  "alt": "Boombox, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Jetpack": {
+  "file": "docs/wiki-images/items/jetpack.jpg",
+  "alt": "Jetpack, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Extension ladder": {
+  "file": "docs/wiki-images/items/extension-ladder.jpg",
+  "alt": "Extension ladder, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Lockpicker": {
+  "file": "docs/wiki-images/items/lockpicker.jpg",
+  "alt": "Lockpicker, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "TZP-Inhalant": {
+  "file": "docs/wiki-images/items/tzp-inhalant.jpg",
+  "alt": "TZP-Inhalant, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Radar-booster": {
+  "file": "docs/wiki-images/items/radar-booster.jpg",
+  "alt": "Radar-booster, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Spray paint": {
+  "file": "docs/wiki-images/items/spray-paint.jpg",
+  "alt": "Spray paint, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Weed killer": {
+  "file": "docs/wiki-images/items/weed-killer.jpg",
+  "alt": "Weed killer, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Stun grenade": {
+  "file": "docs/wiki-images/items/stun-grenade.jpg",
+  "alt": "Stun grenade, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Zap gun": {
+  "file": "docs/wiki-images/items/zap-gun.jpg",
+  "alt": "Zap gun, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Shotgun": {
+  "file": "docs/wiki-images/items/shotgun.jpg",
+  "alt": "Shotgun, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Breaching Hammer": {
+  "file": "docs/wiki-images/items/breaching-hammer.jpg",
+  "alt": "Breaching Hammer, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Sledgehammer](https://sketchfab.com/3d-models/sledgehammer-47cd51a364154d10aaf794fa03ec4b5a) by MaX3Dd, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Portable Mine": {
+  "file": "docs/wiki-images/items/portable-mine.jpg",
+  "alt": "Portable Mine, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Little Explosives - C4](https://sketchfab.com/3d-models/little-explosives-c4-81c7ab09410046f09fac6e660f2816b9) by AJVFX, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Frag Grenade": {
+  "file": "docs/wiki-images/items/frag-grenade.jpg",
+  "alt": "Frag Grenade, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Low-Poly M67](https://sketchfab.com/3d-models/low-poly-m67-c233d27d001d4d19aab9f35bf171f1a5) by TastyTony, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Company Shotgun": {
+  "file": "docs/wiki-images/items/company-shotgun.jpg",
+  "alt": "Company Shotgun, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Turret SMG": {
+  "file": "docs/wiki-images/items/turret-smg.jpg",
+  "alt": "Turret SMG, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Arc Rifle": {
+  "file": "docs/wiki-images/items/arc-rifle.jpg",
+  "alt": "Arc Rifle, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Tesla Coil Gun](https://sketchfab.com/3d-models/tesla-coil-gun-58edac47feff4743aa274935ea8d9b1f) by viktorpramberg, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), noncommercial use only, changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Shrink Ray": {
+  "file": "docs/wiki-images/items/shrink-ray.jpg",
+  "alt": "Shrink Ray, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Toy blaster](https://sketchfab.com/3d-models/toy-blaster-a45bd2a5b2c04fbb9bc3c479ba8e8b19) by Madeleinone, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Freeze Ray": {
+  "file": "docs/wiki-images/items/freeze-ray.jpg",
+  "alt": "Freeze Ray, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Low Poly Freeze Ray](https://sketchfab.com/3d-models/low-poly-freeze-ray-f4858d8ce737435e9723343f54e24166) by uriuck, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Hoarding Exoskeleton": {
+  "file": "docs/wiki-images/items/kit.jpg",
+  "alt": "A kit: a red toolbox with worn paint",
+  "caption": "Taken in the game (v81) with an extra light. All wearable gear comes in a kit that looks like this. The model is [Old Tool Box](https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Specimen Jar": {
+  "file": "docs/wiki-images/items/specimen-jar.jpg",
+  "alt": "Specimen Jar, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0)."
+ },
+ "Spore Bomb": {
+  "file": "docs/wiki-images/items/spore-bomb.jpg",
+  "alt": "Spore Bomb, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Grobbo Alien Egg](https://sketchfab.com/3d-models/grobbo-alien-egg-9380040594d646d781675ae664673db7) by Daniel Hudson, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Slime Trap": {
+  "file": "docs/wiki-images/items/slime-trap.jpg",
+  "alt": "Slime Trap, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Jar of slime](https://sketchfab.com/3d-models/jar-of-slime-b3750119a1bd4c808924c1028191c5f4) by tamminen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Ceiling Hook": {
+  "file": "docs/wiki-images/items/ceiling-hook.jpg",
+  "alt": "Ceiling Hook, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Grapple Gun Low Poly / Claw](https://skfb.ly/orEIO) by Shaz, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Shade Cloak": {
+  "file": "docs/wiki-images/items/shade-cloak.jpg",
+  "alt": "Shade Cloak, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Red Hood - Arabian Knight](https://sketchfab.com/3d-models/red-hood-arabian-knight-2d1f57965b934a4eb9b83f9579183d68) by Ricky Paul Club, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Stasis Mine": {
+  "file": "docs/wiki-images/items/stasis-mine.jpg",
+  "alt": "Stasis Mine, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Proximity Mine](https://sketchfab.com/3d-models/proximity-mine-2a3a5874cf8748de82b4af863d9a2e00) by clementvaugoyeau, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Music Box Decoy": {
+  "file": "docs/wiki-images/items/music-box-decoy.jpg",
+  "alt": "Music Box Decoy, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Music Box Prop](https://sketchfab.com/3d-models/none-d93e0f676d9d41c1a7e33930befc366f) by Nabbakadnashr, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Float Vest": {
+  "file": "docs/wiki-images/items/kit.jpg",
+  "alt": "A kit: a red toolbox with worn paint",
+  "caption": "Taken in the game (v81) with an extra light. All wearable gear comes in a kit that looks like this. The model is [Old Tool Box](https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Broken teleporter core": {
+  "file": "docs/wiki-images/items/broken-teleporter-core.jpg",
+  "alt": "Broken teleporter core, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by Quaternius (CC0)."
+ },
+ "Cracked jetpack thruster": {
+  "file": "docs/wiki-images/items/cracked-jetpack-thruster.jpg",
+  "alt": "Cracked jetpack thruster, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by Kenney (CC0)."
+ },
+ "Broken robot": {
+  "file": "docs/wiki-images/items/broken-robot.jpg",
+  "alt": "Broken robot, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Robot M.A.N.U.L.](https://sketchfab.com/3d-models/robot-manul-9e95bc80bfa643d8b890cfa4f83e8b3d) by Andrei Milin, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Hoarding bug specimen": {
+  "file": "docs/wiki-images/items/hoarding-bug-specimen.jpg",
+  "alt": "Hoarding bug specimen, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0)."
+ },
+ "Spore lizard specimen": {
+  "file": "docs/wiki-images/items/spore-lizard-specimen.jpg",
+  "alt": "Spore lizard specimen, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0)."
+ },
+ "Hygrodere specimen": {
+  "file": "docs/wiki-images/items/hygrodere-specimen.jpg",
+  "alt": "Hygrodere specimen, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0)."
+ },
+ "Snare flea specimen": {
+  "file": "docs/wiki-images/items/snare-flea-specimen.jpg",
+  "alt": "Snare flea specimen, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0)."
+ },
+ "Bracken specimen": {
+  "file": "docs/wiki-images/items/bracken-specimen.jpg",
+  "alt": "Bracken specimen, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0)."
+ },
+ "Coil-head specimen": {
+  "file": "docs/wiki-images/items/coil-head-specimen.jpg",
+  "alt": "Coil-head specimen, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0)."
+ },
+ "Jester specimen": {
+  "file": "docs/wiki-images/items/jester-specimen.jpg",
+  "alt": "Jester specimen, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0)."
+ },
+ "Earth Leviathan tissue sample": {
+  "file": "docs/wiki-images/items/earth-leviathan-tissue-sample.jpg",
+  "alt": "Earth Leviathan tissue sample, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Vial](https://sketchfab.com/3d-models/vial-a2b74d30bacb448b9d9ee8667fb22b66) by Burnt_Squib, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Forest Keeper tissue sample": {
+  "file": "docs/wiki-images/items/forest-keeper-tissue-sample.jpg",
+  "alt": "Forest Keeper tissue sample, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Vial](https://sketchfab.com/3d-models/vial-a2b74d30bacb448b9d9ee8667fb22b66) by Burnt_Squib, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Old Bird tissue sample": {
+  "file": "docs/wiki-images/items/old-bird-tissue-sample.jpg",
+  "alt": "Old Bird tissue sample, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Vial](https://sketchfab.com/3d-models/vial-a2b74d30bacb448b9d9ee8667fb22b66) by Burnt_Squib, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Eyeless dog tissue sample": {
+  "file": "docs/wiki-images/items/eyeless-dog-tissue-sample.jpg",
+  "alt": "Eyeless dog tissue sample, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. The model is [Vial](https://sketchfab.com/3d-models/vial-a2b74d30bacb448b9d9ee8667fb22b66) by Burnt_Squib, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
+ },
+ "Disarmed turret": {
+  "file": "docs/wiki-images/items/disarmed-turret.jpg",
+  "alt": "Disarmed turret, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Disarmed landmine": {
+  "file": "docs/wiki-images/items/disarmed-landmine.jpg",
+  "alt": "Disarmed landmine, on the ground at the Company",
+  "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ }
+}

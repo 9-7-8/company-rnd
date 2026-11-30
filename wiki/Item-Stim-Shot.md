@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Stim Shot, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/stim-shot.jpg)
+
+*Taken in the game (v81) with an extra light. The model is by GualtierisGG (CC0).*
+
 It fills your stamina and makes you faster for a while.
 
 ## At a glance

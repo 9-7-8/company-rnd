@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Jester specimen, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/jester-specimen.jpg)
+
+*Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0).*
+
 This specimen comes from catching a Jester. You can use it to research [Music Box Decoy](Item-Music-Box-Decoy.md), or sell it.
 
 ## At a glance

@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Ceiling Hook, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/ceiling-hook.jpg)
+
+*Taken in the game (v81) with an extra light. The model is [Grapple Gun Low Poly / Claw](https://skfb.ly/orEIO) by Shaz, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
+
 It pulls you towards the surface you're looking at, such as a ledge or ceiling.
 
 ## At a glance

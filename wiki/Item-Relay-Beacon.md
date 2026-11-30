@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Relay Beacon, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/relay-beacon.jpg)
+
+*Taken in the game (v81) with an extra light. The model is by FlakDeau (CC0).*
+
 Its first use marks where you're standing. Use it again to teleport back to that spot.
 
 ## At a glance

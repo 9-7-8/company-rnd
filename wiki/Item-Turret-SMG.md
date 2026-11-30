@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Turret SMG, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/turret-smg.jpg)
+
+*Taken in the game (v81) with an extra light. It uses the game's own model.*
+
 It's a battery gun that fires quickly. Each hit does 1 damage and tries to stun the enemy for 0.5 seconds.
 
 ## At a glance
@@ -87,7 +91,7 @@ Each shot uses less battery. It doesn't make the gun fire faster. After each sho
 - **[Specimen Jar](Item-Specimen-Jar.md):** you could catch a small creature during the stun, but it only lasts 0.5 seconds.
 
 ## Good to know
-Its model is copied from the game's turret. It can look see-through, or sit at an odd angle.
+Its model is copied from the game's turret. In 0.5.2, it can look see-through (fixed after that version). It can also sit at an odd angle.
 
 ## Related pages
 - [Weapons](Weapons.md)

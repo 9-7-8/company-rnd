@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Disarmed landmine, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/disarmed-landmine.jpg)
+
+*Taken in the game (v81) with an extra light. It uses the game's own model.*
+
 It's a landmine you've packed up. You can use it to research the [Portable Mine](Item-Portable-Mine.md), and then the [Frag Grenade](Item-Frag-Grenade.md). You can sell it instead. It can't explode.
 
 ## At a glance

@@ -1,6 +1,6 @@
 # Things to check in the game
 
-This is a working list for checking the wiki, so don't publish it as a wiki page. These claims came from the mod's code. They still depend on the game, or on seeing the mod work. Nothing here has been confirmed yet. Use a copy of a save for any test that could lose something.
+This is a working list for checking the wiki, so don't publish it as a wiki page. These claims came from the mod's code. They still depend on the game, or on seeing the mod work. Some of them have now been checked: see below. Use a copy of a save for any test that could lose something.
 
 **For each test,** write down the game version, the mod version, the host, the steps and the result. Then fix the page, or add the result to the project's test notes. Don't write "tested in game" on a wiki page unless it was really tested.
 
@@ -9,16 +9,17 @@ This is a working list for checking the wiki, so don't publish it as a wiki page
 
 ## Checked in the game (2026-11-29, Company R&D 0.5.2 on v81, with only LethalLib and what it needs)
 `tools/selftest.sh wiki` saves what the running game says, and `tools/wiki_game_check.py` compares it with the wiki. It doesn't use `wiki_items.py`, and it has 18 tests of its own.
-- **M1, partly:** every level up to 10 on all 111 upgrade paths: pieces, bench text, uses, waits, shots per charge and how many you get at a time. Also prices. **These come from the mod's own functions.** What each upgrade does while you play still needs checking, and so does level 11, which this run didn't save.
-- **M2, partly:** what each item can research, for every item in the game. This found two items the wiki didn't have: Binoculars and Mapper. They aren't scrap and have no price, and aren't on any moon's scrap list. We haven't checked every other way to get one. This run didn't ask the bench itself; the script left out the mod's own gear instead. The test now asks the bench, but that version hasn't been run yet.
+- **M1, partly:** every level in the tables on all 111 upgrade paths: pieces, bench text, uses, waits, shots per charge and how many you get at a time. Also prices. **These come from the mod's own functions.** What each upgrade does while you play still needs checking. Level 11 matched in later runs.
+- **M2, partly:** what each item can research, for every item in the game. This found two items the wiki didn't have: Binoculars and Mapper. They aren't scrap and have no price, and aren't on any moon's scrap list. We haven't checked every other way to get one. Later runs asked the bench's own rule too, and still matched.
 - **M3:** scrap chances on all 11 moons, including the mod's own scrap (12, 14 and 8), plus the lowest and highest amounts, building types and amount multiplier. **How much scrap really spawns still needs counting (M4, M5 and M6).**
-- **Found:** the Turret SMG and Disarmed turret only show as dark, see-through outlines. The cause isn't known yet.
+- **Found and fixed after 0.5.2:** the Turret SMG and Disarmed turret could barely be seen. Setting a copied material's shader again changed its draw order from 2475 to 2000. Both show up properly with the fix.
+- **Found, not fixed:** on the ground, the Flare Pack was buried. Its lowest point was 4 cm below the ground, and it's only about 3 cm tall. Its wiki picture is a preview of the model.
 
 ## High
 | No. | Page | What to check | Short test |
 |---|---|---|---|
-| H1 | What-You-Keep-and-Lose, The-Company-Base, FAQ, Problems-and-Fixes | A crash at the Company after stored items come back, but before the game saves or the ship leaves, can lose **all** stored items | On a save copy, store three items and leave. Come back and wait for them to appear. Check that `StoredItems` is empty in the research file, then force the game to close. Load the save, visit the Company and count the items. |
-| H2 | What-You-Keep-and-Lose | Whether quitting normally at the Company saves the stored items first | Do the same, but quit from the game's menu. Look at `StoredItems` before and after, then load the save and visit. |
+| H1 | What-You-Keep-and-Lose, The-Company-Base, FAQ, Problems-and-Fixes | **Partly checked 2026-11-29** (build after 0.5.2): after two trips back to the Company, nothing was lost or doubled, and the research file kept the items after landing. A real crash hasn't been tested. In 0.5.2, a crash could lose them all (from the code; not tested) | On a save copy, force the game to close during a visit, then load the save, visit the Company and count everything |
+| H2 | What-You-Keep-and-Lose | **Partly checked 2026-11-29** (build after 0.5.2): saving during a visit doesn't change the list, even after taking a stored item into the ship. Quitting from the menu and loading again hasn't been tested | Move an item each way between the ship and the Company, quit from the menu, load the save and count everything |
 | H3 | What-You-Keep-and-Lose, Problems-and-Fixes | Research is saved straight away, but the game's items and credits aren't. Can scrap come back while its research is kept? Can a used kit come back while its effect is kept? | Put one known piece of scrap on a bench, then quit or crash before the game saves. Load the save, and check the scrap and project. Do the same with a kit, and with a robot-made item. |
 | H4 | What-You-Keep-and-Lose, Settings, FAQ, Problems-and-Fixes | Being fired sets the number of quotas met to 0. `Keep` can then delay a project by several quotas. | Write down the number of quotas met and the project's `FinishQuota`. Get fired, then check both again. Repeat with `Restart` and `Delete`. |
 | H5 | What-You-Keep-and-Lose, Settings | After being fired, gear being made and effects that last for quotas keep their old end dates. `Restart` doesn't change them. | Get fired with one robot making gear and one quota effect on. Check their end dates in the research file, then on the next deadline days. |

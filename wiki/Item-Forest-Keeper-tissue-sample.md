@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Forest Keeper tissue sample, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/forest-keeper-tissue-sample.jpg)
+
+*Taken in the game (v81) with an extra light. The model is [Vial](https://sketchfab.com/3d-models/vial-a2b74d30bacb448b9d9ee8667fb22b66) by Burnt_Squib, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
+
 This tissue sample comes from a living Forest Keeper. You can use it to research [Hushed Steps](Item-Hushed-Steps.md) and [Low Profile](Item-Low-Profile.md), or sell it.
 
 ## At a glance

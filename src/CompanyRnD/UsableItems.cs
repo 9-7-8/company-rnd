@@ -272,7 +272,7 @@ namespace CompanyRnD
                 if (gg.HasProperty("_EmissionColor")) gg.SetColor("_EmissionColor", tint * 2.5f);
                 gg.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
                 tinted[(gt, tint)] = gg;
-                if (shadersFixed) { var game = Shader.Find(gg.shader.name); if (game != null) gg.shader = game; }
+                if (shadersFixed) UseGameShader(gg);
                 return gg;
             }
             if (src == null) return null;
@@ -281,8 +281,19 @@ namespace CompanyRnD
             if (t.HasProperty("_BaseColor")) t.SetColor("_BaseColor", src.GetColor("_BaseColor") * tint);
             if (t.HasProperty("_Color")) t.SetColor("_Color", src.GetColor("_Color") * tint);
             tinted[(src, tint)] = t;
-            if (shadersFixed) { var game = Shader.Find(t.shader.name); if (game != null) t.shader = game; }
+            if (shadersFixed) UseGameShader(t);
             return t;
+        }
+
+        /// <summary>Switches a material to the game's own copy of its shader, but keeps its draw order. Setting the shader
+        /// resets the order, and materials with cutouts (like the turret's, at 2475) can't be seen at 2000 (2026-11-29).</summary>
+        static void UseGameShader(Material m)
+        {
+            var game = Shader.Find(m.shader.name);
+            if (game == null) return;
+            int order = m.renderQueue;
+            m.shader = game;
+            m.renderQueue = order;
         }
 
         static bool shadersFixed;
@@ -293,9 +304,7 @@ namespace CompanyRnD
             shadersFixed = true;
             foreach (var t in tinted.Values)
             {
-                if (t == null) continue;
-                var game = Shader.Find(t.shader.name);
-                if (game != null) t.shader = game;
+                if (t != null) UseGameShader(t);
             }
         }
 

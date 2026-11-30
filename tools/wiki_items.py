@@ -935,6 +935,13 @@ def TEXTS_FOR(name):
     return dict(code=t["code"], parts={h: fill(p) for h, p in t["parts"].items()})
 
 
+def picture(name):
+    """Every item page needs a picture. tools/wiki_pictures.py makes them, and this file says what to show."""
+    with open(os.path.join(ROOT, "tools", "wiki_pictures.json"), encoding="utf-8") as f: p = json.load(f).get(name)
+    if not p or not os.path.exists(os.path.join(ROOT, p["file"])): raise Stop(f"{name} needs a picture: run tools/wiki_pictures.py")
+    return f"![{p['alt']}](https://raw.githubusercontent.com/9-7-8/company-rnd/master/{p['file']})\n\n*{p['caption']}*\n\n"
+
+
 def page(name):
     kind, g, f = PAGES[name]
     text = TEXTS_FOR(name)["parts"]
@@ -942,7 +949,7 @@ def page(name):
         if not text.get(need): raise Stop(f'wiki_items_text.md: {name} needs "{need}"')
     rows, facts = facts_for(name, kind, g, f)
     data = dict(type=kind, file=file_for(name), id=g["id"] if g else None, facts=facts)
-    out = [f"# {name}", SPOILER, "## What it does\n" + text["What it does"], "## At a glance\n" + table(["", "Default"], rows)]
+    out = [f"# {name}", SPOILER, "## What it does\n" + picture(name) + text["What it does"], "## At a glance\n" + table(["", "Default"], rows)]
     get = "\n\n".join(x for x in (how_to_get(name, kind, g, f), text.get("How to get it")) if x)
     if get: out.append("## How to get it\n" + get)
     found = []
