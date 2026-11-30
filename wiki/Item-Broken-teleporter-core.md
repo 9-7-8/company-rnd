@@ -37,7 +37,7 @@ The best moons for finding this item. The table only counts this item. They're r
 
 | Moon | Useful pieces you can expect | Route cost | Most common useful scrap |
 |---|---|---|---|
-| 7 Dine (from the game's data, not counted in the game) | 5.11 | 600 credits | [Broken teleporter core](Item-Broken-teleporter-core.md) |
+| 7 Dine (an average that includes hard-to-reach scrap) | 5.11 | 600 credits | [Broken teleporter core](Item-Broken-teleporter-core.md) |
 | 8 Titan | 0.39 | 700 credits | [Broken teleporter core](Item-Broken-teleporter-core.md) |
 | 21 Offense | 0.29 | Free | [Broken teleporter core](Item-Broken-teleporter-core.md) |
 | 68 Artifice | 0.27 | 1500 credits | [Broken teleporter core](Item-Broken-teleporter-core.md) |

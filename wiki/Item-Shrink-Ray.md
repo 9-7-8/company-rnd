@@ -7,6 +7,10 @@
 
 *Taken in the game (v81) with an extra light. The model is [Toy blaster](https://sketchfab.com/3d-models/toy-blaster-a45bd2a5b2c04fbb9bc3c479ba8e8b19) by Madeleinone, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
 
+![A small Hoarding bug beside one of normal size](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/shrink-ray-in-use.jpg)
+
+*A shrunk Hoarding bug beside a normal one. Taken in the game (v81) with an extra light.*
+
 It's a battery gun that makes an enemy half its normal size. The enemy can't move faster than 2.5, in the game's own speed units. The beam itself doesn't do any damage.
 
 ## At a glance

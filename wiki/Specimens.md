@@ -108,4 +108,8 @@ The Hoarding Exoskeleton uses Hoarding bug specimens. It's on [Wearable gear](We
 Clouds, puddles, mines and decoys disappear when the ship goes into orbit.
 
 ## Your collection
+![The ship's terminal showing an empty collection, with each creature hidden behind question marks](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/terminal-collection.jpg)
+
+*`RND COLLECTION` before you've researched any. Taken in the game (v81).*
+
 Type `RND COLLECTION` on the terminal. It lists all 11 kinds, except any the host has turned off. A creature is ticked the first time its specimen or sample goes **on a bench**, not when you catch it. It stays ticked even if you take the item back. See [Terminal commands](Terminal-Commands.md).

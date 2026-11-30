@@ -13,7 +13,18 @@ This is a working list for checking the wiki, so don't publish it as a wiki page
 - **M2, partly:** what each item can research, for every item in the game. This found two items the wiki didn't have: Binoculars and Mapper. They aren't scrap and have no price, and aren't on any moon's scrap list. We haven't checked every other way to get one. Later runs asked the bench's own rule too, and still matched.
 - **M3:** scrap chances on all 11 moons, including the mod's own scrap (12, 14 and 8), plus the lowest and highest amounts, building types and amount multiplier. **How much scrap really spawns still needs counting (M4, M5 and M6).**
 - **Found and fixed after 0.5.2:** the Turret SMG and Disarmed turret could barely be seen. Setting a copied material's shader again changed its draw order from 2475 to 2000. Both show up properly with the fix.
-- **Found, not fixed:** a Flare Pack spawned on the ground was buried. Its lowest point was 4 cm below the ground, and it's only about 3 cm tall. The mod's resting heights expect the 4 cm that the game adds when a player drops something (`GetItemFloorPosition`), but the game doesn't add it when an item spawns (`FallToGround`). Other items that use those resting heights (`RestUp`) might also sit 4 cm too low after spawning, but they're big enough to see. Still to check: dropping one, and each way they can appear, such as by dropship, from a robot, or put back at the Company. Its wiki picture is a preview of the model.
+- **Found and fixed after 0.5.2:** a Flare Pack spawned on the ground was buried. The mod's resting heights expect the 4 cm that the game adds when a player drops something (`GetItemFloorPosition`), but the game doesn't add it when an item falls after spawning (`FallToGround`). The mod now adds it there, only for items that use those heights (`RestUp`). In a test, spawned and dropped Flare Packs both rested on the ground (0.0 cm). Still to check: ones that come by dropship, come from a robot, or are put back at the Company.
+- **M4 and M5, partly:** `tools/selftest.sh wikiplay` counted the normal scrap on 7 landings. Each amount fits the wiki's range for that moon and building:
+  - Experimentation 12
+  - Dine 236 and 219
+  - Offense 22, in a mineshaft, which adds 6
+  - Rend 25
+  - March 14
+  - Assurance 13
+
+  These counts include Broken robots. The extra one the mod can add isn't part of the usual range, so one more is allowed when there's exactly one Broken robot. Seven landings can't check the averages, and nobody has checked how much of Dine's scrap you can reach.
+- **M6, partly:** there was at least one Broken robot on all 7 landings. They don't show whether each one was normal or the extra one.
+- **M8, M9 and M11 still need checking.** The test only showed that the Arc Rifle, Shrink Ray and Freeze Ray affect a Hoarding bug. It didn't check shots per charge, damage or how long stuns last.
 
 ## High
 | No. | Page | What to check | Short test |

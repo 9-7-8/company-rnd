@@ -7,6 +7,10 @@
 
 *Taken in the game (v81) with an extra light. The model is by FlakDeau (CC0).*
 
+![Pale blue dots on the walls and floor of a dark corridor](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/lidar-pulse-in-use.jpg)
+
+*A LIDAR Pulse in a dark building, seen by the player who used it. Taken in the game (v81).*
+
 It covers nearby walls, floors and ceilings with glowing dots. Only you can see them.
 
 ## At a glance

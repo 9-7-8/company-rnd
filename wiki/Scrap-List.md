@@ -99,7 +99,7 @@ For each moon:
 
 The moons with the most useful pieces come first. **The route cost doesn't change the order,** except when there's a tie. If no free moon is in the top five, the best one is listed below. If the game has no route price for a moon, it says *Not known*, and comes after known prices in a tie.
 
-**Dine:** the game's data says it has 200 to 250 pieces, and many of them are body parts. With this data, it has many more useful pieces for recipes that use those. The game's code can use the same spot more than once, but **nobody has landed there to count the pieces for this wiki.** That's why its numbers say *from the game's data, not counted in the game*. They might not match a real visit.
+**Dine:** the game's data says it has 200 to 250 pieces, and many of them are body parts. With this data, it has many more useful pieces for recipes that use those. We landed there twice in an automatic test, and **236 and 219 pieces** spawned. That matches the game's data. The game's code can use the same spot more than once, and **we haven't checked how many of them you can reach**. That's why its numbers say *an average that includes hard-to-reach scrap*. You'll probably bring back fewer.
 
 ### What's left out
 - **Days with mostly one item.** The game picks 21 out of every 500 landings for this, but it cancels some of them.

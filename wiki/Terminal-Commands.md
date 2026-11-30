@@ -2,6 +2,10 @@
 
 > **Spoilers:** this page explains how everything works.
 
+![The ship's terminal showing part of this mod's list of pages](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/terminal-rnd.jpg)
+
+*Part of the list of pages from `RND`. Taken in the game (v81).*
+
 Use these on the ship's terminal. Capital letters don't matter. `RND` and `CRD` both work for every page, so `RND STATUS` and `CRD STATUS` are the same. `CRD STORE` and `RND` are also listed under the game's `HELP`.
 
 | Command | What it does |
@@ -23,6 +27,10 @@ You can only order things from the store. The other pages just show information.
 [Messages and tips](Messages-and-Tips.md) explains the messages these pages can show.
 
 ## Ordering gear
+![The ship's terminal showing the start of the Company R&D store](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/terminal-store.jpg)
+
+*The start of `CRD STORE`, with every item unlocked. Taken in the game (v81).*
+
 **Example:** once you've unlocked the Flare Pack, type `CRD STORE flare 3` to order three.
 
 - You can order 1 to 10 at a time. If you leave out the amount, you order 1.

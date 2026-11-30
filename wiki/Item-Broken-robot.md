@@ -36,7 +36,7 @@ The best moons for finding this item. The table only counts this item. They're r
 
 | Moon | Useful pieces you can expect | Route cost | Most common useful scrap |
 |---|---|---|---|
-| 7 Dine (from the game's data, not counted in the game) | 3.44 | 600 credits | [Broken robot](Item-Broken-robot.md) |
+| 7 Dine (an average that includes hard-to-reach scrap) | 3.44 | 600 credits | [Broken robot](Item-Broken-robot.md) |
 | 8 Titan | 1.03 | 700 credits | [Broken robot](Item-Broken-robot.md) |
 | 21 Offense | 1.02 | Free | [Broken robot](Item-Broken-robot.md) |
 | 68 Artifice | 1.01 | 1500 credits | [Broken robot](Item-Broken-robot.md) |

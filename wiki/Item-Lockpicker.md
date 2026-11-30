@@ -43,7 +43,7 @@ The best moons for finding any of the scrap listed above, all counted together. 
 
 | Moon | Useful pieces you can expect | Route cost | Most common useful scrap |
 |---|---|---|---|
-| 7 Dine (from the game's data, not counted in the game) | 42.58 | 600 credits | Hand |
+| 7 Dine (an average that includes hard-to-reach scrap) | 42.58 | 600 credits | Hand |
 | 21 Offense | 3.04 | Free | Big bolt |
 | 8 Titan | 2.7 | 700 credits | Big bolt |
 | 61 March | 2.09 | Free | Big bolt |

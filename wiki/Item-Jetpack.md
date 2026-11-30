@@ -43,7 +43,7 @@ The best moons for finding any of the scrap listed above, all counted together. 
 
 | Moon | Useful pieces you can expect | Route cost | Most common useful scrap |
 |---|---|---|---|
-| 7 Dine (from the game's data, not counted in the game) | 5.96 | 600 credits | [Cracked jetpack thruster](Item-Cracked-jetpack-thruster.md) |
+| 7 Dine (an average that includes hard-to-reach scrap) | 5.96 | 600 credits | [Cracked jetpack thruster](Item-Cracked-jetpack-thruster.md) |
 | 68 Artifice | 2.7 | 1500 credits | Hairdryer |
 | 8 Titan | 2.7 | 700 credits | V-type engine |
 | 21 Offense | 2.41 | Free | V-type engine |

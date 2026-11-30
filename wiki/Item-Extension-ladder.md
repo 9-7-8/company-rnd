@@ -43,7 +43,7 @@ The best moons for finding any of the scrap listed above, all counted together. 
 
 | Moon | Useful pieces you can expect | Route cost | Most common useful scrap |
 |---|---|---|---|
-| 7 Dine (from the game's data, not counted in the game) | 66 | 600 credits | Foot |
+| 7 Dine (an average that includes hard-to-reach scrap) | 66 | 600 credits | Foot |
 | 21 Offense | 3.83 | Free | Large axle |
 | 5 Embrion | 3.17 | 150 credits | Metal sheet |
 | 41 Experimentation | 2.66 | Free | Metal sheet |

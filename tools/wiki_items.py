@@ -634,7 +634,7 @@ def load_moons():
     return data
 
 
-UNCOUNTED = {"7 Dine": "from the game's data, not counted in the game"}   # its 200 to 250 pieces haven't been checked by landing there
+UNCOUNTED = {"7 Dine": "an average that includes hard-to-reach scrap"}   # 236 and 219 pieces on two test landings, 2026-11-29; we don't know how many can be reached
 MINESHAFT, MINESHAFT_EXTRA = 4, 6   # the game's v81 code, RoundManager.SpawnScrapInLevel, as read by the main session on 2026-11-29
 
 def amounts(m):
@@ -938,8 +938,9 @@ def TEXTS_FOR(name):
 def picture(name):
     """Every item page needs a picture. tools/wiki_pictures.py makes them, and this file says what to show."""
     with open(os.path.join(ROOT, "tools", "wiki_pictures.json"), encoding="utf-8") as f: p = json.load(f).get(name)
-    if not p or not os.path.exists(os.path.join(ROOT, p["file"])): raise Stop(f"{name} needs a picture: run tools/wiki_pictures.py")
-    return f"![{p['alt']}](https://raw.githubusercontent.com/9-7-8/company-rnd/master/{p['file']})\n\n*{p['caption']}*\n\n"
+    shown = [p] + ([p["in_use"]] if p and "in_use" in p else [])
+    if not p or not all(os.path.exists(os.path.join(ROOT, x["file"])) for x in shown): raise Stop(f"{name} needs a picture: run tools/wiki_pictures.py")
+    return "".join(f"![{x['alt']}](https://raw.githubusercontent.com/9-7-8/company-rnd/master/{x['file']})\n\n*{x['caption']}*\n\n" for x in shown)
 
 
 def page(name):

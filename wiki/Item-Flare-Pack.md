@@ -3,9 +3,13 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
-![Flare Pack (a preview of the model, not a game picture)](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/flare-pack.jpg)
+![Flare Pack, on the ground](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/flare-pack.jpg)
 
-*This is a preview of the model, not a game picture. The item can look different in the game. The model is [Road Flare](https://sketchfab.com/3d-models/road-flare-6feaf4983671498fb8bedaa7c8a9708e) by amt16, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
+*Taken in the game (v81) with an extra light. The model is [Road Flare](https://sketchfab.com/3d-models/road-flare-6feaf4983671498fb8bedaa7c8a9708e) by amt16, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
+
+![A flare giving off red light beside some plants](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/flare-pack-in-use.jpg)
+
+*A burning flare. Taken in the game (v81) with an extra light.*
 
 It drops a bright red light that everyone can see.
 

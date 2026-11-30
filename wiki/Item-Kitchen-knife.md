@@ -39,7 +39,7 @@ The best moons for finding any of the scrap listed above, all counted together. 
 
 | Moon | Useful pieces you can expect | Route cost | Most common useful scrap |
 |---|---|---|---|
-| 7 Dine (from the game's data, not counted in the game) | 33.64 | 600 credits | Bone |
+| 7 Dine (an average that includes hard-to-reach scrap) | 33.64 | 600 credits | Bone |
 | 56 Vow | 1.6 | Free | Egg beater |
 | 20 Adamance | 1.45 | Free | Egg beater |
 | 220 Assurance | 1.38 | Free | Cookie pan |

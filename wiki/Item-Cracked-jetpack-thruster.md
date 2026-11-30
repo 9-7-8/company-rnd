@@ -37,7 +37,7 @@ The best moons for finding this item. The table only counts this item. They're r
 
 | Moon | Useful pieces you can expect | Route cost | Most common useful scrap |
 |---|---|---|---|
-| 7 Dine (from the game's data, not counted in the game) | 5.96 | 600 credits | [Cracked jetpack thruster](Item-Cracked-jetpack-thruster.md) |
+| 7 Dine (an average that includes hard-to-reach scrap) | 5.96 | 600 credits | [Cracked jetpack thruster](Item-Cracked-jetpack-thruster.md) |
 | 8 Titan | 0.45 | 700 credits | [Cracked jetpack thruster](Item-Cracked-jetpack-thruster.md) |
 | 21 Offense | 0.34 | Free | [Cracked jetpack thruster](Item-Cracked-jetpack-thruster.md) |
 | 68 Artifice | 0.31 | 1500 credits | [Cracked jetpack thruster](Item-Cracked-jetpack-thruster.md) |

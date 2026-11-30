@@ -44,7 +44,7 @@ The best moons for finding any of the scrap listed above, all counted together. 
 
 | Moon | Useful pieces you can expect | Route cost | Most common useful scrap |
 |---|---|---|---|
-| 7 Dine (from the game's data, not counted in the game) | 2.55 | 600 credits | Heart |
+| 7 Dine (an average that includes hard-to-reach scrap) | 2.55 | 600 credits | Heart |
 | 8 Titan | 2.15 | 700 credits | Red soda |
 | 85 Rend | 1.42 | 550 credits | Perfume bottle |
 | 68 Artifice | 1.09 | 1500 credits | Red soda |

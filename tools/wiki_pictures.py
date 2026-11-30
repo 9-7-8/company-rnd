@@ -1,4 +1,4 @@
-"""python -I tools/wiki_pictures.py <folder of pictures from the wiki test>
+"""python -I tools/wiki_pictures.py <folder from the wiki test> <folder from the wikiplay test>
 Makes the item pages' pictures (docs/wiki-images/items) and tools/wiki_pictures.json, which tools/wiki_items.py reads.
 Look at every picture first. "a" and "b" are the two sides the test takes. All the kits look the same, so they share one.
 Each model's credit has to match CREDITS.md or unity-assets/Props/LICENSE.md, or this stops."""
@@ -39,7 +39,18 @@ OWN = {"Recall Beacon": "RecallBeacon", "Relay Beacon": "RelayBeacon", "LIDAR Pu
 # the clearer side of each item ("a" if it isn't here)
 SIDE_B = {"Recall Beacon", "Stim Shot", "Trap Jammer", "Scare Horn", "Walkie-talkie", "Extension ladder", "TZP-Inhalant", "Spray paint", "Stun grenade", "Zap gun",
           "Shotgun", "Company Shotgun", "Portable Mine", "Frag Grenade", "Arc Rifle", "Specimen Jar", "Ceiling Hook", "Jetpack", "Broken teleporter core"}
-PREVIEW = {"Flare Pack": "unity-assets/Props/FlarePack/FlarePack_preview.png"}   # the game picture doesn't show it
+FROM_PLAY = {"Flare Pack": "flare-pack-dropped-a.png"}   # from the second folder: dropped by a player
+# more pictures, of gear being used (from the second folder): file name, description, caption
+IN_USE = {
+    "Flare Pack": ("use-flare.png", "A flare giving off red light beside some plants", "A burning flare."),
+    "Spore Bomb": ("use-sporebomb.png", "Yellow-green dots floating in a wide cloud", "A Spore Bomb's cloud."),
+    "Slime Trap": ("use-slimetrap.png", "Green dots spread over the ground, with a Slime Trap at the edge", "A Slime Trap's puddle. The jar is the item the test used. You won't normally see it there."),
+    "Stasis Mine": ("use-stasis.png", "Three pale blue rings of dots on the ground, with a Stasis Mine beside them", "A Stasis Mine's rings once it's placed. The mine beside them is the item the test used. You won't normally see it there."),
+    "Music Box Decoy": ("use-decoy.png", "Part of a ring of pink dots on the ground, with a music box beside it", "A Music Box Decoy's ring. Part of it is hidden by the ground. The music box is the item the test used. You won't normally see it there."),
+    "LIDAR Pulse": ("use-lidar.png", "Pale blue dots on the walls and floor of a dark corridor", "A LIDAR Pulse in a dark building, seen by the player who used it."),
+    "Freeze Ray": ("enemy-freeze.png", "A Hoarding bug that has turned blue", "A frozen Hoarding bug."),
+    "Shrink Ray": ("enemy-shrink.png", "A small Hoarding bug beside one of normal size", "A shrunk Hoarding bug beside a normal one."),
+}
 
 
 def slug(s): return "".join(c.lower() if c.isalnum() else "-" for c in s)
@@ -52,7 +63,7 @@ def credit(model):
 
 
 def main():
-    src = sys.argv[1]
+    src, play = sys.argv[1:3]
     items = json.load(open(os.path.join(ROOT, "tools", "wiki_items.json"), encoding="utf-8"))["items"]
     credits = open(os.path.join(ROOT, "CREDITS.md"), encoding="utf-8").read()
     licence = open(os.path.join(ROOT, "unity-assets", "Props", "LICENSE.md"), encoding="utf-8").read()
@@ -67,9 +78,9 @@ def main():
     for name, item in items.items():
         if name not in taken: raise SystemExit(f"{name}: the test didn't take a picture of it")
         kind, note = item["type"], "Taken in the game (v81) with an extra light."
-        if name in PREVIEW:
-            file, path = slug(name), os.path.join(ROOT, PREVIEW[name])
-            alt, note = f"{name} (a preview of the model, not a game picture)", "This is a preview of the model, not a game picture. The item can look different in the game."
+        if name in FROM_PLAY:
+            file, path = slug(name), os.path.join(play, FROM_PLAY[name])
+            alt = f"{name}, on the ground"
         else:
             kit = kind == "wearable"
             shown = first_kit if kit else name
@@ -88,6 +99,15 @@ def main():
             im.save(os.path.join(OUT, file + ".jpg"), quality=85, optimize=True)   # a new file, so nothing hidden in the original comes with it
             made[file] = path
         out[name] = dict(file=f"docs/wiki-images/items/{file}.jpg", alt=alt, caption=f"{note} {who}")
+        if name in IN_USE:
+            pic, alt2, says = IN_USE[name]
+            used = slug(name) + "-in-use"
+            im = Image.open(os.path.join(play, pic)).convert("RGB")
+            im.thumbnail((1000, 750), Image.LANCZOS)
+            im.save(os.path.join(OUT, used + ".jpg"), quality=85, optimize=True)
+            made[used] = pic
+            light = "Taken in the game (v81)." if name == "LIDAR Pulse" else note
+            out[name]["in_use"] = dict(file=f"docs/wiki-images/items/{used}.jpg", alt=alt2, caption=f"{says} {light}")
     for old in os.listdir(OUT):
         if old[:-4] not in made: os.remove(os.path.join(OUT, old)); print("removed", old)
     with open(os.path.join(ROOT, "tools", "wiki_pictures.json"), "w", encoding="utf-8", newline="\n") as f:
