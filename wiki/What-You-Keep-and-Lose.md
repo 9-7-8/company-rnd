@@ -2,7 +2,7 @@
 
 > **Spoilers:** this page explains how everything works.
 
-This page uses the default settings. It was written from the mod's code, and **none of it has been confirmed by playing**. The two *quit* and *crash* columns are the least certain, because they also depend on when the game saves.
+This page uses the default settings. It was written from the mod's code. An automatic test has checked parts of how stored items are saved (see *Quitting or crashing at the Company*). **The rest hasn't been confirmed by playing.** The two *quit* and *crash* columns are the least certain, because they also depend on when the game saves.
 
 ## How saving works
 There are two sets of saved data, and they don't always save at the same time:
@@ -13,7 +13,7 @@ There are two sets of saved data, and they don't always save at the same time:
 
 Two things are different:
 - **Orders** are only saved in orbit, at the same time as the game.
-- **Items left at the Company** have their own rules. See *A crash at the Company*, below.
+- **Items left at the Company** have their own rules. See *Quitting or crashing at the Company*, below.
 
 ## The table
 - **Kept:** this doesn't change it.
@@ -37,7 +37,7 @@ Two things are different:
 | **Gear you're holding** | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules |
 | **Gear in the ship** | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules. Uses left are saved with the item. Waits and Relay Beacon spots aren't | Game's rules | Game's rules |
 | **Gear left on a moon** | Game's rules | Lost, as usual in the game | Lost, as usual in the game | Doesn't change it | Doesn't change it | Game's rules | Game's rules | Doesn't change it |
-| **Items left at the Company** | Kept if they're outside the ship when it leaves | Kept, if the game clears the Company's items in its usual way | Kept if they're outside the ship when it leaves | Kept | Kept. Lost if `KeepScrap` is off | Kept after the mod has saved them. See below | **You could lose them all.** See below | Deleted |
+| **Items left at the Company** | Kept if they're outside the ship when it leaves | Kept, if the game clears the Company's items in its usual way | Kept if they're outside the ship when it leaves | Kept | Kept. Lost if `KeepScrap` is off | After 0.5.2, back to the last save in orbit. 0.5.2 can lose or double some. See below | After 0.5.2, back to the last save in orbit. **In 0.5.2, you could lose them all.** See below | Deleted |
 | **Specimens and samples (the items)** | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules. If they're stored at the Company, use that row | Game's rules | Game's rules | Game's rules |
 | **Your collection** | Kept | Kept | Kept | Kept | Kept | Kept\* | Kept\* | Deleted |
 | **Robots, their names, colours and places** | Kept | Kept | Kept | Kept | Kept, whatever the settings | Kept\* | Kept\* | Deleted. A new save can use the same place for its first station |
@@ -46,12 +46,19 @@ Two things are different:
 
 *Deleted* means deleting the save in the game's menu while this mod is installed. If you delete it without the mod, see [Problems and fixes](Problems-and-Fixes.md). The mod's notes say its carried items follow the game's normal rules: items in the ship are saved, and items left behind on a moon are lost. The Company is the exception.
 
-## A crash at the Company
-Items stored at the Company are the biggest risk:
-1. About 1.5 seconds after the Company's map loads, the mod puts your stored items back. It then **empties its saved list**, because they're real items again.
-2. It saves the list again when the ship leaves, or if the game saves while you're there.
+## Quitting or crashing at the Company
+**This changes in the version after 0.5.2.** Check your version in your mod manager.
 
-**If the game crashes between those two steps, the saved list is empty.** You could lose everything that was stored there, not just your recent changes. We haven't confirmed whether quitting normally at the Company makes the game save first. To be safer, **leave the Company before quitting**. If an item matters to you, keep it in the ship.
+**In 0.5.2, you could lose everything stored there.** After putting your stored items back, the mod emptied its saved list. If the game crashed before the list was saved again, everything stored there could be lost. Quitting during a visit could also lose or double items that were moved between the ship and the Company. If you have 0.5.2, **leave the Company and wait for the game to save in orbit before you quit**. If an item matters to you, keep it in the ship.
+
+**After 0.5.2, both lists are saved around the same time:**
+1. When the ship leaves, the mod makes a new list of the items left outside.
+2. It saves that list in orbit, when the game saves the items in the ship.
+3. When you come back, your stored items are put back. The saved list is **kept** until the mod saves the next one.
+
+If you quit or crash during a visit, stored items and items in the ship should go back to the last save in orbit. **You lose what you did with those items since then,** but moving them between the ship and the Company shouldn't lose or double them. Research and other changes save at different times (see *How saving works*, above), so they can still be out of step. The game's save and the mod's file are written one after the other, so a crash between them could still make them different.
+
+An automatic test with one player (Company R&D build after 0.5.2, v81) made two trips back to the Company. It saved during visits, as the game does when you quit, and checked the mod's file where a crash could matter. Nothing was lost or doubled. **It didn't really crash the game, or quit and load the save again.**
 
 ## When you get fired
 ### Why a project can finish very late

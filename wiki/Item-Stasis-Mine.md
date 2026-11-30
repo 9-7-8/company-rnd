@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Stasis Mine, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/stasis-mine.jpg)
+
+*Taken in the game (v81) with an extra light. The model is [Proximity Mine](https://sketchfab.com/3d-models/proximity-mine-2a3a5874cf8748de82b4af863d9a2e00) by clementvaugoyeau, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
+
 It stuns the first living enemy that gets close, then disappears.
 
 ## At a glance

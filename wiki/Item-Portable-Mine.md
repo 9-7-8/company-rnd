@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Portable Mine, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/portable-mine.jpg)
+
+*Taken in the game (v81) with an extra light. The model is [Little Explosives - C4](https://sketchfab.com/3d-models/little-explosives-c4-81c7ab09410046f09fac6e660f2816b9) by AJVFX, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
+
 You throw it like a Stun grenade. When its timer ends, it becomes a real landmine instead of exploding. **Players and enemies can both set it off.**
 
 ## At a glance

@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Breaching Hammer, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/breaching-hammer.jpg)
+
+*Taken in the game (v81) with an extra light. The model is [Sledgehammer](https://sketchfab.com/3d-models/sledgehammer-47cd51a364154d10aaf794fa03ec4b5a) by MaX3Dd, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
+
 It's a Shovel with a hit strength of 2, and it can unlock locked doors. A Shovel without upgrades has a hit strength of 1.
 
 ## At a glance

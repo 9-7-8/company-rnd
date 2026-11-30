@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Arc Rifle, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/arc-rifle.jpg)
+
+*Taken in the game (v81) with an extra light. The model is [Tesla Coil Gun](https://sketchfab.com/3d-models/tesla-coil-gun-58edac47feff4743aa274935ea8d9b1f) by viktorpramberg, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), noncommercial use only, changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
+
 It's a battery gun that damages and stuns the enemy it hits.
 
 ## At a glance

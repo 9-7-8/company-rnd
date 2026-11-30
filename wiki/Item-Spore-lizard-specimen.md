@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Spore lizard specimen, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/spore-lizard-specimen.jpg)
+
+*Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0).*
+
 This specimen comes from catching a Spore lizard. You can use it to research [Spore Bomb](Item-Spore-Bomb.md), or sell it.
 
 ## At a glance

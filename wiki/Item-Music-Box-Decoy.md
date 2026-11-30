@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Music Box Decoy, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/music-box-decoy.jpg)
+
+*Taken in the game (v81) with an extra light. The model is [Music Box Prop](https://sketchfab.com/3d-models/none-d93e0f676d9d41c1a7e33930befc366f) by Nabbakadnashr, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
+
 It plays a tune, and makes a noise that enemies can hear. How each enemy reacts depends on the game.
 
 ## At a glance

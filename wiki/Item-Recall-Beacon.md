@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Recall Beacon, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/recall-beacon.jpg)
+
+*Taken in the game (v81) with an extra light. The model is by FlakDeau (CC0).*
+
 It teleports you back to the ship. It works outside and inside the facility.
 
 ## At a glance

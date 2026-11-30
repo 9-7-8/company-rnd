@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Flare Pack (a preview of the model, not a game picture)](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/flare-pack.jpg)
+
+*This is a preview of the model, not a game picture. The item can look different in the game. The model is [Road Flare](https://sketchfab.com/3d-models/road-flare-6feaf4983671498fb8bedaa7c8a9708e) by amt16, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
+
 It drops a bright red light that everyone can see.
 
 ## At a glance

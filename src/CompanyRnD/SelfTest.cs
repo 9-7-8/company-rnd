@@ -138,7 +138,7 @@ namespace CompanyRnD
 
         static IEnumerator Watchdog()
         {
-            yield return new WaitForSecondsRealtime(Deadline);
+            yield return new WaitForSecondsRealtime(WikiOnly ? 1200f : Deadline);
             if (!finished) { Fail("deadline", $"still running after {Deadline:0} s"); Finish(); }
         }
 

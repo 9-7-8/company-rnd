@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Jetpack, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/jetpack.jpg)
+
+*Taken in the game (v81) with an extra light. It uses the game's own model.*
+
 It's a vanilla Jetpack. Upgrades give it more thrust, and make each charge last longer. The bench calls this charge fuel.
 
 ## At a glance

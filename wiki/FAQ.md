@@ -94,7 +94,7 @@ Type `RND ITEMS` or `RND MOONS` on the terminal. By default, someone has to have
 That depends on its name and tags. If those don't give it a project that never runs out, it also gets its closest vanilla match's uses. See [Other mods](Other-Mods.md).
 
 **Will I lose items I leave at the Company?**
-They normally come back on your next visit. **If the game crashes while you're at the Company, you could lose everything stored there.** See [What you keep and lose](What-You-Keep-and-Lose.md).
+They normally come back on your next visit. **In 0.5.2, if the game crashes while you're at the Company, you could lose everything stored there.** After 0.5.2, they should go back to the last save in orbit instead. See [What you keep and lose](What-You-Keep-and-Lose.md).
 
 **Can robots be hurt, or stop working?**
 Nothing in the mod's code can damage them. They keep working on moons too. See [Robots](Robots.md).

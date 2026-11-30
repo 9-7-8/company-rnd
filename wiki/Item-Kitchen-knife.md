@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Kitchen knife, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/kitchen-knife.jpg)
+
+*Taken in the game (v81) with an extra light. It uses the game's own model.*
+
 It's a vanilla melee weapon. Upgrades make it hit harder, and let it do damage again sooner.
 
 ## At a glance

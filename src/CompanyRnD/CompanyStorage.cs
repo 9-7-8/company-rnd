@@ -14,7 +14,14 @@ namespace CompanyRnD
     {
         static bool restoredThisVisit;
         static float arrivedAt = -1f;
-        static float saveSnapshotGuard;
+        /// <summary>They've been put back, and not written down since. Until then, the list we have is the right one.</summary>
+        static bool outThere;
+        /// <summary>The newest list, until the game saves the ship's items too. Store.S.StoredItems always matches the game's
+        /// last save, so a crash, or quitting during a visit, goes back to both together: nothing is lost or doubled.</summary>
+        static List<StoredItem> unsaved;
+
+        /// <summary>A save has just been loaded.</summary>
+        internal static void StartSession() { unsaved = null; outThere = restoredThisVisit = false; arrivedAt = -1f; }
 
         /// <summary>Everything lying outside the ship at the Company right now.</summary>
         internal static List<StoredItem> Snapshot()
@@ -46,20 +53,19 @@ namespace CompanyRnD
         /// <summary>Host, just before the game deletes items at the end of a visit.</summary>
         public static void BeforeDespawn()
         {
-            if (!Net.IsHost || !Research.AtCompany) return;
-            Store.S.StoredItems = Snapshot();
-            restoredThisVisit = false;
-            Plugin.Log.LogInfo($"Company storage: {Store.S.StoredItems.Count} items left at the Company are kept");
-            Store.Save();
+            if (!Net.IsHost || !Research.AtCompany || !outThere) return;
+            unsaved = Snapshot();
+            outThere = false;
+            Plugin.Log.LogInfo($"Company storage: {unsaved.Count} items left at the Company are kept (saved when the game saves in orbit)");
         }
 
-        /// <summary>Host, when the game saves while at the Company: quitting now shouldn't lose what's lying around.</summary>
+        /// <summary>Host, when the game saves. It only saves the ship's items in orbit, so that's the only time the new list is
+        /// saved too. Saving the list during a visit could lose or double items moved between the ship and the Company.</summary>
         public static void OnGameSaved()
         {
-            if (!Net.IsHost || !Research.AtCompany || !restoredThisVisit || Time.time < saveSnapshotGuard) return;
-            saveSnapshotGuard = Time.time + 1f;
-            Store.S.StoredItems = Snapshot();
-            Store.Save();
+            if (!Net.IsHost || unsaved == null || StartOfRound.Instance == null || !StartOfRound.Instance.inShipPhase) return;
+            Store.S.StoredItems = unsaved; // SavePatch writes the file, straight after the game's
+            unsaved = null;
         }
 
         /// <summary>Every frame (host): once landed at the Company, put back what was left here; open the drop ship.</summary>
@@ -77,7 +83,8 @@ namespace CompanyRnD
 
         static void Restore()
         {
-            var items = Store.S.StoredItems;
+            outThere = true;
+            var items = unsaved ?? Store.S.StoredItems;
             if (items.Count == 0) return;
             var all = StartOfRound.Instance.allItemsList.itemsList;
             var refs = new List<NetworkObjectReference>(); var vals = new List<int>();
@@ -99,8 +106,7 @@ namespace CompanyRnD
                 put++;
             }
             if (refs.Count > 0) RoundManager.Instance.SyncScrapValuesClientRpc(refs.ToArray(), vals.ToArray());
-            items.Clear(); // they're real items again; written down again when the ship leaves
-            Store.Save();
+            // The list is kept until a new one is saved. They're real items now, but the game doesn't save items here
             Plugin.Log.LogInfo($"Company storage: put back {put} items");
         }
 
@@ -119,7 +125,9 @@ namespace CompanyRnD
 
         public static void OnFired()
         {
-            if (!Plugin.Config2.KeepScrap.Value) Store.S.StoredItems.Clear();
+            if (Plugin.Config2.KeepScrap.Value) return;
+            Store.S.StoredItems.Clear();
+            unsaved = null;
         }
     }
 

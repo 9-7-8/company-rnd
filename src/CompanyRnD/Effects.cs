@@ -70,6 +70,7 @@ namespace CompanyRnD
         static void Postfix()
         {
             if (Net.IsHost) Store.Load(); else Store.S = Store.NewState();
+            CompanyStorage.StartSession();
             Rules.StartSession();
             Delivery.StartSession();
             if (Net.IsHost && Store.S.PricePlayers <= 0) Store.S.PricePlayers = StartOfRound.Instance.connectedPlayersAmount + 1; // nothing sent or saved while the game is still loading: a new save, or one from before this was counted

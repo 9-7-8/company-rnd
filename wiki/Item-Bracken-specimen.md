@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Bracken specimen, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/bracken-specimen.jpg)
+
+*Taken in the game (v81) with an extra light. The model is by CreativeTrio (CC0).*
+
 This specimen comes from catching a Bracken. You can use it to research [Shade Cloak](Item-Shade-Cloak.md), or sell it.
 
 ## At a glance

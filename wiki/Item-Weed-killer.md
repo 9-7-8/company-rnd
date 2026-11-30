@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Weed killer, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/weed-killer.jpg)
+
+*Taken in the game (v81) with an extra light. It uses the game's own model.*
+
 It's a vanilla spray bottle. Upgrades make each bottle last longer.
 
 ## At a glance

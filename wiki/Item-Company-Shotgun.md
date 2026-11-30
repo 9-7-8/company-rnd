@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Company Shotgun, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/company-shotgun.jpg)
+
+*Taken in the game (v81) with an extra light. It uses the game's own model.*
+
 It gives you the game's own Shotgun and 2 Ammo.
 
 ## At a glance

@@ -387,7 +387,7 @@ Left-click for each shot. A shot hits the closest living enemy along your aim, u
 - **[Freeze Ray](Item-Freeze-Ray.md):** a hit on a frozen enemy does 2 damage instead of 1.
 - **[Specimen Jar](Item-Specimen-Jar.md):** you could catch a small creature during the stun, but it only lasts 0.5 seconds.
 ## Good to know
-Its model is copied from the game's turret. It can look see-through, or sit at an odd angle.
+Its model is copied from the game's turret. In 0.5.2, it can look see-through (fixed after that version). It can also sit at an odd angle.
 
 # Arc Rifle
 @code Weapons.cs:Weapons.Fire Weapons.cs:Weapons.OnHostHit Weapons.cs:Weapons.Aim Weapons.cs:Weapons.StunAll

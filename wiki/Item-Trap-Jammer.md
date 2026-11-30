@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![Trap Jammer, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/trap-jammer.jpg)
+
+*Taken in the game (v81) with an extra light. The model is by FlakDeau (CC0).*
+
 It switches off nearby turrets and landmines for a while, even through walls.
 
 ## At a glance

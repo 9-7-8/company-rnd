@@ -3,6 +3,10 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
+![TZP-Inhalant, on the ground at the Company](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/tzp-inhalant.jpg)
+
+*Taken in the game (v81) with an extra light. It uses the game's own model.*
+
 It's a vanilla inhalant. Upgrades make each can last longer.
 
 ## At a glance
