@@ -71,7 +71,7 @@ namespace CompanyRnD
             }
             if (menu == null) { Fail("menu", "main menu never loaded"); Finish(); yield break; }
             yield return new WaitForSecondsRealtime(3f);
-            DeleteTestSave();
+            if (!ReloadCheck) DeleteTestSave(); // that one loads what the last launch left
             var gnm = GameNetworkManager.Instance;
             gnm.currentSaveFileName = SaveName;
             gnm.lobbyHostSettings = new HostSettings("RnD self-test", false);
@@ -89,6 +89,12 @@ namespace CompanyRnD
             yield return new WaitForSecondsRealtime(5f);
             Pass("host", $"in the ship, save {gnm.currentSaveFileName}, host={Net.IsHost}");
 
+            if (Reload)
+            {
+                yield return new WaitForSecondsRealtime(5f);
+                yield return ReloadCheck ? ReloadCheckRun() : ReloadSetup();
+                yield break;
+            }
             if (WikiOnly || WikiPlay)
             {
                 yield return new WaitForSecondsRealtime(5f);
@@ -646,19 +652,24 @@ namespace CompanyRnD
         static void Finish()
         {
             if (finished) return;
+            WriteResults();
+            host.StartCoroutine(Quit());
+        }
+
+        static void WriteResults()
+        {
             finished = true;
             var text = $"{(failed == 0 ? "ALL PASSED" : $"{failed} FAILED")}: {passed} passed, {failed} failed  ({DateTime.Now:yyyy-MM-dd HH:mm:ss}, Company R&D {Plugin.Version})\n"
                        + string.Join("\n", results) + "\n"
                        + (errors.Count > 0 ? "\nErrors from Company R&D in the log:\n" + string.Join("\n", errors) + "\n" : "");
             try { File.WriteAllText(ResultsPath, text); } catch (Exception e) { Plugin.Log.LogError($"[SELFTEST] couldn't write results: {e.Message}"); }
             Plugin.Log.LogInfo("[SELFTEST] done: " + text.Split('\n')[0]);
-            host.StartCoroutine(Quit());
         }
 
         static IEnumerator Quit()
         {
             yield return new WaitForSecondsRealtime(2f);
-            DeleteTestSave();
+            if (!keepSave) DeleteTestSave();
             Application.Quit();
         }
 
