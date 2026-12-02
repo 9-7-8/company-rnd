@@ -1023,7 +1023,7 @@ def pages_json(old):
 
 
 # ---------------- is everything explained? ----------------
-NOT_FOR_PLAYERS = re.compile(r"^(SelfTest\w*|TestLog|DebugCommands|Api)\.cs$")
+NOT_FOR_PLAYERS = re.compile(r"^(SelfTest\w*|TestLog|NoTestLogInRelease|DebugCommands|Api)\.cs$")
 SINKS = re.compile(r'''(DisplayTip\(|NoticeAll\(|\b[Tt]ext = |\b[Pp]rompt = |\bwhy = |\btips = |\btoolTips = |\bNode\(|\bLine\(|\bAppend(?:Line)?\(|StringBuilder\(|\bstring (?:no|problem|label|what|more) = |\b(?:what|label) = |\b(?:text|footer)\.text = '''
                    r'''|\bt\.text = |\bAdd\("\w+", |\b(?:lines|secs|parts|list|rows)\.Add\(|\bsubText = |\bconst string line = |\bheaderText = |\breturn (?=[^;]*"[^"]*[A-Za-z]{2}[^"]*")|\bTerminalMenu\.Open\(|\bat = |=>\s)''')
 ALWAYS = re.compile(r"DisplayTip\(|NoticeAll\(|\bText = |\b[Pp]rompt = ")   # these count in any file
