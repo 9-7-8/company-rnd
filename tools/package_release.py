@@ -16,7 +16,7 @@ if "Build succeeded" not in build.stdout:
 print("release build OK")
 
 # No test classes in the release DLL
-TEST_CLASSES = ("SelfTest", "TestLog")
+TEST_CLASSES = ("SelfTest", "TestLog", "DebugCommands")
 ilspy = os.path.join(os.path.expanduser("~"), ".dotnet", "tools", "ilspycmd")
 classes = subprocess.run([ilspy, "-l", "c", os.path.join(R, "src/CompanyRnD/bin/Release/netstandard2.1/CompanyRnD.dll")],
                          capture_output=True, text=True)
