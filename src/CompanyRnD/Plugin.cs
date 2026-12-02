@@ -7,12 +7,13 @@ using UnityEngine;
 namespace CompanyRnD
 {
     [BepInPlugin(Guid, Name, Version)]
+    [BepInDependency("ainavt.lc.lethalconfig", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("evaisa.lethallib")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "nine78.companyrnd";
         public const string Name = "Company R&D";
-        public const string Version = "0.5.3";
+        public const string Version = "0.5.4";
 
         internal static ManualLogSource Log;
         internal static Cfg Config2;
@@ -23,6 +24,7 @@ namespace CompanyRnD
             MoveOldConfig();
             Config2 = new Cfg(Config);
             Rules.Bind(Config);
+            LethalConfigSupport.TryRegister(Config, "Research and upgrade every item at the R&D bench. Most settings need a restart.", Logger);
             Catalog.LoadExternalTagFiles(Paths.PluginPath);
             Stations.LoadBundle(System.IO.Path.GetDirectoryName(Info.Location));
             BrokenRobotItem.Register(Stations.Bundle);
