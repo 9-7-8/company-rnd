@@ -92,7 +92,6 @@ The Company moon becomes your research base. Robots stand at benches outside the
 - **Individual or global upgrades:** each passive upgrade, such as Hushed Steps or Featherfall, can work only for the player who turned it on (`Individual`, the default) or for the whole crew (`Global`). By default, a `Global` upgrade's price is multiplied by the number of players, and you can change that in the config. It's each upgrade's `Scope` setting in the config.
 - **For modpack makers:** every item, specimen and vanilla upgrade can be turned off. For each upgrade path, you can also set how much scrap it costs and how much each level gives. The host's settings apply to everyone, and the defaults change nothing. Details are on GitHub.
 - **Known rough edges:**
-  - The Turret SMG model can look see-through or sit at an odd angle.
   - Most creature interactions have only been tested lightly.
 
 ## Testing
