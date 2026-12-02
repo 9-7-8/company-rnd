@@ -157,7 +157,7 @@ Type **`CRD STORE`** to buy gear, or **`RND`** for the other pages (both are lis
 | `RND COLLECTION` | The creatures and tissue samples you've researched |
 
 ## Debug commands (for testing)
-Turn them on in the config with `[Debug] Commands = true`. Only the host can use them. Press **/** to open chat and type:
+**Debug builds only:** release builds (GitHub and Thunderstore zips) don't include these commands. In a Debug build (`dotnet build -c Debug`), turn them on in the config with `[Debug] Commands = true`. Only the host can use them. Press **/** to open chat and type:
 | Command | Does |
 |---|---|
 | `crd test` | The test kit for `TESTING.md`: unlocks all gear, sets 5000 credits, puts every gear item and weapon (with **unlimited uses**) and the vanilla gear the tests use in the ship, then flies to the Company |
