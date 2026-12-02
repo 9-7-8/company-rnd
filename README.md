@@ -268,7 +268,7 @@ The defaults play exactly like the mod without them. **The host's settings apply
 - **Changing settings mid-game:** changes made with an in-game config editor apply straight away. If you edit the file by hand, restart the game.
 
 ## Testing
-**Help test it with two players:** [how to test](test-logs/HOW-TO-TEST.html) (download it and open it in a browser) gives the mods to install, who does what, and where to send the logs.
+**Help test it with two players:** [how to test](https://9-7-8.github.io/company-rnd/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
 **Multiplayer hasn't been tested yet:** no one has played it with a second player, and what the host sends to other players was only checked inside one game. Early builds were played by hand by one player. Everything else below is **our automated checks**: an in-game self-test that runs by itself, on Lethal Company **v81**, on one Windows PC, with one player (the host). They catch bugs, but they aren't a substitute for people playing it. The last full self-test was on **0.5.3** (160 of 160). **0.5.4** only adds LethalConfig support, and no game run of 0.5.4 is recorded.
 
