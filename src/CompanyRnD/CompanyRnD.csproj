@@ -52,12 +52,18 @@
     <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(GameManaged)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 
-  <!-- After each build, copy the plugin into the RnD-SelfTest profile.
-       Never while the game is running: replacing the asset bundle under a running game crashes it (2026-11-27). -->
+  <!-- Test code only in Debug builds (Thunderstore: no test harness in release builds, 2026-12-02).
+       Release builds use NoTestLogInRelease.cs instead; tools/package_release.py builds Release and checks the DLL. -->
+  <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+    <Compile Remove="SelfTest*.cs;TestLog.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <EmbeddedResource Include="Resources\scrap_patches.json" LogicalName="CompanyRnD.scrap_patches.json" />
   </ItemGroup>
 
+  <!-- After each build, copy the plugin into the RnD-SelfTest profile.
+       Never while the game is running: replacing the asset bundle under a running game crashes it (2026-11-27). -->
   <Target Name="DeployToProfile" AfterTargets="Build">
     <Exec Command="tasklist /FI &quot;IMAGENAME eq Lethal Company.exe&quot; /NH" ConsoleToMSBuild="true" StandardOutputImportance="low" IgnoreExitCode="true">
       <Output TaskParameter="ConsoleOutput" PropertyName="GameRunning" />

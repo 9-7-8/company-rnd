@@ -1,7 +1,8 @@
 #!/bin/sh
 # Runs Company R&D's in-game self-test: starts Lethal Company through Steam with a test profile and
 # --rnd-selftest, waits for the mod to write its results and quit, then prints them.
-# Never runs while the game is already open (someone may be playing).
+# Never runs while the game is already open (someone may be playing). It builds and tests the Debug configuration:
+# release builds have no test code.
 # With wiki, it only takes the wiki's pictures and numbers (BepInEx/CompanyRnD-wiki); see tools/wiki_game_check.py.
 # With wikiplay, it takes pictures of gear in use and terminal pages, and counts scrap on seven landings (CompanyRnD-wiki-play).
 # Usage: sh tools/selftest.sh wiki|wikiplay [profile], or sh tools/selftest.sh [profile]   (default RnD-SelfTest: only Company R&D and LethalLib, so other mods can't skew it)
@@ -20,10 +21,13 @@ FREE=$(powershell -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSys
 echo "Memory available: $FREE MB"
 [ "$FREE" -ge 5500 ] || { echo "Not enough memory: not starting."; exit 3; }
 rm -f "$RESULTS"
-# test the build that's in the repo now: copy it into the profile first
+# build the repo's code as Debug (the self-test and the test log are only in Debug builds), then copy it into the profile
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
+export PATH="/c/Program Files/dotnet:$PATH"
+out=$(cd "$REPO/src/CompanyRnD" && dotnet build -c Debug -p:TestProfile="$(cygpath -w "$BASE")" 2>&1)
+echo "$out" | grep -q "Build succeeded" || { echo "$out" | grep -E " error " | sort -u | head -20; echo "Debug build failed: not starting."; exit 1; }
 mkdir -p "$BASE/BepInEx/plugins/CompanyRnD"
-cp "$REPO/src/CompanyRnD/bin/Release/netstandard2.1/CompanyRnD.dll" "$BASE/BepInEx/plugins/CompanyRnD/"
+cp "$REPO/src/CompanyRnD/bin/Debug/netstandard2.1/CompanyRnD.dll" "$BASE/BepInEx/plugins/CompanyRnD/"
 [ -f "$REPO/unity-project/Build/companyrnd" ] && cp "$REPO/unity-project/Build/companyrnd" "$BASE/BepInEx/plugins/CompanyRnD/"
 PRELOADER="$(cygpath -w "$BASE/BepInEx/core/BepInEx.Preloader.dll")"
 echo "Starting Lethal Company ($PROFILE) for the self-test..."

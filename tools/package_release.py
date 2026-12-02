@@ -1,9 +1,32 @@
-"""python tools/package_release.py
-Builds the Thunderstore package: release/CompanyRnD-<version>.zip with manifest.json, icon.png, README.md (the player
-parts of the repo README), CHANGELOG.md, LICENSE, CREDITS.md and plugins/CompanyRnD/ (the DLL and the asset bundle)."""
-import json, os, re, zipfile
+"""python tools/package_release.py [--check]
+Builds the mod as Release, then the Thunderstore package: release/CompanyRnD-<version>.zip with manifest.json, icon.png,
+README.md (release/README.md), CHANGELOG.md, LICENSE, CREDITS.md and plugins/CompanyRnD/ (the DLL and the asset bundle).
+It stops if the release DLL has any test code in it (Thunderstore's rule: test code only in Debug builds).
+--check: only build Release and check the DLL; no package."""
+import json, os, re, subprocess, sys, zipfile
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Release build (the self-test and the test log are compiled only in Debug: see CompanyRnD.csproj)
+DOTNET = r"C:\Program Files\dotnet\dotnet.exe"
+build = subprocess.run([DOTNET if os.path.exists(DOTNET) else "dotnet", "build", "-c", "Release"],
+                       cwd=os.path.join(R, "src/CompanyRnD"), capture_output=True, text=True)
+if "Build succeeded" not in build.stdout:
+    print(build.stdout[-3000:]); sys.exit("RELEASE BUILD FAILED")
+print("release build OK")
+
+# No test classes in the release DLL
+TEST_CLASSES = ("SelfTest", "TestLog")
+ilspy = os.path.join(os.path.expanduser("~"), ".dotnet", "tools", "ilspycmd")
+classes = subprocess.run([ilspy, "-l", "c", os.path.join(R, "src/CompanyRnD/bin/Release/netstandard2.1/CompanyRnD.dll")],
+                         capture_output=True, text=True)
+if classes.returncode != 0 or "CompanyRnD.Plugin" not in classes.stdout:
+    print(classes.stdout, classes.stderr); sys.exit("couldn't list the release DLL's classes with ilspycmd")
+found = [l.strip() for l in classes.stdout.splitlines() if any(t.lower() in l.lower() for t in TEST_CLASSES)]
+if found:
+    print("\n".join(found)); sys.exit("TEST CODE IN THE RELEASE DLL: not packaging")
+print("no test classes in the release DLL")
+if "--check" in sys.argv: sys.exit(0)
 plugin = open(os.path.join(R, "src/CompanyRnD/Plugin.cs"), encoding="utf-8").read()
 version = re.search(r'Version = "([0-9.]+)"', plugin).group(1)
 

@@ -38,9 +38,13 @@ namespace CompanyRnD
             DontDestroyOnLoad(go);
             go.hideFlags = HideFlags.HideAndDontSave;
             var runner = go.AddComponent<Runner>();
-            SelfTest.Start(runner);   // only with --rnd-selftest
+#if DEBUG
+            SelfTest.Start(runner);   // only with --rnd-selftest (Debug builds only)
+#endif
             Log.LogInfo($"{Name} {Version} loaded");
+#if DEBUG
             CompanyRnD.TestLog.Startup();
+#endif
         }
 
         /// <summary>Up to 0.3.x the plugin ID (and so the settings file's name) was different: carry the old
@@ -85,7 +89,9 @@ namespace CompanyRnD
         public ConfigEntry<string> GlobalPriceMultiplier;
         public ConfigEntry<string> ExtraTags;
         public ConfigEntry<bool> DebugCommands;
+#if DEBUG
         public ConfigEntry<bool> TestLog;
+#endif
 
         public Cfg(ConfigFile c)
         {
@@ -104,7 +110,9 @@ namespace CompanyRnD
             PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price in CRD STORE (not the (stock) copies). The host's setting applies to everyone.");
             GlobalPriceMultiplier = c.Bind("Balance", "GlobalPriceMultiplier", "n", "Also multiplies the price of passive upgrades whose Scope is Global. n = the number of players in the lobby, counted each time the ship lands or goes into orbit (the price stays the same in between). It can be n, a number (1 = no extra cost, 2 = double), or a number times n (0.5n = half the number of players). If it can't be read, n is used. The host's setting applies to everyone.");
             Spoilers = c.Bind("Interface", "Spoilers", false, "If true, the bench lists every project and its inputs from the start. If false, you only see projects for items you've held at the bench.");
-            TestLog = c.Bind("Debug", "TestLog", false, "Write a [RNDTEST] line to the log for everything gear, weapons and research do, so a test run can be checked afterwards.");
+#if DEBUG
+            TestLog = c.Bind("Debug", "TestLog", false, "Write a [RNDTEST] line to the log for everything gear, weapons and research do, so a test run can be checked afterwards. Debug builds only.");
+#endif
             DebugCommands = c.Bind("Debug", "Commands", false, "Testing shortcuts typed into chat (open it with /), host only. Type 'crd help' in chat for the list.");
             ExtraTags = c.Bind("Modded scrap", "ExtraTags", "", "Give research tags to any scrap, e.g.  Golden Spoon=metal; Leaf Blower=air,noisy");
         }
