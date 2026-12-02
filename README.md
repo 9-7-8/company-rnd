@@ -267,6 +267,52 @@ The defaults play exactly like the mod without them. **The host's settings apply
 - **Registration:** disabled items stay registered with the game, so saves and joining players aren't affected.
 - **Changing settings mid-game:** changes made with an in-game config editor apply straight away. If you edit the file by hand, restart the game.
 
+## Testing
+All tests were on Lethal Company **v81**, on one Windows PC, with **one player** (the host). **Multiplayer hasn't been tested**: nothing has been checked with a second player, and what the host sends to other players was only checked inside one game. Most testing is an automated in-game self-test; early builds were also played by hand. The last full self-test was on **0.5.3** (160 of 160). **0.5.4** only adds LethalConfig support, and no game run of 0.5.4 is recorded.
+
+### How a test run works
+1. `sh tools/selftest.sh [profile]` copies the build from the repo into a mod-manager test profile and starts the game through Steam with `--rnd-selftest`. It won't start while the game is already open or when the PC is short on memory. The default profile, `RnD-SelfTest`, has only BepInEx, LethalLib and Company R&D.
+2. The mod's test driver (`src/CompanyRnD/SelfTest*.cs`) picks LAN and hosts a game on a throwaway save, the same way the Host button does.
+3. It lands on **Experimentation** first: each battery weapon (Arc Rifle, Turret SMG, Shrink Ray, Freeze Ray) on a spawned Hoarding bug, the Specimen Jar on a stunned one, every usable gadget outside and the LIDAR Pulse and Trap Jammer inside the facility, the Relay Beacon (mark and return), the Recall Beacon (inside back to the ship), packing up a switched-off turret and landmine, then take-off.
+4. **In orbit:** every gear item spawns visibly; every kind of scrap has a project that never runs out; the game's own save and load of ship items is run on our items, and gear keeps its uses; per-item settings are changed and put back; `CRD STORE` orders (a wrong total is refused, a real one is charged).
+5. It flies to **the Company**: research start, unlock, effect and cancel; making gear; the dropship bringing a kit; Company storage; a full robot repair (pick up a real broken robot, hand it in, wait for deadline day, then check the new robot researches, makes gear and is saved).
+6. It lands on a moon again to check that one-moon effects last through the Company and run out after the next moon.
+7. Every item with its own model is picked up and dropped: only that model may show, and it must rest on the floor. Screenshots go to `BepInEx/CompanyRnD-looks` for a person to look at.
+8. It checks the log for Company R&D errors, writes every result to `BepInEx/CompanyRnD-selftest.txt` in the profile (first line `ALL PASSED` or `n FAILED`), deletes the throwaway save and quits. It gives up after 15 minutes.
+
+The test uses shortcuts a player can't: it spawns items and enemies, and sends some requests itself (picking up a trap, using a kit, handing in a robot) instead of pressing keys. It can't judge looks, sounds or feel.
+
+Other automated runs, started the same way with an extra word:
+- `reload-crash` / `reload-quit` (`tools/reload_test.sh`, four launches): during a Company visit, swap a stored item with one in the ship, then crash the game for real or quit to the menu; the next launch loads the save and counts every item.
+- `reload-fired` / `reload-fired-deadline`: the crew is fired with the game's own ejection, then stored items, ship items and end dates are checked.
+- `arrivals`: fires all four battery guns until empty at levels 0 to 10 and compares the shots with the bench; checks that dropship and robot Flare Packs and 23 kinds of stored item rest on the ground after two trips.
+- `wiki` / `wikiplay`: saves the game's own numbers and pictures; `tools/wiki_game_check.py` compares them with the wiki (upgrade levels up to 10, prices, accepted items, moon scrap chances).
+
+### Runs
+| Date | Version | Mods installed | What was checked | Result |
+|---|---|---|---|---|
+| 2026-11-27 | 0.1 to 0.2 (before release) | Test profile with More Company | Played by hand on the Company moon and one moon; Claude read the mod's `[RNDTEST]` log lines | Research, Company storage, dropship, furniture, gear and weapons worked. Found: the mod's stuns were ignored (fixed), monsters can't walk on the Company moon (so moon tests are needed) |
+| 2026-11-27 | 0.3.0 to 0.3.2 | Self-test profile | First self-tests: 20, then 47 checks | Found that a robot repair could stop research finishing that day (fixed in 0.3.1); 47 of 47 at 0.3.2 |
+| 2026-11-28 | 0.4.0 | RnD-SelfTest | Self-test with per-item settings | 62 of 62 |
+| 2026-11-28 | 0.5.0 build | RnD-ScrapTest: plus Boom_Scraps, HSRScrapLIB, UsualScrap, ReindogAndFriends and their dependencies | 255 kinds of scrap (186 modded) each have a project | 62 of 63; the failing scrap patch was fixed |
+| 2026-11-28 | 0.5.0 | RnD-SelfTest | Self-test with robot repair, ship save and load, storage, trap pickup | 93 of 95: our items were hidden from the game's own searches. Fixed, then 107 of 107 |
+| 2026-11-28 | 0.5.1 | RnD-SelfTest | Self-test with `CRD STORE`, kits, effects list, 15 new models, `Scope`, `GlobalPriceMultiplier` | 118, 132, 135 of 135; 146 of 147 (Flare Pack couldn't be picked up, fixed); 152, 155, then 160 of 160 |
+| 2026-11-28 | 0.5.2 | Crew Expendable's test profile; then a 171-plugin modpack | `CompanyRnD.Api` (carried gear, prices, charge), checked by Crew Expendable's self-test | 83 of 83; it loaded in the large pack |
+| 2026-11-29 | 0.5.3 builds | RnD-SelfTest | Real crash and real quit with stored items | All passed: every item back where it was at the last save, nothing lost or doubled |
+| 2026-11-29 | 0.5.3 builds | RnD-SelfTest | Being fired | 20 of 20, and it confirmed end dates were wrong after firing. Fixed, then 26 of 26 (Keep) and 27 of 27 (Restart on deadline day) |
+| 2026-11-29 | 0.5.3 builds | RnD-SelfTest | Battery gun shots and resting heights (`arrivals`) | 15 of 20: battery guns got the wrong number of shots. Fixed, then 25 of 25 |
+| 2026-11-29 | 0.5.3 | RnD-SelfTest | Full self-test on the release build | 160 of 160 |
+| 2026-11-29 to 2026-11-30 | 0.5.3 | Pegasus in a Jar's tests; Firing & Team Wipe Patcher's test packs (with Lategame Upgrades 3.14.3 and other mods) | Those mods' own self-tests with Company R&D installed, including its four settings for being fired | Passed (pegasus 87 of 87 and 91 of 91; the patcher 64 of 64) |
+
+### Not tested
+- **Anything with two or more players**, including `Scope` set to `Global`, `GlobalPriceMultiplier`, a client buying from `CRD STORE`, a client packing up traps, and the host's settings reaching a client over a real connection.
+- **Real key presses** for picking up traps, using kits and handing in robots (the test sends those requests itself).
+- **A real quota deadline** played through (the test uses the mod's own timer), and a new save in a used slot.
+- **Monsters that walk or look** reacting to Hushed Steps, Low Profile, the Spore Bomb, Shade Cloak, Stasis Mine, Slime Trap and Music Box Decoy; Featherfall, Plating, Wayfinder, Fog Vision and Float Vest in real play.
+- **Looks and feel** of the new models in hand and on other players, and the effects list on screen.
+- **Upgrade level 11 and above** against the wiki.
+- **0.5.4's LethalConfig menu** in the game.
+
 ## Building
 - **Mod:** .NET SDK 8. In `src/CompanyRnD`, run `dotnet build -c Release`. It builds against your Lethal Company install and a BepInEx profile with LethalLib; the paths are at the top of `CompanyRnD.csproj`.
 - **Models:** Blender 4.4 and Unity **2022.3.62f2** (the game's exact version).

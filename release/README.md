@@ -95,6 +95,21 @@ The Company moon becomes your research base. Robots stand at benches outside the
   - The Turret SMG model can look see-through or sit at an odd angle.
   - Most creature interactions have only been tested lightly.
 
+## Testing
+Tested on Lethal Company **v81**, on one PC, with **one player** (the host). **Multiplayer hasn't been tested.**
+
+**How:** an automated in-game self-test (`tools/selftest.sh` on GitHub) starts the game with only BepInEx, LethalLib and Company R&D, hosts a throwaway save, lands on Experimentation (every battery weapon on a spawned Hoarding bug, the Specimen Jar, every gadget inside and outside, both beacons, packing up a turret and a landmine), checks gear, scrap, saving and loading and settings in orbit, then lands at the Company (research, making gear, `CRD STORE` and the dropship, storage, a full broken-robot repair) and on a moon again. It writes each result to `BepInEx/CompanyRnD-selftest.txt`, checks the log for the mod's errors and quits. It spawns items and sends some requests itself instead of pressing keys, so it can't judge looks or feel.
+
+**Results:**
+- **0.5.3:** 160 of 160 on the release build (2026-11-29). Separate runs passed for stored items after a real crash and a real quit, being fired (26 of 26 and 27 of 27), and battery gun shots at levels 0 to 10 (25 of 25). Those runs first found the end-date and battery gun bugs fixed in 0.5.3.
+- **0.5.1:** 160 of 160 (2026-11-28); earlier runs found a Flare Pack that couldn't be picked up (fixed).
+- **0.5.0:** 107 of 107, after a run found the mod's items were hidden from the game's own searches (fixed). A run with Boom_Scraps, HSRScrapLIB, UsualScrap and ReindogAndFriends found a project for all 255 kinds of scrap.
+- **With other mods:** 0.5.2 in Crew Expendable's tests (83 of 83) and in a 171-plugin modpack; 0.5.3 in Pegasus in a Jar's and Firing & Team Wipe Patcher's tests (with Lategame Upgrades).
+- **Early builds** (2026-11-27) were also played by hand.
+- **0.5.4** only adds LethalConfig support; no game run of it is recorded.
+
+**Not tested:** anything with two or more players (including `Global` upgrades and `GlobalPriceMultiplier`), real key presses for traps, kits and robots, a real quota deadline played through, monsters that walk or look reacting to the stealth gear and traps, and how the new models look in hand. The full list is in the GitHub README.
+
 ## Links
 - **Source, full documentation and bug reports:** [github.com/9-7-8/company-rnd](https://github.com/9-7-8/company-rnd)
 - **Credits:** 3D models by Andrei Milin (robot, CC BY 4.0), Combinators (bench, CC BY 4.0), Shaz (grapple gun, CC BY 4.0), uriuck, Madeleinone, MaX3Dd, TastyTony, AJVFX, clementvaugoyeau, Марк, ilin, amt16, Daniel Hudson, tamminen, Ricky Paul Club, Burnt_Squib, Nabbakadnashr (gear and item models, CC BY 4.0), viktorpramberg (Arc Rifle, CC BY-NC 4.0), and CC0 models by Quaternius, FlakDeau, GualtierisGG, Kenney and CreativeTrio. Full list in CREDITS.md.
