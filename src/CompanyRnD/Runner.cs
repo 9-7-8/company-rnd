@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 namespace CompanyRnD
 {
     /// <summary>Shows the stations at the Company and handles looking at them: E puts held scrap on an idle bench
-    /// (R picks which project), E on a busy bench's scrap takes it back, E otherwise opens the bench menu.
+    /// (then R on the placed scrap picks which project), E on a busy bench's scrap takes it back, E otherwise opens the bench menu.
     /// Also ticks research on the host.</summary>
     internal class Runner : MonoBehaviour
     {
@@ -18,7 +18,6 @@ namespace CompanyRnD
         static bool loggedItems;
         static string prompt;
         static int lookRobot = -1; static bool lookScrap, lookReady;
-        static int optionIndex; static string optionItem; // which project R has picked for the held item
 
         static PlayerControllerB Local => GameNetworkManager.Instance?.localPlayerController;
         static bool Pressed(Key k) => Keyboard.current != null && Keyboard.current[k].wasPressedThisFrame;
