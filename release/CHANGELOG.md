@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.4
+- **New: LethalConfig support.** With LethalConfig installed, every setting shows in its in-game menu with the right control (sliders, dropdowns, checkboxes) and its description. Nothing changes without it, and no setting was renamed, so your settings file keeps working.
+
 ## 0.5.3 (2026-11-29)
 - **New: a wiki** that explains everything, with a page and pictures for every item. It's full of spoilers!
 - **New: the research benches have a new model.**
