@@ -245,7 +245,7 @@ def gear_by_id(i):
 
 def load_settings():
     """The default settings that change the tables."""
-    plug, rules = cs("Plugin.cs"), cs("Rules.cs")
+    plug, rules = cs("Plugin.cs") + "\n" + cs("Cfg.cs"), cs("Rules.cs")
     def get(text, pattern):
         m = re.search(pattern, text)
         if not m: raise Stop(f"a default setting has moved: {pattern}")
@@ -333,12 +333,12 @@ def lasts_for(level):
     q = whole(steps(level))
     return q, "one moon" if q <= 0 else "one quota" if q == 1 else f"{q} quotas" if q < SET["permanent"] else "permanent"
 
-@src("UsableItems.cs:GearUse.UsesFor", "Research.cs:Research.UsesName")
+@src("GearUse.cs:GearUse.UsesFor", "Research.cs:Research.UsesName")
 def uses(level):
     n = None if steps(level) >= SET["permanent"] else whole(1 + 2 * steps(level))
     return n, "unlimited uses" if n is None else "1 use" if n == 1 else f"{n} uses"
 
-@src("Weapons.cs:Weapons.Cost", "Weapons.cs:Weapons.Shots", "Weapons.cs:Weapons.CanFire", "Weapons.cs:ExactCharge.Now", "Weapons.cs:ExactCharge.Sent")
+@src("Weapons.cs:Weapons.Cost", "Weapons.cs:Weapons.Shots", "Weapons.cs:Weapons.CanFire", "ExactCharge.cs:ExactCharge.Now", "ExactCharge.cs:ExactCharge.Sent")
 def battery(g, level):
     cost = F(max(F(0.0001), F(g["battery"]) * pow_(0.75, steps(level))))
     return cost, floor_int(F(F(1 / cost) + F(0.001)))
@@ -384,17 +384,17 @@ def _(l):
 def _(l):
     m = pow_(0.85, l)
     return [col("less_damage_percent", "Less damage", less(m), "%")] + hits(m, "damage"), percent_text(m) + "% less damage"
-@gear_effect("hushed", "GearEffects.cs:GearEffects.HushedMult", "GearEffects.cs:HushedStepsPatch.Prefix")
+@gear_effect("hushed", "GearEffects.cs:GearEffects.HushedMult", "StealthPatches.cs:HushedStepsPatch.Prefix")
 def _(l):
     m = pow_(0.75, l)
     return [col("less_noise_percent", "Less noise range and loudness", less(m), "%"), col("noise_30_m_reaches_m", "A 30 m noise is cut to", 30 * m, " m")], "heard " + percent_text(m) + "% less far"
-@gear_effect("lowprofile", "GearEffects.cs:GearEffects.LowProfileMult", "GearEffects.cs:LowProfilePatch.Hidden")
+@gear_effect("lowprofile", "GearEffects.cs:GearEffects.LowProfileMult", "StealthPatches.cs:LowProfilePatch.Hidden")
 def _(l):
     m = pow_(0.8, l)
     return [col("less_sight_percent", "Less sight range", less(m), "%"), col("sight_50_m_reaches_m", "A 50 m sight check is cut to", 50 * m, " m")], "seen " + percent_text(m) + "% less far"
 @gear_effect("headlamp", "GearEffects.cs:GearEffects.Headlamps")
 def _(l): return [col("range_m", "Light range", 14 + 5 * l, " m"), col("beam_degrees", "Beam angle", min(90, 55 + 8 * l), " degrees")], net(14 + 5 * l, 1) + " m beam"
-@gear_effect("wayfinder", "GearEffects.cs:Wayfinder.Update")
+@gear_effect("wayfinder", "Wayfinder.cs:Wayfinder.Update")
 def _(l):
     t = "main entrance" if l < 2 else "main entrance and fire exits" if l < 3 else "all exits, with distances"
     return [col("shows", "What the bar shows", t[0].upper() + t[1:])], t
@@ -410,19 +410,19 @@ def _(l):
     return [col("slower_percent", "Sinking and air loss are slower by", less(m), "%"), col("air_lasts_times", "Air lasts", 1 / m, "x as long")], f"sink and lose air {percent_text(m)}% slower"
 
 def keeps(l): return [col("keeps_items", "Your items", "You keep them" if l >= 2 else "You drop them")], "keeps what you carry" if l >= 2 else "you drop what you carry"
-@gear_effect("recall", "UsableItems.cs:GearUse.Recall")
+@gear_effect("recall", "GearUse.cs:GearUse.Recall")
 def _(l): return keeps(l)
-@gear_effect("relay", "UsableItems.cs:GearUse.Relay")
+@gear_effect("relay", "GearUse.cs:GearUse.Relay")
 def _(l): return keeps(l)
 @gear_effect("lidar", "Lidar.cs:Lidar.Range", "Lidar.cs:Lidar.Seconds", "Lidar.cs:Lidar.Pulse")
 def _(l): return [col("range_m", "Range", 15 + 5 * l, " m"), col("seconds", "Dots last", 4 + 2 * l, " s"), col("directions", "Directions checked", min(10000, 600 + round_int(200 * l)))], f"{net(15 + 5 * l, 0)} m, shows {net(4 + 2 * l, 0)} s"
-@gear_effect("jammer", "UsableItems.cs:GearUse.JamSeconds", "UsableItems.cs:GearUse.OnHost")
+@gear_effect("jammer", "GearUse.cs:GearUse.JamSeconds", "GearUse.cs:GearUse.OnHost")
 def _(l): return [col("range_m", "Range", 12 + 4 * l, " m"), col("seconds", "Traps stay off for", 6 + 3 * l, " s")], f"{net(12 + 4 * l, 1)} m, {net(6 + 3 * l, 1)} s"
-@gear_effect("scare", "UsableItems.cs:GearUse.OnHost")
+@gear_effect("scare", "GearUse.cs:GearUse.OnHost")
 def _(l): return [col("range_m", "Range", 10 + 3 * l, " m"), col("stun_seconds", "Stun", 1.5 + 0.75 * l, " s")], f"{net(10 + 3 * l, 1)} m, {net(1.5 + 0.75 * l, 1)} s stun"
-@gear_effect("stim", "UsableItems.cs:GearUse.Stim")
+@gear_effect("stim", "GearUse.cs:GearUse.Stim")
 def _(l): return [col("extra_speed_percent", "Extra speed", 15 * l, "%"), col("seconds", "Lasts", 6 + 2 * l, " s")], f"+{net(15 * l, 1)}% speed for {net(6 + 2 * l, 1)} s"
-@gear_effect("flare", "UsableItems.cs:GearUse.OnHost", "UsableItems.cs:GearUse.Flare")
+@gear_effect("flare", "GearUse.cs:GearUse.OnHost", "GearUse.cs:GearUse.Flare")
 def _(l): return [col("seconds", "Burns for", 60 + 30 * l, " s")], f"burns {net(60 + 30 * l, 0)} s"
 
 @gear_effect("jar", "Specimens.cs:Specimens.Reach", "Specimens.cs:Specimens.CanJar")
@@ -731,7 +731,7 @@ TYPES = [   # the order on All-Items, each type's overview page, and what it's c
 EXTRA_OVERVIEW = {"Broken robot": "Robots.md"}
 
 
-@src("Shop.cs:Kits.Passive", "Shop.cs:Kits.NameFor", "Shop.cs:Kits.Register", "Weapons.cs:Weapons.MakeCopies")
+@src("Kits.cs:Kits.Passive", "Kits.cs:Kits.NameFor", "Kits.cs:Kits.Register", "Weapons.cs:Weapons.MakeCopies")
 def type_of(g):
     if g["vanilla"]: return "vanilla"
     if g["battery"] or g["spawn"]: return "weapon"
@@ -846,7 +846,7 @@ def facts_for(name, kind, g, f):
         add("unlock_pieces", "To unlock it", 1, "1 accepted piece (below)")
     if kind == "wearable":
         add("kit", "If you buy it", g["name"] + " kit", f"A {g['name']} kit")
-        add("kit_weight", "Kit's item weight (1 is weightless)", number("Shop.cs:Kits.Register", r"weight: ([\d.]+)f"))
+        add("kit_weight", "Kit's item weight (1 is weightless)", number("Kits.cs:Kits.Register", r"weight: ([\d.]+)f"))
         add("scope", "Default scope", SET["scope"])
     elif g["vanilla"]:
         add("unlock_pieces", "To unlock upgrades", 0, "Nothing, so you can upgrade it straight away")
@@ -1054,7 +1054,10 @@ ALWAYS = re.compile(r"DisplayTip\(|NoticeAll\(|\bText = |\b[Pp]rompt = ")   # th
 INSIDE = {"factory", "cloak", "repair", "duration", "yield", "cooldown", "unlock", "ss", "[numberOfItemsOnRoute]", "[{fallback}]", "[{s.Split('|')[0].Trim()}]"}   # text players never see by itself
 LOGS = re.compile(r"\b(?:TestLog\.Log|(?:Plugin\.)?Log(?:ger)?\.Log\w+|Shader\.Find|LayerMask\.\w+|LoadAsset<\w+>|AccessTools\.\w+|FindAction|transform\.Find|new Request|HasProperty|Set(?:Color|Texture)|GetTexture|GetColor)\s*\(")
 MESSAGE_FILES = ["Catalog.cs", "Codex.cs", "EffectsHud.cs", "GearEffects.cs", "Research.cs", "ResearchHints.cs", "Runner.cs", "Shop.cs", "Specimens.cs",
-                 "TerminalCommands.cs", "TerminalMenu.cs", "TrapItems.cs", "UsableItems.cs", "Weapons.cs", "BrokenRobotItem.cs"]
+                 "TerminalCommands.cs", "TerminalMenu.cs", "TrapItems.cs", "UsableItems.cs", "Weapons.cs", "BrokenRobotItem.cs",
+                 # split out of the files above (2026-12-03), so the same text is looked at
+                 "StealthPatches.cs", "Wayfinder.cs", "Delivery.cs", "Kits.cs", "Keys.cs", "MenuInputPatches.cs",
+                 "GearItem.cs", "GearUse.cs", "SpawnedHeightPatch.cs", "ExactCharge.cs"]
 
 
 def blank_logs(text):
@@ -1113,8 +1116,8 @@ def sentence_text():
 
 def all_settings():
     """["Section/Setting"] for every setting the mod has."""
-    out = [f"{a}/{b}" for a, b in re.findall(r'c\.Bind\("([^"]+)", "(\w+)",', cs("Plugin.cs"))]
-    if len(out) != cs("Plugin.cs").count("c.Bind("): raise Stop("Plugin.cs: some settings couldn't be read")
+    out = [f"{a}/{b}" for a, b in re.findall(r'c\.Bind\("([^"]+)", "(\w+)",', cs("Cfg.cs"))]
+    if len(out) != cs("Cfg.cs").count("c.Bind("): raise Stop("Cfg.cs: some settings couldn't be read")
     binds = len(re.findall(r"\bc\.Bind\(", cs("Rules.cs")))
     if binds != 5: raise Stop(f"Rules.cs makes settings in {binds} places, not 5: update all_settings() in tools/wiki_items.py")
     for g in GEAR:
@@ -1228,7 +1231,7 @@ def planning():
 # ---------------- putting it together ----------------
 def setup():
     global KINDS, SET, GEAR, FOUND, GUESS, WORDS, FILLER, PATCHES, VANILLA, SPECIAL, BENCH, PAGES, TEXTS, MOON, DEFAULT_WAIT
-    DEFAULT_WAIT = number("Catalog.cs", r"float Cooldown = ([\d.]+)f;")
+    DEFAULT_WAIT = number("GearDef.cs", r"float Cooldown = ([\d.]+)f;")
     KINDS, SET = load_kinds(), load_settings()
     if SET["enabled"] != "true" or SET["items_on"] != "true" or SET["extra_tags"] or SET["gain"] <= 0: raise Stop("some items, paths or extra tags are different by default now, and tools/wiki_items.py doesn't allow for that")
     if SET["global_price"] != "n" or SET["scope"] != "Individual" or SET["stock"] != "false": raise Stop("Scope, GlobalPriceMultiplier or BuyStockVersion has a new default: update the text in tools/wiki_items.py")

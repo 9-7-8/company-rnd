@@ -1,11 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 using LethalLib.Modules;
-using Unity.Netcode;
 using UnityEngine;
 using NetworkPrefabs = LethalLib.Modules.NetworkPrefabs;
 using Object = UnityEngine.Object;
@@ -18,7 +16,7 @@ namespace CompanyRnD
     ///   duration = lasts longer (battery, fuel, paint, how long a ladder stays up)
     ///   cooldown = faster (shovel swing, shotgun reload, lock picking)
     /// Config Upgrades/BuyStockVersion (default off) also sells an un-upgraded "(stock)" copy of each in the store.</summary>
-    internal static class VanillaUpgrades
+    internal static partial class VanillaUpgrades
     {
         // Everything below goes through Rules, so an item whose upgrades are turned off counts as not upgraded.
         public static float EffectLevel(string id) => Rules.Effect(id, Store.S.Progress(id).EffectLevel);
@@ -126,34 +124,6 @@ namespace CompanyRnD
         static float Amount(GrabbableObject o) => o is TetraChemicalItem t ? t.fuel : o is SprayPaintItem s ? s.sprayCanTank : -1f;
         static void SetAmount(GrabbableObject o, float v) { if (o is TetraChemicalItem t) t.fuel = v; else if (o is SprayPaintItem s) s.sprayCanTank = v; }
 
-        // ---------------- lock picking is faster ----------------
-        [HarmonyPatch(typeof(DoorLock), "Update")]
-        internal static class LockPickPatch
-        {
-            static void Postfix(DoorLock __instance)
-            {
-                if (!__instance.isPickingLock || __instance.lockPickTimeLeft <= 0f) return;
-                float share = TimeShare("v_lockpicker");
-                if (share < 1f) { __instance.lockPickTimeLeft -= Time.deltaTime * (1f / share - 1f); TestLog.Log("UPGRADE", $"lockpick speed={1f / share:0.00}x time_left={__instance.lockPickTimeLeft:0.0}", 2f, "lock"); }
-            }
-        }
-
-        // ---------------- the radar booster's flash recharges faster ----------------
-        [HarmonyPatch(typeof(RadarBoosterItem), "Update")]
-        internal static class RadarFlashPatch
-        {
-            static void Postfix(RadarBoosterItem __instance)
-            {
-                if (__instance.flashCooldown <= 0f || IdFor(__instance) == null) return;
-                float share = TimeShare("v_radar");
-                if (share < 1f)
-                {
-                    __instance.flashCooldown = Mathf.Max(0f, __instance.flashCooldown - Time.deltaTime * (1f / share - 1f));
-                    TestLog.Log("UPGRADE", $"radar flash_cooldown={__instance.flashCooldown:0.0} speed={1f / share:0.00}x", 2f, "radar");
-                }
-            }
-        }
-
         // ---------------- a stun grenade stuns longer ----------------
         // (the user, 2026-11-27: Stun Grenade+ is folded into this upgrade path)
         public static float StunRadius(float lvl) => 12f + 2f * (lvl - 1);
@@ -168,147 +138,6 @@ namespace CompanyRnD
             TestLog.Log("STUNGRENADE", $"upgraded lvl={lvl} radius={StunRadius(lvl):0} seconds={StunSeconds(lvl):0.0}");
             foreach (var e in Object.FindObjectsOfType<EnemyAI>())
                 if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < StunRadius(lvl)) Weapons.StunHere(e, StunSeconds(lvl));
-        }
-
-        // ---------------- the knife can deal damage again sooner (vanilla: 0.43 s between hits) ----------------
-        [HarmonyPatch(typeof(KnifeItem), "HitKnife")]
-        internal static class KnifePatch
-        {
-            static void Postfix(KnifeItem __instance)
-            {
-                var id = IdFor(__instance); if (id == null) return;
-                // a hit that dealt damage just stamped the time: move the stamp back so the next hit comes sooner
-                if (Mathf.Abs(__instance.timeAtLastDamageDealt - Time.realtimeSinceStartup) < 0.001f)
-                    __instance.timeAtLastDamageDealt -= 0.43f * (1f - TimeShare(id));
-                TestLog.Log("UPGRADE", $"knife next_hit_after={0.43f * TimeShare(id):0.000}s");
-            }
-        }
-
-        // ---------------- shovel swings and shotgun reloads are faster ----------------
-        /// <summary>Called from the patched coroutines in place of "new WaitForSeconds(t)".</summary>
-        public static WaitForSeconds Wait(float seconds, object stateMachine, string id)
-        {
-            var owner = OwnerOf(stateMachine);
-            if (owner == null || IdFor(owner) != id) return new WaitForSeconds(seconds); // a "(stock)" copy stays vanilla
-            // the zap gun gets faster with its effect level (the user, 2026-11-27); the rest with their cooldown level
-            float scaled = id == "v_zap" ? seconds / Strength(id) : seconds * TimeShare(id);
-            TestLog.Log("UPGRADE", $"wait id={id} vanilla={seconds:0.00}s now={scaled:0.000}s", 5f, "wait" + id + seconds);
-            return new WaitForSeconds(scaled);
-        }
-        static readonly Dictionary<Type, FieldInfo> thisFields = new Dictionary<Type, FieldInfo>();
-        static GrabbableObject OwnerOf(object sm)
-        {
-            if (sm == null) return null;
-            var t = sm.GetType();
-            if (!thisFields.TryGetValue(t, out var f)) thisFields[t] = f = t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).FirstOrDefault(x => x.Name.Contains("4__this"));
-            return f?.GetValue(sm) as GrabbableObject;
-        }
-
-        static IEnumerable<CodeInstruction> FasterWaits(IEnumerable<CodeInstruction> code, string id)
-        {
-            var ctor = AccessTools.Constructor(typeof(WaitForSeconds), new[] { typeof(float) });
-            var wait = AccessTools.Method(typeof(VanillaUpgrades), nameof(Wait));
-            foreach (var ci in code)
-            {
-                if (ci.opcode == OpCodes.Newobj && Equals(ci.operand, ctor))
-                {
-                    var first = new CodeInstruction(OpCodes.Ldarg_0);
-                    ci.MoveLabelsTo(first); ci.MoveBlocksTo(first); // jumps to the old instruction land on the new code
-                    yield return first;
-                    yield return new CodeInstruction(OpCodes.Ldstr, id);
-                    yield return new CodeInstruction(OpCodes.Call, wait);
-                }
-                else yield return ci;
-            }
-        }
-
-        // ---------------- the shotgun holds more shells (the user, 2026-11-27: "lasts longer" on the shotgun) ----------------
-        /// <summary>Shells a shotgun holds: 2, plus one per duration level.</summary>
-        public static int MaxShells() => Shells(Store.S.Progress("v_shotgun").DurationLevel);
-        public static int Shells(int durationLevel) => 2 + Rules.Whole(Rules.Steps("v_shotgun", "duration", durationLevel));
-
-        /// <summary>The game hard-codes 2 shells in the reload check and the two clamps; swap each 2 for MaxShells().</summary>
-        static IEnumerable<CodeInstruction> MoreShells(IEnumerable<CodeInstruction> code)
-        {
-            var list = code.ToList();
-            var clamp = AccessTools.Method(typeof(Mathf), nameof(Mathf.Clamp), new[] { typeof(int), typeof(int), typeof(int) });
-            var shells = AccessTools.Field(typeof(ShotgunItem), nameof(ShotgunItem.shellsLoaded));
-            var max = AccessTools.Method(typeof(VanillaUpgrades), nameof(MaxShells));
-            for (int i = 0; i < list.Count; i++)
-            {
-                if (list[i].opcode != OpCodes.Ldc_I4_2) continue;
-                bool clampMax = i + 1 < list.Count && list[i + 1].Calls(clamp);
-                bool compare = i > 0 && list[i - 1].LoadsField(shells) && i + 1 < list.Count && (list[i + 1].opcode == OpCodes.Blt || list[i + 1].opcode == OpCodes.Blt_S);
-                if (!clampMax && !compare) continue;
-                var call = new CodeInstruction(OpCodes.Call, max);
-                list[i].MoveLabelsTo(call); list[i].MoveBlocksTo(call);
-                list[i] = call;
-            }
-            return list;
-        }
-
-        [HarmonyPatch(typeof(ShotgunItem), "ShootGun")]
-        internal static class ShellsShoot { static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> c) => MoreDamage(MoreShells(c)); }
-
-        /// <summary>A player's shotgun hits harder: +1 per effect level above 1 (a nutcracker's gun, held by no player, stays vanilla).</summary>
-        public static bool HitHarder(IHittable target, int force, Vector3 dir, GameNetcodeStuff.PlayerControllerB by, bool sfx, int hitId)
-        {
-            if (by != null) { int more = Rules.Whole(EffectLevel("v_shotgun")) - 1; TestLog.Log("SHOTGUN", $"hit force={force}->{force + more}"); force += more; }
-            return target.Hit(force, dir, by, sfx, hitId);
-        }
-
-        static IEnumerable<CodeInstruction> MoreDamage(IEnumerable<CodeInstruction> code)
-        {
-            var hit = AccessTools.Method(typeof(IHittable), nameof(IHittable.Hit));
-            var mine = AccessTools.Method(typeof(VanillaUpgrades), nameof(HitHarder));
-            foreach (var ci in code)
-            {
-                if ((ci.opcode == OpCodes.Callvirt || ci.opcode == OpCodes.Call) && Equals(ci.operand, hit))
-                {
-                    var call = new CodeInstruction(OpCodes.Call, mine);
-                    ci.MoveLabelsTo(call); ci.MoveBlocksTo(call);
-                    yield return call;
-                }
-                else yield return ci;
-            }
-        }
-        [HarmonyPatch(typeof(ShotgunItem), "ItemInteractLeftRight")]
-        internal static class ShellsReloadCheck { static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> c) => MoreShells(c); }
-        [HarmonyPatch(typeof(ShotgunItem), "ReloadGunEffectsClientRpc")]
-        internal static class ShellsReloadRpc { static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> c) => MoreShells(c); }
-        [HarmonyPatch]
-        internal static class ShellsReloadAnim
-        {
-            static MethodBase TargetMethod() => AccessTools.EnumeratorMoveNext(AccessTools.Method(typeof(ShotgunItem), "reloadGunAnimation"));
-            static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> c) => MoreShells(c);
-        }
-
-        [HarmonyPatch]
-        internal static class ZapScanPatch
-        {
-            static MethodBase TargetMethod() => AccessTools.EnumeratorMoveNext(AccessTools.Method(typeof(PatcherTool), "ScanGun"));
-            static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code) => FasterWaits(code, "v_zap");
-        }
-
-        [HarmonyPatch]
-        internal static class ZapLockOnPatch
-        {
-            static MethodBase TargetMethod() => AccessTools.EnumeratorMoveNext(AccessTools.Method(typeof(PatcherTool), "beginShockGame"));
-            static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code) => FasterWaits(code, "v_zap");
-        }
-
-        [HarmonyPatch]
-        internal static class ShovelSwingPatch
-        {
-            static MethodBase TargetMethod() => AccessTools.EnumeratorMoveNext(AccessTools.Method(typeof(Shovel), "reelUpShovel"));
-            static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code) => FasterWaits(code, "v_shovel");
-        }
-
-        [HarmonyPatch]
-        internal static class ShotgunReloadPatch
-        {
-            static MethodBase TargetMethod() => AccessTools.EnumeratorMoveNext(AccessTools.Method(typeof(ShotgunItem), "reloadGunAnimation"));
-            static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code) => FasterWaits(code, "v_shotgun");
         }
 
         // ---------------- config: also sell un-upgraded "(stock)" copies ----------------

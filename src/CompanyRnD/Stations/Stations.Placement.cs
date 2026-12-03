@@ -1,0 +1,171 @@
+using System.IO;
+using System.Linq;
+using UnityEngine;
+
+namespace CompanyRnD
+{
+    // Where a station stands when it has never been placed. See Stations.cs.
+    internal static partial class Stations
+    {
+        /// <summary>Where a station that has never been placed should stand, or null if that can't be worked out yet.
+        /// First choice: the floor next to the selling desk, on the side players walk in from (the user, 2026-11-27).
+        /// Second: the ground in front of the ship door, once the ship has landed (the ship moves while landing).</summary>
+        static (Vector3 pos, float yaw)? DefaultSpot(int index)
+        {
+            // later stations join the row of one that's already placed: same facing, dead straight
+            var robots = Store.S.Robots;
+            int anchor = Enumerable.Range(0, robots.Count).Where(j => j != index && robots[j].Placed).DefaultIfEmpty(-1).First();
+            if (anchor >= 0) return NextInRow(new Vector3(robots[anchor].X, robots[anchor].Y, robots[anchor].Z), robots[anchor].Yaw, index);
+            // the Company is the same map in every save: reuse the spot worked out before, so even a new save's
+            // first robot is there during the landing instead of after touchdown
+            var known = KnownSpot.Get();
+            if (known != null) return known;
+            var near = NearDesk(index);
+            if (near != null) { KnownSpot.Set(near.Value); return near; }
+            var sor = StartOfRound.Instance;
+            if (sor == null || !sor.shipHasLanded) return null;
+            var door = DoorSpot(index);
+            if (door != null) KnownSpot.Set(door.Value);
+            return door;
+        }
+
+        /// <summary>The first station's default spot at the Company, remembered across saves in the config folder.</summary>
+        static class KnownSpot
+        {
+            static string FilePath => Path.Combine(BepInEx.Paths.ConfigPath, $"CompanyRnD.spot.v{Store.CurrentPlaceVersion}.json");
+            static float[] cached;
+            public static (Vector3 pos, float yaw)? Get()
+            {
+                try
+                {
+                    if (cached == null && File.Exists(FilePath))
+                        cached = Newtonsoft.Json.JsonConvert.DeserializeObject<float[]>(File.ReadAllText(FilePath));
+                }
+                catch { cached = null; }
+                return cached != null && cached.Length == 4 ? (new Vector3(cached[0], cached[1], cached[2]), cached[3]) : ((Vector3, float)?)null;
+            }
+            public static void Set((Vector3 pos, float yaw) s)
+            {
+                cached = new[] { s.pos.x, s.pos.y, s.pos.z, s.yaw };
+                try { File.WriteAllText(FilePath, Newtonsoft.Json.JsonConvert.SerializeObject(cached)); } catch { }
+            }
+        }
+
+        /// <summary>Solid, upward-facing ground under a point: not the ship, not helper volumes. Highest first,
+        /// unless 'below' is given, in which case only hits under that height count.</summary>
+        static RaycastHit? Ground(Vector3 at, float fromY, float depth, float below = float.MaxValue)
+        {
+            var sor = StartOfRound.Instance;
+            var skipLayers = new[] { "LineOfSight", "Triggers", "ScanNode", "MapRadar", "InteractableObject", "PhysicsObject", "Player", "Enemies", "Ignore Raycast" }
+                .Select(LayerMask.NameToLayer).Where(l => l >= 0).ToArray();
+            var hits = Physics.RaycastAll(new Vector3(at.x, fromY, at.z), Vector3.down, depth, ~0, QueryTriggerInteraction.Ignore)
+                .Where(h => h.normal.y > 0.7f && h.point.y < below && !skipLayers.Contains(h.collider.gameObject.layer)
+                            && (sor?.elevatorTransform == null || !h.transform.IsChildOf(sor.elevatorTransform))
+                            && !All.Any(s => s.Root != null && h.transform.IsChildOf(s.Root.transform)))
+                .OrderBy(h => h.distance).ToArray();
+            return hits.Length > 0 ? hits[0] : (RaycastHit?)null;
+        }
+
+        static (Vector3 pos, float yaw)? NearDesk(int index)
+        {
+            var sor = StartOfRound.Instance;
+            var desk = Object.FindObjectOfType<DepositItemsDesk>();
+            if (desk == null || sor == null) return null;
+            var dp = desk.transform.position;
+            // the floor the desk stands on: the first solid surface below the counter top
+            var floorHit = Ground(dp, dp.y + 0.2f, 6f, dp.y - 0.3f);
+            if (floorHit == null) { Plugin.Log.LogWarning($"Couldn't find the floor under the selling desk (desk at {dp})."); return null; }
+            float floorY = floorHit.Value.point.y;
+            var from = sor.shipLandingPosition != null ? sor.shipLandingPosition.position : (sor.elevatorTransform != null ? sor.elevatorTransform.position : dp);
+
+            (Vector3 p, float score)? best = null;
+            foreach (float r in new[] { 2.5f, 3.2f, 4f, 5f })
+                for (int i = 0; i < 16; i++)
+                {
+                    var dir = Quaternion.Euler(0, i * 22.5f, 0) * Vector3.forward;
+                    var g = Ground(dp + dir * r, floorY + 1.5f, 3f);
+                    if (g == null || Mathf.Abs(g.Value.point.y - floorY) > 0.4f) continue;
+                    var pt = g.Value.point;
+                    if (Physics.CheckBox(pt + Vector3.up * 1.1f, new Vector3(0.45f, 0.9f, 0.9f), Quaternion.LookRotation(dir), ~0, QueryTriggerInteraction.Ignore)) continue;
+                    float score = Vector3.Distance(pt, from); // the side players come from
+                    if (best == null || score < best.Value.score) best = (pt, score);
+                }
+            if (best == null) { Plugin.Log.LogWarning($"No clear floor next to the selling desk (floor y={floorY:0.00})."); return null; }
+            var spot = best.Value.p;
+            var toward = Vector3.ProjectOnPlane(from - spot, Vector3.up);
+            float yaw = toward.sqrMagnitude > 0.01f ? Quaternion.LookRotation(toward).eulerAngles.y : 0f;
+            var pos = Row(spot, yaw, index, floorY);
+            Plugin.Log.LogInfo($"Station {index} placed by the selling desk at {pos} (desk at {dp}, floor {floorHit.Value.collider.name} y={floorY:0.00})");
+            return (pos, yaw);
+        }
+
+        /// <summary>On the ground in front of the ship door (below the catwalk if need be), facing the door.</summary>
+        static (Vector3 pos, float yaw)? DoorSpot(int index)
+        {
+            var sor = StartOfRound.Instance;
+            if (sor?.shipDoorNode == null || sor.middleOfShipNode == null) return null;
+            var door = sor.shipDoorNode.position;
+            var outward = Vector3.ProjectOnPlane(door - sor.middleOfShipNode.position, Vector3.up).normalized;
+            float faceDoor = Quaternion.LookRotation(-outward).eulerAngles.y;
+            foreach (float d in new[] { 5f, 6.5f, 4f, 8f })
+            {
+                var g = Ground(door + outward * d, door.y + 1.5f, 6f);
+                if (g == null) continue;
+                var spot = g.Value.point;
+                string against = "nothing";
+                // the back wall (the user, 2026-11-27): carry on away from the ship until a wall, stand with our back to it
+                var wall = Physics.RaycastAll(spot + Vector3.up * 1.2f, outward, 40f, ~0, QueryTriggerInteraction.Ignore)
+                    .Where(h => Mathf.Abs(h.normal.y) < 0.4f && !h.collider.isTrigger
+                                && (sor.elevatorTransform == null || !h.transform.IsChildOf(sor.elevatorTransform))
+                                && LayerMask.LayerToName(h.collider.gameObject.layer) != "LineOfSight")
+                    .OrderBy(h => h.distance).FirstOrDefault();
+                if (wall.collider != null && wall.distance > 1f)
+                {
+                    var wallOut = Vector3.ProjectOnPlane(wall.normal, Vector3.up).normalized;
+                    var flush = Ground(wall.point + wallOut * 0.55f, spot.y + 1.5f, 3f);
+                    if (flush != null && Mathf.Abs(flush.Value.point.y - spot.y) < 1f)
+                    {
+                        // back flat against the wall: face straight out from it, so a row runs along the wall
+                        spot = flush.Value.point; against = wall.collider.name;
+                        faceDoor = Quaternion.LookRotation(wallOut).eulerAngles.y;
+                    }
+                }
+                var pos = Row(spot, faceDoor, index, spot.y);
+                Plugin.Log.LogInfo($"Station {index} placed in front of the ship at {pos} (back against: {against})");
+                return (pos, faceDoor);
+            }
+            Plugin.Log.LogWarning("No ground in front of the ship door either.");
+            return null;
+        }
+
+        /// <summary>The first free spot in the row to the anchor robot's left, at its exact facing and height.</summary>
+        static (Vector3 pos, float yaw) NextInRow(Vector3 basePos, float yaw, int index)
+        {
+            var left = Quaternion.Euler(0, yaw, 0) * Vector3.left;
+            var robots = Store.S.Robots;
+            for (int k = 1; k < 200; k++)
+            {
+                var slot = basePos + left * Spacing * k;
+                // taken by a saved spot, or by a station standing there right now
+                bool taken = robots.Where((r, j) => j != index && r.Placed)
+                                 .Any(r => Vector3.Distance(new Vector3(r.X, slot.y, r.Z), slot) < Spacing * 0.5f)
+                             || All.Where((s, j) => j != index && s.Root != null && s.Root.activeSelf)
+                                 .Any(s => Vector3.Distance(new Vector3(s.Root.transform.position.x, slot.y, s.Root.transform.position.z), slot) < Spacing * 0.5f);
+                if (taken) continue;
+                var g = Ground(slot, basePos.y + 1.5f, 3f);
+                if (g != null && Mathf.Abs(g.Value.point.y - basePos.y) < 0.5f) slot.y = g.Value.point.y;
+                return (slot, yaw);
+            }
+            return (basePos + left * Spacing * index, yaw);
+        }
+
+        /// <summary>New stations line up to the first robot's left (the user, 2026-11-27).</summary>
+        static Vector3 Row(Vector3 first, float yaw, int index, float floorY)
+        {
+            if (index == 0) return first;
+            var p = first + Quaternion.Euler(0, yaw, 0) * Vector3.left * Spacing * index;
+            var g = Ground(p, floorY + 1.5f, 3f);
+            return g != null ? g.Value.point : p;
+        }
+    }
+}
