@@ -46,7 +46,7 @@ The bench in these pictures is new in 0.5.3.
 - [FAQ](FAQ.md): quick answers.
 
 ## Before you play
-- These pages were written from the mod's code, with AI help (Claude). **The explanations haven't all been checked in the game**, so some details could be wrong. If you find a mistake, please [open an issue](https://github.com/9-7-8/company-rnd/issues/new).
+- These pages were written from the mod's code. **The explanations haven't all been checked in the game**, so some details could be wrong. If you find a mistake, please [open an issue](https://github.com/9-7-8/company-rnd/issues/new).
 - Everyone in the lobby needs the mod, and everyone needs the same version.
 - It needs BepInExPack and LethalLib. Mod managers install both for you.
 - Multiplayer hasn't been fully tested. Please report problems at [github.com/9-7-8/company-rnd](https://github.com/9-7-8/company-rnd).
