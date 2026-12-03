@@ -272,7 +272,7 @@ The defaults play exactly like the mod without them. **The host's settings apply
 
 **Test logs:** [automated two-client LAN checks](https://github.com/9-7-8/company-rnd/tree/master/test-logs): two copies of the game on one PC over LAN, driven by a test plugin. They catch basic multiplayer errors; they are our own automated checks, not human play.
 
-**Multiplayer hasn't been tested yet:** no one has played it with a second player, and what the host sends to other players was only checked inside one game. Early builds were played by hand by one player. Everything else below is **our automated checks**: an in-game self-test that runs by itself, on Lethal Company **v81**, on one Windows PC, with one player (the host). They catch bugs, but they aren't a substitute for people playing it. The last full self-test was on **0.5.3** (160 of 160). **0.5.4** only adds LethalConfig support, and no game run of 0.5.4 is recorded.
+**Multiplayer hasn't been tested yet:** no one has played it with a second player, and what the host sends to other players was only checked inside one game. Early builds were played by hand by one player. Everything else below is **our automated checks**: an in-game self-test that runs by itself, on Lethal Company **v81**, on one Windows PC, with one player (the host). They catch bugs, but they aren't a substitute for people playing it. The last full self-test was on **0.5.3** (160 of 160). **0.5.4** only adds LethalConfig support, and no game run of 0.5.4 is recorded. **0.5.5** is the same code as 0.5.4 without the test code (now only in Debug builds); the 0.5.5 release DLL hasn't been run in the game either.
 
 ### How a test run works
 1. `sh tools/selftest.sh [profile]` builds the repo's code as **Debug** (the test code is only in Debug builds, never in releases), copies it into a mod-manager test profile and starts the game through Steam with `--rnd-selftest`. It won't start while the game is already open or when the PC is short on memory. The default profile, `RnD-SelfTest`, has only BepInEx, LethalLib and Company R&D.
@@ -307,6 +307,7 @@ Other automated checks, started the same way with an extra word:
 | 2026-11-29 | 0.5.3 builds | RnD-SelfTest | Battery gun shots and resting heights (`arrivals`) | 15 of 20: battery guns got the wrong number of shots. Fixed, then 25 of 25 |
 | 2026-11-29 | 0.5.3 | RnD-SelfTest | Full self-test on the release build | 160 of 160 |
 | 2026-11-29 to 2026-11-30 | 0.5.3 | Pegasus in a Jar's tests; Firing & Team Wipe Patcher's test packs (with Lategame Upgrades 3.14.3 and other mods) | Those mods' own self-tests with Company R&D installed, including its four settings for being fired | Passed (pegasus 87 of 87 and 91 of 91; the patcher 64 of 64) |
+| 2026-12-02 | 0.5.5 | None: not run in the game | The release DLL, decompiled by the packaging check | No test code found. Same code as 0.5.4 minus the Debug-only test code; this exact DLL hasn't been run in the game |
 
 ### Not tested
 - **Anything with two or more players**, including `Scope` set to `Global`, `GlobalPriceMultiplier`, a client buying from `CRD STORE`, a client packing up traps, and the host's settings reaching a client over a real connection.
