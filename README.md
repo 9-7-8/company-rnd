@@ -161,7 +161,6 @@ Generated from the `Bind` calls in `Config/Cfg.cs` (`Cfg`) and `Rules.Bind` (per
 | `Getting fired` | `KeepGear` | bool | `true` | Keep players' active gear effects when the crew is fired |
 | `Getting fired` | `KeepScrap` | bool | `true` | Keep items stored at the Company when fired |
 | `Getting fired` | `KeepUpgrades` | bool | `true` | Keep research unlocks and levels when fired |
-| `Getting fired` | `KeepCosmetics` | bool | `true` | Intended for furniture kept at the Company. **Not read anywhere in 0.5.5**: it has no effect |
 | `Getting fired` | `ResearchInProgress` | enum | `Keep` | `Keep`, `Restart` (timer starts again) or `Delete` |
 | `Interface` | `HeadlampKey` | string | `H` | Key that toggles the Headlamp |
 | `Interface` | `ShowEffects` | bool | `true` | Show the effects list at all |
@@ -517,7 +516,6 @@ Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in 
 - **Everyone needs the mod, same version.** It registers items and network prefabs; mismatches break joining or item sync.
 - **Host-authoritative.** Clients see the host's research and settings; a client's own config is ignored while connected.
 - **Item list order matters.** Saves store ship items by index in the game's item list. Adding/removing mods that register items, or toggling `BuyStockVersion` (which adds (stock) items), can make modded items in an existing ship save load as different items. Back up saves first.
-- **`KeepCosmetics` does nothing** in 0.5.5 (bound, never read).
 - **Dropship:** anything left aboard when it leaves is lost (as vanilla); being fired cancels undelivered orders. Orders are saved only in orbit.
 - **Company storage** survives crashes and quits by being written with the game's save; a crash at the exact moment of saving could still cause problems.
 - **Monsters can't walk on the Company moon,** so enemy-facing gear can only be tested on other moons.

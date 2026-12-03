@@ -23,7 +23,6 @@ The `Interface` settings only affect your own game.
 | Getting fired | `KeepGear` | `true` | Keeps the wearable gear effects players have |
 | Getting fired | `KeepScrap` | `true` | Keeps items stored at the Company |
 | Getting fired | `KeepUpgrades` | `true` | Keeps unlocks, levels and progress towards the next level |
-| Getting fired | `KeepCosmetics` | `true` | **Doesn't do anything yet** |
 | Getting fired | `ResearchInProgress` | `Keep` | Can be `Keep`, `Restart` or `Delete` (see below) |
 | Multiplayer | `AnyoneCanUse` | `true` | If this is off, only the host can start, switch or cancel research, start or stop making gear, and rename or move robots. Anyone can still buy gear or take finished gear. |
 | Balance | `CostCurveBase` | `2` | Sets how fast scrap costs grow. Values below 1 count as 1. |
