@@ -408,7 +408,10 @@ namespace CompanyRnD
             var g = Catalog.Get(GearId);
             if (Plugin.Config2.ShowUsesLeft.Value && g != null && g.Battery <= 0)
             {
-                int left = Store.S.DebugUnlimited ? int.MaxValue : UsesLeft >= 0 ? UsesLeft : GearUse.UsesFor(GearId, Store.S.Progress(GearId).DurationLevel);
+                int left = UsesLeft >= 0 ? UsesLeft : GearUse.UsesFor(GearId, Store.S.Progress(GearId).DurationLevel);
+#if DEBUG
+                if (Store.S.DebugUnlimited) left = int.MaxValue;
+#endif
                 tips = tips.Concat(new[] { left == int.MaxValue ? "Uses left : unlimited" : $"Uses left : {left}" }).ToArray();
             }
             HUDManager.Instance?.ChangeControlTipMultiple(tips, true, itemProperties);
@@ -469,7 +472,9 @@ namespace CompanyRnD
             int raw = Mathf.Max(1, prog.EffectLevel);      // the researched level (what's sent to the host)
             float lvl = Rules.Effect(it.GearId, raw);      // what it gives here
             if (it.UsesLeft < 0) it.UsesLeft = UsesFor(it.GearId, prog.DurationLevel);
+#if DEBUG
             TestLog.Log("USE", $"gear={it.GearId} lvl={lvl} uses_before={it.UsesLeft} unlimited={Store.S.DebugUnlimited} at={TestLog.P(p.transform.position)} inside={p.isInsideFactory} cooling={(Time.time < it.NextUse)}");
+#endif
             if (g != null && g.Battery > 0)
             {
                 // battery guns: no uses, just a short wait between shots
@@ -507,7 +512,10 @@ namespace CompanyRnD
 
             // use up a charge first: an item used up is gone before anything moves the player or drops their items
             var at = p.transform.position; var fwd = p.transform.forward;
-            if (it.UsesLeft != int.MaxValue && !Store.S.DebugUnlimited) it.UsesLeft--;
+#if DEBUG
+            if (!Store.S.DebugUnlimited)
+#endif
+            if (it.UsesLeft != int.MaxValue) it.UsesLeft--;
             bool gone = it.UsesLeft <= 0;
             Net.Send(new Request { Type = "spend", Name = it.NetworkObjectId.ToString() }); // the host keeps the real count
             if (gone) p.DespawnHeldObject();

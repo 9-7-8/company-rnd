@@ -63,9 +63,7 @@ namespace CompanyRnD
         public int Version = 1;
         public int PlaceVersion = 0; // bumped when the default placement changes, so old spots are redone
 #if DEBUG
-        public bool DebugUnlimited;  // crd test: gear items never run out of uses (crd limited turns it off)
-#else
-        public bool DebugUnlimited => false;  // release builds: the crd commands that set it aren't there
+        public bool DebugUnlimited;  // crd test: gear items never run out of uses (crd limited turns it off). Debug builds only
 #endif
         public List<Robot> Robots = new List<Robot>();
         public Dictionary<string, GearProgress> Gear = new Dictionary<string, GearProgress>();

@@ -1,31 +1,57 @@
-"""python tools/package_release.py [--check]
+"""python tools/package_release.py [--check] [--dll PATH]
 Builds the mod as Release, then the Thunderstore package: release/CompanyRnD-<version>.zip with manifest.json, icon.png,
 README.md (release/README.md), CHANGELOG.md, LICENSE, CREDITS.md and plugins/CompanyRnD/ (the DLL and the asset bundle).
-It stops if the release DLL has any test code in it (Thunderstore's rule: test code only in Debug builds).
---check: only build Release and check the DLL; no package."""
+It stops if the release DLL has any test code in it (Thunderstore's rule, 2026-12-02: no test code in release builds).
+Test code is compiled only in the Debug configuration (see CompanyRnD.csproj and the #if DEBUG blocks); our own test
+scripts (selftest.sh, build_all.sh) build Debug.
+--check: only build Release and check the DLL; no package.
+--dll PATH: only check that DLL (no build, no package). Pointing it at a Debug build must fail: that's how the check
+            itself is tested."""
 import json, os, re, subprocess, sys, zipfile
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ilspy = os.path.join(os.path.expanduser("~"), ".dotnet", "tools", "ilspycmd")
 
-# Release build (the self-test and the test log are compiled only in Debug: see CompanyRnD.csproj)
+# What only test code has: its classes, and the names, switches and strings it uses
+TEST_CLASSES = ("SelfTest", "TestLog", "DebugCommands", "DoorLog")
+TEST_MARKERS = ("SelfTest", "TestLog", "DebugCommands", "DoorLog", "DebugUnlimited", "[RNDTEST]", "--rnd-selftest",
+                "RnDSelfTest", "CompanyRnD-tests.log", "CompanyRnD-selftest", "crd help", "CRD debug", "Bind(\"Debug\"")
+
+
+def test_code_in(dll):
+    """Everything in the DLL that looks like test code (an empty list if none). Decompiles it with ilspycmd."""
+    classes = subprocess.run([ilspy, "-l", "c", dll], capture_output=True, text=True)
+    if classes.returncode != 0 or "CompanyRnD.Plugin" not in classes.stdout:
+        print(classes.stdout, classes.stderr); sys.exit("couldn't list the DLL's classes with ilspycmd")
+    found = [l.strip() for l in classes.stdout.splitlines() if any(t.lower() in l.lower() for t in TEST_CLASSES)]
+    code = subprocess.run([ilspy, dll], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if code.returncode != 0 or "class Plugin" not in code.stdout:
+        print(code.stderr[-2000:]); sys.exit("couldn't decompile the DLL with ilspycmd")
+    for n, line in enumerate(code.stdout.splitlines(), 1):
+        hits = [m for m in TEST_MARKERS if m.lower() in line.lower()]
+        if hits: found.append(f"line {n} ({', '.join(hits)}): {line.strip()[:160]}")
+    return found
+
+
+def check(dll):
+    found = test_code_in(dll)
+    if found:
+        print("\n".join(found[:40]) + (f"\n... and {len(found) - 40} more" if len(found) > 40 else ""))
+        sys.exit(f"TEST CODE IN {dll}: not packaging")
+    print("no test code in", dll)
+
+
+if "--dll" in sys.argv:
+    check(os.path.abspath(sys.argv[sys.argv.index("--dll") + 1])); sys.exit(0)
+
+# Release build (no test code: see CompanyRnD.csproj)
 DOTNET = r"C:\Program Files\dotnet\dotnet.exe"
 build = subprocess.run([DOTNET if os.path.exists(DOTNET) else "dotnet", "build", "-c", "Release"],
                        cwd=os.path.join(R, "src/CompanyRnD"), capture_output=True, text=True)
 if "Build succeeded" not in build.stdout:
     print(build.stdout[-3000:]); sys.exit("RELEASE BUILD FAILED")
 print("release build OK")
-
-# No test classes in the release DLL
-TEST_CLASSES = ("SelfTest", "TestLog", "DebugCommands")
-ilspy = os.path.join(os.path.expanduser("~"), ".dotnet", "tools", "ilspycmd")
-classes = subprocess.run([ilspy, "-l", "c", os.path.join(R, "src/CompanyRnD/bin/Release/netstandard2.1/CompanyRnD.dll")],
-                         capture_output=True, text=True)
-if classes.returncode != 0 or "CompanyRnD.Plugin" not in classes.stdout:
-    print(classes.stdout, classes.stderr); sys.exit("couldn't list the release DLL's classes with ilspycmd")
-found = [l.strip() for l in classes.stdout.splitlines() if any(t.lower() in l.lower() for t in TEST_CLASSES)]
-if found:
-    print("\n".join(found)); sys.exit("TEST CODE IN THE RELEASE DLL: not packaging")
-print("no test classes in the release DLL")
+check(os.path.join(R, "src/CompanyRnD/bin/Release/netstandard2.1/CompanyRnD.dll"))
 if "--check" in sys.argv: sys.exit(0)
 plugin = open(os.path.join(R, "src/CompanyRnD/Plugin.cs"), encoding="utf-8").read()
 version = re.search(r'Version = "([0-9.]+)"', plugin).group(1)
