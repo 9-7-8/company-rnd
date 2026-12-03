@@ -320,7 +320,7 @@ Other automated checks, started the same way with an extra word:
 Every run so far, one row each, is in [TESTING.md](TESTING.md#every-test-run-42).
 
 ## Building
-- **Mod:** .NET SDK 8. In `src/CompanyRnD`, run `dotnet build -c Release` (`-c Debug` adds the self-test and the `[RNDTEST]` test log; `python tools/package_release.py` builds Release and refuses to package if the DLL has any test classes). It builds against your Lethal Company install and a BepInEx profile with LethalLib; the paths are at the top of `CompanyRnD.csproj`.
+- **Mod:** .NET SDK 8. In `src/CompanyRnD`, run `dotnet build -c Release` (`-c Debug` adds the self-test and the `[RNDTEST]` test log; `python tools/package_release.py` builds Release and refuses to package if the decompiled DLL has any test code; `--dll PATH` checks one DLL). It builds against your Lethal Company install and a BepInEx profile with LethalLib; the paths are at the top of `CompanyRnD.csproj`.
 - **Models:** Blender 4.4 and Unity **2022.3.62f2** (the game's exact version).
   - The Unity-ready models are in `unity-assets/`.
   - `unity-project/Assets/Editor/BundleBuilder.cs` builds them into the `companyrnd` asset bundle headlessly.

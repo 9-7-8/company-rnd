@@ -194,7 +194,10 @@ namespace CompanyRnD
                     var gi = nobj.GetComponent<GearItem>();
                     if (gi == null) return;
                     if (gi.UsesLeft < 0) gi.UsesLeft = GearUse.UsesFor(gi.GearId, S.Progress(gi.GearId).DurationLevel);
-                    if (gi.UsesLeft != int.MaxValue && !S.DebugUnlimited) gi.UsesLeft = Mathf.Max(0, gi.UsesLeft - 1);
+#if DEBUG
+                    if (!S.DebugUnlimited)
+#endif
+                    if (gi.UsesLeft != int.MaxValue) gi.UsesLeft = Mathf.Max(0, gi.UsesLeft - 1);
                     Net.NoticeAllRaw(new Reply { Type = "uses", NetId = nid, Slot = gi.UsesLeft });
                     return;
                 }
