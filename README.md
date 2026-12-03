@@ -159,7 +159,7 @@ Generated from the `Bind` calls in `Config/Cfg.cs` (`Cfg`) and `Rules.Bind` (per
 | Section | Key | Type | Default | What it does |
 |---|---|---|---|---|
 | `Getting fired` | `KeepGear` | bool | `true` | Keep players' active gear effects when the crew is fired |
-| `Getting fired` | `KeepScrap` | bool | `true` | Keep items stored at the Company when fired (the description string still says storage "arrives in a later version"; storage exists and this setting is read) |
+| `Getting fired` | `KeepScrap` | bool | `true` | Keep items stored at the Company when fired |
 | `Getting fired` | `KeepUpgrades` | bool | `true` | Keep research unlocks and levels when fired |
 | `Getting fired` | `KeepCosmetics` | bool | `true` | Intended for furniture kept at the Company. **Not read anywhere in 0.5.5**: it has no effect |
 | `Getting fired` | `ResearchInProgress` | enum | `Keep` | `Keep`, `Restart` (timer starts again) or `Delete` |
@@ -410,7 +410,7 @@ Value changes that are **not** patches: `VanillaUpgrades.Refresh` (every 2 s fro
 
 ## Integrations and API for other mods
 - **LethalLib (hard):** network prefabs, scrap and item registration.
-- **LethalConfig (soft):** `LethalConfigSupport` adds every entry with the matching control (sliders for ranged floats, dropdowns for enums, checkboxes, text fields). LethalConfig types are only touched inside a `NoInlining` method after checking `Chainloader.PluginInfos`, so the mod runs the same without it. Every entry is flagged "requires restart" (no live list is passed), although per-item and `[Balance]` changes do apply live.
+- **LethalConfig (soft):** `LethalConfigSupport` adds every entry with the matching control (sliders for ranged floats, dropdowns for enums, checkboxes, text fields). LethalConfig types are only touched inside a `NoInlining` method after checking `Chainloader.PluginInfos`, so the mod runs the same without it. `Plugin.Awake` passes every key as live except `Upgrades/BuyStockVersion` and `Modded scrap/ExtraTags`, the only two read once at start (since 0.5.6, unreleased); everything else is read each time it is used, so LethalConfig doesn't ask for a restart.
 - **`CompanyRnD.Api`** (public, read-only, stable names, safe to call by reflection; call on the host after a save is loaded):
   - `string[] GetCarriedGear(bool includeLocked)`: item names of carried gear as `CRD STORE` sells it (turned on; unlocked unless `includeLocked`).
   - `int GetPrice(string itemName)`: current `CRD STORE` price, 0 if not carried gear.

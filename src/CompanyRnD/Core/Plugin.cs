@@ -1,3 +1,4 @@
+using System.Linq;
 using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
@@ -23,7 +24,10 @@ namespace CompanyRnD
             MoveOldConfig();
             Config2 = new Cfg(Config);
             Rules.Bind(Config);
-            LethalConfigSupport.TryRegister(Config, "Research and upgrade every item at the R&D bench. Most settings need a restart.", Logger);
+            // only these two are read once at start: every other setting is read each time it's used, so it applies live
+            var needRestart = new[] { "Upgrades/BuyStockVersion", "Modded scrap/ExtraTags" };
+            var live = Config.Keys.Select(k => k.Section + "/" + k.Key).Where(k => !needRestart.Contains(k)).ToArray();
+            LethalConfigSupport.TryRegister(Config, "Research and upgrade every item at the R&D bench. Only BuyStockVersion and ExtraTags need a restart.", Logger, live);
             Catalog.LoadExternalTagFiles(Paths.PluginPath);
             Stations.LoadBundle(System.IO.Path.GetDirectoryName(Info.Location));
             BrokenRobotItem.Register(Stations.Bundle);

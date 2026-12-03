@@ -29,7 +29,7 @@ namespace CompanyRnD
         public Cfg(ConfigFile c)
         {
             KeepGear = c.Bind("Getting fired", "KeepGear", true, "Keep players' active gear effects when the crew is fired.");
-            KeepScrap = c.Bind("Getting fired", "KeepScrap", true, "Keep stored scrap and specimens when fired. (Storage arrives in a later version.)");
+            KeepScrap = c.Bind("Getting fired", "KeepScrap", true, "Keep scrap and specimens stored at the Company when fired.");
             KeepUpgrades = c.Bind("Getting fired", "KeepUpgrades", true, "Keep research unlocks and levels when fired.");
             KeepCosmetics = c.Bind("Getting fired", "KeepCosmetics", true, "Keep shelves and displays when fired. (Arrives in a later version.)");
             FiredResearch = c.Bind("Getting fired", "ResearchInProgress", ResearchOnFiring.Keep, "What happens to research in progress when fired: Keep, Restart (starts its timer again) or Delete.");
