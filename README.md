@@ -153,7 +153,7 @@ With `[Upgrades] BuyStockVersion = true`, `CRD STORE` also sells an un-upgraded 
 **Debug builds only** (`dotnet build -c Debug`, with `[Debug] Commands = true`, host only): `crd ...` chat commands (`crd test`, `crd scrap`, `crd limited`, `crd turn`, `crd enemy`, `crd brokenbot`, `crd company`, `crd finish`, `crd credits`, `crd unlock`, `crd gear`, `crd robot`, `crd lineup`, `crd paint`, `crd here`, `crd where`, `crd help`) in `DebugCommands.cs`. None of this is compiled into Release builds.
 
 ## Configuration
-Generated from the `Bind` calls in `Plugin.cs` (`Cfg`) and `Rules.Bind` (per-item sections, built from `Catalog.Gear`). **The host's settings apply to everyone:** the per-item rules (`RuleSet`) are sent to clients on join and whenever they change.
+Generated from the `Bind` calls in `Config/Cfg.cs` (`Cfg`) and `Rules.Bind` (per-item sections, built from `Catalog.Gear`). **The host's settings apply to everyone:** the per-item rules (`RuleSet`) are sent to clients on join and whenever they change.
 
 ### General settings
 | Section | Key | Type | Default | What it does |
@@ -280,29 +280,47 @@ Host-authoritative, using Netcode `CustomMessagingManager` **named messages** wi
 
 On the host, `Net.Send` calls `Research.Handle` directly. `AnyoneCanUse = false` makes the host refuse research management from clients. Items are spawned and despawned by the host with Netcode as usual; the dropship delivery spawns our items the same way the game spawns its own. Effects that hit enemies (stun, shrink, freeze, frag) run where the game runs that enemy or, like landmines, in every game for its own player.
 
-### Main source files (`src/CompanyRnD/`)
-| File | Job |
-|---|---|
-| `Plugin.cs` | Entry point, `Cfg` (general settings), old-config migration |
-| `Catalog.cs` | `GearDef` table (all gear, vanilla upgrade paths, weapons, specimen gear), tags, tag guessing, external `CompanyRnD.json` |
-| `Rules.cs` | Per-item settings, `RuleSet`, levels → values (gain, caps, snapping), scrap rarity on/off, sync |
-| `State.cs` | Save model (`SaveState`, `Robot`, `Project`, `GearProgress`, `ActiveEffect`), load/save, robot names |
-| `Research.cs` | Host-side request handling, research timing and completion, prices, yields, firing |
-| `Runner.cs` | Per-frame driver: bench interaction, bench menu rows, hover tips, host tick |
-| `Stations.cs`, `PaintShop.cs` | Station objects, asset bundle, shader fix, in-game robot painting |
-| `Net.cs` | Named messages |
-| `Shop.cs` | `CRD STORE` orders, dropship delivery (`Delivery`), kits (`Kits`) |
-| `TerminalCommands.cs`, `TerminalMenu.cs`, `Codex.cs` | Terminal pages, bench menu UI, codex and moon tables |
-| `Effects.cs`, `GearEffects.cs`, `EffectsHud.cs`, `Exoskeleton.cs`, `Lidar.cs` | Passive effects and their patches, effects list |
-| `UsableItems.cs`, `Specimens.cs`, `TrapItems.cs`, `BrokenRobotItem.cs` | Item prefabs and their behaviour |
-| `Weapons.cs`, `FreezeRay.cs` | Weapon clones, battery guns, grenades/mine, freeze and shatter |
-| `VanillaUpgrades.cs` | Vanilla upgrade application, transpilers, (stock) copies |
-| `CompanyStorage.cs`, `CompanyDecor.cs` | Items and furniture kept at the Company |
-| `ScrapMatch.cs`, `ResearchHints.cs` | Matching any scrap to the closest vanilla scrap; pick-up hints |
-| `Api.cs` | Public read-only API for other mods |
-| `LethalConfigSupport.cs` | Soft LethalConfig registration |
-| `NoTestLogInRelease.cs` | Release-only no-op `TestLog` so shared code compiles without test code |
-| `SelfTest*.cs`, `TestLog.cs`, `DebugCommands.cs` | **Debug builds only** (removed from Release by the csproj) |
+### Source files (`src/CompanyRnD/`)
+One namespace (`CompanyRnD`) throughout; folders are only for finding things, so moving a file never changes a type name, a Harmony patch, a setting, a save key or a network message. One class per file, except small Harmony patch classes kept beside the code they call. A class too big for one file is a `partial` class split by topic into `<Class>.<Part>.cs` (for example `Research.Requests.cs`); `tools/wiki_items.py` reads those as part of `<Class>.cs`. File names are unique across folders.
+
+| Folder | Files | Job |
+|---|---|---|
+| `Core/` | `Plugin.cs` | Entry point (`Plugin.Awake`), old-config migration |
+| | `Runner.cs`, `Runner.BenchMenu.cs`, `Runner.Replies.cs` | Per-frame driver (keys, bench prompts, host tick); what a bench offers and the bench menu rows; replies from the host |
+| | `SessionPatches.cs` | Lobby start, save, delete save, ship landed/left, fired: hands each game event to the code that owns it |
+| | `Findable.cs` | Clears `HideAndDontSave` on our prefabs |
+| `Config/` | `Cfg.cs` | General settings (`[Getting fired]`, `[Interface]`, `[Balance]`, …) |
+| | `Rules.cs` | Per-item settings, `RuleSet`, levels → values (gain, caps, snapping), scrap rarity on/off, sync |
+| | `LethalConfigSupport.cs` | Soft LethalConfig registration |
+| `Data/` | `GearDef.cs`, `Catalog.cs` | One gear definition; the gear table (all gear, vanilla upgrade paths, weapons, specimen gear), tags, tag guessing, external `CompanyRnD.json` |
+| | `ScrapMatch.cs` | Matching any scrap to the closest vanilla scrap |
+| `Save/` | `State.cs` | Save model (`SaveState`, `Robot`, `Project`, `Production`, `GearProgress`, `ActiveEffect`) |
+| | `Store.cs`, `Names.cs` | Loading and saving the R&D file per save slot; robot names |
+| `Research/` | `Research.cs` | Rules of research: requirements, copies needed, prices, yields, explanations |
+| | `Research.Requests.cs` | Host-side request handling (`Handle`) and giving gear effects |
+| | `Research.Progress.cs` | Time passing: finishing projects and production, leaving a moon, firing |
+| | `ResearchHints.cs` | Pick-up hints |
+| `Net/` | `Net.cs`, `Messages.cs` | Named messages; the `Request` and `Reply` payloads |
+| `Stations/` | `Stations.cs` | Station objects, asset bundle, shader fix |
+| | `Stations.Placement.cs`, `Stations.Display.cs` | Default spots at the Company; head turning, animations, scrap and gear shown on the bench |
+| | `Mover.cs`, `PaintShop.cs` | Moving a station; in-game robot painting |
+| `Company/` | `CompanyStorage.cs`, `CompanyDecor.cs` | Items and furniture kept at the Company |
+| `Shop/` | `Shop.cs`, `Delivery.cs`, `Kits.cs` | `CRD STORE` orders; dropship delivery; kits for passive gear |
+| `Ui/` | `TerminalCommands.cs`, `Codex.cs` | Terminal pages, codex and moon tables |
+| | `TerminalMenu.cs`, `Keys.cs`, `MenuInputPatches.cs` | Bench menu UI, key labels from the player's bindings, Esc/jump/crouch while it's open |
+| | `HoverTipPatch.cs`, `EffectsHud.cs` | Crosshair prompt; effects list |
+| `Effects/` | `Effects.cs`, `GearEffects.cs` | Effect levels per player, damage patch; passive gear effects run each frame |
+| | `StealthPatches.cs`, `Exoskeleton.cs`, `Lidar.cs`, `Wayfinder.cs` | Hushed Steps and Low Profile patches; Hoarding Exoskeleton; LIDAR Pulse; Wayfinder compass |
+| `Items/` | `UsableItems.cs`, `UsableItems.Looks.cs` | Usable gear prefabs and spawning; borrowed and tinted vanilla looks |
+| | `GearItem.cs`, `GearUse.cs` | The usable-gear item component; what each gadget does when used |
+| | `Specimens.cs`, `Specimens.Gear.cs`, `Specimens.Hook.cs` | Specimen Jar and specimens; specimen gear; Ceiling Hook |
+| | `TrapItems.cs`, `BrokenRobotItem.cs`, `SpawnedHeightPatch.cs` | Packed-up traps; the Broken robot scrap; resting height of spawned items |
+| `Weapons/` | `Weapons.cs`, `Weapons.Hammer.cs`, `Weapons.Grenades.cs`, `Weapons.BatteryGuns.cs` | Weapon clones; Breaching Hammer; Frag Grenade, Stun grenade upgrade and Portable Mine; battery guns |
+| | `ExactCharge.cs`, `FreezeRay.cs` | A battery gun's exact charge between syncs; freeze and shatter |
+| `Upgrades/` | `VanillaUpgrades.cs`, `VanillaUpgrades.Cooldowns.cs`, `VanillaUpgrades.Shotgun.cs` | Vanilla upgrade levels, refresh and (stock) copies; cooldown patches and transpilers; shotgun shells and damage |
+| `Integration/` | `Api.cs` | Public read-only API for other mods |
+| `Testing/` | `NoTestLogInRelease.cs` | Release-only no-op `TestLog` so shared code compiles without test code |
+| | `SelfTest*.cs`, `TestLog.cs`, `DebugCommands.cs` | **Debug builds only** (removed from Release by the csproj) |
 
 ### Modded scrap: tags and matching
 All scrap can be researched. Tags are resolved in this order, stopping at the first source that has any:
@@ -310,7 +328,7 @@ All scrap can be researched. Tags are resolved in this order, stopping at the fi
 2. Built-in patches for popular scrap mods: `src/CompanyRnD/Resources/scrap_patches.json` (embedded; item names and tags only; `tools/check_scrap_patches.py` checks them).
 3. Guesses from the item's name (word lists in `Catalog`).
 
-Any item a recipe names is matched by name. If that gives a piece of scrap no project that never runs out, it also counts as the **closest vanilla scrap** (`ScrapMatch.cs`: name words and spelling, conductive metal, two-handed). It's never matched to the Apparatus, Shotgun or Kitchen knife. The result is deterministic for the same mods and tags.
+Any item a recipe names is matched by name. If that gives a piece of scrap no project that never runs out, it also counts as the **closest vanilla scrap** (`Data/ScrapMatch.cs`: name words and spelling, conductive metal, two-handed). It's never matched to the Apparatus, Shotgun or Kitchen knife. The result is deterministic for the same mods and tags.
 
 Mods can choose their scrap's uses by shipping `CompanyRnD.json` anywhere in their plugin folder:
 ```json
@@ -386,7 +404,7 @@ Generated from the **Release** DLL (0.5.5) with a Mono.Cecil inventory of Harmon
 | 45 | `Terminal::ParsePlayerSentence` | Prefix (can skip original) | `TerminalCommands.Parse` | Handle `CRD`/`RND` commands and our own CONFIRM/DENY page; returns false (skips the original) only for those, true for everything else |
 | 46 | `Terminal::Start` | Postfix | `TerminalCommands.AddToHelp` | Add `CRD STORE` and `RND` to the terminal's HELP page |
 
-Not in Release builds: `TestLog.cs` adds logging postfixes/prefixes on `EnemyAI.HitEnemyOnLocalClient`, `EnemyAI.KillEnemy`, `EnemyAI.SetEnemyStunned`, `PlayerControllerB.DamagePlayer`, `PlayerControllerB.KillPlayer`, `Landmine.Detonate`, `Landmine.ToggleMineEnabledLocalClient`, `Turret.ToggleTurretEnabledLocalClient`, `DoorLock.UnlockDoor`, `ShotgunItem.ShootGun` and `ShotgunItem.ReloadGunEffectsClientRpc`, and `DebugCommands.cs` patches `HUDManager.SubmitChat_performed`. These exist only in Debug builds.
+Not in Release builds: `Testing/TestLog.cs` adds logging postfixes/prefixes on `EnemyAI.HitEnemyOnLocalClient`, `EnemyAI.KillEnemy`, `EnemyAI.SetEnemyStunned`, `PlayerControllerB.DamagePlayer`, `PlayerControllerB.KillPlayer`, `Landmine.Detonate`, `Landmine.ToggleMineEnabledLocalClient`, `Turret.ToggleTurretEnabledLocalClient`, `DoorLock.UnlockDoor`, `ShotgunItem.ShootGun` and `ShotgunItem.ReloadGunEffectsClientRpc`, and `Testing/DebugCommands.cs` patches `HUDManager.SubmitChat_performed`. These exist only in Debug builds.
 
 Value changes that are **not** patches: `VanillaUpgrades.Refresh` (every 2 s from `Runner`) writes `Shovel.shovelHitForce`, `KnifeItem.knifeHitForce`, flashlight bulb range/intensity, `JetpackItem.jetpackAcceleration`, `WalkieTalkie.recordingRange` and `Item.batteryUsage`, keeping the vanilla base values to restore when an upgrade is turned off; ladders and the held TZP/spray/weed-killer can are slowed in `Tick`.
 
@@ -407,7 +425,7 @@ Requirements: .NET SDK 8; a Lethal Company install; a Thunderstore Mod Manager p
 
 - `src/CompanyRnD/CompanyRnD.csproj` targets `netstandard2.1`, publicizes `Assembly-CSharp` (BepInEx.AssemblyPublicizer.MSBuild), and has no debug symbols (no local paths in the DLL).
 - Reference paths at the top of the csproj: `GameManaged` (the game's `Managed` folder), `Profile` (read-only reference profile for BepInEx/Harmony/LethalLib), `LethalConfigDll` (override with an environment variable or `-p:LethalConfigDll=...`).
-- **Configurations:** `Debug` compiles the self-test (`SelfTest*.cs`), `TestLog.cs`, `DebugCommands.cs` and `#if DEBUG` blocks. `Release` (what ships) removes those files and uses `NoTestLogInRelease.cs`.
+- **Configurations:** `Debug` compiles the self-test (`Testing/SelfTest*.cs`), `Testing/TestLog.cs`, `Testing/DebugCommands.cs` and `#if DEBUG` blocks. `Release` (what ships) removes those files and uses `Testing/NoTestLogInRelease.cs`.
 - **Auto-deploy:** every build runs the `DeployToProfile` target, which copies the DLL and bundle into the `TestProfile` (`RnD-SelfTest`) profile unless `Lethal Company.exe` is running. Redirect it with `-p:TestProfile=<folder>` if you don't want that.
 - `dotnet build -c Release` in `src/CompanyRnD`.
 - `python tools/package_release.py` builds Release, decompiles the DLL with `ilspycmd` and **refuses to package** if any test class or marker string (`SelfTest`, `TestLog`, `[RNDTEST]`, `--rnd-selftest`, `crd help`, the `Debug` config section…) is found, then writes `release/CompanyRnD-<version>.zip` (manifest, icon, `release/README.md`, changelog, licence, credits, DLL and bundle). `--check` only builds and checks; `--dll PATH` checks a given DLL (pointing it at a Debug build must fail).
@@ -423,7 +441,7 @@ Requirements: .NET SDK 8; a Lethal Company install; a Thunderstore Mod Manager p
 
 ### How a self-test run works
 1. `sh tools/selftest.sh [profile]` builds **Debug**, copies it into a mod-manager test profile and starts the game through Steam with `--rnd-selftest`. It won't start while the game is open or when the PC is short on memory. The default profile, `RnD-SelfTest`, has only BepInEx, LethalLib and Company R&D.
-2. The test driver (`SelfTest*.cs`) picks LAN and hosts on a throwaway save, the same way the Host button does.
+2. The test driver (`Testing/SelfTest*.cs`) picks LAN and hosts on a throwaway save, the same way the Host button does.
 3. **Experimentation** first: each battery weapon on a spawned Hoarding bug, the Specimen Jar on a stunned one, every usable gadget outside and the LIDAR Pulse and Trap Jammer inside, the Relay Beacon (mark and return), the Recall Beacon (inside back to the ship), packing up a switched-off turret and landmine, take-off.
 4. **In orbit:** every gear item spawns visibly; every kind of scrap has a project that never runs out; the game's own save and load of ship items is run on our items and gear keeps its uses; per-item settings are changed and put back; `CRD STORE` orders (a wrong total is refused, a real one is charged).
 5. **The Company:** research start, unlock, effect and cancel; making gear; the dropship bringing a kit; Company storage; a full robot repair (pick up a real broken robot, hand it in, wait for deadline day, check the new robot researches, makes gear and is saved).

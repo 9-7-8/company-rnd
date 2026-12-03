@@ -117,7 +117,7 @@ Use the game's tip pop-up (`HUDManager.DisplayTip`) with the header `Company R&D
 ## Code map
 | What | Where |
 |---|---|
-| Menu panel, rows, keys, styling | `src/CompanyRnD/TerminalMenu.cs` |
-| Key labels from bindings | `Keys` in `TerminalMenu.cs` |
-| Crosshair prompt and control tips | `Runner.Decide` / `Runner.ApplyTips`, shown via `HoverTipPatch` in `Effects.cs` |
+| Menu panel, rows, keys, styling | `src/CompanyRnD/Ui/TerminalMenu.cs` |
+| Key labels from bindings | `Keys` in `Ui/Keys.cs` |
+| Crosshair prompt and control tips | `Runner.Decide` / `Runner.ApplyTips`, shown via `HoverTipPatch` in `Ui/HoverTipPatch.cs` |
 | Pop-up notices | `Runner.OnReply` |
