@@ -223,21 +223,5 @@ namespace CompanyRnD
 
         /// <summary>What the crosshair hover tip should say this frame (shown by HoverTipPatch, in the game's own style).</summary>
         public static string HoverTip => TerminalMenu.IsOpen ? null : atBase ? prompt : TrapItems.Prompt;
-
-        static class Styles
-        {
-            static GUIStyle prompt;
-            public static GUIStyle Prompt
-            {
-                get
-                {
-                    if (prompt != null) return prompt;
-                    var bg = new Texture2D(1, 1); bg.SetPixel(0, 0, new Color(0, 0, 0, 0.6f)); bg.Apply();
-                    prompt = new GUIStyle(GUI.skin.label) { fontSize = 18, alignment = TextAnchor.MiddleCenter, wordWrap = true };
-                    prompt.normal.textColor = new Color(1f, 0.42f, 0f); prompt.normal.background = bg;
-                    return prompt;
-                }
-            }
-        }
     }
 }
