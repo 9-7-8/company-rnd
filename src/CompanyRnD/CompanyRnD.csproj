@@ -56,7 +56,7 @@
   <!-- Test code only in Debug builds (Thunderstore: no test harness in release builds, 2026-12-02).
        Release builds use NoTestLogInRelease.cs instead; tools/package_release.py builds Release and checks the DLL. -->
   <ItemGroup Condition="'$(Configuration)' != 'Debug'">
-    <Compile Remove="SelfTest*.cs;TestLog.cs;DebugCommands.cs" />
+    <Compile Remove="Testing\SelfTest*.cs;Testing\TestLog.cs;Testing\DebugCommands.cs" />
   </ItemGroup>
 
   <ItemGroup>

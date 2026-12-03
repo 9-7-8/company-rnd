@@ -53,7 +53,7 @@ if "Build succeeded" not in build.stdout:
 print("release build OK")
 check(os.path.join(R, "src/CompanyRnD/bin/Release/netstandard2.1/CompanyRnD.dll"))
 if "--check" in sys.argv: sys.exit(0)
-plugin = open(os.path.join(R, "src/CompanyRnD/Plugin.cs"), encoding="utf-8").read()
+plugin = open(os.path.join(R, "src/CompanyRnD/Core/Plugin.cs"), encoding="utf-8").read()
 version = re.search(r'Version = "([0-9.]+)"', plugin).group(1)
 
 manifest = {
