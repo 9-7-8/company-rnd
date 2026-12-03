@@ -6,7 +6,7 @@ This is the handwritten text for the wiki's item pages. tools/wiki_items.py puts
   Effect path (what the effect path changes) and Finding it (in Best moons, for items that aren't in the moons' normal scrap).
 
 # Featherfall
-@code Effects.cs:DamagePatch.Prefix Effects.cs:Effects.LevelOf Effects.cs:Effects.Affecting Shop.cs:Kits.OnHost Shop.cs:KitItem.ItemActivate
+@code Effects.cs:DamagePatch.Prefix Effects.cs:Effects.LevelOf Effects.cs:Effects.Affecting Kits.cs:Kits.OnHost Kits.cs:KitItem.ItemActivate
 ## What it does
 It reduces the damage you take from falling. At its highest level, you don't take any fall damage.
 ## Effect path
@@ -32,7 +32,7 @@ Once it's turned on, it works by itself. You don't need to hold or press anythin
 - It doesn't stop anything that kills you outright.
 
 # Hushed Steps
-@code GearEffects.cs:HushedStepsPatch.Prefix Effects.cs:Effects.LevelOf
+@code StealthPatches.cs:HushedStepsPatch.Prefix Effects.cs:Effects.LevelOf
 ## What it does
 It makes noises near you quieter to enemies, and they don't reach as far. It isn't just for footsteps. It works on any noise made within 1.5 m of you, if enemies would hear it using the game's normal noise function.
 ## Effect path
@@ -46,7 +46,7 @@ Once it's turned on, it works by itself. You don't need to hold or press anythin
 - **[Low Profile](Item-Low-Profile.md):** that makes you harder to see, so the two work separately.
 
 # Low Profile
-@code GearEffects.cs:LowProfilePatch.Hidden GearEffects.cs:LowProfilePatch.One GearEffects.cs:LowProfilePatch.Closest GearEffects.cs:LowProfilePatch.All GearEffects.cs:LowProfilePatch.AllNonAlloc Effects.cs:Effects.LevelOf
+@code StealthPatches.cs:LowProfilePatch.Hidden StealthPatches.cs:LowProfilePatch.One StealthPatches.cs:LowProfilePatch.Closest StealthPatches.cs:LowProfilePatch.All StealthPatches.cs:LowProfilePatch.AllNonAlloc Effects.cs:Effects.LevelOf
 ## What it does
 It makes enemies need to be closer before they can see you. It changes four of the game's line-of-sight checks.
 ## Effect path
@@ -72,7 +72,7 @@ Press **H** to turn it on or off. You can change the key with `HeadlampKey` in [
 - Turning off the light doesn't stop the time it has left.
 
 # Wayfinder
-@code GearEffects.cs:Wayfinder.Update Effects.cs:Effects.LevelOf
+@code Wayfinder.cs:Wayfinder.Update Effects.cs:Effects.LevelOf
 ## What it does
 It shows a bar at the top of your screen that points towards entrances and exits.
 ## Effect path
@@ -126,7 +126,7 @@ Once it's turned on, it works by itself. You don't need to hold or press anythin
 - **[Ceiling Hook](Item-Ceiling-Hook.md):** that moves you towards a surface. The vest doesn't change how far or fast it pulls you.
 
 # Recall Beacon
-@code UsableItems.cs:GearUse.Recall UsableItems.cs:GearUse.Use UsableItems.cs:GearItem.Update
+@code GearUse.cs:GearUse.Recall GearUse.cs:GearUse.Use GearItem.cs:GearItem.Update
 ## What it does
 It teleports you back to the ship. It works outside and inside the facility.
 ## Effect path
@@ -138,7 +138,7 @@ Hold it and left-click. It uses up one of its uses before it teleports you. At l
 - Each player needs to use a beacon themselves. It only teleports the player who uses it.
 
 # Relay Beacon
-@code UsableItems.cs:GearUse.Relay UsableItems.cs:GearUse.Use UsableItems.cs:GearItem.GetItemDataToSave UsableItems.cs:GearItem.LoadItemSaveData
+@code GearUse.cs:GearUse.Relay GearUse.cs:GearUse.Use GearItem.cs:GearItem.GetItemDataToSave GearItem.cs:GearItem.LoadItemSaveData
 ## What it does
 Its first use marks where you're standing. Use it again to teleport back to that spot.
 ## Effect path
@@ -155,7 +155,7 @@ If it has uses left, you can return to the same spot again. You can't mark a new
 **Use a new beacon on each moon.** Leaving a moon doesn't clear the spot, so the old beacon would send you to the same map coordinates on the next one. The spot isn't saved.
 
 # LIDAR Pulse
-@code Lidar.cs:Lidar.Pulse UsableItems.cs:GearUse.Use
+@code Lidar.cs:Lidar.Pulse GearUse.cs:GearUse.Use
 ## What it does
 It covers nearby walls, floors and ceilings with glowing dots. Only you can see them.
 ## Effect path
@@ -167,7 +167,7 @@ Hold it and left-click. The dots stay where they were made. They don't move when
 - **[Wayfinder](Item-Wayfinder.md):** that points towards doors, while this shows the shape of the area. They don't change each other.
 
 # Trap Jammer
-@code UsableItems.cs:GearUse.OnHost UsableItems.cs:GearUse.Rearm UsableItems.cs:GearUse.Jam TrapItems.cs:TrapItems.ItemFor
+@code GearUse.cs:GearUse.OnHost GearUse.cs:GearUse.Rearm GearUse.cs:GearUse.Jam TrapItems.cs:TrapItems.ItemFor
 ## What it does
 It switches off nearby turrets and landmines for a while, even through walls.
 ## Effect path
@@ -180,7 +180,7 @@ Hold it and left-click. It switches off every active turret and landmine in rang
 - If you pack up a trap, it's gone, so it doesn't switch back on.
 
 # Scare Horn
-@code UsableItems.cs:GearUse.OnHost Weapons.cs:Weapons.StunAll Weapons.cs:Weapons.StunHere
+@code GearUse.cs:GearUse.OnHost Weapons.cs:Weapons.StunAll Weapons.cs:Weapons.StunHere
 ## What it does
 It tries to stun every living enemy in range, even through walls. It also makes a loud noise.
 ## Effect path
@@ -193,7 +193,7 @@ Hold it and left-click. **Enemies can hear its noise up to 30 m away**, unless s
 - **[Freeze Ray](Item-Freeze-Ray.md):** the horn's stun isn't the same as being frozen, so it doesn't make enemies take double damage.
 
 # Stim Shot
-@code UsableItems.cs:GearUse.Stim UsableItems.cs:GearUse.Use
+@code GearUse.cs:GearUse.Stim GearUse.cs:GearUse.Use
 ## What it does
 It fills your stamina and makes you faster for a while.
 ## Effect path
@@ -205,7 +205,7 @@ Hold it and left-click. Your stamina fills up, then doesn't drop below 60% until
 - **[Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md):** that makes your items feel lighter. The Stim Shot changes your movement speed instead, so they work separately. The game decides how both affect your final speed.
 
 # Flare Pack
-@code UsableItems.cs:GearUse.Flare UsableItems.cs:GearUse.OnHost UsableItems.cs:GearUse.Use
+@code GearUse.cs:GearUse.Flare GearUse.cs:GearUse.OnHost GearUse.cs:GearUse.Use
 ## What it does
 It drops a bright red light that everyone can see.
 ## Effect path
@@ -217,7 +217,7 @@ Hold it and left-click. The flare appears 0.6 m in front of you, and its light r
 - **[Headlamp](Item-Headlamp.md):** that light moves with you, but a flare stays where it is. They don't change each other.
 
 # Specimen Jar
-@code Specimens.cs:Specimens.CanJar Specimens.cs:Specimens.HostJar UsableItems.cs:GearUse.Use Weapons.cs:Weapons.IsShrunk
+@code Specimens.cs:Specimens.CanJar Specimens.cs:Specimens.HostJar GearUse.cs:GearUse.Use Weapons.cs:Weapons.IsShrunk
 ## What it does
 It catches small creatures as specimens, and takes tissue samples from big ones. You can research or sell what you get.
 ## Effect path
@@ -235,7 +235,7 @@ The jar only checks the closest creature it can reach. If it can't use that one,
 - [Specimens](Specimens.md) lists the 7 small creatures and 4 big ones it works with.
 
 # Spore Bomb
-@code Specimens.cs:Specimens.OnHost Specimens.cs:Specimens.Placed Specimens.cs:Specimens.Unseen Specimens.cs:PlacedThing.LateUpdate UsableItems.cs:GearUse.Use
+@code Specimens.cs:Specimens.OnHost Specimens.cs:Specimens.Placed Specimens.cs:Specimens.Unseen Specimens.cs:PlacedThing.LateUpdate GearUse.cs:GearUse.Use
 ## What it does
 It makes a cloud where you're standing. Players inside it are hidden from four of the game's line-of-sight checks.
 ## Effect path
@@ -250,7 +250,7 @@ Hold it and left-click. You're hidden while you're inside the cloud. Other playe
 Catch a Spore lizard with a [Specimen Jar](Item-Specimen-Jar.md). That page lists the best moons for making the jar. These numbers don't cover where creatures appear.
 
 # Slime Trap
-@code Specimens.cs:Specimens.OnHost Specimens.cs:Specimens.Placed Specimens.cs:PlacedThing.LateUpdate UsableItems.cs:GearUse.Use
+@code Specimens.cs:Specimens.OnHost Specimens.cs:Specimens.Placed Specimens.cs:PlacedThing.LateUpdate GearUse.cs:GearUse.Use
 ## What it does
 It makes a puddle that slows enemies, but not players.
 ## Effect path
@@ -265,7 +265,7 @@ Hold it and left-click. The puddle appears on the ground 1.2 m in front of you. 
 Catch a Hygrodere with a [Specimen Jar](Item-Specimen-Jar.md). That page lists the best moons for making the jar. These numbers don't cover where creatures appear.
 
 # Ceiling Hook
-@code Specimens.cs:Specimens.Hook Specimens.cs:Specimens.Pull Specimens.cs:Specimens.PullAfter UsableItems.cs:GearUse.Use
+@code Specimens.cs:Specimens.Hook Specimens.cs:Specimens.Pull Specimens.cs:Specimens.PullAfter GearUse.cs:GearUse.Use
 ## What it does
 It pulls you towards the surface you're looking at, such as a ledge or ceiling.
 ## Effect path
@@ -281,7 +281,7 @@ Look at a surface and left-click. After 0.15 seconds, it pulls you at up to 18 m
 Catch a Snare flea with a [Specimen Jar](Item-Specimen-Jar.md). That page lists the best moons for making the jar. These numbers don't cover where creatures appear.
 
 # Shade Cloak
-@code Specimens.cs:Specimens.Cloak Specimens.cs:Specimens.Unseen Specimens.cs:Specimens.OnHost UsableItems.cs:GearUse.Use
+@code Specimens.cs:Specimens.Cloak Specimens.cs:Specimens.Unseen Specimens.cs:Specimens.OnHost GearUse.cs:GearUse.Use
 ## What it does
 It hides you from four of the game's line-of-sight checks for a short time.
 ## Effect path
@@ -296,7 +296,7 @@ Hold it and left-click. You can put it away while the effect lasts. Using anothe
 Catch a Bracken with a [Specimen Jar](Item-Specimen-Jar.md). That page lists the best moons for making the jar. These numbers don't cover where creatures appear.
 
 # Stasis Mine
-@code Specimens.cs:Specimens.OnHost Specimens.cs:Specimens.Placed Specimens.cs:PlacedThing.LateUpdate UsableItems.cs:GearUse.Use Weapons.cs:Weapons.StunAll
+@code Specimens.cs:Specimens.OnHost Specimens.cs:Specimens.Placed Specimens.cs:PlacedThing.LateUpdate GearUse.cs:GearUse.Use Weapons.cs:Weapons.StunAll
 ## What it does
 It stuns the first living enemy that gets close, then disappears.
 ## Effect path
@@ -311,7 +311,7 @@ Hold it and left-click. The mine appears on the ground 1.2 m in front of you. It
 Catch a Coil-head with a [Specimen Jar](Item-Specimen-Jar.md). That page lists the best moons for making the jar. These numbers don't cover where creatures appear.
 
 # Music Box Decoy
-@code Specimens.cs:Specimens.OnHost Specimens.cs:Specimens.Placed Specimens.cs:PlacedThing.LateUpdate UsableItems.cs:GearUse.Use
+@code Specimens.cs:Specimens.OnHost Specimens.cs:Specimens.Placed Specimens.cs:PlacedThing.LateUpdate GearUse.cs:GearUse.Use
 ## What it does
 It plays a tune, and makes a noise that enemies can hear. How each enemy reacts depends on the game.
 ## Effect path
