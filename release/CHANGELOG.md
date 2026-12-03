@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Removed the `KeepCosmetics` setting, which never did anything (the mod has nothing of that kind to keep). An old line for it in your settings file is simply ignored.
+
 ## 0.5.5
 - Test code is no longer included in the release build. No changes to how the mod plays.
 

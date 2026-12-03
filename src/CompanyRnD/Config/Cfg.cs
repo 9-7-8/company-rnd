@@ -9,7 +9,7 @@ namespace CompanyRnD
 
     internal class Cfg
     {
-        public ConfigEntry<bool> KeepGear, KeepScrap, KeepUpgrades, KeepCosmetics;
+        public ConfigEntry<bool> KeepGear, KeepScrap, KeepUpgrades;
         public ConfigEntry<ResearchOnFiring> FiredResearch;
         public ConfigEntry<bool> AnyoneCanUse;
         public ConfigEntry<float> CostCurveBase;
@@ -31,7 +31,6 @@ namespace CompanyRnD
             KeepGear = c.Bind("Getting fired", "KeepGear", true, "Keep players' active gear effects when the crew is fired.");
             KeepScrap = c.Bind("Getting fired", "KeepScrap", true, "Keep scrap and specimens stored at the Company when fired.");
             KeepUpgrades = c.Bind("Getting fired", "KeepUpgrades", true, "Keep research unlocks and levels when fired.");
-            KeepCosmetics = c.Bind("Getting fired", "KeepCosmetics", true, "Keep shelves and displays when fired. (Arrives in a later version.)");
             FiredResearch = c.Bind("Getting fired", "ResearchInProgress", ResearchOnFiring.Keep, "What happens to research in progress when fired: Keep, Restart (starts its timer again) or Delete.");
             HeadlampKey = c.Bind("Interface", "HeadlampKey", "H", "Key that turns your Headlamp on and off (a key name like H, L or F1).");
             ShowEffects = c.Bind("Interface", "ShowEffects", true, "Show the list of this mod's effects on you and how long each has left. If false, it never shows.");
