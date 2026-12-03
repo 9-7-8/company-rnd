@@ -96,7 +96,7 @@ The Company moon becomes your research base. Robots stand at benches outside the
 
 ## Testing
 - **Played by hand:** early builds, by one player.
-- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.5.3 (160 of 160). 0.5.4 only adds LethalConfig support.
+- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.5.3 (160 of 160). 0.5.4 only adds LethalConfig support. 0.5.5 only takes the test code out of the release build, and that build hasn't been run in the game.
 - **Multiplayer hasn't been tested yet.** No one has played it with a second player.
 
 Every run is listed in [TESTING.md on GitHub](https://github.com/9-7-8/company-rnd/blob/master/TESTING.md).
