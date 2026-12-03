@@ -61,12 +61,34 @@ def clean(text):
     return "".join(out)
 
 
+def code_files():
+    """{file name: path} for every .cs file under src/CompanyRnD. Files sit in folders by topic, but names are unique, so
+    "Research.cs" is enough to find one. A big class is split into partial files called <Class>.<Part>.cs
+    (Research.Requests.cs): those count as part of <Class>.cs here, so names like "Research.cs:Research.Handle" keep working."""
+    found = {}
+    for top, dirs, files in os.walk(CODE):
+        dirs[:] = [d for d in dirs if d not in ("bin", "obj")]
+        for f in files:
+            if not f.endswith(".cs"): continue
+            if f in found: raise Stop(f"two files in src/CompanyRnD are called {f}")
+            found[f] = os.path.join(top, f)
+    return found
+
+
+def families():
+    """{"Research.cs": [paths of Research.cs, Research.Requests.cs, ...]}: each file with its partial parts."""
+    out = {}
+    for f, path in sorted(code_files().items(), key=lambda x: (x[0].split(".")[0], x[0].count("."), x[0])):
+        out.setdefault(f.split(".")[0] + ".cs", []).append(path)
+    return out
+
+
 cache = {}
 def cs(name):
     if name not in cache:
-        path = os.path.join(CODE, name)
-        if not os.path.isfile(path): raise Stop(f"{name} isn't in src/CompanyRnD")
-        cache[name] = clean(open(path, encoding="utf-8-sig").read())
+        paths = families().get(name)
+        if not paths or not os.path.basename(paths[0]) == name: raise Stop(f"{name} isn't in src/CompanyRnD")
+        cache[name] = "\n".join(clean(open(p, encoding="utf-8-sig").read()) for p in paths)
     return cache[name]
 
 
@@ -107,10 +129,12 @@ def source(spec):
     file, name = spec.split(":")
     owner, member = name.split(".")
     text = cs(file)
-    m = re.search(rf"\bclass {owner}\b", text)
-    if not m: raise Stop(f"{spec}: there's no class {owner} in {file}")
-    start = text.index("{", m.end())
-    body = text[start + 1:closing(text, start)]
+    bodies = []
+    for m in re.finditer(rf"\bclass {owner}\b", text):   # a partial class has one body per file
+        start = text.index("{", m.end())
+        bodies.append(text[start + 1:closing(text, start)])
+    if not bodies: raise Stop(f"{spec}: there's no class {owner} in {file}")
+    body = "\n".join(bodies)
     found = []
     # a member starts a line, or comes after ; { } or an attribute
     for m in re.finditer(rf"(?:^|[;{{}}\]])[ \t]*((?:[\w<>\[\],.?()]+[ \t]+)+){member}\b[ \t]*(?=[(={{;]|=>)", body, re.M):
@@ -1059,7 +1083,7 @@ def messages():
     """Text the mod can show players: ["File.cs: the text"]. Codex notes and item descriptions are data, so they're left out
     (the item pages cover what each item does)."""
     out = []
-    for f in sorted(x for x in os.listdir(CODE) if x.endswith(".cs") and not NOT_FOR_PLAYERS.match(x)):
+    for f in sorted(x for x in families() if not NOT_FOR_PLAYERS.match(x)):
         text = cs(f)
         if f == "Codex.cs": text = text[:text.index("> Lore =")] + text[text.index("string For("):]
         if f == "Catalog.cs": text = source("Catalog.cs:Catalog.Summary")

@@ -7,7 +7,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 norm = lambda s: "".join(c for c in s.lower() if c.isalnum())
 src = lambda f: open(os.path.join(R, "src", "CompanyRnD", f), encoding="utf-8").read()
-catalog = src("Catalog.cs")
+catalog = src(os.path.join("Data", "Catalog.cs"))
 tags = {t for m in re.findall(r"Tags = new\[\] \{([^}]*)\}", catalog) for t in re.findall(r'"([a-z]+)"', m)}
 tags |= set(re.findall(r'(?m)^            V\("[^"]+", "[^"]+", "([a-z]+)"', catalog))
 patches = json.loads(src(os.path.join("Resources", "scrap_patches.json")))
