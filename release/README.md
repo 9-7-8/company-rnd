@@ -21,7 +21,7 @@
 Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster reloads), zap gun, stun grenade, jetpack, walkie-talkie, boombox, extension ladder, lockpicker, TZP-Inhalant, spray paint, weed killer and radar booster. Put the item itself on a bench, **or scrap that goes with it**: a dust pan for the shovel, a V-type engine for the jetpack, a painting for spray paint. No more buying shovels just to upgrade shovels. Flashlights get brighter, reach further and last longer.
 
 ## New gear and weapons to unlock
-**Gear you wear:** Featherfall (less fall damage, down to none), Plating (less damage taken), Hushed Steps and Low Profile (enemies hear and see you from less far away), a hands-free Headlamp, a Wayfinder compass bar that points to the exits, Fog Vision, a Float Vest, and a Hoarding Exoskeleton that makes what you carry feel lighter.
+**Upgrades your whole crew keeps for good:** Featherfall (less fall damage, down to none), Plating (less damage taken), Hushed Steps and Low Profile (enemies hear and see you from less far away), a hands-free Headlamp, a Wayfinder compass bar that points to the exits, Fog Vision, a Float Vest, and a Hoarding Exoskeleton that makes what you carry feel lighter. **Research one once and it works for everyone for the rest of the game.** No re-buying, no running out: the quota you spent on it pays off every run after.
 
 **Gear you use:** a Recall Beacon that teleports you to the ship, a Relay Beacon to mark a spot and jump back to it, a LIDAR Pulse that lights up every wall around you, a Trap Jammer that shuts off turrets and mines, a Scare Horn that stuns everything nearby, a Stim Shot for full stamina and a burst of speed, and a long-burning Flare Pack.
 
@@ -35,13 +35,13 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 
 **Bring traps home:** switch off a turret or landmine (with the Trap Jammer or the ship's terminal), then hold your interact key on it. It becomes heavy scrap you can research or sell.
 
-**Find more robots:** every moon has at least one broken robot to find. Repair it and your base gets another robot.
+**Find more robots:** every moon has at least one broken robot, waiting a short walk inside the facility entrance, so you'll run into it on your way in. Repair it and your base gets another robot.
 
 ## How it works
 1. **Find the scrap you want.** The terminal (`RND`) shows which scrap researches into what, and which moons it turns up on.
 2. **Put it on a research bench.** At the Company, hold the scrap and look at an idle bench: **E** puts it down, **R** picks what it goes towards. The scrap is the price; there's no credit fee, and you can take it back the same day.
 3. **It's done on deadline day.** Research finishes on the next 100% buying day. Walk up to the robot and press **E** to see what it made, and it celebrates.
-4. **Get the gear:** buy it with ship credits from `CRD STORE` on the terminal and it comes by **dropship**, or let a robot **make** it for free by the next deadline.
+4. **Get the gear:** upgrades like Plating and Featherfall are yours for good the moment you see the result. Gear you carry: buy it with ship credits from `CRD STORE` on the terminal and it comes by **dropship**, or let a robot **make** it for free by the next deadline.
 
 ![The ship's terminal showing the Company R&D store](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/terminal-store.jpg)
 
@@ -53,7 +53,7 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 - **"Upgrade my shovel / shotgun / flashlight in Lethal Company":** every vanilla item has upgrade paths, with no cap.
 - **"Flashlight battery runs out too fast" / "dying to fall damage" / "can't find the exit":** research longer-lasting flashlights, Featherfall and the Wayfinder.
 - **"Need more weapons in Lethal Company":** a hammer, grenades, mines, an SMG and three ray guns.
-- **"Want progression like Lategame Upgrades, but earned with scrap":** it's tested alongside Lategame Upgrades, and similar effects stack. Passive upgrades can work for one player or the whole crew.
+- **"Want progression like Lategame Upgrades, but earned with scrap":** researched upgrades are permanent and work for the whole crew. It's tested alongside Lategame Upgrades, and similar effects stack.
 - **"Modded scrap is useless besides selling":** popular scrap mods have hand-picked research uses, and all other modded scrap gets uses from its name.
 
 ## Plays well with other mods
@@ -66,7 +66,6 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 ## Make it your own
 Settings are in `BepInEx/config/nine78.companyrnd.cfg`. With LethalConfig installed they also appear in its in-game menu.
 - **Getting fired:** by default you keep your research. You choose what's kept.
-- **Individual or crew-wide upgrades:** each passive upgrade, such as Hushed Steps or Featherfall, can work only for the player who turned it on (the default) or for the whole crew. Crew-wide ones cost more by default, scaled by the number of players, and you can change that.
 - **For modpack makers:** every item, specimen and vanilla upgrade can be turned off, and each upgrade path's scrap cost and gain per level can be set. The host's settings apply to everyone, and the defaults change nothing.
 - **Effects list:** see which effects are on you and how long they last; **J** hides it, and the config can turn it off or change the key.
 
