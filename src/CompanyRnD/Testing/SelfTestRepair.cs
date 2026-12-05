@@ -114,7 +114,7 @@ namespace CompanyRnD
             Check("new robot: finishes research", () => bot.Current != null ? "still researching" : shovel.EffectLevel > level || shovel.EffectCopies > copies ? null : "nothing improved");
 
             // ...and making gear
-            var make = FirstPlainGear();
+            var make = FirstShopGear(); // passives aren't made any more (2026-12-05)
             Net.Send(new Request { Type = "make", Robot = n, GearId = make.Id });
             yield return new WaitForSecondsRealtime(1.5f);
             Check("new robot: starts making gear", () => bot.Making?.GearId == make.Id ? null : "didn't start");

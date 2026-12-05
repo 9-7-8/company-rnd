@@ -27,8 +27,13 @@ namespace CompanyRnD
             if (g.Battery > 0) return new[] { "effect", "cooldown" };          // damage, battery per shot
             if (g.SpawnItem != null) return new[] { "effect", "yield" };
             if (g.Look != null) return new[] { "effect", "duration", "yield", "cooldown" };
-            return new[] { "effect", "duration" };
+            return new[] { "effect" }; // passive: permanent once researched (the user, 2026-12-05), so no duration path
         }
+
+        /// <summary>Passive upgrades (not gear you carry): Featherfall, Plating, Hushed Steps, Low Profile, Headlamp,
+        /// Wayfinder, Fog Vision, Hoarding Exoskeleton, Float Vest. Once researched at a robot they work for the whole crew
+        /// for the rest of the save, at the researched effect level (the user, 2026-12-05).</summary>
+        public static bool IsPassive(GearDef g) => g != null && g.Id != "robot" && g.Vanilla == null && g.Look == null && g.SpawnItem == null;
         /// <summary>Does it have this track, and is it on? (The config can turn gear, or one of its tracks, off.)</summary>
         public static bool Has(GearDef g, string track) => System.Array.IndexOf(AllTracks(g), track) >= 0 && Rules.On(g.Id) && Rules.Gain(g.Id, track) > 0f;
 
@@ -47,7 +52,7 @@ namespace CompanyRnD
             if (g.Battery > 0) return $"{d}, {Weapons.Shots(g, p.CooldownLevel)} shots per charge";
             if (g.SpawnItem != null) return Research.AtATime(g, p) > 1 ? $"{d}, {Research.AtATime(g, p)} at a time" : d;
             if (g.Look != null) return $"{d}, {Research.UsesName(g.Id, p.DurationLevel)}, {Research.AtATime(g, p)} at a time, {Research.CooldownFor(g, p.CooldownLevel):0.#} s recharge";
-            return $"{d}, lasts {Research.DurationName(g, p.DurationLevel)}" + (Rules.IsGlobal(g.Id) ? ", works for the whole crew" : "");
+            return $"{d}, permanent for the whole crew";
         }
 
         // Version 1 gear: two passive effects bought at the bench, applied to the buyer.

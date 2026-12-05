@@ -24,7 +24,7 @@ namespace CompanyRnD
             var list = new List<Entry>();
             foreach (var g in Catalog.Active)
             {
-                if (g.Id == "robot" || g.Vanilla != null) continue;
+                if (g.Id == "robot" || g.Vanilla != null || Catalog.IsPassive(g)) continue; // passives are permanent once researched
                 var p = Store.S.Progress(g.Id);
                 if (!p.Unlocked) continue;
                 list.Add(new Entry { Id = g.Id, Name = g.Name, About = Catalog.Summary(g, p), Price = Research.Price(g, p), Items = ItemsFor(g, p) });

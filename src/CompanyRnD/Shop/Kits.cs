@@ -5,13 +5,14 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Passive gear isn't something you carry, so a bought one comes as a kit: pick it up and use it (LMB) to turn
-    /// the effect on for yourself. It works at the levels researched when it's used, like other gear.</summary>
+    /// <summary>Passive gear isn't something you carry, so a bought one came as a kit: pick it up and use it (LMB) to turn
+    /// the effect on for yourself. Since 2026-12-05 researched passive upgrades are permanent for the whole crew and kits
+    /// are no longer sold or made; the kit items stay registered (saves store items by their place in the item list), and
+    /// a kit left over in an old save just says the crew already has it.</summary>
     internal static class Kits
     {
         public static string NameFor(GearDef g) => g.Name + " kit";
-        public static IEnumerable<GearDef> Passive =>
-            Catalog.Gear.Where(g => g.Id != "robot" && g.Vanilla == null && g.Look == null && g.SpawnItem == null);
+        public static IEnumerable<GearDef> Passive => Catalog.Gear.Where(Catalog.IsPassive);
 
         static bool registered;
         /// <summary>After everything else the mod adds, weapons included: saves store items by their place in the list.</summary>
@@ -53,7 +54,8 @@ namespace CompanyRnD
             if (g == null) return;
             var key = Effects.PlayerKey(playerHeldBy);
             string no = !Rules.On(GearId) ? "The host has turned this item off."
-                : !Research.WouldImprove(key, g) ? $"{(Rules.IsGlobal(GearId) ? "The crew already has" : "You already have")} this, and it's at least as good. Keep the kit for later." : null;
+                : Effects.ResearchedLevel(GearId) > 0 ? "Researched upgrades are permanent for the whole crew now. You don't need the kit."
+                : !Research.WouldImprove(key, g) ? "You already have this, and it's at least as good. Keep the kit for later." : null;
             if (no != null) { HUDManager.Instance?.DisplayTip(g.Name, no, false, false, ""); return; }
             Net.Send(new Request { Type = "usekit", Name = NetworkObjectId.ToString(), Player = key, Slot = playerHeldBy.currentItemSlot });
         }

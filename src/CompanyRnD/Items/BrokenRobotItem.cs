@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using UnityEngine.AI;
 using LethalLib.Modules;
 using NetworkPrefabs = LethalLib.Modules.NetworkPrefabs;
 using Unity.Netcode;
@@ -125,6 +127,9 @@ namespace CompanyRnD
     [HarmonyPatch(typeof(RoundManager), "waitForScrapToSpawnToSync")]
     internal static class BrokenRobotOnEveryMoon
     {
+        /// <summary>At the last landing: how many the game spawned by chance and we moved near an entrance, and whether we added the guaranteed one.</summary>
+        internal static int MovedLast, AddedLast;
+
         [HarmonyPriority(Priority.Last)] // after other mods have changed the list
         static void Prefix(RoundManager __instance, ref NetworkObjectReference[] spawnedScrap, ref int[] scrapValues)
         {
@@ -132,25 +137,54 @@ namespace CompanyRnD
             {
                 var item = BrokenRobotItem.Item;
                 if (!Net.IsHost || item == null || Research.AtCompany || spawnedScrap == null || scrapValues == null || spawnedScrap.Length != scrapValues.Length
-                    || !Rules.ItemOn(BrokenRobotItem.ItemName) || !Rules.On("robot")) return;
-                if (spawnedScrap.Any(r => r.TryGet(out var o) && o.GetComponent<GrabbableObject>()?.itemProperties == item)) return;
+                    || !Rules.ItemOn(BrokenRobotItem.ItemName)) return;
 
                 // its own random numbers, so the game's (and what else they decide) stay the same
                 var rng = new System.Random(StartOfRound.Instance.randomMapSeed + 978);
-                if (!Spot(__instance, rng, out var at)) { Plugin.Log.LogWarning("No place on this moon for a broken robot"); return; }
+                var entrances = NearEntrance.Entrances();
+                int placed = 0;
+                MovedLast = 0; AddedLast = 0;
+
+                // the ones the game spawned by chance: moved near an entrance (the user, 2026-12-05: so players find them).
+                // An item can't be moved for other players once it's spawned, so it's swapped for a new one there, same value.
+                for (int i = 0; i < spawnedScrap.Length; i++)
+                {
+                    if (!spawnedScrap[i].TryGet(out var old) || old.GetComponent<GrabbableObject>()?.itemProperties != item) continue;
+                    if (!NearEntrance.Spot(__instance, rng, entrances, placed, out var to)) break; // no entrance found: leave them where they are
+                    var moved = SpawnAt(__instance, item, to, scrapValues[i]);
+                    old.Despawn(true);
+                    spawnedScrap[i] = moved;
+                    TestLog.Log("ROBOT", $"moved_near_entrance at={TestLog.P(to)} value={scrapValues[i]} entrance={NearEntrance.LastEntrance} dist={NearEntrance.LastDistance:0.0}");
+                    placed++;
+                }
+                MovedLast = placed;
+                if (placed > 0) Plugin.Log.LogInfo($"Moved {placed} broken robot(s) near the facility's entrances");
+                if (placed > 0 || spawnedScrap.Any(r => r.TryGet(out var o) && o.GetComponent<GrabbableObject>()?.itemProperties == item)) return;
+
+                // none at all: the guaranteed one (only while repair is on), near the main entrance
+                if (!Rules.On("robot")) return;
+                bool near = NearEntrance.Spot(__instance, rng, entrances, 0, out var at);
+                if (!near && !Spot(__instance, rng, out at)) { Plugin.Log.LogWarning("No place on this moon for a broken robot"); return; }
                 int value = (int)(rng.Next(item.minValue, item.maxValue) * __instance.scrapValueMultiplier);
-                var go = Object.Instantiate(item.spawnPrefab, at + Vector3.up * item.verticalOffset, Quaternion.Euler(item.restingRotation), __instance.spawnedScrapContainer);
-                var g = go.GetComponent<GrabbableObject>();
-                g.fallTime = 0f;
-                g.scrapValue = value;
-                var no = go.GetComponent<NetworkObject>();
-                no.Spawn();
-                spawnedScrap = spawnedScrap.Append((NetworkObjectReference)no).ToArray();
+                var no = SpawnAt(__instance, item, at, value);
+                spawnedScrap = spawnedScrap.Append(no).ToArray();
                 scrapValues = scrapValues.Append(value).ToArray();
-                Plugin.Log.LogInfo($"No broken robot on this moon: added one (${value})");
-                TestLog.Log("ROBOT", $"guaranteed at={TestLog.P(at)} value={value}");
+                AddedLast = 1;
+                Plugin.Log.LogInfo($"No broken robot on this moon: added one (${value}){(near ? $" {NearEntrance.LastDistance:0} m from the {NearEntrance.LastEntrance}" : ", anywhere (no entrance found)")}");
+                TestLog.Log("ROBOT", $"guaranteed at={TestLog.P(at)} value={value} near_entrance={near} entrance={NearEntrance.LastEntrance} dist={NearEntrance.LastDistance:0.0}");
             }
             catch (System.Exception e) { Plugin.Log.LogError($"Couldn't add a broken robot to this moon: {e}"); } // the game's own scrap still has to be sent
+        }
+
+        static NetworkObjectReference SpawnAt(RoundManager rm, Item item, Vector3 at, int value)
+        {
+            var go = Object.Instantiate(item.spawnPrefab, at + Vector3.up * item.verticalOffset, Quaternion.Euler(item.restingRotation), rm.spawnedScrapContainer);
+            var g = go.GetComponent<GrabbableObject>();
+            g.fallTime = 0f;
+            g.scrapValue = value;
+            var no = go.GetComponent<NetworkObject>();
+            no.Spawn();
+            return no;
         }
 
         /// <summary>One of the moon's own scrap spots, an unused one if there is one; otherwise somewhere enemies walk.</summary>
@@ -181,6 +215,83 @@ namespace CompanyRnD
                 return true;
             }
             return false;
+        }
+    }
+
+    /// <summary>Where broken robots go (the user, 2026-12-05: "spawn closer to the entrance of the facility so that players are
+    /// more likely to run into them"). Claude's reading: one of the facility's own scrap spots a short walk inside an entrance,
+    /// 4 to 30 m along the walkable path from where you come in (not in the doorway itself), picked at random from the
+    /// nearest five. The first goes by the main entrance; any more by the main entrance or a fire exit.</summary>
+    internal static class NearEntrance
+    {
+        public const float MinDistance = 4f, MaxDistance = 30f;
+        const int Choices = 5;
+        public static string LastEntrance = "none";
+        public static float LastDistance = -1f;
+
+        /// <summary>The inside end of each entrance: the main entrance first, then fire exits.</summary>
+        public static List<EntranceTeleport> Entrances() =>
+            Object.FindObjectsOfType<EntranceTeleport>().Where(e => e != null && !e.isEntranceToBuilding)
+                .OrderBy(e => e.entranceId).ToList();
+
+        static Vector3 Door(EntranceTeleport e) => e.entrancePoint != null ? e.entrancePoint.position : e.transform.position;
+
+        /// <summary>How far you'd walk from a to b (straight line if the walkable map can't say).</summary>
+        static float Walk(Vector3 a, Vector3 b, NavMeshPath path)
+        {
+            if (NavMesh.SamplePosition(a, out var ha, 3f, NavMesh.AllAreas) && NavMesh.SamplePosition(b, out var hb, 3f, NavMesh.AllAreas)
+                && NavMesh.CalculatePath(ha.position, hb.position, NavMesh.AllAreas, path))
+            {
+                if (path.status != NavMeshPathStatus.PathComplete) return float.MaxValue; // can't walk there from this door
+                float d = 0f;
+                for (int i = 1; i < path.corners.Length; i++) d += Vector3.Distance(path.corners[i - 1], path.corners[i]);
+                return d;
+            }
+            return Vector3.Distance(a, b);
+        }
+
+        /// <summary>A spot near an entrance for the n-th broken robot on this moon (0 = the main entrance).</summary>
+        public static bool Spot(RoundManager rm, System.Random rng, List<EntranceTeleport> entrances, int n, out Vector3 at)
+        {
+            at = Vector3.zero;
+            LastEntrance = "none"; LastDistance = -1f;
+            if (entrances == null || entrances.Count == 0) return false;
+            var main = entrances.FirstOrDefault(e => e.entranceId == 0) ?? entrances[0];
+            var door = n == 0 ? main : entrances[rng.Next(entrances.Count)];
+            var from = Door(door);
+            var path = new NavMeshPath();
+
+            // the facility's own scrap spots; not the exact-place ones (a shelf or cupboard) if there are others: it's a big item
+            var spots = Object.FindObjectsOfType<RandomScrapSpawn>().Where(s => s != null).ToList();
+            var open = spots.Where(s => !s.spawnedItemsCopyPosition).ToList();
+            if (open.Count == 0) open = spots.Where(s => !s.spawnUsed).ToList();
+            var near = open.Select(s => (s, d: Walk(from, s.transform.position, path)))
+                .Where(x => x.d >= MinDistance && x.d < float.MaxValue).OrderBy(x => x.d).ToList();
+            var pick = near.Where(x => x.d <= MaxDistance).Take(Choices).ToList();
+            if (pick.Count == 0) pick = near.Take(Mathf.Min(3, near.Count)).ToList(); // a sprawling facility: the nearest there are
+            if (pick.Count > 0)
+            {
+                var (s, d) = pick[rng.Next(pick.Count)];
+                if (s.spawnedItemsCopyPosition)
+                {
+                    s.spawnUsed = true;
+                    at = s.spawnWithParent != null ? s.spawnWithParent.position : s.transform.position;
+                }
+                else at = rm.GetRandomNavMeshPositionInBoxPredictable(s.transform.position, Mathf.Min(s.itemSpawnRange, 2f), rm.navHit, rng, -8193, 1f);
+                LastEntrance = door.entranceId == 0 ? "main entrance" : $"fire exit {door.entranceId}";
+                LastDistance = d;
+                return true;
+            }
+            // no scrap spots: where enemies walk inside, near the door
+            var nodes = (rm.insideAINodes ?? new GameObject[0]).Where(x => x != null)
+                .Select(x => (x, d: Walk(from, x.transform.position, path))).Where(x => x.d >= MinDistance && x.d <= MaxDistance)
+                .OrderBy(x => x.d).Take(Choices).ToList();
+            if (nodes.Count == 0) return false;
+            var (node, nd) = nodes[rng.Next(nodes.Count)];
+            at = rm.GetRandomNavMeshPositionInBoxPredictable(node.transform.position, 2f, rm.navHit, rng, -8193, 1f);
+            LastEntrance = door.entranceId == 0 ? "main entrance" : $"fire exit {door.entranceId}";
+            LastDistance = nd;
+            return true;
         }
     }
 
