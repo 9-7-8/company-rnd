@@ -13,7 +13,6 @@ namespace CompanyRnD
             CompanyStorage.StartSession();
             Rules.StartSession();
             Delivery.StartSession();
-            if (Net.IsHost && Store.S.PricePlayers <= 0) Store.S.PricePlayers = StartOfRound.Instance.connectedPlayersAmount + 1; // nothing sent or saved while the game is still loading: a new save, or one from before this was counted
             Net.Init();
             Runner.LogItemNamesOnce();
         }
@@ -34,13 +33,7 @@ namespace CompanyRnD
     [HarmonyPatch(typeof(StartOfRound), nameof(StartOfRound.ShipHasLeft))]
     internal static class ShipLeftPatch
     {
-        static void Postfix() { Research.OnShipLeft(Research.AtCompany); Research.CountPlayers(); }
-    }
-
-    [HarmonyPatch(typeof(StartOfRound), "OnShipLandedMiscEvents")]
-    internal static class ShipLandedPatch
-    {
-        static void Postfix() => Research.CountPlayers();
+        static void Postfix() => Research.OnShipLeft(Research.AtCompany);
     }
 
     [HarmonyPatch(typeof(StartOfRound), "playersFiredGameOver")]

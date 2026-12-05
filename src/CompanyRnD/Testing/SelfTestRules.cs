@@ -50,7 +50,8 @@ namespace CompanyRnD
                 {
                     var sec = Rules.SectionFor(g);
                     if (!Rules.File.TryGetEntry<bool>(sec, "Enabled", out _)) return $"[{sec}] has no Enabled";
-                    if (Rules.File.TryGetEntry<GearScope>(sec, "Scope", out _) != Kits.Passive.Contains(g)) return $"[{sec}] {(Kits.Passive.Contains(g) ? "has no Scope" : "shouldn't have a Scope")}";
+                    // passives are permanent once researched (2026-12-05): no Scope and no duration path any more
+                    if (Kits.Passive.Contains(g) && (Rules.File.TryGetEntry<string>(sec, "Scope", out _) || Rules.File.TryGetEntry<float>(sec, "DurationGain", out _))) return $"[{sec}] still has a Scope or DurationGain setting";
                     foreach (var t in Rules.ConfigTracks(g))
                     {
                         var n = char.ToUpperInvariant(t[0]) + t.Substring(1);
@@ -160,11 +161,11 @@ namespace CompanyRnD
 
             CheckWith("config: a gain of 0 turns one upgrade path off", () =>
             {
-                var g = Catalog.Get("plating"); S.Progress("plating").Unlocked = true;
-                SetFor("plating", "EffectGain", 0f);
+                var g = Catalog.Get("lidar"); S.Progress("lidar").Unlocked = true; S.Progress("lidar").EffectLevel = 1;
+                SetFor("lidar", "EffectGain", 0f);
                 return First(Research.CanResearch(g, "effect") ? "the effect path is still there" : null,
                     Research.CanResearch(g, "duration") ? null : "the duration path went too",
-                    Want("plating level 4 at gain 0", Rules.Effect("plating", 4), 1));
+                    Want("lidar level 4 at gain 0", Rules.Effect("lidar", 4), 1));
             });
 
             CheckWith("config: each upgrade path can have its own cost", () =>
@@ -173,11 +174,11 @@ namespace CompanyRnD
                 SetFor("hushed", "EffectCostCurve", 100f);
                 var first = First(
                     Want("plating effect step 3 at curve 3", Research.CopiesNeeded("plating", "effect", 3), 9),
-                    Want("plating duration step 3 (shared curve)", Research.CopiesNeeded("plating", "duration", 3), 4),
+                    Want("lidar duration step 3 (shared curve)", Research.CopiesNeeded("lidar", "duration", 3), 4),
                     Want("a huge step (capped, not wrapped round)", Research.CopiesNeeded("hushed", "effect", 30), 1000000));
                 if (first != null) return first;
                 Set("Balance", "CostCurveBase", 1f);
-                if (Research.CopiesNeeded("plating", "duration", 5) != 1) return "the shared curve isn't used";
+                if (Research.CopiesNeeded("lidar", "duration", 5) != 1) return "the shared curve isn't used";
                 // and for real: at curve 3, level 2 -> 3 takes three pieces
                 var p = S.Progress("plating"); p.Unlocked = true; p.EffectLevel = 2; p.EffectCopies = 0;
                 for (int i = 1; i <= 3; i++)
@@ -225,84 +226,81 @@ namespace CompanyRnD
                 return before.SequenceEqual(after) ? null : $"before {string.Join(", ", before)}, after {string.Join(", ", after)}";
             });
 
-            CheckWith("config: each passive upgrade can be individual or global", () =>
+            CheckWith("passive upgrades: permanent for the whole crew once researched (2026-12-05)", () =>
             {
                 var gear = Kits.Passive.ToList();
+                if (gear.Count != 9) return $"{gear.Count} passive upgrades, expected 9";
+                var term = UnityEngine.Object.FindObjectOfType<Terminal>();
                 foreach (var g in gear)
                 {
                     foreach (var l in S.Players.Values) l.RemoveAll(e => e.GearId == g.Id);
-                    var p = S.Progress(g.Id); p.Unlocked = true; p.EffectLevel = 1; p.DurationLevel = 0;
-                    S.EffectsOf("self-test crewmate").Add(new ActiveEffect { GearId = g.Id, Level = 2, Permanent = true });
-                    bool Shown() => EffectsHud.Lines(P).Any(x => x.StartsWith(g.Name + " (crew)"));
-                    string Individual(string when) => Effects.LevelOf(P, g.Id) != 0f ? $"{g.Id}: {when}, a crewmate's works for you" : Shown() ? $"{g.Id}: {when}, it's on your effects list"
-                        : !Research.WouldImprove(MyKey, g) ? $"{g.Id}: {when}, you can't turn on your own" : null;
-                    var problem = Individual("individual");
-                    if (problem != null) return problem;
-                    SetFor(g.Id, "Scope", GearScope.Global);
-                    if (Effects.LevelOf(P, g.Id) != Rules.Effect(g.Id, 2)) return $"{g.Id}: global, a crewmate's doesn't work for you";
-                    if (!Shown()) return $"{g.Id}: global, it's not on your effects list";
-                    if (Research.WouldImprove(MyKey, g)) return $"{g.Id}: global, you could waste a kit";
-                    if (gear.Any(o => o != g && Rules.IsGlobal(o.Id))) return $"{g.Id}: it made other gear global too";
-                    // a robot's spare stays on its bench
-                    S.Robots[0].Ready[g.Id] = 1;
-                    Research.Handle(new Request { Type = "take", Robot = 0, GearId = g.Id, Player = MyKey }, Me);
-                    if (!S.Robots[0].Ready.TryGetValue(g.Id, out var left) || left != 1) return $"{g.Id}: global, a robot's spare was wasted";
-                    S.Robots[0].Ready.Remove(g.Id);
-                    SetFor(g.Id, "Scope", GearScope.Individual);
-                    problem = Individual("individual again");
-                    if (problem != null) return problem;
-                    if (!S.EffectsOf("self-test crewmate").Any(e => e.GearId == g.Id)) return $"{g.Id}: switching lost the crewmate's effect";
+                    var p = S.Progress(g.Id);
+                    p.Unlocked = false; p.EffectLevel = 1;
+                    if (Effects.LevelOf(P, g.Id) != 0f) return $"{g.Id}: works before it's researched";
+                    p.Unlocked = true;
+                    // nothing bought, nothing used: it just works, for you and for a crewmate who never touched it
+                    if (Effects.LevelOf(P, g.Id) != Rules.Effect(g.Id, 1)) return $"{g.Id}: researched, but it doesn't work for you";
+                    if (Effects.ResearchedLevel(g.Id) != 1) return $"{g.Id}: the crew's researched level is {Effects.ResearchedLevel(g.Id)}";
+                    p.EffectLevel = 3;
+                    if (Effects.LevelOf(P, g.Id) != Rules.Effect(g.Id, 3)) return $"{g.Id}: improving the effect didn't carry over";
+                    if (!EffectsHud.Lines(P).Any(x => x.StartsWith(g.Name) && x.EndsWith("permanent"))) return $"{g.Id}: not on the effects list as permanent ({string.Join(" | ", EffectsHud.Lines(P))})";
+                    if (!Catalog.Summary(g, p).Contains("permanent")) return $"{g.Id}: its summary doesn't say permanent: {Catalog.Summary(g, p)}";
+                    // no re-paying: not sold, not made, no duration project, a leftover kit adds nothing
+                    if (Shop.Entries().Any(e => e.Id == g.Id)) return $"{g.Id}: still sold in CRD STORE";
+                    if (Research.CanResearch(g, "duration")) return $"{g.Id}: still has a duration project";
+                    if (Runner.Options(g.Items.FirstOrDefault() ?? "").Any(o => o.g == g && o.track == "duration")) return $"{g.Id}: the bench still offers a duration project";
+                    if (Research.WouldImprove(MyKey, g)) return $"{g.Id}: a kit could still be used on top";
+                    S.Robots[0].Making = null; S.Robots[0].Current = null;
+                    Research.Handle(new Request { Type = "make", Robot = 0, GearId = g.Id }, Me);
+                    if (S.Robots[0].Making != null) { S.Robots[0].Making = null; return $"{g.Id}: a robot started making it"; }
+                    // an old save's robot making it, or with one ready on its bench: cleared, nothing lost
+                    S.Robots[0].Making = new Production { GearId = g.Id, FinishQuota = 999 };
+                    S.Robots[0].Ready[g.Id] = 2;
+                    Research.Tick();
+                    if (S.Robots[0].Making != null || S.Robots[0].Ready.ContainsKey(g.Id)) { S.Robots[0].Making = null; S.Robots[0].Ready.Remove(g.Id); return $"{g.Id}: an old save's job or ready copies weren't cleared"; }
+                    // turned off: it stops; back on: it's back, research kept
+                    SetFor(g.Id, "Enabled", false);
+                    if (Effects.LevelOf(P, g.Id) != 0f) return $"{g.Id}: still works while turned off";
+                    SetFor(g.Id, "Enabled", true);
+                    if (Effects.LevelOf(P, g.Id) != Rules.Effect(g.Id, 3)) return $"{g.Id}: didn't come back when turned on again";
+                    p.EffectLevel = 1; p.Unlocked = false;
                 }
-                return null;
+                // an old save's timed kit effect still counts (the stronger of the two wins)
+                var plating = S.Progress("plating"); plating.Unlocked = true; plating.EffectLevel = 1;
+                S.EffectsOf(MyKey).Add(new ActiveEffect { GearId = "plating", Level = 4, UntilQuota = 99 });
+                var kept = Want("an old kit effect above the researched level", Effects.LevelOf(P, "plating"), Rules.Effect("plating", 4));
+                S.EffectsOf(MyKey).RemoveAll(e => e.GearId == "plating");
+                plating.Unlocked = false;
+                return kept;
             });
 
-            Check("config: reads every kind of GlobalPriceMultiplier", () =>
+            CheckWith("passive upgrades: sent to a client and to players who join late", () =>
             {
-                string Read(string text, bool ok, float number, bool perPlayer) =>
-                    Rules.ReadMultiplier(text, out var gotN, out var gotP) == ok && Mathf.Abs(gotN - number) < 0.001f && gotP == perPlayer
-                        ? null : $"\"{text}\" gave {gotN}{(gotP ? "n" : "")}";
-                return First(Read("n", true, 1, true), Read(" N ", true, 1, true), Read("2", true, 2, false), Read("1.5", true, 1.5f, false), Read("0", true, 0, false),
-                    Read("0.5n", true, 0.5f, true), Read("0.5 * n", true, 0.5f, true), Read("n*2", true, 2, true),
-                    Read("", false, 1, true), Read("lots", false, 1, true), Read("-2", false, 1, true), Read("NaN", false, 1, true), Read("nn", false, 1, true), Read("1,5", false, 1, true));
-            });
-
-            CheckWith("config: global upgrades cost more, and only them", () =>
-            {
-                var g = Catalog.Get("hushed"); var other = Catalog.Get("plating");
-                int players = S.PricePlayers;
+                var p = S.Progress("plating"); p.Unlocked = true; p.EffectLevel = 2;
+                var json = Store.ToJson();
+                var was = Store.S;
                 try
                 {
-                    var p = S.Progress("hushed"); p.Unlocked = true; p.DurationLevel = 0;
-                    var q = S.Progress("plating"); q.Unlocked = true; q.DurationLevel = 0;
-                    S.PricePlayers = 4;
-                    Set("Balance", "GlobalPriceMultiplier", "n");
-                    string Prices(string when, int want, int wantOther) => First(Want($"{when}: Hushed Steps", Research.Price(g, p), want), Want($"{when}: Plating", Research.Price(other, q), wantOther),
-                        Want($"{when}: Hushed Steps in the store", Shop.Entries().First(e => e.Id == "hushed").Price, want));
-                    var problem = Prices("individual", 50, 60);
-                    SetFor("hushed", "Scope", GearScope.Global);
-                    problem = problem ?? Prices("n, 4 players", 200, 60);
-                    Set("Balance", "GlobalPriceMultiplier", "0.5n"); problem = problem ?? Prices("0.5n", 100, 60);
-                    Set("Balance", "GlobalPriceMultiplier", "3"); problem = problem ?? Prices("3", 150, 60);
-                    Set("Balance", "GlobalPriceMultiplier", "n"); Set("Balance", "PriceMultiplier", 2f); problem = problem ?? Prices("with PriceMultiplier 2", 400, 120);
-                    Research.CountPlayers();
-                    return problem ?? Want("players counted", S.PricePlayers, StartOfRound.Instance.connectedPlayersAmount + 1) ?? Prices("counted again, 1 player", 100, 120);
+                    // what a client (or a late joiner, sent the same state on "hello") ends up with
+                    Store.FromJson(json); // what Net does with the host's state message
+                    return First(Want("researched level on the client", Effects.ResearchedLevel("plating"), 2),
+                        Want("plating on the client", Effects.LevelOf(P, "plating"), Rules.Effect("plating", 2)));
                 }
-                finally { S.PricePlayers = players; }
+                finally { Store.S = was; p.Unlocked = false; p.EffectLevel = 1; }
             });
 
             CheckWith("config: what a client receives matches the host", () =>
             {
-                Set("Balance", "PriceMultiplier", 3f); Set("Balance", "GlobalPriceMultiplier", "0.5n");
-                SetFor("hushed", "Scope", GearScope.Global);
+                Set("Balance", "PriceMultiplier", 3f);
                 SetFor("plating", "Enabled", false); SetFor("lidar", "YieldGain", 2.5f); SetFor("hushed", "EffectCostCurve", 4f);
                 Set("Scrap and specimens", Specimens.ItemOf("jester"), false); Set("Balance", "CostCurveBase", 1.5f);
                 var sent = Rules.ToJson();
                 Rules.Use(new RuleSet()); // a client before the host's rules arrive
                 if (!Rules.On("plating")) return "a client doesn't start from the defaults";
                 Rules.FromJson(sent);
-                return First(Rules.ToJson() == sent ? null : "it changed on the way", Rules.On("plating") ? "plating is on" : null, Rules.IsGlobal("hushed") ? null : "hushed isn't global",
-                    Want("price multiplier", Rules.Current.Price, 3), Want("global price", Rules.Current.GlobalPrice, 0.5f), Rules.Current.GlobalPerPlayer ? null : "the global price isn't per player",
-                    Want("lidar yield gain", Rules.Gain("lidar", "yield"), 2.5f), Want("hushed cost", Rules.Curve("hushed", "effect"), 4), Want("shared curve", Rules.Curve("plating", "duration"), 1.5f),
+                return First(Rules.ToJson() == sent ? null : "it changed on the way", Rules.On("plating") ? "plating is on" : null,
+                    Want("price multiplier", Rules.Current.Price, 3),
+                    Want("lidar yield gain", Rules.Gain("lidar", "yield"), 2.5f), Want("hushed cost", Rules.Curve("hushed", "effect"), 4), Want("shared curve", Rules.Curve("lidar", "duration"), 1.5f),
                     Rules.ItemOn(Specimens.ItemOf("jester")) ? "jester specimens are on" : null);
             });
 

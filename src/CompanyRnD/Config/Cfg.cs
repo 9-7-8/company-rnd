@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    internal enum GearScope { Individual, Global }
     internal enum ResearchOnFiring { Keep, Restart, Delete }
 
     internal class Cfg
@@ -19,7 +18,6 @@ namespace CompanyRnD
         public ConfigEntry<string> HeadlampKey, EffectsKey;
         public ConfigEntry<bool> ShowEffects;
         public ConfigEntry<float> PriceMultiplier;
-        public ConfigEntry<string> GlobalPriceMultiplier;
         public ConfigEntry<string> ExtraTags;
 #if DEBUG
         public ConfigEntry<bool> DebugCommands;
@@ -28,9 +26,9 @@ namespace CompanyRnD
 
         public Cfg(ConfigFile c)
         {
-            KeepGear = c.Bind("Getting fired", "KeepGear", true, "Keep players' active gear effects when the crew is fired.");
+            KeepGear = c.Bind("Getting fired", "KeepGear", true, "Keep players' timed gear effects (from kits used in versions before researched upgrades became permanent) when the crew is fired. Researched upgrades, including the permanent passive ones, follow KeepUpgrades.");
             KeepScrap = c.Bind("Getting fired", "KeepScrap", true, "Keep scrap and specimens stored at the Company when fired.");
-            KeepUpgrades = c.Bind("Getting fired", "KeepUpgrades", true, "Keep research unlocks and levels when fired.");
+            KeepUpgrades = c.Bind("Getting fired", "KeepUpgrades", true, "Keep research unlocks and levels when fired. This includes the passive upgrades (Plating, Featherfall and the rest), which are permanent for the whole crew once researched.");
             FiredResearch = c.Bind("Getting fired", "ResearchInProgress", ResearchOnFiring.Keep, "What happens to research in progress when fired: Keep, Restart (starts its timer again) or Delete.");
             HeadlampKey = c.Bind("Interface", "HeadlampKey", "H", "Key that turns your Headlamp on and off (a key name like H, L or F1).");
             ShowEffects = c.Bind("Interface", "ShowEffects", true, "Show the list of this mod's effects on you and how long each has left. If false, it never shows.");
@@ -40,7 +38,6 @@ namespace CompanyRnD
             AnyoneCanUse = c.Bind("Multiplayer", "AnyoneCanUse", true, "If false, only the host can start, cancel or rename research. Anyone can still buy gear for themselves.");
             CostCurveBase = c.Bind("Balance", "CostCurveBase", 2f, "Improvement step n needs CostCurveBase^(n-1) copies of the scrap (2 = 1, 2, 4, 8...). Any upgrade path can have its own curve instead: see the CostCurve settings in each [Gear] and [Vanilla] section.");
             PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price in CRD STORE (not the (stock) copies). The host's setting applies to everyone.");
-            GlobalPriceMultiplier = c.Bind("Balance", "GlobalPriceMultiplier", "n", "Also multiplies the price of passive upgrades whose Scope is Global. n = the number of players in the lobby, counted each time the ship lands or goes into orbit (the price stays the same in between). It can be n, a number (1 = no extra cost, 2 = double), or a number times n (0.5n = half the number of players). If it can't be read, n is used. The host's setting applies to everyone.");
             Spoilers = c.Bind("Interface", "Spoilers", false, "If true, the bench lists every project and its inputs from the start. If false, you only see projects for items you've held at the bench.");
 #if DEBUG
             TestLog = c.Bind("Debug", "TestLog", false, "Write a [RNDTEST] line to the log for everything gear, weapons and research do, so a test run can be checked afterwards. Debug builds only.");

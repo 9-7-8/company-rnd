@@ -88,16 +88,13 @@ namespace CompanyRnD
             if (all.Count == 0) sb.AppendLine("Nothing for sale yet. Unlock gear by researching scrap at a bench.");
             else
             {
-                if (all.Any(e => Rules.IsGlobal(e.Id)) && Rules.GlobalPriceNow != 1f)
-                {
-                    int n = Mathf.Max(1, Store.S.PricePlayers);
-                    sb.AppendLine($"\nWhole-crew upgrades cost {Rules.GlobalPriceNow:0.##}x"
-                        + (Rules.Current.GlobalPerPlayer ? $" ({n} player{(n == 1 ? "" : "s")} at the last landing or takeoff)." : "."));
-                }
                 sb.AppendLine("\nTo order: CRD STORE <name> <amount>");
-                sb.AppendLine("Passive gear comes as a kit: pick it up and use it.");
                 sb.AppendLine("Robots can make any gear you've unlocked for free.");
             }
+            // the user, 2026-12-05: passive upgrades aren't sold; researching one at a robot is enough, for good
+            var perm = Kits.Passive.Where(g => Effects.ResearchedLevel(g.Id) > 0 && Rules.On(g.Id)).Select(g => g.Name).ToList();
+            sb.AppendLine("\nPassive upgrades (Plating, Featherfall and the rest) aren't sold: once researched at a robot they're permanent for the whole crew.");
+            if (perm.Count > 0) sb.AppendLine("Researched: " + string.Join(", ", perm) + ".");
             return sb.ToString().TrimEnd();
         }
 
@@ -152,12 +149,13 @@ namespace CompanyRnD
                         if (!p.Unlocked) continue;
                         any = true;
                         int inStock = S.Robots.Sum(rb => rb.Ready.TryGetValue(g.Id, out var c) ? c : 0);
-                        sb.AppendLine($"* {g.Name}  ${Research.Price(g, p)}" + (inStock > 0 ? $"  ({inStock} ready, free)" : ""));
+                        if (Catalog.IsPassive(g)) sb.AppendLine($"* {g.Name}  (permanent, whole crew)");
+                        else sb.AppendLine($"* {g.Name}  ${Research.Price(g, p)}" + (inStock > 0 ? $"  ({inStock} ready, free)" : ""));
                         sb.AppendLine($"  {Catalog.Summary(g, p)}");
                         sb.AppendLine($"  effect level {p.EffectLevel} ({p.EffectCopies}/{Research.CopiesNeeded(g.Id, "effect", p.EffectLevel)} to next)");
                     }
                     if (!any) sb.AppendLine("Nothing yet. Bring scrap to a research bench.");
-                    else sb.AppendLine("\nBuy gear with CRD STORE, or have a robot make it for free at its bench on the Company moon.");
+                    else sb.AppendLine("\nPassive upgrades work for the whole crew for good once researched. Buy other gear with CRD STORE, or have a robot make it for free at its bench on the Company moon.");
                     break;
 
                 case "items":

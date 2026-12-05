@@ -75,19 +75,7 @@ namespace CompanyRnD
             quotas <= 0 ? "one moon" : quotas == 1 ? "one quota" : quotas < Permanent ? $"{quotas} quotas" : "permanent";
 
         public static int Price(GearDef g, GearProgress p) =>
-            Mathf.RoundToInt(g.BasePrice * (1 + 0.5f * Rules.Steps(g.Id, "duration", p.DurationLevel)) * Rules.Current.Price
-                * (Rules.IsGlobal(g.Id) ? Rules.GlobalPriceNow : 1f));
-
-        /// <summary>Host, when the ship lands or goes into orbit: count the players, for the price of Global upgrades.</summary>
-        public static void CountPlayers()
-        {
-            if (!Net.IsHost || StartOfRound.Instance == null) return;
-            int n = StartOfRound.Instance.connectedPlayersAmount + 1;
-            TestLog.Log("SHOP", $"players_counted={n} before={Store.S.PricePlayers}");
-            if (n == Store.S.PricePlayers) return;
-            Store.S.PricePlayers = n;
-            Store.Save(); Net.BroadcastState();
-        }
+            Mathf.RoundToInt(g.BasePrice * (1 + 0.5f * Rules.Steps(g.Id, "duration", p.DurationLevel)) * Rules.Current.Price);
 
         /// <summary>How many a production run makes: one per player in the lobby (TECH-TREE P1).</summary>
         public static int Yield() => Mathf.Max(1, StartOfRound.Instance != null ? StartOfRound.Instance.connectedPlayersAmount + 1 : 1);
@@ -98,7 +86,7 @@ namespace CompanyRnD
         public static string Explain(GearDef g, string track)
         {
             if (track == "repair") return "Turns the broken robot into a new research robot";
-            if (track == "unlock") return g.Effect;
+            if (track == "unlock") return Catalog.IsPassive(g) ? g.Effect + " Permanent for the whole crew once researched." : g.Effect;
             var p = Store.S.Progress(g.Id);
             int level, have;
             string label;
@@ -116,7 +104,7 @@ namespace CompanyRnD
                     if (g.Id == "v_shotgun") { label = "Shells it holds: "; at = l => VanillaUpgrades.Shells(l).ToString(); }
                     else if (g.Vanilla != null) { label = "Battery, fuel or contents last (times as long): "; at = l => $"{VanillaUpgrades.Lasts(g, l):0.##}x"; }
                     else if (g.Look != null) { label = "Uses per item: "; at = l => UsesName(g.Id, l); }
-                    else { label = "How long it lasts once bought: "; at = l => DurationName(g, l); }
+                    else { label = "How long it lasts: "; at = l => DurationName(g, l); }
                     break;
                 case "yield":
                     level = p.YieldLevel; have = p.YieldCopies;

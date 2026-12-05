@@ -113,7 +113,7 @@ namespace CompanyRnD
             bool any = false;
             foreach (var g in Catalog.Active)
             {
-                if (g.Id == "robot") continue;
+                if (g.Id == "robot" || Catalog.IsPassive(g)) continue; // passives: permanent once researched, listed below
                 var pr = S.Progress(g.Id);
                 if (!pr.Unlocked) continue;
                 any = true;
@@ -129,6 +129,15 @@ namespace CompanyRnD
                     });
             }
             if (!any) Line("  Nothing unlocked yet.");
+
+            // the user, 2026-12-05: researched passive upgrades just work, for everyone, for the rest of the game
+            var perm = Catalog.Active.Where(g => Catalog.IsPassive(g) && S.Progress(g.Id).Unlocked).ToList();
+            if (perm.Count > 0)
+            {
+                Line("");
+                Line("Permanent upgrades (the whole crew, for the rest of the game)");
+                foreach (var g in perm) Line($"{g.Name}  // {Catalog.Summary(g, S.Progress(g.Id))}");
+            }
 
             if (Plugin.Config2.Spoilers.Value)
             {

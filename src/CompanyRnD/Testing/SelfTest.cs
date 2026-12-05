@@ -122,10 +122,29 @@ namespace CompanyRnD
             yield return ShipSaveFlow();
             yield return SpawnEveryGear();
 
-            // 5. fly to the Company and land
+            // 5. fly to the Company and land, as a new install would the first time (no remembered robot spot): the robot
+            // has to be standing there during the landing, not only after touchdown (the user, 2026-12-05)
+            Stations.ForgetKnownSpot();
+            bool unplaced = Store.S.Robots.Count > 0 && !Store.S.Robots[0].Placed;
+            bool shownBeforeLanding = false, sawLanding = false;
             DebugCommands.GoToCompany();
-            for (float t = 0; t < 120 && !(StartOfRound.Instance.shipHasLanded && Research.AtCompany); t += 1f) yield return new WaitForSecondsRealtime(1f);
+            for (float t = 0; t < 120 && !(StartOfRound.Instance.shipHasLanded && Research.AtCompany); t += 0.25f)
+            {
+                if (Research.AtCompany && !StartOfRound.Instance.shipHasLanded)
+                {
+                    sawLanding = true;
+                    shownBeforeLanding |= Stations.All.Count > 0 && Stations.All[0].Root != null && Stations.All[0].Root.activeSelf;
+                }
+                yield return new WaitForSecondsRealtime(0.25f);
+            }
             if (!Research.AtCompany || !StartOfRound.Instance.shipHasLanded) { Fail("land at Company", $"level={StartOfRound.Instance.currentLevel?.sceneName} landed={StartOfRound.Instance.shipHasLanded}"); Finish(); yield break; }
+            if (!unplaced) Note("robot during the landing: robot 0 was already placed in this save, so this landing doesn't show the first-visit case");
+            Check("robot is there during the landing, with no remembered spot", () =>
+                !sawLanding ? "never saw the landing" : shownBeforeLanding ? null : "robot 0 only appeared after touchdown");
+            Check("robot stands at the built-in spot", () =>
+                Stations.All.Count == 0 || Stations.All[0].Root == null ? "no station"
+                : Vector3.Distance(Stations.All[0].Root.transform.position, Stations.VanillaSpot.pos) < 0.6f || !unplaced ? null
+                : $"at {Stations.All[0].Root.transform.position}, built-in {Stations.VanillaSpot.pos}");
             yield return new WaitForSecondsRealtime(8f);
             Pass("land at Company", "landed");
 

@@ -14,11 +14,17 @@ namespace CompanyRnD
         public static string PlayerKey(PlayerControllerB p) =>
             p == null ? null : p.playerSteamId != 0 ? p.playerSteamId.ToString() : p.playerUsername;
 
-        /// <summary>The effects from this gear that work for a player: their own, or anyone's if it's Global.</summary>
-        public static IEnumerable<ActiveEffect> Affecting(string playerKey, string gearId)
+        /// <summary>A player's own timed effects from this gear (from kits used before 2026-12-05, kept in old saves).</summary>
+        public static IEnumerable<ActiveEffect> Affecting(string playerKey, string gearId) =>
+            playerKey != null && Store.S.Players.TryGetValue(playerKey, out var mine) ? mine.Where(e => e.GearId == gearId) : Enumerable.Empty<ActiveEffect>();
+
+        /// <summary>Passive upgrades researched at a robot work for the whole crew for the rest of the save, at the researched
+        /// effect level, with nothing to buy or turn back on (the user, 2026-12-05). 0 = not researched, or not passive.
+        /// Read from the shared save, so every player (late joiners too, once the host's state arrives) gets the same.</summary>
+        public static int ResearchedLevel(string gearId)
         {
-            if (Rules.IsGlobal(gearId)) return Store.S.Players.Values.SelectMany(l => l).Where(e => e.GearId == gearId);
-            return playerKey != null && Store.S.Players.TryGetValue(playerKey, out var mine) ? mine.Where(e => e.GearId == gearId) : Enumerable.Empty<ActiveEffect>();
+            if (gearId == null || !Catalog.IsPassive(Catalog.Get(gearId))) return 0;
+            return Store.S.Gear.TryGetValue(gearId, out var p) && p.Unlocked ? Mathf.Max(1, p.EffectLevel) : 0;
         }
 
         /// <summary>The level a player's gear works at (0 = they don't have it, or it's turned off).</summary>
@@ -27,7 +33,7 @@ namespace CompanyRnD
             if (!Rules.On(gearId)) return 0f;
             var key = PlayerKey(p);
             if (key == null) return 0f;
-            int level = Affecting(key, gearId).Select(e => e.Level).DefaultIfEmpty(0).Max();
+            int level = Mathf.Max(ResearchedLevel(gearId), Affecting(key, gearId).Select(e => e.Level).DefaultIfEmpty(0).Max());
             return level <= 0 ? 0f : Rules.Effect(gearId, level);
         }
     }

@@ -20,6 +20,14 @@ namespace CompanyRnD
             // first robot is there during the landing instead of after touchdown
             var known = KnownSpot.Get();
             if (known != null) return known;
+            // no remembered spot yet (a new install or mod profile, 2026-12-05): the vanilla Company's spot is built in, so
+            // even the very first landing has the robot there from the start instead of after touchdown
+            var builtIn = BuiltInSpot();
+            if (builtIn != null)
+            {
+                KnownSpot.Set(builtIn.Value);
+                return (Row(builtIn.Value.pos, builtIn.Value.yaw, index, builtIn.Value.pos.y), builtIn.Value.yaw);
+            }
             var near = NearDesk(index);
             if (near != null) { KnownSpot.Set(near.Value); return near; }
             var sor = StartOfRound.Instance;
@@ -49,6 +57,33 @@ namespace CompanyRnD
                 cached = new[] { s.pos.x, s.pos.y, s.pos.z, s.yaw };
                 try { File.WriteAllText(FilePath, Newtonsoft.Json.JsonConvert.SerializeObject(cached)); } catch { }
             }
+#if DEBUG
+            /// <summary>Self-test: act like a new install that has never been to the Company.</summary>
+            public static void Forget()
+            {
+                cached = null;
+                try { if (File.Exists(FilePath)) File.Delete(FilePath); } catch { }
+            }
+#endif
+        }
+#if DEBUG
+        internal static void ForgetKnownSpot() => KnownSpot.Forget();
+#endif
+
+        /// <summary>Where the first robot stands at the vanilla Company: the spot DoorSpot works out once the ship has landed
+        /// (the same in every v81 game and profile: logged in her pack, HomeBase-dev, RnD-SelfTest and the LAN test runs).
+        /// Only used when the selling desk is where vanilla has it and there's ground under the spot, so a modded Company
+        /// map falls back to working it out as before.</summary>
+        internal static readonly Vector3 VanillaDesk = new Vector3(23.98f, 7.61f, -9.89f);
+        internal static readonly (Vector3 pos, float yaw) VanillaSpot = (new Vector3(-27.838f, -2.676f, -15.316f), 89.986f);
+        internal static (Vector3 pos, float yaw)? BuiltInSpot()
+        {
+            var desk = Object.FindObjectOfType<DepositItemsDesk>();
+            if (desk == null || Vector3.Distance(desk.transform.position, VanillaDesk) > 1f) return null;
+            var g = Ground(VanillaSpot.pos, VanillaSpot.pos.y + 1.5f, 3f);
+            if (g == null || Mathf.Abs(g.Value.point.y - VanillaSpot.pos.y) > 0.5f) return null;
+            Plugin.Log.LogInfo($"Using the vanilla Company's built-in robot spot {g.Value.point} (desk at {desk.transform.position})");
+            return (g.Value.point, VanillaSpot.yaw);
         }
 
         /// <summary>Solid, upward-facing ground under a point: not the ship, not helper volumes. Highest first,

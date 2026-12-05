@@ -53,14 +53,16 @@ namespace CompanyRnD
 
             var key = Effects.PlayerKey(me);
             if (key == null) return lines;
-            // one line for each: the strongest (the one that counts), then the longest lasting
+            // one line for each: researched ones are permanent for the whole crew (the user, 2026-12-05); otherwise a kit's
+            // effect from an old save, the strongest (the one that counts), then the longest lasting
             var mine = Kits.Passive.Where(g => Rules.On(g.Id))
-                .Select(g => (g, e: Effects.Affecting(key, g.Id).OrderByDescending(e => e.Level).ThenByDescending(Research.Lasting).FirstOrDefault()))
-                .Where(x => x.e != null).OrderBy(x => Research.Lasting(x.e)).ToList();
+                .Select(g => (g, e: Effects.ResearchedLevel(g.Id) > 0 ? new ActiveEffect { GearId = g.Id, Permanent = true }
+                    : Effects.Affecting(key, g.Id).OrderByDescending(e => e.Level).ThenByDescending(Research.Lasting).FirstOrDefault()))
+                .Where(x => x.e != null).OrderBy(x => Research.Lasting(x.e)).ThenBy(x => x.g.Name).ToList();
             foreach (var (g, e) in mine)
             {
-                bool off = e.GearId == "headlamp" && GearEffects.LampOff.Contains(me.playerClientId);
-                lines.Add($"{g.Name}{(Rules.IsGlobal(g.Id) ? " (crew)" : "")}{(off ? " (off)" : "")}: {Left(e)}");
+                bool off = g.Id == "headlamp" && GearEffects.LampOff.Contains(me.playerClientId);
+                lines.Add($"{g.Name}{(off ? " (off)" : "")}: {Left(e)}");
             }
             return lines;
         }

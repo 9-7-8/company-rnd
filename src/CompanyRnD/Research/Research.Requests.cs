@@ -93,7 +93,8 @@ namespace CompanyRnD
                     if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
                     var robot = S.Robots[r.Robot];
                     var g = Catalog.Get(r.GearId);
-                    if (robot.Busy || g == null || g.Id == "robot" || !Rules.On(g.Id) || !S.Progress(g.Id).Unlocked) return;
+                    // passive upgrades are permanent once researched: nothing to make (the user, 2026-12-05)
+                    if (robot.Busy || g == null || g.Id == "robot" || Catalog.IsPassive(g) || !Rules.On(g.Id) || !S.Progress(g.Id).Unlocked) return;
                     robot.Making = new Production { GearId = g.Id, FinishQuota = FinishQuotaFor(1) };
                     Net.NoticeAll($"{robot.Name} is making {g.Name}: {Yield(g.Id)} ready on the deadline day.");
                     break;
@@ -167,10 +168,12 @@ namespace CompanyRnD
                     var p = S.Progress(g.Id);
                     var ready = S.Robots[r.Robot].Ready;
                     if (!p.Unlocked || !ready.TryGetValue(g.Id, out var have) || have <= 0) return;
-                    if (Rules.IsGlobal(g.Id) && !WouldImprove(r.Player, g))
+                    if (Catalog.IsPassive(g))
                     {
-                        Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"The crew already has {g.Name}, and it's at least as good. This one stays on the bench for later." });
-                        return;
+                        // made before passives became permanent (old saves): nothing to give, so clear it off the bench
+                        ready.Remove(g.Id);
+                        Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"{g.Name} is permanent for the whole crew now. Nothing to take." });
+                        break;
                     }
                     if (have == 1) ready.Remove(g.Id); else ready[g.Id] = have - 1;
                     Give(r.Player, g, p);
@@ -229,11 +232,12 @@ namespace CompanyRnD
             list.Add(NewEffect(g, p, FinishQuotaFor(1)));
         }
 
-        /// <summary>Would turning this on now be stronger or last longer than what the player (or, if it's Global, the crew)
-        /// has? Every game can answer.</summary>
+        /// <summary>Would turning this on now be stronger or last longer than what the player has (their own effects, and the
+        /// crew's permanent researched level)? Every game can answer.</summary>
         internal static bool WouldImprove(string player, GearDef g)
         {
             var fresh = NewEffect(g, Store.S.Progress(g.Id), Store.S.NextDeadline);
+            if (Effects.ResearchedLevel(g.Id) >= fresh.Level) return false; // researched passives are already on for good
             return !Effects.Affecting(player, g.Id).Any(e => e.Level >= fresh.Level && Lasting(e) >= Lasting(fresh));
         }
 

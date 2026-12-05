@@ -33,7 +33,9 @@ namespace CompanyRnD
             foreach (var robot in Store.S.Robots)
             {
                 var mk = robot.Making;
-                if (mk != null && !Rules.On(mk.GearId)) { robot.Making = mk = null; changed = true; } // turned off since it started
+                // turned off since it started; or a passive upgrade from an old save, which is permanent now (the user, 2026-12-05)
+                if (mk != null && (!Rules.On(mk.GearId) || Catalog.IsPassive(Catalog.Get(mk.GearId)))) { robot.Making = mk = null; changed = true; }
+                foreach (var id in robot.Ready.Keys.Where(k => Catalog.IsPassive(Catalog.Get(k))).ToList()) { robot.Ready.Remove(id); changed = true; }
                 if (mk == null || !QuotaReached(mk.FinishQuota)) continue;
                 var g = Catalog.Get(mk.GearId);
                 int n = Yield(mk.GearId);
@@ -88,12 +90,22 @@ namespace CompanyRnD
             var g = Catalog.Get(pr.GearId);
             var p = Store.S.Progress(pr.GearId);
             string what;
-            if (pr.Track == "unlock") { p.Unlocked = true; what = $"{g.Name} is unlocked"; }
+            bool passive = Catalog.IsPassive(g);
+            if (pr.Track == "unlock")
+            {
+                p.Unlocked = true;
+                what = passive ? $"{g.Name} is researched: {g.DescribeLevel?.Invoke(Rules.Effect(g.Id, p.EffectLevel)) ?? g.Effect} for the whole crew, for the rest of the game"
+                    : $"{g.Name} is unlocked";
+            }
             else if (pr.Track == "effect")
             {
                 p.EffectCopies++;
                 int need = CopiesNeeded(g.Id, "effect", p.EffectLevel);
-                if (p.EffectCopies >= need) { p.EffectLevel++; p.EffectCopies = 0; what = $"{g.Name} effect is now level {p.EffectLevel}"; }
+                if (p.EffectCopies >= need)
+                {
+                    p.EffectLevel++; p.EffectCopies = 0;
+                    what = passive ? $"{g.Name} is now level {p.EffectLevel} for the whole crew, for good" : $"{g.Name} effect is now level {p.EffectLevel}";
+                }
                 else what = $"{g.Name} effect: {p.EffectCopies}/{need} samples toward level {p.EffectLevel + 1}";
             }
             else if (pr.Track == "yield")

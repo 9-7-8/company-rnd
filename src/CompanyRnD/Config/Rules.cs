@@ -11,11 +11,8 @@ namespace CompanyRnD
     internal class RuleSet
     {
         public float Price = 1f;                                   // [Balance] PriceMultiplier
-        public float GlobalPrice = 1f;                             // [Balance] GlobalPriceMultiplier: its number...
-        public bool GlobalPerPlayer = true;                        // ...and whether that's times the number of players
         public float Curve = 2f;                                   // the shared cost curve ([Balance] CostCurveBase)
         public HashSet<string> OffGear = new HashSet<string>();    // gear ids (v_... = that vanilla item's upgrades)
-        public HashSet<string> GlobalGear = new HashSet<string>(); // passive gear the whole crew gets when one player turns it on
         public HashSet<string> OffItems = new HashSet<string>();   // scrap and specimens, by item name
         public Dictionary<string, Dictionary<string, float>> Gain = new Dictionary<string, Dictionary<string, float>>(); // id -> track -> multiplier
         public Dictionary<string, Dictionary<string, float>> Cost = new Dictionary<string, Dictionary<string, float>>(); // id -> track -> own cost curve
@@ -32,7 +29,6 @@ namespace CompanyRnD
     {
         class TrackCfg { public ConfigEntry<float> Gain, Cost; }
         static readonly Dictionary<string, ConfigEntry<bool>> gearOn = new Dictionary<string, ConfigEntry<bool>>();
-        static readonly Dictionary<string, ConfigEntry<GearScope>> scope = new Dictionary<string, ConfigEntry<GearScope>>(); // passive gear only
         static readonly Dictionary<string, ConfigEntry<bool>> itemOn = new Dictionary<string, ConfigEntry<bool>>();
         static readonly Dictionary<string, Dictionary<string, TrackCfg>> tracks = new Dictionary<string, Dictionary<string, TrackCfg>>();
 
@@ -41,8 +37,6 @@ namespace CompanyRnD
 
         // ---------------- reading the rules ----------------
         public static bool On(string gearId) => gearId != null && !Current.OffGear.Contains(gearId);
-        /// <summary>Does one player's effect from this count for the whole crew?</summary>
-        public static bool IsGlobal(string gearId) => gearId != null && Current.GlobalGear.Contains(gearId);
         public static bool ItemOn(string itemName) => !Current.OffItems.Contains(itemName);
 
         public static float Gain(string id, string track) =>
@@ -90,18 +84,14 @@ namespace CompanyRnD
             bool saveEach = c.SaveOnConfigSet;
             c.SaveOnConfigSet = false; // a few hundred settings: write the file once, not once per setting
             var range = new AcceptableValueRange<float>(0f, 100f);
-            var passive = Kits.Passive.ToList();
             foreach (var g in Catalog.Gear)
             {
                 var section = SectionFor(g);
                 gearOn[g.Id] = c.Bind(section, "Enabled", true,
                     g.Id == "robot" ? "Broken robots can be repaired into new research robots. The host's setting applies to everyone."
                     : g.Vanilla != null ? $"The {g.Vanilla} can be upgraded. If off, it works exactly like vanilla, even if it was upgraded before (the research is kept). The host's setting applies to everyone."
+                    : Catalog.IsPassive(g) ? "Once researched at a robot, this works for the whole crew for the rest of the game. If off, it stops working and can't be researched (research is kept in case you turn it back on). The host's setting applies to everyone."
                     : "If off, it can't be researched, bought, made or used (research is kept in case you turn it back on). Breaching Hammers, grenades, mines and shotguns you already have keep working. The host's setting applies to everyone.");
-                // carried gear, weapons and vanilla upgrades already work for whoever holds them
-                if (passive.Contains(g))
-                    scope[g.Id] = c.Bind(section, "Scope", GearScope.Individual,
-                        "Individual: it only works for the player who turned it on (more like vanilla). Global: when one player turns it on, everyone in the crew gets it for as long as it lasts (more like Lategame Upgrades). Global costs more (see GlobalPriceMultiplier in [Balance]). You can change this at any time without losing effects. The host's setting applies to everyone.");
                 var mine = tracks[g.Id] = new Dictionary<string, TrackCfg>();
                 foreach (var t in ConfigTracks(g))
                 {
@@ -118,7 +108,7 @@ namespace CompanyRnD
                 itemOn[name] = c.Bind(ItemSection, name, true, Specimens.Kinds.Any(k => k.Item == name)
                     ? "If off, the Specimen Jar can't collect this. The host's setting applies to everyone."
                     : TrapItems.Names.Contains(name) ? "If off, these can't be packed up. Any you already have can still be researched. The host's setting applies to everyone."
-                    : name == BrokenRobotItem.ItemName ? "If off, broken robots don't spawn on moons. If on (and robot repair is on too), every moon has at least one. Any you already have can still be researched. The host's setting applies to everyone."
+                    : name == BrokenRobotItem.ItemName ? "If off, broken robots don't spawn on moons. If on (and robot repair is on too), every moon has at least one, and they're placed a short walk inside the facility's entrances. Any you already have can still be researched. The host's setting applies to everyone."
                     : "If off, this scrap doesn't spawn on moons. Any you already have can still be researched. The host's setting applies to everyone.");
             c.Save();
             c.SaveOnConfigSet = saveEach;
@@ -142,8 +132,7 @@ namespace CompanyRnD
                 case "duration":
                     what = g.Id == "v_shotgun" ? "how many more shells each level adds (normally +1)"
                         : g.Vanilla != null ? "how much longer each level makes it last (normally +50%)"
-                        : g.Look != null ? "how many more uses each level adds (normally +2; unlimited after 11 normal levels' worth)"
-                        : "how much longer each level makes it last once you turn it on (normally +1 quota; permanent after 11 normal levels' worth)";
+                        : "how many more uses each level adds (normally +2; unlimited after 11 normal levels' worth)";
                     break;
                 case "yield": what = "how many more you get at a time per level (normally +1)"; break;
                 default:
@@ -155,30 +144,10 @@ namespace CompanyRnD
             return $"Multiplies {what}. 1 = normal, 2 = each level counts as two, 0.5 = each counts as half, 0 = turns this upgrade path off. Things that only come whole (damage, shells, quotas, uses, items) round down.";
         }
 
-        /// <summary>Reads "n", "2", "0.5n" or "0.5 * n": a number (1 if left out), and whether it's times the number of players.</summary>
-        internal static bool ReadMultiplier(string text, out float number, out bool perPlayer)
-        {
-            var t = (text ?? "").ToLowerInvariant().Replace(" ", "").Replace("*", "");
-            perPlayer = t.EndsWith("n") || t.StartsWith("n");
-            if (perPlayer) t = t.EndsWith("n") ? t.Substring(0, t.Length - 1) : t.Substring(1);
-            number = 1f;
-            if (t == "" && perPlayer) return true;
-            if (float.TryParse(t, System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture, out number)
-                && number >= 0f && number <= 1000f) return true;
-            number = 1f; perPlayer = true; // can't be read: n
-            return false;
-        }
-
-        /// <summary>What a Global upgrade's price is multiplied by now.</summary>
-        public static float GlobalPriceNow => Current.GlobalPrice * (Current.GlobalPerPlayer ? Mathf.Max(1, Store.S.PricePlayers) : 1);
-
         static RuleSet FromConfig()
         {
             var r = new RuleSet { Curve = Plugin.Config2.CostCurveBase.Value, Price = Plugin.Config2.PriceMultiplier.Value };
-            if (!ReadMultiplier(Plugin.Config2.GlobalPriceMultiplier.Value, out r.GlobalPrice, out r.GlobalPerPlayer))
-                Plugin.Log.LogWarning($"GlobalPriceMultiplier \"{Plugin.Config2.GlobalPriceMultiplier.Value}\" can't be read (use n, a number, or a number times n, like 0.5n). Using n.");
             foreach (var kv in gearOn) if (!kv.Value.Value) r.OffGear.Add(kv.Key);
-            foreach (var kv in scope) if (kv.Value.Value == GearScope.Global) r.GlobalGear.Add(kv.Key);
             foreach (var kv in itemOn) if (!kv.Value.Value) r.OffItems.Add(kv.Key);
             foreach (var gear in tracks)
                 foreach (var t in gear.Value)

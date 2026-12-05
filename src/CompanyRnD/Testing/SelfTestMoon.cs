@@ -129,23 +129,29 @@ namespace CompanyRnD
         static IEnumerator AfterCompany()
         {
             var sor = StartOfRound.Instance;
+            // kits aren't sold any more (passives are permanent once researched, 2026-12-05): a one-moon effect from an old save
             var oneMoon = Store.S.EffectsOf(MyKey).FirstOrDefault(e => !e.Permanent && e.UntilQuota < 0 && e.MoonsLeft > 0);
-            Note(oneMoon != null ? $"watching one-moon effect '{oneMoon.GearId}' (moons left {oneMoon.MoonsLeft})" : "no one-moon effect to watch");
+            if (oneMoon == null) Store.S.EffectsOf(MyKey).Add(oneMoon = new ActiveEffect { GearId = "hushed", Level = 1, MoonsLeft = 1 });
+            Note($"watching one-moon effect '{oneMoon.GearId}' (moons left {oneMoon.MoonsLeft})");
             yield return LeaveMoon("the Company");
             if (!sor.inShipPhase) yield break;
             if (oneMoon != null) Check("leaving the Company doesn't use up a one-moon effect", () => Store.S.EffectsOf(MyKey).Contains(oneMoon) ? null : "it was removed");
             var ok = new bool[1];
-            Store.S.PricePlayers = 9;
+            // a high chance, so the game spawns some by itself: they must be moved near an entrance too (2026-12-05)
+            var robots = sor.levels.Where(l => l?.spawnableScrap != null).SelectMany(l => l.spawnableScrap)
+                .Where(s => s?.spawnableItem == BrokenRobotItem.Item).Select(s => (entry: s, was: s.rarity)).ToList();
+            foreach (var r in robots) r.entry.rarity = 300;
             yield return LandOnMoon("land on a moon after the Company", ok);
+            foreach (var r in robots) r.entry.rarity = r.was;
             if (ok[0])
             {
-                for (float t = 0; t < 10 && Store.S.PricePlayers == 9; t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
-                Check("landing counts the players (for Global prices)", () => Store.S.PricePlayers == 1 ? null : $"{Store.S.PricePlayers}");
+                yield return new WaitForSecondsRealtime(15f);
+                RobotCheck("a moon with a high chance: broken robots, all near an entrance", exactlyOne: false);
+                Check("broken robots the game spawned by chance were moved near an entrance", () =>
+                    BrokenRobotOnEveryMoon.MovedLast > 0 && BrokenRobotOnEveryMoon.AddedLast == 0 ? null
+                    : $"moved {BrokenRobotOnEveryMoon.MovedLast}, added {BrokenRobotOnEveryMoon.AddedLast}");
             }
-            Store.S.PricePlayers = 9;
-            if (ok[0]) { yield return new WaitForSecondsRealtime(15f); RobotCheck("a moon with the normal chance has a broken robot", exactlyOne: false); }
             yield return LeaveMoon("the moon");
-            if (ok[0]) Check("going into orbit counts the players (for Global prices)", () => Store.S.PricePlayers == 1 ? null : $"{Store.S.PricePlayers}");
             if (oneMoon != null && ok[0]) Check("a one-moon effect runs out after a moon", () => Store.S.EffectsOf(MyKey).Contains(oneMoon) ? $"still there (moons left {oneMoon.MoonsLeft})" : null);
         }
 
@@ -157,7 +163,14 @@ namespace CompanyRnD
             if (found.Count == 0) return "none";
             if (exactlyOne && found.Count != 1) return $"{found.Count} of them";
             var g0 = found[0];
-            Note($"broken robots on the moon: {found.Count}; the first is at {g0.transform.position}, worth {g0.scrapValue}; the moon's total is {RoundManager.Instance.totalScrapValueInLevel}");
+            // near an entrance (the user, 2026-12-05): a walk of at most NearEntrance.MaxDistance, so never further in a straight line
+            var doors = NearEntrance.Entrances().Select(e => e.entrancePoint != null ? e.entrancePoint.position : e.transform.position).ToList();
+            float Nearest(GrabbableObject g) => doors.Count == 0 ? -1f : doors.Min(d => Vector3.Distance(d, g.transform.position));
+            Note($"broken robots on the moon: {found.Count} (moved near an entrance: {BrokenRobotOnEveryMoon.MovedLast}, added: {BrokenRobotOnEveryMoon.AddedLast}); "
+                + $"straight-line distance to the nearest entrance: {string.Join(", ", found.Select(g => Nearest(g).ToString("0.0") + " m"))}; the first is at {g0.transform.position}, worth {g0.scrapValue}; the moon's total is {RoundManager.Instance.totalScrapValueInLevel}");
+            if (doors.Count == 0) return "no facility entrances found";
+            var far = found.Where(g => Nearest(g) > NearEntrance.MaxDistance + 1f).ToList();
+            if (far.Count > 0) return $"{far.Count} not near an entrance (nearest {Nearest(far[0]):0.0} m, at most {NearEntrance.MaxDistance} m wanted)";
             return found.Any(g => g.scrapValue <= 0) ? "worth nothing"
                 : RoundManager.Instance.totalScrapValueInLevel < found.Sum(g => g.scrapValue) ? "not counted in the moon's total"
                 : !UnityEngine.AI.NavMesh.SamplePosition(g0.transform.position, out _, 2f, UnityEngine.AI.NavMesh.AllAreas) ? $"not near walkable ground ({g0.transform.position})" : null;

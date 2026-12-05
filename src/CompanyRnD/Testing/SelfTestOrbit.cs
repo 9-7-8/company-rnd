@@ -129,6 +129,10 @@ namespace CompanyRnD
             yield return new WaitForSecondsRealtime(1f);
             Finish(0);
             Check($"finish unlock ({g.Id})", () => S.Progress(g.Id).Unlocked && S.Robots[0].Current == null ? null : $"unlocked={S.Progress(g.Id).Unlocked} busy={S.Robots[0].Busy}");
+            if (Catalog.IsPassive(g))
+                Check($"researched {g.Id} works at once, permanently, with nothing bought", () =>
+                    S.EffectsOf(MyKey).Any(e => e.GearId == g.Id) ? "it came as a timed effect"
+                    : Effects.LevelOf(P, g.Id) > 0f && Effects.ResearchedLevel(g.Id) > 0 ? null : $"level {Effects.LevelOf(P, g.Id)}");
             // a track after unlocking
             var track = new[] { "effect", "duration", "cooldown", "yield" }.FirstOrDefault(t => Catalog.Has(g, t));
             if (track != null)
@@ -150,57 +154,67 @@ namespace CompanyRnD
         static int Level(GearProgress p, string t) => t == "effect" ? p.EffectLevel : t == "duration" ? p.DurationLevel : t == "cooldown" ? p.CooldownLevel : p.YieldLevel;
         static int Copies(GearProgress p, string t) => t == "effect" ? p.EffectCopies : t == "duration" ? p.DurationCopies : t == "cooldown" ? p.CooldownCopies : p.YieldCopies;
 
-        /// <summary>CRD STORE: a wrong total is refused, a real order is charged and queued (nothing is given yet), the
-        /// dropship comes and opens by itself at the Company, and the kit it brings turns the effect on once and shows on
-        /// the effects list. It sends the kit's request itself instead of picking the kit up and clicking.</summary>
+        /// <summary>CRD STORE: a wrong total is refused, a real order is charged and queued (nothing is given yet), and the
+        /// dropship comes and opens by itself at the Company with the gear. Passive upgrades aren't sold (permanent once
+        /// researched, 2026-12-05); a kit left over from an old save adds nothing on top. The effects list counts down.</summary>
         static IEnumerator BuyFlow(GearDef g, Terminal term)
         {
             var S = Store.S;
-            S.EffectsOf(MyKey).RemoveAll(e => e.GearId == g.Id);
             var entry = Shop.Entries().FirstOrDefault(e => e.Id == g.Id);
-            var kitName = Kits.NameFor(g);
             Check("store: lists unlocked gear, and finds it by name", () => entry == null ? "not listed"
                 : !Shop.Find(g.Name.Substring(0, 5)).Any(e => e.Id == g.Id) ? "not found by the start of its name"
-                : entry.Items.SequenceEqual(new[] { kitName }) ? null : "would deliver: " + string.Join(", ", entry.Items));
-            Check("store: not in the game's own store", () =>
+                : entry.Items.SequenceEqual(Enumerable.Repeat(g.Name, Research.AtATime(g, S.Progress(g.Id)))) ? null : "would deliver: " + string.Join(", ", entry.Items));
+            Check("store: no passive upgrades, in CRD STORE or the game's own store", () =>
             {
+                var ours = Shop.Entries().Where(e => Kits.Passive.Any(k => k.Id == e.Id)).Select(e => e.Name).ToList();
                 var sold = term.buyableItemsList.Where(i => i != null && Kits.Passive.Any(k => Kits.NameFor(k) == i.itemName || k.Name == i.itemName)).Select(i => i.itemName).ToList();
-                return sold.Count == 0 ? null : string.Join(", ", sold);
+                return ours.Count + sold.Count == 0 ? null : string.Join(", ", ours.Concat(sold));
             });
             if (entry == null) yield break;
             Delivery.Orders.Clear();
+            var old = new HashSet<GearItem>(UnityEngine.Object.FindObjectsOfType<GearItem>());
             Research.Handle(new Request { Type = "buy", GearId = g.Id, Value = 1, Slot = entry.Price + 1 }, Me);
             Check("store: refuses an order whose price changed", () => term.groupCredits == 5000 && Delivery.Orders.Count == 0 ? null : $"credits {term.groupCredits}, {Delivery.Orders.Count} ordered");
             Research.Handle(new Request { Type = "buy", GearId = g.Id, Value = 1, Slot = entry.Price }, Me);
             yield return new WaitForSecondsRealtime(1f);
             Check($"buy {g.Id}: charged and ordered, not given yet", () => term.groupCredits != 5000 - entry.Price ? $"credits {term.groupCredits}, expected {5000 - entry.Price}"
-                : Delivery.Orders.Count + Delivery.Aboard.Count != 1 ? $"{Delivery.Orders.Count} waiting, {Delivery.Aboard.Count} aboard"
-                : S.EffectsOf(MyKey).Any(e => e.GearId == g.Id) ? "the effect was given straight away" : null);
+                : Delivery.Orders.Count + Delivery.Aboard.Count != entry.Items.Count ? $"{Delivery.Orders.Count} waiting, {Delivery.Aboard.Count} aboard"
+                : UnityEngine.Object.FindObjectsOfType<GearItem>().Any(x => x.GearId == g.Id && !old.Contains(x)) ? "the gear was given straight away" : null);
             S.Orders.Clear();
             Delivery.OnGameSaved();
             Check("store: orders aren't saved while landed (credits aren't either)", () => S.Orders.Count == 0 ? null : $"{S.Orders.Count} saved");
 
-            KitItem kit = null;
-            for (float t = 0; t < 120 && kit == null; t += 1f)
+            GearItem got = null;
+            for (float t = 0; t < 120 && got == null; t += 1f)
             {
                 yield return new WaitForSecondsRealtime(1f);
-                kit = UnityEngine.Object.FindObjectsOfType<KitItem>().FirstOrDefault(k => k.GearId == g.Id);
+                got = UnityEngine.Object.FindObjectsOfType<GearItem>().FirstOrDefault(x => x.GearId == g.Id && !old.Contains(x));
             }
-            Check("dropship: lands and delivers the kit", () => kit == null ? $"no kit after 2 minutes ({Delivery.Orders.Count} waiting, {Delivery.Aboard.Count} aboard)"
+            Check("dropship: lands and delivers the gear", () => got == null ? $"nothing after 2 minutes ({Delivery.Orders.Count} waiting, {Delivery.Aboard.Count} aboard)"
                 : Delivery.Orders.Count + Delivery.Aboard.Count + S.OnTheWay != 0 ? "still counted as on the way" : null);
-            if (kit == null) yield break;
-            Check("kit: visible, and not research scrap", () => !kit.GetComponentsInChildren<Renderer>().Any(r => r.enabled) ? "invisible" : Runner.Researchable(kit) ? "counts as research scrap" : null);
-            var use = new Request { Type = "usekit", Name = kit.NetworkObjectId.ToString(), Player = MyKey, Slot = 0 };
-            Research.Handle(use, Me);
-            Check("kit: turns the effect on", () => Effects.LevelOf(P, g.Id) > 0f ? null : "no effect");
-            Check("effects list: shows it and the time left", () =>
+            if (got != null)
             {
-                var line = EffectsHud.Lines(P).FirstOrDefault(l => l.StartsWith(g.Name));
-                return line == null ? "not listed" : line.Contains("left") || line.Contains("permanent") ? null : line;
-            });
-            S.EffectsOf(MyKey).RemoveAll(e => e.GearId == g.Id);
-            Research.Handle(use, Me);
-            Check("kit: works only once", () => S.EffectsOf(MyKey).Any(e => e.GearId == g.Id) ? "worked twice" : null);
+                Check("delivered gear: visible, and not research scrap", () => !got.GetComponentsInChildren<Renderer>().Any(r => r.enabled) ? "invisible" : Runner.Researchable(got) ? "counts as research scrap" : null);
+                if (got.NetworkObject.IsSpawned) got.NetworkObject.Despawn(true);
+            }
+
+            // a kit from an old save, for a passive upgrade that's researched: it says so and isn't used up
+            var passive = Kits.Passive.FirstOrDefault(k => Effects.ResearchedLevel(k.Id) > 0);
+            if (passive == null) { Fail("old kit", "no researched passive upgrade (research flow should have done one)"); yield break; }
+            var kitObj = UsableItems.SpawnByName(Kits.NameFor(passive), P.transform.position + P.transform.forward);
+            yield return new WaitForSecondsRealtime(1f);
+            var kit = kitObj as KitItem;
+            Check("old kit: still loads as a kit, not research scrap", () => kit == null ? "didn't spawn as a kit" : Runner.Researchable(kit) ? "counts as research scrap" : null);
+            if (kit != null)
+            {
+                int before = S.EffectsOf(MyKey).Count(e => e.GearId == passive.Id);
+                Research.Handle(new Request { Type = "usekit", Name = kit.NetworkObjectId.ToString(), Player = MyKey, Slot = 0 }, Me);
+                Check("old kit: adds nothing on top of a researched upgrade", () =>
+                    S.EffectsOf(MyKey).Count(e => e.GearId == passive.Id) != before ? "it added an effect" : kit.Used ? "it was used up" : null);
+                if (kit.NetworkObject.IsSpawned) kit.NetworkObject.Despawn(true);
+            }
+            Check("effects list: a researched passive upgrade shows as permanent", () =>
+                EffectsHud.Lines(P).Any(l => l == $"{passive.Name}: permanent") ? null : string.Join(" | ", EffectsHud.Lines(P)));
             EffectsHud.Start("stim", 10f);
             Check("effects list: counts down seconds", () => EffectsHud.Lines(P).Any(l => l == Catalog.Get("stim").Name + ": 10 s") ? null : string.Join(" | ", EffectsHud.Lines(P)));
             Check("effects list: moons, quotas and permanent", () =>
@@ -212,14 +226,17 @@ namespace CompanyRnD
                     Same("three quotas", EffectsHud.Left(new ActiveEffect { UntilQuota = Research.FinishQuotaFor(3) }), "3 quotas left"),
                     Same("permanent", EffectsHud.Left(new ActiveEffect { Permanent = true }), "permanent"));
             });
-            if (kit != null && kit.NetworkObject.IsSpawned) kit.NetworkObject.Despawn(true);
         }
+
+        /// <summary>Gear for sale and for making: usable gear with nothing it needs first (passives aren't sold or made any more).</summary>
+        static GearDef FirstShopGear() => Catalog.Gear.FirstOrDefault(g => UsableItems.IsItemGear(g.Id) && g.Requires == null && g.Battery <= 0 && g.Items.Length > 0);
 
         static IEnumerator BuyAndMake()
         {
-            var g = FirstPlainGear();
+            var g = FirstShopGear();
             var S = Store.S;
-            if (g == null || !S.Progress(g.Id).Unlocked) { Fail("buy", "nothing unlocked to buy"); yield break; }
+            if (g == null) { Fail("buy", "no gear to buy"); yield break; }
+            S.Progress(g.Id).Unlocked = true; // research itself is checked in the research flow
             var term = UnityEngine.Object.FindObjectOfType<Terminal>();
             term.groupCredits = 5000; term.SyncGroupCreditsClientRpc(5000, term.numberOfItemsInDropship);
             yield return BuyFlow(g, term);
@@ -230,9 +247,12 @@ namespace CompanyRnD
             Research.Tick();
             S.Robots[0].Ready.TryGetValue(g.Id, out var ready);
             Check("make finishes", () => ready >= 1 ? null : "nothing ready on the bench");
+            var before = new HashSet<GearItem>(UnityEngine.Object.FindObjectsOfType<GearItem>());
             Research.Handle(new Request { Type = "take", Robot = 0, GearId = g.Id, Player = MyKey }, Me);
             S.Robots[0].Ready.TryGetValue(g.Id, out var after);
             Check("take made gear", () => after == ready - 1 ? null : $"ready went {ready} -> {after}");
+            yield return new WaitForSecondsRealtime(0.5f);
+            foreach (var x in UnityEngine.Object.FindObjectsOfType<GearItem>().Where(x => !before.Contains(x) && x.NetworkObject.IsSpawned)) x.NetworkObject.Despawn(true);
             Research.Handle(new Request { Type = "stopmake", Robot = 0 }, Me);
             Check("stop making", () => S.Robots[0].Making == null ? null : "still making");
         }
