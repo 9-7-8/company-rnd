@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Change: walk up to the robot to see your finished research.** When research finishes, the robot stands and waves and everyone is told. At the Company, look at its bench and press **E**: the result is applied, you see what it made, and the robot celebrates for everyone. The robot starts its next job after that.
+- **Fix:** research that should finish on the next deadline day no longer finishes right after the new quota starts, while you're in orbit with nobody at the robot.
+- **Fix:** an item you hand to a robot (or a kit you use) disappears from your hand for everyone. Before, it could stay visible in the giver's hand, on their screen and on other players', until the ship went back to orbit.
 - Removed the `KeepCosmetics` setting, which never did anything (the mod has nothing of that kind to keep). An old line for it in your settings file is simply ignored.
 
 ## 0.5.5
