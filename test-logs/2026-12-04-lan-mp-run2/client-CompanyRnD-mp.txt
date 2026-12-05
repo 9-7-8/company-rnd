@@ -1,0 +1,12 @@
+DONE 2026-12-04 23:30:45  side=client  passed=10 failed=0
+NOTE  at the Company as client (player 1)
+PASS  client: picked up the bolt
+PASS  client: the bench offers a project for it
+PASS  client: the bolt left my slots
+PASS  client: my hand is empty
+PASS  client: the bolt is deleted here too
+PASS  client: back on that slot, nothing in hand
+PASS  client: no Big bolt visible near me
+PASS  client: sees the research finished and waiting
+PASS  client: the robot celebrated on my screen
+PASS  client: the robot is free again
