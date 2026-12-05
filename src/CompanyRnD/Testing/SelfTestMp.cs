@@ -108,12 +108,16 @@ namespace CompanyRnD
             Research.Tick();
             Check("host: finished research waits at the robot", () => robot.Current == pr && pr.Done ? null : "it didn't wait");
             Check("host: the result isn't applied before it's confirmed", () => track != "unlock" || S.Progress(g.Id).Unlocked == unlockedBefore ? null : "it was");
-            bool waved = false;
-            for (float t = 0; t < 6; t += 0.25f) { waved |= st.Anim != null && (st.Anim.GetCurrentAnimatorStateInfo(0).IsName("Wave") || st.Anim.GetCurrentAnimatorStateInfo(0).IsName("Idle")); yield return new WaitForSecondsRealtime(0.25f); }
+            // the client confirms it as soon as it sees it waiting: watch from now on (run 1 started watching too late)
+            bool waved = false, celebrated = false;
+            for (float t = 0; t < 40 && !(robot.Current == null && celebrated && t > 1f); t += 0.1f)
+            {
+                if (st.Anim != null && robot.Current != null)
+                    waved |= st.Anim.GetCurrentAnimatorStateInfo(0).IsName("Wave") || st.Anim.GetCurrentAnimatorStateInfo(0).IsName("Idle") || st.Anim.GetNextAnimatorStateInfo(0).IsName("Idle");
+                celebrated |= Celebrating(st);
+                yield return new WaitForSecondsRealtime(0.1f);
+            }
             Check("host: the waiting robot stands and waves (not working)", () => waved ? null : $"state {st.State}");
-            // the client confirms it
-            bool celebrated = false;
-            for (float t = 0; t < 40 && !(robot.Current == null && celebrated); t += 0.1f) { celebrated |= Celebrating(st); yield return new WaitForSecondsRealtime(0.1f); }
             Check("host: the client confirmed it", () => robot.Current == null ? null : "still waiting");
             Check("host: the result is applied", () => track != "unlock" || S.Progress(g.Id).Unlocked ? null : $"{g.Id} still locked");
             Check("host: the robot celebrated", () => celebrated ? null : "no Celebrate animation");
@@ -179,6 +183,7 @@ namespace CompanyRnD
             for (float t = 0; t < 30 && !(robot.Current != null && robot.Current.Done); t += 0.25f) { robot = Store.S.Robots[0]; yield return new WaitForSecondsRealtime(0.25f); }
             Check("client: sees the research finished and waiting", () => robot.Current != null && robot.Current.Done ? null : "not shown as finished");
             if (robot.Current == null || !robot.Current.Done) yield break;
+            yield return new WaitForSecondsRealtime(3f); // let the robot be seen waiting first
             Net.Send(new Request { Type = "confirm", Robot = 0 });
             bool celebrated = false;
             for (float t = 0; t < 10 && !celebrated; t += 0.1f) { celebrated |= Celebrating(st); yield return new WaitForSecondsRealtime(0.1f); }

@@ -1,0 +1,15 @@
+DONE 2026-12-04 23:01:04  side=host  passed=11 failed=1
+NOTE  at the Company as host (player 0)
+PASS  host: the client came to the bench
+NOTE  host: spawned a Big bolt (id 44)
+PASS  host: the client picked the bolt up (host's view)
+PASS  host: research started with it
+PASS  host: the bolt is deleted
+PASS  host: not in any of the client's slots (host's copy)
+PASS  host: the client's hand is empty (host's copy)
+PASS  host: finished research waits at the robot
+PASS  host: the result isn't applied before it's confirmed
+PASS  host: the waiting robot stands and waves (not working)
+PASS  host: the client confirmed it
+PASS  host: the result is applied
+FAIL  host: the robot celebrated: no Celebrate animation

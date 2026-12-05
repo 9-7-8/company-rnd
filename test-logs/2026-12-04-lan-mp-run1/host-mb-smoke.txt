@@ -1,0 +1,62 @@
+DONE
+1 exceptions, 0 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   16.6 s  OK   reached the main menu (LAN mode)
+   16.6 s  OK   Steam is off (LAN mode)
+   35.8 s  OK   hosting a LAN lobby on 127.0.0.1, in the ship
+   67.0 s  OK   the client joined (players connected: 2)
+   82.0 s  OK   found moon CompanyBuilding
+  114.3 s  OK   landed on 71 Gordion (interior built: False)
+  206.8 s  OK   pulled the lever: ship took off, back in orbit
+  221.8 s  OK   both players alive in orbit (host's view)
+  223.8 s  OK   the client left
+
+--- facts ---
+FACT game_version = 81
+FACT orbit.unspawned_nested_network_objects = 
+FACT orbit_start.moon = 41 Experimentation
+FACT orbit_start.seed = 53663547
+FACT orbit_start.players = 2
+FACT orbit_start.scrap_on_moon = 0
+FACT orbit_start.scrap_on_moon_value = 0
+FACT orbit_start.scrap_in_ship = 0
+FACT orbit_start.items_total = 2
+FACT orbit_start.item_names = clipboard x1, Sticky note x1
+FACT orbit_start.enemies = 0
+FACT orbit_start.credits = 60
+FACT landed.moon = 71 Gordion
+FACT landed.seed = 78630625
+FACT landed.players = 2
+FACT landed.scrap_on_moon = 0
+FACT landed.scrap_on_moon_value = 0
+FACT landed.scrap_in_ship = 0
+FACT landed.items_total = 2
+FACT landed.item_names = clipboard x1, Sticky note x1
+FACT landed.enemies = 0
+FACT landed.credits = 60
+FACT before_leaving.moon = 71 Gordion
+FACT before_leaving.seed = 78630625
+FACT before_leaving.players = 2
+FACT before_leaving.scrap_on_moon = 0
+FACT before_leaving.scrap_on_moon_value = 0
+FACT before_leaving.scrap_in_ship = 0
+FACT before_leaving.items_total = 2
+FACT before_leaving.item_names = clipboard x1, Sticky note x1
+FACT before_leaving.enemies = 0
+FACT before_leaving.credits = 60
+FACT orbit_end.moon = 71 Gordion
+FACT orbit_end.seed = 78630625
+FACT orbit_end.players = 2
+FACT orbit_end.scrap_on_moon = 0
+FACT orbit_end.scrap_on_moon_value = 0
+FACT orbit_end.scrap_in_ship = 0
+FACT orbit_end.items_total = 2
+FACT orbit_end.item_names = clipboard x1, Sticky note x1
+FACT orbit_end.enemies = 0
+FACT orbit_end.credits = 60
+
+--- errors and exceptions ---
+[main menu] Exception: NullReferenceException: Object reference not set to an instance of an object
+    IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)

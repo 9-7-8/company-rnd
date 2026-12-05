@@ -1,0 +1,505 @@
+[Message:   BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] Loaded 1 patcher method from [0.com.github.MonoDetour.BepInEx.5 0.7.19.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.MonoMod.HookGenPatcher 1.2.1.0]
+[Info   :   BepInEx] 3 patcher plugins loaded
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 4 plugins to load
+[Info   :   BepInEx] Loading [LethalLib 1.2.0]
+[Info   : LethalLib] LethalLib loaded!!
+[Info   :   BepInEx] Loading [Modpack Builder smoke test 1.0.0]
+[Info   :   BepInEx] Loading [Blame Finder 0.1.1]
+[Info   :Blame Finder] Blame Finder 0.1.1 loaded. Report: BepInEx/BlameFinder-report.txt
+[Info   :   BepInEx] Loading [Company R&D 0.5.5]
+[Info   :Company R&D] Item settings: 64 on/off, 111 upgrade paths; off here: nothing
+[Info   :Company R&D] Robot paint shop ready: 164 colours
+[Info   :Company R&D] Asset bundle loaded: station=True, 164 robot colours
+[Info   :Company R&D] Broken robot scrap registered
+[Info   :Company R&D] [MPTEST] started
+[Info   :Company R&D] Company R&D 0.5.5 loaded
+[Message:   BepInEx] Chainloader startup complete
+[Info   :Blame Finder] Indexed 4 plugins in 16 ms on the main thread.
+[Info   :Blame Finder] Missing method scan: 4 DLLs checked in 0.22 s on a background thread, 0 problem(s).
+[Info   : Unity Log] Saving changed settings
+[Info   :Company R&D] Made Breaching Hammer from the vanilla Shovel.
+[Info   :Company R&D] Made Frag Grenade from the vanilla Stun grenade.
+[Info   :Company R&D] Made Portable Mine from the vanilla Stun grenade.
+[Info   : Unity Log] Facepunch transport is disabled.
+[Error  : Unity Log] NullReferenceException: Object reference not set to an instance of an object
+Stack trace:
+IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+
+[Warning:Blame Finder] NullReferenceException in IngamePlayerSettings.waitToLoadSettings (coroutine) (first seen starting up): no mod code in the stack (only the game, Unity or BepInEx). Full list: BepInEx/BlameFinder-report.txt
+[Info   : Unity Log] Returning week num: 155
+[Info   : Unity Log] week num: 155
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Connection approval callback! Game version of client request: 
+[Info   : Unity Log] Joining client id: 0; Local/host client id: 0
+[Info   : Unity Log] Stopped connection approval callback, as the client in question was the host!
+[Warning: Unity Log] [Netcode] You cannot decline the host connection. The connection was automatically approved.
+[Info   : Unity Log] started host!
+[Info   : Unity Log] are we in a server?: True
+[Warning: Unity Log] [Dissonance:Recording] (06:58:39.554) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.2333709)
+[Info   : Unity Log] Enabling connection callbacks in StartOfRound
+[Info   : Unity Log] Began listening to SceneManager_OnLoadComplete1 on this client
+[Info   : LethalLib] Adding 0 unlockables to unlockables list
+[Info   : LethalLib] Adding 0 items to terminal
+[Info   : Unity Log] item awake: LightSwitchContainer; id: 11
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: Bunkbeds; id: 15
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: FileCabinet; id: 8
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: StorageCloset; id: 7
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: Terminal; id: 16
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   :MB terminal check] before Terminal.Start: checked 155 keywords
+[Warning: Unity Log] damageTrigger is disabled! Netcode for GameObjects does not support spawning disabled NetworkBehaviours! The InteractTrigger component was skipped during spawn!
+[Info   : LethalLib] Found 0 prefabs to fix
+[Info   : Unity Log] 1107298560
+[Info   : Unity Log] 1107298560
+[Info   : Unity Log] level id: 0
+[Info   : Unity Log] Changing level
+[Info   : Unity Log] Loading from data: for 41 Experimentation: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 220 Assurance: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 56 Vow: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 71 Gordion: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 61 March: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 20 Adamance: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 85 Rend: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 7 Dine: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 21 Offense: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 8 Titan: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 68 Artifice: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 44 Liquidation: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 5 Embrion: iterations at 0, starting at node #-1
+[Info   : Unity Log] Weather chance: 0.456158; 1
+[Info   : Unity Log] Item sales percentages #0: 0
+[Info   : Unity Log] Item sales percentages #1: 0
+[Info   : Unity Log] Item sales percentages #2: 0
+[Info   : Unity Log] Item sales percentages #3: 0
+[Info   : Unity Log] Item sales percentages #4: 0
+[Info   : Unity Log] Item sales percentages #5: 0
+[Info   : Unity Log] Item sales percentages #6: 0
+[Info   : Unity Log] Item sales percentages #7: 0
+[Info   : Unity Log] Item sales percentages #8: 0
+[Info   : Unity Log] Item sales percentages #9: 0
+[Info   : Unity Log] Item sales percentages #10: 0
+[Info   : Unity Log] Item sales percentages #11: 0
+[Info   : Unity Log] Item sales percentages #12: 0
+[Info   : Unity Log] Item sales percentages #13: 0
+[Info   : Unity Log] Item sales percentages #14: 0
+[Info   : Unity Log] Item sales percentages #15: 0
+[Info   : Unity Log] unlockable index: 0; Orange suit
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] Suits: 1
+[Info   : Unity Log] Suit #0: 0
+[Info   : Unity Log] pos: (-2.45, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+[Info   : Unity Log] Key 'shipGrabbableItems' does not exist
+[Info   : Unity Log] Loaded vehicle ID: -1
+[Info   : Unity Log] april 1 date: Wednesday, April 1, 2026
+[Info   : Unity Log] DateTime.Today: Friday, December 4, 2026
+[Info   :Company R&D] Loaded R&D save from %USERPROFILE%/AppData/LocalLow/ZeekerssRBLX/Lethal Company\CompanyRnD\MBSmokeTest.json
+[Info   :Company R&D] Scrap items in this game: Apparatus | Magic 7 ball | Airhorn | Bell | Big bolt | Bottles | Brush | Candy | Cash register | Chemical jug | Clown horn | Large axle | Teeth | Dust pan | Egg beater | V-type engine | Golden cup | Fancy lamp | Painting | Plastic fish | Laser pointer | Gold bar | Hairdryer | Magnifying glass | Metal sheet | Cookie pan | Mug | Perfume bottle | Old phone | Jar of pickles | Pill bottle | Remote | Ring | Toy robot | Rubber Ducky | Red soda | Steering wheel | Stop sign | Tea kettle | Toothpaste | Toy cube | Hive | Yield sign | Shotgun | Homemade flashbang | Gift | Flask | Tragedy | Comedy | Whoopie cushion | Kitchen knife | Easter egg | Soccer ball | Control pad | Garbage lid | Plastic cup | Toilet paper | Clock | Toy train | Zed Dog | Egg | Hand | Bone | Ribcage | Ear | Foot | Knee | Heart | Tongue | Broken robot | Broken teleporter core | Cracked jetpack thruster | Hoarding bug specimen | Spore lizard specimen | Hygrodere specimen | Snare flea specimen | Bracken specimen | Coil-head specimen | Jester specimen | Earth Leviathan tissue sample | Forest Keeper tissue sample | Old Bird tissue sample | Eyeless dog tissue sample | Disarmed turret | Disarmed landmine
+[Info   :Company R&D] Material Bench0: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Bench1: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ArcRifle: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_BreachingHammer: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FlarePack: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FragGrenade: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FreezeRay: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GearKit: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GrappleClaw: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GrappleHook: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_JetThruster: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_LidarDevice: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_MusicBox: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_PortableMine: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_RecallBeacon: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_RelayBeacon: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SampleVial: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ScareHorn: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ShadeCloak: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ShrinkRay: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SlimeTrap: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SpecimenJar: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SporeBomb: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_StasisMine: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_StimShot: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_TeleporterCore: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_TrapJammer: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Robot_factory: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Broken robot held like the Cash register: offset (-0.35, 0.10, -0.10), rotation (-34.40, -167.80, -245.00), anim HoldLung
+[Info   : Unity Log] Group credits: 60
+[Info   : Unity Log] planet mold states length: 13
+[Info   : Unity Log] Current lobby is null. (Attempted to set lobby joinable True.)
+[Info   : Unity Log] Taking control of player Player and enabling camera!
+[Info   : Unity Log] Switch camera to 'MainCamera'
+[Info   : Unity Log] !!!! ENABLING CAMERA FOR PLAYER: Player
+[Info   : Unity Log] !!!! connectedPlayersAmount: 0
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/LightSwitchContainer/PlacementCollider"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/Cube"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/AnimatedShipDoor/HangarDoorLeft (1)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (1)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ControlDesk.001"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (3)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (7)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (6)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (8)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (5)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (4)"
+[Warning: Unity Log] [Dissonance:Recording] (06:58:44.943) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.185869)
+[Info   :MB terminal check] after Terminal.Start: checked 155 keywords
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/StorageCloset/Cube.000/Cube"
+[Warning: Unity Log] [Dissonance:Recording] (06:58:45.994) BasicMicrophoneCapture: Insufficient buffer space, requested 35520, clamped to 16383 (dropping 19137 samples)
+[Warning: Unity Log] [Dissonance:Recording] (06:58:46.002) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Warning: Unity Log] [Dissonance:Recording] (06:58:46.702) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+[Info   : Unity Log] Connection approval callback! Game version of client request: 81
+[Info   : Unity Log] Joining client id: 1; Local/host client id: 0
+[Info   : Unity Log] Approved connection?: True. Connected players #: 1
+[Info   : Unity Log] Disapproval reason: 
+[Info   : Unity Log] Client connected callback in gamenetworkmanager
+[Info   : Unity Log] player connected
+[Info   : Unity Log] connected players #: 0
+[Info   : Unity Log] Connecting new player on host; clientId: 1
+[Info   : Unity Log] New player assigned object id: Player (1) (UnityEngine.GameObject)
+[Info   : Unity Log] NEW CLIENT JOINED THE SERVER!!; clientId: 1
+[Info   : Unity Log] april 1 date: Wednesday, April 1, 2026
+[Info   : Unity Log] DateTime.Today: Friday, December 4, 2026
+[Info   : Unity Log] New player: Player (1)
+[Info   : Unity Log] Connected players (joined clients) amount after connection: 1
+[Info   : Unity Log] This client is not the client who just joined. Our client id: 0; joining client id: 1
+[Info   : Unity Log] client id connecting: 1 ; their corresponding player object id: 1
+[Info   : Unity Log] Syncing already-held objects on server
+[Info   : Unity Log] pocketed objects count: 0
+[Info   : Unity Log] held objects count: 0
+[Info   : Unity Log] Setting animation on client
+[Warning: Unity Log] [Netcode] Deferred messages were received for a trigger of type OnSpawn with key 0, but that trigger was not received within within 1 second(s).
+[Info   : Unity Log] Refreshing voice playback objects. Number of voice objects found: 1
+[Info   : Unity Log] Found a match for voice object #0 and player object #1
+[Info   : Unity Log] player voice chat audiosource: Player c614ad8d-746e-448c-ad0f-9bc3d89001d6 voice comms (UnityEngine.AudioSource); set audiomixer to VoicePlayer1 (UnityEngine.AudioMixerGroup) ; VoicePlayer1 (UnityEngine.AudioMixerGroup) ; 1
+[Info   : Unity Log] Skipping player #2 as they are not controlled or dead
+[Info   : Unity Log] Skipping player #3 as they are not controlled or dead
+[Info   : Unity Log] Setting animation on client
+[Info   : Unity Log] Changing level server rpc 3
+[Info   : Unity Log] level id: 3
+[Info   : Unity Log] Changing level
+[Warning: Unity Log] [Dissonance:Recording] (06:59:30.103) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.171422)
+[Info   : Unity Log] Level id: 3
+[Info   : Unity Log] Current level null?: False
+[Info   : Unity Log] Current level planet name: 71 Gordion
+[Info   : Unity Log] Current lobby is null. (Attempted to close lobby at game start)
+[Info   : Unity Log] RANDOM MAP SEED: 78630625
+[Info   : Unity Log] Loading scene
+[Info   : Unity Log] Scene that began loading: CompanyBuilding
+[Info   : Unity Log] LOADING GAME!!!!!
+[Info   : Unity Log] Waiting for all players to load!
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Info   : Unity Log] Subscribe to startedLandingShip
+[Warning: Unity Log] One Static Lighting Sky component was already set for baking, only the latest one will be used.
+[Info   : Unity Log] Animating material now
+[Info   : Unity Log] Animating material now
+[Info   :MB terminal check] before Terminal.Start: checked 155 keywords
+[Warning: Unity Log] LadderTrigger is disabled! Netcode for GameObjects does not support spawning disabled NetworkBehaviours! The InteractTrigger component was skipped during spawn!
+[Warning: Unity Log] LadderTrigger is disabled! Netcode for GameObjects does not support spawning disabled NetworkBehaviours! The InteractTrigger component was skipped during spawn!
+[Warning: Unity Log] EntranceTeleportB is disabled! Netcode for GameObjects does not support spawning disabled NetworkBehaviours! The InteractTrigger component was skipped during spawn!
+[Warning: Unity Log] EntranceTeleportB is disabled! Netcode for GameObjects does not support spawning disabled NetworkBehaviours! The EntranceTeleport component was skipped during spawn!
+[Warning: Unity Log] EntranceTeleportA is disabled! Netcode for GameObjects does not support spawning disabled NetworkBehaviours! The InteractTrigger component was skipped during spawn!
+[Warning: Unity Log] EntranceTeleportA is disabled! Netcode for GameObjects does not support spawning disabled NetworkBehaviours! The EntranceTeleport component was skipped during spawn!
+[Warning: Unity Log] [Dissonance:Recording] (06:59:38.477) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Info   :MB terminal check] after Terminal.Start: checked 155 keywords
+[Warning: Unity Log] [Dissonance:Recording] (06:59:38.594) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.1833605)
+[Info   : Unity Log] Weed: moldspreaditerations: 0; position: -1
+[Info   : Unity Log] Roundmanager: Refreshed OutsideAINodes list!: 61
+[Info   : Unity Log] Roundmanager: Refreshed OutsideAINodes list!: 61
+[Info   : Unity Log] RANDOM MAP SEED - 78630625
+Client #0
+Moon: 71 Gordion
+[Info   : Unity Log] Spawning synced props on server. Length: 0
+[Info   : Unity Log] D
+[Info   : Unity Log] hour: 2; timeUpToCurrentHour: 120; baseChance: -3.000003, enemiesToSpawn: 0
+[Info   : Unity Log] D
+[Info   : Unity Log] hour: 4; timeUpToCurrentHour: 240; baseChance: -2.595643, enemiesToSpawn: 0
+[Info   : Unity Log] D
+[Info   : Unity Log] hour: 6; timeUpToCurrentHour: 360; baseChance: -1.913273, enemiesToSpawn: 0
+[Info   : Unity Log] D
+[Info   : Unity Log] hour: 8; timeUpToCurrentHour: 480; baseChance: -0.9708728, enemiesToSpawn: 0
+[Info   : Unity Log] D
+[Info   : Unity Log] hour: 10; timeUpToCurrentHour: 600; baseChance: 0.1898512, enemiesToSpawn: 1
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] D
+[Info   : Unity Log] hour: 12; timeUpToCurrentHour: 720; baseChance: 1.516627, enemiesToSpawn: 0
+[Info   : Unity Log] D
+[Info   : Unity Log] hour: 14; timeUpToCurrentHour: 840; baseChance: 2.957526, enemiesToSpawn: 2
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] D
+[Info   : Unity Log] hour: 16; timeUpToCurrentHour: 960; baseChance: 4.718465, enemiesToSpawn: 1
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] D
+[Info   : Unity Log] hour: 18; timeUpToCurrentHour: 1080; baseChance: 15, enemiesToSpawn: 15
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] K
+[Info   : Unity Log] Round manager: No more spawnable outside enemies. Power count: 0 ; max : 0
+[Info   : Unity Log] T
+[Info   : Unity Log] Start audios played from highandlowaudio; False ; False
+[Info   :Company R&D] At the Company: True (ship landed: False, t=76.8)
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Info   : Unity Log] startofround: 3; 0
+[Info   : Unity Log] Playing time of day music
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Warning:Company R&D] Couldn't find the floor under the selling desk (desk at (23.98, 7.61, -9.89)).
+[Info   :Company R&D] Station 0 placed in front of the ship at (-27.84, -2.68, -15.32) (back against: Cube (2))
+[Info   :Company R&D] Station 0 (factory) placed at (-27.84, -2.68, -15.32)
+[Info   :Company R&D] [MPTEST] NOTE  at the Company as host (player 0)
+[Info   :Company R&D] [MPTEST] PASS  host: the client came to the bench
+[Info   :Company R&D] [MPTEST] NOTE  host: spawned a Big bolt (id 44)
+[Info   : Unity Log] Picked up scrap Big bolt was not in the normal places; reparenting it now
+[Info   : Unity Log] Picked up scrap Big bolt is not in the elevator; parenting it to spawnedScrapContainer
+[Info   : Unity Log] playerHeldBy on grabbed object: Player (1) (GameNetcodeStuff.PlayerControllerB)
+[Info   :Company R&D] [MPTEST] PASS  host: the client picked the bolt up (host's view)
+[Info   :Company R&D] [MPTEST] PASS  host: research started with it
+[Info   :Company R&D] [MPTEST] PASS  host: the bolt is deleted
+[Info   :Company R&D] [MPTEST] PASS  host: not in any of the client's slots (host's copy)
+[Info   :Company R&D] [MPTEST] PASS  host: the client's hand is empty (host's copy)
+[Info   :Company R&D] [MPTEST] PASS  host: finished research waits at the robot
+[Info   :Company R&D] [MPTEST] PASS  host: the result isn't applied before it's confirmed
+[Info   :Company R&D] [MPTEST] PASS  host: the waiting robot stands and waves (not working)
+[Info   :Company R&D] [MPTEST] PASS  host: the client confirmed it
+[Info   :Company R&D] [MPTEST] PASS  host: the result is applied
+[Info   :Company R&D] [MPTEST] FAIL  host: the robot celebrated: no Celebrate animation
+[Info   :Company R&D] [MPTEST] DONE 2026-12-04 23:01:04  side=host  passed=11 failed=1
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Warning: Unity Log] Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Info   : Unity Log] Ship is leaving. Despawning props and enemies.
+[Info   : Unity Log] A player died. player object: Player (1)
+[Info   : Unity Log] Despawning props and enemies #2
+[Info   : Unity Log] Despawning props and enemies #3
+[Info   : Unity Log] Enemies on map: 0
+[Warning: Unity Log] [Netcode] NetworkObject #39 moved to the root because its parent NetworkObject #36 is destroyed
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: TrapDoor
+[Info   : Unity Log] Interact trigger destroying! name: LeverSwitch
+[Info   : Unity Log] Interact trigger destroying! name: Trigger
+[Info   : Unity Log] Interact trigger destroying! name: InteractCube
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
+[Info   : Unity Log] Interact trigger destroying! name: KillTrigger (1)
+[Info   : Unity Log] Interact trigger destroying! name: StoryLogCollectable
+[Info   : Unity Log] Interact trigger destroying! name: Trigger
+[Info   : Unity Log] Interact trigger destroying! name: KillTrigger
+[Info   :Company R&D] At the Company: False (ship landed: False, t=177.3)
+[Info   : Unity Log] Scrap collected: 0
+[Warning: Unity Log] [Dissonance:Recording] (07:01:22.432) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.300423)
+[Info   :Company R&D] Company storage: 0 items left at the Company are kept (saved when the game saves in orbit)
+[Info   : Unity Log] Reviving players A
+[Info   : Unity Log] Reviving players B
+[Info   : Unity Log] Reviving players F
+[Info   : Unity Log] Refreshing voice playback objects. Number of voice objects found: 1
+[Info   : Unity Log] Found a match for voice object #0 and player object #1
+[Info   : Unity Log] player voice chat audiosource: Player c614ad8d-746e-448c-ad0f-9bc3d89001d6 voice comms (UnityEngine.AudioSource); set audiomixer to VoicePlayer1 (UnityEngine.AudioMixerGroup) ; VoicePlayer1 (UnityEngine.AudioMixerGroup) ; 1
+[Info   : Unity Log] Skipping player #2 as they are not controlled or dead
+[Info   : Unity Log] Skipping player #3 as they are not controlled or dead
+[Info   : Unity Log] Reviving players G
+[Info   : Unity Log] Reviving players A
+[Info   : Unity Log] Reviving players B
+[Info   : Unity Log] Reviving players C
+[Info   : Unity Log] Reviving players D
+[Info   : Unity Log] Reviving players E
+[Info   : Unity Log] Reviving players F
+[Info   : Unity Log] Reviving players G
+[Info   : Unity Log] Reviving players A
+[Info   : Unity Log] Reviving players A
+[Info   : Unity Log] Reviving players H
+[Info   : Unity Log] Setting animation on client
+[Info   : Unity Log] Setting animation on client
+[Info   : Unity Log] saved vehicle: -1
+[Info   : Unity Log] SAVE ITEMS IN SHIP CALLED! inShipPhase: True
+[Info   : Unity Log] Got no ship grabbable items to save.
+[Warning: Unity Log] [Dissonance:Recording] (07:01:34.426) BasicMicrophoneCapture: Insufficient buffer space, requested 58560, clamped to 16383 (dropping 42177 samples)
+[Warning: Unity Log] [Dissonance:Recording] (07:01:34.428) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Warning: Unity Log] [Dissonance:Recording] (07:01:34.429) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+[Warning: Unity Log] [Dissonance:Recording] (07:01:34.429) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+[Warning: Unity Log] [Dissonance:Recording] (07:01:34.429) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+[Warning: Unity Log] [Dissonance:Recording] (07:01:34.494) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:1.200097)
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: True
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 1
+[Info   : Unity Log] Client disconnected from server
+[Info   : Unity Log] Calling OnPlayerDC! playerObjectNumber: 1; clientId: 1
+[Info   : Unity Log] Player DC'ing 2
+[Info   : Unity Log] Player DC'ing 3
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #1'; itemsFall: True; disconnecting: True; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (3.87, 0.34, -14.23)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] Teleporting disconnected player out
+[Info   : Unity Log] Is networkmanager in shutdown?: False
+[Info   : Unity Log] Current players after dc: 0
+[Info   : Unity Log] Calling OnPlayerDC! playerObjectNumber: 1; clientId: 1
+[Info   : Unity Log] disconnect: clientId key already removed!
+[Info   : Unity Log] Disconnect callback from networkmanager in gamenetworkmanager
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: False
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 0
+[Info   : Unity Log] Disconnect callback called for local client; ignoring.
+[Info   : Unity Log] Disconnecting and setting networkobjects to destroy with owner
+[Info   : Unity Log] saved vehicle: -1
+[Info   : Unity Log] SAVE ITEMS IN SHIP CALLED! inShipPhase: True
+[Info   : Unity Log] Got no ship grabbable items to save.
+[Info   : Unity Log] Server is not active; quitting to main menu
+[Info   : Unity Log] Resetting unlockables list!
+[Info   : Unity Log] Interact trigger destroying! name: ChangableSuit(Clone)
+[Info   : Unity Log] DISABLING connection callbacks in round manager
+[Info   : Unity Log] Terminal disabled, disabling ESC key listener
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube (1)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (3)
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
