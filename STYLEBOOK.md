@@ -11,7 +11,7 @@ A retro industrial terminal: near-black panels, one glowing orange tint, a monos
 | Token | Value | Used for |
 |---|---|---|
 | `orange` | ≈ `#FF6A00` (≈ #FF5A00–#FF7A00) | All HUD and menu text, borders, rules, selected-row fill |
-| `black-panel` | `#000000` at ≈ 85–90% opacity | Menu backgrounds, drawn over the 3D view |
+| `black-panel` | `#000000`, drawn opaque | Menu backgrounds, drawn over the 3D view. Was "85–90% opacity": in the game, Unity UI black at 88% shows almost see-through, and a filled orange border panel under it turns the box brown (screenshots 2026-12-05). Draw the border as four 2 px edges |
 | `terminal-green` | ≈ `#1EFF00` | The ship terminal only. Don't use it for our menus |
 | `alert-red` | ≈ `#FF0000` | Warnings, denials, danger |
 | `disabled` | `orange` at 40% opacity | Options you can't choose right now |

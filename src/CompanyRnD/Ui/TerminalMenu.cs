@@ -201,9 +201,14 @@ namespace CompanyRnD
 
             font = GameFont.Terminal;
 
-            // about half the screen wide, 2 px border, black at ~88%
-            var border = Panel(canvasGo.transform, "Border", Orange, new Vector2(1000, 700));
-            var inner = Panel(border.transform, "Inner", new Color(0, 0, 0, 0.88f), new Vector2(996, 696));
+            // about half the screen wide: a black panel with a 2 px orange frame drawn as four edges. Opaque, and the frame
+            // isn't a filled panel behind it: in the game a filled orange panel under 88% black showed as a brown box, and
+            // 88% black on its own showed almost see-through (screenshots 2026-12-05)
+            var inner = Panel(canvasGo.transform, "Inner", Color.black, new Vector2(1000, 700));
+            Edge(inner.transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, 2));   // top
+            Edge(inner.transform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 2));   // bottom
+            Edge(inner.transform, new Vector2(0, 0), new Vector2(0, 1), new Vector2(2, 0));   // left
+            Edge(inner.transform, new Vector2(1, 0), new Vector2(1, 1), new Vector2(2, 0));   // right
             title = Text(inner.transform, "Title", 32, new Vector2(0, 300), new Vector2(940, 50));
             var rule = Panel(inner.transform, "Rule", Orange, new Vector2(940, 2)); rule.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 268);
             var bodyGo = new GameObject("Body", typeof(RectTransform));
@@ -237,6 +242,13 @@ namespace CompanyRnD
             go.GetComponent<RectTransform>().sizeDelta = size;
             var img = go.GetComponent<Image>(); img.color = c; img.raycastTarget = false;
             return go;
+        }
+
+        static void Edge(Transform parent, Vector2 min, Vector2 max, Vector2 size)
+        {
+            var rt = Panel(parent, "Edge", Orange, size).GetComponent<RectTransform>();
+            rt.anchorMin = min; rt.anchorMax = max; rt.pivot = new Vector2(Mathf.Clamp01(min.x), Mathf.Clamp01(min.y));
+            rt.anchoredPosition = Vector2.zero; rt.sizeDelta = size;
         }
 
         static TextMeshProUGUI Text(Transform parent, string name, float size, Vector2 pos, Vector2 box)
