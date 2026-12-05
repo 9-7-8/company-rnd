@@ -17,3 +17,7 @@ The questions offered two or three options; her choices are below. Only Q22 was 
 - Q20 researched passive upgrades are crew-wide.
 - Q21 Plating starts at 15%.
 - Q22 broken robots near the entrance, her words: "only one needs to spawn close, and 4-30m is fine. The rest can spawn anywhere."
+
+Follow-up answers, 2026-12-05 (relayed by the main session):
+- Fired with the default `Keep`: a finished, unconfirmed research waits at the robot to be confirmed (as built).
+- Passive-upgrade item pages without the kit picture: fine as built.
