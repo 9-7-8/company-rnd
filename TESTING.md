@@ -49,6 +49,13 @@ Also run on RnD-ScrapTest (the same plus Boom_Scraps, HSRScrapLIB, UsualScrap, R
 255 kinds of scrap, 186 not vanilla, all with a project that never runs out. That was an earlier 0.5.0 build, before traps
 could be packed up and before the hidden-item fix.
 
+## Unreleased (2026-12-05): robot during the landing, broken robots near the entrance, permanent upgrades
+- [ ] **(look)** Land at the Company with a profile that has never been there (no `CompanyRnD.spot.v3.json` in its config folder): the robot is standing there while the ship comes down, not popping in after.
+- [ ] Walk into a facility on a few moons: a broken robot is a short walk inside the main entrance (or a fire exit). Tell me if it feels too easy or still too hidden.
+- [ ] Research a passive upgrade (Plating, say), confirm it at the robot, then check on both players: `RND UNLOCKED` says permanent, the effects list (J) shows it as permanent, and Plating cuts damage on a moon (`PLAYER damage_taken=… plating=N` in the test log). Repeat after quitting and reloading, and for a player who joins late.
+- [ ] `CRD STORE` no longer sells passive upgrades, and the bench menu lists them under "Permanent upgrades" instead of offering to make them.
+- [ ] An old save with a kit or a robot making a passive upgrade: loads fine, the robot stops making it, the kit says you don't need it.
+
 ## Unreleased (2026-12-04 night): handing items in, deadline day, confirming at the robot
 - [ ] Two real players: one hands scrap to a bench (and one uses a kit). It should leave the giver's hand on both screens at once,
   and switching to that slot afterwards should show nothing. (Automated `--rnd-mp` LAN run: see the run table.)
@@ -62,11 +69,7 @@ could be packed up and before the hidden-item fix.
 - [ ] Other players.
 
 ## Not tested: 0.5.1
-- [ ] `GlobalPriceMultiplier`. With other players: the price should change only when the ship lands
-  or goes into orbit, not when someone joins or leaves. Everyone should see the host's price and be able to buy, even with a
-  different `PriceMultiplier` from the host's. Quit and reload: the player count should stay the same until the ship moves.
-- [ ] `Scope`. Set Hushed Steps or Headlamp to `Global` and test with another player, including one who
-  joins late: one player uses a kit and both get the effect. Then switch back to `Individual`.
+- ~~`GlobalPriceMultiplier` and `Scope`~~: removed on 2026-12-05 (passive upgrades are permanent for the whole crew once researched).
 - [ ] With another player: catch a specimen and pack up a trap. Both should see the same value, and the end-of-day total should be right.
 - [ ] The guaranteed broken robot on a modded moon (the self-test passed on Experimentation), and that another player
   sees it with the same value.

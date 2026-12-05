@@ -37,25 +37,25 @@ This README is for developers, modpack makers and reviewers: what the mod does, 
 ## What the mod does
 
 ### Research at the Company
-- **Stations:** each research robot has a station (robot + bench) on the ground outside the ship at the Company. A new save starts with one robot; new robots line up to the left. Stations are moved like ship furniture: look at one empty-handed and press **B**, **R** rotates, **B** or click places; they snap into an even row.
+- **Stations:** each research robot has a station (robot + bench) on the ground outside the ship at the Company. A new save starts with one robot; new robots line up to the left. Stations are there from the start of the landing, not only after touchdown: the first robot's spot at the vanilla Company is built in (`Stations.BuiltInSpot`), so even a brand-new install or mod profile has it there on its first landing. Stations are moved like ship furniture: look at one empty-handed and press **B**, **R** rotates, **B** or click places; they snap into an even row.
 - **Starting research:** hold a piece of scrap (or any item a recipe asks for, such as vanilla gear or a specimen), look at an idle bench and press **E** to put it down. Looking at the scrap on the bench shows which project it's going to and what that changes; if it can go to more than one, **R** switches the project until the ship leaves that day. **E** takes it back off the bench before you leave that day (cancel).
 - **Timing:** research finishes on the next **100% buying day** (the quota deadline day: `TimeOfDay.daysUntilDeadline <= 0` and `timeUntilDeadline < totalTime`; the game leaves `daysUntilDeadline` at 0 after a new quota starts until the next day ends, so the day count alone would finish things in orbit right after the quota screen).
 - **Confirming at the robot:** finished research doesn't apply by itself. The robot stands and waves (`Project.Done`), everyone is told to go and see it, and the next player to look at its bench at the Company and press **E** confirms it: then the result is applied, the notice shows and the robot celebrates for everyone. The robot stays busy until then. If the crew is fired first, finished research is applied before the firing settings run. `Research.ConfirmAtRobot = false` goes back to applying results straight away.
 - **Cost:** the scrap itself. There's no credit fee; you give up the scrap instead of selling it.
-- **Tracks:** researching the same gear again improves one track: **effect** (stronger), **duration** (lasts longer: one moon → one quota → 2..10 quotas → permanent, or more uses for usable gear), **yield** (more per purchase or production run) or **cooldown** (shorter wait between uses, never under 1 s). Step *n* of a track needs `CostCurveBase^(n-1)` copies (1, 2, 4, 8… by default; per-track curves in the config).
+- **Tracks:** researching the same gear again improves one track: **effect** (stronger), **duration** (more uses for usable gear; longer battery, fuel or contents for vanilla gear; passive upgrades have no duration track because they're permanent), **yield** (more per purchase or production run) or **cooldown** (shorter wait between uses, never under 1 s). Step *n* of a track needs `CostCurveBase^(n-1)` copies (1, 2, 4, 8… by default; per-track curves in the config).
 - **Making gear:** with empty hands, **E** on a bench opens the bench menu (terminal-styled, `TerminalMenu`). A robot can **make** unlocked gear for free: by the deadline day there's one per player, wrapped on its bench, and it keeps making more each quota until stopped. A robot does one job at a time (research or making).
 - **Every scrap has a use,** modded scrap included: each one has at least one project that never runs out (unless the settings turn all of those off). Players' bodies can't be researched. See [Modded scrap](#modded-scrap-tags-and-matching).
 - **Research hints:** the first time a player picks up something never researched, a "Research this!" tip says so if it can go towards the mod's own gear or robots, or if it's upgradeable vanilla gear (once per kind of item per session).
 - **Robots have personality:** idle robots watch the nearest player; working robots look up when someone comes close; they wave while finished research waits to be confirmed, and celebrate when it is.
 
 ### Getting gear
-- **`CRD STORE`** on the ship's terminal sells all unlocked gear for ship credits, from anywhere; it comes by the game's **dropship**. Items left on the dropship when it leaves are lost; being fired cancels undelivered orders.
-- **Kits:** passive gear that's bought comes as a kit (a red toolbox). Using it (**LMB**) turns the effect on for that player at the levels researched at that moment. It refuses if the player (or, for `Global` scope, the crew) already has an effect at least as good. Passive gear made by a robot turns on when taken.
+- **`CRD STORE`** on the ship's terminal sells all unlocked carried gear (not passive upgrades) for ship credits, from anywhere; it comes by the game's **dropship**. Items left on the dropship when it leaves are lost; being fired cancels undelivered orders.
+- **Passive upgrades are permanent (2026-12-05):** once a passive upgrade is researched at a robot (and confirmed there), it works for the **whole crew for the rest of the save**, at its researched effect level; researching its effect again raises it for everyone. Nothing is bought, made or turned back on (`Effects.ResearchedLevel`, read from the shared save, so clients and late joiners get it with the host's state). They aren't sold in `CRD STORE`, robots don't make them, and they have no duration track. **Old saves:** researched passives become permanent; timed effects already running from kits keep counting (the stronger of the two wins) until they run out; a robot that was making one stops and its ready copies are cleared; a leftover kit (the item stays registered so saves load) says the crew already has it.
 - **Effects list:** the left of the screen lists the mod's effects on you and how long each has left (seconds, moons or quotas). **J** toggles it (`EffectsKey`); `ShowEffects = false` turns it off.
 - **Uses left** for usable gear show in the top-right tips (`ShowUsesLeft`); the battery bar shows the cooldown refilling.
 
 ### Gear (passive)
-Each works only for the player who turned it on, unless its `Scope` is `Global`.
+Permanent for the whole crew once researched (see above). These nine are the mod's non-gear upgrades (`Catalog.IsPassive`: not the robot repair, not vanilla upgrades, no item to carry).
 | Gear | Effect | Researched from |
 |---|---|---|
 | Featherfall | Less fall damage (none at effect 5) | Hairdryer, Cracked jetpack thruster, `air` |
@@ -127,7 +127,7 @@ Every vanilla store item has an upgrade path. Researched from the item itself, i
 With `[Upgrades] BuyStockVersion = true`, `CRD STORE` also sells an un-upgraded "(stock)" clone of each.
 
 ### New scrap and items
-- **Broken robot** (two-handed): at least one on every moon each landing (host adds one if the moon's scrap has none; not at the Company; off if broken robots or repair are off). Research it (**Repair into a new robot**) and by the deadline it's another research robot in the same colour.
+- **Broken robot** (two-handed): at least one on every moon each landing (host adds one if the moon's scrap has none; not at the Company; off if broken robots or repair are off). **Near the entrances (2026-12-05):** every broken robot is placed a short walk inside the facility: one of the facility's own scrap spots 4 to 30 m along the walkable path from the inside of an entrance, picked at random from the nearest five (`NearEntrance`). The guaranteed one goes by the main entrance; ones the game spawns by chance go by the main entrance or a fire exit (they're swapped for a copy with the same value there, since a spawned item can't be moved for other players). If the facility has no entrance or no such spot, the old placement is used. Research it (**Repair into a new robot**) and by the deadline it's another research robot in the same colour.
 - **Broken teleporter core** and **Cracked jetpack thruster**: scrap on all moons (LethalLib `RegisterScrap`, `LevelTypes.All`).
 - **Specimens and tissue samples:** items with value, never spawned as scrap.
 - **Disarmed turret / Disarmed landmine:** switch a turret or mine off (Trap Jammer or terminal code), look at it from within ~3 m and hold interact for 1.5 s; the host checks it's off and you're close, despawns the trap and spawns the heavy item. Portable Mines can't be packed up.
@@ -141,11 +141,11 @@ With `[Upgrades] BuyStockVersion = true`, `CRD STORE` also sells an un-upgraded 
 `CRD` and `RND` are interchangeable prefixes. Both are added to `HELP`. Apart from the store, pages are read-only.
 | Command | Shows |
 |---|---|
-| `CRD STORE` | Everything you can buy from the mod, with prices and how many items are on the way |
+| `CRD STORE` | Everything you can buy from the mod, with prices and how many items are on the way; also lists the passive upgrades already researched (permanent, not sold) |
 | `CRD STORE <name> <amount>` | Order gear (part of the name is enough; 1 if left out, up to 10), then `CONFIRM` or `DENY` |
 | `RND` | The list of pages |
 | `RND STATUS` | Robots, what each is researching or making, and gear ready to take |
-| `RND UNLOCKED` | Researched gear with level, duration, price and how many are ready |
+| `RND UNLOCKED` | Researched gear with level, duration, price and how many are ready; passive upgrades show as permanent |
 | `RND ITEMS` | Which scrap researches into what, and which moons it turns up on (only scrap used at a bench, unless `Spoilers = true`) |
 | `RND MOONS` | Each moon's research scrap and its share of that moon's scrap (computed from the game's spawn lists, so modded moons count) |
 | `RND CODEX` / `RND CODEX <name>` | Notes on every unlocked piece of gear |
@@ -159,9 +159,9 @@ Generated from the `Bind` calls in `Config/Cfg.cs` (`Cfg`) and `Rules.Bind` (per
 ### General settings
 | Section | Key | Type | Default | What it does |
 |---|---|---|---|---|
-| `Getting fired` | `KeepGear` | bool | `true` | Keep players' active gear effects when the crew is fired |
+| `Getting fired` | `KeepGear` | bool | `true` | Keep players' timed gear effects (from kits used in older versions) when the crew is fired |
 | `Getting fired` | `KeepScrap` | bool | `true` | Keep items stored at the Company when fired |
-| `Getting fired` | `KeepUpgrades` | bool | `true` | Keep research unlocks and levels when fired |
+| `Getting fired` | `KeepUpgrades` | bool | `true` | Keep research unlocks and levels when fired, including the permanent passive upgrades |
 | `Getting fired` | `ResearchInProgress` | enum | `Keep` | `Keep`, `Restart` (timer starts again) or `Delete` |
 | `Interface` | `HeadlampKey` | string | `H` | Key that toggles the Headlamp |
 | `Interface` | `ShowEffects` | bool | `true` | Show the effects list at all |
@@ -172,25 +172,24 @@ Generated from the `Bind` calls in `Config/Cfg.cs` (`Cfg`) and `Rules.Bind` (per
 | `Multiplayer` | `AnyoneCanUse` | bool | `true` | If false, only the host can start, cancel or rename research (anyone can still buy) |
 | `Balance` | `CostCurveBase` | float | `2` | Step *n* of any track costs `CostCurveBase^(n-1)` pieces unless the track has its own curve |
 | `Balance` | `PriceMultiplier` | float | `1` | Multiplies every `CRD STORE` gear price (not (stock) copies) |
-| `Balance` | `GlobalPriceMultiplier` | string | `n` | Extra multiplier for passive gear whose `Scope` is `Global`: `n` (players in the lobby, counted when the ship lands or goes into orbit), a number, or a number times n (`0.5n`). Unreadable values fall back to `n` with a warning |
 | `Modded scrap` | `ExtraTags` | string | `""` | Extra research tags, e.g. `Golden Spoon=metal; Leaf Blower=air,noisy` |
 | `Debug` | `TestLog`, `Commands` | bool | `false` | **Debug builds only** (`#if DEBUG`); absent from Release builds |
 
 Up to 0.3.x the plugin GUID differed; `Plugin.MoveOldConfig` copies the old `*.companyrnd.cfg` over once and renames it `.old`.
 
 ### Per-item settings (for modpack makers)
-One section per entry in `Catalog.Gear` (48). `Scope` exists only for passive gear (`Kits.Passive`). Each `<Track>Gain` is a float 0–100, default `1` (multiplies what each level gives; `0` turns the track off). Each `<Track>CostCurve` is a float 0–100, default `0` (= use `CostCurveBase`; values below 1 count as 1). One-level gear (`MaxEffect = 1`) has no effect track.
+One section per entry in `Catalog.Gear` (48). Passive gear has only the effect track (removed on 2026-12-05 with `Scope` and `[Balance] GlobalPriceMultiplier`: passives are permanent once researched, so there's nothing to buy, scope or price; old entries left in a config file are ignored). Each `<Track>Gain` is a float 0–100, default `1` (multiplies what each level gives; `0` turns the track off). Each `<Track>CostCurve` is a float 0–100, default `0` (= use `CostCurveBase`; values below 1 count as 1). One-level gear (`MaxEffect = 1`) has no effect track.
 
 | Section | Gear id | Settings |
 |---|---|---|
 | `[Gear - Robot repair]` | `robot` | `Enabled` |
-| `[Gear - Featherfall]` | `featherfall` | `Enabled`, `Scope`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve` |
-| `[Gear - Plating]` | `plating` | `Enabled`, `Scope`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve` |
-| `[Gear - Hushed Steps]` | `hushed` | `Enabled`, `Scope`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve` |
-| `[Gear - Low Profile]` | `lowprofile` | `Enabled`, `Scope`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve` |
-| `[Gear - Headlamp]` | `headlamp` | `Enabled`, `Scope`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve` |
-| `[Gear - Wayfinder]` | `wayfinder` | `Enabled`, `Scope`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve` |
-| `[Gear - Fog Vision]` | `fogvision` | `Enabled`, `Scope`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve` |
+| `[Gear - Featherfall]` | `featherfall` | `Enabled`, `EffectGain`, `EffectCostCurve` |
+| `[Gear - Plating]` | `plating` | `Enabled`, `EffectGain`, `EffectCostCurve` |
+| `[Gear - Hushed Steps]` | `hushed` | `Enabled`, `EffectGain`, `EffectCostCurve` |
+| `[Gear - Low Profile]` | `lowprofile` | `Enabled`, `EffectGain`, `EffectCostCurve` |
+| `[Gear - Headlamp]` | `headlamp` | `Enabled`, `EffectGain`, `EffectCostCurve` |
+| `[Gear - Wayfinder]` | `wayfinder` | `Enabled`, `EffectGain`, `EffectCostCurve` |
+| `[Gear - Fog Vision]` | `fogvision` | `Enabled`, `EffectGain`, `EffectCostCurve` |
 | `[Gear - Recall Beacon]` | `recall` | `Enabled`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve`, `YieldGain`, `YieldCostCurve`, `CooldownGain`, `CooldownCostCurve` |
 | `[Gear - Relay Beacon]` | `relay` | `Enabled`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve`, `YieldGain`, `YieldCostCurve`, `CooldownGain`, `CooldownCostCurve` |
 | `[Gear - LIDAR Pulse]` | `lidar` | `Enabled`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve`, `YieldGain`, `YieldCostCurve`, `CooldownGain`, `CooldownCostCurve` |
@@ -222,7 +221,7 @@ One section per entry in `Catalog.Gear` (48). `Scope` exists only for passive ge
 | `[Gear - Arc Rifle]` | `arc` | `Enabled`, `EffectGain`, `EffectCostCurve`, `CooldownGain`, `CooldownCostCurve` |
 | `[Gear - Shrink Ray]` | `shrink` | `Enabled`, `EffectGain`, `EffectCostCurve`, `CooldownGain`, `CooldownCostCurve` |
 | `[Gear - Freeze Ray]` | `freeze` | `Enabled`, `EffectGain`, `EffectCostCurve`, `CooldownGain`, `CooldownCostCurve` |
-| `[Gear - Hoarding Exoskeleton]` | `exo` | `Enabled`, `Scope`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve` |
+| `[Gear - Hoarding Exoskeleton]` | `exo` | `Enabled`, `EffectGain`, `EffectCostCurve` |
 | `[Gear - Specimen Jar]` | `jar` | `Enabled`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve`, `YieldGain`, `YieldCostCurve`, `CooldownGain`, `CooldownCostCurve` |
 | `[Gear - Spore Bomb]` | `sporebomb` | `Enabled`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve`, `YieldGain`, `YieldCostCurve`, `CooldownGain`, `CooldownCostCurve` |
 | `[Gear - Slime Trap]` | `slimetrap` | `Enabled`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve`, `YieldGain`, `YieldCostCurve`, `CooldownGain`, `CooldownCostCurve` |
@@ -230,7 +229,7 @@ One section per entry in `Catalog.Gear` (48). `Scope` exists only for passive ge
 | `[Gear - Shade Cloak]` | `cloak` | `Enabled`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve`, `YieldGain`, `YieldCostCurve`, `CooldownGain`, `CooldownCostCurve` |
 | `[Gear - Stasis Mine]` | `stasis` | `Enabled`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve`, `YieldGain`, `YieldCostCurve`, `CooldownGain`, `CooldownCostCurve` |
 | `[Gear - Music Box Decoy]` | `decoy` | `Enabled`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve`, `YieldGain`, `YieldCostCurve`, `CooldownGain`, `CooldownCostCurve` |
-| `[Gear - Float Vest]` | `floatvest` | `Enabled`, `Scope`, `EffectGain`, `EffectCostCurve`, `DurationGain`, `DurationCostCurve` |
+| `[Gear - Float Vest]` | `floatvest` | `Enabled`, `EffectGain`, `EffectCostCurve` |
 
 `[Scrap and specimens]` has one bool per item the mod adds, default `true`: `Broken robot`, `Broken teleporter core`, `Cracked jetpack thruster`, the seven specimens (`Hoarding bug specimen`, `Spore lizard specimen`, `Hygrodere specimen`, `Snare flea specimen`, `Bracken specimen`, `Coil-head specimen`, `Jester specimen`), the four tissue samples (`Earth Leviathan tissue sample`, `Forest Keeper tissue sample`, `Old Bird tissue sample`, `Eyeless dog tissue sample`), `Disarmed turret` and `Disarmed landmine`. Off means: the scrap doesn't spawn (rarity set to 0 per moon), the jar can't collect that specimen, or that trap can't be packed up. Items already owned can still be researched.
 
@@ -259,7 +258,7 @@ Every prefab the mod makes gets a `Findable` component that clears `HideAndDontS
 The host loads `%USERPROFILE%/AppData/LocalLow/ZeekerssRBLX/Lethal Company/CompanyRnD/<save slot>.json` (`Application.persistentDataPath`); a slot whose game save no longer exists starts fresh. Clients start with an empty state and receive the host's. Storage, rules and delivery are reset; named message handlers are registered; a client sends `hello` and gets rules then state.
 
 ### Round
-- **Landing:** player count for prices; on moons, the host ensures a Broken robot is in the synced scrap (`waitForScrapToSpawnToSync`), and per-item scrap rarities are re-applied before `SpawnScrapInLevel`.
+- **Landing:** on moons, the host moves every Broken robot in the freshly spawned scrap near a facility entrance and makes sure there is at least one (`waitForScrapToSpawnToSync`), and per-item scrap rarities are re-applied before `SpawnScrapInLevel`. At the Company the stations show as soon as the Company scene is loaded, during the landing.
 - **At the Company:** stations are local GameObjects on every client, positioned from the shared save (no network prefabs). `Runner` handles looking at benches and sends requests to the host. Company storage is restored; placed furniture is shown.
 - **Leaving:** before `DespawnPropsAtEndOfRound` at the Company the host records every item outside the ship (name, value, pose, item data such as gear uses). `ShipHasLeft` closes the cancel window and, after a non-Company moon, counts down one-moon effects.
 - **Deadline day:** `Research.Tick` (host, every couple of seconds) marks projects whose `FinishQuota` has been reached as done (waiting to be confirmed at the robot, the `confirm` request) and completes production runs, then saves and broadcasts.
@@ -306,7 +305,7 @@ One namespace (`CompanyRnD`) throughout; folders are only for finding things, so
 | | `Stations.Placement.cs`, `Stations.Display.cs` | Default spots at the Company; head turning, animations, scrap and gear shown on the bench |
 | | `Mover.cs`, `PaintShop.cs` | Moving a station; in-game robot painting |
 | `Company/` | `CompanyStorage.cs`, `CompanyDecor.cs` | Items and furniture kept at the Company |
-| `Shop/` | `Shop.cs`, `Delivery.cs`, `Kits.cs` | `CRD STORE` orders; dropship delivery; kits for passive gear |
+| `Shop/` | `Shop.cs`, `Delivery.cs`, `Kits.cs` | `CRD STORE` orders; dropship delivery; kit items for passive gear (no longer sold since 2026-12-05; kept registered so old saves load) |
 | `Ui/` | `TerminalCommands.cs`, `Codex.cs` | Terminal pages, codex and moon tables |
 | | `TerminalMenu.cs`, `Keys.cs`, `MenuInputPatches.cs` | Bench menu UI, key labels from the player's bindings, Esc/jump/crouch while it's open |
 | | `HoverTipPatch.cs`, `EffectsHud.cs` | Crosshair prompt; effects list |
@@ -343,9 +342,9 @@ Built-in gear tags: `air`, `metal`, `soft`, `disguise`, `light`, `navigation`, `
 - Items without their own model borrow a vanilla item's model, tinted, once the game's items exist.
 
 ## Patched game methods
-Generated from the **Release** DLL (0.5.5) with a Mono.Cecil inventory of Harmony attributes, and cross-checked by hand against every `[HarmonyPatch]` in the non-test source files (55 patch methods in both). The rebuilt DLL gives the same inventory as the one in `release/CompanyRnD-0.5.5.zip`. There are **no MonoMod hooks** and no manual `Harmony.Patch` calls. Patches use default priority except where noted. "Can skip original" means the prefix returns `bool`; each one returns `false` only in the case described.
+Generated from the **Release** DLL (0.5.5) with a Mono.Cecil inventory of Harmony attributes, and cross-checked by hand against every `[HarmonyPatch]` in the non-test source files (55 patch methods in both; 54 since `ShipLandedPatch` was removed with `GlobalPriceMultiplier` on 2026-12-05, not yet re-inventoried from a DLL). The rebuilt DLL gives the same inventory as the one in `release/CompanyRnD-0.5.5.zip`. There are **no MonoMod hooks** and no manual `Harmony.Patch` calls. Patches use default priority except where noted. "Can skip original" means the prefix returns `bool`; each one returns `false` only in the case described.
 
-**46 game methods, 55 patches.** `PlayerControllerB` is `GameNetcodeStuff.PlayerControllerB`. Coroutine targets are patched on their compiler-generated `MoveNext` (`AccessTools.EnumeratorMoveNext`).
+**45 game methods, 54 patches.** `PlayerControllerB` is `GameNetcodeStuff.PlayerControllerB`. Coroutine targets are patched on their compiler-generated `MoveNext` (`AccessTools.EnumeratorMoveNext`).
 
 | # | Game method | Patch | Patch method (`CompanyRnD.`) | Why |
 |---|---|---|---|---|
@@ -370,7 +369,7 @@ Generated from the **Release** DLL (0.5.5) with a Mono.Cecil inventory of Harmon
 | 17 | `PatcherTool::ScanGun` (coroutine `MoveNext`) | Transpiler | `VanillaUpgrades/ZapScanPatch.Transpiler` | Zap gun effect track: scan waits shortened via `VanillaUpgrades.Wait` |
 | 18 | `PatcherTool::beginShockGame` (coroutine `MoveNext`) | Transpiler | `VanillaUpgrades/ZapLockOnPatch.Transpiler` | Zap gun effect track: lock-on waits shortened via `VanillaUpgrades.Wait` |
 | 19 | `PlayerControllerB::Crouch_performed` | Prefix (can skip original) | `MenuCrouchPatch.Prefix` | No crouching while the bench menu is open (skips original) |
-| 20 | `PlayerControllerB::DamagePlayer` | Prefix | `DamagePatch.Prefix` | Local player only: scale `damageNumber` by Featherfall (fall/gravity damage) and Plating |
+| 20 | `PlayerControllerB::DamagePlayer` | Prefix | `DamagePatch.Prefix` | Local player only: scale `damageNumber` by Featherfall (fall/gravity damage) and Plating (researched passives count for every player, see `Effects.ResearchedLevel`) |
 | 21 | `PlayerControllerB::Jump_performed` | Prefix (can skip original) | `MenuJumpPatch.Prefix` | No jumping while the bench menu is open (skips original) |
 | 22 | `PlayerControllerB::SetHoverTipAndCurrentInteractTrigger` | Postfix | `HoverTipPatch.Postfix` | Show the bench/trap prompt in the game's own crosshair hover tip |
 | 23 | `PlayerControllerB::Update` | Prefix | `Exoskeleton.Prefix` | Owner only: temporarily lower `carryWeight` for the Hoarding Exoskeleton during the update |
@@ -380,7 +379,7 @@ Generated from the **Release** DLL (0.5.5) with a Mono.Cecil inventory of Harmon
 | 26 | `RoundManager::DespawnPropsAtEndOfRound` | Prefix | `StorageDespawnPatch.Prefix` | Host: before the game deletes items outside the ship at the Company, record each one (name, value, pose, item data) for `CompanyStorage` |
 | 27 | `RoundManager::PlayAudibleNoise` | Prefix | `HushedStepsPatch.Prefix` | Shrink `noiseRange`/`noiseLoudness` of noises made within 1.5 m of a player with Hushed Steps |
 | 28 | `RoundManager::SpawnScrapInLevel` | Prefix | `Rules/ScrapPatch.Prefix` | Re-apply per-item scrap spawn rules (our scrap on/off) right before scrap is placed, in case another mod rebuilt the moon's lists |
-| 29 | `RoundManager::waitForScrapToSpawnToSync` | Prefix | `BrokenRobotOnEveryMoon.Prefix` | Host, `Priority.Last`: if the moon's freshly spawned scrap has no Broken robot, spawn one at a scrap spot and append it to the arrays before they are synced (skipped at the Company or when robots/repair are off) |
+| 29 | `RoundManager::waitForScrapToSpawnToSync` | Prefix | `BrokenRobotOnEveryMoon.Prefix` | Host, `Priority.Last`, before the scrap is synced: each Broken robot the game spawned is despawned and respawned with the same value at a scrap spot 4 to 30 m (walking) inside an entrance (`NearEntrance`), replacing its entry in the array; if there's none, one is spawned by the main entrance and appended (skipped at the Company; the guaranteed one also when repair is off) |
 | 30 | `ShipBuildModeManager::PlaceShipObject` | Postfix | `BuildModePatches.Placed` | Record furniture placed outside the ship at its Company position (`CompanyDecor`) |
 | 31 | `ShipBuildModeManager::PlayerMeetsConditionsToBuild` | Postfix | `BuildModePatches.Conditions` | Allow build mode outside the ship while landed at the Company (within 80 m of the ship) |
 | 32 | `ShipBuildModeManager::StoreShipObjectClientRpc` | Postfix | `BuildModePatches.Stored` | Forget the Company position of furniture that was put in storage |
@@ -391,19 +390,18 @@ Generated from the **Release** DLL (0.5.5) with a Mono.Cecil inventory of Harmon
 |  | `ShotgunItem::reloadGunAnimation` (coroutine `MoveNext`) | Transpiler | `VanillaUpgrades/ShotgunReloadPatch.Transpiler` | Shotgun cooldown track: each `new WaitForSeconds(t)` becomes `VanillaUpgrades.Wait(t, this, "v_shotgun")` |
 | 37 | `Shovel::HitShovel` | Postfix | `Weapons/HammerPatch.Postfix` | Breaching Hammer (local holder): sphere-cast ahead and unlock a locked door it hit |
 | 38 | `Shovel::reelUpShovel` (coroutine `MoveNext`) | Transpiler | `VanillaUpgrades/ShovelSwingPatch.Transpiler` | Shovel cooldown track: swing waits shortened via `VanillaUpgrades.Wait` ((stock) copies stay vanilla) |
-| 39 | `StartOfRound::OnShipLandedMiscEvents` | Postfix | `ShipLandedPatch.Postfix` | Recount players for `GlobalPriceMultiplier` |
-| 40 | `StartOfRound::ShipHasLeft` | Postfix | `ShipLeftPatch.Postfix` | Host: close the cancel window on bench research, count down one-moon effects (not when leaving the Company), save and broadcast; recount players for `GlobalPriceMultiplier` |
-| 41 | `StartOfRound::Start` | Postfix | `BorrowPatch.Postfix` | Swap the bundle's shader for the game's own copy (bundled one can render pink/invisible); give the Broken robot the Large axle's sounds, icon and carry animation |
+| 39 | `StartOfRound::ShipHasLeft` | Postfix | `ShipLeftPatch.Postfix` | Host: close the cancel window on bench research, count down one-moon effects (not when leaving the Company), save and broadcast |
+| 40 | `StartOfRound::Start` | Postfix | `BorrowPatch.Postfix` | Swap the bundle's shader for the game's own copy (bundled one can render pink/invisible); give the Broken robot the Large axle's sounds, icon and carry animation |
 |  | `StartOfRound::Start` | Postfix | `StartPatch.Postfix` | Session start: host loads the R&D save (clients start empty and wait for the host's state), storage/rules/delivery reset, named messages registered |
 |  | `StartOfRound::Start` | Postfix | `BorrowLooksPatch.Postfix` | Usable gear without its own model borrows (and tints) a vanilla item's model once the game's items exist |
-| 42 | `StartOfRound::playersFiredGameOver` | Prefix | `FiredPatch.Prefix` | Apply the `[Getting fired]` settings (gear, upgrades, research in progress, orders) |
-| 43 | `StunGrenadeItem::ExplodeStunGrenade` | Prefix (can skip original) | `Weapons/MineArmsPatch.Prefix` | `Priority.First`; Portable Mine only: skip the explosion, host places a real landmine where it lies, item vanishes (returns false). Other grenades run normally |
+| 41 | `StartOfRound::playersFiredGameOver` | Prefix | `FiredPatch.Prefix` | Apply the `[Getting fired]` settings (gear, upgrades, research in progress, orders) |
+| 42 | `StunGrenadeItem::ExplodeStunGrenade` | Prefix (can skip original) | `Weapons/MineArmsPatch.Prefix` | `Priority.First`; Portable Mine only: skip the explosion, host places a real landmine where it lies, item vanishes (returns false). Other grenades run normally |
 |  | `StunGrenadeItem::ExplodeStunGrenade` | Prefix | `Weapons/GrenadePatch.Prefix` | Note whether this is the real explosion; flag a Frag Grenade so the flash is suppressed |
 |  | `StunGrenadeItem::ExplodeStunGrenade` | Finalizer | `Weapons/GrenadePatch.Finalizer` | Always clear the frag flag, even if the original throws |
 |  | `StunGrenadeItem::ExplodeStunGrenade` | Postfix | `Weapons/GrenadePatch.Postfix` | Frag Grenade: `Landmine.SpawnExplosion` scaled by level, then vanish. Vanilla Stun grenade: upgraded wider/longer stun |
-| 44 | `StunGrenadeItem::StunExplosion` | Prefix (can skip original) | `Weapons/NoFlashPatch.Prefix` | Skip the stun flash while a Frag Grenade is exploding (returns false only then) |
-| 45 | `Terminal::ParsePlayerSentence` | Prefix (can skip original) | `TerminalCommands.Parse` | Handle `CRD`/`RND` commands and our own CONFIRM/DENY page; returns false (skips the original) only for those, true for everything else |
-| 46 | `Terminal::Start` | Postfix | `TerminalCommands.AddToHelp` | Add `CRD STORE` and `RND` to the terminal's HELP page |
+| 43 | `StunGrenadeItem::StunExplosion` | Prefix (can skip original) | `Weapons/NoFlashPatch.Prefix` | Skip the stun flash while a Frag Grenade is exploding (returns false only then) |
+| 44 | `Terminal::ParsePlayerSentence` | Prefix (can skip original) | `TerminalCommands.Parse` | Handle `CRD`/`RND` commands and our own CONFIRM/DENY page; returns false (skips the original) only for those, true for everything else |
+| 45 | `Terminal::Start` | Postfix | `TerminalCommands.AddToHelp` | Add `CRD STORE` and `RND` to the terminal's HELP page |
 
 Not in Release builds: `Testing/TestLog.cs` adds logging postfixes/prefixes on `EnemyAI.HitEnemyOnLocalClient`, `EnemyAI.KillEnemy`, `EnemyAI.SetEnemyStunned`, `PlayerControllerB.DamagePlayer`, `PlayerControllerB.KillPlayer`, `Landmine.Detonate`, `Landmine.ToggleMineEnabledLocalClient`, `Turret.ToggleTurretEnabledLocalClient`, `DoorLock.UnlockDoor`, `ShotgunItem.ShootGun` and `ShotgunItem.ReloadGunEffectsClientRpc`, and `Testing/DebugCommands.cs` patches `HUDManager.SubmitChat_performed`. These exist only in Debug builds.
 
@@ -419,7 +417,7 @@ Value changes that are **not** patches: `VanillaUpgrades.Refresh` (every 2 s fro
   Used by [Crew Expendable](https://github.com/9-7-8/LC_CrewExpendable).
 - **`CompanyRnD.json`** (scrap tags) and **`CompanyRnD.colours.json`** (robot colours): any plugin can ship them.
 - **Coroner:** no integration. The mod adds no new cause of death of its own; the Frag Grenade and Portable Mine use the game's landmine explosion.
-- **Lategame Upgrades / More Company:** no code integration; tested alongside them (see the run table). `Scope = Global` is the Lategame-Upgrades-style option.
+- **Lategame Upgrades / More Company:** no code integration; tested alongside them (see the run table). Researched passive upgrades work crew-wide and for good, much like Lategame Upgrades' own upgrades; similar effects stack.
 
 ## Building
 Requirements: .NET SDK 8; a Lethal Company install; a Thunderstore Mod Manager profile with BepInEx and LethalLib; LethalConfig.dll for the soft reference.
@@ -445,8 +443,8 @@ Requirements: .NET SDK 8; a Lethal Company install; a Thunderstore Mod Manager p
 2. The test driver (`Testing/SelfTest*.cs`) picks LAN and hosts on a throwaway save, the same way the Host button does.
 3. **Experimentation** first: each battery weapon on a spawned Hoarding bug, the Specimen Jar on a stunned one, every usable gadget outside and the LIDAR Pulse and Trap Jammer inside, the Relay Beacon (mark and return), the Recall Beacon (inside back to the ship), packing up a switched-off turret and landmine, take-off.
 4. **In orbit:** every gear item spawns visibly; every kind of scrap has a project that never runs out; the game's own save and load of ship items is run on our items and gear keeps its uses; per-item settings are changed and put back; `CRD STORE` orders (a wrong total is refused, a real one is charged).
-5. **The Company:** research start, unlock, effect and cancel; making gear; the dropship bringing a kit; Company storage; a full robot repair (pick up a real broken robot, hand it in, wait for deadline day, check the new robot researches, makes gear and is saved).
-6. A moon again, to check one-moon effects last through the Company and run out after the next moon.
+5. **The Company:** the robot standing there during the landing with no remembered spot (a new install), at the built-in spot; research start, unlock (a passive upgrade then works at once, permanently, for the crew), effect and cancel; making gear; the dropship bringing gear; an old kit adding nothing; Company storage; a full robot repair (pick up a real broken robot, hand it in, wait for deadline day, check the new robot researches, makes gear and is saved).
+6. A moon again (with a high broken-robot chance, so the game spawns some itself): every broken robot is near an entrance, and an old save's one-moon effect lasts through the Company and runs out after the next moon. The first moon also checks the guaranteed broken robot is near an entrance.
 7. Every item with its own model is picked up and dropped: only that model may show, and it must rest on the floor. Screenshots go to `BepInEx/CompanyRnD-looks`.
 8. The log is checked for Company R&D errors; results go to `BepInEx/CompanyRnD-selftest.txt` (first line `ALL PASSED` or `n FAILED`); the throwaway save is deleted and the game quits. It gives up after 15 minutes.
 
@@ -455,8 +453,8 @@ The test uses shortcuts a player can't: it spawns items and enemies and sends so
 Other runs, started the same way with an extra word: `reload-crash` / `reload-quit` (`tools/reload_test.sh`: crash or quit during a Company visit, then reload and count every item), `reload-fired` / `reload-fired-deadline` (fired with the game's own ejection, then stored items, ship items and end dates checked), `arrivals` (battery guns fired empty at levels 0 to 10 against the bench's numbers; dropship and robot Flare Packs and 23 kinds of stored item rest on the ground after two trips), `wiki` / `wikiplay` (the game's own numbers and pictures; `tools/wiki_game_check.py` compares them with the wiki).
 
 ### Not tested
-- **Anything with two or more people playing**, including `Scope = Global`, `GlobalPriceMultiplier`, a client buying from `CRD STORE`, a client packing up traps, and the host's settings reaching a client over a real connection.
-- **Real key presses** for picking up traps, using kits and handing in robots.
+- **Anything with two or more people playing**, including a client seeing researched passive upgrades work for them, a client buying from `CRD STORE`, a client packing up traps, and the host's settings reaching a client over a real connection.
+- **Real key presses** for picking up traps and handing in robots.
 - **A real quota deadline** played through (the test uses the mod's own timer), and a new save in a used slot.
 - **Monsters that walk or look** reacting to Hushed Steps, Low Profile, the Spore Bomb, Shade Cloak, Stasis Mine, Slime Trap and Music Box Decoy; Featherfall, Plating, Wayfinder, Fog Vision and Float Vest in real play.
 - **Looks and feel** of the models in hand and on other players, and the effects list on screen.
