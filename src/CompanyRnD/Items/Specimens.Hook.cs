@@ -13,7 +13,7 @@ namespace CompanyRnD
         {
             var cam = p.gameplayCamera.transform;
             if (!Physics.Raycast(cam.position, cam.forward, out var hit, HookReach(lvl), StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore))
-            { HUDManager.Instance?.DisplayTip("Ceiling Hook", "Nothing in reach to hook onto.", false, false, ""); TestLog.Log("HOOK", "no_anchor_in_reach"); return; }
+            { Tips.About("Ceiling Hook", "Nothing in reach to hook onto."); TestLog.Log("HOOK", "no_anchor_in_reach"); return; }
             TestLog.Log("HOOK", $"anchor={TestLog.P(hit.point)} distance={hit.distance:0.0} reach={HookReach(lvl):0}");
             var item = p.currentlyHeldObjectServer;
             p.StartCoroutine(Rope(item != null ? item.transform : p.gameplayCamera.transform, hit.point, 1.4f, UsableItems.ClawOf(item)));

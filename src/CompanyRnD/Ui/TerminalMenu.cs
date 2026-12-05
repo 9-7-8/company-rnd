@@ -199,8 +199,7 @@ namespace CompanyRnD
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = 0.5f;
             canvasGo.AddComponent<GraphicRaycaster>();
 
-            var term = UnityEngine.Object.FindObjectOfType<Terminal>();
-            font = term?.screenText?.textComponent?.font;
+            font = GameFont.Terminal;
 
             // about half the screen wide, 2 px border, black at ~88%
             var border = Panel(canvasGo.transform, "Border", Orange, new Vector2(1000, 700));

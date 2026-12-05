@@ -129,6 +129,8 @@ namespace CompanyRnD
     {
         /// <summary>At the last landing: how many the game spawned by chance, whether we moved one near the main entrance, and whether we added the guaranteed one.</summary>
         internal static int MovedLast, AddedLast, ByChanceLast;
+        /// <summary>Where the mod put the one it moved or added at the last landing (for the self-test).</summary>
+        internal static Vector3? PlacedLast;
 
         [HarmonyPriority(Priority.Last)] // after other mods have changed the list
         static void Prefix(RoundManager __instance, ref NetworkObjectReference[] spawnedScrap, ref int[] scrapValues)
@@ -143,7 +145,7 @@ namespace CompanyRnD
                 var rng = new System.Random(StartOfRound.Instance.randomMapSeed + 978);
                 var entrances = NearEntrance.Entrances();
                 int placed = 0;
-                MovedLast = 0; AddedLast = 0;
+                MovedLast = 0; AddedLast = 0; PlacedLast = null;
                 ByChanceLast = spawnedScrap.Count(r => r.TryGet(out var o) && o.GetComponent<GrabbableObject>()?.itemProperties == item);
 
                 // the user, 2026-12-05 (morning review Q22): "only one needs to spawn close, and 4-30m is fine. The rest can spawn
@@ -157,6 +159,7 @@ namespace CompanyRnD
                     var moved = SpawnAt(__instance, item, to, scrapValues[i]);
                     old.Despawn(true);
                     spawnedScrap[i] = moved;
+                    PlacedLast = to;
                     TestLog.Log("ROBOT", $"moved_near_entrance at={TestLog.P(to)} value={scrapValues[i]} entrance={NearEntrance.LastEntrance} dist={NearEntrance.LastDistance:0.0}");
                     placed++;
                 }
@@ -170,6 +173,7 @@ namespace CompanyRnD
                 if (!near && !Spot(__instance, rng, out at)) { Plugin.Log.LogWarning("No place on this moon for a broken robot"); return; }
                 int value = (int)(rng.Next(item.minValue, item.maxValue) * __instance.scrapValueMultiplier);
                 var no = SpawnAt(__instance, item, at, value);
+                PlacedLast = at;
                 spawnedScrap = spawnedScrap.Append(no).ToArray();
                 scrapValues = scrapValues.Append(value).ToArray();
                 AddedLast = 1;

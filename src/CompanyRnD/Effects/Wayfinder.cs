@@ -40,6 +40,7 @@ namespace CompanyRnD
                 if (Mathf.Abs(ang) > HalfAngle) continue;
                 if (i >= marks.Count) marks.Add(Mark());
                 var t = marks[i++];
+                GameFont.Apply(t); // made before the font could be found: fix it now
                 t.gameObject.SetActive(true);
                 t.rectTransform.anchoredPosition = new Vector2(ang / HalfAngle * HalfWidth, 0);
                 string label = d.entranceId == 0 ? "MAIN" : "EXIT";
@@ -63,13 +64,23 @@ namespace CompanyRnD
             go.GetComponent<Image>().color = new Color(TerminalMenu.Orange.r, TerminalMenu.Orange.g, TerminalMenu.Orange.b, 0.6f);
         }
 
+#if DEBUG
+        /// <summary>For the self-test: makes the bar and one mark if there are none yet, and returns the marks.</summary>
+        internal static List<TextMeshProUGUI> TestMarks()
+        {
+            Ensure();
+            if (marks.Count == 0) marks.Add(Mark());
+            foreach (var m in marks) GameFont.Apply(m);
+            return marks;
+        }
+#endif
+
         static TextMeshProUGUI Mark()
         {
             var go = new GameObject("Mark", typeof(RectTransform));
             go.transform.SetParent(bar, false);
             var t = go.AddComponent<TextMeshProUGUI>();
-            var font = Object.FindObjectOfType<Terminal>()?.screenText?.textComponent?.font;
-            if (font != null) t.font = font;
+            GameFont.Apply(t); // the terminal font even on a moon, where no terminal is in view (STYLEBOOK.md)
             t.fontSize = 18; t.color = TerminalMenu.Orange; t.alignment = TextAlignmentOptions.Top; t.raycastTarget = false;
             t.rectTransform.sizeDelta = new Vector2(120, 80); t.rectTransform.pivot = new Vector2(0.5f, 1f);
             return t;

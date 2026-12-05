@@ -26,7 +26,7 @@ namespace CompanyRnD
                     if (door == null || !door.isLocked) continue;
                     door.UnlockDoorSyncWithServer();
                     TestLog.Log("HAMMER", $"broke_lock at={TestLog.P(door.transform.position)}");
-                    HUDManager.Instance?.DisplayTip(HammerName, "The lock gives way.", false, false, "");
+                    Tips.About(HammerName, "The lock gives way.");
                     break;
                 }
             }

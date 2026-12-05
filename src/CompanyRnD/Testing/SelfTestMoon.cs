@@ -147,6 +147,14 @@ namespace CompanyRnD
             {
                 yield return new WaitForSecondsRealtime(15f);
                 RobotCheck("a moon with a high chance: broken robots, one of them near an entrance", exactlyOne: false);
+                // the Wayfinder's marks use the terminal font on a moon too, not TextMeshPro's default (the user, 2026-12-05)
+                Check("Wayfinder marks use the terminal font on a moon", () =>
+                {
+                    var marks = Wayfinder.TestMarks();
+                    if (GameFont.Terminal == null) return "the terminal font couldn't be found";
+                    var bad = marks.Where(m => !GameFont.Uses(m)).Select(m => m.font != null ? m.font.name : "none").ToList();
+                    return bad.Count == 0 ? null : $"{bad.Count} of {marks.Count} marks use {string.Join(", ", bad.Distinct())}";
+                });
                 // the user, 2026-12-05 (Q22): "only one needs to spawn close ... The rest can spawn anywhere."
                 Check("of the broken robots the game spawned by chance, exactly one was moved near an entrance", () =>
                     BrokenRobotOnEveryMoon.ByChanceLast > 0 && BrokenRobotOnEveryMoon.MovedLast == 1 && BrokenRobotOnEveryMoon.AddedLast == 0 ? null
@@ -175,7 +183,8 @@ namespace CompanyRnD
                 return $"none near an entrance (nearest {found.Min(Nearest):0.0} m, at most {NearEntrance.MaxDistance} m wanted)";
             return found.Any(g => g.scrapValue <= 0) ? "worth nothing"
                 : RoundManager.Instance.totalScrapValueInLevel < found.Sum(g => g.scrapValue) ? "not counted in the moon's total"
-                : !UnityEngine.AI.NavMesh.SamplePosition(g0.transform.position, out _, 2f, UnityEngine.AI.NavMesh.AllAreas) ? $"not near walkable ground ({g0.transform.position})" : null;
+                // the one the mod placed must be on walkable ground; the rest are where the game put them (Q22)
+                : BrokenRobotOnEveryMoon.PlacedLast is Vector3 at && !UnityEngine.AI.NavMesh.SamplePosition(at, out _, 2f, UnityEngine.AI.NavMesh.AllAreas) ? $"the one the mod placed isn't near walkable ground ({at})" : null;
         });
 
         static IEnumerator LeaveMoon(string where)

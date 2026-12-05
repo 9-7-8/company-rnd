@@ -153,6 +153,8 @@ namespace CompanyRnD
             if (waiting != null)
             {
                 Check("landing with a finished research waiting shows one reminder", () => ConfirmReminder.Shown == remindersBefore + 1 ? null : $"shown {ConfirmReminder.Shown - remindersBefore} times");
+                // the style book's header on every game tip (the user, 2026-12-05)
+                Check("the reminder tip has the Company R&D header", () => Tips.LastHeader == "Company R&D" ? null : $"header: {Tips.LastHeader}");
                 ClearWaitingResearch(waiting);
             }
             else Note("landing reminder: robot 0 was busy, so no research was left waiting for this landing");
