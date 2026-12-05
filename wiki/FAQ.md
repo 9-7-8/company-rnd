@@ -50,14 +50,14 @@ You need to buy it with `CRD STORE`, or have a robot make it for free. See [Buyi
 **Why won't robots sell me gear?**
 Since version 0.5.1, only `CRD STORE` sells gear. Robots make it for free.
 
+**Where can I buy Plating or Featherfall?**
+You can't. Passive upgrades aren't sold or made. Research one once at a robot, and it works for the whole crew for the rest of the game. See [Passive upgrades](Wearable-Gear.md).
+
+**My research finished. Why hasn't anything changed?**
+Finished research waits at its robot until someone at the Company walks up to it and presses **E**. The result is applied then. A tip reminds you when you land at the Company.
+
 **Why can't I use my kit?**
-Your current effect might be at least as strong and last at least as long. If the gear is Global, someone else in the crew might have turned that effect on. The host might also have turned that gear off.
-
-**I upgraded some wearable gear. Why hasn't my effect changed?**
-Effects keep the level they had when you turned them on. Turn on a new one to get the upgrade. See [Wearable gear](Wearable-Gear.md).
-
-**Why did my one-quota effect end so soon?**
-It ends when the next deadline day starts, even if you only turned it on the day before. If you turn it on *on* a deadline day, it lasts until the one after. See [Wearable gear](Wearable-Gear.md).
+Kits are from saves made with version 0.5.5 or earlier. Once that passive upgrade is researched, the crew doesn't need the kit. Otherwise, your current effect might be at least as strong and last at least as long, or the host might have turned that gear off.
 
 **Does charging usable gear help?**
 No. Its battery bar shows how long you have to wait before using it again. Only battery guns need charging. See [Usable gear](Usable-Gear.md) and [Weapons](Weapons.md).
@@ -107,16 +107,13 @@ Yes, and everyone needs the same version. You should all use the same values for
 No. Please report any problems.
 
 **Does my gear work for the whole crew?**
-Wearable gear only works for the player who turned it on, unless the host makes it `Global`. Usable gear and weapons work for whoever is holding them. Vanilla upgrades work for everyone.
-
-**Why has the price of Global gear changed?**
-By default, it's multiplied by the number of players. They're counted each time the ship lands or goes into orbit.
+Passive upgrades work for everyone once researched. Usable gear and weapons work for whoever is holding them. Vanilla upgrades work for everyone.
 
 **Whose settings count?**
 Mostly the host's, but the `Interface` settings are your own. See [Settings](Settings.md) for the exceptions.
 
 **What happens if we get fired?**
-By default, you keep your research, projects in progress, wearable effects and stored items. Orders that haven't arrived are cancelled. In 0.5.2, some jobs and effects can end **much later than you'd expect**. This is fixed in 0.5.3. See [What you keep and lose](What-You-Keep-and-Lose.md).
+By default, you keep your research (passive upgrades included), projects in progress and stored items. Orders that haven't arrived are cancelled. In 0.5.2, some jobs and effects can end **much later than you'd expect**. This is fixed in 0.5.3. See [What you keep and lose](What-You-Keep-and-Lose.md).
 
 **Where is my research saved?**
 On the host's computer. There's one file for each save slot, in a `CompanyRnD` folder where the game keeps its saves. If you delete a save in the game's menu, its research is deleted too. See [Playing together](Playing-Together.md) to move it to another computer.

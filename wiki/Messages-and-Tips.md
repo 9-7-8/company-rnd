@@ -13,9 +13,12 @@ This page explains the mod's messages and what to do about them. The real messag
 | (Robot) *started researching...* | Someone started this project. Look at the scrap to check or change it before the ship leaves. |
 | (Robot) *will research...* | Someone switched the project. Check it's the one you want. |
 | (Robot) *stopped researching and returned...* | Someone took back the item and cancelled its research. They should have the item, or it should be on the bench. |
+| (Robot) *finished its research! Walk up to it at the Company to see the result.* | A research is finished, and waits at its robot. Walk up to it at the Company and press **E** to confirm it. Nothing changes until then. |
+| **Research waiting** (Robot) *has finished research. Walk up to it and confirm...* | The ship landed at the Company, and a finished research is waiting at that robot. Walk up to it and press **E**. |
 | (Robot) *finished!* (gear) *is unlocked* | You can now buy the gear, have a robot make it or upgrade it. See [Buying and making gear](Buying-and-Making-Gear.md). If this is the second time it's been unlocked, that piece was wasted. |
-| *effect is now level...* | This effect step is finished. Turn on a new wearable effect to use the new level. |
-| *now lasts...* or *now has...* | This duration step is finished. Turn on a new wearable effect, or use an item that hasn't been used yet. Vanilla items use the new level straight away. **For vanilla items, this message can give the wrong time,** because it uses wearable gear's moons and quotas. Check the bench or [item page](All-Items.md) instead. |
+| (gear) *is researched: ... for the whole crew, for the rest of the game* | A passive upgrade is unlocked. It works for everyone now. |
+| *effect is now level...* or *is now level ... for the whole crew, for good* | This effect step is finished. Passive upgrades and usable gear use the new level straight away. |
+| *now lasts...* or *now has...* | This duration step is finished. Use an item that hasn't been used yet. Vanilla items use the new level straight away. **For vanilla items, this message can give the wrong time,** because it uses moons and quotas. Check the bench or [item page](All-Items.md) instead. |
 | *now comes (number) at a time* | This yield step is finished. Your next purchase uses the new amount. The next robot batch to finish gets the extra too. |
 | *now gets (number) shots per charge* | This step is finished. Battery guns use less charge for their next shot. |
 | *now recharges in...* | This cooldown step is finished. Usable gear uses the new time the next time you use it. **For vanilla items, this time isn't right,** so check the bench or item page instead. |
@@ -38,9 +41,10 @@ Project names say *unlock*, *stronger*, *lasts longer*, *more uses*, *more at a 
 |---|---|
 | (Robot) *is making (gear): (number) ready on the deadline day.* | A batch has started. The amount depends on the players and yield when it finishes, so it can change. If you start it on a deadline day, it's ready on the **next** one. |
 | (Robot) *made (number) (gear). They're on its bench.* | Go to the Company to take them. The robot starts another batch unless someone stops it. |
-| *You took (gear)...* | The host let you take it. Look for the item at your feet, or check your effects if it's wearable. If the host can't recognise you, an item can appear in the ship instead. The time at the end of the message doesn't make sense for every item, such as weapons, so check the item page. |
-| *The crew already has (gear), and it's at least as good. This one stays on the bench for later.* | It's `Global`, and wouldn't make the crew's effect stronger or last longer. Leave it there for now. |
-| *You already have this...* or *The crew already has this... Keep the kit for later.* | The kit wouldn't make the effect stronger or last longer, so it isn't used up. Use it after the effect ends or you've upgraded the gear. |
+| *You took (gear)...* | The host let you take it. Look for the item at your feet. If the host can't recognise you, an item can appear in the ship instead. The time at the end of the message doesn't make sense for every item, such as weapons, so check the item page. |
+| (gear) *is permanent for the whole crew now. Nothing to take.* | Passive gear a robot made in an older save. Researched passive upgrades work for everyone, so it's cleared off the bench. |
+| *Researched upgrades are permanent for the whole crew now. You don't need the kit.* | A kit from an older save, for an upgrade the crew has researched. You keep it, but it isn't needed. |
+| *You already have this... Keep the kit for later.* | A kit from an older save wouldn't make your effect stronger or last longer, so it isn't used up. |
 | *The host has turned this item off.* | Ask the host to turn it on if the crew wants to use it. See [Settings](Settings.md). |
 
 ## Buying and deliveries
@@ -58,7 +62,7 @@ Project names say *unlock*, *stronger*, *lasts longer*, *more uses*, *more at a 
 | *the price has changed...* or *not enough credits...* | Something changed before the host accepted your order, so nothing was bought. Check the store and order again. |
 | *The dropship left with (number) Company R&D item(s)...* | Nobody took those items in time. They're lost, and you can't get a refund. Open the dropship and collect everything next time. |
 
-The store can also show a Global price multiplier and how many players it's using. It says the host counts players when the ship lands or takes off. *Without your upgrades* means a (stock) item. See [Buying and making gear](Buying-and-Making-Gear.md) for prices, kits and deliveries.
+The store also says passive upgrades aren't sold, and lists the ones the crew has researched. *Without your upgrades* means a (stock) item. See [Buying and making gear](Buying-and-Making-Gear.md) for prices and deliveries.
 
 ## Usable gear and weapons
 | Message | Why it appears, and what to do |

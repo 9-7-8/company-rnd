@@ -4,8 +4,8 @@
 
 There are 63 item pages. They cover everything new that Company R&D adds for players to collect, carry, wear or place, and every vanilla item it can upgrade. Each page has what the item does, what you can research it with and its upgrade tables. If it can't be researched or upgraded, the page says what it's for instead.
 
-## Wearable gear
-Overview: [Wearable gear](Wearable-Gear.md)
+## Passive upgrades
+Overview: [Passive upgrades](Wearable-Gear.md)
 
 - [Featherfall](Item-Featherfall.md)
 - [Float Vest](Item-Float-Vest.md)
@@ -104,7 +104,7 @@ Overview: [The Company base](The-Company-Base.md)
 - [Disarmed turret](Item-Disarmed-turret.md)
 
 ## Things that share a page
-- **Kits** are on their wearable gear's page. A kit is just how you buy that gear.
+- **Kits** (from older saves, before passive upgrades became permanent) are on their passive upgrade's page.
 - **(Stock) versions** are on their vanilla item's page. They're off by default and have no upgrade paths.
 - **Anything that appears when you use an item** is on that item's page. This includes burning flares, clouds, puddles and placed mines. You can't pick these up again.
 - **Robots and their benches** aren't carried items. See [Robots](Robots.md).

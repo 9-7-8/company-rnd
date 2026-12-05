@@ -33,7 +33,7 @@ The jar recognises it if its full name in the game's code is one of these: `hoar
 ## What it researches into
 | Makes | Why it works | Works for | Unlock first |
 |---|---|---|---|
-| [Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md) | Named in the recipe | Unlock and all its paths | Nothing |
+| [Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md) | Named in the recipe | Unlock and effect | Nothing |
 
 ## Best moons
 This isn't normal moon scrap, so there's no table for it. You get it by catching a Hoarding bug with a [Specimen Jar](Item-Specimen-Jar.md). That page lists the best moons for making the jar. These numbers don't cover where creatures appear.

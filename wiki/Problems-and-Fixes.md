@@ -55,7 +55,7 @@ See [Settings](Settings.md).
 ### Robots, stations and models
 | Problem | What might be causing it, and what to try |
 |---|---|
-| **There's no station or robot** | Stations only appear at the Company. If there's no saved spot, the mod needs to find one, so wait until you've landed. Look near the selling desk and in front of the ship's door. See [Robots](Robots.md). If the log says there's no clear floor or ground, another mod might have changed the Company's map. |
+| **There's no station or robot** | Stations only appear at the Company. On the game's own Company map, the first robot has a built-in spot, so it's there during the landing. If another mod changed the map and there's no saved spot, the mod needs to find one, so wait until you've landed. Look near the selling desk and in front of the ship's door. See [Robots](Robots.md). If the log says there's no clear floor or ground, another mod might have changed the Company's map. |
 | **The station is somewhere you can't reach** | If you can look at its bench, try moving it. See [Robots](Robots.md). Each save has its own spots, so changing `CompanyRnD.spot.v3.json` won't move stations in a save you already have. Report the problem with your log. |
 | **There are plain boxes instead of stations** | The log says `No asset bundle`. The `companyrnd` file has to be in the same folder as the mod's DLL. Reinstall the whole mod, not just the DLL. Without that file, the Broken robot item is off too. |
 | **Models look pink** | The mod swaps its models' shaders for the game's. If that doesn't work, reinstall the mod, then check the log for shader or graphics mod errors. Try it without any graphics mods. |
@@ -97,7 +97,8 @@ See [Settings](Settings.md).
 |---|---|
 | **`CRD STORE` or `RND` doesn't work** | Type the command on the ship's terminal, not in chat. `CRD` or `RND` has to be the first word. Try `RND` by itself. If that isn't recognised, check the mod is installed and look at the start of the log. Another terminal mod might handle the command first. |
 | **The store doesn't have my gear** | Unlock the gear first. You can't buy vanilla upgrades or robot repair. Check that the host hasn't turned the gear off. |
-| **I can't use my kit** | You or the crew might already have an effect that's at least as good, or the host might have turned it off. You keep the kit. See [Buying and making gear](Buying-and-Making-Gear.md). |
+| **I can't use my kit** | Kits are from saves made with version 0.5.5 or earlier. Once that upgrade is researched, the crew doesn't need it. Otherwise you might already have an effect that's at least as good, or the host might have turned it off. You keep the kit. See [Passive upgrades](Wearable-Gear.md). |
+| **Research finished, but nothing changed** | Walk up to its robot at the Company and press **E** to confirm it. The result is applied then. |
 | **My order hasn't arrived** | Land on a moon and wait for the dropship. On other moons, you have to open it. At the Company, it opens by itself. See how many items are on the way on `CRD STORE`. If the game closed before saving in orbit, your order goes back to its last save. Being fired cancels it. |
 | **The store says something is on the way after it's been lost** | If the ship left while the dropship still had items, the number might not update until another dropship lands. We haven't confirmed when this happens. Those items can't be recovered. |
 | **Finished gear isn't on a bench** | Check `RND STATUS`. Someone else might have taken it, the batch might not have finished, or the gear might be turned off. If there are several kinds, the bench only offers one at a time. |

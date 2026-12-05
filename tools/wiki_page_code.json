@@ -36,7 +36,6 @@
   "Research.cs:Research.Handle",
   "Research.cs:Research.Give",
   "Research.cs:Research.WouldImprove",
-  "Research.cs:Research.CountPlayers",
   "Net.cs:Net.Init",
   "Net.cs:Net.SendStateTo",
   "Rules.cs:Rules.StartSession",

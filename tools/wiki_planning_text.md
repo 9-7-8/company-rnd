@@ -50,7 +50,7 @@ Each path has its own count. This table includes every step up to that level, bu
 ## Paths that end
 {{CAPS}}
 
-Wearable gear becomes permanent at duration level 11, and usable gear gets unlimited uses at level 11. Any path in *Each item's costs* that isn't in this table goes on with no limit. Each step needs twice as many pieces as the last, up to 1,000,000 pieces.
+Usable gear gets unlimited uses at duration level 11. Passive upgrades have no duration path: they are permanent once researched. Any path in *Each item's costs* that isn't in this table goes on with no limit. Each step needs twice as many pieces as the last, up to 1,000,000 pieces.
 
 ### Levels where some numbers stay the same
 **With the default settings, no level does nothing.** Sometimes, one number stays the same because of rounding or a limit, but another gets better. Damage examples depend on the size of the hit, so use the [item pages](All-Items.md) to see what changes. This table covers levels up to 10, or 11 where the duration ends:
@@ -104,14 +104,13 @@ For gear, unlock it first. Frag Grenade, Shrink Ray and Freeze Ray also have pat
 |---|---|
 | Two benches start the same unlock, or the last piece of a path that ends | Use one bench for that piece. The mod only checks when a project starts. |
 | You choose the wrong project and leave | Look at the project before the ship leaves the Company. After that, you can't change it or get the item back. |
-| A robot-made `Individual` effect replaces a better one, or one that lasts longer | Press **J** to look at your effects first. The mod doesn't check this. See [Buying and making gear](Buying-and-Making-Gear.md). |
-| You can't use a kit because your effect is at least as good | You keep the kit. Use it once your effect ends, or after an upgrade that makes the kit better. |
-| You upgrade gear, but your effect or item doesn't change | Turn on a new wearable effect. For more uses, get a new usable item, or use one that hasn't been used yet. Effect and cooldown upgrades for usable gear apply straight away. |
-| A one-quota effect ends sooner than you expected | It ends when a deadline day starts. Turning it on *on* a deadline day gives you until the next one. |
+| Research finished, but nothing changed | Walk up to its robot at the Company and press **E** to confirm it. The robot can't start anything else until then. |
+| The crew is fired before a finished research is confirmed | It counts as in progress, so `ResearchInProgress` decides. With `Delete`, it's lost. Confirm finished research when you can. |
+| You upgrade gear, but your item doesn't change | For more uses, get a new usable item, or use one that hasn't been used yet. Effect and cooldown upgrades for usable gear, and passive upgrades, apply straight away. |
 | Gear is left on the dropship | Take everything before the dropship leaves. At the Company, it opens by itself. On other moons, you open it. |
 | You use a [Ceiling Hook](Item-Ceiling-Hook.md) with nothing in reach | Look at a surface within its reach before you use it. You still lose a use if there isn't one. |
 | You use an old [Relay Beacon](Item-Relay-Beacon.md) on another moon | Use a new one. The old one keeps its first spot, even on a different moon. |
 | Two players use Specimen Jars on the same creature | Agree who'll do it. If one player is slightly too late, they can still lose a use. |
-| You buy gear just before upgrading its duration | The price goes up with duration, but a wearable kit uses your current levels when you turn it on. A usable item sets its uses when it's first used. If you don't need it yet, you can buy it before the upgrade and use it after. |
+| You buy gear just before upgrading its duration | The price goes up with duration. A usable item sets its uses when it's first used. If you don't need it yet, you can buy it before the upgrade and use it after. |
 | Robots are idle | Start research or make gear before the deadline day. Making doesn't use scrap or credits. |
 | A crash puts research and items out of step | See [What you keep and lose](What-You-Keep-and-Lose.md). |

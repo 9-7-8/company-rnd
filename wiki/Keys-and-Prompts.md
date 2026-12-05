@@ -21,7 +21,7 @@
 | Typing a robot's name | **Tab** or **Esc** | Cancels typing | You can't |
 | Typing a robot's name | **Backspace** | Deletes a letter | You can't |
 | Turret or landmine that's off | Hold **Interact** (**E** by default) | Packs it up. This doesn't work at the Company. | The game's interact control |
-| Gear, kits and weapons | Left click by default | Uses the item you're holding | This goes through the game's own item control. The mod's tips always say `[LMB]`. |
+| Gear and weapons | Left click by default | Uses the item you're holding | This goes through the game's own item control. The mod's tips always say `[LMB]`. |
 | Headlamp | **H** by default | Turns your Headlamp on or off, if you have one | `HeadlampKey` in the config |
 | Effects list | **J** by default | Hides or shows the list, if `ShowEffects` is on | `EffectsKey` in the config |
 | Ship furniture at the Company | **B** by default | Starts the game's build mode, including outside | The game's build mode control. The game's other furniture keys stay the same. |
@@ -41,7 +41,8 @@
 |---|---|
 | `Research : (E)` | This robot is idle, and you can research the item you're holding. Press **E** to put it down. If it has several projects, use **R** to choose one afterwards. |
 | `Use bench : (E)` | Press **E** to open the bench menu. If you hoped to research an item, check it can be used, that the robot is idle and that you're allowed to use it. |
-| `Take (gear) : (E)` | Finished gear is ready. Press **E** to take one. Wearable gear turns on straight away, so check your effects first. |
+| `Confirm research : (E)` | This robot finished its research. Press **E** to see the result. It's applied now, for the whole crew. |
+| `Take (gear) : (E)` | Finished gear is ready. Press **E** to take one. |
 | `Take back : (E)` | You can still get this scrap back. Press **E**. Under that is the project and what it changes. |
 | `Next project (1/3) : [R]` | There's more than one project. Press **R** to switch. The numbers show which one you're on and how many there are. |
 | `[Hands full]` | You need an empty slot, and can't be holding a two-handed item. Then you can take the scrap back or change its project. |
@@ -65,9 +66,10 @@ The lines at the top right can tell you:
 | `Status: making` | This shows the gear, how many are in each batch, and that it'll make another batch. You can stop it if you're allowed to. |
 | `Rename robot` and `Random name` | Type a new name, or let the mod choose one |
 | `Move station` | Closes the menu and starts moving the station |
-| `Gear this robot can make for free` | Lists unlocked gear and what it does now. To buy it, use `CRD STORE`. |
+| `Gear this robot can make for free` | Lists unlocked gear and what it does now. To buy it, use `CRD STORE`. Passive upgrades aren't listed here, because they aren't made. |
+| `Permanent upgrades (the whole crew, for the rest of the game)` | The passive upgrades the crew has researched, and what each one does now |
+| `Finished! Close this, look at the bench and press [E] to confirm it.` | The robot's research is finished and waiting. Close the menu, look at the bench and press **E**. |
 | `Have (robot) make it` | Starts making that gear. You'll only see this if the robot is idle and you're allowed to start jobs. |
-| `[you have it]` | That wearable effect is on you now. It could also come from the crew. **It might not be the same level as the new one.** |
 | `Nothing unlocked yet.` | Research and unlock some gear first |
 | `All projects (spoilers on)` | Your `Spoilers` setting is on, so all recipes are shown |
 | `^` or `v`, a number and `MORE` | There are more lines above or below. Scroll to see them. |
@@ -80,11 +82,11 @@ The lines at the top right can tell you:
 | `Packing up...` | Keep holding the key and looking at the trap. The percentage shows how far you've got. |
 | `Switch it off first` | Use a [Trap Jammer](Item-Trap-Jammer.md), or the trap's code on the ship's terminal |
 | `Portable Mines can't be packed up` | This isn't one of the moon's own landmines, so leave it there |
-| `Fire : [LMB]`, `Use : [LMB]` or `Use kit : [LMB]` | Use the item you're holding. Your game's item control does this, even if it isn't left click. |
+| `Fire : [LMB]`, `Use : [LMB]` or `Use kit : [LMB]` (a kit from an older save) | Use the item you're holding. Your game's item control does this, even if it isn't left click. |
 | `Uses left` | Shows how many uses this item has left. You can turn this off with `ShowUsesLeft`. It might be wrong for someone who joins late, until the item is used. |
 | `Company R&D gear` | This appears when you scan the mod's gear |
 | `Value:` | When you scan the mod's scrap, this shows its value |
 
-On the [Wayfinder](Item-Wayfinder.md), `MAIN` is the main entrance and `EXIT` is a fire exit. At level 3, it shows the distance in metres. On the effects list, the time is in seconds, moons or quotas, or it says *permanent*. *(crew)* means the effect is Global, *(off)* means the Headlamp is turned off, and *cover* means you're in a Spore Bomb cloud.
+On the [Wayfinder](Item-Wayfinder.md), `MAIN` is the main entrance and `EXIT` is a fire exit. At level 3, it shows the distance in metres. On the effects list, the time is in seconds, moons or quotas, or it says *permanent*. *(off)* means the Headlamp is turned off, and *cover* means you're in a Spore Bomb cloud.
 
 [Messages and tips](Messages-and-Tips.md) explains the mod's other messages.

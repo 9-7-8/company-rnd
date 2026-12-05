@@ -1,18 +1,16 @@
 {
  "about": "Made by tools/wiki_items.py: every number in the item pages. Don't edit it. Game numbers still need comparing with the real game.",
- "version": "0.5.3",
+ "version": "0.5.5",
  "default_settings": {
   "curve": 2.0,
   "price": 1.0,
-  "global_price": "n",
   "gain": 1.0,
   "path_curve": 0.0,
   "enabled": "true",
-  "scope": "Individual",
   "items_on": "true",
   "stock": "false",
   "extra_tags": "",
-  "version": "0.5.3",
+  "version": "0.5.5",
   "start_effect": 1,
   "start_duration": 0,
   "permanent": 11
@@ -28,15 +26,12 @@
    "id": "featherfall",
    "facts": {
     "type": "wearable",
-    "base_price": 40,
     "requires": null,
     "unlock_pieces": 1,
-    "kit": "Featherfall kit",
-    "kit_weight": 1.02,
-    "scope": "Individual",
+    "works_for": "whole crew, permanent",
+    "sold": false,
     "upgrade_paths": [
-     "effect",
-     "duration"
+     "effect"
     ]
    },
    "accepts": [
@@ -53,8 +48,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -71,8 +65,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -89,8 +82,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -106,8 +98,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -268,157 +259,6 @@
        "unchanged": []
       }
      }
-    },
-    "duration": {
-     "start": 0,
-     "cap": 11,
-     "next_step_pieces": null,
-     "levels": {
-      "0": {
-       "step": 0,
-       "pieces": 0,
-       "total": 0,
-       "results": {
-        "duration": "One moon",
-        "price_credits": 40
-       },
-       "bench": "one moon",
-       "no_change": false,
-       "unchanged": []
-      },
-      "1": {
-       "step": 1,
-       "pieces": 1,
-       "total": 1,
-       "results": {
-        "duration": "One quota",
-        "price_credits": 60
-       },
-       "bench": "one quota",
-       "no_change": false,
-       "unchanged": []
-      },
-      "2": {
-       "step": 2,
-       "pieces": 2,
-       "total": 3,
-       "results": {
-        "duration": "2 quotas",
-        "price_credits": 80
-       },
-       "bench": "2 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "3": {
-       "step": 3,
-       "pieces": 4,
-       "total": 7,
-       "results": {
-        "duration": "3 quotas",
-        "price_credits": 100
-       },
-       "bench": "3 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "4": {
-       "step": 4,
-       "pieces": 8,
-       "total": 15,
-       "results": {
-        "duration": "4 quotas",
-        "price_credits": 120
-       },
-       "bench": "4 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "5": {
-       "step": 5,
-       "pieces": 16,
-       "total": 31,
-       "results": {
-        "duration": "5 quotas",
-        "price_credits": 140
-       },
-       "bench": "5 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "6": {
-       "step": 6,
-       "pieces": 32,
-       "total": 63,
-       "results": {
-        "duration": "6 quotas",
-        "price_credits": 160
-       },
-       "bench": "6 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "7": {
-       "step": 7,
-       "pieces": 64,
-       "total": 127,
-       "results": {
-        "duration": "7 quotas",
-        "price_credits": 180
-       },
-       "bench": "7 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "8": {
-       "step": 8,
-       "pieces": 128,
-       "total": 255,
-       "results": {
-        "duration": "8 quotas",
-        "price_credits": 200
-       },
-       "bench": "8 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "9": {
-       "step": 9,
-       "pieces": 256,
-       "total": 511,
-       "results": {
-        "duration": "9 quotas",
-        "price_credits": 220
-       },
-       "bench": "9 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "10": {
-       "step": 10,
-       "pieces": 512,
-       "total": 1023,
-       "results": {
-        "duration": "10 quotas",
-        "price_credits": 240
-       },
-       "bench": "10 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "11": {
-       "step": 11,
-       "pieces": 1024,
-       "total": 2047,
-       "results": {
-        "duration": "Permanent",
-        "price_credits": 260
-       },
-       "bench": "permanent",
-       "no_change": false,
-       "unchanged": []
-      }
-     }
     }
    }
   },
@@ -428,15 +268,12 @@
    "id": "plating",
    "facts": {
     "type": "wearable",
-    "base_price": 60,
     "requires": null,
     "unlock_pieces": 1,
-    "kit": "Plating kit",
-    "kit_weight": 1.02,
-    "scope": "Individual",
+    "works_for": "whole crew, permanent",
+    "sold": false,
     "upgrade_paths": [
-     "effect",
-     "duration"
+     "effect"
     ]
    },
    "accepts": [
@@ -453,8 +290,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -470,8 +306,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -488,8 +323,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -506,8 +340,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -524,8 +357,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -769,157 +601,6 @@
        ]
       }
      }
-    },
-    "duration": {
-     "start": 0,
-     "cap": 11,
-     "next_step_pieces": null,
-     "levels": {
-      "0": {
-       "step": 0,
-       "pieces": 0,
-       "total": 0,
-       "results": {
-        "duration": "One moon",
-        "price_credits": 60
-       },
-       "bench": "one moon",
-       "no_change": false,
-       "unchanged": []
-      },
-      "1": {
-       "step": 1,
-       "pieces": 1,
-       "total": 1,
-       "results": {
-        "duration": "One quota",
-        "price_credits": 90
-       },
-       "bench": "one quota",
-       "no_change": false,
-       "unchanged": []
-      },
-      "2": {
-       "step": 2,
-       "pieces": 2,
-       "total": 3,
-       "results": {
-        "duration": "2 quotas",
-        "price_credits": 120
-       },
-       "bench": "2 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "3": {
-       "step": 3,
-       "pieces": 4,
-       "total": 7,
-       "results": {
-        "duration": "3 quotas",
-        "price_credits": 150
-       },
-       "bench": "3 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "4": {
-       "step": 4,
-       "pieces": 8,
-       "total": 15,
-       "results": {
-        "duration": "4 quotas",
-        "price_credits": 180
-       },
-       "bench": "4 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "5": {
-       "step": 5,
-       "pieces": 16,
-       "total": 31,
-       "results": {
-        "duration": "5 quotas",
-        "price_credits": 210
-       },
-       "bench": "5 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "6": {
-       "step": 6,
-       "pieces": 32,
-       "total": 63,
-       "results": {
-        "duration": "6 quotas",
-        "price_credits": 240
-       },
-       "bench": "6 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "7": {
-       "step": 7,
-       "pieces": 64,
-       "total": 127,
-       "results": {
-        "duration": "7 quotas",
-        "price_credits": 270
-       },
-       "bench": "7 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "8": {
-       "step": 8,
-       "pieces": 128,
-       "total": 255,
-       "results": {
-        "duration": "8 quotas",
-        "price_credits": 300
-       },
-       "bench": "8 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "9": {
-       "step": 9,
-       "pieces": 256,
-       "total": 511,
-       "results": {
-        "duration": "9 quotas",
-        "price_credits": 330
-       },
-       "bench": "9 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "10": {
-       "step": 10,
-       "pieces": 512,
-       "total": 1023,
-       "results": {
-        "duration": "10 quotas",
-        "price_credits": 360
-       },
-       "bench": "10 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "11": {
-       "step": 11,
-       "pieces": 1024,
-       "total": 2047,
-       "results": {
-        "duration": "Permanent",
-        "price_credits": 390
-       },
-       "bench": "permanent",
-       "no_change": false,
-       "unchanged": []
-      }
-     }
     }
    }
   },
@@ -929,15 +610,12 @@
    "id": "hushed",
    "facts": {
     "type": "wearable",
-    "base_price": 50,
     "requires": null,
     "unlock_pieces": 1,
-    "kit": "Hushed Steps kit",
-    "kit_weight": 1.02,
-    "scope": "Individual",
+    "works_for": "whole crew, permanent",
+    "sold": false,
     "upgrade_paths": [
-     "effect",
-     "duration"
+     "effect"
     ]
    },
    "accepts": [
@@ -955,8 +633,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -973,8 +650,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -988,8 +664,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -1003,8 +678,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -1018,8 +692,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -1033,8 +706,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -1242,157 +914,6 @@
        "unchanged": []
       }
      }
-    },
-    "duration": {
-     "start": 0,
-     "cap": 11,
-     "next_step_pieces": null,
-     "levels": {
-      "0": {
-       "step": 0,
-       "pieces": 0,
-       "total": 0,
-       "results": {
-        "duration": "One moon",
-        "price_credits": 50
-       },
-       "bench": "one moon",
-       "no_change": false,
-       "unchanged": []
-      },
-      "1": {
-       "step": 1,
-       "pieces": 1,
-       "total": 1,
-       "results": {
-        "duration": "One quota",
-        "price_credits": 75
-       },
-       "bench": "one quota",
-       "no_change": false,
-       "unchanged": []
-      },
-      "2": {
-       "step": 2,
-       "pieces": 2,
-       "total": 3,
-       "results": {
-        "duration": "2 quotas",
-        "price_credits": 100
-       },
-       "bench": "2 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "3": {
-       "step": 3,
-       "pieces": 4,
-       "total": 7,
-       "results": {
-        "duration": "3 quotas",
-        "price_credits": 125
-       },
-       "bench": "3 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "4": {
-       "step": 4,
-       "pieces": 8,
-       "total": 15,
-       "results": {
-        "duration": "4 quotas",
-        "price_credits": 150
-       },
-       "bench": "4 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "5": {
-       "step": 5,
-       "pieces": 16,
-       "total": 31,
-       "results": {
-        "duration": "5 quotas",
-        "price_credits": 175
-       },
-       "bench": "5 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "6": {
-       "step": 6,
-       "pieces": 32,
-       "total": 63,
-       "results": {
-        "duration": "6 quotas",
-        "price_credits": 200
-       },
-       "bench": "6 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "7": {
-       "step": 7,
-       "pieces": 64,
-       "total": 127,
-       "results": {
-        "duration": "7 quotas",
-        "price_credits": 225
-       },
-       "bench": "7 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "8": {
-       "step": 8,
-       "pieces": 128,
-       "total": 255,
-       "results": {
-        "duration": "8 quotas",
-        "price_credits": 250
-       },
-       "bench": "8 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "9": {
-       "step": 9,
-       "pieces": 256,
-       "total": 511,
-       "results": {
-        "duration": "9 quotas",
-        "price_credits": 275
-       },
-       "bench": "9 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "10": {
-       "step": 10,
-       "pieces": 512,
-       "total": 1023,
-       "results": {
-        "duration": "10 quotas",
-        "price_credits": 300
-       },
-       "bench": "10 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "11": {
-       "step": 11,
-       "pieces": 1024,
-       "total": 2047,
-       "results": {
-        "duration": "Permanent",
-        "price_credits": 325
-       },
-       "bench": "permanent",
-       "no_change": false,
-       "unchanged": []
-      }
-     }
     }
    }
   },
@@ -1402,15 +923,12 @@
    "id": "lowprofile",
    "facts": {
     "type": "wearable",
-    "base_price": 70,
     "requires": null,
     "unlock_pieces": 1,
-    "kit": "Low Profile kit",
-    "kit_weight": 1.02,
-    "scope": "Individual",
+    "works_for": "whole crew, permanent",
+    "sold": false,
     "upgrade_paths": [
-     "effect",
-     "duration"
+     "effect"
     ]
    },
    "accepts": [
@@ -1428,8 +946,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -1446,8 +963,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -1461,8 +977,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -1476,8 +991,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -1491,8 +1005,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -1506,8 +1019,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -1715,157 +1227,6 @@
        "unchanged": []
       }
      }
-    },
-    "duration": {
-     "start": 0,
-     "cap": 11,
-     "next_step_pieces": null,
-     "levels": {
-      "0": {
-       "step": 0,
-       "pieces": 0,
-       "total": 0,
-       "results": {
-        "duration": "One moon",
-        "price_credits": 70
-       },
-       "bench": "one moon",
-       "no_change": false,
-       "unchanged": []
-      },
-      "1": {
-       "step": 1,
-       "pieces": 1,
-       "total": 1,
-       "results": {
-        "duration": "One quota",
-        "price_credits": 105
-       },
-       "bench": "one quota",
-       "no_change": false,
-       "unchanged": []
-      },
-      "2": {
-       "step": 2,
-       "pieces": 2,
-       "total": 3,
-       "results": {
-        "duration": "2 quotas",
-        "price_credits": 140
-       },
-       "bench": "2 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "3": {
-       "step": 3,
-       "pieces": 4,
-       "total": 7,
-       "results": {
-        "duration": "3 quotas",
-        "price_credits": 175
-       },
-       "bench": "3 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "4": {
-       "step": 4,
-       "pieces": 8,
-       "total": 15,
-       "results": {
-        "duration": "4 quotas",
-        "price_credits": 210
-       },
-       "bench": "4 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "5": {
-       "step": 5,
-       "pieces": 16,
-       "total": 31,
-       "results": {
-        "duration": "5 quotas",
-        "price_credits": 245
-       },
-       "bench": "5 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "6": {
-       "step": 6,
-       "pieces": 32,
-       "total": 63,
-       "results": {
-        "duration": "6 quotas",
-        "price_credits": 280
-       },
-       "bench": "6 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "7": {
-       "step": 7,
-       "pieces": 64,
-       "total": 127,
-       "results": {
-        "duration": "7 quotas",
-        "price_credits": 315
-       },
-       "bench": "7 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "8": {
-       "step": 8,
-       "pieces": 128,
-       "total": 255,
-       "results": {
-        "duration": "8 quotas",
-        "price_credits": 350
-       },
-       "bench": "8 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "9": {
-       "step": 9,
-       "pieces": 256,
-       "total": 511,
-       "results": {
-        "duration": "9 quotas",
-        "price_credits": 385
-       },
-       "bench": "9 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "10": {
-       "step": 10,
-       "pieces": 512,
-       "total": 1023,
-       "results": {
-        "duration": "10 quotas",
-        "price_credits": 420
-       },
-       "bench": "10 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "11": {
-       "step": 11,
-       "pieces": 1024,
-       "total": 2047,
-       "results": {
-        "duration": "Permanent",
-        "price_credits": 455
-       },
-       "bench": "permanent",
-       "no_change": false,
-       "unchanged": []
-      }
-     }
     }
    }
   },
@@ -1875,15 +1236,12 @@
    "id": "headlamp",
    "facts": {
     "type": "wearable",
-    "base_price": 35,
     "requires": null,
     "unlock_pieces": 1,
-    "kit": "Headlamp kit",
-    "kit_weight": 1.02,
-    "scope": "Individual",
+    "works_for": "whole crew, permanent",
+    "sold": false,
     "upgrade_paths": [
-     "effect",
-     "duration"
+     "effect"
     ]
    },
    "accepts": [
@@ -1901,8 +1259,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -1918,8 +1275,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -1935,8 +1291,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -2127,157 +1482,6 @@
        ]
       }
      }
-    },
-    "duration": {
-     "start": 0,
-     "cap": 11,
-     "next_step_pieces": null,
-     "levels": {
-      "0": {
-       "step": 0,
-       "pieces": 0,
-       "total": 0,
-       "results": {
-        "duration": "One moon",
-        "price_credits": 35
-       },
-       "bench": "one moon",
-       "no_change": false,
-       "unchanged": []
-      },
-      "1": {
-       "step": 1,
-       "pieces": 1,
-       "total": 1,
-       "results": {
-        "duration": "One quota",
-        "price_credits": 52
-       },
-       "bench": "one quota",
-       "no_change": false,
-       "unchanged": []
-      },
-      "2": {
-       "step": 2,
-       "pieces": 2,
-       "total": 3,
-       "results": {
-        "duration": "2 quotas",
-        "price_credits": 70
-       },
-       "bench": "2 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "3": {
-       "step": 3,
-       "pieces": 4,
-       "total": 7,
-       "results": {
-        "duration": "3 quotas",
-        "price_credits": 88
-       },
-       "bench": "3 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "4": {
-       "step": 4,
-       "pieces": 8,
-       "total": 15,
-       "results": {
-        "duration": "4 quotas",
-        "price_credits": 105
-       },
-       "bench": "4 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "5": {
-       "step": 5,
-       "pieces": 16,
-       "total": 31,
-       "results": {
-        "duration": "5 quotas",
-        "price_credits": 122
-       },
-       "bench": "5 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "6": {
-       "step": 6,
-       "pieces": 32,
-       "total": 63,
-       "results": {
-        "duration": "6 quotas",
-        "price_credits": 140
-       },
-       "bench": "6 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "7": {
-       "step": 7,
-       "pieces": 64,
-       "total": 127,
-       "results": {
-        "duration": "7 quotas",
-        "price_credits": 158
-       },
-       "bench": "7 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "8": {
-       "step": 8,
-       "pieces": 128,
-       "total": 255,
-       "results": {
-        "duration": "8 quotas",
-        "price_credits": 175
-       },
-       "bench": "8 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "9": {
-       "step": 9,
-       "pieces": 256,
-       "total": 511,
-       "results": {
-        "duration": "9 quotas",
-        "price_credits": 192
-       },
-       "bench": "9 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "10": {
-       "step": 10,
-       "pieces": 512,
-       "total": 1023,
-       "results": {
-        "duration": "10 quotas",
-        "price_credits": 210
-       },
-       "bench": "10 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "11": {
-       "step": 11,
-       "pieces": 1024,
-       "total": 2047,
-       "results": {
-        "duration": "Permanent",
-        "price_credits": 228
-       },
-       "bench": "permanent",
-       "no_change": false,
-       "unchanged": []
-      }
-     }
     }
    }
   },
@@ -2287,15 +1491,12 @@
    "id": "wayfinder",
    "facts": {
     "type": "wearable",
-    "base_price": 45,
     "requires": null,
     "unlock_pieces": 1,
-    "kit": "Wayfinder kit",
-    "kit_weight": 1.02,
-    "scope": "Individual",
+    "works_for": "whole crew, permanent",
+    "sold": false,
     "upgrade_paths": [
-     "effect",
-     "duration"
+     "effect"
     ]
    },
    "accepts": [
@@ -2313,8 +1514,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -2330,8 +1530,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -2438,157 +1637,6 @@
        "unchanged": []
       }
      }
-    },
-    "duration": {
-     "start": 0,
-     "cap": 11,
-     "next_step_pieces": null,
-     "levels": {
-      "0": {
-       "step": 0,
-       "pieces": 0,
-       "total": 0,
-       "results": {
-        "duration": "One moon",
-        "price_credits": 45
-       },
-       "bench": "one moon",
-       "no_change": false,
-       "unchanged": []
-      },
-      "1": {
-       "step": 1,
-       "pieces": 1,
-       "total": 1,
-       "results": {
-        "duration": "One quota",
-        "price_credits": 68
-       },
-       "bench": "one quota",
-       "no_change": false,
-       "unchanged": []
-      },
-      "2": {
-       "step": 2,
-       "pieces": 2,
-       "total": 3,
-       "results": {
-        "duration": "2 quotas",
-        "price_credits": 90
-       },
-       "bench": "2 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "3": {
-       "step": 3,
-       "pieces": 4,
-       "total": 7,
-       "results": {
-        "duration": "3 quotas",
-        "price_credits": 112
-       },
-       "bench": "3 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "4": {
-       "step": 4,
-       "pieces": 8,
-       "total": 15,
-       "results": {
-        "duration": "4 quotas",
-        "price_credits": 135
-       },
-       "bench": "4 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "5": {
-       "step": 5,
-       "pieces": 16,
-       "total": 31,
-       "results": {
-        "duration": "5 quotas",
-        "price_credits": 158
-       },
-       "bench": "5 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "6": {
-       "step": 6,
-       "pieces": 32,
-       "total": 63,
-       "results": {
-        "duration": "6 quotas",
-        "price_credits": 180
-       },
-       "bench": "6 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "7": {
-       "step": 7,
-       "pieces": 64,
-       "total": 127,
-       "results": {
-        "duration": "7 quotas",
-        "price_credits": 202
-       },
-       "bench": "7 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "8": {
-       "step": 8,
-       "pieces": 128,
-       "total": 255,
-       "results": {
-        "duration": "8 quotas",
-        "price_credits": 225
-       },
-       "bench": "8 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "9": {
-       "step": 9,
-       "pieces": 256,
-       "total": 511,
-       "results": {
-        "duration": "9 quotas",
-        "price_credits": 248
-       },
-       "bench": "9 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "10": {
-       "step": 10,
-       "pieces": 512,
-       "total": 1023,
-       "results": {
-        "duration": "10 quotas",
-        "price_credits": 270
-       },
-       "bench": "10 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "11": {
-       "step": 11,
-       "pieces": 1024,
-       "total": 2047,
-       "results": {
-        "duration": "Permanent",
-        "price_credits": 292
-       },
-       "bench": "permanent",
-       "no_change": false,
-       "unchanged": []
-      }
-     }
     }
    }
   },
@@ -2598,15 +1646,12 @@
    "id": "fogvision",
    "facts": {
     "type": "wearable",
-    "base_price": 40,
     "requires": null,
     "unlock_pieces": 1,
-    "kit": "Fog Vision kit",
-    "kit_weight": 1.02,
-    "scope": "Individual",
+    "works_for": "whole crew, permanent",
+    "sold": false,
     "upgrade_paths": [
-     "effect",
-     "duration"
+     "effect"
     ]
    },
    "accepts": [
@@ -2624,8 +1669,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -2641,8 +1685,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -2835,157 +1878,6 @@
         "fog_times_thinner": 16.0
        },
        "bench": "fog 16x thinner",
-       "no_change": false,
-       "unchanged": []
-      }
-     }
-    },
-    "duration": {
-     "start": 0,
-     "cap": 11,
-     "next_step_pieces": null,
-     "levels": {
-      "0": {
-       "step": 0,
-       "pieces": 0,
-       "total": 0,
-       "results": {
-        "duration": "One moon",
-        "price_credits": 40
-       },
-       "bench": "one moon",
-       "no_change": false,
-       "unchanged": []
-      },
-      "1": {
-       "step": 1,
-       "pieces": 1,
-       "total": 1,
-       "results": {
-        "duration": "One quota",
-        "price_credits": 60
-       },
-       "bench": "one quota",
-       "no_change": false,
-       "unchanged": []
-      },
-      "2": {
-       "step": 2,
-       "pieces": 2,
-       "total": 3,
-       "results": {
-        "duration": "2 quotas",
-        "price_credits": 80
-       },
-       "bench": "2 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "3": {
-       "step": 3,
-       "pieces": 4,
-       "total": 7,
-       "results": {
-        "duration": "3 quotas",
-        "price_credits": 100
-       },
-       "bench": "3 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "4": {
-       "step": 4,
-       "pieces": 8,
-       "total": 15,
-       "results": {
-        "duration": "4 quotas",
-        "price_credits": 120
-       },
-       "bench": "4 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "5": {
-       "step": 5,
-       "pieces": 16,
-       "total": 31,
-       "results": {
-        "duration": "5 quotas",
-        "price_credits": 140
-       },
-       "bench": "5 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "6": {
-       "step": 6,
-       "pieces": 32,
-       "total": 63,
-       "results": {
-        "duration": "6 quotas",
-        "price_credits": 160
-       },
-       "bench": "6 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "7": {
-       "step": 7,
-       "pieces": 64,
-       "total": 127,
-       "results": {
-        "duration": "7 quotas",
-        "price_credits": 180
-       },
-       "bench": "7 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "8": {
-       "step": 8,
-       "pieces": 128,
-       "total": 255,
-       "results": {
-        "duration": "8 quotas",
-        "price_credits": 200
-       },
-       "bench": "8 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "9": {
-       "step": 9,
-       "pieces": 256,
-       "total": 511,
-       "results": {
-        "duration": "9 quotas",
-        "price_credits": 220
-       },
-       "bench": "9 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "10": {
-       "step": 10,
-       "pieces": 512,
-       "total": 1023,
-       "results": {
-        "duration": "10 quotas",
-        "price_credits": 240
-       },
-       "bench": "10 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "11": {
-       "step": 11,
-       "pieces": 1024,
-       "total": 2047,
-       "results": {
-        "duration": "Permanent",
-        "price_credits": 260
-       },
-       "bench": "permanent",
        "no_change": false,
        "unchanged": []
       }
@@ -16215,15 +15107,12 @@
    "id": "exo",
    "facts": {
     "type": "wearable",
-    "base_price": 70,
     "requires": null,
     "unlock_pieces": 1,
-    "kit": "Hoarding Exoskeleton kit",
-    "kit_weight": 1.02,
-    "scope": "Individual",
+    "works_for": "whole crew, permanent",
+    "sold": false,
     "upgrade_paths": [
-     "effect",
-     "duration"
+     "effect"
     ]
    },
    "accepts": [
@@ -16238,8 +15127,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -16374,157 +15262,6 @@
         "weight_2_feels_like": 1.196874
        },
        "bench": "carried weight feels 80% lighter",
-       "no_change": false,
-       "unchanged": []
-      }
-     }
-    },
-    "duration": {
-     "start": 0,
-     "cap": 11,
-     "next_step_pieces": null,
-     "levels": {
-      "0": {
-       "step": 0,
-       "pieces": 0,
-       "total": 0,
-       "results": {
-        "duration": "One moon",
-        "price_credits": 70
-       },
-       "bench": "one moon",
-       "no_change": false,
-       "unchanged": []
-      },
-      "1": {
-       "step": 1,
-       "pieces": 1,
-       "total": 1,
-       "results": {
-        "duration": "One quota",
-        "price_credits": 105
-       },
-       "bench": "one quota",
-       "no_change": false,
-       "unchanged": []
-      },
-      "2": {
-       "step": 2,
-       "pieces": 2,
-       "total": 3,
-       "results": {
-        "duration": "2 quotas",
-        "price_credits": 140
-       },
-       "bench": "2 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "3": {
-       "step": 3,
-       "pieces": 4,
-       "total": 7,
-       "results": {
-        "duration": "3 quotas",
-        "price_credits": 175
-       },
-       "bench": "3 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "4": {
-       "step": 4,
-       "pieces": 8,
-       "total": 15,
-       "results": {
-        "duration": "4 quotas",
-        "price_credits": 210
-       },
-       "bench": "4 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "5": {
-       "step": 5,
-       "pieces": 16,
-       "total": 31,
-       "results": {
-        "duration": "5 quotas",
-        "price_credits": 245
-       },
-       "bench": "5 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "6": {
-       "step": 6,
-       "pieces": 32,
-       "total": 63,
-       "results": {
-        "duration": "6 quotas",
-        "price_credits": 280
-       },
-       "bench": "6 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "7": {
-       "step": 7,
-       "pieces": 64,
-       "total": 127,
-       "results": {
-        "duration": "7 quotas",
-        "price_credits": 315
-       },
-       "bench": "7 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "8": {
-       "step": 8,
-       "pieces": 128,
-       "total": 255,
-       "results": {
-        "duration": "8 quotas",
-        "price_credits": 350
-       },
-       "bench": "8 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "9": {
-       "step": 9,
-       "pieces": 256,
-       "total": 511,
-       "results": {
-        "duration": "9 quotas",
-        "price_credits": 385
-       },
-       "bench": "9 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "10": {
-       "step": 10,
-       "pieces": 512,
-       "total": 1023,
-       "results": {
-        "duration": "10 quotas",
-        "price_credits": 420
-       },
-       "bench": "10 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "11": {
-       "step": 11,
-       "pieces": 1024,
-       "total": 2047,
-       "results": {
-        "duration": "Permanent",
-        "price_credits": 455
-       },
-       "bench": "permanent",
        "no_change": false,
        "unchanged": []
       }
@@ -20471,15 +19208,12 @@
    "id": "floatvest",
    "facts": {
     "type": "wearable",
-    "base_price": 35,
     "requires": null,
     "unlock_pieces": 1,
-    "kit": "Float Vest kit",
-    "kit_weight": 1.02,
-    "scope": "Individual",
+    "works_for": "whole crew, permanent",
+    "sold": false,
     "upgrade_paths": [
-     "effect",
-     "duration"
+     "effect"
     ]
    },
    "accepts": [
@@ -20494,8 +19228,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -20512,8 +19245,7 @@
      ],
      "works_for": [
       "unlock",
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -20721,157 +19453,6 @@
        "unchanged": []
       }
      }
-    },
-    "duration": {
-     "start": 0,
-     "cap": 11,
-     "next_step_pieces": null,
-     "levels": {
-      "0": {
-       "step": 0,
-       "pieces": 0,
-       "total": 0,
-       "results": {
-        "duration": "One moon",
-        "price_credits": 35
-       },
-       "bench": "one moon",
-       "no_change": false,
-       "unchanged": []
-      },
-      "1": {
-       "step": 1,
-       "pieces": 1,
-       "total": 1,
-       "results": {
-        "duration": "One quota",
-        "price_credits": 52
-       },
-       "bench": "one quota",
-       "no_change": false,
-       "unchanged": []
-      },
-      "2": {
-       "step": 2,
-       "pieces": 2,
-       "total": 3,
-       "results": {
-        "duration": "2 quotas",
-        "price_credits": 70
-       },
-       "bench": "2 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "3": {
-       "step": 3,
-       "pieces": 4,
-       "total": 7,
-       "results": {
-        "duration": "3 quotas",
-        "price_credits": 88
-       },
-       "bench": "3 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "4": {
-       "step": 4,
-       "pieces": 8,
-       "total": 15,
-       "results": {
-        "duration": "4 quotas",
-        "price_credits": 105
-       },
-       "bench": "4 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "5": {
-       "step": 5,
-       "pieces": 16,
-       "total": 31,
-       "results": {
-        "duration": "5 quotas",
-        "price_credits": 122
-       },
-       "bench": "5 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "6": {
-       "step": 6,
-       "pieces": 32,
-       "total": 63,
-       "results": {
-        "duration": "6 quotas",
-        "price_credits": 140
-       },
-       "bench": "6 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "7": {
-       "step": 7,
-       "pieces": 64,
-       "total": 127,
-       "results": {
-        "duration": "7 quotas",
-        "price_credits": 158
-       },
-       "bench": "7 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "8": {
-       "step": 8,
-       "pieces": 128,
-       "total": 255,
-       "results": {
-        "duration": "8 quotas",
-        "price_credits": 175
-       },
-       "bench": "8 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "9": {
-       "step": 9,
-       "pieces": 256,
-       "total": 511,
-       "results": {
-        "duration": "9 quotas",
-        "price_credits": 192
-       },
-       "bench": "9 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "10": {
-       "step": 10,
-       "pieces": 512,
-       "total": 1023,
-       "results": {
-        "duration": "10 quotas",
-        "price_credits": 210
-       },
-       "bench": "10 quotas",
-       "no_change": false,
-       "unchanged": []
-      },
-      "11": {
-       "step": 11,
-       "pieces": 1024,
-       "total": 2047,
-       "results": {
-        "duration": "Permanent",
-        "price_credits": 228
-       },
-       "bench": "permanent",
-       "no_change": false,
-       "unchanged": []
-      }
-     }
     }
    }
   },
@@ -21019,8 +19600,7 @@
       "air"
      ],
      "paths": [
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -21238,8 +19818,7 @@
      "named": true,
      "tags": [],
      "paths": [
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -21488,8 +20067,7 @@
      "named": true,
      "tags": [],
      "paths": [
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -21498,8 +20076,7 @@
      "named": true,
      "tags": [],
      "paths": [
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -21532,8 +20109,7 @@
      "named": true,
      "tags": [],
      "paths": [
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -21542,8 +20118,7 @@
      "named": true,
      "tags": [],
      "paths": [
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -21576,8 +20151,7 @@
      "named": true,
      "tags": [],
      "paths": [
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -21586,8 +20160,7 @@
      "named": true,
      "tags": [],
      "paths": [
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],
@@ -21620,8 +20193,7 @@
      "named": true,
      "tags": [],
      "paths": [
-      "effect",
-      "duration"
+      "effect"
      ]
     },
     {
@@ -21630,8 +20202,7 @@
      "named": true,
      "tags": [],
      "paths": [
-      "effect",
-      "duration"
+      "effect"
      ]
     }
    ],

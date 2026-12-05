@@ -250,9 +250,9 @@ def load_settings():
         m = re.search(pattern, text)
         if not m: raise Stop(f"a default setting has moved: {pattern}")
         return m[1]
-    return dict(curve=float(get(plug, r'"CostCurveBase", ([\d.]+)f')), price=float(get(plug, r'"PriceMultiplier", ([\d.]+)f')), global_price=get(plug, r'"GlobalPriceMultiplier", "([^"]*)"'),
+    return dict(curve=float(get(plug, r'"CostCurveBase", ([\d.]+)f')), price=float(get(plug, r'"PriceMultiplier", ([\d.]+)f')),
                 gain=float(get(rules, r'name \+ "Gain", ([\d.]+)f')), path_curve=float(get(rules, r'name \+ "CostCurve", ([\d.]+)f')), enabled=get(rules, r'"Enabled", (\w+)'),
-                scope=get(rules, r'"Scope", GearScope\.(\w+)'), items_on=get(rules, r"ItemSection, name, (\w+)"), stock=get(plug, r'"BuyStockVersion", (\w+)'), extra_tags=get(plug, r'"ExtraTags", "([^"]*)"'),
+                items_on=get(rules, r"ItemSection, name, (\w+)"), stock=get(plug, r'"BuyStockVersion", (\w+)'), extra_tags=get(plug, r'"ExtraTags", "([^"]*)"'),
                 version=get(plug, r'Version = "([^"]+)"'), start_effect=int(get(cs("State.cs"), r"EffectLevel = (\d+)")), start_duration=int(get(cs("State.cs"), r"DurationLevel = (\d+)")),
                 permanent=int(get(cs("Research.cs"), r"const int Permanent = (\d+)")))
 
@@ -284,7 +284,7 @@ def all_tracks(g):
     if g["battery"] > 0: return ["effect", "cooldown"]
     if g["spawn"]: return ["effect", "yield"]
     if g["look"]: return ["effect", "duration", "yield", "cooldown"]
-    return ["effect", "duration"]
+    return ["effect"]   # passive: permanent for the whole crew once researched (2026-12-05), so no duration path
 
 @src("Rules.cs:Rules.ConfigTracks")
 def paths(g): return [t for t in g["tracks"] if t != "repair" and not (t == "effect" and g["max"] == 1)]
@@ -325,7 +325,7 @@ def step_for(path, level):
 @src("Research.cs:Research.AtATime", "Research.cs:Research.ExtraYield", "Research.cs:Research.Yield", "Shop.cs:Shop.ItemsFor")
 def extra(level): return whole(steps(level))
 
-@src("Research.cs:Research.Price", "Rules.cs:Rules.GlobalPriceNow")
+@src("Research.cs:Research.Price")
 def price(g, level): return round_int(F(g["price"] * (1 + 0.5 * steps(level)) * SET["price"]))
 
 @src("Research.cs:Research.Quotas", "Research.cs:Research.QuotasName", "Research.cs:Research.DurationName", "Research.cs:Research.NewEffect", "Research.cs:Research.FinishQuotaFor", "Research.cs:Research.QuotaReached", "Research.cs:Research.OnShipLeft")
@@ -725,7 +725,7 @@ def either(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " or " + 
 def listed(xs): xs = list(xs); return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
 TYPES = [   # the order on All-Items, each type's overview page, and what it's called
-    ("wearable", "Wearable-Gear.md", "Wearable gear"), ("usable", "Usable-Gear.md", "Usable gear"), ("specimen gear", "Specimens.md", "Specimen Jar and specimen gear"), ("weapon", "Weapons.md", "Weapons"),
+    ("wearable", "Wearable-Gear.md", "Passive upgrades"), ("usable", "Usable-Gear.md", "Usable gear"), ("specimen gear", "Specimens.md", "Specimen Jar and specimen gear"), ("weapon", "Weapons.md", "Weapons"),
     ("vanilla", "Upgrading-Vanilla-Items.md", "Vanilla items with upgrades"), ("specimen", "Specimens.md", "Specimens"), ("sample", "Specimens.md", "Tissue samples"),
     ("scrap", "Research.md", "Scrap added to moons"), ("trap", "The-Company-Base.md", "Packed-up traps")]
 EXTRA_OVERVIEW = {"Broken robot": "Robots.md"}
@@ -777,7 +777,7 @@ def path_note(g, path):
         if g["id"] == "v_shotgun": return "The Shotgun holds more shells."
         if g["vanilla"]: return "It lasts longer. The vanilla time comes from the game, so the table shows how many times longer it is."
         if g["look"]: return "Each item has more uses, and costs more. The number of uses is set when an item is first used."
-        return "The effect lasts longer once it's turned on, and the kit costs more. The prices are for `Individual`. If the host makes it `Global`, the price is also multiplied by the number of players, before it's rounded."
+        raise Stop(f"{g['name']}: passive upgrades have no duration path any more")
     if path == "cooldown":
         if g["battery"] > 0: return "Each shot uses less battery. It doesn't make the gun fire faster. **In 0.5.3 and later,** you get the number of shots in this table. We fired each gun until it was empty at levels 0 to 10, with one player, and they all matched. **In 0.5.2,** the game rounds the charge to a whole percentage after each shot, so you can get more or fewer shots than the table says. At levels 8 to 10, our test stopped the Turret SMG after it had fired more than twice as many, and from the code, those shots were free."
         if g["vanilla"]: return "It works faster. The vanilla time comes from the game, so the table shows the share of that time it takes." + (" The seconds use the 0.43 s wait in the mod's code." if g["id"] == "v_knife" else "")
@@ -840,14 +840,14 @@ def facts_for(name, kind, g, f):
         if "kind" in f: add("creature", "Comes from", f["kind"]["name"])
         add("upgrade_paths", "Upgrade paths", [], "None")
         return rows, data
-    if not g["vanilla"]:
+    if not g["vanilla"] and kind != "wearable":
         add("base_price", "Price at duration level 0" if "duration" in g["tracks"] else "Price", g["price"], credits(price(g, 0)))
+    if not g["vanilla"]:
         add("requires", "Unlock first", g["requires"] and name_of(gear_by_id(g["requires"])), link(name_of(gear_by_id(g["requires"]))) if g["requires"] else "Nothing")
         add("unlock_pieces", "To unlock it", 1, "1 accepted piece (below)")
     if kind == "wearable":
-        add("kit", "If you buy it", g["name"] + " kit", f"A {g['name']} kit")
-        add("kit_weight", "Kit's item weight (1 is weightless)", number("Kits.cs:Kits.Register", r"weight: ([\d.]+)f"))
-        add("scope", "Default scope", SET["scope"])
+        add("works_for", "Once researched", "whole crew, permanent", "Works for the whole crew, for the rest of the game")
+        add("sold", "Sold or made by robots", False, "No: researching it is enough")
     elif g["vanilla"]:
         add("unlock_pieces", "To unlock upgrades", 0, "Nothing, so you can upgrade it straight away")
         add("applies_to", "Upgrades apply to", "every normal copy", "Every normal copy the crew has or finds")
@@ -874,11 +874,14 @@ def how_to_get(name, kind, g, f):
         t = "Get it in the usual way for the game. `CRD STORE` doesn't sell the normal version. You don't unlock its upgrades: put one of the items below on a bench at the Company."
         return t
     need = f" You need to unlock {link(name_of(gear_by_id(g['requires'])))} first." if g["requires"] else ""
+    if kind == "wearable":
+        return (f"Research one piece of anything listed under *What you can research it with*, at a robot's bench at the Company.{need} When the research is finished, "
+                "walk up to the robot and confirm it. From then on it works for everyone in the crew, for the rest of the game. There's nothing to buy, carry or turn on, "
+                "and each effect level you research applies to everyone straight away. It isn't sold, and robots don't make it. See [Passive upgrades](Wearable-Gear.md).")
     t = f"1. **Unlock it.** Research one piece of anything listed under *What you can research it with*, at a bench at the Company.{need}\n2. **Get one.** Buy it with `CRD STORE` on the ship's terminal, or have a robot make it for free. "
-    t += "If you buy it, it comes as a kit. Pick up the kit and left-click to turn the effect on. If a robot makes it, it turns on when you take it from the bench." if kind == "wearable" else "Bought items come by dropship. Robot-made ones appear at your feet when you take them from the bench."
+    t += "Bought items come by dropship. Robot-made ones appear at your feet when you take them from the bench."
     if "duration" in g["tracks"]:
         t += f"\n\n**Price:** {g['price']} x (1 + 0.5 x duration level) x `PriceMultiplier` (default {show(SET['price'])}), rounded to a whole number. An exact half rounds to the nearest even number."
-        if kind == "wearable": t += " If it's `Global`, it's also multiplied by `GlobalPriceMultiplier`. By default, that's the number of players."
     else: t += f"\n\n**Price:** {g['price']} x `PriceMultiplier` (default {show(SET['price'])}). Upgrades don't change it."
     return t + " See [Buying and making gear](Buying-and-Making-Gear.md)."
 
@@ -974,7 +977,8 @@ def page(name):
         if not text.get(need): raise Stop(f'wiki_items_text.md: {name} needs "{need}"')
     rows, facts = facts_for(name, kind, g, f)
     data = dict(type=kind, file=file_for(name), id=g["id"] if g else None, facts=facts)
-    out = [f"# {name}", SPOILER, "## What it does\n" + picture(name) + text["What it does"], "## At a glance\n" + table(["", "Default"], rows)]
+    # passive upgrades aren't items any more (permanent once researched, 2026-12-05): no kit picture
+    out = [f"# {name}", SPOILER, "## What it does\n" + ("" if kind == "wearable" else picture(name)) + text["What it does"], "## At a glance\n" + table(["", "Default"], rows)]
     get = "\n\n".join(x for x in (how_to_get(name, kind, g, f), text.get("How to get it")) if x)
     if get: out.append("## How to get it\n" + get)
     found = []
@@ -1015,7 +1019,7 @@ def page(name):
 def facts_over(name, kind):
     if name in EXTRA_OVERVIEW: return EXTRA_OVERVIEW[name], "Robots"
     over = next(p for t, p, _ in TYPES if t == kind)
-    return over, {"Wearable-Gear.md": "Wearable gear", "Usable-Gear.md": "Usable gear", "Specimens.md": "Specimens", "Weapons.md": "Weapons", "Upgrading-Vanilla-Items.md": "Upgrading vanilla items", "Research.md": "Research", "The-Company-Base.md": "The Company base"}[over]
+    return over, {"Wearable-Gear.md": "Passive upgrades", "Usable-Gear.md": "Usable gear", "Specimens.md": "Specimens", "Weapons.md": "Weapons", "Upgrading-Vanilla-Items.md": "Upgrading vanilla items", "Research.md": "Research", "The-Company-Base.md": "The Company base"}[over]
 
 
 def all_items():
@@ -1025,7 +1029,7 @@ def all_items():
         mine = sorted((n for n, (k, _, _) in PAGES.items() if k == kind), key=str.lower)
         _, label = facts_over(mine[0], kind)
         out.append(f"## {title}\nOverview: [{label}]({over})\n\n" + "\n".join(f"- {link(n)}" + (f" (see also [Robots]({EXTRA_OVERVIEW[n]}))" if n in EXTRA_OVERVIEW else "") for n in mine))
-    out.append("## Things that share a page\n- **Kits** are on their wearable gear's page. A kit is just how you buy that gear.\n- **(Stock) versions** are on their vanilla item's page. They're off by default and have no upgrade paths.\n"
+    out.append("## Things that share a page\n- **Kits** (from older saves, before passive upgrades became permanent) are on their passive upgrade's page.\n- **(Stock) versions** are on their vanilla item's page. They're off by default and have no upgrade paths.\n"
                "- **Anything that appears when you use an item** is on that item's page. This includes burning flares, clouds, puddles and placed mines. You can't pick these up again.\n"
                "- **Robots and their benches** aren't carried items. See [Robots](Robots.md).")
     return "\n\n".join(out) + "\n"
@@ -1119,11 +1123,10 @@ def all_settings():
     out = [f"{a}/{b}" for a, b in re.findall(r'c\.Bind\("([^"]+)", "(\w+)",', cs("Cfg.cs"))]
     if len(out) != cs("Cfg.cs").count("c.Bind("): raise Stop("Cfg.cs: some settings couldn't be read")
     binds = len(re.findall(r"\bc\.Bind\(", cs("Rules.cs")))
-    if binds != 5: raise Stop(f"Rules.cs makes settings in {binds} places, not 5: update all_settings() in tools/wiki_items.py")
+    if binds != 4: raise Stop(f"Rules.cs makes settings in {binds} places, not 4: update all_settings() in tools/wiki_items.py")
     for g in GEAR:
         section = f"Vanilla - {g['vanilla']}" if g["vanilla"] else f"Gear - {g['name']}"
         out.append(section + "/Enabled")
-        if type_of(g) == "wearable" and g["id"] != "robot": out.append(section + "/Scope")
         out += [f"{section}/{cap(p)}{s}" for p in paths(g) for s in ("Gain", "CostCurve")]
     return out + ["Scrap and specimens/" + f["name"] for f in FOUND]
 
@@ -1234,7 +1237,7 @@ def setup():
     DEFAULT_WAIT = number("GearDef.cs", r"float Cooldown = ([\d.]+)f;")
     KINDS, SET = load_kinds(), load_settings()
     if SET["enabled"] != "true" or SET["items_on"] != "true" or SET["extra_tags"] or SET["gain"] <= 0: raise Stop("some items, paths or extra tags are different by default now, and tools/wiki_items.py doesn't allow for that")
-    if SET["global_price"] != "n" or SET["scope"] != "Individual" or SET["stock"] != "false": raise Stop("Scope, GlobalPriceMultiplier or BuyStockVersion has a new default: update the text in tools/wiki_items.py")
+    if SET["stock"] != "false": raise Stop("BuyStockVersion has a new default: update the text in tools/wiki_items.py")
     GEAR = load_gear()
     FOUND = load_found()
     GUESS, WORDS = dictionary("Catalog.cs", "guessWords"), dictionary("ScrapMatch.cs", "wordTags")

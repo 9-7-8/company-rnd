@@ -29,7 +29,7 @@ Look for it as normal scrap on moons. The spawn weight isn't a percentage. Its s
 ## What it researches into
 | Makes | Why it works | Works for | Unlock first |
 |---|---|---|---|
-| [Featherfall](Item-Featherfall.md) | Named in the recipe; tag `air`: "thruster" is in its name and "jetpack" is in its name | Unlock and all its paths | Nothing |
+| [Featherfall](Item-Featherfall.md) | Named in the recipe; tag `air`: "thruster" is in its name and "jetpack" is in its name | Unlock and effect | Nothing |
 | [Jetpack](Item-Jetpack.md) | Named in the recipe | All its paths | Nothing |
 
 ## Best moons

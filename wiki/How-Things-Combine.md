@@ -5,7 +5,7 @@
 This page shows how effects and upgrades work together with the default settings. Each [item page](All-Items.md) has its own numbers.
 
 ## General rules
-1. **The same wearable effect doesn't stack.** You can only have one of each. If it's `Global`, the crew can have several, but only the strongest counts.
+1. **The same passive upgrade doesn't stack.** Everyone has the researched level. If a kit from an older save is still running, the stronger of the two counts.
 2. **Different effects can work together.** They only change the same number if this page says so.
 3. **The limits and rounding on an item's page still apply.** Damage, shells, uses, items and quotas are whole numbers.
 4. **Exact halves:** damage, prices, pieces, the Shrink Ray's time and the number of directions the LIDAR Pulse checks are rounded to the nearest whole number. An exact half goes to the nearest **even** number, so 67.5 becomes 68 and 112.5 becomes 112. Most numbers that come from Gain are rounded **down** instead.
@@ -99,7 +99,7 @@ Enemies can still find you in other ways. Whether sound makes an enemy come afte
 | Any upgraded item | Its (stock) version | No, except for Lockpicker speed and Shotgun shells. A (stock) Shotgun only exists if the game's store sells the Shotgun. |
 
 ## Upgrade paths
-- **Duration and price:** each duration level adds 50% of the gear's **base** price. These are added together, not multiplied. `PriceMultiplier`, and `GlobalPriceMultiplier` for Global gear, then multiply the total. It's rounded once at the end.
+- **Duration and price:** each duration level adds 50% of the gear's **base** price. These are added together, not multiplied. `PriceMultiplier` then multiplies the total. It's rounded once at the end.
 - **Yield and price:** you get more from each purchase, but pay the same. Each robot batch gives you one for each player, plus your extra yield. The extra isn't multiplied by the number of players.
 - **Cooldown:** each usable gear level multiplies the wait by 0.7, but never below 1 second. Each vanilla cooldown level multiplies its time by 0.8. Each battery gun level multiplies the battery each shot uses by 0.75.
 - **Vanilla duration:** each level adds 50% of the normal time. For the Shotgun, it adds one shell instead.

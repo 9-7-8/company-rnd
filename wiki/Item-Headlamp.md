@@ -3,43 +3,34 @@
 > **Spoilers:** this page explains how everything works.
 
 ## What it does
-![A kit: a red toolbox with worn paint](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/kit.jpg)
-
-*Taken in the game (v81) with an extra light. All wearable gear comes in a kit that looks like this. The model is [Old Tool Box](https://sketchfab.com/3d-models/old-tool-box-31b3d48ddc8f4b40a4099647fa016305) by Марк, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md)).*
-
 It gives you a hands-free light that everyone can see.
 
 ## At a glance
 |  | Default |
 |---|---|
-| Type | [Wearable gear](Wearable-Gear.md) |
-| Price at duration level 0 | 35 credits |
+| Type | [Passive upgrades](Wearable-Gear.md) |
 | Unlock first | Nothing |
 | To unlock it | 1 accepted piece (below) |
-| If you buy it | A Headlamp kit |
-| Kit's item weight (1 is weightless) | 1.02 |
-| Default scope | Individual |
-| Upgrade paths | Effect, Duration |
+| Once researched | Works for the whole crew, for the rest of the game |
+| Sold or made by robots | No: researching it is enough |
+| Upgrade paths | Effect |
 
 ## How to get it
-1. **Unlock it.** Research one piece of anything listed under *What you can research it with*, at a bench at the Company.
-2. **Get one.** Buy it with `CRD STORE` on the ship's terminal, or have a robot make it for free. If you buy it, it comes as a kit. Pick up the kit and left-click to turn the effect on. If a robot makes it, it turns on when you take it from the bench.
-
-**Price:** 35 x (1 + 0.5 x duration level) x `PriceMultiplier` (default 1), rounded to a whole number. An exact half rounds to the nearest even number. If it's `Global`, it's also multiplied by `GlobalPriceMultiplier`. By default, that's the number of players. See [Buying and making gear](Buying-and-Making-Gear.md).
+Research one piece of anything listed under *What you can research it with*, at a robot's bench at the Company. When the research is finished, walk up to the robot and confirm it. From then on it works for everyone in the crew, for the rest of the game. There's nothing to buy, carry or turn on, and each effect level you research applies to everyone straight away. It isn't sold, and robots don't make it. See [Passive upgrades](Wearable-Gear.md).
 
 ## What you can research it with
-These are all the vanilla and Company R&D items in the mod's lists that work, with default settings and no other mods. **Any of them can be mixed.** They all work for the unlock and for every upgrade path.
+These are all the vanilla and Company R&D items in the mod's lists that work, with default settings and no other mods. **Any of them can be mixed.** They all work for the unlock and for its upgrade path.
 
 ### Scrap
 | Scrap | Why it works | Works for |
 |---|---|---|
-| Fancy lamp | Named in the recipe; tag `light`: "lamp" is in its name | Unlock and all its paths |
+| Fancy lamp | Named in the recipe; tag `light`: "lamp" is in its name | Unlock and effect |
 
 ### Other items
 | Item | Why it works | Works for |
 |---|---|---|
-| [Flashlight](Item-Flashlight.md) | Tag `light`: "flashlight" is in its name | Unlock and all its paths |
-| [Pro-flashlight](Item-Pro-flashlight.md) | Tag `light`: "flashlight" is in its name | Unlock and all its paths |
+| [Flashlight](Item-Flashlight.md) | Tag `light`: "flashlight" is in its name | Unlock and effect |
+| [Pro-flashlight](Item-Pro-flashlight.md) | Tag `light`: "flashlight" is in its name | Unlock and effect |
 
 Other items, such as modded scrap, can also work if they have the tag `light`. Some modded scrap also works because its closest vanilla match is Fancy lamp. See [Modded scrap list](Modded-Scrap-List.md) and [Other mods](Other-Mods.md).
 
@@ -78,33 +69,12 @@ The light reaches further, and the beam gets wider up to 90 degrees.
 
 **It goes on after level 10, with no limit.** The step to level 11 takes 512 pieces. Each later step takes 2 times as many, up to 1,000,000 pieces for one step. Level 1 is what you get when you unlock it, so it doesn't need any more pieces. The unlock's one piece isn't in the total.
 
-### Duration
-The effect lasts longer once it's turned on, and the kit costs more. The prices are for `Individual`. If the host makes it `Global`, the price is also multiplied by the number of players, before it's rounded.
-
-| Level | Pieces for this step | Total pieces | How long it lasts | Price |
-|---|---|---|---|---|
-| 0 | Start | 0 | One moon | 35 |
-| 1 | 1 | 1 | One quota | 52 |
-| 2 | 2 | 3 | 2 quotas | 70 |
-| 3 | 4 | 7 | 3 quotas | 88 |
-| 4 | 8 | 15 | 4 quotas | 105 |
-| 5 | 16 | 31 | 5 quotas | 122 |
-| 6 | 32 | 63 | 6 quotas | 140 |
-| 7 | 64 | 127 | 7 quotas | 158 |
-| 8 | 128 | 255 | 8 quotas | 175 |
-| 9 | 256 | 511 | 9 quotas | 192 |
-| 10 | 512 | 1,023 | 10 quotas | 210 |
-| 11 | 1,024 | 2,047 | Permanent | 228 |
-
-**Level 11 is the last one.** You can't research this path any further.
-
 ## How it works with other things
 - **[Flashlight](Item-Flashlight.md) and [Pro-flashlight](Item-Pro-flashlight.md):** their upgrades don't change the Headlamp, and its upgrades don't change them.
-- **Global:** each player can still turn their own Headlamp on or off.
-- Turning off the light doesn't stop the time it has left.
+- **Whole crew:** everyone has their own Headlamp, and each player turns theirs on or off.
 
 ## Related pages
-- [Wearable gear](Wearable-Gear.md)
+- [Passive upgrades](Wearable-Gear.md)
 - [All items](All-Items.md)
 - [Research](Research.md)
 - [Scrap list](Scrap-List.md)

@@ -9,7 +9,6 @@ The **host's** values for these settings are sent to everyone:
 - all the per-item settings
 - `CostCurveBase`
 - `PriceMultiplier`
-- `GlobalPriceMultiplier`
 
 The host's values also count for everything in `Getting fired`.
 
@@ -20,14 +19,13 @@ The `Interface` settings only affect your own game.
 ## Main settings
 | Section | Setting | Default | What it does |
 |---|---|---|---|
-| Getting fired | `KeepGear` | `true` | Keeps the wearable gear effects players have |
+| Getting fired | `KeepGear` | `true` | Keeps timed effects from kits used in saves made with version 0.5.5 or earlier. Researched passive upgrades follow `KeepUpgrades`. |
 | Getting fired | `KeepScrap` | `true` | Keeps items stored at the Company |
-| Getting fired | `KeepUpgrades` | `true` | Keeps unlocks, levels and progress towards the next level |
+| Getting fired | `KeepUpgrades` | `true` | Keeps unlocks, levels and progress towards the next level, including researched passive upgrades |
 | Getting fired | `ResearchInProgress` | `Keep` | Can be `Keep`, `Restart` or `Delete` (see below) |
 | Multiplayer | `AnyoneCanUse` | `true` | If this is off, only the host can start, switch or cancel research, start or stop making gear, and rename or move robots. Anyone can still buy gear or take finished gear. |
 | Balance | `CostCurveBase` | `2` | Sets how fast scrap costs grow. Values below 1 count as 1. |
 | Balance | `PriceMultiplier` | `1` | Multiplies gear prices, but not (stock) items |
-| Balance | `GlobalPriceMultiplier` | `n` | Also multiplies the price of `Global` wearable gear (see below) |
 | Upgrades | `BuyStockVersion` | `false` | Also sells (stock) items without upgrades in `CRD STORE`. Read the warning below first. Restart the game to apply it. |
 | Interface | `Spoilers` | `false` | Shows every recipe in the bench menu, and shows more on the terminal and in tips |
 | Interface | `HeadlampKey` | `H` | Turns your Headlamp on or off |
@@ -37,16 +35,6 @@ The `Interface` settings only affect your own game.
 | Modded scrap | `ExtraTags` | Empty | Gives tags to any scrap. See [Other mods](Other-Mods.md). |
 | Debug | `Commands` | `false` | Turns on test commands in chat, for the host only |
 | Debug | `TestLog` | `false` | Adds extra test details to the log |
-
-### GlobalPriceMultiplier
-`n` is the number of players in the lobby, and is always at least 1. They're counted when the ship lands and when it goes into orbit.
-
-It can be:
-- `n`
-- a number from 0 to 1000, such as `1` or `2`
-- a number times n, such as `0.5n`, `0.5 * n` or `n * 0.5`
-
-Use a decimal **point**, not a comma. If the mod can't read the value, it uses `n`.
 
 ### Before you turn on BuyStockVersion
 - It changes where items sit in the game's item list. In a save you already have, **modded items may turn into different items**. Back up the save first.
@@ -67,7 +55,9 @@ Orders that haven't arrived are cancelled. If `KeepUpgrades` is off, you can't t
 - **Restart:** the project finishes on the first deadline day after you're fired. From the code, it could finish straight away in 0.5.2 (not tested).
 - **Delete:** the project is removed, **and so is the item on the bench**.
 
-In 0.5.3 and later, gear being made and effects that last for quotas also have as many quotas left as before. In 0.5.2, they can end several quotas late. `ResearchInProgress` doesn't change either of them. [What you keep and lose](What-You-Keep-and-Lose.md) has more details. If `KeepGear` is off, all effects are removed.
+A research that finished but wasn't confirmed at its robot yet counts as in progress, so getting fired never applies it. With `Keep`, it still waits at the robot to be confirmed. With `Restart`, it starts again. With `Delete`, it's removed.
+
+In 0.5.3 and later, gear being made and effects that last for quotas also have as many quotas left as before. In 0.5.2, they can end several quotas late. `ResearchInProgress` doesn't change either of them. [What you keep and lose](What-You-Keep-and-Lose.md) has more details. If `KeepGear` is off, timed effects from kits are removed.
 
 ## Per-item settings
 The **host's** values count for everyone. If you keep the defaults, nothing changes.
@@ -75,17 +65,14 @@ The **host's** values count for everyone. If you keep the defaults, nothing chan
 ### Turning things off
 | Setting | What happens when it's off |
 |---|---|
-| `Enabled` for gear | It can't be researched, bought, made or used. Its wearable effect stops, and robots making it stop. Breaching Hammers, Frag Grenades, Portable Mines and Shotguns you already have still work. |
-| `Enabled` for robot repair | Broken robots can't be repaired, and the mod doesn't add an extra one to each moon |
+| `Enabled` for gear | It can't be researched, bought, made or used. A passive upgrade stops working, and robots making it stop. Breaching Hammers, Frag Grenades, Portable Mines and Shotguns you already have still work. |
+| `Enabled` for robot repair | Broken robots can't be repaired, and the mod doesn't add an extra one to each moon. One the game spawns is still moved near the main entrance. |
 | `Enabled` for a vanilla item | It can't be upgraded, and works as if it never had been |
 | Anything in `Scrap and specimens` | Scrap stops spawning, the jar can't collect that specimen or sample, or that trap can't be packed up. You can still research any you already have, if what it makes is on. |
 
 Your research is kept, and works again if you turn the item back on. Everything stays registered with the game, so turning things off doesn't change the item list in your save.
 
 When the game starts, the log warns you about some gear you can't research any more. The warning is for gear with no tags, if everything on its recipe has been turned off.
-
-### Scope
-Each kind of wearable gear has a `Scope` setting. It can be `Individual` (the default) or `Global`. See [Wearable gear](Wearable-Gear.md).
 
 ### Gain: how much each level gives
 Settings such as `EffectGain` and `DurationGain` go from 0 to 100, and the default is 1. They don't change the levels in your save. They change the level your items actually work at:
@@ -118,56 +105,56 @@ The result is rounded to a whole number from 1 to 1,000,000. Numbers between 0 a
 ### Every gear and vanilla section
 Every section has `Enabled`. Each path listed here also has two settings, a Gain and a CostCurve. For example, *Effect* means `EffectGain` and `EffectCostCurve`.
 
-| Section | Paths | Scope setting |
-|---|---|---|
-| `Gear - Robot repair` | - | - |
-| `Gear - Featherfall` | Effect, Duration | Yes |
-| `Gear - Plating` | Effect, Duration | Yes |
-| `Gear - Hushed Steps` | Effect, Duration | Yes |
-| `Gear - Low Profile` | Effect, Duration | Yes |
-| `Gear - Headlamp` | Effect, Duration | Yes |
-| `Gear - Wayfinder` | Effect, Duration | Yes |
-| `Gear - Fog Vision` | Effect, Duration | Yes |
-| `Gear - Recall Beacon` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Relay Beacon` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - LIDAR Pulse` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Trap Jammer` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Scare Horn` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Stim Shot` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Flare Pack` | Effect, Duration, Yield, Cooldown | - |
-| `Vanilla - Shovel` | Effect, Cooldown | - |
-| `Vanilla - Kitchen knife` | Effect, Cooldown | - |
-| `Vanilla - Flashlight` | Effect, Duration | - |
-| `Vanilla - Pro-flashlight` | Effect, Duration | - |
-| `Vanilla - Walkie-talkie` | Effect, Duration | - |
-| `Vanilla - Boombox` | Duration | - |
-| `Vanilla - Jetpack` | Effect, Duration | - |
-| `Vanilla - Extension ladder` | Duration | - |
-| `Vanilla - Lockpicker` | Cooldown | - |
-| `Vanilla - TZP-Inhalant` | Duration | - |
-| `Vanilla - Radar-booster` | Cooldown | - |
-| `Vanilla - Spray paint` | Duration | - |
-| `Vanilla - Weed killer` | Duration | - |
-| `Vanilla - Stun grenade` | Effect | - |
-| `Vanilla - Zap gun` | Effect, Duration | - |
-| `Vanilla - Shotgun` | Effect, Duration, Cooldown | - |
-| `Gear - Breaching Hammer` | Yield | - |
-| `Gear - Portable Mine` | Yield | - |
-| `Gear - Frag Grenade` | Effect, Yield | - |
-| `Gear - Company Shotgun` | Yield | - |
-| `Gear - Turret SMG` | Cooldown | - |
-| `Gear - Arc Rifle` | Effect, Cooldown | - |
-| `Gear - Shrink Ray` | Effect, Cooldown | - |
-| `Gear - Freeze Ray` | Effect, Cooldown | - |
-| `Gear - Hoarding Exoskeleton` | Effect, Duration | Yes |
-| `Gear - Specimen Jar` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Spore Bomb` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Slime Trap` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Ceiling Hook` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Shade Cloak` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Stasis Mine` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Music Box Decoy` | Effect, Duration, Yield, Cooldown | - |
-| `Gear - Float Vest` | Effect, Duration | Yes |
+| Section | Paths |
+|---|---|
+| `Gear - Robot repair` | - |
+| `Gear - Featherfall` | Effect |
+| `Gear - Plating` | Effect |
+| `Gear - Hushed Steps` | Effect |
+| `Gear - Low Profile` | Effect |
+| `Gear - Headlamp` | Effect |
+| `Gear - Wayfinder` | Effect |
+| `Gear - Fog Vision` | Effect |
+| `Gear - Recall Beacon` | Effect, Duration, Yield, Cooldown |
+| `Gear - Relay Beacon` | Effect, Duration, Yield, Cooldown |
+| `Gear - LIDAR Pulse` | Effect, Duration, Yield, Cooldown |
+| `Gear - Trap Jammer` | Effect, Duration, Yield, Cooldown |
+| `Gear - Scare Horn` | Effect, Duration, Yield, Cooldown |
+| `Gear - Stim Shot` | Effect, Duration, Yield, Cooldown |
+| `Gear - Flare Pack` | Effect, Duration, Yield, Cooldown |
+| `Vanilla - Shovel` | Effect, Cooldown |
+| `Vanilla - Kitchen knife` | Effect, Cooldown |
+| `Vanilla - Flashlight` | Effect, Duration |
+| `Vanilla - Pro-flashlight` | Effect, Duration |
+| `Vanilla - Walkie-talkie` | Effect, Duration |
+| `Vanilla - Boombox` | Duration |
+| `Vanilla - Jetpack` | Effect, Duration |
+| `Vanilla - Extension ladder` | Duration |
+| `Vanilla - Lockpicker` | Cooldown |
+| `Vanilla - TZP-Inhalant` | Duration |
+| `Vanilla - Radar-booster` | Cooldown |
+| `Vanilla - Spray paint` | Duration |
+| `Vanilla - Weed killer` | Duration |
+| `Vanilla - Stun grenade` | Effect |
+| `Vanilla - Zap gun` | Effect, Duration |
+| `Vanilla - Shotgun` | Effect, Duration, Cooldown |
+| `Gear - Breaching Hammer` | Yield |
+| `Gear - Portable Mine` | Yield |
+| `Gear - Frag Grenade` | Effect, Yield |
+| `Gear - Company Shotgun` | Yield |
+| `Gear - Turret SMG` | Cooldown |
+| `Gear - Arc Rifle` | Effect, Cooldown |
+| `Gear - Shrink Ray` | Effect, Cooldown |
+| `Gear - Freeze Ray` | Effect, Cooldown |
+| `Gear - Hoarding Exoskeleton` | Effect |
+| `Gear - Specimen Jar` | Effect, Duration, Yield, Cooldown |
+| `Gear - Spore Bomb` | Effect, Duration, Yield, Cooldown |
+| `Gear - Slime Trap` | Effect, Duration, Yield, Cooldown |
+| `Gear - Ceiling Hook` | Effect, Duration, Yield, Cooldown |
+| `Gear - Shade Cloak` | Effect, Duration, Yield, Cooldown |
+| `Gear - Stasis Mine` | Effect, Duration, Yield, Cooldown |
+| `Gear - Music Box Decoy` | Effect, Duration, Yield, Cooldown |
+| `Gear - Float Vest` | Effect |
 
 ### Scrap and specimens
 The `Scrap and specimens` section has one on/off setting for each of these. They're all on by default:
