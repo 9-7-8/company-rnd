@@ -39,13 +39,14 @@ This README is for developers, modpack makers and reviewers: what the mod does, 
 ### Research at the Company
 - **Stations:** each research robot has a station (robot + bench) on the ground outside the ship at the Company. A new save starts with one robot; new robots line up to the left. Stations are moved like ship furniture: look at one empty-handed and press **B**, **R** rotates, **B** or click places; they snap into an even row.
 - **Starting research:** hold a piece of scrap (or any item a recipe asks for, such as vanilla gear or a specimen), look at an idle bench and press **E** to put it down. Looking at the scrap on the bench shows which project it's going to and what that changes; if it can go to more than one, **R** switches the project until the ship leaves that day. **E** takes it back off the bench before you leave that day (cancel).
-- **Timing:** research finishes on the next **100% buying day** (the quota deadline day, `TimeOfDay.daysUntilDeadline <= 0`).
+- **Timing:** research finishes on the next **100% buying day** (the quota deadline day: `TimeOfDay.daysUntilDeadline <= 0` and `timeUntilDeadline < totalTime`; the game leaves `daysUntilDeadline` at 0 after a new quota starts until the next day ends, so the day count alone would finish things in orbit right after the quota screen).
+- **Confirming at the robot:** finished research doesn't apply by itself. The robot stands and waves (`Project.Done`), everyone is told to go and see it, and the next player to look at its bench at the Company and press **E** confirms it: then the result is applied, the notice shows and the robot celebrates for everyone. The robot stays busy until then. If the crew is fired first, finished research is applied before the firing settings run. `Research.ConfirmAtRobot = false` goes back to applying results straight away.
 - **Cost:** the scrap itself. There's no credit fee; you give up the scrap instead of selling it.
 - **Tracks:** researching the same gear again improves one track: **effect** (stronger), **duration** (lasts longer: one moon → one quota → 2..10 quotas → permanent, or more uses for usable gear), **yield** (more per purchase or production run) or **cooldown** (shorter wait between uses, never under 1 s). Step *n* of a track needs `CostCurveBase^(n-1)` copies (1, 2, 4, 8… by default; per-track curves in the config).
 - **Making gear:** with empty hands, **E** on a bench opens the bench menu (terminal-styled, `TerminalMenu`). A robot can **make** unlocked gear for free: by the deadline day there's one per player, wrapped on its bench, and it keeps making more each quota until stopped. A robot does one job at a time (research or making).
 - **Every scrap has a use,** modded scrap included: each one has at least one project that never runs out (unless the settings turn all of those off). Players' bodies can't be researched. See [Modded scrap](#modded-scrap-tags-and-matching).
 - **Research hints:** the first time a player picks up something never researched, a "Research this!" tip says so if it can go towards the mod's own gear or robots, or if it's upgradeable vanilla gear (once per kind of item per session).
-- **Robots have personality:** idle robots watch the nearest player; working robots look up when someone comes close; they celebrate when a project finishes.
+- **Robots have personality:** idle robots watch the nearest player; working robots look up when someone comes close; they wave while finished research waits to be confirmed, and celebrate when it is.
 
 ### Getting gear
 - **`CRD STORE`** on the ship's terminal sells all unlocked gear for ship credits, from anywhere; it comes by the game's **dropship**. Items left on the dropship when it leaves are lost; being fired cancels undelivered orders.
@@ -261,7 +262,8 @@ The host loads `%USERPROFILE%/AppData/LocalLow/ZeekerssRBLX/Lethal Company/Compa
 - **Landing:** player count for prices; on moons, the host ensures a Broken robot is in the synced scrap (`waitForScrapToSpawnToSync`), and per-item scrap rarities are re-applied before `SpawnScrapInLevel`.
 - **At the Company:** stations are local GameObjects on every client, positioned from the shared save (no network prefabs). `Runner` handles looking at benches and sends requests to the host. Company storage is restored; placed furniture is shown.
 - **Leaving:** before `DespawnPropsAtEndOfRound` at the Company the host records every item outside the ship (name, value, pose, item data such as gear uses). `ShipHasLeft` closes the cancel window and, after a non-Company moon, counts down one-moon effects.
-- **Deadline day:** `Research.Tick` (host, every couple of seconds) completes projects and production runs whose `FinishQuota` has been reached, then saves and broadcasts.
+- **Deadline day:** `Research.Tick` (host, every couple of seconds) marks projects whose `FinishQuota` has been reached as done (waiting to be confirmed at the robot, the `confirm` request) and completes production runs, then saves and broadcasts.
+- **Handing items in:** the `start` and `usekit` requests carry the item's network id. The host's `consume` reply names it; the player's game takes that exact item out of its own slot (not the game's `DestroyItemInSlotAndSync`, which lets the host delete whatever its own copy has in that slot number) and sends `consumed`; the host tells every game to take that item out of whichever player's slots hold it (`unslot`) and deletes it half a second later.
 - **Fired:** `playersFiredGameOver` prefix applies the `[Getting fired]` settings; end dates are re-based once the game's quota count resets.
 
 ### Save
@@ -274,8 +276,8 @@ Host-authoritative, using Netcode `CustomMessagingManager` **named messages** wi
 |---|---|---|
 | `CompanyRnD.State` | host → all / joining client | The whole `SaveState` (robots, gear progress, player effects, storage, orders). Ignored on the host |
 | `CompanyRnD.Rules` | host → all / joining client (sent before State) | The `RuleSet`: only what differs from defaults |
-| `CompanyRnD.Req` | client → host | `Request`: `hello`, `start`, `retarget`, `cancel`, `rename`, `move`, `make`, `stopmake`, `take`, `buy`, `usekit`, `use`, `packup`, `beam`, `lamp`, `spend`, `despawn` |
-| `CompanyRnD.Reply` | host → one / all | `Reply`: `notice`, `consume`, `grab`, `flare`, `placed`, `placedgone`, `stun`, `shrink`, `chill`, `frozen`, `cloak`, `jam`, `sampled`, `uses`, `value`, `beam`, `lamp` |
+| `CompanyRnD.Req` | client → host | `Request`: `hello`, `start`, `retarget`, `cancel`, `rename`, `move`, `make`, `stopmake`, `take`, `buy`, `usekit`, `use`, `packup`, `beam`, `lamp`, `spend`, `consumed`, `confirm`, `despawn` |
+| `CompanyRnD.Reply` | host → one / all | `Reply`: `notice`, `consume`, `unslot`, `grab`, `flare`, `placed`, `placedgone`, `stun`, `shrink`, `chill`, `frozen`, `cloak`, `jam`, `sampled`, `uses`, `value`, `beam`, `lamp` |
 
 On the host, `Net.Send` calls `Research.Handle` directly. `AnyoneCanUse = false` makes the host refuse research management from clients. Items are spawned and despawned by the host with Netcode as usual; the dropship delivery spawns our items the same way the game spawns its own. Effects that hit enemies (stun, shrink, freeze, frag) run where the game runs that enemy or, like landmines, in every game for its own player.
 

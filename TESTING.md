@@ -49,6 +49,14 @@ Also run on RnD-ScrapTest (the same plus Boom_Scraps, HSRScrapLIB, UsualScrap, R
 255 kinds of scrap, 186 not vanilla, all with a project that never runs out. That was an earlier 0.5.0 build, before traps
 could be packed up and before the hidden-item fix.
 
+## Unreleased (2026-12-04 night): handing items in, deadline day, confirming at the robot
+- [ ] Two real players: one hands scrap to a bench (and one uses a kit). It should leave the giver's hand on both screens at once,
+  and switching to that slot afterwards should show nothing. (Automated `--rnd-mp` LAN run: see the run table.)
+- [ ] When research finishes, the robot stands and waves and everyone gets the "walk up to it" notice. At the Company, look at
+  its bench and press **E**: the result notice shows and the robot celebrates on both screens. Check the wave and the prompt look right.
+- [ ] Meet a quota with research due at the NEXT deadline: it must not finish in orbit right after the quota screen.
+- [ ] Get fired with finished, unconfirmed research: it should be applied first, then the firing settings.
+
 ## 0.5.2
 - [x] `CompanyRnD.Api` (`GetCarriedGear`, `GetPrice`, `HasCharge`): checked in game by Crew Expendable's self-test, 83 of 83 (2026-11-28, one player), with unlocked and locked gear, prices and battery charge. It also loaded in a modpack with 171 plugins. Company R&D's own self-test wasn't run again: nothing else changed.
 - [ ] Other players.
