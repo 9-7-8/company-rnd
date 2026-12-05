@@ -153,6 +153,10 @@ namespace CompanyRnD
             Store.S.Robots[0].Current = new Project { GearId = "plating", Track = "unlock", InputItem = "Metal sheet", FinishQuota = due };
             var second = new Robot { Name = "Second", Making = new Production { GearId = "flare", FinishQuota = due } };
             Store.S.Robots.Add(second);
+            // finished but not confirmed: counts as research in progress (the user, 2026-12-05, Q6)
+            var ug = UnconfirmedGear();
+            var third = ug == null ? null : new Robot { Name = "Third", Current = new Project { GearId = ug.Id, Track = "unlock", InputItem = ug.Items[0], FinishQuota = 4, Done = true } };
+            if (third != null) Store.S.Robots.Add(third);
             var effect = new ActiveEffect { GearId = "plating", Level = 1, UntilQuota = due };
             Store.S.EffectsOf(MyKey).Add(effect);
             Store.S.EffectsOf(MyKey).Add(new ActiveEffect { GearId = "featherfall", Level = 1, UntilQuota = 7 });
@@ -187,6 +191,15 @@ namespace CompanyRnD
             Check($"fired: the robot's job is now due at {left}, and nothing has been made", () => r1?.Making == null ? "it's gone" : r1.Ready.Count > 0 ? "it made something" : r1.Making.FinishQuota == left ? null : $"it's {r1.Making.FinishQuota}");
             Check($"fired: the effect now lasts until {left}", () => e == null ? "it's gone" : e.UntilQuota == left ? null : $"it's {e.UntilQuota}");
             Check("fired: the longer effect still has 2 quotas left", () => f == null ? "it's gone" : f.UntilQuota == 2 ? null : $"it's {f.UntilQuota}");
+            if (third != null)
+                Check($"fired: the finished but unconfirmed research isn't applied, and {(FiredOnDeadline ? "starts again (Restart)" : "still waits to be confirmed (Keep)")}", () =>
+                {
+                    var t3 = Store.S.Robots.FirstOrDefault(r => r.Name == "Third");
+                    if (Store.S.Progress(ug.Id).Unlocked) return "the result was applied";
+                    if (t3?.Current == null) return "it's gone";
+                    return FiredOnDeadline ? (!t3.Current.Done && t3.Current.FinishQuota == 0 ? null : $"done={t3.Current.Done} due={t3.Current.FinishQuota}")
+                        : t3.Current.Done ? null : "it's no longer waiting";
+                });
             Check("fired: the dates only move once", () => Store.S.FiredFrom == -1 ? null : $"it's still waiting ({Store.S.FiredFrom})");
             var file = Newtonsoft.Json.JsonConvert.DeserializeObject<SaveState>(System.IO.File.ReadAllText(System.IO.Path.Combine(Application.persistentDataPath, "CompanyRnD", SaveName + ".json")));
             Check("fired: the new dates are saved", () => file.Robots[0].Current?.FinishQuota == want && file.FiredFrom == -1 ? null : $"{file.Robots[0].Current?.FinishQuota}, {file.FiredFrom}");

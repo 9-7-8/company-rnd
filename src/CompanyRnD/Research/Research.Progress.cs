@@ -70,12 +70,18 @@ namespace CompanyRnD
             return true;
         }
 
-        /// <summary>Host, when the crew is fired: research that already finished but wasn't confirmed yet is applied first,
-        /// as it would have been before confirming existed, so the firing settings then treat it like any finished research.</summary>
-        static void ApplyUnconfirmed()
+        /// <summary>Host, when the crew is fired: research in progress follows the ResearchInProgress setting. Research that
+        /// finished but wasn't confirmed at its robot yet counts as still in progress (the user, 2026-12-05, morning review Q6),
+        /// so its result is never applied by the firing: Keep leaves it waiting at the robot to be confirmed, Restart starts
+        /// its timer again, Delete removes it.</summary>
+        internal static void FiredResearch(ResearchOnFiring how)
         {
-            foreach (var robot in Store.S.Robots.ToList())
-                if (robot.Current != null && robot.Current.Done) { Complete(robot, robot.Current); robot.Current = null; }
+            foreach (var r in Store.S.Robots)
+            {
+                if (r.Current == null) continue;
+                if (how == ResearchOnFiring.Delete) r.Current = null;
+                else if (how == ResearchOnFiring.Restart && r.Current.Done) r.Current.Done = false; // the new date is set in AfterFired
+            }
         }
 
         static void Complete(Robot robot, Project pr)
@@ -182,16 +188,11 @@ namespace CompanyRnD
         {
             if (!Net.IsHost) return;
             var c = Plugin.Config2;
-            ApplyUnconfirmed();
             if (!c.KeepUpgrades.Value) Store.S.Gear.Clear();
             if (!c.KeepGear.Value) Store.S.Players.Clear();
             CompanyStorage.OnFired();
             Delivery.OnFired();
-            foreach (var r in Store.S.Robots)
-            {
-                if (r.Current == null) continue;
-                if (c.FiredResearch.Value == ResearchOnFiring.Delete) r.Current = null;
-            }
+            FiredResearch(c.FiredResearch.Value);
             // The game only sets its count of quotas met back to 0 about 25 s from now (in ResetShip). Moving the dates
             // before then could finish everything straight away, so AfterFired does it once the count has reset.
             Store.S.FiredFrom = QuotaIndex;
