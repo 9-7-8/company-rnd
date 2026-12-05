@@ -43,6 +43,7 @@ namespace CompanyRnD
             var runner = go.AddComponent<Runner>();
 #if DEBUG
             SelfTest.Start(runner);   // only with --rnd-selftest (Debug builds only)
+            MpTest.Start(runner);     // only with --rnd-mp (two-player check, Debug builds only)
 #endif
             Log.LogInfo($"{Name} {Version} loaded");
 #if DEBUG

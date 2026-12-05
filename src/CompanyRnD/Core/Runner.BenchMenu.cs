@@ -92,7 +92,8 @@ namespace CompanyRnD
                 var g = Catalog.Get(robot.Current.GearId);
                 Line($"Status: researching {g?.Name} ({Research.TrackName(robot.Current.Track)})");
                 Line($"Sample: {robot.Current.InputItem}");
-                Line(robot.Current.CancelAllowed ? "Take the sample back off the bench to cancel (today only)." : "Locked in. Done on the deadline day.");
+                Line(robot.Current.Done ? "Finished! Close this, look at the bench and press [E] to confirm it."
+                    : robot.Current.CancelAllowed ? "Take the sample back off the bench to cancel (today only)." : "Locked in. Done on the deadline day.");
             }
             else
             {

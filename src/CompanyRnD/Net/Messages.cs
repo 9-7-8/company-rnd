@@ -12,6 +12,7 @@ namespace CompanyRnD
         public int Value, Slot;
         public string Palette;   // start (repair): the broken robot's colour
         public float[] Pos;      // move: x, y, z, yaw
+        public ulong NetId;      // start: the exact scrap handed in; consumed: the item the player's game just took out of its slot
     }
 
     internal class Reply
@@ -21,7 +22,7 @@ namespace CompanyRnD
         public string Item, Text;
         public int Robot = -1;   // notice about a robot finishing: it celebrates
         public string Anim;
-        public ulong NetId;      // grab: the returned scrap to pick up
+        public ulong NetId;      // grab: the returned scrap to pick up; consume/unslot: the exact item used up
         public float[] Pos;      // flare: where (x, y, z) and how long it burns
     }
 }

@@ -10,7 +10,12 @@ namespace CompanyRnD
         public const string CompanyScene = "CompanyBuilding";
 
         public static int QuotaIndex => TimeOfDay.Instance != null ? TimeOfDay.Instance.timesFulfilledQuota : 0;
-        public static bool IsDeadlineDay => TimeOfDay.Instance != null && TimeOfDay.Instance.daysUntilDeadline <= 0;
+        /// <summary>Is today the deadline (100% buying) day? The game's day count isn't updated when a new quota starts: it
+        /// stays at 0 until the next day ends, while the time left already reads several days. Without the time check, things
+        /// due at the next deadline finished right after the quota screen, in orbit (2026-12-04: research done days early,
+        /// with nobody at the robot to see it).</summary>
+        public static bool IsDeadlineDay => TimeOfDay.Instance != null && TimeOfDay.Instance.daysUntilDeadline <= 0
+            && TimeOfDay.Instance.timeUntilDeadline < TimeOfDay.Instance.totalTime;
         public static bool AtCompany => StartOfRound.Instance?.currentLevel != null && StartOfRound.Instance.currentLevel.sceneName == CompanyScene;
 
         /// <summary>The quota whose deadline (100% buying) day ends something that starts now and lasts n quotas.

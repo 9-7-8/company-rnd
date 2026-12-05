@@ -134,6 +134,16 @@ namespace CompanyRnD
                 return;
             }
 
+            if (robot.Current != null && robot.Current.Done)
+            {
+                // finished research waits here until someone confirms it (the user, 2026-12-04); then the result and the celebration
+                var dg = Catalog.Get(robot.Current.GearId);
+                prompt = $"Confirm research : {E}";
+                tips = new[] { $"{robot.Name} finished researching", dg != null ? $"{dg.Name} ({Research.TrackName(robot.Current.Track)})" : robot.Current.InputItem };
+                if (Pressed(Key.E)) Net.Send(new Request { Type = "confirm", Robot = lookRobot });
+                return;
+            }
+
             if (lookScrap)
             {
                 var pr = robot.Current;
@@ -181,7 +191,7 @@ namespace CompanyRnD
                 tips = options.Count > 1 ? new[] { "Place it, then pick the project with [R]" } : new[] { $"Project: {o.label}" };
                 if (Pressed(Key.E))
                     Net.Send(new Request { Type = "start", Robot = lookRobot, GearId = o.g.Id, Track = o.track,
-                        Item = held.itemProperties.itemName, Value = held.scrapValue, Slot = p.currentItemSlot,
+                        Item = held.itemProperties.itemName, Value = held.scrapValue, Slot = p.currentItemSlot, NetId = held.NetworkObjectId,
                         Palette = held.itemProperties.itemName == BrokenRobotItem.ItemName ? BrokenRobotItem.PaletteFor(held.NetworkObjectId) : null });
                 return;
             }

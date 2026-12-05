@@ -34,7 +34,7 @@ namespace CompanyRnD
             if (g == null || kit.Used || !Rules.On(g.Id) || !Research.WouldImprove(r.Player, g)) return false;
             kit.Used = true; // the kit takes a moment to disappear: it can't be used twice
             Research.GiveEffect(r.Player, g, Store.S.Progress(g.Id));
-            Net.ReplyTo(sender, new Reply { Type = "consume", Slot = r.Slot, Item = kit.itemProperties.itemName });
+            Net.ReplyTo(sender, new Reply { Type = "consume", Slot = r.Slot, Item = kit.itemProperties.itemName, NetId = id });
             TestLog.Log("KIT", $"used gear={g.Id}");
             return true;
         }

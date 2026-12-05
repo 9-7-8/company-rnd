@@ -14,6 +14,7 @@ namespace CompanyRnD
         public int InputValue;
         public int FinishQuota;     // finishes on the deadline day of this quota index
         public bool CancelAllowed;  // true until the ship leaves the Company that day
+        public bool Done;           // finished, waiting for a player to walk up to the robot and confirm it (see Research.ConfirmAtRobot)
     }
 
     /// <summary>A robot making gear for free (instead of researching). Takes until the deadline day; repeats.</summary>

@@ -20,7 +20,7 @@ namespace CompanyRnD
             {
                 var st = All[i];
                 if (st.Head == null || st.Root == null || !st.Root.activeInHierarchy) continue;
-                bool idle = i >= Store.S.Robots.Count || Store.S.Robots[i].Current == null;
+                bool idle = i >= Store.S.Robots.Count || Store.S.Robots[i].Current == null || Store.S.Robots[i].Current.Done; // done: looking out for someone to come and confirm
                 float range = idle ? IdleRange : WorkRange, yawLimit = idle ? IdleYaw : WorkYaw;
                 var root = st.Root.transform;
                 Vector3? target = null;
@@ -69,11 +69,21 @@ namespace CompanyRnD
             }
         }
 
+        /// <summary>Seconds between waves while a finished research waits to be confirmed.</summary>
+        const float DoneWaveEvery = 4f;
+
         static void UpdateAnim(Station st, Robot r)
         {
             // each robot moves at its own slightly different pace (0.92x to 1.08x), so they drift apart
             if (st.Anim != null) st.Anim.speed = 0.92f + 0.16f * Quirk(r.Name, 3);
             if (st.Anim == null || Time.time < st.OneShotUntil) return;
+            if (r.Current != null && r.Current.Done)
+            {
+                // finished research waiting to be confirmed: stands idle and waves you over now and then
+                if (st.State == "Idle" && Time.time >= st.NextWave) { PlayOnce(All.IndexOf(st), "Wave", 1.8f); st.NextWave = Time.time + 1.8f + DoneWaveEvery; return; }
+                if (st.State != "Idle") { st.State = "Idle"; st.Anim.CrossFade("Idle", 0.3f); if (st.NextWave < Time.time) st.NextWave = Time.time + 1f; }
+                return;
+            }
             var want = r.Busy ? "Working" : "Sleep";
             if (st.State == want) return;
             st.State = want;

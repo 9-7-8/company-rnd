@@ -127,7 +127,8 @@ namespace CompanyRnD
                         var g = Catalog.Get(r.Current.GearId);
                         int left = Mathf.Max(0, r.Current.FinishQuota - Research.QuotaIndex);
                         sb.AppendLine($"* {r.Name}: {g?.Name} ({Research.TrackName(r.Current.Track)})");
-                        sb.AppendLine($"  using {r.Current.InputItem}, done " + (left == 0 ? "this quota's deadline day" : $"in {left + 1} deadline days"));
+                        sb.AppendLine(r.Current.Done ? $"  using {r.Current.InputItem}: finished, waiting for you at the Company to confirm it"
+                            : $"  using {r.Current.InputItem}, done " + (left == 0 ? "this quota's deadline day" : $"in {left + 1} deadline days"));
                     }
                     var ready = S.Robots.SelectMany(rb => rb.Ready.Where(kv => kv.Value > 0 && Rules.On(kv.Key)).Select(kv => $"{Catalog.Get(kv.Key)?.Name} x{kv.Value} ({rb.Name})")).ToList();
                     sb.AppendLine(ready.Count > 0 ? "\nReady to take: " + string.Join(", ", ready) : "\nNothing made and waiting yet.");
