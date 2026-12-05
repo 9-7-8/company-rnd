@@ -56,30 +56,8 @@ namespace CompanyRnD
                 }
                 return;
             }
-            if (r.Type == "consume")
-            {
-                var p = Local;
-                // slot 50 is the game's utility-belt slot, where one-handed tools like the boombox go
-                var held = p == null ? null : r.Slot == 50 ? p.ItemOnlySlot
-                    : p.ItemSlots != null && r.Slot >= 0 && r.Slot < p.ItemSlots.Length ? p.ItemSlots[r.Slot] : null;
-                if (held != null && held.itemProperties.itemName == r.Item)
-                {
-                    try
-                    {
-                        if (r.Slot == 50)
-                        {
-                            // the game's own "destroy item in slot" crashes on the belt slot (2026-11-27): drop it, then the host deletes it
-                            var id = held.NetworkObjectId;
-                            if (p.currentlyHeldObjectServer == held) p.DiscardHeldObject();
-                            Net.Send(new Request { Type = "despawn", Name = id.ToString() });
-                        }
-                        else p.DestroyItemInSlotAndSync(r.Slot);
-                        TestLog.Log("RESEARCH", $"consumed item=\"{r.Item}\" slot={r.Slot}");
-                    }
-                    catch (System.Exception e) { TestLog.Log("RESEARCH", $"consume_error item=\"{r.Item}\" slot={r.Slot} {e.GetType().Name}"); Plugin.Log.LogError(e); }
-                }
-                else TestLog.Log("RESEARCH", $"consume_failed item=\"{r.Item}\" slot={r.Slot} found=\"{held?.itemProperties?.itemName}\"");
-            }
+            if (r.Type == "consume") Consume(r);
+            else if (r.Type == "unslot") Unslot(r.NetId);
             else if (r.Type == "grab")
             {
                 var p = Local;
@@ -95,6 +73,95 @@ namespace CompanyRnD
                     HUDManager.Instance?.DisplayTip("Company R&D", r.Text, false, false, "");
                 }
             }
+        }
+
+        /// <summary>The host took the item this player handed in (research scrap, a used kit). Found by its network id, not
+        /// only by slot number: the host's copy of a player's slots can be out of step with the player's own (2026-12-04, a
+        /// given Big bolt stayed in the giver's hand on both screens while the game deleted what the host thought was in that
+        /// slot). This game clears its own slot, then asks the host to have everyone else clear theirs and delete it.</summary>
+        static void Consume(Reply r)
+        {
+            var p = Local;
+            if (p == null) return;
+            GrabbableObject held = null;
+            var sm = Unity.Netcode.NetworkManager.Singleton?.SpawnManager;
+            if (r.NetId != 0 && sm != null && sm.SpawnedObjects.TryGetValue(r.NetId, out var no)) held = no.GetComponent<GrabbableObject>();
+            // no id (an older host): the slot it named, as before. Slot 50 is the game's utility-belt slot
+            if (held == null && r.NetId == 0)
+                held = r.Slot == 50 ? p.ItemOnlySlot : p.ItemSlots != null && r.Slot >= 0 && r.Slot < p.ItemSlots.Length ? p.ItemSlots[r.Slot] : null;
+            int slot = SlotOf(p, held);
+            if (held == null || slot < 0 || held.itemProperties.itemName != r.Item)
+            {
+                TestLog.Log("RESEARCH", $"consume_failed item=\"{r.Item}\" slot={r.Slot} found=\"{held?.itemProperties?.itemName}\" in_slot={slot}");
+                return;
+            }
+            try
+            {
+                ClearSlot(p, held, slot);
+                Net.Send(new Request { Type = "consumed", NetId = held.NetworkObjectId });
+                TestLog.Log("RESEARCH", $"consumed item=\"{r.Item}\" slot={slot} asked_slot={r.Slot}");
+            }
+            catch (System.Exception e) { TestLog.Log("RESEARCH", $"consume_error item=\"{r.Item}\" slot={slot} {e.GetType().Name}"); Plugin.Log.LogError(e); }
+        }
+
+        /// <summary>Everyone else: take a used-up item out of whichever player's slots it is in, on this game's copy.</summary>
+        static void Unslot(ulong id)
+        {
+            var sm = Unity.Netcode.NetworkManager.Singleton?.SpawnManager;
+            if (sm == null || !sm.SpawnedObjects.TryGetValue(id, out var no)) return;
+            var g = no.GetComponent<GrabbableObject>();
+            if (g == null) return;
+            foreach (var pl in StartOfRound.Instance.allPlayerScripts)
+            {
+                if (pl == null || pl == Local) continue; // our own slots were cleared when we handed it in
+                int slot = SlotOf(pl, g);
+                if (slot >= 0) { ClearSlot(pl, g, slot); TestLog.Log("RESEARCH", $"unslot item=\"{g.itemProperties.itemName}\" player={pl.playerClientId} slot={slot}"); }
+            }
+            g.EnableItemMeshes(false); // gone from view now, before the host's delete arrives
+        }
+
+        /// <summary>Which of this player's slots holds the item (50 = the utility belt), or -1.</summary>
+        static int SlotOf(PlayerControllerB pl, GrabbableObject g)
+        {
+            if (pl == null || g == null) return -1;
+            if ((object)pl.ItemOnlySlot == g) return 50;
+            if (pl.ItemSlots != null) for (int i = 0; i < pl.ItemSlots.Length; i++) if ((object)pl.ItemSlots[i] == g) return i;
+            return -1;
+        }
+
+        /// <summary>What the game's DestroyItemInSlot does, for one exact item and without deleting it (the host deletes it
+        /// once everyone has cleared their copy). Also safe on the belt slot, where the game's own version crashes.</summary>
+        static void ClearSlot(PlayerControllerB pl, GrabbableObject g, int slot)
+        {
+            bool owner = pl == Local;
+            var hud = HUDManager.Instance;
+            pl.carryWeight = Mathf.Clamp(pl.carryWeight - (g.itemProperties.weight - 1f), 1f, 10f);
+            if (pl.isHoldingObject && pl.currentItemSlot == slot)
+            {
+                pl.isHoldingObject = false;
+                pl.twoHanded = false;
+                if (owner)
+                {
+                    pl.playerBodyAnimator.SetBool("cancelHolding", true);
+                    pl.playerBodyAnimator.SetTrigger("Throw");
+                    if (hud != null) { hud.holdingTwoHandedItem.enabled = false; hud.ClearControlTips(); }
+                    pl.activatingItem = false;
+                }
+            }
+            if (owner && hud != null)
+            {
+                if (slot == 50) hud.itemOnlySlotIcon.enabled = false;
+                else if (slot < hud.itemSlotIcons.Length) hud.itemSlotIcons[slot].enabled = false;
+            }
+            if ((object)pl.currentlyHeldObjectServer == g)
+            {
+                if (owner) { pl.SetSpecialGrabAnimationBool(false, g); g.DiscardItemOnClient(); }
+                pl.currentlyHeldObjectServer = null;
+            }
+            if ((object)pl.currentlyHeldObject == g) pl.currentlyHeldObject = null;
+            if (slot == 50) pl.ItemOnlySlot = null; else pl.ItemSlots[slot] = null;
+            g.EnableItemMeshes(false);
+            if (owner) StartOfRound.Instance.SendChangedWeightEvent();
         }
 
         /// <summary>The host put the scrap back on the bench; pick it up the normal way (you're looking right at it).</summary>

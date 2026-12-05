@@ -112,6 +112,10 @@ namespace CompanyRnD
             if (pr != null) pr.FinishQuota = -1;
             try { Research.Tick(); }
             catch (Exception e) { Fail("Research.Tick", e.GetBaseException().GetType().Name + ": " + e.GetBaseException().Message); }
+            if (pr == null) return;
+            // finished research waits at the robot until someone confirms it there (the user, 2026-12-04)
+            Check("finished research waits at the robot", () => Store.S.Robots[robot].Current == pr && pr.Done ? null : "it didn't wait to be confirmed");
+            Research.Handle(new Request { Type = "confirm", Robot = robot }, Me);
         }
 
         static IEnumerator ResearchFlow()

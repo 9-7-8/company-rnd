@@ -38,9 +38,17 @@ namespace CompanyRnD
                         FinishQuota = FinishQuotaFor(1), CancelAllowed = true,
                     };
                     if (!S.SeenItems.Contains(r.Item)) S.SeenItems.Add(r.Item);
-                    Net.ReplyTo(sender, new Reply { Type = "consume", Slot = r.Slot, Item = r.Item });
+                    Net.ReplyTo(sender, new Reply { Type = "consume", Slot = r.Slot, Item = r.Item, NetId = r.NetId });
                     Net.NoticeAll($"{robot.Name} started researching {g.Name} ({TrackName(r.Track)}).");
                     TestLog.Log("RESEARCH", $"start robot={r.Robot} gear={g.Id} track={r.Track} item=\"{r.Item}\" finish_quota={robot.Current.FinishQuota}");
+                    break;
+                }
+
+                case "confirm":
+                {
+                    // walked up to the robot and confirmed its finished research: the result, the notice and the celebration
+                    if (!AtCompany || !Confirm(r.Robot)) return;
+                    TestLog.Log("RESEARCH", $"confirmed robot={r.Robot}");
                     break;
                 }
 
@@ -115,6 +123,18 @@ namespace CompanyRnD
                 case "lamp":
                     Net.NoticeAllRaw(new Reply { Type = "lamp", NetId = (ulong)r.Slot, Slot = r.Value });
                     return;
+
+                case "consumed":
+                {
+                    // a player's game took an item it handed in out of its slot: everyone else does the same with that exact
+                    // item, then it's deleted (after a moment, so the "unslot" message gets there before the delete does)
+                    if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(r.NetId, out var cobj) || !cobj.IsSpawned) return;
+                    var cg = cobj.GetComponent<GrabbableObject>();
+                    if (cg == null || (cg.playerHeldBy != null && cg.playerHeldBy.actualClientId != sender)) return; // only your own things
+                    Net.NoticeAllRaw(new Reply { Type = "unslot", NetId = r.NetId });
+                    StartOfRound.Instance.StartCoroutine(DespawnSoon(cobj));
+                    return;
+                }
 
                 case "despawn":
                 {
@@ -192,6 +212,13 @@ namespace CompanyRnD
                 return;
             }
             GiveEffect(player, g, p);
+        }
+
+        /// <summary>Deletes a used-up item for everyone, a moment after they were told to take it out of their slots.</summary>
+        static System.Collections.IEnumerator DespawnSoon(NetworkObject no)
+        {
+            yield return new WaitForSeconds(0.5f);
+            if (no != null && no.IsSpawned) { no.Despawn(true); TestLog.Log("RESEARCH", $"despawned id={no.NetworkObjectId}"); }
         }
 
         /// <summary>Turns passive gear on for a player (replacing any they had).</summary>

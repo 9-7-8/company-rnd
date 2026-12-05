@@ -26,6 +26,7 @@ namespace CompanyRnD
             public string Palette;
             public string State;      // current looping animation
             public float OneShotUntil; // a one-shot animation (Wave, Celebrate) is playing until then
+            public float NextWave;    // finished research waiting to be confirmed: when it waves again
             public float NextTry;     // when to retry finding a default spot
             public bool ScrapVisualPainted;
             public GameObject ReadyVisual;  // a package on the bench: gear this robot made, ready to take

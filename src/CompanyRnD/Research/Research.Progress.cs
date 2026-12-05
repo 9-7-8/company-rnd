@@ -17,10 +17,18 @@ namespace CompanyRnD
             foreach (var robot in Store.S.Robots.ToList())   // a finished repair adds a robot to the list
             {
                 var pr = robot.Current;
-                if (pr == null || !QuotaReached(pr.FinishQuota)) continue;
+                if (pr == null || pr.Done || !QuotaReached(pr.FinishQuota)) continue;
+                changed = true;
+                if (ConfirmAtRobot)
+                {
+                    // the user, 2026-12-04: you walk up to the robot to confirm a finished research, then see it celebrate
+                    pr.Done = true; pr.CancelAllowed = false;
+                    Net.NoticeAll(DoneNotice(robot));
+                    TestLog.Log("RESEARCH", $"done_waiting robot={Store.S.Robots.IndexOf(robot)} gear={pr.GearId} track={pr.Track}");
+                    continue;
+                }
                 Complete(robot, pr);
                 robot.Current = null;
-                changed = true;
             }
             foreach (var robot in Store.S.Robots)
             {
@@ -38,6 +46,34 @@ namespace CompanyRnD
             foreach (var list in Store.S.Players.Values)
                 changed |= list.RemoveAll(e => e.UntilQuota >= 0 && QuotaReached(e.UntilQuota)) > 0;
             if (changed) { Store.Save(); Net.BroadcastState(); }
+        }
+
+        /// <summary>Finished research waits at its robot until a player walks up and confirms it there (the user, 2026-12-04).
+        /// Set to false to go back to results applying the moment research finishes, wherever the crew is.</summary>
+        internal static bool ConfirmAtRobot = true;
+
+        /// <summary>What everyone is told when a research finishes and is waiting to be confirmed (it doesn't say the result).</summary>
+        internal static string DoneNotice(Robot robot) =>
+            $"{robot.Name} finished its research! Walk up to it at the Company to see the result.";
+
+        /// <summary>Host: a player confirmed a finished research at its robot. The result is applied now, and it celebrates.</summary>
+        internal static bool Confirm(int index)
+        {
+            if (index < 0 || index >= Store.S.Robots.Count) return false;
+            var robot = Store.S.Robots[index];
+            var pr = robot.Current;
+            if (pr == null || !pr.Done) return false;
+            Complete(robot, pr);
+            robot.Current = null;
+            return true;
+        }
+
+        /// <summary>Host, when the crew is fired: research that already finished but wasn't confirmed yet is applied first,
+        /// as it would have been before confirming existed, so the firing settings then treat it like any finished research.</summary>
+        static void ApplyUnconfirmed()
+        {
+            foreach (var robot in Store.S.Robots.ToList())
+                if (robot.Current != null && robot.Current.Done) { Complete(robot, robot.Current); robot.Current = null; }
         }
 
         static void Complete(Robot robot, Project pr)
@@ -134,6 +170,7 @@ namespace CompanyRnD
         {
             if (!Net.IsHost) return;
             var c = Plugin.Config2;
+            ApplyUnconfirmed();
             if (!c.KeepUpgrades.Value) Store.S.Gear.Clear();
             if (!c.KeepGear.Value) Store.S.Players.Clear();
             CompanyStorage.OnFired();
