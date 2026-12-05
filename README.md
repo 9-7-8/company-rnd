@@ -465,7 +465,7 @@ Other runs, started the same way with an extra word: `reload-crash` / `reload-qu
 
 Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in [docs/test-results.md](docs/test-results.md).
 
-<details><summary>Every test run (42)</summary>
+<details><summary>Every test run (44)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
