@@ -70,7 +70,7 @@ namespace CompanyRnD
                 if (r.Text != lastNotice)
                 {
                     lastNotice = r.Text;
-                    HUDManager.Instance?.DisplayTip("Company R&D", r.Text, false, false, "");
+                    Tips.Show(r.Text);
                 }
             }
         }

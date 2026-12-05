@@ -24,7 +24,7 @@ namespace CompanyRnD
             Run(args);
         }
 
-        static void Say(string msg) => HUDManager.Instance?.DisplayTip("CRD debug", msg, false, false, "");
+        static void Say(string msg) => Tips.Show("Debug: " + msg);
 
         static void Run(string[] a)
         {

@@ -355,7 +355,6 @@
   "Research.cs: {g.Name} duration: {p.DurationCopies}/{need} samples toward {DurationName(g, p.DurationLevel + 1)}": "Messages-and-Tips.md",
   "Research.cs: {robot.Name} finished! {what}. / Celebrate": "Messages-and-Tips.md",
   "ResearchHints.cs: robot / researches into  / bring it to a research bench at the Company.": "Messages-and-Tips.md",
-  "ResearchHints.cs: Research this! / {name}: {what}": "Messages-and-Tips.md",
   "Runner.cs: Place : {Keys.Label(": "Keys-and-Prompts.md",
   "Runner.cs: Rotate : [R] / Cancel : [Tab]": "Keys-and-Prompts.md",
   "Runner.cs: Take {rg.Name} : {E}": "Keys-and-Prompts.md",
@@ -395,7 +394,6 @@
   "Runner.cs:   Nothing unlocked yet.": "Keys-and-Prompts.md",
   "Runner.cs: All projects (spoilers on)": "Keys-and-Prompts.md",
   "Runner.cs:   {g.Name}: {string.Join( / , g.Items)} or [{string.Join( / , g.Tags)}]": "Keys-and-Prompts.md",
-  "Runner.cs: Company R&D": "Messages-and-Tips.md",
   "Shop.cs: stock: / Without your upgrades.": "Upgrading-Vanilla-Items.md",
   "Shop.cs: {e.Name}: the price has changed to ${e.Price} each. Nothing was bought. / {e.Name}: not enough credits (${term.groupCredits} of ${total}). Nothing was bought.": "Messages-and-Tips.md",
   "Shop.cs: Ordered {r.Value} x {e.Name} for ${total} (${term.groupCredits} left). It's coming by dropship.": "Messages-and-Tips.md",
@@ -480,7 +478,6 @@
   "Weapons.cs: The lock gives way.": "Messages-and-Tips.md",
   "Weapons.cs: Battery empty. Charge it on the ship.": "Messages-and-Tips.md",
   "Catalog.cs: {d}, permanent for the whole crew": "Wearable-Gear.md",
-  "ConfirmReminder.cs: Research waiting": "Messages-and-Tips.md",
   "EffectsHud.cs: {g.Name}{(off ?  / )}: {Left(e)}": "Keys-and-Prompts.md",
   "Kits.cs: The host has turned this item off. / Researched upgrades are permanent for the whole crew now. You don't need the kit. / You already have this, and it's at least as good. Keep the kit for later.": "Messages-and-Tips.md",
   "Research.cs:  Permanent for the whole crew once researched.": "Messages-and-Tips.md",
@@ -498,6 +495,7 @@
   "TerminalCommands.cs: Researched: ": "Messages-and-Tips.md",
   "TerminalCommands.cs:   using {r.Current.InputItem}: finished, waiting for you at the Company to confirm it /   using {r.Current.InputItem}, done  / this quota's deadline day / in {left + 1} deadline days": "Research.md",
   "TerminalCommands.cs: * {g.Name}  (permanent, whole crew)": "Wearable-Gear.md",
-  "TerminalCommands.cs: \\nPassive upgrades work for the whole crew for good once researched. Buy other gear with CRD STORE, or have a robot make it for free at its bench on the Company moon.": "Wearable-Gear.md"
+  "TerminalCommands.cs: \\nPassive upgrades work for the whole crew for good once researched. Buy other gear with CRD STORE, or have a robot make it for free at its bench on the Company moon.": "Wearable-Gear.md",
+  "ResearchHints.cs: Research this! {name}: {what}": "Messages-and-Tips.md"
  }
 }

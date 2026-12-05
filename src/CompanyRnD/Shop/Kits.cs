@@ -56,7 +56,7 @@ namespace CompanyRnD
             string no = !Rules.On(GearId) ? "The host has turned this item off."
                 : Effects.ResearchedLevel(GearId) > 0 ? "Researched upgrades are permanent for the whole crew now. You don't need the kit."
                 : !Research.WouldImprove(key, g) ? "You already have this, and it's at least as good. Keep the kit for later." : null;
-            if (no != null) { HUDManager.Instance?.DisplayTip(g.Name, no, false, false, ""); return; }
+            if (no != null) { Tips.About(g.Name, no); return; }
             Net.Send(new Request { Type = "usekit", Name = NetworkObjectId.ToString(), Player = key, Slot = playerHeldBy.currentItemSlot });
         }
     }

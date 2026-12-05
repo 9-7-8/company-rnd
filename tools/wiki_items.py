@@ -1052,9 +1052,9 @@ def pages_json(old):
 
 # ---------------- is everything explained? ----------------
 NOT_FOR_PLAYERS = re.compile(r"^(SelfTest\w*|TestLog|NoTestLogInRelease|DebugCommands|Api)\.cs$")
-SINKS = re.compile(r'''(DisplayTip\(|NoticeAll\(|\b[Tt]ext = |\b[Pp]rompt = |\bwhy = |\btips = |\btoolTips = |\bNode\(|\bLine\(|\bAppend(?:Line)?\(|StringBuilder\(|\bstring (?:no|problem|label|what|more) = |\b(?:what|label) = |\b(?:text|footer)\.text = '''
+SINKS = re.compile(r'''(DisplayTip\(|Tips\.(?:Show|About)\(|NoticeAll\(|\b[Tt]ext = |\b[Pp]rompt = |\bwhy = |\btips = |\btoolTips = |\bNode\(|\bLine\(|\bAppend(?:Line)?\(|StringBuilder\(|\bstring (?:no|problem|label|what|more) = |\b(?:what|label) = |\b(?:text|footer)\.text = '''
                    r'''|\bt\.text = |\bAdd\("\w+", |\b(?:lines|secs|parts|list|rows)\.Add\(|\bsubText = |\bconst string line = |\bheaderText = |\breturn (?=[^;]*"[^"]*[A-Za-z]{2}[^"]*")|\bTerminalMenu\.Open\(|\bat = |=>\s)''')
-ALWAYS = re.compile(r"DisplayTip\(|NoticeAll\(|\bText = |\b[Pp]rompt = ")   # these count in any file
+ALWAYS = re.compile(r"DisplayTip\(|Tips\.(?:Show|About)\(|NoticeAll\(|\bText = |\b[Pp]rompt = ")   # these count in any file
 INSIDE = {"factory", "cloak", "repair", "duration", "yield", "cooldown", "unlock", "ss", "[numberOfItemsOnRoute]", "[{fallback}]", "[{s.Split('|')[0].Trim()}]"}   # text players never see by itself
 LOGS = re.compile(r"\b(?:TestLog\.Log|(?:Plugin\.)?Log(?:ger)?\.Log\w+|Shader\.Find|LayerMask\.\w+|LoadAsset<\w+>|AccessTools\.\w+|FindAction|transform\.Find|new Request|HasProperty|Set(?:Color|Texture)|GetTexture|GetColor)\s*\(")
 MESSAGE_FILES = ["Catalog.cs", "Codex.cs", "EffectsHud.cs", "GearEffects.cs", "Research.cs", "ResearchHints.cs", "Runner.cs", "Shop.cs", "Specimens.cs",

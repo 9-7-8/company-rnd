@@ -29,7 +29,7 @@ namespace CompanyRnD
             if (bat == null || bat.empty || !CanFire(charge, cost))
             {
                 if (EmptyClip != null) p.itemAudio?.PlayOneShot(EmptyClip);
-                HUDManager.Instance?.DisplayTip(g.Name, "Battery empty. Charge it on the ship.", false, false, "");
+                Tips.About(g.Name, "Battery empty. Charge it on the ship.");
                 return;
             }
             TestLog.Log("GUN", $"gear={it.GearId} battery_before={bat.charge:0.000} cost={cost:0.000}");

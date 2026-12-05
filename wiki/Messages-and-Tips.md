@@ -4,17 +4,19 @@
 
 This page explains the mod's messages and what to do about them. The real messages use your own names, items and numbers instead of the words in brackets. [Keys and prompts](Keys-and-Prompts.md) covers prompts, bench menus and short labels.
 
+Every tip pops up under the header **Company R&D**. Tips about one item start with that item's name, such as *Recall Beacon: Recharging: 4 s.*
+
 **A message might not appear every time.** The mod skips a notice if it's exactly the same as the last one it showed, and other tips can replace it.
 
 ## Research
 | Message | Why it appears, and what to do |
 |---|---|
-| **Research this!** (item) *researches into...* or *bring it to a research bench...* | This item can make new gear, repair a robot or upgrade itself. With `Spoilers` on, it lists what it's for. A Broken robot always says what it's for. See [Getting started](Getting-Started.md) for why you don't always see this. |
+| *Research this!* (item)*: researches into...* or *bring it to a research bench...* | This item can make new gear, repair a robot or upgrade itself. With `Spoilers` on, it lists what it's for. A Broken robot always says what it's for. See [Getting started](Getting-Started.md) for why you don't always see this. |
 | (Robot) *started researching...* | Someone started this project. Look at the scrap to check or change it before the ship leaves. |
 | (Robot) *will research...* | Someone switched the project. Check it's the one you want. |
 | (Robot) *stopped researching and returned...* | Someone took back the item and cancelled its research. They should have the item, or it should be on the bench. |
 | (Robot) *finished its research! Walk up to it at the Company to see the result.* | A research is finished, and waits at its robot. Walk up to it at the Company and press **E** to confirm it. Nothing changes until then. |
-| **Research waiting** (Robot) *has finished research. Walk up to it and confirm...* | The ship landed at the Company, and a finished research is waiting at that robot. Walk up to it and press **E**. |
+| (Robot) *has finished research. Walk up to it and confirm...* | The ship landed at the Company, and a finished research is waiting at that robot. Walk up to it and press **E**. |
 | (Robot) *finished!* (gear) *is unlocked* | You can now buy the gear, have a robot make it or upgrade it. See [Buying and making gear](Buying-and-Making-Gear.md). If this is the second time it's been unlocked, that piece was wasted. |
 | (gear) *is researched: ... for the whole crew, for the rest of the game* | A passive upgrade is unlocked. It works for everyone now. |
 | *effect is now level...* or *is now level ... for the whole crew, for good* | This effect step is finished. Passive upgrades and usable gear use the new level straight away. |

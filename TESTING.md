@@ -62,7 +62,10 @@ could be packed up and before the hidden-item fix.
 - [ ] When research finishes, the robot stands and waves and everyone gets the "walk up to it" notice. At the Company, look at
   its bench and press **E**: the result notice shows and the robot celebrates on both screens. Check the wave and the prompt look right.
 - [ ] Meet a quota with research due at the NEXT deadline: it must not finish in orbit right after the quota screen.
-- [ ] Get fired with finished, unconfirmed research: it should be applied first, then the firing settings.
+- [ ] Get fired with finished, unconfirmed research (the user's answer, 2026-12-05): it is NOT applied; with the default `Keep` it
+  still waits at the robot afterwards. (Automated: self-test `fired before confirming` under Keep, Restart and Delete; `reload-fired` run.)
+- [ ] Land at the Company with a finished research waiting: a vanilla tip "Research waiting" names the robot, on both players' screens.
+- [ ] On a moon, one broken robot is a short walk (4-30 m) inside the main entrance; any others can be anywhere.
 
 ## 0.5.2
 - [x] `CompanyRnD.Api` (`GetCarriedGear`, `GetPrice`, `HasCharge`): checked in game by Crew Expendable's self-test, 83 of 83 (2026-11-28, one player), with unlocked and locked gear, prices and battery charge. It also loaded in a modpack with 171 plugins. Company R&D's own self-test wasn't run again: nothing else changed.

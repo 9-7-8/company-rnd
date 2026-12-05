@@ -34,7 +34,7 @@ namespace CompanyRnD
             if (text == null) return;
             Shown++;
             TestLog.Log("RESEARCH", $"landing_reminder text=\"{text}\"");
-            HUDManager.Instance?.DisplayTip("Research waiting", text, false, false, "");
+            Tips.Show(text);
         }
     }
 }

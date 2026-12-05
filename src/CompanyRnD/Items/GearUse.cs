@@ -44,7 +44,7 @@ namespace CompanyRnD
             var g = Catalog.Get(it.GearId);
             if (!Rules.On(it.GearId))
             {
-                HUDManager.Instance?.DisplayTip(g?.Name, "The host has turned this item off.", false, false, "");
+                Tips.About(g?.Name, "The host has turned this item off.");
                 TestLog.Log("USE", $"gear={it.GearId} blocked=turned_off");
                 return;
             }
@@ -65,7 +65,7 @@ namespace CompanyRnD
             }
             if (Time.time < it.NextUse)
             {
-                HUDManager.Instance?.DisplayTip(g?.Name, $"Recharging: {it.NextUse - Time.time:0.#} s.", false, false, "");
+                Tips.About(g?.Name, $"Recharging: {it.NextUse - Time.time:0.#} s.");
                 TestLog.Log("USE", $"gear={it.GearId} blocked=cooldown seconds_left={it.NextUse - Time.time:0.0}");
                 return;
             }
@@ -75,7 +75,7 @@ namespace CompanyRnD
             EnemyAI jarTarget = null;
             if (it.GearId == "jar" && !Specimens.CanJar(p, lvl, out jarTarget, out var why))
             {
-                HUDManager.Instance?.DisplayTip(g?.Name, why, false, false, "");
+                Tips.About(g?.Name, why);
                 TestLog.Log("JAR", $"no_catch reason=\"{why}\"");
                 it.NextUse = Time.time + 0.5f;
                 return;
@@ -85,7 +85,7 @@ namespace CompanyRnD
             if (it.GearId == "relay" && !it.HasMark)
             {
                 it.HasMark = true; it.Mark = p.transform.position; it.MarkInside = p.isInsideFactory;
-                HUDManager.Instance?.DisplayTip(g?.Name, "Spot marked. Use it again to come back here.", false, false, "");
+                Tips.About(g?.Name, "Spot marked. Use it again to come back here.");
                 TestLog.Log("RELAY", $"marked at={TestLog.P(it.Mark)} inside={it.MarkInside}");
                 return;
             }
@@ -124,12 +124,12 @@ namespace CompanyRnD
                     Net.Send(new Request { Type = "use", GearId = it.GearId, Value = raw, Pos = V(at + fwd * (it.GearId == "sporebomb" ? 0f : 1.2f)) }); break;
                 case "cloak":
                     Net.Send(new Request { Type = "use", GearId = "cloak", Value = raw, Pos = V(at), Slot = (int)p.playerClientId });
-                    HUDManager.Instance?.DisplayTip(g?.Name, $"Enemies can't see you for {Specimens.CloakSeconds(lvl):0} s.", false, false, "");
+                    Tips.About(g?.Name, $"Enemies can't see you for {Specimens.CloakSeconds(lvl):0} s.");
                     break;
                 case "hook": Specimens.Hook(p, lvl); break;
             }
             TestLog.Log("USE", $"gear={it.GearId} done uses_after={it.UsesLeft} gone={gone} cooldown={Research.CooldownFor(g, prog.CooldownLevel):0.0}");
-            if (gone) HUDManager.Instance?.DisplayTip(g?.Name, "Used up.", false, false, "");
+            if (gone) Tips.About(g?.Name, "Used up.");
             else it.RefreshTips(); // the count at the top right
         }
 

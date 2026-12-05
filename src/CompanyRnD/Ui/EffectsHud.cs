@@ -38,6 +38,7 @@ namespace CompanyRnD
             if (lines.Count == 0) { if (canvasGo != null) canvasGo.SetActive(false); return; }
             Ensure();
             canvasGo.SetActive(true);
+            GameFont.Apply(text);
             text.text = $"EFFECTS  [{Plugin.Config2.EffectsKey.Value.ToUpperInvariant()}]\n" + string.Join("\n", lines);
         }
 
@@ -88,8 +89,7 @@ namespace CompanyRnD
             var go = new GameObject("List", typeof(RectTransform));
             go.transform.SetParent(canvasGo.transform, false);
             text = go.AddComponent<TextMeshProUGUI>();
-            var font = Object.FindObjectOfType<Terminal>()?.screenText?.textComponent?.font;
-            if (font != null) text.font = font;
+            GameFont.Apply(text);
             text.fontSize = 18; text.color = TerminalMenu.Orange; text.alignment = TextAlignmentOptions.Left; text.raycastTarget = false;
             // left edge, half way up: between the game's health (top left) and chat (bottom left)
             var rt = text.rectTransform;
