@@ -35,6 +35,10 @@ A retro industrial terminal: near-black panels, one glowing orange tint, a monos
 
 - No italics, no drop shadows, no gradients.
 
+**Exceptions (the user's answers, 2026-12-05):**
+- **Tool screens keep smaller text.** Ship Painter's painter and Suit Tailor's designer pack too many controls for 26 px rows, so they keep their smaller sizes (about 13 to 16 for rows and 26 for the title). Everything else in this book still applies to them: the terminal font in capitals, the orange, square corners, 2 px lines, and the selected-row fill.
+- **Crew Expendable's letters keep their paper look.** A letter is an object in the world, so it's shown as a paper-coloured sheet with dark text, not as a terminal panel.
+
 ## Shapes
 - **Square corners** everywhere, with no rounding.
 - **Borders:** 2 px solid `orange`.
