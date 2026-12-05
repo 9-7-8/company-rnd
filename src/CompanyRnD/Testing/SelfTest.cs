@@ -127,6 +127,9 @@ namespace CompanyRnD
             Stations.ForgetKnownSpot();
             bool unplaced = Store.S.Robots.Count > 0 && !Store.S.Robots[0].Placed;
             bool shownBeforeLanding = false, sawLanding = false;
+            // a finished research waiting to be confirmed: landing at the Company shows a reminder (the user, 2026-12-05, Q9)
+            var waiting = PlantWaitingResearch();
+            int remindersBefore = ConfirmReminder.Shown;
             DebugCommands.GoToCompany();
             for (float t = 0; t < 120 && !(StartOfRound.Instance.shipHasLanded && Research.AtCompany); t += 0.25f)
             {
@@ -147,10 +150,17 @@ namespace CompanyRnD
                 : $"at {Stations.All[0].Root.transform.position}, built-in {Stations.VanillaSpot.pos}");
             yield return new WaitForSecondsRealtime(8f);
             Pass("land at Company", "landed");
+            if (waiting != null)
+            {
+                Check("landing with a finished research waiting shows one reminder", () => ConfirmReminder.Shown == remindersBefore + 1 ? null : $"shown {ConfirmReminder.Shown - remindersBefore} times");
+                ClearWaitingResearch(waiting);
+            }
+            else Note("landing reminder: robot 0 was busy, so no research was left waiting for this landing");
 
             // 6. checks at the Company
             Check("stations", () => Stations.All.Count >= Store.S.Robots.Count ? null : $"{Stations.All.Count} stations for {Store.S.Robots.Count} robots");
             yield return ResearchFlow();
+            yield return FiredBeforeConfirm();
             yield return BuyAndMake();
             yield return LooksFlow();
             yield return RepairFlow();

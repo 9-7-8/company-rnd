@@ -54,6 +54,7 @@ namespace CompanyRnD
             var p = Local;
             PaintShop.Pump();
             CompanyStorage.Tick(atBase);
+            ConfirmReminder.Tick(atBase);
             if (atBase && p != null) Decide(p);
             TrapItems.Tick(atBase ? null : p);
             ApplyTips(p);

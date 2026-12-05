@@ -146,10 +146,11 @@ namespace CompanyRnD
             if (ok[0])
             {
                 yield return new WaitForSecondsRealtime(15f);
-                RobotCheck("a moon with a high chance: broken robots, all near an entrance", exactlyOne: false);
-                Check("broken robots the game spawned by chance were moved near an entrance", () =>
-                    BrokenRobotOnEveryMoon.MovedLast > 0 && BrokenRobotOnEveryMoon.AddedLast == 0 ? null
-                    : $"moved {BrokenRobotOnEveryMoon.MovedLast}, added {BrokenRobotOnEveryMoon.AddedLast}");
+                RobotCheck("a moon with a high chance: broken robots, one of them near an entrance", exactlyOne: false);
+                // the user, 2026-12-05 (Q22): "only one needs to spawn close ... The rest can spawn anywhere."
+                Check("of the broken robots the game spawned by chance, exactly one was moved near an entrance", () =>
+                    BrokenRobotOnEveryMoon.ByChanceLast > 0 && BrokenRobotOnEveryMoon.MovedLast == 1 && BrokenRobotOnEveryMoon.AddedLast == 0 ? null
+                    : $"by chance {BrokenRobotOnEveryMoon.ByChanceLast}, moved {BrokenRobotOnEveryMoon.MovedLast}, added {BrokenRobotOnEveryMoon.AddedLast}");
             }
             yield return LeaveMoon("the moon");
             if (oneMoon != null && ok[0]) Check("a one-moon effect runs out after a moon", () => Store.S.EffectsOf(MyKey).Contains(oneMoon) ? $"still there (moons left {oneMoon.MoonsLeft})" : null);
@@ -166,11 +167,12 @@ namespace CompanyRnD
             // near an entrance (the user, 2026-12-05): a walk of at most NearEntrance.MaxDistance, so never further in a straight line
             var doors = NearEntrance.Entrances().Select(e => e.entrancePoint != null ? e.entrancePoint.position : e.transform.position).ToList();
             float Nearest(GrabbableObject g) => doors.Count == 0 ? -1f : doors.Min(d => Vector3.Distance(d, g.transform.position));
-            Note($"broken robots on the moon: {found.Count} (moved near an entrance: {BrokenRobotOnEveryMoon.MovedLast}, added: {BrokenRobotOnEveryMoon.AddedLast}); "
+            Note($"broken robots on the moon: {found.Count} (by chance: {BrokenRobotOnEveryMoon.ByChanceLast}, moved near an entrance: {BrokenRobotOnEveryMoon.MovedLast}, added: {BrokenRobotOnEveryMoon.AddedLast}); "
                 + $"straight-line distance to the nearest entrance: {string.Join(", ", found.Select(g => Nearest(g).ToString("0.0") + " m"))}; the first is at {g0.transform.position}, worth {g0.scrapValue}; the moon's total is {RoundManager.Instance.totalScrapValueInLevel}");
             if (doors.Count == 0) return "no facility entrances found";
-            var far = found.Where(g => Nearest(g) > NearEntrance.MaxDistance + 1f).ToList();
-            if (far.Count > 0) return $"{far.Count} not near an entrance (nearest {Nearest(far[0]):0.0} m, at most {NearEntrance.MaxDistance} m wanted)";
+            // one near an entrance is enough; the rest can be anywhere (the user, 2026-12-05, Q22)
+            if (!found.Any(g => Nearest(g) <= NearEntrance.MaxDistance + 1f))
+                return $"none near an entrance (nearest {found.Min(Nearest):0.0} m, at most {NearEntrance.MaxDistance} m wanted)";
             return found.Any(g => g.scrapValue <= 0) ? "worth nothing"
                 : RoundManager.Instance.totalScrapValueInLevel < found.Sum(g => g.scrapValue) ? "not counted in the moon's total"
                 : !UnityEngine.AI.NavMesh.SamplePosition(g0.transform.position, out _, 2f, UnityEngine.AI.NavMesh.AllAreas) ? $"not near walkable ground ({g0.transform.position})" : null;

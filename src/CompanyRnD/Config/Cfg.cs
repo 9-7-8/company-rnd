@@ -29,7 +29,7 @@ namespace CompanyRnD
             KeepGear = c.Bind("Getting fired", "KeepGear", true, "Keep players' timed gear effects (from kits used in versions before researched upgrades became permanent) when the crew is fired. Researched upgrades, including the permanent passive ones, follow KeepUpgrades.");
             KeepScrap = c.Bind("Getting fired", "KeepScrap", true, "Keep scrap and specimens stored at the Company when fired.");
             KeepUpgrades = c.Bind("Getting fired", "KeepUpgrades", true, "Keep research unlocks and levels when fired. This includes the passive upgrades (Plating, Featherfall and the rest), which are permanent for the whole crew once researched.");
-            FiredResearch = c.Bind("Getting fired", "ResearchInProgress", ResearchOnFiring.Keep, "What happens to research in progress when fired: Keep, Restart (starts its timer again) or Delete.");
+            FiredResearch = c.Bind("Getting fired", "ResearchInProgress", ResearchOnFiring.Keep, "What happens to research in progress when fired: Keep, Restart (starts its timer again) or Delete. Research that finished but wasn't confirmed at its robot yet counts as in progress: with Keep it still waits there to be confirmed.");
             HeadlampKey = c.Bind("Interface", "HeadlampKey", "H", "Key that turns your Headlamp on and off (a key name like H, L or F1).");
             ShowEffects = c.Bind("Interface", "ShowEffects", true, "Show the list of this mod's effects on you and how long each has left. If false, it never shows.");
             EffectsKey = c.Bind("Interface", "EffectsKey", "J", "Key that hides or shows the list of effects until you press it again or restart the game (a key name like J, K or F2; None for no key).");

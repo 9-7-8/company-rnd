@@ -127,8 +127,8 @@ namespace CompanyRnD
     [HarmonyPatch(typeof(RoundManager), "waitForScrapToSpawnToSync")]
     internal static class BrokenRobotOnEveryMoon
     {
-        /// <summary>At the last landing: how many the game spawned by chance and we moved near an entrance, and whether we added the guaranteed one.</summary>
-        internal static int MovedLast, AddedLast;
+        /// <summary>At the last landing: how many the game spawned by chance, whether we moved one near the main entrance, and whether we added the guaranteed one.</summary>
+        internal static int MovedLast, AddedLast, ByChanceLast;
 
         [HarmonyPriority(Priority.Last)] // after other mods have changed the list
         static void Prefix(RoundManager __instance, ref NetworkObjectReference[] spawnedScrap, ref int[] scrapValues)
@@ -144,10 +144,13 @@ namespace CompanyRnD
                 var entrances = NearEntrance.Entrances();
                 int placed = 0;
                 MovedLast = 0; AddedLast = 0;
+                ByChanceLast = spawnedScrap.Count(r => r.TryGet(out var o) && o.GetComponent<GrabbableObject>()?.itemProperties == item);
 
-                // the ones the game spawned by chance: moved near an entrance (the user, 2026-12-05: so players find them).
-                // An item can't be moved for other players once it's spawned, so it's swapped for a new one there, same value.
-                for (int i = 0; i < spawnedScrap.Length; i++)
+                // the user, 2026-12-05 (morning review Q22): "only one needs to spawn close, and 4-30m is fine. The rest can spawn
+                // anywhere." So the first one the game spawned by chance is moved near the main entrance; any others stay where
+                // the game put them (anywhere scrap can spawn). An item can't be moved for other players once it's spawned, so
+                // it's swapped for a new one there, same value.
+                for (int i = 0; i < spawnedScrap.Length && placed == 0; i++)
                 {
                     if (!spawnedScrap[i].TryGet(out var old) || old.GetComponent<GrabbableObject>()?.itemProperties != item) continue;
                     if (!NearEntrance.Spot(__instance, rng, entrances, placed, out var to)) break; // no entrance found: leave them where they are
@@ -158,7 +161,7 @@ namespace CompanyRnD
                     placed++;
                 }
                 MovedLast = placed;
-                if (placed > 0) Plugin.Log.LogInfo($"Moved {placed} broken robot(s) near the facility's entrances");
+                if (placed > 0) Plugin.Log.LogInfo($"Moved a broken robot near the facility's main entrance; any others stay where the game put them");
                 if (placed > 0 || spawnedScrap.Any(r => r.TryGet(out var o) && o.GetComponent<GrabbableObject>()?.itemProperties == item)) return;
 
                 // none at all: the guaranteed one (only while repair is on), near the main entrance
@@ -218,10 +221,10 @@ namespace CompanyRnD
         }
     }
 
-    /// <summary>Where broken robots go (the user, 2026-12-05: "spawn closer to the entrance of the facility so that players are
-    /// more likely to run into them"). Claude's reading: one of the facility's own scrap spots a short walk inside an entrance,
-    /// 4 to 30 m along the walkable path from where you come in (not in the doorway itself), picked at random from the
-    /// nearest five. The first goes by the main entrance; any more by the main entrance or a fire exit.</summary>
+    /// <summary>Where the one broken robot near the entrance goes (the user, 2026-12-05: "spawn closer to the entrance of the
+    /// facility so that players are more likely to run into them"; later "only one needs to spawn close, and 4-30m is fine").
+    /// Claude's reading: one of the facility's own scrap spots a short walk inside the main entrance, 4 to 30 m along the
+    /// walkable path from where you come in (not in the doorway itself), picked at random from the nearest five.</summary>
     internal static class NearEntrance
     {
         public const float MinDistance = 4f, MaxDistance = 30f;
