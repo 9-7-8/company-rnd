@@ -17,12 +17,13 @@ You start with one robot and one bench at the Company.
 6. **Press R** to switch project, if there's more than one. Unlocks come first.
 7. **Changed your mind?** Look at the scrap and press **E** to take it back. You have until the ship leaves that day. You need a free slot, and you can't be holding a two-handed item.
 8. **Wait for the deadline day.** The research finishes as soon as that day starts, wherever the ship is. If you start *on* a deadline day, it finishes on the next one.
+9. **Confirm it at the robot.** A finished research waits at its robot. Next time you land at the Company, a tip reminds you. Walk up to the robot and press **E** to see the result. It's applied then, and the robot is free for a new job.
 
 ## An example
 1. Put a Dust pan on a bench.
 2. It can make the Shovel **stronger** or **faster**. Press **R** to choose.
 3. Choose *stronger*. The first step needs one piece of scrap.
-4. When the research finishes, every normal Shovel has a hit strength of 2 instead of 1.
+4. When the research finishes and someone confirms it at the robot, every normal Shovel has a hit strength of 2 instead of 1.
 5. The next step needs two pieces, and the one after needs four.
 
 Anything that feeds Shovel upgrades counts. You could use a Garbage lid for one piece and a Stop sign for the next.
@@ -49,7 +50,7 @@ If there's no tip, the scrap can still be useful. By default, the tip doesn't sa
 | **E** | Place scrap, take it back, open the bench menu or take finished gear |
 | **R** | Switch project, or rotate a station you're moving |
 | **B** (build mode) | Move a station, if your hands are empty. Press it again to place it. |
-| **Left click** | Use gear or a kit, or place a station you're moving |
+| **Left click** | Use gear, or place a station you're moving |
 | **Tab** or **Esc** | Close the bench menu, or stop moving a station |
 | **H** | Turn your Headlamp on or off (you can change this key) |
 | **J** | Hide or show the effects list (you can change this key) |

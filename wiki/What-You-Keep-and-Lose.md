@@ -9,7 +9,7 @@ There are two sets of saved data, and they don't always save at the same time:
 1. **The mod's research file:** this has your research, robots, projects, finished gear, effects, furniture spots and discovered scrap. The host's game saves it **straight away** after most changes.
 2. **The game's own save:** this has your credits, quota and the items in the ship. The game saves it when it normally would. A note in the mod's code says credits are only saved in orbit.
 
-**They can get out of step** if the game closes between the two saves. For example, the research file might say you used some scrap or a kit, while the game's save still has that item. We haven't confirmed what happens in each case. The safest way to stop playing is to go into orbit, wait for the game to save, then quit.
+**They can get out of step** if the game closes between the two saves. For example, the research file might say you used some scrap, while the game's save still has that item. We haven't confirmed what happens in each case. The safest way to stop playing is to go into orbit, wait for the game to save, then quit.
 
 Two things are different:
 - **Orders** are only saved in orbit, at the same time as the game.
@@ -24,15 +24,17 @@ Two things are different:
 | | You die | Whole crew dies | Left behind | Quota met | Fired | Quit and come back | Crash | Save deleted |
 |---|---|---|---|---|---|---|---|---|
 | **Research and levels** | Kept | Kept | Kept | Kept | Kept. Lost if `KeepUpgrades` is off | Kept\* | Kept\* | Deleted |
-| **Projects in progress** | Kept | Kept | Kept | They finish when the deadline day starts | `ResearchInProgress` decides: `Keep`, `Restart` or `Delete`. See below | Kept\* | Kept\* | Deleted |
+| **Projects in progress** | Kept | Kept | Kept | They finish when the deadline day starts, then wait at the robot to be confirmed | `ResearchInProgress` decides: `Keep`, `Restart` or `Delete`. See below | Kept\* | Kept\* | Deleted |
+| **Finished research not yet confirmed** | Kept | Kept | Kept | Kept | Counts as in progress: `ResearchInProgress` decides. It's never applied by being fired. See below | Kept\* | Kept\* | Deleted |
+| **Researched passive upgrades** | Kept | Kept | Kept | Kept | Kept. Lost if `KeepUpgrades` is off | Kept\* | Kept\* | Deleted |
 | **Scrap on a bench** | It's part of its project | It's part of its project | It's part of its project | It's used up when the project finishes | Kept with its project. Lost with `Delete` | Kept with its project\* | Kept with its project\* | Deleted |
 | **Gear being made** | Kept | Kept | Kept | The batch finishes when the deadline day starts, then another one starts | Kept. In 0.5.2, it may finish late. See below | Kept\* | Kept\* | Deleted |
 | **Finished gear still on a bench** | Kept | Kept | Kept | Kept | Kept. If `KeepUpgrades` is off, unlock the gear again before you take it | Kept\* | Kept\* | Deleted |
 | **Orders waiting for a dropship** | Kept | Kept | Kept | Kept | Cancelled | Back to the game's last save in orbit | Back to the game's last save in orbit | Deleted |
 | **Gear on the dropship** | Kept until the dropship leaves | Lost when the dropship leaves | Lost when the dropship leaves | Doesn't change it | Lost | Not saved as being on the dropship. Its order goes back to the game's last save in orbit | Same as quitting | Deleted |
-| **Wearable effects: one moon** | Kept | Count down when the ship leaves | Count down when the ship leaves. It doesn't matter who was left behind | Kept | Kept. Removed if `KeepGear` is off | Kept\* | Kept\* | Deleted |
-| **Wearable effects: quotas** | Kept | Kept | Kept | End when their last deadline day starts | Kept. In 0.5.2, they may last longer. See below. Removed if `KeepGear` is off | Kept\* | Kept\* | Deleted |
-| **Wearable effects: permanent** | Kept | Kept | Kept | Kept | Kept. Removed if `KeepGear` is off | Kept\* | Kept\* | Deleted |
+| **Kit effects from older saves: one moon** | Kept | Count down when the ship leaves | Count down when the ship leaves. It doesn't matter who was left behind | Kept | Kept. Removed if `KeepGear` is off | Kept\* | Kept\* | Deleted |
+| **Kit effects from older saves: quotas** | Kept | Kept | Kept | End when their last deadline day starts | Kept. In 0.5.2, they may last longer. See below. Removed if `KeepGear` is off | Kept\* | Kept\* | Deleted |
+| **Kit effects from older saves: permanent** | Kept | Kept | Kept | Kept | Kept. Removed if `KeepGear` is off | Kept\* | Kept\* | Deleted |
 | **Timed effects and placed things** | See below | Placed things disappear in orbit | Placed things disappear in orbit | Doesn't change them | Not saved | Lost | Lost | Not saved |
 | **Gear you're holding** | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules |
 | **Gear in the ship** | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules | Game's rules. Uses left are saved with the item. Waits and Relay Beacon spots aren't | Game's rules | Game's rules |
@@ -81,6 +83,8 @@ Finish dates are stored as a number of quotas met, and the game sets that number
 
 `Delete` removes the project and its scrap. One-moon and permanent effects don't use these dates.
 
+**Finished but not confirmed** (the user's rule, 2026-12-05): it counts as research in progress, so its result isn't applied. With `Keep`, it still waits at the robot, and you confirm it there as usual. With `Restart`, it starts again and finishes on the first deadline day. With `Delete`, it's removed with its scrap.
+
 **Example, in 0.5.3 or later:** you've met 5 quotas, and a project is due at the next deadline. You're fired, so the number goes back to 0. The project finishes on your first deadline day. An effect with 2 quotas left still has 2.
 
 **The update can't fix a date that's already wrong** from being fired in 0.5.2 or earlier.
@@ -103,9 +107,9 @@ The mod remembers where furniture was placed outside at the Company, even after 
 ## When each effect ends
 | Effect | When it ends |
 |---|---|
-| Wearable gear: one moon | When the ship leaves the next moon, or the one you're on now. Leaving the Company doesn't count. |
-| Wearable gear: quotas | When the last deadline day it counts starts. If you turn it on before a deadline day, that day is the first one counted. If you turn it on *on* a deadline day, the next quota's deadline day is the first one. |
-| Wearable gear: permanent | It doesn't end by itself. With `KeepGear` off, getting fired removes it. |
+| Kit effect (older saves): one moon | When the ship leaves the next moon, or the one you're on now. Leaving the Company doesn't count. |
+| Kit effect (older saves): quotas | When the last deadline day it counts starts. If you turn it on before a deadline day, that day is the first one counted. If you turn it on *on* a deadline day, the next quota's deadline day is the first one. |
+| Kit effect (older saves): permanent | It doesn't end by itself. With `KeepGear` off, getting fired removes it. |
 | [Stim Shot](Item-Stim-Shot.md) | After its seconds, or when you die |
 | [Shade Cloak](Item-Shade-Cloak.md) | After its seconds. If you use another one, its timer starts again. Dying doesn't stop the timer. |
 | [LIDAR Pulse](Item-LIDAR-Pulse.md) dots | After their seconds, even if you die |
@@ -117,7 +121,7 @@ The mod remembers where furniture was placed outside at the Company, even after 
 | [Freeze Ray](Item-Freeze-Ray.md) chill | 6 seconds after the last hit, or when the enemy freezes or dies |
 | [Freeze Ray](Item-Freeze-Ray.md) freeze | After its seconds |
 
-If you die, the effects list is cleared. This only clears the timers for your Stim Shot, Trap Jammer and LIDAR Pulse **in the list**. The Trap Jammer and the LIDAR dots keep going until their real time is up. When the host turns an item off, its wearable effect stops, but comes back if it's turned on again while time is left. Timed effects that have already started aren't stopped, though the list can change.
+If you die, the effects list is cleared. This only clears the timers for your Stim Shot, Trap Jammer and LIDAR Pulse **in the list**. The Trap Jammer and the LIDAR dots keep going until their real time is up. When the host turns an item off, its passive upgrade stops, but comes back if it's turned on again. Timed effects that have already started aren't stopped, though the list can change.
 
 ## Protect your save
 See [Problems and fixes](Problems-and-Fixes.md) for how to back up the game's save and the research file together. If the research file can't be read, the mod starts with a new one. **It can then save over the old file, so close the game and make a copy of the old file straight away.**

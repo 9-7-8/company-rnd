@@ -14,7 +14,8 @@ Everyone needs the mod, and everyone needs the same version. **Multiplayer hasn'
 | Open a bench menu | Anyone at the Company | Anyone, but only with the choices they're allowed to use |
 | Take finished gear | Anyone at the Company | Anyone |
 | Buy with `CRD STORE` | Anyone at the terminal | Anyone |
-| Use kits, usable gear and weapons | Whoever is holding them | Whoever is holding them |
+| Confirm finished research at a robot | Anyone at the Company | Anyone at the Company |
+| Use usable gear and weapons | Whoever is holding them | Whoever is holding them |
 | Pack up a trap | Any living player who's close enough, except at the Company | The same |
 | Use a Specimen Jar | Whoever is holding it | The same |
 | Read the `RND` pages | Anyone at the terminal. What they see depends on their own `Spoilers` setting. | The same |
@@ -35,22 +36,21 @@ The host's game handles each request in the order it arrives.
 | Two players buy something | Each order is checked again. If there aren't enough credits left, the second order isn't bought. |
 | Two players pack up the same trap | Only the first player gets the item |
 | Two players use Specimen Jars on the same creature | Only one specimen or sample appears. **Both players can lose a use**, because each game takes the use before the host decides. |
-| Two players use kits for the same Global gear | Each kit is checked when the host gets the request. If it won't help any more, that player keeps it. |
+| Two players confirm the same finished research | Only the first one counts. The result is applied once. |
 | A host and another player start the same unlock on different benches | Both can start, so one piece is wasted |
 
 ## What's shared
 - **Shared:** research, levels, robots, projects, finished gear, orders, stored items, furniture spots, the collection and discovered scrap. Vanilla upgrades also work for the whole crew.
-- **Personal by default:** wearable gear effects. The host can make each kind `Global`.
-- **For whoever is holding them:** usable gear, weapons and unused kits. Usable gear and battery guns use the crew's research levels.
-- **Only on your own screen:** the effects list, `Interface` settings, LIDAR dots and Fog Vision. If Fog Vision is `Global`, each player gets it on their own screen. Relay Beacon spots are only kept in the game of the player who marked them.
+- **For the whole crew, for good:** researched passive upgrades, such as Plating. Players who join later get them too.
+- **Personal:** effects from kits in saves made with version 0.5.5 or earlier.
+- **For whoever is holding them:** usable gear and weapons. Usable gear and battery guns use the crew's research levels.
+- **Only on your own screen:** the effects list, `Interface` settings, LIDAR dots and Fog Vision. Relay Beacon spots are only kept in the game of the player who marked them.
 
-**Who pays:** the order comes out of the crew's credits, even for a personal effect. The amount doesn't depend on who buys it. If wearable gear is `Global`, its price is multiplied by the number of players by default. They're counted when the ship lands or goes into orbit.
-
-**Who gets the effect:** the player who uses a kit, or takes robot-made wearable gear. `Individual` effects only work for that player. `Global` effects work for everyone while they last, even if that player leaves. If the crew has more than one, the strongest counts. If a host changes an effect back to `Individual`, only the players who turned it on keep it.
+**Who pays:** the order comes out of the crew's credits. The amount doesn't depend on who buys it.
 
 ## What the host controls
 The host's game decides how research works, and its research file is the one that's saved.
-- All per-item settings, `CostCurveBase`, `PriceMultiplier` and `GlobalPriceMultiplier` are sent to everyone.
+- All per-item settings, `CostCurveBase` and `PriceMultiplier` are sent to everyone.
 - The host's `Getting fired` settings count, and the host's `AnyoneCanUse` decides what's allowed.
 - **Extra tags aren't sent.** Each game uses its own to show which projects you can choose, then the host's game checks your choice. If a player's tags are different, the host can refuse a project that player can see.
 - **Colours and `BuyStockVersion` aren't sent either.** Use the same colour files for everyone. Use the same `BuyStockVersion` value, because it changes which networked items are in the game.
@@ -69,7 +69,7 @@ The host sends saved information such as robots, levels, effects and furniture s
 We haven't confirmed how all these look for someone who joins late. The game's own rules decide when players can join.
 
 ### If you leave
-Your wearable effects stay in the host's research file. They still count down while you're away. If you come back and you're recognised as the same player, you get any time that's left. If the host made an effect `Global`, it still works for the rest of the crew while you're gone. The game's own rules decide what happens to items you were carrying.
+Researched passive upgrades belong to the crew, so they keep working for everyone. An effect from a kit in an older save stays in the host's research file and still counts down while you're away. If you come back and you're recognised as the same player, you get any time that's left. The game's own rules decide what happens to items you were carrying.
 
 ### How the mod recognises you
 | What the game gives the mod | How you're recognised |
@@ -78,12 +78,12 @@ Your wearable effects stay in the host's research file. They still count down wh
 | No Steam ID (0) | By your player name in the game. LAN games could work this way, but we haven't confirmed it. |
 
 **Without a Steam ID:**
-- If your name changes, the mod treats you as a new player. Your old `Individual` effects are still saved under your old name, but you can't use them.
+- If your name changes, the mod treats you as a new player. Your old kit effects are still saved under your old name, but you can't use them.
 - If two players have the same name, they share effects, and can replace each other's effects.
 - If the game gives out names by player slot, joining in a different slot could change your name. We haven't confirmed whether it does this.
 - If you change between Steam and LAN, you can be recognised in a different way. Your effects won't follow you.
 
-When you use a kit or take finished gear, your own game tells the host how it recognises you. If your game and the host's game don't agree, the effect can be saved under the wrong name. We haven't confirmed whether the game gives everyone the same information every time. If the host can't recognise you when you take a robot-made usable item or weapon, it appears in the ship instead of at your feet.
+When you take finished gear, your own game tells the host how it recognises you. If your game and the host's game don't agree, the effect can be saved under the wrong name. We haven't confirmed whether the game gives everyone the same information every time. If the host can't recognise you when you take a robot-made usable item or weapon, it appears in the ship instead of at your feet.
 
 **The Headlamp is different.** Whether it's on or off depends on your player slot, and isn't saved. If someone turns theirs off and leaves, another player can then use the same slot. Their Headlamp can look on to them but off to everyone else. They can press **H** twice to fix it.
 

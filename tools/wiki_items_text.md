@@ -12,10 +12,10 @@ It reduces the damage you take from falling. At its highest level, you don't tak
 ## Effect path
 You take less fall damage. The last three columns show what some example falls would do to you without Plating. Damage is rounded to a whole number, and an exact half goes to the nearest even number.
 ## How to use it
-Once it's turned on, it works by itself. You don't need to hold or press anything.
+Once it's researched, it works by itself for everyone in the crew. You don't need to hold or press anything.
 ## How it works with other things
 - **[Plating](Item-Plating.md):** it also reduces fall damage. The two are multiplied together first, then the damage is rounded once.
-- **Global:** if several crew members have turned it on, only the strongest one counts.
+- **Kits from older saves:** if you still have one running, the stronger of the kit and the researched level counts.
 - It only changes damage that the game counts as a fall, or as caused by gravity. It doesn't stop anything that kills you outright.
 
 # Plating
@@ -25,10 +25,10 @@ It reduces the damage you take from anything that uses the game's normal damage 
 ## Effect path
 You take less damage. The last three columns show what some example hits would do to you without Featherfall. Damage is rounded to a whole number, and an exact half goes to the nearest even number. That's why small hits don't always change at each level.
 ## How to use it
-Once it's turned on, it works by itself. You don't need to hold or press anything.
+Once it's researched, it works by itself for everyone in the crew. You don't need to hold or press anything.
 ## How it works with other things
 - **[Featherfall](Item-Featherfall.md):** both reduce fall damage. They're multiplied together first, then the damage is rounded once.
-- **Global:** if several crew members have turned it on, only the strongest one counts.
+- **Kits from older saves:** if you still have one running, the stronger of the kit and the researched level counts.
 - It doesn't stop anything that kills you outright.
 
 # Hushed Steps
@@ -38,7 +38,7 @@ It makes noises near you quieter to enemies, and they don't reach as far. It isn
 ## Effect path
 Noises near you have less range and loudness. The last number column shows an example noise with a range of 30 m. The game can change how far a noise reaches after this, such as when walls are in the way.
 ## How to use it
-Once it's turned on, it works by itself. You don't need to hold or press anything.
+Once it's researched, it works by itself for everyone in the crew. You don't need to hold or press anything.
 ## How it works with other things
 - **[Scare Horn](Item-Scare-Horn.md):** it makes the horn's noise quieter, but doesn't change who it stuns.
 - **[Music Box Decoy](Item-Music-Box-Decoy.md):** if you're within 1.5 m of the decoy, its noise doesn't reach as far either.
@@ -52,7 +52,7 @@ It makes enemies need to be closer before they can see you. It changes four of t
 ## Effect path
 Those checks can't see you from as far away. The last number column shows an example check with a range of 50 m. The real range is different for each enemy and check, and comes from the game.
 ## How to use it
-Once it's turned on, it works by itself. You don't need to hold or press anything.
+Once it's researched, it works by itself for everyone in the crew. You don't need to hold or press anything.
 ## How it works with other things
 - **[Shade Cloak](Item-Shade-Cloak.md) and [Spore Bomb](Item-Spore-Bomb.md):** while one of these hides you, those checks can't see you at any distance.
 - **[Hushed Steps](Item-Hushed-Steps.md):** that makes you harder to hear, so the two work separately.
@@ -68,8 +68,7 @@ The light reaches further, and the beam gets wider up to 90 degrees.
 Press **H** to turn it on or off. You can change the key with `HeadlampKey` in [Settings](Settings.md). It starts switched on, and its light doesn't use a battery.
 ## How it works with other things
 - **[Flashlight](Item-Flashlight.md) and [Pro-flashlight](Item-Pro-flashlight.md):** their upgrades don't change the Headlamp, and its upgrades don't change them.
-- **Global:** each player can still turn their own Headlamp on or off.
-- Turning off the light doesn't stop the time it has left.
+- **Whole crew:** everyone has their own Headlamp, and each player turns theirs on or off.
 
 # Wayfinder
 @code Wayfinder.cs:Wayfinder.Update Effects.cs:Effects.LevelOf
@@ -90,9 +89,9 @@ It makes fog look thinner on your own screen, so you can see further.
 ## Effect path
 Fog gets thinner. The mod multiplies the game's fog distance by the number shown. How far you can really see depends on that moon's fog.
 ## How to use it
-Once it's turned on, it works by itself. It updates every 2 seconds, or straight away if its level changes. It doesn't work at the Company.
+Once it's researched, it works by itself for everyone in the crew. It updates every 2 seconds, or straight away if its level changes. It doesn't work at the Company.
 ## How it works with other things
-- It only changes what you see. Enemies and other players aren't affected, unless it's `Global`. If it is, it also works on the rest of the crew's own screens.
+- It only changes what each player sees on their own screen. Enemies aren't affected.
 - It only changes the game's fog. It doesn't clear the glowing dots from a [Spore Bomb](Item-Spore-Bomb.md).
 
 # Hoarding Exoskeleton
@@ -102,7 +101,7 @@ It makes the items you carry feel lighter.
 ## Effect path
 Your items feel lighter. The last number column shows how a carry weight of 2 feels, using the game's own weight numbers. In that number, 1 is you with nothing, and the other 1 is what you're carrying. Only the second part gets lighter.
 ## How to use it
-Once it's turned on, it works by itself. You don't need to hold or press anything.
+Once it's researched, it works by itself for everyone in the crew. You don't need to hold or press anything.
 ## How it works with other things
 - The items' real weight doesn't change, so what you drop or pass to someone still has its normal weight.
 - It also works on heavy items, such as a [Broken robot](Item-Broken-robot.md) or [Disarmed turret](Item-Disarmed-turret.md). You still need both hands to carry those.
@@ -120,7 +119,7 @@ It makes you sink more slowly, and makes your air run out more slowly.
 ## Effect path
 You sink and lose air more slowly. *Air lasts* is how many times longer it lasts while the game is using it up. How long it normally lasts comes from the game.
 ## How to use it
-Once it's turned on, it works by itself. You don't need to hold or press anything.
+Once it's researched, it works by itself for everyone in the crew. You don't need to hold or press anything.
 ## How it works with other things
 - It doesn't give you any air back, or stop you from sinking completely.
 - **[Ceiling Hook](Item-Ceiling-Hook.md):** that moves you towards a surface. The vest doesn't change how far or fast it pulls you.

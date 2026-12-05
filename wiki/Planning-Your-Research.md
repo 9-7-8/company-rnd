@@ -68,15 +68,15 @@ Each path has its own count. This table includes every step up to that level, bu
 
 | Item | Unlock | Paths | Pieces to reach levels 1, 3, 5 and 10 |
 |---|---|---|---|
-| [Featherfall](Item-Featherfall.md) | 1 | Effect (up to level 5); Duration (up to level 11) | Effect: 0, 3, 15, -; Duration: 1, 7, 31, 1,023 |
-| [Plating](Item-Plating.md) | 1 | Effect; Duration (up to level 11) | Effect: 0, 3, 15, 511; Duration: 1, 7, 31, 1,023 |
-| [Hushed Steps](Item-Hushed-Steps.md) | 1 | Effect; Duration (up to level 11) | Effect: 0, 3, 15, 511; Duration: 1, 7, 31, 1,023 |
-| [Low Profile](Item-Low-Profile.md) | 1 | Effect; Duration (up to level 11) | Effect: 0, 3, 15, 511; Duration: 1, 7, 31, 1,023 |
-| [Headlamp](Item-Headlamp.md) | 1 | Effect; Duration (up to level 11) | Effect: 0, 3, 15, 511; Duration: 1, 7, 31, 1,023 |
-| [Wayfinder](Item-Wayfinder.md) | 1 | Effect (up to level 3); Duration (up to level 11) | Effect: 0, 3, -, -; Duration: 1, 7, 31, 1,023 |
-| [Fog Vision](Item-Fog-Vision.md) | 1 | Effect; Duration (up to level 11) | Effect: 0, 3, 15, 511; Duration: 1, 7, 31, 1,023 |
-| [Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md) | 1 | Effect; Duration (up to level 11) | Effect: 0, 3, 15, 511; Duration: 1, 7, 31, 1,023 |
-| [Float Vest](Item-Float-Vest.md) | 1 | Effect; Duration (up to level 11) | Effect: 0, 3, 15, 511; Duration: 1, 7, 31, 1,023 |
+| [Featherfall](Item-Featherfall.md) | 1 | Effect (up to level 5) | Effect: 0, 3, 15, - |
+| [Plating](Item-Plating.md) | 1 | Effect | Effect: 0, 3, 15, 511 |
+| [Hushed Steps](Item-Hushed-Steps.md) | 1 | Effect | Effect: 0, 3, 15, 511 |
+| [Low Profile](Item-Low-Profile.md) | 1 | Effect | Effect: 0, 3, 15, 511 |
+| [Headlamp](Item-Headlamp.md) | 1 | Effect | Effect: 0, 3, 15, 511 |
+| [Wayfinder](Item-Wayfinder.md) | 1 | Effect (up to level 3) | Effect: 0, 3, -, - |
+| [Fog Vision](Item-Fog-Vision.md) | 1 | Effect | Effect: 0, 3, 15, 511 |
+| [Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md) | 1 | Effect | Effect: 0, 3, 15, 511 |
+| [Float Vest](Item-Float-Vest.md) | 1 | Effect | Effect: 0, 3, 15, 511 |
 | [Recall Beacon](Item-Recall-Beacon.md) | 1 | Effect (up to level 2); Duration (up to level 11); Yield; Cooldown (up to level 7) | Effect: 0, -, -, -; Duration: 1, 7, 31, 1,023; Yield: 1, 7, 31, 1,023; Cooldown: 1, 7, 31, - |
 | [Relay Beacon](Item-Relay-Beacon.md) | 1 | Effect (up to level 2); Duration (up to level 11); Yield; Cooldown (up to level 9) | Effect: 0, -, -, -; Duration: 1, 7, 31, 1,023; Yield: 1, 7, 31, 1,023; Cooldown: 1, 7, 31, - |
 | [LIDAR Pulse](Item-LIDAR-Pulse.md) | 1 | Effect; Duration (up to level 11); Yield; Cooldown (up to level 8) | Effect: 0, 3, 15, 511; Duration: 1, 7, 31, 1,023; Yield: 1, 7, 31, 1,023; Cooldown: 1, 7, 31, - |
@@ -120,16 +120,7 @@ Each path has its own count. This table includes every step up to that level, bu
 | Item | Path | Last level | Total pieces |
 |---|---|---|---|
 | [Featherfall](Item-Featherfall.md) | Effect | 5 | 15 |
-| [Featherfall](Item-Featherfall.md) | Duration | 11 | 2,047 |
-| [Plating](Item-Plating.md) | Duration | 11 | 2,047 |
-| [Hushed Steps](Item-Hushed-Steps.md) | Duration | 11 | 2,047 |
-| [Low Profile](Item-Low-Profile.md) | Duration | 11 | 2,047 |
-| [Headlamp](Item-Headlamp.md) | Duration | 11 | 2,047 |
 | [Wayfinder](Item-Wayfinder.md) | Effect | 3 | 3 |
-| [Wayfinder](Item-Wayfinder.md) | Duration | 11 | 2,047 |
-| [Fog Vision](Item-Fog-Vision.md) | Duration | 11 | 2,047 |
-| [Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md) | Duration | 11 | 2,047 |
-| [Float Vest](Item-Float-Vest.md) | Duration | 11 | 2,047 |
 | [Recall Beacon](Item-Recall-Beacon.md) | Effect | 2 | 1 |
 | [Recall Beacon](Item-Recall-Beacon.md) | Duration | 11 | 2,047 |
 | [Recall Beacon](Item-Recall-Beacon.md) | Cooldown | 7 | 127 |
@@ -161,7 +152,7 @@ Each path has its own count. This table includes every step up to that level, bu
 | [Music Box Decoy](Item-Music-Box-Decoy.md) | Duration | 11 | 2,047 |
 | [Music Box Decoy](Item-Music-Box-Decoy.md) | Cooldown | 9 | 511 |
 
-Wearable gear becomes permanent at duration level 11, and usable gear gets unlimited uses at level 11. Any path in *Each item's costs* that isn't in this table goes on with no limit. Each step needs twice as many pieces as the last, up to 1,000,000 pieces.
+Usable gear gets unlimited uses at duration level 11. Passive upgrades have no duration path: they are permanent once researched. Any path in *Each item's costs* that isn't in this table goes on with no limit. Each step needs twice as many pieces as the last, up to 1,000,000 pieces.
 
 ### Levels where some numbers stay the same
 **With the default settings, no level does nothing.** Sometimes, one number stays the same because of rounding or a limit, but another gets better. Damage examples depend on the size of the hit, so use the [item pages](All-Items.md) to see what changes. This table covers levels up to 10, or 11 where the duration ends:
@@ -194,9 +185,9 @@ This table shows all scrap that works for three or more items. "Projects altoget
 
 | Scrap | Items it helps make or upgrade | Projects altogether | What they are |
 |---|---|---|---|
-| Fancy lamp | 5 | 15 | [Featherfall](Item-Featherfall.md), [Headlamp](Item-Headlamp.md), [Flare Pack](Item-Flare-Pack.md), [Flashlight](Item-Flashlight.md), [Pro-flashlight](Item-Pro-flashlight.md) |
+| Fancy lamp | 5 | 13 | [Featherfall](Item-Featherfall.md), [Headlamp](Item-Headlamp.md), [Flare Pack](Item-Flare-Pack.md), [Flashlight](Item-Flashlight.md), [Pro-flashlight](Item-Pro-flashlight.md) |
 | Old phone | 4 | 14 | [Trap Jammer](Item-Trap-Jammer.md), [Flare Pack](Item-Flare-Pack.md), [Walkie-talkie](Item-Walkie-talkie.md), [Turret SMG](Item-Turret-SMG.md) |
-| Magnifying glass | 4 | 13 | [Fog Vision](Item-Fog-Vision.md), [LIDAR Pulse](Item-LIDAR-Pulse.md), [Pro-flashlight](Item-Pro-flashlight.md), [Shrink Ray](Item-Shrink-Ray.md) |
+| Magnifying glass | 4 | 12 | [Fog Vision](Item-Fog-Vision.md), [LIDAR Pulse](Item-LIDAR-Pulse.md), [Pro-flashlight](Item-Pro-flashlight.md), [Shrink Ray](Item-Shrink-Ray.md) |
 | Perfume bottle | 4 | 10 | [Stim Shot](Item-Stim-Shot.md), [TZP-Inhalant](Item-TZP-Inhalant.md), [Weed killer](Item-Weed-killer.md), [Freeze Ray](Item-Freeze-Ray.md) |
 | Pill bottle | 4 | 10 | [Stim Shot](Item-Stim-Shot.md), [TZP-Inhalant](Item-TZP-Inhalant.md), [Weed killer](Item-Weed-killer.md), [Freeze Ray](Item-Freeze-Ray.md) |
 | Apparatus | 3 | 9 | [Arc Rifle](Item-Arc-Rifle.md), [Shrink Ray](Item-Shrink-Ray.md), [Freeze Ray](Item-Freeze-Ray.md) |
@@ -205,13 +196,13 @@ This table shows all scrap that works for three or more items. "Projects altoget
 | Remote | 3 | 8 | [Trap Jammer](Item-Trap-Jammer.md), [Radar-booster](Item-Radar-booster.md), [Turret SMG](Item-Turret-SMG.md) |
 | Egg beater | 3 | 7 | [Kitchen knife](Item-Kitchen-knife.md), [Portable Mine](Item-Portable-Mine.md), [Frag Grenade](Item-Frag-Grenade.md) |
 | [Shotgun](Item-Shotgun.md) | 3 | 7 | [Shotgun](Item-Shotgun.md), [Company Shotgun](Item-Company-Shotgun.md), [Turret SMG](Item-Turret-SMG.md) |
-| Stop sign | 3 | 7 | [Plating](Item-Plating.md), [Shovel](Item-Shovel.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
-| Yield sign | 3 | 7 | [Plating](Item-Plating.md), [Shovel](Item-Shovel.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
-| Big bolt | 3 | 6 | [Plating](Item-Plating.md), [Lockpicker](Item-Lockpicker.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
 | Easter egg | 3 | 6 | [Stun grenade](Item-Stun-grenade.md), [Portable Mine](Item-Portable-Mine.md), [Frag Grenade](Item-Frag-Grenade.md) |
 | Egg | 3 | 6 | [Stun grenade](Item-Stun-grenade.md), [Portable Mine](Item-Portable-Mine.md), [Frag Grenade](Item-Frag-Grenade.md) |
-| Large axle | 3 | 6 | [Plating](Item-Plating.md), [Extension ladder](Item-Extension-ladder.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
-| Metal sheet | 3 | 6 | [Plating](Item-Plating.md), [Extension ladder](Item-Extension-ladder.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
+| Stop sign | 3 | 6 | [Plating](Item-Plating.md), [Shovel](Item-Shovel.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
+| Yield sign | 3 | 6 | [Plating](Item-Plating.md), [Shovel](Item-Shovel.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
+| Big bolt | 3 | 5 | [Plating](Item-Plating.md), [Lockpicker](Item-Lockpicker.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
+| Large axle | 3 | 5 | [Plating](Item-Plating.md), [Extension ladder](Item-Extension-ladder.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
+| Metal sheet | 3 | 5 | [Plating](Item-Plating.md), [Extension ladder](Item-Extension-ladder.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
 
 ### Scrap that's only for one thing
 | Scrap | The only thing it's for |
@@ -282,14 +273,13 @@ For gear, unlock it first. Frag Grenade, Shrink Ray and Freeze Ray also have pat
 |---|---|
 | Two benches start the same unlock, or the last piece of a path that ends | Use one bench for that piece. The mod only checks when a project starts. |
 | You choose the wrong project and leave | Look at the project before the ship leaves the Company. After that, you can't change it or get the item back. |
-| A robot-made `Individual` effect replaces a better one, or one that lasts longer | Press **J** to look at your effects first. The mod doesn't check this. See [Buying and making gear](Buying-and-Making-Gear.md). |
-| You can't use a kit because your effect is at least as good | You keep the kit. Use it once your effect ends, or after an upgrade that makes the kit better. |
-| You upgrade gear, but your effect or item doesn't change | Turn on a new wearable effect. For more uses, get a new usable item, or use one that hasn't been used yet. Effect and cooldown upgrades for usable gear apply straight away. |
-| A one-quota effect ends sooner than you expected | It ends when a deadline day starts. Turning it on *on* a deadline day gives you until the next one. |
+| Research finished, but nothing changed | Walk up to its robot at the Company and press **E** to confirm it. The robot can't start anything else until then. |
+| The crew is fired before a finished research is confirmed | It counts as in progress, so `ResearchInProgress` decides. With `Delete`, it's lost. Confirm finished research when you can. |
+| You upgrade gear, but your item doesn't change | For more uses, get a new usable item, or use one that hasn't been used yet. Effect and cooldown upgrades for usable gear, and passive upgrades, apply straight away. |
 | Gear is left on the dropship | Take everything before the dropship leaves. At the Company, it opens by itself. On other moons, you open it. |
 | You use a [Ceiling Hook](Item-Ceiling-Hook.md) with nothing in reach | Look at a surface within its reach before you use it. You still lose a use if there isn't one. |
 | You use an old [Relay Beacon](Item-Relay-Beacon.md) on another moon | Use a new one. The old one keeps its first spot, even on a different moon. |
 | Two players use Specimen Jars on the same creature | Agree who'll do it. If one player is slightly too late, they can still lose a use. |
-| You buy gear just before upgrading its duration | The price goes up with duration, but a wearable kit uses your current levels when you turn it on. A usable item sets its uses when it's first used. If you don't need it yet, you can buy it before the upgrade and use it after. |
+| You buy gear just before upgrading its duration | The price goes up with duration. A usable item sets its uses when it's first used. If you don't need it yet, you can buy it before the upgrade and use it after. |
 | Robots are idle | Start research or make gear before the deadline day. Making doesn't use scrap or credits. |
 | A crash puts research and items out of step | See [What you keep and lose](What-You-Keep-and-Lose.md). |

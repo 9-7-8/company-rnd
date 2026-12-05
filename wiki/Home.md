@@ -16,14 +16,14 @@ The bench in these pictures is new in 0.5.3.
 - [Getting started](Getting-Started.md): your first research, step by step.
 - [Research](Research.md): benches, timing and how costs grow.
 - [Scrap list](Scrap-List.md): what every piece of the game's scrap can research.
-- [Buying and making gear](Buying-and-Making-Gear.md): prices, the store, kits and free gear.
+- [Buying and making gear](Buying-and-Making-Gear.md): prices, the store and free gear.
 - [Planning your research](Planning-Your-Research.md): long-term plans, total costs and what opens what.
 - [Glossary](Glossary.md): what the words on this wiki mean.
 
 ## Upgrades and gear
 - [All items](All-Items.md): a page for every item, with all its upgrade tables.
 - [Upgrading vanilla items](Upgrading-Vanilla-Items.md): shovels, flashlights, jetpacks and more.
-- [Wearable gear](Wearable-Gear.md): effects that stay on you.
+- [Passive upgrades](Wearable-Gear.md): research once, and they work for the whole crew for good.
 - [Usable gear](Usable-Gear.md): beacons, jammers and other gadgets.
 - [Weapons](Weapons.md): grenades, mines, a hammer and guns.
 - [Specimens](Specimens.md): catching creatures, and the gear they make.

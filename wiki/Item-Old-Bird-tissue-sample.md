@@ -33,8 +33,8 @@ You can reach big creatures like this from 2 m further away than small ones. Eac
 ## What it researches into
 | Makes | Why it works | Works for | Unlock first |
 |---|---|---|---|
-| [Hushed Steps](Item-Hushed-Steps.md) | Named in the recipe | Unlock and all its paths | Nothing |
-| [Low Profile](Item-Low-Profile.md) | Named in the recipe | Unlock and all its paths | Nothing |
+| [Hushed Steps](Item-Hushed-Steps.md) | Named in the recipe | Unlock and effect | Nothing |
+| [Low Profile](Item-Low-Profile.md) | Named in the recipe | Unlock and effect | Nothing |
 
 ## Best moons
 This isn't normal moon scrap, so there's no table for it. You get it from a living Old Bird, using a [Specimen Jar](Item-Specimen-Jar.md). That page lists the best moons for making the jar. These numbers don't cover where creatures appear.

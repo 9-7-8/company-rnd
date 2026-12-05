@@ -4,6 +4,8 @@
 
 You can **buy** unlocked gear with credits, or have a robot **make** it for free. Since version 0.5.1, robots don't sell gear. Only `CRD STORE` does.
 
+**[Passive upgrades](Wearable-Gear.md) aren't bought or made.** Once researched, they work for the whole crew for good, so the store and the bench menu only list them as *permanent*.
+
 ## Buying
 1. Type `CRD STORE` on the ship's terminal. It works anywhere.
 2. Type `CRD STORE <name> <amount>`. You can order 1 to 10 at a time. If you leave out the amount, you order 1.
@@ -15,15 +17,6 @@ The host's game checks the price and your credits again. If the price has change
 ### Prices
 | Gear | Base price (credits) | Kind |
 |---|---|---|
-| Featherfall | 40 | Wearable |
-| Float Vest | 35 | Wearable |
-| Fog Vision | 40 | Wearable |
-| Headlamp | 35 | Wearable |
-| Hoarding Exoskeleton | 70 | Wearable |
-| Hushed Steps | 50 | Wearable |
-| Low Profile | 70 | Wearable |
-| Plating | 60 | Wearable |
-| Wayfinder | 45 | Wearable |
 | Ceiling Hook | 80 | Usable |
 | Flare Pack | 20 | Usable |
 | LIDAR Pulse | 40 | Usable |
@@ -51,12 +44,11 @@ These are the prices at duration level 0. Only **duration** upgrades change the 
 
 **price = base price x (1 + 0.5 x duration level) x `PriceMultiplier`**
 
-- Wearable gear set to `Global` is also multiplied by `GlobalPriceMultiplier`. By default, that's the number of players. They're counted when the ship lands and when it goes into orbit, so the price stays the same in between.
 - If the host has changed `DurationGain`, multiply the duration level by it first. See [Settings](Settings.md).
 - The final price is rounded to whole credits.
 - Weapons have no duration path, so upgrades never change their price.
 
-**Example:** Plating costs 60 credits at first, 90 at duration level 1 and 120 at level 2.
+**Example:** a Recall Beacon costs 70 credits at first, 105 at duration level 1 and 140 at level 2.
 
 ### The dropship
 - Orders for this mod's gear travel with the game's own orders. If you've only ordered this mod's gear, the dropship still comes.
@@ -66,11 +58,8 @@ These are the prices at duration level 0. Only **duration** upgrades change the 
 - Getting fired cancels orders that haven't arrived.
 - New orders are only saved in orbit, at the same time as your credits.
 
-### Kits
-[Wearable gear](Wearable-Gear.md) you buy comes as a **kit**. Pick it up and left-click to turn the effect on.
-- It uses the levels researched **when you use it**, not when you buy it.
-- The mod won't let you waste one. If your current effect is at least as strong **and** lasts at least as long, you keep the kit.
-- For `Global` gear, it checks the whole crew's effects.
+### Kits from older saves
+In version 0.5.5 and earlier, passive upgrades were bought as **kits**. One you still have works as before until that upgrade is researched, then it tells you the crew doesn't need it. See [Passive upgrades](Wearable-Gear.md).
 
 ## Making
 1. Go to an idle robot's bench with nothing in your hands.
@@ -82,14 +71,12 @@ These are the prices at duration level 0. Only **duration** upgrades change the 
 - The robot makes another batch every quota until you stop it. Stopping cancels the current batch, but keeps any gear already on the bench.
 - Finished gear stays on the bench until someone takes it.
 - Usable gear and weapons appear at your feet. Each Company Shotgun comes with two shells.
-- **Wearable gear turns on as soon as you take it.**
-
-**Check before you take wearable gear.** If it's `Individual`, it always replaces the effect you have. Unlike kits, the mod doesn't check that the new one is better. If it's `Global`, the mod does check, and leaves the gear on the bench if it wouldn't help.
+- Robots don't make passive upgrades. One left on a bench from an older save is cleared off when someone tries to take it.
 
 ## Do upgrades change gear you already have?
 | Kind | What happens |
 |---|---|
-| Wearable gear | An effect keeps the level and duration it had when you turned it on. Turn on a new one to get upgrades. |
+| Passive upgrades | Each level applies to the whole crew as soon as it's confirmed at the robot |
 | Usable gear: effect and cooldown | It uses your current research each time |
 | Usable gear: number of uses | This is set when it's first used. Later upgrades don't add uses to that item. |
 | Battery guns | They use your current research for each shot |

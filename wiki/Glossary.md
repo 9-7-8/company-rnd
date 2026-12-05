@@ -15,19 +15,17 @@
 | **Step** | The research you need to reach the next level of a path. It can need several projects. |
 | **Level** | How far you've got on a path. Effect starts at 1, and the others start at 0. |
 | **Effect path** | Makes something stronger, reach further or last longer once used. What it changes depends on the item. |
-| **Duration path** | Makes a wearable effect last longer, gives usable gear more uses, makes vanilla items last longer, or lets the Shotgun hold more shells. |
+| **Duration path** | Gives usable gear more uses, makes vanilla items last longer, or lets the Shotgun hold more shells. |
 | **Yield path** | Gives you more from each purchase and robot batch. |
 | **Cooldown path** | Makes something wait less, work faster or use less battery for each shot. |
 | **Tag** | A kind of scrap, such as `metal` or `light`. One item can have several tags, and you can use it in any recipe with one of them. |
 | **Match** | Any way an item fits a recipe, such as its name or tag. |
 | **Closest match** | The vanilla scrap most like a piece of modded scrap. The mod uses this if the scrap's name and tags don't give it a project that never runs out. It can then work in recipes that name the vanilla scrap. See [Other mods](Other-Mods.md). |
 | **Project that never runs out** | Robot repair, or something with a path that has no limit. For the rule about every piece of scrap having one, gear that needs other gear first doesn't count. |
-| **Wearable gear** | An effect on a player. It doesn't use an item slot. See [Wearable gear](Wearable-Gear.md). |
+| **Passive upgrade** | An effect that works by itself, such as Plating. Once researched at a robot, it works for the whole crew for the rest of the game. See [Passive upgrades](Wearable-Gear.md). |
 | **Usable gear** | Something you carry that has a wait and a number of uses, such as the Recall Beacon or a specimen gadget. Battery guns are weapons instead. |
-| **Kit** | What you get when you buy wearable gear. Use it to turn on the effect. Robots don't make kits. |
-| **Scope** | A host setting for each kind of wearable gear: `Individual` or `Global`. |
-| **Individual** | An effect that only works for the player who turned it on. This is the default. |
-| **Global** | An effect that works for the whole crew when one player turns it on. |
+| **Kit** | How passive upgrades were bought in version 0.5.5 and earlier. One left in an older save still works until that upgrade is researched. |
+| **Confirm** | Walking up to a robot with finished research and pressing **E**. The result is applied then. |
 | **Gain** | A host setting that changes how much each level gives you. It doesn't change the level saved by the mod. See [Settings](Settings.md). |
 | **Cost curve** | A host setting that changes how many pieces each step needs. |
 | **Batch**, or **production run** | What a robot has made when one making job finishes. It has one item for each player, plus any extra from yield. |

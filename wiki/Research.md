@@ -26,6 +26,10 @@ Research finishes on the **deadline day**. That's the day the Company pays 100%.
 
 The host's game checks every 2 seconds, so research finishes when the deadline day starts. You don't have to be at the Company.
 
+**Finished research waits at its robot.** Walk up to the robot at the Company and press **E** to confirm it (`Confirm research : [E]`). Anyone can confirm it. The result is applied then, the robot celebrates, and it's free for a new job. Until then, the robot waves now and then, and it can't start anything else. When the ship lands at the Company with a finished research waiting, a tip says which robot has it. Robots making gear don't wait: their gear goes straight onto the bench. On the terminal, the robot's research line says *finished, waiting for you at the Company to confirm it*.
+
+If the crew is fired before a finished research is confirmed, it counts as research in progress, and `ResearchInProgress` decides what happens. See [What you keep and lose](What-You-Keep-and-Lose.md).
+
 You can switch project or take the item back until the ship leaves **that day**. After that, it's locked in. An item you take back is a new copy with the same scrap value. Its battery charge and anything else it had saved aren't kept.
 
 ## What you can improve
@@ -60,7 +64,6 @@ Most effect paths have no limit. These do:
 | Wayfinder effect | Level 3 |
 | Recall Beacon and Relay Beacon effect | Level 2 |
 | Breaching Hammer, Portable Mine, Company Shotgun and Turret SMG effect | There's nothing to improve |
-| Wearable gear duration | Permanent after 11 steps |
 | Usable gear duration | Unlimited uses after 11 steps |
 | Usable gear cooldown | Stops when the wait reaches 1 second |
 
@@ -128,7 +131,7 @@ Gear that needs other gear first doesn't count. If scrap would otherwise have no
 | Scrap | Spawn weight | Value before the game's multiplier | Item weight | Used for |
 |---|---|---|---|---|
 | Broken teleporter core | 12 | 100-220 | 1.1 | Recall Beacon and Relay Beacon ([Usable gear](Usable-Gear.md)) |
-| Cracked jetpack thruster | 14 | 60-140 | 1.25 | Featherfall ([Wearable gear](Wearable-Gear.md)) and Jetpack upgrades ([Upgrading vanilla items](Upgrading-Vanilla-Items.md)) |
+| Cracked jetpack thruster | 14 | 60-140 | 1.25 | Featherfall ([Passive upgrades](Wearable-Gear.md)) and Jetpack upgrades ([Upgrading vanilla items](Upgrading-Vanilla-Items.md)) |
 | Broken robot | 8 | 120-220 | 1.45 (about 45 lb) | A new robot ([Robots](Robots.md)) |
 
 - The mod adds all three to the scrap list for every moon. Moons that spawn scrap the usual way also get at least one Broken robot each time you land. See [Robots](Robots.md).

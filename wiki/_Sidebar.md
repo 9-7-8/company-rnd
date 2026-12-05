@@ -14,7 +14,7 @@
 
 **Upgrades and gear**
 - [Upgrading vanilla items](Upgrading-Vanilla-Items.md)
-- [Wearable gear](Wearable-Gear.md)
+- [Passive upgrades](Wearable-Gear.md)
 - [Usable gear](Usable-Gear.md)
 - [Weapons](Weapons.md)
 - [Specimens](Specimens.md)

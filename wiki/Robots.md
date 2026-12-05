@@ -10,9 +10,9 @@ You start with one robot, in the original `factory` colour. Each extra robot let
 **Moons that spawn scrap the usual way have at least one Broken robot each time you land.** That includes modded moons, but not the Company.
 
 1. The game places the moon's scrap as usual. A Broken robot has a spawn weight of **8**, so there can be more than one. See [Research](Research.md) for what spawn weight means.
-2. If the game didn't place one, the host's game adds one.
-3. It goes in one of the moon's scrap spots, chosen at random. The mod tries unused spots first. If it can, it avoids spots with an exact place, such as shelves and cupboards.
-4. If there are no unused spots, it chooses any scrap spot. If there are no scrap spots at all, it goes where enemies walk inside, or outside if there's nowhere inside. If there's nowhere to put it, it isn't added.
+2. **One of them is moved near the main entrance**, so players are likely to find it. It goes to one of the facility's scrap spots 4 to 30 m inside, measured along the path you'd walk from the door, chosen at random from the nearest five. If it can, it avoids spots with an exact place, such as shelves and cupboards. If no spot is that close, it goes to one of the nearest three. If there are no scrap spots, it goes where enemies walk, 4 to 30 m from the door.
+3. **The others stay where the game put them**, anywhere scrap can spawn. The user's rule (2026-12-05): "only one needs to spawn close, and 4-30m is fine. The rest can spawn anywhere."
+4. If the game didn't place one, the host's game adds one, near the main entrance in the same way. If it can't find a place there, it goes in one of the moon's scrap spots, unused ones first, or where enemies walk. If there's nowhere to put it, it isn't added.
 
 The extra robot gets a random value from 120 to 219. This is multiplied by the game's current scrap multiplier, then rounded down. The result depends on the game. A note in the code says Broken robots are usually worth about 48 to 88 credits. The extra one is added to the moon's scrap total.
 
@@ -23,7 +23,8 @@ Broken robots are conductive metal, weigh about 45 lb and need both hands.
 ## Repairing one
 1. Carry the Broken robot to an idle robot's bench.
 2. Press **E** to put it down. Its only project is robot repair.
-3. On the deadline day, you get a new robot. If you start on the deadline day, it's ready on the next one.
+3. On the deadline day, the repair is finished. If you start on the deadline day, it's finished on the next one.
+4. Walk up to the robot that did the repair and press **E** to confirm it. You get the new robot then.
 
 Each repair takes one Broken robot, however many robots you already have. The new robot gets a random name. Its colour is the one the Broken robot had when you put it on the bench.
 
@@ -44,7 +45,8 @@ You can type a name or get a new random one from the bench menu. Names can have 
 | It has no job | It sleeps, but still turns its head to watch players |
 | It's researching or making gear | It works at its bench |
 | You open its bench menu, and it isn't researching | It waves |
-| It finishes a job while you're at the Company | It celebrates |
+| It finished a research that hasn't been confirmed | It stands idle and waves you over now and then. Walk up to it and press **E**. |
+| Someone confirms its research, or it finishes making gear while you're at the Company | It celebrates |
 
 - **While it's researching,** it only watches players within 3 m. They can be up to 70 degrees to either side.
 - **At any other time,** including while making gear, it watches players within 25 m. They can be up to 90 degrees to either side.
@@ -55,7 +57,7 @@ You can type a name or get a new random one from the bench menu. Names can have 
 - **There's no limit in the mod on how many robots you can have.** Each repair needs one Broken robot, and each robot adds a station at the Company.
 - **Nothing in the mod's code can hurt, steal or stop a robot.** They don't have health, and the mod doesn't make them something enemies can attack. You can't lose one by leaving it there, or by being fired.
 - **Their work carries on when nobody's at the Company.** The host's game checks the dates while that save is running. No real time passes while the game is closed. You only see the robots and their stations at the Company.
-- **You need to go there to give them a new research job.** Making gear repeats by itself, and finished gear stays on the bench until someone takes it.
+- **You need to go there to give them a new research job, and to confirm finished research.** A robot with finished research waits until it's confirmed before it can start another job. Making gear repeats by itself, and finished gear stays on the bench until someone takes it.
 - **Names, colours, watching, waving, sleeping and celebrating are only for show.** A robot's name can also change how fast its animations play. None of these make it do its job faster.
 
 ## Where stations stand
