@@ -88,6 +88,12 @@ namespace CompanyRnD
             yield return new WaitForSecondsRealtime(5f);
             Pass("host", $"in the ship, save {gnm.currentSaveFileName}, host={Net.IsHost}");
 
+            if (MenuShot)
+            {
+                yield return MenuShotRun();
+                Finish();
+                yield break;
+            }
             if (Arrivals)
             {
                 yield return new WaitForSecondsRealtime(5f);
