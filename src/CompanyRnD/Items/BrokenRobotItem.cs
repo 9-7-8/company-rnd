@@ -276,15 +276,19 @@ namespace CompanyRnD
                 .Where(x => x.d >= MinDistance && x.d < float.MaxValue).OrderBy(x => x.d).ToList();
             var pick = near.Where(x => x.d <= MaxDistance).Take(Choices).ToList();
             if (pick.Count == 0) pick = near.Take(Mathf.Min(3, near.Count)).ToList(); // a sprawling facility: the nearest there are
-            if (pick.Count > 0)
+            // a spot whose walkable floor is far below it (the game then keeps the spot itself) would drop the robot somewhere
+            // nobody walks (seen 2026-12-06: 18 m down on Experimentation); try the next of the picks instead
+            while (pick.Count > 0)
             {
-                var (s, d) = pick[rng.Next(pick.Count)];
-                if (s.spawnedItemsCopyPosition)
-                {
-                    s.spawnUsed = true;
-                    at = s.spawnWithParent != null ? s.spawnWithParent.position : s.transform.position;
-                }
-                else at = rm.GetRandomNavMeshPositionInBoxPredictable(s.transform.position, Mathf.Min(s.itemSpawnRange, 2f), rm.navHit, rng, -8193, 1f);
+                int k = rng.Next(pick.Count);
+                var (s, d) = pick[k];
+                pick.RemoveAt(k);
+                Vector3 cand = s.spawnedItemsCopyPosition
+                    ? (s.spawnWithParent != null ? s.spawnWithParent.position : s.transform.position)
+                    : rm.GetRandomNavMeshPositionInBoxPredictable(s.transform.position, Mathf.Min(s.itemSpawnRange, 2f), rm.navHit, rng, -8193, 1f);
+                if (!NavMesh.SamplePosition(cand, out _, 2f, NavMesh.AllAreas)) continue;
+                if (s.spawnedItemsCopyPosition) s.spawnUsed = true;
+                at = cand;
                 LastEntrance = door.entranceId == 0 ? "main entrance" : $"fire exit {door.entranceId}";
                 LastDistance = d;
                 return true;
