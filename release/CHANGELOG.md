@@ -9,6 +9,7 @@
 - **Fix:** research that should finish on the next deadline day no longer finishes right after the new quota starts, while you're in orbit with nobody at the robot.
 - **Fix:** an item you hand to a robot (or a kit you use) disappears from your hand for everyone. Before, it could stay visible in the giver's hand, on their screen and on other players', until the ship went back to orbit.
 - **Fix:** ship furniture you placed outside at the Company can't be used while it's hidden away from the Company. Before, another mod could switch part of it back on (for example SCP-2006's TV, while you held a VHS tape), so an invisible piece could be used on the ship.
+- **Change: the bench menu looks like the game's terminal:** a solid black panel with an orange frame, so the HUD no longer shows through. Every Company R&D tip shows under a "Company R&D" header, and the Wayfinder always uses the terminal font.
 - Removed the `KeepCosmetics` setting, which never did anything (the mod has nothing of that kind to keep). An old line for it in your settings file is simply ignored.
 
 ## 0.5.5

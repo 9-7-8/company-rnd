@@ -463,7 +463,7 @@ Other runs, started the same way with an extra word: `reload-crash` / `reload-qu
 
 Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in [docs/test-results.md](docs/test-results.md).
 
-<details><summary>Every test run (44)</summary>
+<details><summary>Every test run (50)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -511,6 +511,12 @@ Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in 
 | 2026-11-30 | 0.5.3 | v81 | 1 | Firing & Team Wipe Patcher, Lategame Upgrades 3.14.3 and other mods | Patcher run 54: Company R&D's settings for being fired | 64 of 64 |
 | 2026-12-04 | unreleased build (after 0.5.5) | v81 | 1 | RnD-SelfTest (none) | Self-test with finished research waiting to be confirmed and the deadline-day fix | 166 of 166 |
 | 2026-12-04 | unreleased build (after 0.5.5) | v81 | 2 (automated LAN, one PC) | MP-CRD (none) | `--rnd-mp`: client hands a Big bolt in, confirms finished research at the robot (test-logs/2026-12-04-lan-mp-run1, -run2) | Run 1: host 11 of 12 (test timing), client 10 of 10; run 2: 12 of 12 and 10 of 10 |
+| 2026-12-05 | unreleased build (after 0.5.5) | v81 | 1 | RnD-SelfTest (none) | Self-test of the playtest fixes: robot there during the landing, broken robots near entrances, permanent upgrades (test-logs/2026-12-05-selftest-playtest-fixes) | 167 of 167 |
+| 2026-12-05 | unreleased build (after 0.5.5) | v81 | 1 | RnD-SelfTest (none) | Self-test with her morning answers (fired before confirming, landing reminder, one robot near the entrance) (test-logs/2026-12-05-selftest-5ba-run1) | 171 of 172: the robot moved near the entrance wasn't on walkable ground |
+| 2026-12-05 | unreleased build (after 0.5.5) | v81 | 1 | RnD-SelfTest (none) | The same, on the next commit (test-logs/2026-12-05-selftest-5ba-run2) | 174 of 174 |
+| 2026-12-05 | unreleased build (after 0.5.5) | v81 | 2 (automated LAN, one PC) | MP-CRD (none) + Blame Finder | `--rnd-mp` at the Company (test-logs/2026-12-05-lan-mp) | Host 12 of 12, client 10 of 10, 0 differences |
+| 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials (More Company, Lategame Upgrades, LethalConfig, Coroner, Modpack Harmonizer 0.1.11 and the rest) + Blame Finder | Full self-test (test-logs/2026-12-06-0.6.0-core/selftest-run1) | 173 of 174: same spot as 2026-12-05 run 1, 18 m above the floor (fixed: such spots are skipped) |
+| 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials + Blame Finder | Full self-test with the fix (test-logs/2026-12-06-0.6.0-core/selftest-run2) | 174 of 174; Blame Finder: no Company R&D errors outside the test code |
 
 </details>
 
