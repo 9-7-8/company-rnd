@@ -11,4 +11,7 @@ The installed plugin folders are in `selftest-run1/plugins.txt`. One Windows PC,
 - Blame Finder, both runs: three errors, none from Company R&D's own code. LethalLevelLoader's transpiler couldn't match a
   field at startup; `DiscardHeldObject` called with nothing held came from the self-test's own looks check (test code, not
   in release builds); one `NullReferenceException` in the game's `PlayerControllerB.GrabObject` with no mod in the stack.
-- **Two-copy LAN run (`--rnd-mp`): not done.** The run was stopped about a minute in because the PC ran low on memory.
+- **Two-copy LAN run (`--rnd-mp`, `lan/`):** the first try was stopped about a minute in because the PC ran low on memory.
+  The rerun passed: host 12 of 12, client 10 of 10, 0 differences in `compare.txt`. Blame Finder on both sides: two errors,
+  neither from Company R&D (LethalLevelLoader's transpiler at startup; a `NullReferenceException` in the game's
+  `IngamePlayerSettings.waitToLoadSettings` with no mod in the stack).

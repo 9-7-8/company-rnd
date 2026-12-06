@@ -434,7 +434,8 @@ Requirements: .NET SDK 8; a Lethal Company install; a Thunderstore Mod Manager p
 **Help test it with two players:** [how to test](https://9-7-8.github.io/company-rnd/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
 - **Played by hand:** early builds (0.1 to 0.2), by one player.
-- **Our automated checks:** an in-game self-test on Lethal Company **v81**, one Windows PC, one player (the host). The last full self-test was on **0.5.3** (160 of 160). **0.5.4** only adds LethalConfig support, and no game run of 0.5.4's own self-test is recorded. **0.5.5** is the same code as 0.5.4 without the test code (now only in Debug builds); the 0.5.5 release DLL passed the packaging check (no test code found) but hasn't been run in the game.
+- **Our automated checks:** an in-game self-test on Lethal Company **v81**, one Windows PC, one player (the host). The last full self-test was on **0.6.0** (2026-12-06, a Debug build with Modpack Builder's Core essentials and Blame Finder installed): 174 of 174. The 0.6.0 release DLL is the same code without the test code; it passed the packaging check (no test code found) but hasn't been run in the game itself.
+- **Automated two-client LAN check of 0.6.0 (2026-12-06):** two copies of the game on one PC, with the Core essentials and Blame Finder, `--rnd-mp` at the Company: the client picks up a Big bolt and hands it to the robot, the research finishes and waits, the client confirms it at the bench and the result is applied for both. Host 12 of 12, client 10 of 10, 0 differences between the two sides' facts; Blame Finder found no Company R&D errors. [Logs](test-logs/2026-12-06-0.6.0-core/lan/).
 - **Automated two-client LAN checks (2026-12-02):** two copies of the game on one PC over LAN, driven by a test plugin, with 0.5.4: the client joined, the ship landed, the client died on the moon and was alive again in orbit, and both sides recorded the same facts. In a combined pack of all our mods the client couldn't join, which was traced to another of our mods (the Diversity v81 Patch). These are automated checks, not human play. [Logs](test-logs/).
 - **Multiplayer hasn't been tested by people yet.** No one has played it with a second player; what the host sends to clients was only checked packed and unpacked inside one game, plus the LAN smoke test above.
 
@@ -459,11 +460,11 @@ Other runs, started the same way with an extra word: `reload-crash` / `reload-qu
 - **Monsters that walk or look** reacting to Hushed Steps, Low Profile, the Spore Bomb, Shade Cloak, Stasis Mine, Slime Trap and Music Box Decoy; Featherfall, Plating, Wayfinder, Fog Vision and Float Vest in real play.
 - **Looks and feel** of the models in hand and on other players, and the effects list on screen.
 - **Upgrade level 11 and above** against the wiki.
-- **0.5.4's LethalConfig menu** in the game, and the 0.5.5 release DLL in the game.
+- **0.5.4's LethalConfig menu** in the game, and the 0.6.0 release DLL in the game (its Debug build was tested).
 
 Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in [docs/test-results.md](docs/test-results.md).
 
-<details><summary>Every test run (50)</summary>
+<details><summary>Every test run (51)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -517,6 +518,7 @@ Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in 
 | 2026-12-05 | unreleased build (after 0.5.5) | v81 | 2 (automated LAN, one PC) | MP-CRD (none) + Blame Finder | `--rnd-mp` at the Company (test-logs/2026-12-05-lan-mp) | Host 12 of 12, client 10 of 10, 0 differences |
 | 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials (More Company, Lategame Upgrades, LethalConfig, Coroner, Modpack Harmonizer 0.1.11 and the rest) + Blame Finder | Full self-test (test-logs/2026-12-06-0.6.0-core/selftest-run1) | 173 of 174: same spot as 2026-12-05 run 1, 18 m above the floor (fixed: such spots are skipped) |
 | 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials + Blame Finder | Full self-test with the fix (test-logs/2026-12-06-0.6.0-core/selftest-run2) | 174 of 174; Blame Finder: no Company R&D errors outside the test code |
+| 2026-12-06 | 0.6.0 build | v81 | 2 (automated LAN, one PC) | MP-CRD: Core essentials + Blame Finder | `--rnd-mp` at the Company (test-logs/2026-12-06-0.6.0-core/lan) | Host 12 of 12, client 10 of 10, 0 differences; Blame Finder: 2 errors, neither from Company R&D (LethalLevelLoader's transpiler, the game's own settings loader) |
 
 </details>
 

@@ -85,13 +85,14 @@ Settings are in `BepInEx/config/nine78.companyrnd.cfg`. With LethalConfig instal
 
 ## Testing
 - **Played by hand:** early builds, by one player.
-- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.5.3 (160 of 160). 0.5.4 only adds LethalConfig support. 0.5.5 only takes the test code out of the release build, and that build hasn't been run in the game.
+- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.6.0 (174 of 174), with More Company, Lategame Upgrades, LethalConfig, Coroner and the other popular core mods installed.
+- **Automated two-client LAN check of 0.6.0 (2026-12-06):** two copies of the game on one PC: the client hands scrap to the robot, the research finishes, the client confirms it at the bench, and both sides agree on everything checked (host 12 of 12, client 10 of 10). These are automated checks, not human play.
 - **Automated two-client LAN checks (2026-12-02):** two copies of the game on one PC, driven by a test plugin, with 0.5.4: the client joined, the ship landed, the client died on the moon and was alive again in orbit, and both sides recorded the same facts. In a combined pack of all our mods the client couldn't join, which was traced to another of our mods (the Diversity v81 Patch). These are automated checks, not human play. [Logs on GitHub](https://github.com/9-7-8/company-rnd/tree/master/test-logs).
 - **Multiplayer hasn't been tested yet.** No one has played it with a second player.
 
 Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/company-rnd/blob/master/TESTING.md).
 
-<details><summary>Every test run (42)</summary>
+<details><summary>Every test run (51)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -137,5 +138,14 @@ Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/comp
 | 2026-11-30 | 0.5.2 | v81 | 1 | Firing & Team Wipe Patcher, Lategame Upgrades and other mods (FTWP-All) | Patcher run 34: Company R&D's four settings for being fired | 64 of 64 |
 | 2026-11-30 | 0.5.3 | v81 | 1 | Firing & Team Wipe Patcher and other mods (a patcher test pack) | Patcher runs 48 and 49: team wipe and being fired | 88 of 88 and 164 of 164 |
 | 2026-11-30 | 0.5.3 | v81 | 1 | Firing & Team Wipe Patcher, Lategame Upgrades 3.14.3 and other mods | Patcher run 54: Company R&D's settings for being fired | 64 of 64 |
+| 2026-12-04 | unreleased build (after 0.5.5) | v81 | 1 | RnD-SelfTest (none) | Self-test with finished research waiting to be confirmed and the deadline-day fix | 166 of 166 |
+| 2026-12-04 | unreleased build (after 0.5.5) | v81 | 2 (automated LAN, one PC) | MP-CRD (none) | `--rnd-mp`: client hands a Big bolt in, confirms finished research at the robot (test-logs/2026-12-04-lan-mp-run1, -run2) | Run 1: host 11 of 12 (test timing), client 10 of 10; run 2: 12 of 12 and 10 of 10 |
+| 2026-12-05 | unreleased build (after 0.5.5) | v81 | 1 | RnD-SelfTest (none) | Self-test of the playtest fixes: robot there during the landing, broken robots near entrances, permanent upgrades (test-logs/2026-12-05-selftest-playtest-fixes) | 167 of 167 |
+| 2026-12-05 | unreleased build (after 0.5.5) | v81 | 1 | RnD-SelfTest (none) | Self-test with her morning answers (fired before confirming, landing reminder, one robot near the entrance) (test-logs/2026-12-05-selftest-5ba-run1) | 171 of 172: the robot moved near the entrance wasn't on walkable ground |
+| 2026-12-05 | unreleased build (after 0.5.5) | v81 | 1 | RnD-SelfTest (none) | The same, on the next commit (test-logs/2026-12-05-selftest-5ba-run2) | 174 of 174 |
+| 2026-12-05 | unreleased build (after 0.5.5) | v81 | 2 (automated LAN, one PC) | MP-CRD (none) + Blame Finder | `--rnd-mp` at the Company (test-logs/2026-12-05-lan-mp) | Host 12 of 12, client 10 of 10, 0 differences |
+| 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials (More Company, Lategame Upgrades, LethalConfig, Coroner, Modpack Harmonizer 0.1.11 and the rest) + Blame Finder | Full self-test (test-logs/2026-12-06-0.6.0-core/selftest-run1) | 173 of 174: same spot as 2026-12-05 run 1, 18 m above the floor (fixed: such spots are skipped) |
+| 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials + Blame Finder | Full self-test with the fix (test-logs/2026-12-06-0.6.0-core/selftest-run2) | 174 of 174; Blame Finder: no Company R&D errors outside the test code |
+| 2026-12-06 | 0.6.0 build | v81 | 2 (automated LAN, one PC) | MP-CRD: Core essentials + Blame Finder | `--rnd-mp` at the Company (test-logs/2026-12-06-0.6.0-core/lan) | Host 12 of 12, client 10 of 10, 0 differences; Blame Finder: 2 errors, neither from Company R&D (LethalLevelLoader's transpiler, the game's own settings loader) |
 
 </details>
