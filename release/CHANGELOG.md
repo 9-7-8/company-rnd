@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-06)
 - **Change: upgrades are permanent.** Once you research Plating, Featherfall, Hushed Steps, Low Profile, the Headlamp, the Wayfinder, Fog Vision, the Float Vest or the Hoarding Exoskeleton at a robot, the whole crew has it for the rest of the game. Researching it again makes it stronger for everyone. There's nothing to buy or turn back on, so they're no longer in `CRD STORE` and robots don't make them. Gear you carry works as before. In an existing save, everything already researched becomes permanent, and effects already running keep going until they run out.
 - **Removed settings:** each passive upgrade's `Scope`, `DurationGain` and `DurationCostCurve`, and `GlobalPriceMultiplier`. Nothing is bought any more, so they did nothing. Old lines for them in your settings file are simply ignored.
 - **Change: a broken robot waits near the facility entrance.** On every moon, one broken robot is a short walk inside the main entrance, so you're much more likely to find one. Any others can be anywhere, as before. How many there are hasn't changed.
@@ -8,6 +8,7 @@
 - **Change: walk up to the robot to see your finished research.** When research finishes, the robot stands and waves and everyone is told. At the Company, look at its bench and press **E**: the result is applied, you see what it made, and the robot celebrates for everyone. The robot starts its next job after that. When you land at the Company with a finished research waiting, a tip reminds you. If the crew is fired before a finished research is confirmed, it counts as research still in progress, so the `ResearchInProgress` setting decides what happens to it.
 - **Fix:** research that should finish on the next deadline day no longer finishes right after the new quota starts, while you're in orbit with nobody at the robot.
 - **Fix:** an item you hand to a robot (or a kit you use) disappears from your hand for everyone. Before, it could stay visible in the giver's hand, on their screen and on other players', until the ship went back to orbit.
+- **Fix:** ship furniture you placed outside at the Company can't be used while it's hidden away from the Company. Before, another mod could switch part of it back on (for example SCP-2006's TV, while you held a VHS tape), so an invisible piece could be used on the ship.
 - Removed the `KeepCosmetics` setting, which never did anything (the mod has nothing of that kind to keep). An old line for it in your settings file is simply ignored.
 
 ## 0.5.5

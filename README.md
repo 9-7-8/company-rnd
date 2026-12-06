@@ -12,7 +12,7 @@ This README is for developers, modpack makers and reviewers: what the mod does, 
 
 | | |
 |---|---|
-| Version | 0.5.5 (`CompanyRnD.csproj`, `Plugin.Version`) |
+| Version | 0.6.0 (`CompanyRnD.csproj`, `Plugin.Version`) |
 | Plugin GUID | `nine78.companyrnd` |
 | Config file | `BepInEx/config/nine78.companyrnd.cfg` |
 | Hard dependencies | BepInExPack, [LethalLib](https://thunderstore.io/c/lethal-company/p/Evaisa/LethalLib/) (`evaisa.lethallib`) |

@@ -160,7 +160,15 @@ namespace CompanyRnD
         {
             if (!on)
             {
-                if (hiddenState.ContainsKey(go)) return;
+                if (hiddenState.TryGetValue(go, out var held))
+                {
+                    // Other mods' own Update can switch a collider back on (SCP-2006's TV sets its tape slot on every
+                    // frame while the local player holds a VHS tape), which made a hidden piece usable. Keep them off;
+                    // this runs in LateUpdate and before drawing, over the hidden pieces' saved colliders only.
+                    foreach (var (hc, _) in held)
+                        if (hc is Collider col && col != null && col.enabled) col.enabled = false;
+                    return;
+                }
                 var saved = new List<(Component, bool)>();
                 foreach (var r in go.GetComponentsInChildren<Renderer>(true)) { saved.Add((r, r.enabled)); r.enabled = false; }
                 foreach (var c in go.GetComponentsInChildren<Collider>(true)) { saved.Add((c, c.enabled)); c.enabled = false; }
