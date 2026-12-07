@@ -123,17 +123,31 @@ namespace CompanyRnD
             Check("host: the piece is at its spot", () => Vector3.Distance(piece.mainMesh.transform.position, at) < 3f ? null : $"at {Where(piece)}, placed at {at:F1}");
             // the client checks the join sync now; then the ship leaves (lan.py's host pulls the lever)
             for (float t = 0; t < 300 && CompanyLoaded(); t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
-            yield return new WaitForSecondsRealtime(3f);
+            yield return new WaitForSecondsRealtime(1f);
             Check("host: in orbit, the piece is still recorded", () => Record(id) != null ? null : "record gone");
             Check("host: in orbit, the piece is hidden", () => !Shown(piece) ? null : $"shown at {Where(piece)}");
-            yield return new WaitForSecondsRealtime(5f);
+            // route the ship away from the Company (to Experimentation, free), as when a friend joined: the client then
+            // checks the join sync there
+            var exp = sor.levels.FirstOrDefault(l => l.sceneName == "Level1Experimentation");
+            var term = UnityEngine.Object.FindObjectOfType<Terminal>();
+            // the game refuses a route while it's still finishing the takeoff: ask again every 2 s
+            for (float t = 0; t < 30 && Research.AtCompany && exp != null && term != null; t += 2f)
+            {
+                if (!sor.travellingToNewLevel) sor.ChangeLevelServerRpc(exp.levelID, term.groupCredits);
+                yield return new WaitForSecondsRealtime(2f);
+            }
+            Add($"NOTE  host: route state: level {sor.currentLevel?.PlanetName}, travelling {sor.travellingToNewLevel}, began loading {sor.beganLoadingNewLevel}, in orbit {sor.inShipPhase}");
+            Check("host: routed away from the Company", () => !Research.AtCompany ? null : "still routed to the Company");
+            yield return new WaitForSecondsRealtime(10f);
+            Check("host: away from the Company, the piece is still recorded", () => Record(id) != null ? null : "record gone");
+            Check("host: away from the Company, the piece is hidden", () => !Shown(piece) ? null : $"shown at {Where(piece)}");
         }
 
         // ---------------- client ----------------
         static IEnumerator ClientSide(StartOfRound sor)
         {
             DecorSpot rec = null;
-            for (float t = 0; t < 120 && rec == null; t += 0.5f) { rec = Store.S.CompanyDecor.FirstOrDefault(); yield return new WaitForSecondsRealtime(0.5f); }
+            for (float t = 0; t < 120 && rec == null; t += 0.5f) { rec = Store.S.CompanyDecor.LastOrDefault(); yield return new WaitForSecondsRealtime(0.5f); }
             Check("client: the host's record of the piece arrived", () => rec != null ? null : "no record");
             if (rec == null) yield break;
             int id = rec.Id;
@@ -154,9 +168,18 @@ namespace CompanyRnD
 
             // the ship leaves: away from the Company the piece must be hidden on our screen too (what the other player saw)
             for (float t = 0; t < 300 && CompanyLoaded(); t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
-            yield return new WaitForSecondsRealtime(3f);
+            yield return new WaitForSecondsRealtime(1f);
             Check("client: in orbit, the piece is still recorded", () => Record(id) != null ? null : "record gone");
             Check("client: in orbit, the piece is hidden", () => !Shown(piece) ? null : $"shown at {Where(piece)}");
+
+            // the case a friend hit: joining (or rejoining) while the ship is away from the Company. There the game's placing
+            // doesn't count as "at the Company", so a deleted record isn't made again (at the Company it is, see above)
+            for (float t = 0; t < 30 && Research.AtCompany; t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
+            Check("client: the ship is routed away from the Company", () => !Research.AtCompany ? null : "still routed to the Company");
+            sor.SyncShipUnlockablesServerRpc();
+            yield return new WaitForSecondsRealtime(5f);
+            Check("client: join sync away from the Company, the piece is still recorded", () => Record(id) != null ? null : "record deleted");
+            Check("client: join sync away from the Company, the piece stays hidden", () => !Shown(piece) ? null : $"shown at {Where(piece)}");
         }
     }
 }

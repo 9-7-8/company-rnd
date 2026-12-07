@@ -168,7 +168,7 @@ Use `crd enemy hoarding`.
 - [ ] **New save in a used slot:** starts fresh.
 - [ ] **With a friend:** they see the same stations and research; their traps, stuns, freeze, shrink and cloak show for you too; `crd` commands refuse to run for them. Their log is on their machine.
 
-## Every test run (50)
+## Every test run (53)
 These are our own automated checks, plus hand play where a row says so, all with one player.
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
@@ -223,3 +223,6 @@ These are our own automated checks, plus hand play where a row says so, all with
 | 2026-12-05 | unreleased build (after 0.5.5) | v81 | 2 (automated LAN, one PC) | MP-CRD (none) + Blame Finder | `--rnd-mp` at the Company (test-logs/2026-12-05-lan-mp) | Host 12 of 12, client 10 of 10, 0 differences |
 | 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials (More Company, Lategame Upgrades, LethalConfig, Coroner, Modpack Harmonizer 0.1.11 and the rest) + Blame Finder | Full self-test (test-logs/2026-12-06-0.6.0-core/selftest-run1) | 173 of 174: same spot as 2026-12-05 run 1, 18 m above the floor (fixed: such spots are skipped) |
 | 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials + Blame Finder | Full self-test with the fix (test-logs/2026-12-06-0.6.0-core/selftest-run2) | 174 of 174; Blame Finder: no Company R&D errors outside the test code |
+| 2026-12-07 | 0.6.1 build | v81 | 2 (automated LAN, one PC) | MP-CRD: Core essentials, Modpack Harmonizer 0.1.18, Blame Finder | `--rnd-mp-decor` (5fi): the host places ship furniture outside at the Company; the client asks for the game's join sync at the Company and again after the ship is routed away; both check the piece's record and that it's hidden away from the Company (test-logs/2026-12-07-5fi-decor-lan, runs 1 to 3: the test itself was fixed twice) | Run 4, fix turned off (`--rnd-nofix-5fi`): client 9 of 11, the record deleted and the piece shown, as the other player saw. Run 5, with the fix: host 8 of 8, client 11 of 11, 0 differences; Blame Finder: no Company R&D errors |
+| 2026-12-07 | 0.6.1 build | v81 | 1 | Core essentials, Modpack Harmonizer 0.1.18, Blame Finder | Full self-test, including the new effects-list descriptions (test-logs/2026-12-07-0.6.1-core/selftest-run1) | 171 of 175: the four battery-gun hits on a Hoarding bug had no effect (weapon code unchanged; passed on the next run) |
+| 2026-12-07 | 0.6.1 build | v81 | 1 | Same | Full self-test, effects list moved below the health figure (test-logs/2026-12-07-0.6.1-core/selftest-run2) | 175 of 175; Blame Finder: no Company R&D errors outside the test code |

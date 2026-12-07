@@ -106,11 +106,11 @@ namespace CompanyRnD
             GameFont.Apply(text);
             text.fontSize = 18; text.color = TerminalMenu.Orange; text.alignment = TextAlignmentOptions.Left; text.raycastTarget = false;
             text.enableWordWrapping = true; text.overflowMode = TextOverflowModes.Overflow;
-            // left edge, half way up: between the game's health (top left) and chat (bottom left); the list grows from its top
+            // left edge, below the game's health figure (top left) and above chat (bottom left); the list grows down from its top
             var rt = text.rectTransform;
             rt.anchorMin = rt.anchorMax = new Vector2(0f, 0.5f); rt.pivot = new Vector2(0f, 1f);
             text.alignment = TextAlignmentOptions.TopLeft;
-            rt.anchoredPosition = new Vector2(36f, 230f); rt.sizeDelta = new Vector2(440f, 560f);
+            rt.anchoredPosition = new Vector2(36f, 150f); rt.sizeDelta = new Vector2(440f, 400f);
         }
     }
 }

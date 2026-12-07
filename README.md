@@ -12,7 +12,7 @@ This README is for developers, modpack makers and reviewers: what the mod does, 
 
 | | |
 |---|---|
-| Version | 0.6.0 (`CompanyRnD.csproj`, `Plugin.Version`) |
+| Version | 0.6.1 (`CompanyRnD.csproj`, `Plugin.Version`) |
 | Plugin GUID | `nine78.companyrnd` |
 | Config file | `BepInEx/config/nine78.companyrnd.cfg` |
 | Hard dependencies | BepInExPack, [LethalLib](https://thunderstore.io/c/lethal-company/p/Evaisa/LethalLib/) (`evaisa.lethallib`) |
@@ -436,7 +436,8 @@ Requirements: .NET SDK 8; a Lethal Company install; a Thunderstore Mod Manager p
 **Help test it with two players:** [how to test](https://9-7-8.github.io/company-rnd/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
 - **Played by hand:** early builds (0.1 to 0.2), by one player.
-- **Our automated checks:** an in-game self-test on Lethal Company **v81**, one Windows PC, one player (the host). The last full self-test was on **0.6.0** (2026-12-06, a Debug build with Modpack Builder's Core essentials and Blame Finder installed): 174 of 174. The 0.6.0 release DLL is the same code without the test code; it passed the packaging check (no test code found) but hasn't been run in the game itself.
+- **Our automated checks:** an in-game self-test on Lethal Company **v81**, one Windows PC, one player (the host). The last full self-test was on **0.6.1** (2026-12-07, a Debug build with Modpack Builder's Core essentials and Blame Finder installed): 175 of 175. The 0.6.1 release DLL is the same code without the test code; it passed the packaging check (no test code found) but hasn't been run in the game itself.
+- **Automated two-client LAN check of Company furniture, 0.6.1 (2026-12-07, 5fi):** two copies of the game on one PC, with the Core essentials, Modpack Harmonizer 0.1.18 and Blame Finder, `--rnd-mp-decor`: the host places ship furniture outside at the Company; the client asks for the game's join sync at the Company and again once the ship is routed away; both check the piece keeps its record and is hidden away from the Company. With the fix turned off the client lost the record and saw the piece (2 checks failed), which is the reported bug; with the fix: host 8 of 8, client 11 of 11, 0 differences. [Logs](test-logs/2026-12-07-5fi-decor-lan/).
 - **Automated two-client LAN check of 0.6.0 (2026-12-06):** two copies of the game on one PC, with the Core essentials and Blame Finder, `--rnd-mp` at the Company: the client picks up a Big bolt and hands it to the robot, the research finishes and waits, the client confirms it at the bench and the result is applied for both. Host 12 of 12, client 10 of 10, 0 differences between the two sides' facts; Blame Finder found no Company R&D errors. [Logs](test-logs/2026-12-06-0.6.0-core/lan/).
 - **Automated two-client LAN checks (2026-12-02):** two copies of the game on one PC over LAN, driven by a test plugin, with 0.5.4: the client joined, the ship landed, the client died on the moon and was alive again in orbit, and both sides recorded the same facts. In a combined pack of all our mods the client couldn't join, which was traced to another of our mods (the Diversity v81 Patch). These are automated checks, not human play. [Logs](test-logs/).
 - **Multiplayer hasn't been tested by people yet.** No one has played it with a second player; what the host sends to clients was only checked packed and unpacked inside one game, plus the LAN smoke test above.
@@ -466,7 +467,7 @@ Other runs, started the same way with an extra word: `reload-crash` / `reload-qu
 
 Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in [docs/test-results.md](docs/test-results.md).
 
-<details><summary>Every test run (51)</summary>
+<details><summary>Every test run (54)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -521,6 +522,9 @@ Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in 
 | 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials (More Company, Lategame Upgrades, LethalConfig, Coroner, Modpack Harmonizer 0.1.11 and the rest) + Blame Finder | Full self-test (test-logs/2026-12-06-0.6.0-core/selftest-run1) | 173 of 174: same spot as 2026-12-05 run 1, 18 m above the floor (fixed: such spots are skipped) |
 | 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials + Blame Finder | Full self-test with the fix (test-logs/2026-12-06-0.6.0-core/selftest-run2) | 174 of 174; Blame Finder: no Company R&D errors outside the test code |
 | 2026-12-06 | 0.6.0 build | v81 | 2 (automated LAN, one PC) | MP-CRD: Core essentials + Blame Finder | `--rnd-mp` at the Company (test-logs/2026-12-06-0.6.0-core/lan) | Host 12 of 12, client 10 of 10, 0 differences; Blame Finder: 2 errors, neither from Company R&D (LethalLevelLoader's transpiler, the game's own settings loader) |
+| 2026-12-07 | 0.6.1 build | v81 | 2 (automated LAN, one PC) | MP-CRD: Core essentials, Modpack Harmonizer 0.1.18, Blame Finder | `--rnd-mp-decor` (5fi): the host places ship furniture outside at the Company; the client asks for the game's join sync at the Company and again after the ship is routed away; both check the piece's record and that it's hidden away from the Company (test-logs/2026-12-07-5fi-decor-lan, runs 1 to 3: the test itself was fixed twice) | Run 4, fix turned off (`--rnd-nofix-5fi`): client 9 of 11, the record deleted and the piece shown, as the other player saw. Run 5, with the fix: host 8 of 8, client 11 of 11, 0 differences; Blame Finder: no Company R&D errors |
+| 2026-12-07 | 0.6.1 build | v81 | 1 | Core essentials, Modpack Harmonizer 0.1.18, Blame Finder | Full self-test, including the new effects-list descriptions (test-logs/2026-12-07-0.6.1-core/selftest-run1) | 171 of 175: the four battery-gun hits on a Hoarding bug had no effect (weapon code unchanged; passed on the next run) |
+| 2026-12-07 | 0.6.1 build | v81 | 1 | Same | Full self-test, effects list moved below the health figure (test-logs/2026-12-07-0.6.1-core/selftest-run2) | 175 of 175; Blame Finder: no Company R&D errors outside the test code |
 
 </details>
 

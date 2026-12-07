@@ -1,0 +1,11 @@
+DONE 2026-12-07 04:59:57  side=client  passed=8 failed=0
+NOTE  at the Company as client
+PASS  client: the host's record of the piece arrived
+PASS  client: the piece exists here
+PASS  client: the piece is shown at the Company
+NOTE  client: piece 7 at (21.1, 2.5, -9.0)
+PASS  client: after the join sync, the piece is still recorded
+PASS  client: after the join sync, the piece is shown at the Company
+PASS  client: after the join sync, the piece is at its spot
+PASS  client: in orbit, the piece is still recorded
+PASS  client: in orbit, the piece is hidden

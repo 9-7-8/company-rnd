@@ -85,14 +85,15 @@ Settings are in `BepInEx/config/nine78.companyrnd.cfg`. With LethalConfig instal
 
 ## Testing
 - **Played by hand:** early builds, by one player.
-- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.6.0 (174 of 174), with More Company, Lategame Upgrades, LethalConfig, Coroner and the other popular core mods installed.
+- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.6.1 (175 of 175), with More Company, Lategame Upgrades, LethalConfig, Coroner and the other popular core mods installed.
+- **Automated two-client LAN check of 0.6.1 (2026-12-07):** two copies of the game on one PC: furniture you placed outside at the Company stays hidden for a player who joins while the ship is away (host 8 of 8, client 11 of 11). These are automated checks, not human play.
 - **Automated two-client LAN check of 0.6.0 (2026-12-06):** two copies of the game on one PC: the client hands scrap to the robot, the research finishes, the client confirms it at the bench, and both sides agree on everything checked (host 12 of 12, client 10 of 10). These are automated checks, not human play.
 - **Automated two-client LAN checks (2026-12-02):** two copies of the game on one PC, driven by a test plugin, with 0.5.4: the client joined, the ship landed, the client died on the moon and was alive again in orbit, and both sides recorded the same facts. In a combined pack of all our mods the client couldn't join, which was traced to another of our mods (the Diversity v81 Patch). These are automated checks, not human play. [Logs on GitHub](https://github.com/9-7-8/company-rnd/tree/master/test-logs).
 - **Multiplayer hasn't been tested yet.** No one has played it with a second player.
 
 Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/company-rnd/blob/master/TESTING.md).
 
-<details><summary>Every test run (51)</summary>
+<details><summary>Every test run (54)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -147,5 +148,8 @@ Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/comp
 | 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials (More Company, Lategame Upgrades, LethalConfig, Coroner, Modpack Harmonizer 0.1.11 and the rest) + Blame Finder | Full self-test (test-logs/2026-12-06-0.6.0-core/selftest-run1) | 173 of 174: same spot as 2026-12-05 run 1, 18 m above the floor (fixed: such spots are skipped) |
 | 2026-12-06 | 0.6.0 build | v81 | 1 | Core essentials + Blame Finder | Full self-test with the fix (test-logs/2026-12-06-0.6.0-core/selftest-run2) | 174 of 174; Blame Finder: no Company R&D errors outside the test code |
 | 2026-12-06 | 0.6.0 build | v81 | 2 (automated LAN, one PC) | MP-CRD: Core essentials + Blame Finder | `--rnd-mp` at the Company (test-logs/2026-12-06-0.6.0-core/lan) | Host 12 of 12, client 10 of 10, 0 differences; Blame Finder: 2 errors, neither from Company R&D (LethalLevelLoader's transpiler, the game's own settings loader) |
+| 2026-12-07 | 0.6.1 build | v81 | 2 (automated LAN, one PC) | MP-CRD: Core essentials, Modpack Harmonizer 0.1.18, Blame Finder | `--rnd-mp-decor` (5fi): the host places ship furniture outside at the Company; the client asks for the game's join sync at the Company and again after the ship is routed away; both check the piece's record and that it's hidden away from the Company (test-logs/2026-12-07-5fi-decor-lan, runs 1 to 3: the test itself was fixed twice) | Run 4, fix turned off (`--rnd-nofix-5fi`): client 9 of 11, the record deleted and the piece shown, as the other player saw. Run 5, with the fix: host 8 of 8, client 11 of 11, 0 differences; Blame Finder: no Company R&D errors |
+| 2026-12-07 | 0.6.1 build | v81 | 1 | Core essentials, Modpack Harmonizer 0.1.18, Blame Finder | Full self-test, including the new effects-list descriptions (test-logs/2026-12-07-0.6.1-core/selftest-run1) | 171 of 175: the four battery-gun hits on a Hoarding bug had no effect (weapon code unchanged; passed on the next run) |
+| 2026-12-07 | 0.6.1 build | v81 | 1 | Same | Full self-test, effects list moved below the health figure (test-logs/2026-12-07-0.6.1-core/selftest-run2) | 175 of 175; Blame Finder: no Company R&D errors outside the test code |
 
 </details>

@@ -1,0 +1,10 @@
+DONE 2026-12-07 05:00:02  side=host  passed=5 failed=0
+NOTE  at the Company as host
+NOTE  host: moving File Cabinet (id 8) outside the ship
+NOTE  host: floor at (18.0, 2.5, -9.3) (ScanNode (1))
+NOTE  host: placed at (18.0, 3.4, -9.3) (ship at (1.3, 0.3, -7.5))
+PASS  host: the piece is recorded as standing at the Company
+PASS  host: the piece is shown at the Company
+PASS  host: the piece is at its spot
+PASS  host: in orbit, the piece is still recorded
+PASS  host: in orbit, the piece is hidden
