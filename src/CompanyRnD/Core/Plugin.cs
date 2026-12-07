@@ -44,6 +44,7 @@ namespace CompanyRnD
 #if DEBUG
             SelfTest.Start(runner);   // only with --rnd-selftest (Debug builds only)
             MpTest.Start(runner);     // only with --rnd-mp (two-player check, Debug builds only)
+            MpDecorTest.Start(runner); // only with --rnd-mp-decor (Company furniture seen by a client, Debug builds only)
 #endif
             Log.LogInfo($"{Name} {Version} loaded");
 #if DEBUG

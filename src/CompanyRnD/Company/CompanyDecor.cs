@@ -206,11 +206,22 @@ namespace CompanyRnD
         public static void OnPlaced(PlaceableShipObject p, Vector3 placedAt)
         {
             if (p == null) return;
+            // A joining player's game puts every piece where the host has it (SyncShipUnlockablesClientRpc calls
+            // PlaceShipObject for each one). That isn't a move: keep the host's record, so a piece standing at the
+            // Company stays hidden while away (5fi, 2026-12-06: the client saw the Company furniture, the host didn't).
+            if (JoinSync)
+            {
+                Plugin.Log.LogInfo($"Decoration {p.unlockableID} ({p.name}) put in place by the host's join sync: {(Store.S.CompanyDecor.Any(d => d.Id == p.unlockableID) ? "standing at the Company, kept" : "inside the ship")}");
+                return;
+            }
             Store.S.CompanyDecor.RemoveAll(d => d.Id == p.unlockableID);
             if (p.parentObject != null) { p.parentObject.enabled = true; p.parentObject.MoveToOffset(); }
             Release(p);
             pending[p.unlockableID] = (p, placedAt, Time.frameCount + 3);
         }
+
+        /// <summary>True while the game runs the host's join sync on this (client) game.</summary>
+        internal static bool JoinSync;
 
         static readonly Dictionary<int, (PlaceableShipObject p, Vector3 at, int frame)> pending = new Dictionary<int, (PlaceableShipObject, Vector3, int)>();
 
@@ -285,5 +296,20 @@ namespace CompanyRnD
 
         [HarmonyPostfix, HarmonyPatch(nameof(ShipBuildModeManager.StoreShipObjectClientRpc))]
         static void Stored(int unlockableID) => CompanyDecor.OnStored(unlockableID);
+    }
+
+    /// <summary>Marks the host's join sync on a client (see CompanyDecor.OnPlaced). A finalizer, so the mark is cleared
+    /// even if the game's method throws.</summary>
+    [HarmonyPatch(typeof(StartOfRound), nameof(StartOfRound.SyncShipUnlockablesClientRpc))]
+    internal static class JoinSyncPatch
+    {
+        static void Prefix()
+        {
+#if DEBUG
+            if (MpDecorTest.NoFix) return; // negative control for the two-player check
+#endif
+            if (!Net.IsHost) CompanyDecor.JoinSync = true;
+        }
+        static void Finalizer() => CompanyDecor.JoinSync = false;
     }
 }

@@ -104,7 +104,7 @@ namespace CompanyRnD
                 case "recall": Recall(p, lvl); break;
                 case "relay": Relay(p, lvl, it.Mark, it.MarkInside); break;
                 case "lidar": Lidar.Pulse(p.gameplayCamera.transform.position, lvl); break;
-                case "jammer": EffectsHud.Start("jammer", JamSeconds(lvl)); Net.Send(new Request { Type = "use", GearId = "jammer", Value = raw, Pos = V(at) }); break;
+                case "jammer": EffectsHud.Start("jammer", JamSeconds(lvl), lvl); Net.Send(new Request { Type = "use", GearId = "jammer", Value = raw, Pos = V(at) }); break;
                 case "scare":
                     if (HornClip != null && p.itemAudio != null) p.itemAudio.PlayOneShot(HornClip);
                     Net.Send(new Request { Type = "use", GearId = "scare", Value = raw, Pos = V(at) });
@@ -170,7 +170,7 @@ namespace CompanyRnD
             float boost = 1f + 0.15f * lvl, t = 6f + 2f * lvl;
             TestLog.Log("STIM", $"speed_before={p.movementSpeed:0.00} boost={boost:0.00} seconds={t:0}");
             p.movementSpeed *= boost;
-            EffectsHud.Start("stim", t);
+            EffectsHud.Start("stim", t, lvl);
             float until = Time.time + t;
             while (Time.time < until && p != null && !p.isPlayerDead) { p.sprintMeter = Mathf.Max(p.sprintMeter, 0.6f); yield return null; }
             if (p != null) p.movementSpeed /= boost;

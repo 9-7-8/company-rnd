@@ -217,6 +217,21 @@ namespace CompanyRnD
                 EffectsHud.Lines(P).Any(l => l == $"{passive.Name}: permanent") ? null : string.Join(" | ", EffectsHud.Lines(P)));
             EffectsHud.Start("stim", 10f);
             Check("effects list: counts down seconds", () => EffectsHud.Lines(P).Any(l => l == Catalog.Get("stim").Name + ": 10 s") ? null : string.Join(" | ", EffectsHud.Lines(P)));
+            // 5eu: every effect on the list says what it means for you, with the level's numbers where it has a level
+            Check("effects list: each effect says what it means for you", () =>
+            {
+                var bad = EffectsHud.Entries(P).Where(e => string.IsNullOrEmpty(e.detail) || e.detail.Length < 20).Select(e => e.line).ToList();
+                foreach (var g in Kits.Passive)
+                {
+                    var d = EffectText.Passive(g, 2f, false);
+                    var lv = g.DescribeLevel?.Invoke(2f);
+                    if (string.IsNullOrEmpty(d) || d.Length < 20 || (!string.IsNullOrEmpty(lv) && !d.Contains(lv))) bad.Add($"{g.Id}: '{d}'");
+                }
+                foreach (var id in new[] { "stim", "jammer", "lidar", "cloak", "sporebomb cover" })
+                    if ((EffectText.Short(id, 1f)?.Length ?? 0) < 20) bad.Add($"{id}: '{EffectText.Short(id, 1f)}'");
+                return bad.Count == 0 ? null : string.Join(" | ", bad);
+            });
+            Plugin.Log.LogInfo("[RNDTEST] effects list as shown: " + string.Join(" || ", EffectsHud.Entries(P).Select(e => e.line + " / " + e.detail)));
             Check("effects list: moons, quotas and permanent", () =>
             {
                 S.NextDeadline = Research.FinishQuotaFor(1);

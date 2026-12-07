@@ -67,7 +67,7 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 Settings are in `BepInEx/config/nine78.companyrnd.cfg`. With LethalConfig installed they also appear in its in-game menu.
 - **Getting fired:** by default you keep your research. You choose what's kept.
 - **For modpack makers:** every item, specimen and vanilla upgrade can be turned off, and each upgrade path's scrap cost and gain per level can be set. The host's settings apply to everyone, and the defaults change nothing.
-- **Effects list:** see which effects are on you and how long they last; **J** hides it, and the config can turn it off or change the key.
+- **Effects list:** see which effects are on you, how long they last, and what each one does for you right now (and what happens when it runs out); **J** hides it, and the config can turn it off, shorten it or change the key.
 
 ## Good to know
 - **Everyone in the lobby needs the mod.** The host's save holds the research.

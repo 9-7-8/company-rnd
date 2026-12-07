@@ -16,7 +16,7 @@ namespace CompanyRnD
         public ConfigEntry<bool> BuyStockVersion;
         public ConfigEntry<bool> ShowUsesLeft;
         public ConfigEntry<string> HeadlampKey, EffectsKey;
-        public ConfigEntry<bool> ShowEffects;
+        public ConfigEntry<bool> ShowEffects, ShowEffectDetails;
         public ConfigEntry<float> PriceMultiplier;
         public ConfigEntry<string> ExtraTags;
 #if DEBUG
@@ -32,6 +32,7 @@ namespace CompanyRnD
             FiredResearch = c.Bind("Getting fired", "ResearchInProgress", ResearchOnFiring.Keep, "What happens to research in progress when fired: Keep, Restart (starts its timer again) or Delete. Research that finished but wasn't confirmed at its robot yet counts as in progress: with Keep it still waits there to be confirmed.");
             HeadlampKey = c.Bind("Interface", "HeadlampKey", "H", "Key that turns your Headlamp on and off (a key name like H, L or F1).");
             ShowEffects = c.Bind("Interface", "ShowEffects", true, "Show the list of this mod's effects on you and how long each has left. If false, it never shows.");
+            ShowEffectDetails = c.Bind("Interface", "ShowEffectDetails", true, "Under each effect on the list, a short line saying what it does for you (at your level) and what happens when it ends. If false, the list shows only names and time left.");
             EffectsKey = c.Bind("Interface", "EffectsKey", "J", "Key that hides or shows the list of effects until you press it again or restart the game (a key name like J, K or F2; None for no key).");
             ShowUsesLeft = c.Bind("Interface", "ShowUsesLeft", true, "Show how many uses a held gear item has left, in the tips at the top right.");
             BuyStockVersion = c.Bind("Upgrades", "BuyStockVersion", false, "Upgrading a piece of vanilla gear upgrades every copy. If true, CRD STORE on the terminal also sells an un-upgraded \"(stock)\" copy of each. Restart to apply.");

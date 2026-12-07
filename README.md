@@ -51,7 +51,7 @@ This README is for developers, modpack makers and reviewers: what the mod does, 
 ### Getting gear
 - **`CRD STORE`** on the ship's terminal sells all unlocked carried gear (not passive upgrades) for ship credits, from anywhere; it comes by the game's **dropship**. Items left on the dropship when it leaves are lost; being fired cancels undelivered orders.
 - **Passive upgrades are permanent (2026-12-05):** once a passive upgrade is researched at a robot (and confirmed there), it works for the **whole crew for the rest of the save**, at its researched effect level; researching its effect again raises it for everyone. Nothing is bought, made or turned back on (`Effects.ResearchedLevel`, read from the shared save, so clients and late joiners get it with the host's state). They aren't sold in `CRD STORE`, robots don't make them, and they have no duration track. **Old saves:** researched passives become permanent; timed effects already running from kits keep counting (the stronger of the two wins) until they run out; a robot that was making one stops and its ready copies are cleared; a leftover kit (the item stays registered so saves load) says the crew already has it.
-- **Effects list:** the left of the screen lists the mod's effects on you and how long each has left (seconds, moons or quotas). **J** toggles it (`EffectsKey`); `ShowEffects = false` turns it off.
+- **Effects list:** the left of the screen lists the mod's effects on you and how long each has left (seconds, moons or quotas), each with a smaller line under it saying what it means for you: what changes, with the numbers at your level (from the gear's own `DescribeLevel`, so they can't drift from the effect), and what happens when it ends (`Ui/EffectText.cs`; `ShowEffectDetails = false` hides those lines). **J** toggles the list (`EffectsKey`); `ShowEffects = false` turns it off.
 - **Uses left** for usable gear show in the top-right tips (`ShowUsesLeft`); the battery bar shows the cooldown refilling.
 
 ### Gear (passive)
@@ -166,6 +166,7 @@ Generated from the `Bind` calls in `Config/Cfg.cs` (`Cfg`) and `Rules.Bind` (per
 | `Interface` | `HeadlampKey` | string | `H` | Key that toggles the Headlamp |
 | `Interface` | `ShowEffects` | bool | `true` | Show the effects list at all |
 | `Interface` | `EffectsKey` | string | `J` | Key that hides/shows the effects list (`None` for no key) |
+| `Interface` | `ShowEffectDetails` | bool | `true` | Under each effect, a short line on what it does for you (at your level) and what happens when it ends |
 | `Interface` | `ShowUsesLeft` | bool | `true` | Show uses left of held gear in the top-right tips |
 | `Interface` | `Spoilers` | bool | `false` | Bench and `RND ITEMS`/`COLLECTION` list everything from the start |
 | `Upgrades` | `BuyStockVersion` | bool | `false` | Also sell un-upgraded "(stock)" vanilla gear in `CRD STORE`. Restart to apply |
@@ -394,14 +395,15 @@ Generated from the **Release** DLL (0.5.5) with a Mono.Cecil inventory of Harmon
 | 40 | `StartOfRound::Start` | Postfix | `BorrowPatch.Postfix` | Swap the bundle's shader for the game's own copy (bundled one can render pink/invisible); give the Broken robot the Large axle's sounds, icon and carry animation |
 |  | `StartOfRound::Start` | Postfix | `StartPatch.Postfix` | Session start: host loads the R&D save (clients start empty and wait for the host's state), storage/rules/delivery reset, named messages registered |
 |  | `StartOfRound::Start` | Postfix | `BorrowLooksPatch.Postfix` | Usable gear without its own model borrows (and tints) a vanilla item's model once the game's items exist |
-| 41 | `StartOfRound::playersFiredGameOver` | Prefix | `FiredPatch.Prefix` | Apply the `[Getting fired]` settings (gear, upgrades, research in progress, orders) |
-| 42 | `StunGrenadeItem::ExplodeStunGrenade` | Prefix (can skip original) | `Weapons/MineArmsPatch.Prefix` | `Priority.First`; Portable Mine only: skip the explosion, host places a real landmine where it lies, item vanishes (returns false). Other grenades run normally |
+| 41 | `StartOfRound::SyncShipUnlockablesClientRpc` | Prefix + Finalizer | `JoinSyncPatch.Prefix` / `.Finalizer` | On a joining player's game (not the host): mark the host's join sync, so the `PlaceShipObject` calls inside it don't count as moves and furniture standing at the Company keeps its record and stays hidden while away; the finalizer always clears the mark |
+| 42 | `StartOfRound::playersFiredGameOver` | Prefix | `FiredPatch.Prefix` | Apply the `[Getting fired]` settings (gear, upgrades, research in progress, orders) |
+| 43 | `StunGrenadeItem::ExplodeStunGrenade` | Prefix (can skip original) | `Weapons/MineArmsPatch.Prefix` | `Priority.First`; Portable Mine only: skip the explosion, host places a real landmine where it lies, item vanishes (returns false). Other grenades run normally |
 |  | `StunGrenadeItem::ExplodeStunGrenade` | Prefix | `Weapons/GrenadePatch.Prefix` | Note whether this is the real explosion; flag a Frag Grenade so the flash is suppressed |
 |  | `StunGrenadeItem::ExplodeStunGrenade` | Finalizer | `Weapons/GrenadePatch.Finalizer` | Always clear the frag flag, even if the original throws |
 |  | `StunGrenadeItem::ExplodeStunGrenade` | Postfix | `Weapons/GrenadePatch.Postfix` | Frag Grenade: `Landmine.SpawnExplosion` scaled by level, then vanish. Vanilla Stun grenade: upgraded wider/longer stun |
-| 43 | `StunGrenadeItem::StunExplosion` | Prefix (can skip original) | `Weapons/NoFlashPatch.Prefix` | Skip the stun flash while a Frag Grenade is exploding (returns false only then) |
-| 44 | `Terminal::ParsePlayerSentence` | Prefix (can skip original) | `TerminalCommands.Parse` | Handle `CRD`/`RND` commands and our own CONFIRM/DENY page; returns false (skips the original) only for those, true for everything else |
-| 45 | `Terminal::Start` | Postfix | `TerminalCommands.AddToHelp` | Add `CRD STORE` and `RND` to the terminal's HELP page |
+| 44 | `StunGrenadeItem::StunExplosion` | Prefix (can skip original) | `Weapons/NoFlashPatch.Prefix` | Skip the stun flash while a Frag Grenade is exploding (returns false only then) |
+| 45 | `Terminal::ParsePlayerSentence` | Prefix (can skip original) | `TerminalCommands.Parse` | Handle `CRD`/`RND` commands and our own CONFIRM/DENY page; returns false (skips the original) only for those, true for everything else |
+| 46 | `Terminal::Start` | Postfix | `TerminalCommands.AddToHelp` | Add `CRD STORE` and `RND` to the terminal's HELP page |
 
 Not in Release builds: `Testing/TestLog.cs` adds logging postfixes/prefixes on `EnemyAI.HitEnemyOnLocalClient`, `EnemyAI.KillEnemy`, `EnemyAI.SetEnemyStunned`, `PlayerControllerB.DamagePlayer`, `PlayerControllerB.KillPlayer`, `Landmine.Detonate`, `Landmine.ToggleMineEnabledLocalClient`, `Turret.ToggleTurretEnabledLocalClient`, `DoorLock.UnlockDoor`, `ShotgunItem.ShootGun` and `ShotgunItem.ReloadGunEffectsClientRpc`, and `Testing/DebugCommands.cs` patches `HUDManager.SubmitChat_performed`. These exist only in Debug builds.
 

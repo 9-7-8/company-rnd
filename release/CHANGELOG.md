@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 (2026-12-07)
+- **Fix:** ship furniture you placed outside at the Company stays hidden for other players while the ship is away. Before, a player who joined (or rejoined) the game could see it standing in the ship, though the host couldn't: joining reset where their game thought it was.
+- **New: the effects list says what each effect means for you.** Under each effect's name and time left, a smaller line says what changes, with the numbers at your level (such as "Falls hurt you less (64% less fall damage)"), and what happens when it runs out. The new `ShowEffectDetails` setting hides those lines if you'd rather keep the list short.
+
 ## 0.6.0 (2026-12-06)
 - **Change: upgrades are permanent.** Once you research Plating, Featherfall, Hushed Steps, Low Profile, the Headlamp, the Wayfinder, Fog Vision, the Float Vest or the Hoarding Exoskeleton at a robot, the whole crew has it for the rest of the game. Researching it again makes it stronger for everyone. There's nothing to buy or turn back on, so they're no longer in `CRD STORE` and robots don't make them. Gear you carry works as before. In an existing save, everything already researched becomes permanent, and effects already running keep going until they run out.
 - **Removed settings:** each passive upgrade's `Scope`, `DurationGain` and `DurationCostCurve`, and `GlobalPriceMultiplier`. Nothing is bought any more, so they did nothing. Old lines for them in your settings file are simply ignored.

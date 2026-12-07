@@ -68,7 +68,7 @@ namespace CompanyRnD
                 }
                 if (it != null && it.NetworkObject.IsSpawned) it.NetworkObject.Despawn(true);
             }
-            EffectsHud.Start("stim", 30f); EffectsHud.Start("jammer", 12f);
+            EffectsHud.Start("stim", 30f, 1f); EffectsHud.Start("jammer", 12f, 1f);
             yield return new WaitForSecondsRealtime(1f);
             ScreenCapture.CaptureScreenshot(Path.Combine(dir, "EffectsList.png"));
             yield return new WaitForSecondsRealtime(1f);

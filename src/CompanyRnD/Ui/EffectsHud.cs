@@ -19,10 +19,13 @@ namespace CompanyRnD
 
         /// <summary>Short effects you started (gear id -> Time.time when it ends).</summary>
         static readonly Dictionary<string, float> timed = new Dictionary<string, float>();
-        public static void Start(string gearId, float seconds)
+        /// <summary>The level each short effect was used at (for its description; 0 = not known).</summary>
+        static readonly Dictionary<string, float> timedLevel = new Dictionary<string, float>();
+        public static void Start(string gearId, float seconds, float level = 0f)
         {
             timed.TryGetValue(gearId, out var until);
             timed[gearId] = Mathf.Max(until, Time.time + seconds);
+            if (level > 0f) timedLevel[gearId] = level;
         }
 
         public static void Toggle() { hidden = !hidden; next = 0f; TestLog.Log("HUD", $"effects_hidden={hidden}"); }
@@ -34,23 +37,34 @@ namespace CompanyRnD
             { if (canvasGo != null) canvasGo.SetActive(false); next = 0f; return; }
             if (Time.time < next) return;
             next = Time.time + 0.25f;
-            var lines = Lines(me);
-            if (lines.Count == 0) { if (canvasGo != null) canvasGo.SetActive(false); return; }
+            var entries = Entries(me);
+            if (entries.Count == 0) { if (canvasGo != null) canvasGo.SetActive(false); return; }
             Ensure();
             canvasGo.SetActive(true);
             GameFont.Apply(text);
-            text.text = $"EFFECTS  [{Plugin.Config2.EffectsKey.Value.ToUpperInvariant()}]\n" + string.Join("\n", lines);
+            bool details = Plugin.Config2.ShowEffectDetails.Value;
+            // each effect: its name and time left, then (smaller, indented) what it means for you
+            text.text = $"EFFECTS  [{Plugin.Config2.EffectsKey.Value.ToUpperInvariant()}]\n" + string.Join("\n", entries.Select(e =>
+                details && !string.IsNullOrEmpty(e.detail) ? $"{e.line}\n<size=14><indent=12>{e.detail}</indent></size>" : e.line));
         }
 
         /// <summary>One line per effect: the ones running out soonest first.</summary>
-        internal static List<string> Lines(PlayerControllerB me)
+        internal static List<string> Lines(PlayerControllerB me) => Entries(me).Select(e => e.line).ToList();
+
+        /// <summary>Each effect's line (name and time left) and what it means for the player (5eu, 2026-12-07: "better
+        /// descriptions of the implications of each effect, as part of the HUD").</summary>
+        internal static List<(string line, string detail)> Entries(PlayerControllerB me)
         {
-            var lines = new List<string>();
-            var secs = timed.Where(t => t.Value > Time.time).Select(t => (name: Catalog.Get(t.Key)?.Name ?? t.Key, left: t.Value - Time.time)).ToList();
+            var lines = new List<(string, string)>();
+            var secs = timed.Where(t => t.Value > Time.time).Select(t => (id: t.Key, name: Catalog.Get(t.Key)?.Name ?? t.Key, left: t.Value - Time.time)).ToList();
             float cloak = Specimens.CloakLeft(me), cover = Specimens.CoverLeft(me);
-            if (cloak > 0f) secs.Add((Catalog.Get("cloak").Name, cloak));
-            if (cover > 0f) secs.Add((Catalog.Get("sporebomb").Name + " cover", cover));
-            foreach (var s in secs.OrderBy(s => s.left)) lines.Add($"{s.name}: {Mathf.CeilToInt(s.left)} s");
+            if (cloak > 0f) secs.Add(("cloak", Catalog.Get("cloak").Name, cloak));
+            if (cover > 0f) secs.Add(("sporebomb cover", Catalog.Get("sporebomb").Name + " cover", cover));
+            foreach (var s in secs.OrderBy(s => s.left))
+            {
+                timedLevel.TryGetValue(s.id, out var lvl);
+                lines.Add(($"{s.name}: {Mathf.CeilToInt(s.left)} s", EffectText.Short(s.id, lvl)));
+            }
 
             var key = Effects.PlayerKey(me);
             if (key == null) return lines;
@@ -63,7 +77,7 @@ namespace CompanyRnD
             foreach (var (g, e) in mine)
             {
                 bool off = g.Id == "headlamp" && GearEffects.LampOff.Contains(me.playerClientId);
-                lines.Add($"{g.Name}{(off ? " (off)" : "")}: {Left(e)}");
+                lines.Add(($"{g.Name}{(off ? " (off)" : "")}: {Left(e)}", EffectText.Passive(g, Effects.LevelOf(me, g.Id), off)));
             }
             return lines;
         }
@@ -91,10 +105,12 @@ namespace CompanyRnD
             text = go.AddComponent<TextMeshProUGUI>();
             GameFont.Apply(text);
             text.fontSize = 18; text.color = TerminalMenu.Orange; text.alignment = TextAlignmentOptions.Left; text.raycastTarget = false;
-            // left edge, half way up: between the game's health (top left) and chat (bottom left)
+            text.enableWordWrapping = true; text.overflowMode = TextOverflowModes.Overflow;
+            // left edge, half way up: between the game's health (top left) and chat (bottom left); the list grows from its top
             var rt = text.rectTransform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 0.5f);
-            rt.anchoredPosition = new Vector2(36f, 40f); rt.sizeDelta = new Vector2(420f, 380f);
+            rt.anchorMin = rt.anchorMax = new Vector2(0f, 0.5f); rt.pivot = new Vector2(0f, 1f);
+            text.alignment = TextAlignmentOptions.TopLeft;
+            rt.anchoredPosition = new Vector2(36f, 230f); rt.sizeDelta = new Vector2(440f, 560f);
         }
     }
 }

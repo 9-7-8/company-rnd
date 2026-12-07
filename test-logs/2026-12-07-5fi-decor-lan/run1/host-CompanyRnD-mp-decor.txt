@@ -1,0 +1,5 @@
+DONE 2026-12-07 04:47:06  side=host  passed=0 failed=1
+NOTE  at the Company as host
+NOTE  host: moving Cupboard (id 7) outside the ship
+FAIL  host: no floor at (20.0, 7.6, -9.5)
+(copied from the run's output; the test's floor search was fixed after this run, see run2)
