@@ -155,6 +155,7 @@ namespace CompanyRnD
                 var orig = src.GetComponent<GrabbableObject>().itemProperties;
                 if (orig.creditsWorth <= 0) continue; // not sold in the store
                 var go = NetworkPrefabs.CloneNetworkPrefab(src, "CompanyRnD_stock_" + g.Id);
+                ParentSync.Off(go); // as the game's own items (5gj); the copy keeps theirs, this makes sure
                 go.AddComponent<Findable>();
                 var item = Object.Instantiate(orig);
                 item.name = "CompanyRnD_stock_" + g.Id + "Item";

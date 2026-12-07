@@ -15,7 +15,7 @@ ilspy = os.path.join(os.path.expanduser("~"), ".dotnet", "tools", "ilspycmd")
 # What only test code has: its classes, and the names, switches and strings it uses
 TEST_CLASSES = ("SelfTest", "TestLog", "DebugCommands", "DoorLog")
 TEST_MARKERS = ("SelfTest", "TestLog", "DebugCommands", "DoorLog", "DebugUnlimited", "[RNDTEST]", "--rnd-selftest",
-                "RnDSelfTest", "CompanyRnD-tests.log", "CompanyRnD-selftest", "crd help", "CRD debug", "Bind(\"Debug\"")
+                "RnDSelfTest", "CompanyRnD-tests.log", "MpItemsTest", "--rnd-keep-parent-sync", "CompanyRnD-selftest", "crd help", "CRD debug", "Bind(\"Debug\"")
 
 
 def test_code_in(dll):

@@ -24,6 +24,7 @@ namespace CompanyRnD
             if (model == null) { Plugin.Log.LogWarning("No broken robot model in the bundle; the item is off."); return; }
 
             var prefab = NetworkPrefabs.CreateNetworkPrefab("CompanyRnD_BrokenRobot");
+            ParentSync.Off(prefab); // like the game's own items (5gj)
             int props = LayerMask.NameToLayer("Props");
             if (props >= 0) prefab.layer = props;
             prefab.tag = "PhysicsProp";

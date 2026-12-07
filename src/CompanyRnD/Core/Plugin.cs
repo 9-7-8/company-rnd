@@ -13,7 +13,7 @@ namespace CompanyRnD
     {
         public const string Guid = "nine78.companyrnd";
         public const string Name = "Company R&D";
-        public const string Version = "0.6.1";
+        public const string Version = "0.6.2";
 
         internal static ManualLogSource Log;
         internal static Cfg Config2;
@@ -45,6 +45,7 @@ namespace CompanyRnD
             SelfTest.Start(runner);   // only with --rnd-selftest (Debug builds only)
             MpTest.Start(runner);     // only with --rnd-mp (two-player check, Debug builds only)
             MpDecorTest.Start(runner); // only with --rnd-mp-decor (Company furniture seen by a client, Debug builds only)
+            MpItemsTest.Start(runner); // only with --rnd-mp-items (a client carries our items into the ship, 5gj, Debug builds only)
 #endif
             Log.LogInfo($"{Name} {Version} loaded");
 #if DEBUG

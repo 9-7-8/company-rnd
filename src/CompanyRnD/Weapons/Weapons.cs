@@ -50,6 +50,7 @@ namespace CompanyRnD
                 var src = prefabs.FirstOrDefault(p => p.GetComponent<GrabbableObject>()?.itemProperties?.itemName == c.From);
                 if (src == null) { Plugin.Log.LogWarning($"Weapons: no vanilla '{c.From}' to copy for {c.Name}"); continue; }
                 var go = NetworkPrefabs.CloneNetworkPrefab(src, "CompanyRnD_" + c.GearId);
+                ParentSync.Off(go); // as the game's own items (5gj); the copy keeps theirs, this makes sure
                 go.AddComponent<Findable>();
                 var item = Object.Instantiate(src.GetComponent<GrabbableObject>().itemProperties);
                 item.name = "CompanyRnD_" + c.GearId + "Item";

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.2 (2026-12-07)
+- **Fix (multiplayer):** Company R&D's items (the teleporter core, thruster, gear, kits, specimens, samples, trap parts and the broken robot) now leave parenting to each player's game, like the game's own items. Before, another player picking one up could log "Only the server can reparent NetworkObjects". No change to how they play.
+
 ## 0.6.1 (2026-12-07)
 - **Fix:** ship furniture you placed outside at the Company stays hidden for other players while the ship is away. Before, a player who joined (or rejoined) the game could see it standing in the ship, though the host couldn't: joining reset where their game thought it was.
 - **New: the effects list says what each effect means for you.** Under each effect's name and time left, a smaller line says what changes, with the numbers at your level (such as "Falls hurt you less (64% less fall damage)"), and what happens when it runs out. The new `ShowEffectDetails` setting hides those lines if you'd rather keep the list short.

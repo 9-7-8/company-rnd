@@ -1,0 +1,41 @@
+DONE 2026-12-07 10:13:47  side=client  passed=35 failed=3  reparent_errors=14
+NOTE  client on 41 Experimentation; 9 kinds: Broken teleporter core, Cracked jetpack thruster, Recall Beacon, Featherfall kit, Specimen Jar, Earth Leviathan tissue sample, Disarmed turret, Broken robot, Breaching Hammer
+PASS  client: sees the host's Broken teleporter core
+PASS  client: picked up Broken teleporter core
+PASS  client: Broken teleporter core dropped in the ship is on the ship
+PASS  client: sees the host's Cracked jetpack thruster
+PASS  client: picked up Cracked jetpack thruster
+PASS  client: Cracked jetpack thruster dropped in the ship is on the ship
+PASS  client: sees the host's Recall Beacon
+PASS  client: picked up Recall Beacon
+PASS  client: Recall Beacon dropped in the ship is on the ship
+PASS  client: sees the host's Featherfall kit
+PASS  client: picked up Featherfall kit
+PASS  client: Featherfall kit dropped in the ship is on the ship
+PASS  client: sees the host's Specimen Jar
+PASS  client: picked up Specimen Jar
+PASS  client: Specimen Jar dropped in the ship is on the ship
+PASS  client: sees the host's Earth Leviathan tissue sample
+PASS  client: picked up Earth Leviathan tissue sample
+PASS  client: Earth Leviathan tissue sample dropped in the ship is on the ship
+PASS  client: sees the host's Disarmed turret
+PASS  client: picked up Disarmed turret
+PASS  client: Disarmed turret dropped in the ship is on the ship
+PASS  client: sees the host's Broken robot
+FAIL  client: picked up Broken robot: holding nothing
+PASS  client: sees the host's Breaching Hammer
+PASS  client: picked up Breaching Hammer
+PASS  client: Breaching Hammer dropped in the ship is on the ship
+NOTE  client: 14 reparent errors while carrying
+PASS  client: Broken teleporter core went with the ship to orbit
+PASS  client: Cracked jetpack thruster went with the ship to orbit
+PASS  client: Recall Beacon went with the ship to orbit
+PASS  client: Featherfall kit went with the ship to orbit
+PASS  client: Specimen Jar went with the ship to orbit
+PASS  client: Earth Leviathan tissue sample went with the ship to orbit
+PASS  client: Disarmed turret went with the ship to orbit
+FAIL  client: Broken robot went with the ship to orbit: parent none, in ship bounds True, ship room False, held False, at (-4.3, -0.2, -10.9)
+PASS  client: Breaching Hammer went with the ship to orbit
+PASS  client: picked up Broken teleporter core again in orbit
+PASS  client: dropped it on the ship again
+FAIL  client: no "Only the server can reparent" errors on this side: 14

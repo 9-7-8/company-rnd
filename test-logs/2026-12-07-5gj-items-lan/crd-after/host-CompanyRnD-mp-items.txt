@@ -1,0 +1,22 @@
+DONE 2026-12-07 10:24:48  side=host  passed=19 failed=0  reparent_errors=0
+NOTE  host on 41 Experimentation; 9 kinds: Broken teleporter core, Cracked jetpack thruster, Recall Beacon, Featherfall kit, Specimen Jar, Earth Leviathan tissue sample, Disarmed turret, Broken robot, Breaching Hammer
+NOTE  host spawned 9 items in a row at (-13, -4, -11)
+PASS  host: Broken teleporter core carried in by the client is on the ship here
+PASS  host: Cracked jetpack thruster carried in by the client is on the ship here
+PASS  host: Recall Beacon carried in by the client is on the ship here
+PASS  host: Featherfall kit carried in by the client is on the ship here
+PASS  host: Specimen Jar carried in by the client is on the ship here
+PASS  host: Earth Leviathan tissue sample carried in by the client is on the ship here
+PASS  host: Disarmed turret carried in by the client is on the ship here
+PASS  host: Broken robot carried in by the client is on the ship here
+PASS  host: Breaching Hammer carried in by the client is on the ship here
+PASS  host: Broken teleporter core went with the ship to orbit
+PASS  host: Cracked jetpack thruster went with the ship to orbit
+PASS  host: Recall Beacon went with the ship to orbit
+PASS  host: Featherfall kit went with the ship to orbit
+PASS  host: Specimen Jar went with the ship to orbit
+PASS  host: Earth Leviathan tissue sample went with the ship to orbit
+PASS  host: Disarmed turret went with the ship to orbit
+PASS  host: Broken robot went with the ship to orbit
+PASS  host: Breaching Hammer went with the ship to orbit
+PASS  host: no "Only the server can reparent" errors on this side

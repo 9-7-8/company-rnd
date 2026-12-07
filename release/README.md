@@ -93,7 +93,7 @@ Settings are in `BepInEx/config/nine78.companyrnd.cfg`. With LethalConfig instal
 
 Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/company-rnd/blob/master/TESTING.md).
 
-<details><summary>Every test run (54)</summary>
+<details><summary>Every test run (57)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -151,5 +151,8 @@ Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/comp
 | 2026-12-07 | 0.6.1 build | v81 | 2 (automated LAN, one PC) | MP-CRD: Core essentials, Modpack Harmonizer 0.1.18, Blame Finder | `--rnd-mp-decor` (5fi): the host places ship furniture outside at the Company; the client asks for the game's join sync at the Company and again after the ship is routed away; both check the piece's record and that it's hidden away from the Company (test-logs/2026-12-07-5fi-decor-lan, runs 1 to 3: the test itself was fixed twice) | Run 4, fix turned off (`--rnd-nofix-5fi`): client 9 of 11, the record deleted and the piece shown, as the other player saw. Run 5, with the fix: host 8 of 8, client 11 of 11, 0 differences; Blame Finder: no Company R&D errors |
 | 2026-12-07 | 0.6.1 build | v81 | 1 | Core essentials, Modpack Harmonizer 0.1.18, Blame Finder | Full self-test, including the new effects-list descriptions (test-logs/2026-12-07-0.6.1-core/selftest-run1) | 171 of 175: the four battery-gun hits on a Hoarding bug had no effect (weapon code unchanged; passed on the next run) |
 | 2026-12-07 | 0.6.1 build | v81 | 1 | Same | Full self-test, effects list moved below the health figure (test-logs/2026-12-07-0.6.1-core/selftest-run2) | 175 of 175; Blame Finder: no Company R&D errors outside the test code |
+| 2026-12-07 | 0.6.2 code | v81 | 2 (automated LAN, one PC) | MP-5gj: Core essentials, Modpack Harmonizer 0.1.20, Blame Finder, Pegasus 0.3.1 | `--rnd-mp-items` (5gj) with parent syncing left on as in 0.6.1 (`--rnd-keep-parent-sync`): the host lays out 9 kinds of our items (teleporter core, thruster, gear, kit, specimen, sample, trap part, broken robot, weapon copy); the client picks each up, carries it into the ship and drops it; both check after take-off; the client picks one up again in orbit (test-logs/2026-12-07-5gj-items-lan/crd-before; run 1, crd-before-run1, had a test fault: the row ran into the ship) | Client: 16 "Only the server can reparent NetworkObjects" errors, one or two per item picked up (the bug); host 0 |
+| 2026-12-07 | 0.6.2 code | v81 | 2 (automated LAN, one PC) | Same | `--rnd-mp-items` with the fix (crd-after) | Host 19/19, client 39/39, 0 reparent errors on either side; every item went with the ship |
+| 2026-12-07 | 0.6.2 code | v81 | 1 | Core essentials, Modpack Harmonizer 0.1.20, Blame Finder | Full self-test (test-logs/2026-12-07-0.6.2-core) | 175/175 |
 
 </details>

@@ -60,6 +60,7 @@ namespace CompanyRnD
         internal static Made Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight, string kitFor = null, Vector3 turn = default)
         {
             var prefab = NetworkPrefabs.CreateNetworkPrefab("CompanyRnD_" + name.Replace(" ", ""));
+            ParentSync.Off(prefab); // like the game's own items (5gj)
             int props = LayerMask.NameToLayer("Props");
             if (props >= 0) prefab.layer = props;
             prefab.tag = "PhysicsProp";
