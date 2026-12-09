@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.0 (2026-12-09)
+- **New for other mods:** research with levels. `Api.AddLevels` adds a crew project that can be researched further after it's unlocked, up to a cap; `Api.GetLevel` reads how far the crew got (on a client, the host's research). `Api.AddItemGear` takes an optional cap too, so an item's project can keep going after it's sold. Made for Company Armor's wards and Weighted boots.
+
 ## 0.12.0 (2026-12-09)
 - **Fixed: works with Wider Ship and 2 Story Ship.** Setting things down outside at the Company stretches the ship's "inside" for a moment; when that ended, Company R&D put back the size the ship had when the game started, which undid a bigger ship's own size (people and items in the new parts could count as outside the ship). It now puts back the size the ship had just before.
 - **New for other mods:** `Api.AddItemGear` adds a research project that unlocks one of their items in `CRD STORE`, optionally after another project. (For the coming armor mod.)
