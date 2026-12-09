@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.0 (2026-12-09)
+- **New: set a packed-up turret or landmine back down.** Hold it on a moon and hold the interact key: it goes down at your feet, facing where you look, stays off for a few seconds so everyone can clear out (`[Traps] SetDownDelay`, default 10), then switches on. A landmine you set also goes off under monsters. Packing it up again gives back the same item, worth the same.
+
 ## 0.8.0 (2026-12-09)
 - **New: research the weapons, then buy as many as you like.** The Company Knife (the game's Kitchen knife) and Shotgun Shells are new research projects (the Company Shotgun already was). With WiseWeapons installed, its Crowbar, Metal Pipe, Wooden Axe and Hand Grenade are added too; with SCPWeapons, its Chef's Knife and Invincible Katana. Once researched, CRD STORE sells them with no limit.
 - **Weapon prices follow their damage.** Each weapon's price comes from how much damage it does a second, on a curve through the shovel ($30) and Buyable Shotgun Plus's shotgun ($666, or its own setting if you changed it). Things that get used up (shells, grenades) cost what the shells cost per point of damage ($20 a shell). So the knife is $65, the WiseWeapons melee weapons $30 like the shovel, the Hand Grenade $24.

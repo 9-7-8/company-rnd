@@ -42,6 +42,8 @@ These are averages with default settings and no other mods. What you find each v
 ## How to use it
 Carry it to a bench at the Company with both hands.
 
+**Set it back down.** Hold it on a moon (not in the ship, not at the Company) and hold the interact key (`E`): the turret goes down at your feet, facing where you look. It stays switched off for `SetDownDelay` seconds (default 10) so everyone can clear out, then switches on. Once it's on, it works like the game's own turrets: **it shoots players too.** Pack it up again later (switch it off first) and you get the same item back, worth the same.
+
 ## Upgrade paths
 **This item has no upgrade paths.** *At a glance* shows its value and weight, and *What it researches into* shows what it's for.
 

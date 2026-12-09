@@ -1,0 +1,18 @@
+ALL PASSED: 202 passed, 0 failed  (2026-12-09 00:29:39, Company R&D 0.8.0)
+PASS  set down a turret: holding it shows the prompt
+PASS  set down a turret: it leaves your hands
+PASS  set down a turret: the trap is at your feet
+PASS  set down a turret: it faces where you look
+PASS  set down a turret: off at first, so players can clear out
+PASS  set down a turret: on once the delay is over
+PASS  set down a turret: packing it up again gives back the same value
+PASS  set down a landmine: holding it shows the prompt
+PASS  set down a landmine: it leaves your hands
+PASS  set down a landmine: the trap is at your feet
+PASS  set down a landmine: it faces where you look
+PASS  set down a landmine: off at first, so players can clear out
+PASS  set down a landmine: on once the delay is over
+PASS  set down a landmine: monsters set it off too
+PASS  set down a landmine: packing it up again gives back the same value
+
+[exited with code 0]

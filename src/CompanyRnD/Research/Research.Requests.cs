@@ -116,6 +116,10 @@ namespace CompanyRnD
                     TrapItems.OnHost(r, sender);
                     return; // nothing saved changes
 
+                case "setdown":
+                    TrapItems.OnSetDown(r, sender);
+                    return; // nothing saved changes
+
                 case "beam":
                     // a ray gun's shot: everyone sees the beam
                     if (r.Pos != null && r.Pos.Length >= 6) Net.NoticeAllRaw(new Reply { Type = "beam", Item = r.GearId, Pos = r.Pos, Slot = r.Slot });

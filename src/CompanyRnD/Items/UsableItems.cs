@@ -152,14 +152,14 @@ namespace CompanyRnD
         public static Transform ClawOf(GrabbableObject item) => item != null ? item.transform.Find("Look/Claw") : null;
 
         /// <summary>The host spawns scrap by name at a spot, with a value in its range.</summary>
-        public static GrabbableObject SpawnScrapByName(string itemName, Vector3 at)
+        public static GrabbableObject SpawnScrapByName(string itemName, Vector3 at, int value = 0)
         {
             var item = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(i => i != null && i.itemName == itemName);
             if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"No item called {itemName}"); return null; }
             var go = Object.Instantiate(item.spawnPrefab, at + Vector3.up * 0.4f, Quaternion.identity, RoundManager.Instance.spawnedScrapContainer);
             var g = go.GetComponent<GrabbableObject>(); g.fallTime = 0f;
             var no = go.GetComponent<NetworkObject>(); no.Spawn();
-            int v = Random.Range(item.minValue, item.maxValue + 1);
+            int v = value > 0 ? value : Random.Range(item.minValue, item.maxValue + 1);
             g.SetScrapValue(v);
             // our own message: the game's SyncScrapValuesClientRpc is for a whole moon's scrap, and resets its totals
             Net.NoticeAllRaw(new Reply { Type = "value", NetId = no.NetworkObjectId, Slot = v });

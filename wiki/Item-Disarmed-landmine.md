@@ -43,6 +43,8 @@ These are averages with default settings and no other mods. What you find each v
 ## How to use it
 Carry it to a bench at the Company with both hands. Unlock Portable Mine before using one to unlock the Frag Grenade.
 
+**Set it back down.** Hold it on a moon (not in the ship, not at the Company) and hold the interact key (`E`): the landmine goes down at your feet, facing where you look. It stays switched off for `SetDownDelay` seconds (default 10) so everyone can clear out, then switches on. Once it's on, monsters set it off as well as players (like a Portable Mine), so **watch your step.** Pack it up again later (switch it off first) and you get the same item back, worth the same.
+
 ## Upgrade paths
 **This item has no upgrade paths.** *At a glance* shows its value and weight, and *What it researches into* shows what it's for.
 

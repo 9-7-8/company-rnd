@@ -324,7 +324,7 @@ One namespace (`CompanyRnD`) throughout; folders are only for finding things, so
 | `Items/` | `UsableItems.cs`, `UsableItems.Looks.cs` | Usable gear prefabs and spawning; borrowed and tinted vanilla looks |
 | | `GearItem.cs`, `GearUse.cs` | The usable-gear item component; what each gadget does when used |
 | | `Specimens.cs`, `Specimens.Gear.cs`, `Specimens.Hook.cs` | Specimen Jar and specimens; specimen gear; Ceiling Hook |
-| | `TrapItems.cs`, `BrokenRobotItem.cs`, `SpawnedHeightPatch.cs` | Packed-up traps; the Broken robot scrap; resting height of spawned items |
+| | `TrapItems.cs`, `BrokenRobotItem.cs`, `SpawnedHeightPatch.cs` | Packed-up traps (and setting them back down, 0.9.0: the client despawns the held item with `DespawnHeldObject` and sends `setdown`; the host spawns the game's own trap prefab at the player's feet with their camera yaw, switches it off with `ToggleTurretServerRpc`/`ToggleMineServerRpc`, and on again after `SetDownDelay`; a landmine gets `EnemyTripsMine`; a `SetDownTrap` marker keeps the scrap value for the next pack-up); the Broken robot scrap; resting height of spawned items |
 | `Weapons/` | `Weapons.cs`, `Weapons.Hammer.cs`, `Weapons.Grenades.cs`, `Weapons.BatteryGuns.cs` | Weapon clones; Breaching Hammer; Frag Grenade, Stun grenade upgrade and Portable Mine; battery guns |
 | | `ExactCharge.cs`, `FreezeRay.cs` | A battery gun's exact charge between syncs; freeze and shatter |
 | `Upgrades/` | `VanillaUpgrades.cs`, `VanillaUpgrades.Cooldowns.cs`, `VanillaUpgrades.Shotgun.cs` | Vanilla upgrade levels, refresh and (stock) copies; cooldown patches and transpilers; shotgun shells and damage |
@@ -546,6 +546,8 @@ Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in 
 | 2026-12-09 | 0.8.0 code | v81 | 1 | Core essentials, Blame Finder, WiseWeapons, SCPWeapons | `--rnd-weapons` with both weapon mods (test-logs/2026-12-09-0.8.0-weapons-mods) | 28/28: Crowbar, Metal Pipe, Wooden Axe $30, Hand Grenade $24, Chef's Knife $65, Invincible Katana $5 added and spawned; 0 errors in the log |
 | 2026-12-09 | 0.8.0 code | v81 | 1 | Core essentials, Blame Finder | Full self-test (test-logs/2026-12-09-0.8.0-full) | 187/187 |
 | 2026-12-09 | 0.8.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD080: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.8.0-lan) | 0 host/client differences; no errors from Company R&D (3 known ones from LethalLevelLoader and the game) |
+| 2026-12-09 | 0.9.0 code | v81 | 1 | Core essentials, Blame Finder | Full self-test with the new set-down checks (test-logs/2026-12-09-0.9.0-full; the run's header says 0.8.0 because the version number was raised after the build, same code) | 202/202: a packed-up turret and landmine go down at the player's feet facing their look, stay off for the delay, switch on, a landmine reacts to monsters, packing up again gives the same value |
+| 2026-12-09 | 0.9.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD090: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.9.0-lan) | 0 host/client differences, 0 reparent errors, no errors from Company R&D |
 
 </details>
 

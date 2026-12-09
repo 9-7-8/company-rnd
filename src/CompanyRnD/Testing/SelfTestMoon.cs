@@ -220,6 +220,47 @@ namespace CompanyRnD
             if (ours != null && ours.NetworkObject.IsSpawned) ours.NetworkObject.Despawn(true);
         }
 
+        /// <summary>Setting a packed-up trap back down (5hn, her answer Q51): the prompt while you hold it, the trap at your feet
+        /// facing where you look, off for SetDownDelay seconds and then on, and packing it up again gives back the same value.</summary>
+        static IEnumerator SetDownCase(string name, GrabbableObject it, string itemName, bool byTerminal)
+        {
+            TrapItems.Tick(P);
+            var prompt = TrapItems.Prompt;
+            Check($"set down a {name}: holding it shows the prompt", () => prompt != null && prompt.StartsWith("Set down " + name) ? null : prompt ?? "no prompt");
+            var keepDelay = Plugin.Config2.SetDownDelay.Value;
+            Plugin.Config2.SetDownDelay.Value = 4f;
+            int value = it.scrapValue;
+            var cam = P.gameplayCamera.transform; var keep = cam.rotation;
+            float yaw = cam.eulerAngles.y;
+            var feet = P.transform.position;
+            var old = new HashSet<NetworkObject>(UnityEngine.Object.FindObjectsOfType<NetworkObject>());
+            TrapItems.SetDownNow(P);
+            yield return new WaitForSecondsRealtime(1.5f);
+            var made = UnityEngine.Object.FindObjectsOfType<NetworkObject>().FirstOrDefault(n => !old.Contains(n) && (n.GetComponentInChildren<Turret>(true) != null || n.GetComponentInChildren<Landmine>(true) != null));
+            Check($"set down a {name}: it leaves your hands", () => P.currentlyHeldObjectServer == null && (it == null || !it.NetworkObject.IsSpawned) ? null : "still held or still there");
+            Check($"set down a {name}: the trap is at your feet", () => made == null ? "no trap" : Vector3.Distance(made.transform.position, feet) < 1.5f ? null : $"{Vector3.Distance(made.transform.position, feet):0.0} m away");
+            if (made == null) { Plugin.Config2.SetDownDelay.Value = keepDelay; yield break; }
+            var t = made.GetComponentInChildren<Turret>(true);
+            var m = made.GetComponentInChildren<Landmine>(true);
+            Check($"set down a {name}: it faces where you look", () => Mathf.Abs(Mathf.DeltaAngle(made.transform.eulerAngles.y, yaw)) < 5f ? null : $"faces {made.transform.eulerAngles.y:0}, you look {yaw:0}");
+            Check($"set down a {name}: off at first, so players can clear out", () => (t != null ? t.turretActive : m.mineActivated) ? "already on" : null);
+            yield return new WaitForSecondsRealtime(4f);
+            Check($"set down a {name}: on once the delay is over", () => (t != null ? t.turretActive : m.mineActivated) ? null : "still off");
+            if (m != null) Check($"set down a {name}: monsters set it off too", () => made.GetComponent<Weapons.EnemyTripsMine>() != null ? null : "it only reacts to players");
+            Plugin.Config2.SetDownDelay.Value = keepDelay;
+            cam.rotation = keep;
+            // switch it off again and pack it back up: the same value comes back
+            if (t != null) t.ToggleTurretServerRpc(false); else m.ToggleMineServerRpc(false);
+            yield return new WaitForSecondsRealtime(1f);
+            var before = new HashSet<GrabbableObject>(UnityEngine.Object.FindObjectsOfType<GrabbableObject>());
+            Net.Send(new Request { Type = "packup", Name = made.NetworkObjectId.ToString() });
+            yield return new WaitForSecondsRealtime(2f);
+            var back = UnityEngine.Object.FindObjectsOfType<GrabbableObject>().FirstOrDefault(g => !before.Contains(g) && g.itemProperties.itemName == itemName);
+            Check($"set down a {name}: packing it up again gives back the same value", () => back == null ? "nothing came back" : back.scrapValue != value ? $"{back.scrapValue}, was {value}" : null);
+            if (back != null && back.NetworkObject.IsSpawned) back.NetworkObject.Despawn(true);
+            if (made != null && made.IsSpawned) made.Despawn(true);
+        }
+
         static IEnumerator TrapCase(string name, GameObject prefab, string itemName, string gear, bool byTerminal)
         {
             if (prefab == null) { Fail($"pack up a {name}", "the game has none to copy"); yield break; }
@@ -285,6 +326,7 @@ namespace CompanyRnD
                 yield return Runner.GrabReturned(P, it.NetworkObjectId);
                 for (float t = 0; t < 4 && P.currentlyHeldObjectServer != it; t += 0.25f) yield return new WaitForSecondsRealtime(0.25f);
                 Check($"pack up a {name}: you can carry it", () => P.currentlyHeldObjectServer == it ? null : "couldn't pick it up");
+                if (P.currentlyHeldObjectServer == it) yield return SetDownCase(name, it, itemName, byTerminal);
                 if (P.currentlyHeldObjectServer == it) { P.DiscardHeldObject(); yield return new WaitForSecondsRealtime(1.5f); }
                 if (it != null && it.NetworkObject.IsSpawned) it.NetworkObject.Despawn(true);
             }
