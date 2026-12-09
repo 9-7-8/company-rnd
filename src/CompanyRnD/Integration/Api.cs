@@ -30,6 +30,23 @@ namespace CompanyRnD
             return g == null || g.Battery > 0f;
         }
 
+        /// <summary>For another mod: adds a research project that unlocks something of that mod for the whole crew, once
+        /// (her ask, 2026-12-08: "a control in our mod of whether you want to be able to buy it through the terminal or if it
+        /// should be upgraded / researched through company R&amp;D"). Call it from your plugin's Awake, with Company R&amp;D as a
+        /// soft dependency so it has loaded first. Scrap with any of the tags (or one of the items, by exact name) feeds it.
+        /// False if the id is already taken. Check it with <see cref="IsResearched"/>.</summary>
+        public static bool AddUnlock(string id, string name, string effect, string[] tags, string[] items = null)
+        {
+            if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(name) || Catalog.Get(id) != null) return false;
+            Catalog.Gear.Add(new GearDef { Id = id, Name = name, Effect = effect ?? "", Tags = tags ?? new string[0], Items = items ?? new string[0], MaxEffect = 1 });
+            ScrapMatch.Reset();
+            Plugin.Log.LogInfo($"Another mod added a research project: {name} ({id})");
+            return true;
+        }
+
+        /// <summary>Has the crew researched this project? On a client this is the host's research, as last sent.</summary>
+        public static bool IsResearched(string id) => id != null && Store.S.Gear.TryGetValue(id, out var p) && p != null && p.Unlocked;
+
         static IEnumerable<GearDef> Carried() =>
             Catalog.Active.Where(g => g.Id != "robot" && g.Vanilla == null && ItemName(g) != null);
 

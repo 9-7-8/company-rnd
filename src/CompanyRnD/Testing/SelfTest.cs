@@ -183,6 +183,7 @@ namespace CompanyRnD
             yield return RepairFlow();
             yield return StorageFlow();
             yield return RulesFlow();
+            yield return ApiUnlockFlow();
             Check("save round trip at the Company", SaveRoundTrip);
 
             // 7. back to a moon after the Company

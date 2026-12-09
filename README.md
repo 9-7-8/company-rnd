@@ -415,7 +415,9 @@ Value changes that are **not** patches: `VanillaUpgrades.Refresh` (every 2 s fro
 ## Integrations and API for other mods
 - **LethalLib (hard):** network prefabs, scrap and item registration.
 - **LethalConfig (soft):** `LethalConfigSupport` adds every entry with the matching control (sliders for ranged floats, dropdowns for enums, checkboxes, text fields). LethalConfig types are only touched inside a `NoInlining` method after checking `Chainloader.PluginInfos`, so the mod runs the same without it. `Plugin.Awake` passes every key as live except `Upgrades/BuyStockVersion` and `Modded scrap/ExtraTags`, the only two read once at start (since 0.5.6, unreleased); everything else is read each time it is used, so LethalConfig doesn't ask for a restart.
-- **`CompanyRnD.Api`** (public, read-only, stable names, safe to call by reflection; call on the host after a save is loaded):
+- **`CompanyRnD.Api`** (public, stable names, safe to call by reflection; the read-only calls on the host after a save is loaded):
+  - `bool AddUnlock(string id, string name, string effect, string[] tags, string[] items = null)`: another mod adds a one-level research project for the whole crew (call in its Awake, with Company R&D as a soft dependency). Scrap with one of the tags, or one of the items by name, feeds it. False if the id is taken. The only call here that changes anything (since 0.6.3, for our mods' "research it with Company R&D" options).
+  - `bool IsResearched(string id)`: has the crew researched that project (on a client, the host's research as last sent).
   - `string[] GetCarriedGear(bool includeLocked)`: item names of carried gear as `CRD STORE` sells it (turned on; unlocked unless `includeLocked`).
   - `int GetPrice(string itemName)`: current `CRD STORE` price, 0 if not carried gear.
   - `bool HasCharge(string itemName)`: false for our gear whose battery bar shows cooldown; true for battery guns and anything not ours.
