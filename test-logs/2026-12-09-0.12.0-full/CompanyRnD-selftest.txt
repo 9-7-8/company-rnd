@@ -1,0 +1,326 @@
+ALL PASSED: 233 passed, 0 failed  (2026-12-09 08:55:27, Company R&D 0.12.0)
+PASS  host  (in the ship, save RnDSelfTest, host=True)
+PASS  land on a moon  (41 Experimentation)
+NOTE  broken robots on the moon: 1 (by chance: 0, moved near an entrance: 0, added: 1); straight-line distance to the nearest entrance: 22.3 m; the first is at (4.20, -219.33, 57.32), worth 73; the moon's total is 408
+PASS  a moon with no chance of a broken robot still has one
+PASS  new specimens don't change the moon's scrap totals
+PASS  arc on a Hoarding bug  (hp=1 dead=False stun=-0.02 scale=0.24)
+PASS  smg on a Hoarding bug  (hp=2 dead=False stun=-0.01 scale=0.24)
+PASS  shrink on a Hoarding bug  (hp=3 dead=False stun=-0.06 scale=0.12)
+PASS  freeze on a Hoarding bug  (hp=3 dead=False stun=-0.06 scale=0.24)
+PASS  Specimen Jar catches a stunned Hoarding bug
+PASS  use lidar outside
+PASS  use jammer outside
+PASS  use scare outside
+PASS  use stim outside
+PASS  use flare outside
+PASS  use sporebomb outside
+PASS  use slimetrap outside
+PASS  use stasis outside
+PASS  use decoy outside
+PASS  use cloak outside
+PASS  Relay Beacon marks a spot and returns to it  (0.0 m)
+PASS  pack up a turret: not while it's on
+PASS  pack up a turret: the host refuses while it's on
+PASS  pack up a turret: ready once the Trap Jammer switches it off
+PASS  pack up a turret: found when you look at it, not away
+PASS  pack up a turret: the trap is gone
+PASS  pack up a turret: the game's searches find it
+PASS  pack up a turret: exactly one item appears
+PASS  pack up a turret: it looks right, and is heavy scrap worth something
+PASS  pack up a turret: it stays near where the trap was
+NOTE  Disarmed turret: size (0.57, 0.90, 0.81), value 42, 0.4 m from the trap
+PASS  pack up a turret: you can carry it
+PASS  set down a turret: holding it shows the prompt
+PASS  set down a turret: it leaves your hands
+PASS  set down a turret: the trap is at your feet
+PASS  set down a turret: it faces where you look
+PASS  set down a turret: off at first, so players can clear out
+PASS  set down a turret: on once the delay is over
+PASS  set down a turret: packing it up again gives back the same value
+PASS  pack up a turret: it researches into the right gear
+PASS  pack up a landmine: not while it's on
+PASS  pack up a landmine: the host refuses while it's on
+PASS  pack up a landmine: ready once the terminal switches it off
+PASS  pack up a landmine: found when you look at it, not away
+PASS  pack up a landmine: the trap is gone
+PASS  pack up a landmine: the game's searches find it
+PASS  pack up a landmine: exactly one item appears
+PASS  pack up a landmine: it looks right, and is heavy scrap worth something
+PASS  pack up a landmine: it stays near where the trap was
+NOTE  Disarmed landmine: size (0.50, 0.11, 0.50), value 39, 0.1 m from the trap
+PASS  pack up a landmine: you can carry it
+PASS  set down a landmine: holding it shows the prompt
+PASS  set down a landmine: it leaves your hands
+PASS  set down a landmine: the trap is at your feet
+PASS  set down a landmine: it faces where you look
+PASS  set down a landmine: off at first, so players can clear out
+PASS  set down a landmine: on once the delay is over
+PASS  set down a landmine: monsters set it off too
+PASS  set down a landmine: packing it up again gives back the same value
+PASS  pack up a landmine: it researches into the right gear
+PASS  pack up: a Portable Mine is refused
+PASS  go inside the facility
+PASS  use lidar inside
+PASS  use jammer inside
+PASS  Recall Beacon from inside the facility  (back in the ship)
+PASS  take off from 41 Experimentation
+PASS  a new game starts with StartingRobots robots
+NOTE  catalog: 50 gear; feeding items not in this game: none
+PASS  catalog
+NOTE  scrap "Broken robot": Robot repair
+NOTE  scrap "Broken teleporter core": Recall Beacon, Relay Beacon
+NOTE  scrap "Cracked jetpack thruster": Featherfall, Jetpack upgrades
+NOTE  scrap "Snare Flea Sample": Portable Mine, Frag Grenade (closest match)
+NOTE  scrap "Bunker Spider Sample": Stun grenade upgrades, Shotgun upgrades (closest match)
+NOTE  scrap "Hoarding Bug Sample": Wayfinder, Radar-booster upgrades (closest match)
+NOTE  scrap "Bracken Sample": Stun grenade upgrades, Shotgun upgrades (closest match)
+NOTE  scrap "Eyeless Dog Sample": Boombox upgrades (closest match)
+NOTE  scrap "Baboon Hawk Sample": Lockpicker upgrades (closest match)
+NOTE  scrap "Thumper Sample": TZP-Inhalant upgrades (closest match)
+NOTE  scrap "Forest Keeper Sample": TZP-Inhalant upgrades (closest match)
+NOTE  scrap "Manticoil Sample": Weed killer upgrades (closest match)
+NOTE  scrap "Tulip Snake Sample": Walkie-talkie upgrades (closest match)
+NOTE  scrap "Kidnapper Fox Sample": Flashlight upgrades (closest match)
+NOTE  scrap "Spore Lizard Sample": Kitchen knife upgrades (closest match)
+NOTE  scrap "Maneater Sample": Portable Mine, Frag Grenade (closest match)
+NOTE  scrap "Giant Sapsucker Sample": Float Vest (closest match)
+NOTE  scrap "Lost Scavenger": Shotgun upgrades (closest match)
+NOTE  scrap "Hoarder Bug Egg": Portable Mine, Frag Grenade, Shotgun Shells
+NOTE  scrap "Data Disc": Scare Horn, Boombox upgrades (closest match)
+NOTE  scrap "Demonic Tome": Trap Jammer, Radar-booster upgrades (closest match)
+NOTE  scrap "Bomb": Portable Mine, Frag Grenade, Shotgun Shells
+NOTE  scrap "Hoarding bug specimen": Hoarding Exoskeleton
+NOTE  scrap "Spore lizard specimen": Spore Bomb
+NOTE  scrap "Hygrodere specimen": Slime Trap
+NOTE  scrap "Snare flea specimen": Ceiling Hook
+NOTE  scrap "Bracken specimen": Shade Cloak
+NOTE  scrap "Coil-head specimen": Stasis Mine
+NOTE  scrap "Jester specimen": Music Box Decoy
+NOTE  scrap "Earth Leviathan tissue sample": Hushed Steps, Low Profile
+NOTE  scrap "Forest Keeper tissue sample": Hushed Steps, Low Profile
+NOTE  scrap "Old Bird tissue sample": Hushed Steps, Low Profile
+NOTE  scrap "Eyeless dog tissue sample": Hushed Steps, Low Profile
+NOTE  scrap "Disarmed turret": Turret SMG
+NOTE  scrap "Disarmed landmine": Portable Mine, Frag Grenade, Shotgun Shells
+NOTE  closest match for a made-up "Cracked Magic Orb": Magic 7 ball
+NOTE  closest match for a made-up "Rusty Register": Cash register
+NOTE  closest match for a made-up "Zzyx": Hive
+NOTE  scrap mod patches: 403
+NOTE  scrap: 104 kinds, 35 not vanilla
+PASS  every scrap can be researched
+NOTE  spread: v_flashlight 1->2, v_tzp 8->7, v_weed 10->7, v_stun 10->7, mine 8->7, frag 8->7; cap 7.2; most fed now: v_boombox 7, v_tzp 7, v_radar 7, v_weed 7
+PASS  spread: no project has more than twice the average, unless only scrap it names keeps it there
+PASS  spread: scrap a recipe names still feeds it
+PASS  spread: the same every time it's worked out
+PASS  spread: locked scrap keeps its projects (Egg beater still feeds Portable Mine)
+PASS  names
+PASS  save round trip
+PASS  ship save: the game's searches find our items
+PASS  ship save: our items come back after saving and loading
+PASS  ship save: gear keeps its uses
+PASS  spawn every gear item  (18 items)
+NOTE  landing reminder: robot 0 left waiting with a finished featherfall unlock; message: ANY-248 has finished research. Walk up to it and confirm : [E]
+PASS  robot is there during the landing, with no remembered spot
+PASS  robot stands at the built-in spot
+PASS  land at Company  (landed)
+NOTE  ship box: placing here is allowed: True (at the Company True, landed True)
+NOTE  ship box: size 1.0 x 1.0 x 1.0, scale (17.52, 5.34, 7.00) (vanilla is 1 x 1 x 1, sized by its scale)
+PASS  ship box: stretched while placing at the Company
+PASS  ship box: a bigger ship's size comes back after placing
+PASS  landing with a finished research waiting shows one reminder
+PASS  the reminder tip has the Company R&D header
+PASS  stations
+PASS  every robot is standing at the Company
+PASS  start unlock research (featherfall)
+PASS  finished research waits at the robot
+PASS  finish unlock (featherfall)
+PASS  researched featherfall works at once, permanently, with nothing bought
+PASS  finished research waits at the robot
+PASS  finish effect research (featherfall)
+PASS  cancel research
+PASS  no landing reminder when nothing is waiting
+PASS  fired before confirming, Keep: not applied, and it still waits at the robot
+PASS  fired before confirming, Restart: not applied, and it is back in progress
+PASS  fired before confirming, Delete: not applied, and it is removed
+PASS  store: lists unlocked gear, and finds it by name
+PASS  store: no passive upgrades, in CRD STORE or the game's own store
+PASS  store: refuses an order whose price changed
+PASS  buy recall: charged and ordered, not given yet
+PASS  store: orders aren't saved while landed (credits aren't either)
+PASS  dropship: lands and delivers the gear
+PASS  delivered gear: visible, and not research scrap
+PASS  old kit: still loads as a kit, not research scrap
+PASS  old kit: adds nothing on top of a researched upgrade
+PASS  effects list: a researched passive upgrade shows as permanent
+PASS  effects list: counts down seconds
+PASS  effects list: each effect says what it means for you
+PASS  effects list: moons, quotas and permanent
+PASS  game's store: lists unlocked Company R&D gear
+NOTE  game's store, our part: |  | * Recall Beacon  //  Price: $70  (Company R&D)
+PASS  game's store: "buy <name> 2" orders it
+PASS  game's store: its name alone orders it
+PASS  game's store: the game's own items stay the game's
+PASS  game's store: ordering here never touches the game's order list
+PASS  scrap store: empty until something's picked up
+PASS  scrap store: picking it up lists it
+PASS  scrap store: Sold lists only sold scrap
+PASS  scrap store: Researched lists only researched scrap
+PASS  scrap store: SoldOrResearched lists both
+PASS  scrap store: All lists every scrap but the broken robot
+PASS  scrap store: no scrap is worth more than it costs
+PASS  scrap store: Off lists nothing
+PASS  scrap store: Large axle costs 10 times its top value
+NOTE  scrap store: Large axle $560 (values 36 to 56)
+PASS  scrap store: refuses an order whose price changed
+PASS  scrap store: charged and ordered
+PASS  scrap store: the dropship brings it at the Company
+PASS  scrap store: it has a normal value
+PASS  scrap store: researchable
+PASS  make starts
+PASS  make finishes
+PASS  take made gear
+PASS  stop making
+PASS  pick-up tip: lists two projects, then how many more
+PASS  pick-up tip with projects: Magic 7 ball
+PASS  pick-up tip: not again when switching slots
+PASS  pick-up tip without projects: Magic 7 ball
+PASS  pick-up tip off: Magic 7 ball
+NOTE  look: Shovel: ahead (0.94, 0.04, 0.33), up (-0.25, 0.74, 0.63), size (0.14, 0.60, 2.50), scale (0.68, 0.68, 0.68)
+NOTE  ground: Shovel: gap 0.09, model's up is ?, size (1.71, 0.09, 0.41)
+NOTE  look: Stun grenade: ahead (-0.93, 0.37, -0.08), up (-0.11, -0.06, 0.99), size (2.00, 2.10, 5.14), scale (0.08, 0.08, 0.08)
+NOTE  ground: Stun grenade: gap 0.02, model's up is ?, size (0.41, 0.16, 0.17)
+NOTE  look: Pro-flashlight: ahead (0.00, 0.93, 0.36), up (0.00, 0.36, -0.93), size (3.65, 8.77, 3.57), scale (0.04, 0.04, 0.04)
+NOTE  ground: Pro-flashlight: gap 2.00, model's up is ?, size (0.16, 0.23, 0.40)
+NOTE  look: Scare Horn: ahead (0.05, -1.00, 0.01), up (-0.16, 0.01, 0.99), size (0.31, 0.36, 0.34), scale (1.00, 1.00, 1.00)
+PASS  look: Scare Horn shows only its own model
+PASS  ground: Scare Horn rests on the floor, the right way up
+NOTE  ground: Scare Horn: gap 0.00, model's up is (-1.00, 0.00, 0.01), size (0.31, 0.25, 0.35)
+NOTE  look: Flare Pack: ahead (0.80, 0.14, -0.58), up (-0.02, 0.98, 0.20), size (0.03, 0.30, 0.02), scale (1.00, 1.00, 1.00)
+PASS  look: Flare Pack shows only its own model
+PASS  ground: Flare Pack rests on the floor, the right way up
+NOTE  ground: Flare Pack: gap 0.00, model's up is (0.00, 0.00, -1.00), size (0.02, 0.03, 0.30)
+NOTE  look: Arc Rifle: ahead (-0.05, 1.00, 0.00), up (0.98, 0.05, -0.20), size (0.30, 0.66, 0.24), scale (1.00, 1.00, 1.00)
+PASS  look: Arc Rifle shows only its own model
+PASS  ground: Arc Rifle rests on the floor, the right way up
+NOTE  ground: Arc Rifle: gap 0.00, model's up is (1.00, 0.00, 0.00), size (0.23, 0.20, 0.65)
+NOTE  look: Shrink Ray: ahead (-0.05, 1.00, 0.00), up (0.98, 0.05, -0.20), size (0.32, 0.46, 0.20), scale (1.00, 1.00, 1.00)
+PASS  look: Shrink Ray shows only its own model
+PASS  ground: Shrink Ray rests on the floor, the right way up
+NOTE  ground: Shrink Ray: gap 0.00, model's up is (1.00, 0.00, 0.00), size (0.27, 0.14, 0.45)
+NOTE  look: Freeze Ray: ahead (-0.05, 1.00, 0.00), up (0.98, 0.05, -0.20), size (0.36, 0.52, 0.15), scale (1.00, 1.00, 1.00)
+PASS  look: Freeze Ray shows only its own model
+PASS  ground: Freeze Ray rests on the floor, the right way up
+NOTE  ground: Freeze Ray: gap 0.00, model's up is (1.00, 0.00, 0.00), size (0.32, 0.08, 0.50)
+NOTE  look: Music Box Decoy: ahead (0.69, 0.73, -0.05), up (-0.03, 0.09, 0.99), size (0.30, 0.30, 0.23), scale (1.00, 1.00, 1.00)
+PASS  look: Music Box Decoy shows only its own model
+PASS  ground: Music Box Decoy rests on the floor, the right way up
+NOTE  ground: Music Box Decoy: gap 0.00, model's up is (0.00, 1.00, 0.00), size (0.29, 0.20, 0.26)
+NOTE  look: Spore Bomb: ahead (0.69, 0.73, -0.05), up (-0.03, 0.09, 0.99), size (0.30, 0.32, 0.33), scale (1.00, 1.00, 1.00)
+PASS  look: Spore Bomb shows only its own model
+PASS  ground: Spore Bomb rests on the floor, the right way up
+NOTE  ground: Spore Bomb: gap 0.00, model's up is (0.00, 1.00, 0.00), size (0.28, 0.30, 0.28)
+NOTE  look: Slime Trap: ahead (0.00, 1.00, -0.05), up (0.20, 0.05, 0.98), size (0.28, 0.25, 0.31), scale (1.00, 1.00, 1.00)
+PASS  look: Slime Trap shows only its own model
+PASS  ground: Slime Trap rests on the floor, the right way up
+NOTE  ground: Slime Trap: gap 0.00, model's up is (0.00, 1.00, 0.00), size (0.29, 0.25, 0.29)
+NOTE  look: Shade Cloak: ahead (-0.02, 0.01, 1.00), up (0.33, 0.95, -0.01), size (0.37, 0.50, 0.38), scale (1.00, 1.00, 1.00)
+PASS  look: Shade Cloak shows only its own model
+PASS  ground: Shade Cloak rests on the floor, the right way up
+NOTE  ground: Shade Cloak: gap 0.00, model's up is (0.00, 0.00, -1.00), size (0.37, 0.38, 0.50)
+NOTE  look: Stasis Mine: ahead (0.69, 0.73, -0.05), up (-0.03, 0.09, 0.99), size (0.47, 0.49, 0.34), scale (1.00, 1.00, 1.00)
+PASS  look: Stasis Mine shows only its own model
+PASS  ground: Stasis Mine rests on the floor, the right way up
+NOTE  ground: Stasis Mine: gap 0.00, model's up is (0.00, 1.00, 0.00), size (0.39, 0.10, 0.39)
+NOTE  look: Breaching Hammer: ahead (0.94, 0.04, 0.33), up (-0.25, 0.74, 0.63), size (0.55, 0.60, 2.50), scale (0.68, 0.68, 0.68)
+PASS  look: Breaching Hammer shows only its own model
+PASS  look: Breaching Hammer isn't research scrap
+PASS  ground: Breaching Hammer rests on the floor, the right way up
+NOTE  ground: Breaching Hammer: gap 0.00, model's up is (0.00, 0.00, 1.00), size (1.71, 0.38, 0.19)
+NOTE  look: Frag Grenade: ahead (-0.93, 0.37, -0.08), up (-0.11, -0.06, 0.99), size (3.27, 3.27, 5.14), scale (0.08, 0.08, 0.08)
+PASS  look: Frag Grenade shows only its own model
+PASS  look: Frag Grenade isn't research scrap
+PASS  ground: Frag Grenade rests on the floor, the right way up
+NOTE  ground: Frag Grenade: gap 0.00, model's up is (-0.99, -0.11, 0.06), size (0.28, 0.26, 0.26)
+NOTE  look: Portable Mine: ahead (-0.93, 0.37, -0.08), up (-0.11, -0.06, 0.99), size (2.52, 3.28, 5.14), scale (0.08, 0.08, 0.08)
+PASS  look: Portable Mine shows only its own model
+PASS  look: Portable Mine isn't research scrap
+PASS  ground: Portable Mine rests on the floor, the right way up
+NOTE  ground: Portable Mine: gap 0.00, model's up is (-0.99, -0.11, 0.06), size (0.34, 0.20, 0.26)
+NOTE  look: Plating kit: ahead (0.00, 1.00, -0.05), up (0.20, 0.05, 0.98), size (0.47, 0.19, 0.26), scale (1.00, 1.00, 1.00)
+PASS  look: Plating kit shows only its own model
+PASS  ground: Plating kit rests on the floor, the right way up
+NOTE  ground: Plating kit: gap 0.00, model's up is (0.00, 1.00, 0.00), size (0.48, 0.16, 0.28)
+NOTE  look: Earth Leviathan tissue sample: ahead (0.69, 0.73, -0.05), up (-0.03, 0.09, 0.99), size (0.09, 0.11, 0.27), scale (1.00, 1.00, 1.00)
+PASS  look: Earth Leviathan tissue sample shows only its own model
+PASS  ground: Earth Leviathan tissue sample rests on the floor, the right way up
+NOTE  ground: Earth Leviathan tissue sample: gap 0.00, model's up is (-1.00, 0.00, 0.05), size (0.26, 0.06, 0.07)
+PASS  looks: screenshots saved
+NOTE  repair: made a broken robot at (1.32, 0.29, -16.62): PhysicsProp "Broken robot" active=True; player at (1.32, 0.29, -15.42), in the ship=True
+NOTE  repair: after 2 s it's at (1.32, 0.62, -16.62), active=True, spawned=True, name "Broken robot", findable=True
+PASS  repair: pick up a broken robot
+PASS  repair: the bench offers it
+PASS  repair: starts in its own colour
+PASS  repair: the broken robot leaves your hands
+PASS  repair: it's shown on the bench
+PASS  repair: waits for deadline day
+PASS  repair: finished, it waits at the robot to be confirmed
+PASS  repair a broken robot
+PASS  repair: the first robot is free again
+PASS  new robot gets a station
+PASS  new robot: name and colour
+PASS  new robot: standing there, painted and animated
+PASS  new robot: has its own spot
+PASS  new robot: its bench can be looked at
+PASS  new robot: starts research
+PASS  new robot: works at its bench
+PASS  new robot: finishes research
+PASS  new robot: starts making gear
+PASS  new robot: makes gear, ready on its bench
+PASS  new robot: is saved
+PASS  Company storage: keeps our items, and gear's uses
+PASS  config: every item and upgrade path has its settings
+PASS  config: the defaults change nothing
+PASS  config: gear that's off can't be researched, bought, made or felt
+PASS  config: gear that's off can't be used
+PASS  config: needing gear that's off doesn't block what comes after it
+PASS  config: gains change what each level gives
+PASS  config: caps can be reached at any gain
+PASS  config: a gain of 0 turns one upgrade path off
+PASS  finished research waits at the robot
+PASS  finished research waits at the robot
+PASS  finished research waits at the robot
+PASS  config: each upgrade path can have its own cost
+PASS  config: vanilla upgrades can be turned off
+PASS  config: a battery upgrade that's turned off wears off
+PASS  config: scrap that's off doesn't spawn, and comes back
+PASS  passive upgrades: permanent for the whole crew once researched (2026-12-05)
+PASS  passive upgrades: sent to a client and to players who join late
+PASS  config: what a client receives matches the host
+NOTE  example: How many you get per purchase or production run: 2 -> 3 (0/32 copies so far)
+PASS  config: every description reads properly at odd gains
+PASS  config: all settings were put back
+PASS  API: another mod can add a research project, once
+PASS  API: the project isn't researched at first
+PASS  API: the scrap it names can research it
+PASS  API: an item project with a missing requirement or no item is refused
+PASS  API: another mod can add an item project, once
+PASS  API: it can't be researched before the project it needs
+PASS  finished research waits at the robot
+PASS  API: once researched, IsResearched says so
+PASS  API: then the item project can be researched
+PASS  finished research waits at the robot
+PASS  API: once researched, CRD STORE sells its item at its price
+NOTE  API: the item project sells Binoculars for 77
+PASS  save round trip at the Company
+NOTE  watching one-moon effect 'hushed' (moons left 1)
+PASS  take off from the Company
+PASS  leaving the Company doesn't use up a one-moon effect
+PASS  land on a moon after the Company  (41 Experimentation)
+NOTE  broken robots on the moon: 2 (by chance: 2, moved near an entrance: 1, added: 0); straight-line distance to the nearest entrance: 23.6 m, 71.5 m; the first is at (-17.14, -241.42, 74.62), worth 83; the moon's total is 343
+PASS  a moon with a high chance: broken robots, one of them near an entrance
+PASS  Wayfinder marks use the terminal font on a moon
+PASS  of the broken robots the game spawned by chance, exactly one was moved near an entrance
+PASS  take off from the moon
+PASS  a one-moon effect runs out after a moon
+PASS  no Company R&D errors in the log

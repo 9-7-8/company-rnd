@@ -1,0 +1,19 @@
+{
+ "guard": "%USERPROFILE%\\AppData\\Local\\Temp\\lc-save-guard\\39520-20261209-085717",
+ "profile": "MP-CRD0120",
+ "host_dir": "%USERPROFILE%\\AppData\\Roaming\\Thunderstore Mod Manager\\DataFolder\\LethalCompany\\profiles\\MP-CRD0120",
+ "client_dir": "%USERPROFILE%\\AppData\\Roaming\\Thunderstore Mod Manager\\DataFolder\\LethalCompany\\profiles\\MP-CRD0120-Client",
+ "results": {
+  "host": "%USERPROFILE%\\AppData\\Roaming\\Thunderstore Mod Manager\\DataFolder\\LethalCompany\\profiles\\MP-CRD0120\\BepInEx\\mb-smoke.txt",
+  "client": "%USERPROFILE%\\AppData\\Roaming\\Thunderstore Mod Manager\\DataFolder\\LethalCompany\\profiles\\MP-CRD0120-Client\\BepInEx\\mb-smoke.txt"
+ },
+ "extra": [],
+ "late": false,
+ "pids": {
+  "host": 28624,
+  "client": 39716
+ },
+ "t0": 1796835437.6806648,
+ "host_end": null,
+ "frozen": {}
+}
