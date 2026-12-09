@@ -39,17 +39,19 @@ namespace CompanyRnD
             for (float end = Time.realtimeSinceStartup + 20f; !CompanyDecor.AllowedHere() && Time.realtimeSinceStartup < end;) yield return null;
             Note($"ship box: placing here is allowed: {CompanyDecor.AllowedHere()} (at the Company {Research.AtCompany}, landed {StartOfRound.Instance.shipHasLanded})");
             var start = box.size;
-            Note($"ship box: {start.x:0.0} x {start.y:0.0} x {start.z:0.0} (vanilla is about 14 x 6 x 9; bigger means a bigger-ship mod)");
+            Note($"ship box: size {start.x:0.0} x {start.y:0.0} x {start.z:0.0}, scale {box.transform.lossyScale} (vanilla is 1 x 1 x 1, sized by its scale)");
             var bigger = start + new Vector3(4f, 0f, 2f); // as if another mod made the ship bigger after the game started
             box.size = bigger;
             yield return null;
+            // the game leaves build mode at once when nothing is being placed, so tick the mod here, in the same frame
             bool was = build.InBuildMode;
             build.InBuildMode = true;
-            yield return new WaitForSecondsRealtime(0.3f);
+            CompanyDecor.Tick();
             var stretchedTo = box.size;
-            build.InBuildMode = was;
-            yield return new WaitForSecondsRealtime(0.3f);
+            build.InBuildMode = false;
+            CompanyDecor.Tick();
             var after = box.size;
+            build.InBuildMode = was;
             box.size = start;
             Check("ship box: stretched while placing at the Company", () => stretchedTo.x > bigger.x + 100f ? null : $"was {stretchedTo}");
             Check("ship box: a bigger ship's size comes back after placing", () => (after - bigger).sqrMagnitude < 0.0001f ? null : $"came back as {after}, the bigger ship had {bigger}");
