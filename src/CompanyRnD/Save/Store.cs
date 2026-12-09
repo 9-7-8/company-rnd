@@ -26,10 +26,12 @@ namespace CompanyRnD
             catch (Exception e) { Plugin.Log.LogWarning($"Couldn't tidy R&D files: {e.Message}"); }
         }
 
-        public static SaveState NewState()
+        /// <summary>A fresh save. The host's new game gets StartingRobots robots; a client's placeholder (replaced by the
+        /// host's state as soon as it arrives) keeps one.</summary>
+        public static SaveState NewState(int robots = 1)
         {
             var s = new SaveState { PlaceVersion = CurrentPlaceVersion };
-            s.Robots.Add(new Robot { Name = Names.Random() });
+            for (int i = 0; i < robots; i++) s.Robots.Add(new Robot { Name = Names.Random() });
             return s;
         }
 
@@ -47,7 +49,7 @@ namespace CompanyRnD
                 // a new game (or a deleted save) in this slot starts fresh, with a new robot name
                 var game = Path.Combine(Application.persistentDataPath, GameNetworkManager.Instance?.currentSaveFileName ?? "LCSaveFile1");
                 if (File.Exists(p) && !File.Exists(game)) { File.Delete(p); Plugin.Log.LogInfo("New game in this slot: R&D data reset."); }
-                S = File.Exists(p) ? JsonConvert.DeserializeObject<SaveState>(File.ReadAllText(p)) : NewState();
+                S = File.Exists(p) ? JsonConvert.DeserializeObject<SaveState>(File.ReadAllText(p)) : NewState(Plugin.Config2.StartingRobots.Value);
                 // made gear used to be a shared pile; it now sits on a robot's bench
                 if (S.Stock.Count > 0 && S.Robots.Count > 0)
                 {

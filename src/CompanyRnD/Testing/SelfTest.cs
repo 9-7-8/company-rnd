@@ -121,6 +121,9 @@ namespace CompanyRnD
             for (float t = 0; t < 60 && UnityEngine.SceneManagement.SceneManager.sceneCount > 1; t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
 
             // 5. checks in orbit
+            // the self-test's save is new every run, so it starts with StartingRobots robots (5hg, the user 2026-12-08)
+            Check("a new game starts with StartingRobots robots", () => Store.S.Robots.Count == Plugin.Config2.StartingRobots.Value ? null
+                : $"{Store.S.Robots.Count} robots, setting {Plugin.Config2.StartingRobots.Value}");
             Check("catalog", CatalogOk);
             Check("every scrap can be researched", ScrapOk);
             Check("names", NamesOk);
@@ -167,6 +170,11 @@ namespace CompanyRnD
 
             // 6. checks at the Company
             Check("stations", () => Stations.All.Count >= Store.S.Robots.Count ? null : $"{Stations.All.Count} stations for {Store.S.Robots.Count} robots");
+            Check("every robot is standing at the Company", () =>
+            {
+                int shown = Stations.All.Count(s => s.Root != null && s.Root.activeSelf);
+                return shown == Store.S.Robots.Count ? null : $"{shown} of {Store.S.Robots.Count} robots placed";
+            });
             yield return ResearchFlow();
             yield return FiredBeforeConfirm();
             yield return BuyAndMake();

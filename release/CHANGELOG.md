@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- **New setting: `StartingRobots`** (Balance, default 1, up to 50): how many research robots a new game starts with, so a modpack that sends a lot through research can start with more. A save that already exists keeps the robots it has. The host's setting applies to everyone.
+
 ## 0.6.2 (2026-12-07)
 - **Fix (multiplayer):** Company R&D's items (the teleporter core, thruster, gear, kits, specimens, samples, trap parts and the broken robot) now leave parenting to each player's game, like the game's own items. Before, another player picking one up could log "Only the server can reparent NetworkObjects". No change to how they play.
 

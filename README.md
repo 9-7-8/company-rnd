@@ -173,6 +173,7 @@ Generated from the `Bind` calls in `Config/Cfg.cs` (`Cfg`) and `Rules.Bind` (per
 | `Multiplayer` | `AnyoneCanUse` | bool | `true` | If false, only the host can start, cancel or rename research (anyone can still buy) |
 | `Balance` | `CostCurveBase` | float | `2` | Step *n* of any track costs `CostCurveBase^(n-1)` pieces unless the track has its own curve |
 | `Balance` | `PriceMultiplier` | float | `1` | Multiplies every `CRD STORE` gear price (not (stock) copies) |
+| `Balance` | `StartingRobots` | int 1–50 | `1` | Research robots a new game starts with (host's value; a save that already exists keeps its robots) |
 | `Modded scrap` | `ExtraTags` | string | `""` | Extra research tags, e.g. `Golden Spoon=metal; Leaf Blower=air,noisy` |
 | `Debug` | `TestLog`, `Commands` | bool | `false` | **Debug builds only** (`#if DEBUG`); absent from Release builds |
 

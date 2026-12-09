@@ -18,6 +18,7 @@ namespace CompanyRnD
         public ConfigEntry<string> HeadlampKey, EffectsKey;
         public ConfigEntry<bool> ShowEffects, ShowEffectDetails;
         public ConfigEntry<float> PriceMultiplier;
+        public ConfigEntry<int> StartingRobots;
         public ConfigEntry<string> ExtraTags;
 #if DEBUG
         public ConfigEntry<bool> DebugCommands;
@@ -39,6 +40,7 @@ namespace CompanyRnD
             AnyoneCanUse = c.Bind("Multiplayer", "AnyoneCanUse", true, "If false, only the host can start, cancel or rename research. Anyone can still buy gear for themselves.");
             CostCurveBase = c.Bind("Balance", "CostCurveBase", 2f, "Improvement step n needs CostCurveBase^(n-1) copies of the scrap (2 = 1, 2, 4, 8...). Any upgrade path can have its own curve instead: see the CostCurve settings in each [Gear] and [Vanilla] section.");
             PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price in CRD STORE (not the (stock) copies). The host's setting applies to everyone.");
+            StartingRobots = c.Bind("Balance", "StartingRobots", 1, new ConfigDescription("How many research robots a new game starts with. Only a new save uses it: a save that already exists keeps its robots. The host's setting applies to everyone.", new AcceptableValueRange<int>(1, 50)));
             Spoilers = c.Bind("Interface", "Spoilers", false, "If true, the bench lists every project and its inputs from the start. If false, you only see projects for items you've held at the bench.");
 #if DEBUG
             TestLog = c.Bind("Debug", "TestLog", false, "Write a [RNDTEST] line to the log for everything gear, weapons and research do, so a test run can be checked afterwards. Debug builds only.");
