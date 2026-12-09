@@ -60,6 +60,39 @@ namespace CompanyRnD
             return true;
         }
 
+        /// <summary>The same as the other AddItemGear, but the project keeps being researched after the unlock, up to
+        /// maxLevel (5hd: Company Armor's Weighted boots get stronger). Read the level with <see cref="GetLevel"/>.</summary>
+        public static bool AddItemGear(string id, string name, string effect, string[] tags, string[] items, string spawnItem, int basePrice, string requires, int maxLevel)
+        {
+            if (!AddItemGear(id, name, effect, tags, items, spawnItem, basePrice, requires)) return false;
+            Catalog.Get(id).MaxEffect = UnityEngine.Mathf.Max(1, maxLevel);
+            return true;
+        }
+
+        /// <summary>For another mod: adds a research project for the whole crew that, once unlocked, can be researched
+        /// further up to maxLevel (5hd: Company Armor's wards against one-shot kills, her Q58 answer). "requires" is
+        /// another project's id that must be researched first, or null. Read the level with <see cref="GetLevel"/>.
+        /// Call it from your plugin's Awake. False if the id is taken or something needed is missing.</summary>
+        public static bool AddLevels(string id, string name, string effect, string[] tags, string[] items, int maxLevel, string requires)
+        {
+            if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(name) || Catalog.Get(id) != null) return false;
+            if (requires != null && Catalog.Get(requires) == null) return false;
+            Catalog.Gear.Add(new GearDef { Id = id, Name = name, Effect = effect ?? "", Tags = tags ?? new string[0], Items = items ?? new string[0],
+                MaxEffect = UnityEngine.Mathf.Max(1, maxLevel), Requires = requires });
+            ScrapMatch.Reset();
+            Plugin.Log.LogInfo($"Another mod added a project with levels: {name} ({id}), up to {maxLevel}");
+            return true;
+        }
+
+        /// <summary>The level the crew has researched a project to: 0 if it isn't researched (or is turned off in the
+        /// settings), else 1 and up, never above its cap. On a client this is the host's research, as last sent.</summary>
+        public static int GetLevel(string id)
+        {
+            var g = id != null ? Catalog.Get(id) : null;
+            if (g == null || !Rules.On(id) || !Store.S.Gear.TryGetValue(id, out var p) || p == null || !p.Unlocked) return 0;
+            return UnityEngine.Mathf.Max(1, Rules.Whole(Rules.Effect(id, p.EffectLevel)));
+        }
+
         /// <summary>Has the crew researched this project? On a client this is the host's research, as last sent.</summary>
         public static bool IsResearched(string id) => id != null && Store.S.Gear.TryGetValue(id, out var p) && p != null && p.Unlocked;
 
