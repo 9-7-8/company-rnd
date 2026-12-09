@@ -147,6 +147,7 @@ With `[Upgrades] BuyStockVersion = true`, `CRD STORE` also sells an un-upgraded 
 |---|---|
 | `CRD STORE` | Everything you can buy from the mod, with prices and how many items are on the way; also lists the passive upgrades already researched (permanent, not sold) |
 | `CRD STORE <name> <amount>` | Order gear (part of the name is enough; 1 if left out, up to 10), then `CONFIRM` or `DENY` |
+| `CRD SCRAP` / `CRD SCRAP <name> <amount>` | 0.10.0 (queue 5hf): buy scrap for research at `PriceTimes` (10) x its top value (`maxValue` x the game's 0.4); the list is `[Scrap store] Listed` (PickedUp default / Sold / Researched / SoldOrResearched / All / Off; the host notes held scrap every 2 s, sold scrap in a `DepositItemsDesk.SellItemsOnServer` prefix, researched scrap when a robot starts on it, all saved per save). `Shop/ScrapShop.cs`; orders wait in `Delivery.ScrapOrders` and only board the dropship at the Company, with a normal value roll. The Broken robot is never sold |
 | `RND` | The list of pages |
 | `RND STATUS` | Robots, what each is researching or making, and gear ready to take |
 | `RND UNLOCKED` | Researched gear with level, duration, price and how many are ready; passive upgrades show as permanent |
@@ -548,6 +549,8 @@ Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in 
 | 2026-12-09 | 0.8.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD080: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.8.0-lan) | 0 host/client differences; no errors from Company R&D (3 known ones from LethalLevelLoader and the game) |
 | 2026-12-09 | 0.9.0 code | v81 | 1 | Core essentials, Blame Finder | Full self-test with the new set-down checks (test-logs/2026-12-09-0.9.0-full; the run's header says 0.8.0 because the version number was raised after the build, same code) | 202/202: a packed-up turret and landmine go down at the player's feet facing their look, stay off for the delay, switch on, a landmine reacts to monsters, packing up again gives the same value |
 | 2026-12-09 | 0.9.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD090: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.9.0-lan) | 0 host/client differences, 0 reparent errors, no errors from Company R&D |
+| 2026-12-09 | 0.10.0 code | v81 | 1 | Core essentials, Blame Finder | Full self-test with the new scrap store checks (test-logs/2026-12-09-0.10.0-full; header says 0.9.0, the version number was raised after the build, same code) | 216/216: each Listed choice lists the right scrap, the price is 10x the top value and never below what it's worth, a wrong total is refused, the dropship brings two Large axles at the Company with normal values, researchable. Not run: an order made on a moon waiting for the Company |
+| 2026-12-09 | 0.10.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD0100: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.10.0-lan) | 0 host/client differences, 0 reparent errors, no errors from Company R&D |
 
 </details>
 

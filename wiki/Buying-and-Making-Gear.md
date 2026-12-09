@@ -63,6 +63,26 @@ These are the prices at duration level 0. Only **duration** upgrades change the 
 ### Kits from older saves
 In version 0.5.5 and earlier, passive upgrades were bought as **kits**. One you still have works as before until that upgrade is researched, then it tells you the crew doesn't need it. See [Passive upgrades](Wearable-Gear.md).
 
+## Buying scrap
+Since 0.10.0, `CRD SCRAP` on the terminal sells scrap, so you can research what you can't find.
+1. Type `CRD SCRAP` for the list, then `CRD SCRAP <name> <amount>` (1 to 10), then `CONFIRM` or `DENY`.
+2. **It comes by dropship the next time you land at the Company.** Ordered anywhere else, it waits for the Company.
+3. Each piece has a normal value for that scrap, as if you'd found it.
+
+**Price:** 10 times the scrap's highest normal value (`[Scrap store] PriceTimes`), so selling it back is never worth it.
+
+**Which scrap is listed** is the host's `[Scrap store] Listed` setting:
+| Listed | Sells |
+|---|---|
+| `PickedUp` (default) | Scrap anyone in this save has held |
+| `Sold` | Scrap that's been sold to the Company |
+| `Researched` | Scrap a robot has researched |
+| `SoldOrResearched` | Either of those |
+| `All` | Every scrap in the game, modded scrap too |
+| `Off` | Nothing |
+
+The [Broken robot](Item-Broken-robot.md) is never sold, because it repairs into a research robot. Getting fired cancels scrap orders that haven't arrived, like gear orders.
+
 ## Making
 1. Go to an idle robot's bench with nothing in your hands.
 2. Press **E** and choose the gear. The robot is now busy.

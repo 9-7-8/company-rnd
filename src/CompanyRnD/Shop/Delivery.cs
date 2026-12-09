@@ -14,25 +14,31 @@ namespace CompanyRnD
         public static List<string> Orders = new List<string>();
         /// <summary>On the dropship that's landing or landed.</summary>
         public static readonly List<string> Aboard = new List<string>();
+        /// <summary>CRD SCRAP orders: they wait for a landing at the Company (her words: "arrives the next time the ship lands
+        /// at Gordion, on a store dropship").</summary>
+        public static List<string> ScrapOrders = new List<string>();
+        public static readonly List<string> AboardScrap = new List<string>();
+        static int WaitingHere => Orders.Count + (Research.AtCompany ? ScrapOrders.Count : 0);
 
         public static void StartSession()
         {
             Orders = Net.IsHost ? new List<string>(Store.S.Orders) : new List<string>();
-            Aboard.Clear();
+            ScrapOrders = Net.IsHost ? new List<string>(Store.S.ScrapOrders) : new List<string>();
+            Aboard.Clear(); AboardScrap.Clear();
             Changed();
         }
 
         /// <summary>Everyone's terminal shows how many are on the way.</summary>
-        public static void Changed() { if (Net.IsHost) Store.S.OnTheWay = Orders.Count + Aboard.Count; }
+        public static void Changed() { if (Net.IsHost) Store.S.OnTheWay = Orders.Count + Aboard.Count + ScrapOrders.Count + AboardScrap.Count; }
 
         /// <summary>The game saves credits only in orbit. Orders are written down only then too, so quitting on a moon
         /// can't give the credits back and keep the order (or the other way round).</summary>
         public static void OnGameSaved()
         {
-            if (StartOfRound.Instance != null && StartOfRound.Instance.inShipPhase) Store.S.Orders = new List<string>(Orders);
+            if (StartOfRound.Instance != null && StartOfRound.Instance.inShipPhase) { Store.S.Orders = new List<string>(Orders); Store.S.ScrapOrders = new List<string>(ScrapOrders); }
         }
 
-        public static void OnFired() { Orders.Clear(); Aboard.Clear(); Store.S.Orders.Clear(); Changed(); } // as the game does with its own
+        public static void OnFired() { Orders.Clear(); Aboard.Clear(); Store.S.Orders.Clear(); ScrapOrders.Clear(); AboardScrap.Clear(); Store.S.ScrapOrders.Clear(); Changed(); } // as the game does with its own
 
         static void Tell() { Changed(); Net.BroadcastState(); }
 
@@ -43,7 +49,7 @@ namespace CompanyRnD
             /// (20 s for the first order, otherwise 40 s).</summary>
             static void Postfix(ItemDropship __instance)
             {
-                if (!Net.IsHost || Orders.Count == 0 || __instance.deliveringOrder) return;
+                if (!Net.IsHost || WaitingHere == 0 || __instance.deliveringOrder) return;
                 var term = __instance.terminalScript; var sor = __instance.playersManager;
                 if (term == null || sor == null || !sor.shipHasLanded) return;
                 if (term.orderedItemsFromTerminal.Count > 0 || term.orderedVehicleFromTerminal != -1) return; // it's already coming
@@ -59,9 +65,10 @@ namespace CompanyRnD
             static void Postfix()
             {
                 if (!Net.IsHost) return;
-                Aboard.Clear(); // anything left from before is gone, like the game's own
+                Aboard.Clear(); AboardScrap.Clear(); // anything left from before is gone, like the game's own
                 Aboard.AddRange(Orders);
                 Orders.Clear();
+                if (Research.AtCompany) { AboardScrap.AddRange(ScrapOrders); ScrapOrders.Clear(); }
                 TestLog.Log("SHOP", $"dropship_landing items={Aboard.Count}");
                 Tell();
             }
@@ -74,12 +81,15 @@ namespace CompanyRnD
 
             static void Postfix(ItemDropship __instance, bool __state)
             {
-                if (!__state || !Net.IsHost || Aboard.Count == 0) return;
+                if (!__state || !Net.IsHost || Aboard.Count + AboardScrap.Count == 0) return;
                 var spots = __instance.itemSpawnPositions;
                 var parent = __instance.playersManager.propsContainer;
                 int put = 0;
-                foreach (var name in Aboard)
+                var scrap = new HashSet<int>(Enumerable.Range(Aboard.Count, AboardScrap.Count));
+                var all = Aboard.Concat(AboardScrap).ToList();
+                for (int k = 0; k < all.Count; k++)
                 {
+                    var name = all[k];
                     var item = StartOfRound.Instance.allItemsList.itemsList.FirstOrDefault(i => i != null && i.itemName == name);
                     if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"Dropship: no item called {name}; not delivered"); continue; }
                     // the same steps the game uses for its own
@@ -88,9 +98,10 @@ namespace CompanyRnD
                     var no = go.GetComponent<NetworkObject>();
                     no.Spawn();
                     no.TrySetParent(parent);
+                    if (scrap.Contains(k)) ScrapShop.GiveValue(go.GetComponent<GrabbableObject>());
                 }
-                TestLog.Log("SHOP", $"dropship_opened delivered={put}/{Aboard.Count}");
-                Aboard.Clear();
+                TestLog.Log("SHOP", $"dropship_opened delivered={put}/{all.Count} scrap={AboardScrap.Count}");
+                Aboard.Clear(); AboardScrap.Clear();
                 Tell();
             }
         }
@@ -100,9 +111,9 @@ namespace CompanyRnD
         {
             static void Postfix()
             {
-                if (!Net.IsHost || Aboard.Count == 0) return;
-                int lost = Aboard.Count;
-                Aboard.Clear();
+                if (!Net.IsHost || Aboard.Count + AboardScrap.Count == 0) return;
+                int lost = Aboard.Count + AboardScrap.Count;
+                Aboard.Clear(); AboardScrap.Clear();
                 Net.NoticeAll($"The dropship left with {lost} Company R&D item{(lost == 1 ? "" : "s")} nobody collected. They can't be refunded.");
                 Tell();
             }

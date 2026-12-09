@@ -157,6 +157,68 @@ namespace CompanyRnD
         /// <summary>CRD STORE: a wrong total is refused, a real order is charged and queued (nothing is given yet), and the
         /// dropship comes and opens by itself at the Company with the gear. Passive upgrades aren't sold (permanent once
         /// researched, 2026-12-05); a kit left over from an old save adds nothing on top. The effects list counts down.</summary>
+        /// <summary>CRD SCRAP (5hf, her answer Q41): the list follows the Listed setting (picked up by default), the price is
+        /// PriceTimes x the top value (never a profit), a wrong total is refused, and the dropship brings it at the Company with
+        /// a normal value. Ordered on a moon, it waits for the Company.</summary>
+        static IEnumerator ScrapFlow(Terminal term)
+        {
+            var S = Store.S;
+            var cfg = Plugin.Config2.ScrapListed;
+            var keep = cfg.Value;
+            var keepLists = (new List<string>(S.PickedUpScrap), new List<string>(S.SoldScrap), new List<string>(S.ResearchedScrap));
+            var item = StartOfRound.Instance.allItemsList.itemsList.FirstOrDefault(i => i != null && i.isScrap && i.itemName == "Large axle");
+            if (item == null) { Fail("scrap store", "no Large axle in the game"); yield break; }
+            S.PickedUpScrap.Clear(); S.SoldScrap.Clear(); S.ResearchedScrap.Clear();
+            cfg.Value = ScrapListed.PickedUp;
+            Check("scrap store: empty until something's picked up", () => ScrapShop.Entries().Count == 0 ? null : $"{ScrapShop.Entries().Count} listed");
+            // the host's scan: hold it
+            var held = UsableItems.SpawnByName("Large axle", P.transform.position + P.transform.forward);
+            yield return new WaitForSecondsRealtime(1f);
+            if (held != null) { yield return Runner.GrabReturned(P, held.NetworkObjectId); for (float t = 0; t < 4 && P.currentlyHeldObjectServer != held; t += 0.25f) yield return new WaitForSecondsRealtime(0.25f); }
+            yield return new WaitForSecondsRealtime(2.5f);
+            Check("scrap store: picking it up lists it", () => S.PickedUpScrap.Contains("Large axle") && ScrapShop.Find("large axle").Count == 1 ? null : $"picked up: {string.Join(", ", S.PickedUpScrap)}");
+            if (held != null) { if (P.currentlyHeldObjectServer == held) { P.DiscardHeldObject(); yield return new WaitForSecondsRealtime(1f); } if (held.NetworkObject.IsSpawned) held.NetworkObject.Despawn(true); }
+            S.SoldScrap.Add("Gold bar"); S.ResearchedScrap.Add("Bottles");
+            cfg.Value = ScrapListed.Sold;
+            Check("scrap store: Sold lists only sold scrap", () => string.Join(",", ScrapShop.Entries().Select(e => e.Name)) == "Gold bar" ? null : string.Join(", ", ScrapShop.Entries().Select(e => e.Name)));
+            cfg.Value = ScrapListed.Researched;
+            Check("scrap store: Researched lists only researched scrap", () => string.Join(",", ScrapShop.Entries().Select(e => e.Name)) == "Bottles" ? null : string.Join(", ", ScrapShop.Entries().Select(e => e.Name)));
+            cfg.Value = ScrapListed.SoldOrResearched;
+            Check("scrap store: SoldOrResearched lists both", () => ScrapShop.Entries().Count == 2 ? null : string.Join(", ", ScrapShop.Entries().Select(e => e.Name)));
+            cfg.Value = ScrapListed.All;
+            int scrapKinds = StartOfRound.Instance.allItemsList.itemsList.Where(i => i != null && i.isScrap && i.spawnPrefab != null && i.maxValue > 0).Select(i => i.itemName).Distinct().Count();
+            Check("scrap store: All lists every scrap but the broken robot", () => ScrapShop.Entries().Count == scrapKinds - 1 && !ScrapShop.Entries().Any(e => e.Name == BrokenRobotItem.ItemName) ? null : $"{ScrapShop.Entries().Count} of {scrapKinds}");
+            var dear = StartOfRound.Instance.allItemsList.itemsList.Where(i => i != null && i.isScrap && i.maxValue > 0 && i.spawnPrefab != null && i.itemName != BrokenRobotItem.ItemName)
+                .FirstOrDefault(i => ScrapShop.PriceOf(i) < i.maxValue * RoundManager.Instance.scrapValueMultiplier);
+            Check("scrap store: no scrap is worth more than it costs", () => dear == null ? null : $"{dear.itemName}: ${ScrapShop.PriceOf(dear)}, worth up to {dear.maxValue * RoundManager.Instance.scrapValueMultiplier:0}");
+            cfg.Value = ScrapListed.Off;
+            Check("scrap store: Off lists nothing", () => ScrapShop.Entries().Count == 0 ? null : "something's listed");
+            cfg.Value = ScrapListed.PickedUp;
+            int price = ScrapShop.PriceOf(item);
+            Check("scrap store: Large axle costs 10 times its top value", () => price == Mathf.RoundToInt(item.maxValue * 0.4f * 10f) ? null : $"${price}");
+            Note($"scrap store: Large axle ${price} (values {item.minValue * 0.4f:0} to {item.maxValue * 0.4f:0})");
+
+            Delivery.ScrapOrders.Clear();
+            Research.Handle(new Request { Type = "buyscrap", Item = "Large axle", Value = 2, Slot = price * 2 + 1 }, Me);
+            Check("scrap store: refuses an order whose price changed", () => term.groupCredits == 5000 && Delivery.ScrapOrders.Count == 0 ? null : $"credits {term.groupCredits}, {Delivery.ScrapOrders.Count} ordered");
+            var old = new HashSet<GrabbableObject>(UnityEngine.Object.FindObjectsOfType<GrabbableObject>());
+            Research.Handle(new Request { Type = "buyscrap", Item = "Large axle", Value = 2, Slot = price * 2 }, Me);
+            yield return new WaitForSecondsRealtime(1f);
+            Check("scrap store: charged and ordered", () => term.groupCredits == 5000 - price * 2 && Delivery.ScrapOrders.Count + Delivery.AboardScrap.Count == 2 ? null : $"credits {term.groupCredits}, {Delivery.ScrapOrders.Count} waiting");
+            var came = new List<GrabbableObject>();
+            for (float t = 0; t < 120 && came.Count < 2; t += 1f)
+            {
+                yield return new WaitForSecondsRealtime(1f);
+                came = UnityEngine.Object.FindObjectsOfType<GrabbableObject>().Where(x => !old.Contains(x) && x.itemProperties.itemName == "Large axle").ToList();
+            }
+            Check("scrap store: the dropship brings it at the Company", () => came.Count == 2 ? null : $"{came.Count} after 2 minutes ({Delivery.ScrapOrders.Count} waiting, {Delivery.AboardScrap.Count} aboard)");
+            Check("scrap store: it has a normal value", () => came.All(c => c.scrapValue >= Mathf.FloorToInt(item.minValue * RoundManager.Instance.scrapValueMultiplier) && c.scrapValue <= Mathf.CeilToInt(item.maxValue * RoundManager.Instance.scrapValueMultiplier) && c.scrapValue < price) ? null : string.Join(", ", came.Select(c => c.scrapValue)));
+            Check("scrap store: researchable", () => came.Count > 0 && Runner.Researchable(came[0]) ? null : "can't be researched");
+            foreach (var c in came) if (c != null && c.NetworkObject.IsSpawned) c.NetworkObject.Despawn(true);
+            cfg.Value = keep;
+            S.PickedUpScrap.Clear(); S.PickedUpScrap.AddRange(keepLists.Item1); S.SoldScrap.Clear(); S.SoldScrap.AddRange(keepLists.Item2); S.ResearchedScrap.Clear(); S.ResearchedScrap.AddRange(keepLists.Item3);
+        }
+
         static IEnumerator BuyFlow(GearDef g, Terminal term)
         {
             var S = Store.S;
@@ -255,6 +317,8 @@ namespace CompanyRnD
             var term = UnityEngine.Object.FindObjectOfType<Terminal>();
             term.groupCredits = 5000; term.SyncGroupCreditsClientRpc(5000, term.numberOfItemsInDropship);
             yield return BuyFlow(g, term);
+            term.groupCredits = 5000; term.SyncGroupCreditsClientRpc(5000, term.numberOfItemsInDropship);
+            yield return ScrapFlow(term);
 
             Research.Handle(new Request { Type = "make", Robot = 0, GearId = g.Id }, Me);
             Check("make starts", () => S.Robots[0].Making?.GearId == g.Id ? null : "robot isn't making it");

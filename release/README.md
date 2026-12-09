@@ -54,6 +54,7 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 - **"Flashlight battery runs out too fast" / "dying to fall damage" / "can't find the exit":** research longer-lasting flashlights, Featherfall and the Wayfinder.
 - **"Need more weapons in Lethal Company":** a hammer, grenades, mines, an SMG and three ray guns.
 - **"How do I buy a shotgun or knife in Lethal Company?":** research them once, then CRD STORE sells them with no limit.
+- **"Can't find the scrap I need to research":** buy it with CRD SCRAP on the terminal; it comes on the dropship at the Company.
 - **"Want progression like Lategame Upgrades, but earned with scrap":** researched upgrades are permanent and work for the whole crew. It's tested alongside Lategame Upgrades, and similar effects stack.
 - **"Modded scrap is useless besides selling":** popular scrap mods have hand-picked research uses, and all other modded scrap gets uses from its name.
 
@@ -86,7 +87,7 @@ Settings are in `BepInEx/config/nine78.companyrnd.cfg`. With LethalConfig instal
 
 ## Testing
 - **Played by hand:** early builds, by one player.
-- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.9.0 (202 of 202), with More Company, Lategame Upgrades, LethalConfig, Coroner and the other popular core mods installed.
+- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.10.0 (216 of 216), with More Company, Lategame Upgrades, LethalConfig, Coroner and the other popular core mods installed.
 - **Automated two-client LAN check of 0.6.1 (2026-12-07):** two copies of the game on one PC: furniture you placed outside at the Company stays hidden for a player who joins while the ship is away (host 8 of 8, client 11 of 11). These are automated checks, not human play.
 - **Automated two-client LAN check of 0.6.0 (2026-12-06):** two copies of the game on one PC: the client hands scrap to the robot, the research finishes, the client confirms it at the bench, and both sides agree on everything checked (host 12 of 12, client 10 of 10). These are automated checks, not human play.
 - **Automated two-client LAN checks (2026-12-02):** two copies of the game on one PC, driven by a test plugin, with 0.5.4: the client joined, the ship landed, the client died on the moon and was alive again in orbit, and both sides recorded the same facts. In a combined pack of all our mods the client couldn't join, which was traced to another of our mods (the Diversity v81 Patch). These are automated checks, not human play. [Logs on GitHub](https://github.com/9-7-8/company-rnd/tree/master/test-logs).
@@ -94,7 +95,7 @@ Settings are in `BepInEx/config/nine78.companyrnd.cfg`. With LethalConfig instal
 
 Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/company-rnd/blob/master/TESTING.md).
 
-<details><summary>Every test run (64)</summary>
+<details><summary>Every test run (66)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -162,5 +163,7 @@ Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/comp
 | 2026-12-09 | 0.8.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD080: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.8.0-lan) | 0 host/client differences; no errors from Company R&D (3 known ones from LethalLevelLoader and the game) |
 | 2026-12-09 | 0.9.0 code | v81 | 1 | Core essentials, Blame Finder | Full self-test with the new set-down checks (test-logs/2026-12-09-0.9.0-full; the run's header says 0.8.0 because the version number was raised after the build, same code) | 202/202: a packed-up turret and landmine go down at the player's feet facing their look, stay off for the delay, switch on, a landmine reacts to monsters, packing up again gives the same value |
 | 2026-12-09 | 0.9.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD090: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.9.0-lan) | 0 host/client differences, 0 reparent errors, no errors from Company R&D |
+| 2026-12-09 | 0.10.0 code | v81 | 1 | Core essentials, Blame Finder | Full self-test with the new scrap store checks (test-logs/2026-12-09-0.10.0-full; header says 0.9.0, the version number was raised after the build, same code) | 216/216: each Listed choice lists the right scrap, the price is 10x the top value and never below what it's worth, a wrong total is refused, the dropship brings two Large axles at the Company with normal values, researchable. Not run: an order made on a moon waiting for the Company |
+| 2026-12-09 | 0.10.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD0100: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.10.0-lan) | 0 host/client differences, 0 reparent errors, no errors from Company R&D |
 
 </details>

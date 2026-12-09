@@ -21,6 +21,8 @@ namespace CompanyRnD
         public ConfigEntry<float> PriceMultiplier;
         public ConfigEntry<int> StartingRobots;
         public ConfigEntry<float> SetDownDelay;
+        public ConfigEntry<ScrapListed> ScrapListed;
+        public ConfigEntry<float> ScrapPriceTimes;
         public ConfigEntry<string> ExtraTags;
 #if DEBUG
         public ConfigEntry<bool> DebugCommands;
@@ -46,6 +48,8 @@ namespace CompanyRnD
             PriceMultiplier = c.Bind("Balance", "PriceMultiplier", 1f, "Multiplies every gear price in CRD STORE (not the (stock) copies). The host's setting applies to everyone.");
             StartingRobots = c.Bind("Balance", "StartingRobots", 1, new ConfigDescription("How many research robots a new game starts with. Only a new save uses it: a save that already exists keeps its robots. The host's setting applies to everyone.", new AcceptableValueRange<int>(1, 50)));
             SetDownDelay = c.Bind("Traps", "SetDownDelay", 10f, new ConfigDescription("Seconds a packed-up turret or landmine you set back down stays switched off, so everyone can clear out. The host's setting applies.", new AcceptableValueRange<float>(0f, 120f)));
+            ScrapListed = c.Bind("Scrap store", "Listed", CompanyRnD.ScrapListed.PickedUp, "Which scrap CRD SCRAP on the terminal sells: PickedUp (scrap anyone in this save has held), Sold (sold to the Company), Researched (researched by a robot), SoldOrResearched, All, or Off. The host's setting applies.");
+            ScrapPriceTimes = c.Bind("Scrap store", "PriceTimes", 10f, new ConfigDescription("CRD SCRAP's price is this many times the scrap's highest normal value, so buying it to sell is never a profit. The host's setting applies.", new AcceptableValueRange<float>(1f, 100f)));
             Spoilers = c.Bind("Interface", "Spoilers", false, "If true, the bench lists every project and its inputs from the start. If false, you only see projects for items you've held at the bench.");
 #if DEBUG
             TestLog = c.Bind("Debug", "TestLog", false, "Write a [RNDTEST] line to the log for everything gear, weapons and research do, so a test run can be checked afterwards. Debug builds only.");

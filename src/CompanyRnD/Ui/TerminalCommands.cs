@@ -16,7 +16,7 @@ namespace CompanyRnD
         {
             var help = __instance.terminalNodes?.allKeywords?.FirstOrDefault(k => k != null && k.word == "help")?.specialKeywordResult;
             if (help == null || help.displayText.Contains(">CRD STORE")) return;
-            const string line = ">CRD STORE\nBuy Company R&D gear, delivered by dropship.\n\n>RND\nCompany R&D: robots, research and what scrap is for.\n\n";
+            const string line = ">CRD STORE\nBuy Company R&D gear, delivered by dropship.\n\n>CRD SCRAP\nBuy scrap for research, delivered at the Company.\n\n>RND\nCompany R&D: robots, research and what scrap is for.\n\n";
             int at = help.displayText.IndexOf("[numberOfItemsOnRoute]");
             help.displayText = at >= 0 ? help.displayText.Insert(at, line) : help.displayText.TrimEnd('\n') + "\n\n" + line;
         }
@@ -38,6 +38,8 @@ namespace CompanyRnD
             if (word != "rnd" && word != "crd") return true;
             var sub = typed.Substring(3).Trim();
             if (sub.StartsWith("store ")) __result = Order(__instance, sub.Substring(6).Trim());
+            else if (sub == "scrap") __result = Node(ScrapShop.ListText());
+            else if (sub.StartsWith("scrap ")) __result = OrderScrap(__instance, sub.Substring(6).Trim());
             else __result = Node(Page(sub));
             return false;
         }
@@ -64,6 +66,26 @@ namespace CompanyRnD
             int pieces = entry.Items.Count * amount;
             confirmNode = Node($"Order {amount} x {entry.Name}?\nTotal: ${total} of your ${term.groupCredits}.\n{entry.About}\n"
                 + $"{pieces} item{(pieces == 1 ? "" : "s")}, delivered by dropship.\n\nPlease CONFIRM or DENY.");
+            return confirmNode;
+        }
+
+        /// <summary>"crd scrap NAME [amount]" (5hf): the confirm page, or what's wrong.</summary>
+        static TerminalNode OrderScrap(Terminal term, string what)
+        {
+            int amount = 1;
+            int gap = what.LastIndexOf(' ');
+            if (gap > 0 && int.TryParse(what.Substring(gap + 1), out var n)) { amount = n; what = what.Substring(0, gap); }
+            TestLog.Log("TERMINAL", $"order_scrap=\"{what}\" amount={amount}");
+            if (amount < 1 || amount > Shop.MaxAmount) return Node($"You can order 1 to {Shop.MaxAmount} at a time.");
+            var found = ScrapShop.Find(what);
+            if (found.Count == 0) return Node($"No scrap for sale matches \"{what}\".\n\nType CRD SCRAP for the list.");
+            if (found.Count > 1) return Node("Which one?\n\n" + string.Join("\n", found.Select(e => "* " + e.Name)) + "\n\nType CRD SCRAP and more of its name.");
+            var entry = found[0];
+            int total = entry.Price * amount;
+            if (term.groupCredits < total) return Node($"You can't afford that.\n{amount} x {entry.Name} costs ${total}. You have ${term.groupCredits}.");
+            order = new Request { Type = "buyscrap", Item = entry.Name, Value = amount, Slot = total };
+            confirmNode = Node($"Order {amount} x {entry.Name}?\nTotal: ${total} of your ${term.groupCredits}.\n"
+                + "It comes by dropship the next time you land at the Company.\n\nPlease CONFIRM or DENY.");
             return confirmNode;
         }
 
@@ -234,6 +256,7 @@ namespace CompanyRnD
                 default:
                     sb.AppendLine("COMPANY R&D\n");
                     sb.AppendLine(">CRD STORE\nBuy gear, delivered by dropship.\n");
+                    sb.AppendLine(">CRD SCRAP\nBuy scrap for research, delivered at the Company.\n");
                     sb.AppendLine(">RND STATUS\nYour research robots and what they're working on.\n");
                     sb.AppendLine(">RND UNLOCKED\nGear you've researched, with level and duration.\n");
                     sb.AppendLine(">RND ITEMS\nWhich scrap researches into what, and where it's found.\n");

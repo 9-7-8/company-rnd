@@ -11,6 +11,7 @@ The **host's** values for these settings are sent to everyone:
 - `PriceMultiplier`
 - `StartingRobots`
 - `SetDownDelay`
+- `Listed` and `PriceTimes` (scrap store)
 
 The host's values also count for everything in `Getting fired`.
 
@@ -30,6 +31,8 @@ The `Interface` settings only affect your own game.
 | Balance | `PriceMultiplier` | `1` | Multiplies gear prices, but not (stock) items |
 | Balance | `StartingRobots` | `1` | How many research robots a new game starts with (1 to 50). A save that already exists keeps its robots |
 | Traps | `SetDownDelay` | `10` | Seconds a packed-up turret or landmine you set back down stays off before it switches on (0 to 120). The host's value counts |
+| Scrap store | `Listed` | `PickedUp` | Which scrap `CRD SCRAP` sells: `PickedUp`, `Sold`, `Researched`, `SoldOrResearched`, `All` or `Off`. See [Buying and making gear](Buying-and-Making-Gear.md). The host's value counts |
+| Scrap store | `PriceTimes` | `10` | `CRD SCRAP`'s price is this many times the scrap's highest normal value (1 to 100). The host's value counts |
 | Upgrades | `BuyStockVersion` | `false` | Also sells (stock) items without upgrades in `CRD STORE`. Read the warning below first. Restart the game to apply it. |
 | Interface | `Spoilers` | `false` | Shows every recipe in the bench menu, and shows more on the terminal and in tips |
 | Interface | `HeadlampKey` | `H` | Turns your Headlamp on or off |

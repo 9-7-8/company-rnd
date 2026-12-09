@@ -38,6 +38,7 @@ namespace CompanyRnD
                         FinishQuota = FinishQuotaFor(1), CancelAllowed = true,
                     };
                     if (!S.SeenItems.Contains(r.Item)) S.SeenItems.Add(r.Item);
+                    ScrapShop.Researched(r.Item);
                     Net.ReplyTo(sender, new Reply { Type = "consume", Slot = r.Slot, Item = r.Item, NetId = r.NetId });
                     Net.NoticeAll($"{robot.Name} started researching {g.Name} ({TrackName(r.Track)}).");
                     TestLog.Log("RESEARCH", $"start robot={r.Robot} gear={g.Id} track={r.Track} item=\"{r.Item}\" finish_quota={robot.Current.FinishQuota}");
@@ -182,6 +183,13 @@ namespace CompanyRnD
                     if (have == 1) ready.Remove(g.Id); else ready[g.Id] = have - 1;
                     Give(r.Player, g, p);
                     Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"You took {g.Name} ({DurationName(g, p.DurationLevel)})." });
+                    break;
+                }
+
+                case "buyscrap":
+                {
+                    // CRD SCRAP: any scrap, delivered at the Company (5hf)
+                    if (!ScrapShop.Buy(r, sender)) return;
                     break;
                 }
 

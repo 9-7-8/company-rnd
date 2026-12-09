@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.0 (2026-12-09)
+- **New: buy scrap at the terminal, for research.** `CRD SCRAP` lists scrap and `CRD SCRAP <name> <amount>` orders it. It comes by dropship the next time you land at the Company. It costs 10 times its highest normal value, so selling it back is never worth it (`[Scrap store] PriceTimes`). Which scrap is listed is a setting, `[Scrap store] Listed`: scrap anyone has picked up (default), sold, researched, sold or researched, all, or off.
+
 ## 0.9.0 (2026-12-09)
 - **New: set a packed-up turret or landmine back down.** Hold it on a moon and hold the interact key: it goes down at your feet, facing where you look, stays off for a few seconds so everyone can clear out (`[Traps] SetDownDelay`, default 10), then switches on. A landmine you set also goes off under monsters. Packing it up again gives back the same item, worth the same.
 

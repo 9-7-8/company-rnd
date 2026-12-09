@@ -57,6 +57,7 @@ namespace CompanyRnD
             ConfirmReminder.Tick(atBase);
             if (atBase && p != null) Decide(p);
             TrapItems.Tick(atBase ? null : p);
+            ScrapShop.HostTick();
             ApplyTips(p);
         }
 
