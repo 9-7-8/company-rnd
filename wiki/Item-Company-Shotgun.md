@@ -7,23 +7,23 @@
 
 *Taken in the game (v81) with an extra light. It uses the game's own model.*
 
-It gives you the game's own Shotgun and 2 Ammo.
+It gives you the game's own Shotgun, loaded. More shells are their own research: [Shotgun Shells](Item-Shotgun-Shells.md). Its price is worked out from its damage, like every weapon: see [Weapons](Weapons.md).
 
 ## At a glance
 |  | Default |
 |---|---|
 | Type | [Weapons](Weapons.md) |
-| Price | 250 credits |
+| Price | 666 credits |
 | Unlock first | Nothing |
 | To unlock it | 1 accepted piece (below) |
-| What you get | Shotgun and 2 Ammo |
+| What you get | A loaded Shotgun |
 | Upgrade paths | Yield |
 
 ## How to get it
 1. **Unlock it.** Research one piece of anything listed under *What you can research it with*, at a bench at the Company.
 2. **Get one.** Buy it with `CRD STORE` on the ship's terminal, or have a robot make it for free. Bought items come by dropship. Robot-made ones appear at your feet when you take them from the bench.
 
-**Price:** 250 x `PriceMultiplier` (default 1). Upgrades don't change it. See [Buying and making gear](Buying-and-Making-Gear.md).
+**Price:** 666 x `PriceMultiplier` (default 1). Upgrades don't change it. See [Buying and making gear](Buying-and-Making-Gear.md).
 
 ## What you can research it with
 These are all the vanilla and Company R&D items in the mod's lists that work, with default settings and no other mods. **Any of them can be mixed.** They all work for the unlock and for its upgrade path.
@@ -58,25 +58,25 @@ These tables use the default settings. *Pieces* means accepted items. Each finis
 ### Yield
 You get more from each purchase, for the same price. Each robot batch makes more too.
 
-| Level | Pieces for this step | Total pieces | Shotguns from each purchase | Ammo from each purchase | Made in each robot batch |
-|---|---|---|---|---|---|
-| 0 | Start | 0 | 1 | 2 | 1 per player |
-| 1 | 1 | 1 | 2 | 4 | 1 per player + 1 |
-| 2 | 2 | 3 | 3 | 6 | 1 per player + 2 |
-| 3 | 4 | 7 | 4 | 8 | 1 per player + 3 |
-| 4 | 8 | 15 | 5 | 10 | 1 per player + 4 |
-| 5 | 16 | 31 | 6 | 12 | 1 per player + 5 |
-| 6 | 32 | 63 | 7 | 14 | 1 per player + 6 |
-| 7 | 64 | 127 | 8 | 16 | 1 per player + 7 |
-| 8 | 128 | 255 | 9 | 18 | 1 per player + 8 |
-| 9 | 256 | 511 | 10 | 20 | 1 per player + 9 |
-| 10 | 512 | 1,023 | 11 | 22 | 1 per player + 10 |
+| Level | Pieces for this step | Total pieces | Shotguns from each purchase | Made in each robot batch |
+|---|---|---|---|---|
+| 0 | Start | 0 | 1 | 1 per player |
+| 1 | 1 | 1 | 2 | 1 per player + 1 |
+| 2 | 2 | 3 | 3 | 1 per player + 2 |
+| 3 | 4 | 7 | 4 | 1 per player + 3 |
+| 4 | 8 | 15 | 5 | 1 per player + 4 |
+| 5 | 16 | 31 | 6 | 1 per player + 5 |
+| 6 | 32 | 63 | 7 | 1 per player + 6 |
+| 7 | 64 | 127 | 8 | 1 per player + 7 |
+| 8 | 128 | 255 | 9 | 1 per player + 8 |
+| 9 | 256 | 511 | 10 | 1 per player + 9 |
+| 10 | 512 | 1,023 | 11 | 1 per player + 10 |
 
 **It goes on after level 10, with no limit.** The step to level 11 takes 1,024 pieces. Each later step takes 2 times as many, up to 1,000,000 pieces for one step.
 
 ## How it works with other things
 - **[Shotgun](Item-Shotgun.md) upgrades:** its damage, shell and reload upgrades also apply to this gun. They're researched separately from the Company Shotgun's yield path.
-- **Yield:** each level adds another Shotgun and 2 more Ammo to each purchase. For robots, each level adds one more set to a batch.
+- **Yield:** each level adds another Shotgun to each purchase. For robots, each level adds one more set to a batch.
 - **[Freeze Ray](Item-Freeze-Ray.md):** frozen enemies take double damage from hits that use the game's normal enemy-hit function. The mod's notes say this includes guns, but we haven't confirmed it for the Shotgun.
 
 ## Related pages

@@ -27,7 +27,7 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 
 ![The LIDAR Pulse lighting up the walls of a dark facility corridor with pale blue dots](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/lidar-pulse-in-use.jpg)
 
-**Weapons:** a Breaching Hammer that smashes locked doors open, a throwable Portable Mine (research it from a real landmine), a Frag Grenade, a Turret SMG reprogrammed from a turret you dragged home, an Arc Rifle, a Shrink Ray that makes enemies easier to catch, and a Freeze Ray: enough hits freeze an enemy solid, and frozen enemies take double damage.
+**Weapons:** a Breaching Hammer that smashes locked doors open, a throwable Portable Mine (research it from a real landmine), a Frag Grenade, a Turret SMG reprogrammed from a turret you dragged home, an Arc Rifle, a Shrink Ray that makes enemies easier to catch, and a Freeze Ray: enough hits freeze an enemy solid, and frozen enemies take double damage. **Research the game's own weapons too** (the shotgun, its shells and the kitchen knife, plus WiseWeapons' and SCPWeapons' if you have them), then buy as many as you like, priced by how much damage they do.
 
 ![A Hoarding bug turned blue by the Freeze Ray](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/items/freeze-ray-in-use.jpg)
 
@@ -53,6 +53,7 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 - **"Upgrade my shovel / shotgun / flashlight in Lethal Company":** every vanilla item has upgrade paths, with no cap.
 - **"Flashlight battery runs out too fast" / "dying to fall damage" / "can't find the exit":** research longer-lasting flashlights, Featherfall and the Wayfinder.
 - **"Need more weapons in Lethal Company":** a hammer, grenades, mines, an SMG and three ray guns.
+- **"How do I buy a shotgun or knife in Lethal Company?":** research them once, then CRD STORE sells them with no limit.
 - **"Want progression like Lategame Upgrades, but earned with scrap":** researched upgrades are permanent and work for the whole crew. It's tested alongside Lategame Upgrades, and similar effects stack.
 - **"Modded scrap is useless besides selling":** popular scrap mods have hand-picked research uses, and all other modded scrap gets uses from its name.
 
@@ -85,7 +86,7 @@ Settings are in `BepInEx/config/nine78.companyrnd.cfg`. With LethalConfig instal
 
 ## Testing
 - **Played by hand:** early builds, by one player.
-- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.6.1 (175 of 175), with More Company, Lategame Upgrades, LethalConfig, Coroner and the other popular core mods installed.
+- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.8.0 (187 of 187), with More Company, Lategame Upgrades, LethalConfig, Coroner and the other popular core mods installed.
 - **Automated two-client LAN check of 0.6.1 (2026-12-07):** two copies of the game on one PC: furniture you placed outside at the Company stays hidden for a player who joins while the ship is away (host 8 of 8, client 11 of 11). These are automated checks, not human play.
 - **Automated two-client LAN check of 0.6.0 (2026-12-06):** two copies of the game on one PC: the client hands scrap to the robot, the research finishes, the client confirms it at the bench, and both sides agree on everything checked (host 12 of 12, client 10 of 10). These are automated checks, not human play.
 - **Automated two-client LAN checks (2026-12-02):** two copies of the game on one PC, driven by a test plugin, with 0.5.4: the client joined, the ship landed, the client died on the moon and was alive again in orbit, and both sides recorded the same facts. In a combined pack of all our mods the client couldn't join, which was traced to another of our mods (the Diversity v81 Patch). These are automated checks, not human play. [Logs on GitHub](https://github.com/9-7-8/company-rnd/tree/master/test-logs).
@@ -93,7 +94,7 @@ Settings are in `BepInEx/config/nine78.companyrnd.cfg`. With LethalConfig instal
 
 Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/company-rnd/blob/master/TESTING.md).
 
-<details><summary>Every test run (57)</summary>
+<details><summary>Every test run (62)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -154,5 +155,10 @@ Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/comp
 | 2026-12-07 | 0.6.2 code | v81 | 2 (automated LAN, one PC) | MP-5gj: Core essentials, Modpack Harmonizer 0.1.20, Blame Finder, Pegasus 0.3.1 | `--rnd-mp-items` (5gj) with parent syncing left on as in 0.6.1 (`--rnd-keep-parent-sync`): the host lays out 9 kinds of our items (teleporter core, thruster, gear, kit, specimen, sample, trap part, broken robot, weapon copy); the client picks each up, carries it into the ship and drops it; both check after take-off; the client picks one up again in orbit (test-logs/2026-12-07-5gj-items-lan/crd-before; run 1, crd-before-run1, had a test fault: the row ran into the ship) | Client: 16 "Only the server can reparent NetworkObjects" errors, one or two per item picked up (the bug); host 0 |
 | 2026-12-07 | 0.6.2 code | v81 | 2 (automated LAN, one PC) | Same | `--rnd-mp-items` with the fix (crd-after) | Host 19/19, client 39/39, 0 reparent errors on either side; every item went with the ship |
 | 2026-12-07 | 0.6.2 code | v81 | 1 | Core essentials, Modpack Harmonizer 0.1.20, Blame Finder | Full self-test (test-logs/2026-12-07-0.6.2-core) | 175/175 |
+| 2026-12-09 | 0.8.0 code | v81 | 1 | Core essentials, Blame Finder | `--rnd-mines` (5ho): three landings on Offense in the mines (test-logs/2026-12-09-0.8.0-mines) | All passed: each landing had a broken robot, none in the first room (above the game's own line, the elevator top minus 4 m), the placed one on navmesh 11 to 19 m walk from the elevator's bottom; no errors from Company R&D |
+| 2026-12-09 | 0.8.0 code | v81 | 1 | Core essentials, Blame Finder | `--rnd-weapons` (5he), no weapon mods (test-logs/2026-12-09-0.8.0-weapons) | 16/16: the price curve goes through the shovel ($30) and the shotgun ($666); Company Knife $65, Shotgun Shells $20, Company Shotgun $666; not in CRD STORE before research, listed after; each comes out as the game's item |
+| 2026-12-09 | 0.8.0 code | v81 | 1 | Core essentials, Blame Finder, WiseWeapons, SCPWeapons | `--rnd-weapons` with both weapon mods (test-logs/2026-12-09-0.8.0-weapons-mods) | 28/28: Crowbar, Metal Pipe, Wooden Axe $30, Hand Grenade $24, Chef's Knife $65, Invincible Katana $5 added and spawned; 0 errors in the log |
+| 2026-12-09 | 0.8.0 code | v81 | 1 | Core essentials, Blame Finder | Full self-test (test-logs/2026-12-09-0.8.0-full) | 187/187 |
+| 2026-12-09 | 0.8.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD080: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.8.0-lan) | 0 host/client differences; no errors from Company R&D (3 known ones from LethalLevelLoader and the game) |
 
 </details>

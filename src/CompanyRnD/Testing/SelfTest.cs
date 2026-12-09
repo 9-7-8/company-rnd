@@ -94,6 +94,20 @@ namespace CompanyRnD
                 Finish();
                 yield break;
             }
+            if (WeaponsTest)
+            {
+                yield return new WaitForSecondsRealtime(5f);
+                yield return WeaponsRun();
+                Finish();
+                yield break;
+            }
+            if (Mines)
+            {
+                yield return new WaitForSecondsRealtime(5f);
+                yield return MinesRun();
+                Finish();
+                yield break;
+            }
             if (Arrivals)
             {
                 yield return new WaitForSecondsRealtime(5f);

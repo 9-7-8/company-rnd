@@ -153,9 +153,13 @@ namespace CompanyRnD
                 Items = new[] { "Easter egg" }, Tags = new[] { "explosive" }, Requires = "mine", BasePrice = 40, MaxEffect = 0, SpawnItem = Weapons.FragName,
                 DescribeLevel = l => $"kills within {2 + 0.5f * l:0.#} m, hurts within {5 + l:0.#} m" },
             new GearDef {
-                Id = "shotgun", Name = "Company Shotgun", Effect = "A shotgun from the Company, with shells.",
-                Items = new[] { "Shotgun", "Ammo" }, BasePrice = 250, MaxEffect = 1, SpawnItem = "Shotgun", SpawnExtra = "Ammo", SpawnExtraCount = 2,
-                DescribeLevel = l => "a shotgun and two shells" },
+                // priced like every weapon (5he, her Q40 answer): Buyable Shotgun Plus's $666 is one of the two points the prices
+                // are worked out from; shells are their own research now (WeaponResearch)
+                Id = "shotgun", Name = "Company Shotgun", Effect = "The game's double-barrel shotgun, loaded. Shotgun Shells are researched on their own.",
+                Items = new[] { "Shotgun", "Ammo" }, BasePrice = WeaponResearch.PriceOf(WeaponResearch.ShotgunDamage, WeaponResearch.ShotgunSeconds), MaxEffect = 1, SpawnItem = "Shotgun",
+                DescribeLevel = l => "a loaded shotgun" },
+            WeaponResearch.VanillaDef("knife"),
+            WeaponResearch.VanillaDef("shells"),
             new GearDef {
                 Id = "smg", Name = "Turret SMG", Effect = "A reprogrammed turret. Low damage, but enemies flinch back. Runs on a battery.",
                 Items = new[] { "Shotgun", TrapItems.TurretName }, Tags = new[] { "electronic" }, BasePrice = 150, MaxEffect = 1, Battery = 0.04f, Cooldown = 0.15f, ModelFrom = "Turret",

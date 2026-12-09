@@ -175,6 +175,10 @@
    "id": "7076"
   },
   {
+   "file": "Item-Company-Knife.md",
+   "title": "Item: Company Knife"
+  },
+  {
    "file": "Item-Company-Shotgun.md",
    "title": "Item: Company Shotgun",
    "id": "7077"
@@ -358,6 +362,10 @@
    "file": "Item-Shotgun.md",
    "title": "Item: Shotgun",
    "id": "7113"
+  },
+  {
+   "file": "Item-Shotgun-Shells.md",
+   "title": "Item: Shotgun Shells"
   },
   {
    "file": "Item-Shovel.md",

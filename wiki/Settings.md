@@ -146,6 +146,8 @@ Every section has `Enabled`. Each path listed here also has two settings, a Gain
 | `Gear - Portable Mine` | Yield |
 | `Gear - Frag Grenade` | Effect, Yield |
 | `Gear - Company Shotgun` | Yield |
+| `Gear - Company Knife` | Yield |
+| `Gear - Shotgun Shells` | Yield |
 | `Gear - Turret SMG` | Cooldown |
 | `Gear - Arc Rifle` | Effect, Cooldown |
 | `Gear - Shrink Ray` | Effect, Cooldown |

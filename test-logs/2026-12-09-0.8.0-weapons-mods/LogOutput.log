@@ -1,0 +1,2069 @@
+[Message:   BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] Loaded 1 patcher method from [BaconMemory.Preloader 1.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.MonoMod.AutoHookGenPatcher 1.1.1.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [Hamunii.DetourContext.Dispose_Fix 1.0.9.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [LethalLevelLoader.Patcher 1.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [MonkeyInjectionLibrary 1.0.3.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [0.com.github.MonoDetour.BepInEx.5 0.7.19.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [ModpackHarmonizer.Preloader 0.1.24.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInExFasterLoadAssetBundles 1.2.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [FixPluginTypesSerialization 1.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.MonoMod.HookGenPatcher 1.2.1.0]
+[Info   :   BepInEx] 11 patcher plugins loaded
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :   Console] [MonoMod] 
+[Info   :AutoHookGenPatcher] [RunHookGen] Starting HookGenerator for MMHOOK_Unity.Netcode.Runtime.dll
+[Info   :   Console] Reading input file into module.
+[Info   :   Console] [MonoMod] 
+[Info   :AutoHookGenPatcher] [RunHookGen] Starting HookGenerator for MMHOOK_BepInEx.dll
+[Info   :   Console] Reading input file into module.
+[Info   :AutoHookGenPatcher] [RunHookGen] Starting HookGenerator for MMHOOK_Unity.TextMeshPro.dll
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :   Console] [MonoMod] 
+[Info   :AutoHookGenPatcher] [RunHookGen] Starting HookGenerator for MMHOOK_DunGen.dll
+[Info   :   Console] Reading input file into module.
+[Info   :AutoHookGenPatcher] [RunHookGen] Starting HookGenerator for MMHOOK_Assembly-CSharp.dll
+[Info   :AutoHookGenPatcher] [RunHookGen] HookGen done for MMHOOK_BepInEx.dll
+[Info   :AutoHookGenPatcher] [RunHookGen] HookGen done for MMHOOK_DunGen.dll
+[Info   :AutoHookGenPatcher] [RunHookGen] HookGen done for MMHOOK_Unity.TextMeshPro.dll
+[Info   :AutoHookGenPatcher] [RunHookGen] HookGen done for MMHOOK_Unity.Netcode.Runtime.dll
+[Info   :AutoHookGenPatcher] [RunHookGen] HookGen done for MMHOOK_Assembly-CSharp.dll
+[Info   :HookGenPatcher] Previous MMHOOK location found. Using that location to save instead.
+[Info   :HookGenPatcher] Already ran for this version, reusing that file.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :HookGenPatcher] Starting HookGenerator
+[Info   :HookGenPatcher] Done.
+[Info   :FixPluginTypesSerialization] Running under Unity v2022.3.62
+[Info   :FixPluginTypesSerialization] Found offsets for current version, using them.
+[Info   :     Trace] [LethalLevelLoader.Patcher] Initializing...
+[Info   :InjectionLibrary] Preloader Started
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Info   :InjectionLibrary] Searching assemblies with injections
+[Warning:InjectionLibrary] Assembly "TeamXiaolan-DawnLib\DawnLib\com.github.teamxiaolan.dawnlib.interfaces.dll" does not have a InjectionIdentifierAttribute, this is deprecated behavior and will be removed in a future release.
+[Info   :InjectionLibrary] Extracting injections
+[Info   :InjectionLibrary] Found 1 assemblies that require Injections
+[Info   :   BepInEx] Patching [Assembly-CSharp] with [InjectionLibrary.Preloader]
+[Info   :InjectionLibrary] Patching Assembly-CSharp.dll
+[Info   :   BepInEx] Patching [DunGen] with [InjectionLibrary.Preloader]
+[Info   :InjectionLibrary] Patching DunGen.dll
+[Info   :     Trace] [LethalLevelLoader.Patcher] Patching...
+[Info   :     Trace] [LethalLevelLoader.Patcher] Done!
+[Info   :InjectionLibrary] Preloader Finished
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Info   :     Trace] [LethalLevelLoader.Patcher] Found Method 'HarmonyLib.Internal.Patching.ILManipulator+<>c__DisplayClass14_0/<ReadBody>g__ReadInstruction|0'!
+[Info   :BaconMemory] Shaders: mods' shaders keep at most 2 chunks of variants unpacked at once
+[Info   :BaconMemory] Sound bundles: 18 new or changed bundles (55 MB) get checked in the background once the main menu is up
+[Info   :BaconMemory] Game sounds: the game's files hold 1281 sounds that unpack into RAM, 771 MB unpacked (listed in 40 ms)
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 28 plugins to load
+[Info   :   BepInEx] Loading [LethalConfig 1.4.6]
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/General/SectionsDefaultClosed"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/General/HideSearchBars"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Int Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Step Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Bool Checkbox"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Enum Dropdown"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Text Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Multiline Text Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Text Input Dropdown"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Hex Color Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Int Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig.ConfigItems.GenericButtonConfigItem"
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "ainavt_lethalconfig_382764412.assetbundle"
+[Debug  :ainavt.lc.lethalconfig] Finished loading assets.
+[Info   :ainavt.lc.lethalconfig] LethalConfig loaded!
+[Info   :   BepInEx] Loading [BaconMemory 1.1.0]
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+System.IO.FileNotFoundException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+File name: 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null'
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+System.TypeLoadException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named loaforcsSoundAPI.SoundPacks.SoundPackDataHandler
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+System.TypeLoadException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+System.TypeLoadException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named loaforcsSoundAPI.SoundPacks.Data.Conditions.Conditional
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+System.TypeLoadException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+System.TypeLoadException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named loaforcsSoundAPI.SoundPacks.Data.SoundReplacementGroup
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+System.TypeLoadException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:0 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:0 
+System.TypeLoadException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named loaforcsSoundAPI.SoundPacks.Data.Conditions.DefaultConditionContext
+[Warning:  HarmonyX] AccessTools.Field: type is null
+[Info   :BaconMemory] BaconMemory 1.1.0 loaded
+[Info   :   BepInEx] Loading [StaticNetcodeLib 1.2.0]
+[Debug  :StaticNetcodeLib] Patching...
+[Debug  :StaticNetcodeLib] Finished patching!
+[Info   :StaticNetcodeLib] Xilophor.StaticNetcodeLib v1.2.0 has loaded!
+[Info   :   BepInEx] Loading [Coroner 2.3.0]
+[Debug  :   Coroner] Injecting patch into PlayerControllerB.DamagePlayerFromOtherClientClientRpc...
+[Debug  :   Coroner] Done.
+[Debug  :   Coroner] Done with all PlayerControllerBDamagePlayerFromOtherClientClientRpcPatch patches.
+[Debug  :   Coroner] Injecting patch #1 into Landmine.SpawnExplosion...
+[Debug  :   Coroner]   Success.
+[Debug  :   Coroner] Injecting patch #2 into Landmine.SpawnExplosion...
+[Debug  :   Coroner]   Success.
+[Debug  :   Coroner] Landmine.SpawnExplosion() injected patches successfully.
+[Debug  :   Coroner] Injecting patch into Turret.Update...
+[Debug  :   Coroner] Done.
+[Info   :   Coroner] Plugin Coroner (com.elitemastereric.coroner) is loaded!
+[Info   :   Coroner] Coroner loading language support: en-us
+[Info   :   Coroner] Loading language data from config folder: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-CRDWeap\BepInEx\config/EliteMasterEric-Coroner
+[Info   :   Coroner] Loading 0 additional language data files from config folder
+[Info   :   Coroner] Success, loaded 89 types of language tags with 342 total entries.
+[Info   :   Coroner] Coroner loading fallback language support: en-us
+[Info   :   Coroner] Loading language data from config folder: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-CRDWeap\BepInEx\config/EliteMasterEric-Coroner
+[Info   :   Coroner] Loading 0 additional language data files from config folder
+[Info   :   Coroner] Success, loaded 89 types of language tags with 342 total entries.
+[Info   :   BepInEx] Loading [PathfindingLib 2.4.2]
+[Info   :   BepInEx] Loading [DawnLib 0.9.27]
+[Debug  :   DawnLib] no DebugLogSource for ReplaceThis.
+[Debug  :   DawnLib] no DebugLogSource for Configs.
+[Debug  :   DawnLib] no DebugLogSource for EntityReplacements.
+[Debug  :   DawnLib] no DebugLogSource for Sounds.
+[Debug  :   DawnLib] no DebugLogSource for Weathers.
+[Debug  :   DawnLib] no DebugLogSource for Enemies.
+[Debug  :   DawnLib] no DebugLogSource for Moons.
+[Debug  :   DawnLib] no DebugLogSource for Items.
+[Debug  :   DawnLib] no DebugLogSource for MapObjects.
+[Debug  :   DawnLib] no DebugLogSource for Unlockables.
+[Debug  :   DawnLib] no DebugLogSource for AssetLoading.
+[Debug  :   DawnLib] no DebugLogSource for Weights.
+[Debug  :   DawnLib] no DebugLogSource for Achievements.
+[Debug  :   DawnLib] no DebugLogSource for Dusk.
+[Debug  :   DawnLib] no DebugLogSource for Progressive.
+[Debug  :   DawnLib] no DebugLogSource for ExtendedTOML.
+[Debug  :   DawnLib] no DebugLogSource for LethalConfig.
+[Debug  :   DawnLib] no DebugLogSource for Pathfinding.
+[Debug  :   DawnLib] no DebugLogSource for Tags.
+[Debug  :   DawnLib] no DebugLogSource for Dungeons.
+[Debug  :   DawnLib] no DebugLogSource for Patching.
+[Debug  :   DawnLib] no DebugLogSource for PersistentDataContainer.
+[Debug  :   DawnLib] no DebugLogSource for SceneManager.
+[Debug  :   DawnLib] no DebugLogSource for SaveManager.
+[Debug  :   DawnLib] no DebugLogSource for NamespacedKeys.
+[Debug  :   DawnLib] no DebugLogSource for StoryLogs.
+[Debug  :   DawnLib] no DebugLogSource for Terminal.
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'BoundedRange'
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'AnimationCurve'
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'NamespacedKey'
+[Debug  :   DawnLib] transpiling Terminal::TextPostProcess with UseFailedNameResults. instructions: 821
+[Info   :   BepInEx] Loading [DawnLib.Compatibility 0.9.27]
+[Info   :DawnLib.Compatibility] com.github.teamxiaolan.dawnlib.compatibility v0.9.27 has loaded!
+[Info   :   BepInEx] Loading [DawnLib.DuskMod 0.9.27]
+[Info   :DawnLib.DuskMod] Doing patches
+[Info   :DawnLib.DuskMod] Running transpiler 'DynamicallyReplaceAudioClips', this transpiler runs on a lot of functions, so this may take a second!
+[Info   :DawnLib.DuskMod] Running transpiler 'DynamicallyReplaceItemProperties', this transpiler runs on a lot of functions, so this may take a second!
+[Info   :DawnLib.DuskMod] Done 'DynamicallyReplaceAudioClips' patching!
+[Info   :DawnLib.DuskMod] Loading assets
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "dawnlibmainnetwork_1531396002.assetbundle"
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "dusklibmain_-184102830.assetbundle"
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "dawnlibmainvanilla_-1840311178.assetbundle"
+[Info   :DawnLib.DuskMod] Registering auto DuskMods!
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "wiseweapons_1604619174.assetbundle"
+[Info   :   DawnLib] AuthorName: DuskWise, ModName: WiseWeapons, Version: 2.1.0.0
+[Debug  :DuskWise.WiseWeapons] Trying to register bundle: WiseWeaponsCont with 4 assets.
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "crowbarassets_-1743287632.assetbundle"
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "metalpipeassets_-33456564.assetbundle"
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "woodenaxeassets_-2035733384.assetbundle"
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "handgrenadeassets_-1821914624.assetbundle"
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "scpweaponsmod_1666350194.assetbundle"
+[Info   :   DawnLib] AuthorName: Xu Xiaolan, ModName: SCPWeapons, Version: 0.1.0
+[Debug  :Xu Xiaolan.SCPWeapons] Trying to register bundle: SCPWeaponsContentContainer with 2 assets.
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "annihilatingkatanaassets_1000543350.assetbundle"
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "frozenknifeassets_1747883316.assetbundle"
+[Info   :DawnLib.DuskMod] com.github.teamxiaolan.dawnlib.dusk v0.9.27 has loaded!
+[Info   :   BepInEx] Loading [SCPWeapons 1.0.0]
+[Info   :SCPWeapons] com.github.xuuxiaolan.scpweapons v1.0.0 has loaded!
+[Info   :   BepInEx] Loading [LethalLib 1.2.0]
+[Info   : LethalLib] LethalLib loaded!!
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "lethallib_744970338.assetbundle"
+[Info   :   BepInEx] Loading [CSync 5.0.1]
+[Info   :     CSync] CSync successfully applied patches.
+[Info   :   BepInEx] Loading [Lethal Company Input Utils 0.7.14]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Lethal Company Input Utils/General/Locale"
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "ui-assets_-250415404.assetbundle"
+[Info   :Lethal Company Input Utils] Registered InputUtilsExtendedMouse Layout Override!
+[Info   :Lethal Company Input Utils] InputUtils 0.7.14 has finished loading!
+[Info   :   BepInEx] Loading [Interactive Terminal API 1.3.3]
+[Info   :Interactive Terminal API] Game managers have been patched
+[Info   :Interactive Terminal API] Interactive Terminal API 1.3.3 has been loaded successfully.
+[Info   :   BepInEx] Loading [LethalLevelLoader 1.7.13]
+[Info   :LethalLevelLoader] Config Level Set As: User
+[Info   :     Trace] [LethalLevelLoader.Patcher] DynamicMethod 'MMIL:Invoke<<>F{00000008}`3[[UnityEngine.RaycastHit, UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]>' replaced!
+[Info   :LethalLevelLoader] LethalBundleManager: Starting!
+[Info   :LethalLevelLoader] LethalBundleManger: Now Loading Bundles!
+[Info   :LethalLevelLoader] No Bundles Found!
+[Info   :LethalLevelLoader] LethalLevelLoader loaded!!
+[Info   :   BepInEx] Loading [More Ship Upgrades 3.14.3]
+[Debug  :     CSync] Successfully registered config instance InstanceKey { Guid = com.malco.lethalcompany.moreshipupgrades, AssemblyQualifiedName = MoreShipUpgrades.Configuration.LategameConfiguration, MoreShipUpgrades, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null }.
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "shipupgrades_-697153968.assetbundle"
+[Info   :More Ship Upgrades] Registed sample for the enemy "centipede"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "bunker spider"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "hoarding bug"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "flowerman"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "mouthdog"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "baboon hawk"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "crawler"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "forestgiant"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "manticoil"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "tulip snake"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "bush wolf"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "puffer"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "maneater"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "giantkiwi"...
+[Info   :More Ship Upgrades] Items have been setup
+[Info   :More Ship Upgrades] Commands have been setup
+[Info   :More Ship Upgrades] Upgrades have been setup
+[Info   :More Ship Upgrades] Enemies have been patched
+[Info   :More Ship Upgrades] HUD has been patched
+[Debug  :   Coroner] Injecting patch #1 into Landmine.SpawnExplosion...
+[Debug  :   Coroner]   Success.
+[Debug  :   Coroner] Injecting patch #2 into Landmine.SpawnExplosion...
+[Debug  :   Coroner]   Success.
+[Debug  :   Coroner] Landmine.SpawnExplosion() injected patches successfully.
+[Debug  :   Coroner] Injecting patch into Turret.Update...
+[Debug  :   Coroner] Done.
+[Info   :More Ship Upgrades] Interactables have been patched
+[Info   :More Ship Upgrades] Items have been patched
+[Info   :More Ship Upgrades] Game managers have been patched
+[Info   :More Ship Upgrades] Weathers have been patched
+[Info   :More Ship Upgrades] More Ship Upgrades 3.14.3 has been loaded successfully.
+[Info   :   BepInEx] Loading [ReservedItemSlotCore 2.0.55]
+[Info   :ReservedItemSlotCore-2.0.55] BindingConfigs
+[Debug  :   DawnLib] transpiling Terminal::TextPostProcess with UseFailedNameResults. instructions: 821
+[Info   :ReservedItemSlotCore-2.0.55] ReservedItemSlotCore loaded
+[Info   :   BepInEx] Loading [ReservedFlashlightSlot 2.0.10]
+[Info   :ReservedFlashlightSlot-2.0.10] BindingConfigs
+[Info   :ReservedItemSlotCore-2.0.55] Created ReservedItemSlotData for: flashlight. Slot priority: 200
+[Info   :ReservedFlashlightSlot-2.0.10] ReservedFlashlightSlot loaded
+[Info   :   BepInEx] Loading [DestroyItemInSlotFix 1.0.0]
+[Info   :JacobG5.DestroyItemInSlotFix] found 0 in GameNetcodeStuff.PlayerControllerB | 1
+[Info   :   BepInEx] Loading [JLL 1.10.1]
+[Info   :JacobG5.JLL] Netcode Successfully Patched!
+[Info   :JacobG5.JLL] JLL Logging Level set to: User
+[Debug  :ainavt.lc.lethalconfig] Registered config "JLL/Logging/LoggingLevel"
+[Debug  :ainavt.lc.lethalconfig] Registered config "JLL/Logging/PurgeWesley"
+[Info   :JacobG5.JLL] [User] Searching for Bundles and JSONs....
+[Info   :JacobG5.JLL] [User] Finished reading 0 files.
+[Info   :JacobG5.JLL] [User] Successfully Registered 0 JLLMods and 0 LevelPropertyOverrides.
+[Info   :   BepInEx] Loading [JLLItemModule 1.3.7]
+[Info   :JacobG5.JLL] Netcode Successfully Patched!
+[Info   :   BepInEx] Loading [WesleyMoonScripts 1.1.7]
+[Info   :JacobG5.WesleyMoonScripts] Netcode Successfully Patched!
+[Info   :   BepInEx] Loading [MoreCompany 1.14.0]
+[Info   :MoreCompany] Loading MoreCompany...
+[Info   :MoreCompany] Loading SETTINGS...
+[Info   :MoreCompany] Checking: %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MP-CRDWeap\BepInEx\plugins/MoreCompanyCosmetics
+[Info   :MoreCompany] Creating cosmetics directory
+[Info   :MoreCompany] Loading COSMETICS...
+[Info   :MoreCompany] Loading DEFAULT COSMETICS...
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "82c75ecf61a142d9b37bdacbc5185a11_1366875540.assetbundle"
+[Info   :MoreCompany] Loaded cosmetic: builtin.3dglasses from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.bunnyears from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.denimhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.fancyglasses from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.partyglasses from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.gunholster from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.hardhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.jesterhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.kittyears from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.mimemask from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.fancypants from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.outoforder from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.partyhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.plaguemask from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.propellerhat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.eyeballs from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.rudolph from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.santahat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.slimething from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.tophat from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loaded cosmetic: builtin.watch from bundle: morecompany.cosmetics
+[Info   :MoreCompany] Loading USER COSMETICS...
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "3afd7ff9029b47c3a9dc3156cb0cac4d_95877372.assetbundle"
+[Info   :MoreCompany] Loaded MoreCompany FULLY
+[Info   :   BepInEx] Loading [Blame Finder 0.2.2]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Parts/Blame errors"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Parts/Missing method scan"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Parts/Bad data checks"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Parts/Launch time and memory"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Parts/Landing times"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Report/Log lines"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Report/Report file"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Report/Stack lines"
+[Info   :Blame Finder] BlameFinder.Preloader.dll isn't in BepInEx/patchers: errors logged before Blame Finder loaded aren't counted.
+[Info   :Blame Finder] Landing times: 9 game steps timed (read only).
+[Info   :Blame Finder] Blame Finder 0.2.2 loaded. Report: BepInEx/BlameFinder-report.txt
+[Info   :   BepInEx] Loading [Company R&D 0.8.0]
+[Info   :Company R&D] Item settings: 66 on/off, 104 upgrade paths; off here: nothing
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/KeepGear"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/KeepScrap"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/KeepUpgrades"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Getting fired/ResearchInProgress"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/HeadlampKey"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/ShowEffects"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/ShowEffectDetails"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/EffectsKey"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/PickupTip"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/PickupTipProjects"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/ShowUsesLeft"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Upgrades/BuyStockVersion"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Multiplayer/AnyoneCanUse"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Balance/CostCurveBase"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Balance/PriceMultiplier"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Balance/StartingRobots"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Interface/Spoilers"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Debug/TestLog"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Debug/Commands"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Modded scrap/ExtraTags"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Robot repair/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Featherfall/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Plating/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hushed Steps/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Low Profile/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Headlamp/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Wayfinder/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Fog Vision/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Recall Beacon/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Relay Beacon/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - LIDAR Pulse/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Trap Jammer/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Scare Horn/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stim Shot/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Flare Pack/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shovel/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Kitchen knife/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Flashlight/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Pro-flashlight/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Walkie-talkie/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Boombox/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Boombox/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Boombox/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Jetpack/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Extension ladder/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Extension ladder/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Extension ladder/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Lockpicker/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Lockpicker/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Lockpicker/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - TZP-Inhalant/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - TZP-Inhalant/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - TZP-Inhalant/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Radar-booster/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Radar-booster/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Radar-booster/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Spray paint/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Spray paint/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Spray paint/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Weed killer/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Weed killer/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Weed killer/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Stun grenade/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Stun grenade/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Stun grenade/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Zap gun/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Vanilla - Shotgun/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Breaching Hammer/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Breaching Hammer/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Breaching Hammer/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Portable Mine/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Portable Mine/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Portable Mine/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Frag Grenade/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Shotgun/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Shotgun/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Shotgun/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Knife/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Knife/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Company Knife/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shotgun Shells/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shotgun Shells/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shotgun Shells/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Turret SMG/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Turret SMG/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Turret SMG/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Arc Rifle/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shrink Ray/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Freeze Ray/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Hoarding Exoskeleton/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Specimen Jar/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Spore Bomb/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Slime Trap/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Ceiling Hook/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Shade Cloak/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Stasis Mine/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/DurationGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/DurationCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/YieldGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/YieldCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/CooldownGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Music Box Decoy/CooldownCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/EffectGain"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Gear - Float Vest/EffectCostCurve"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Broken robot"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Broken teleporter core"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Cracked jetpack thruster"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Hoarding bug specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Spore lizard specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Hygrodere specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Snare flea specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Bracken specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Coil-head specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Jester specimen"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Earth Leviathan tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Forest Keeper tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Old Bird tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Eyeless dog tissue sample"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Disarmed turret"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Company R&D/Scrap and specimens/Disarmed landmine"
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Found assetbundle metadata, but path was null. Probably bundle is already uncompressed!
+[Info   :Company R&D] Robot paint shop ready: 164 colours
+[Info   :Company R&D] Asset bundle loaded: station=True, 164 robot colours
+[Info   :Company R&D] Broken robot scrap registered
+[Info   :Company R&D] [SELFTEST] started
+[Info   :Company R&D] Company R&D 0.8.0 loaded
+[Info   :   BepInEx] Loading [More Suits 1.5.4]
+[Info   :More Suits] Plugin More Suits is loaded!
+[Info   :   BepInEx] Loading [TooManySuits 2.0.4]
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "e4f245a7b90d4126b916e632e2563188_-301630328.assetbundle"
+[Info   :   BepInEx] Loading [ShipInventoryUpdated 2.0.10]
+[Debug  :BepInExFasterLoadAssetBundlesPatcher] Found assetbundle metadata, but path was null. Probably bundle is already uncompressed!
+[Debug  :     CSync] Successfully registered config instance InstanceKey { Guid = org.lethalcompanymodding.shipinventoryupdated.ChuteConfig, AssemblyQualifiedName = ShipInventoryUpdated.Configurations.ChuteConfig, ShipInventoryUpdated, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null }.
+[Debug  :     CSync] Successfully registered config instance InstanceKey { Guid = org.lethalcompanymodding.shipinventoryupdated.UnlockConfig, AssemblyQualifiedName = ShipInventoryUpdated.Configurations.UnlockConfig, ShipInventoryUpdated, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null }.
+[Debug  :     CSync] Successfully registered config instance InstanceKey { Guid = org.lethalcompanymodding.shipinventoryupdated.InventoryConfig, AssemblyQualifiedName = ShipInventoryUpdated.Configurations.InventoryConfig, ShipInventoryUpdated, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null }.
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Unlock/ChuteUnlockName"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Unlock/ChuteUnlockCost"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Unlock/ChuteIsUnlock"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Chute/ChuteBlacklist"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Chute/TimeToStore"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Terminal/InventoryCommand"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Terminal/InventorySortOrder"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Terminal/YesPlease"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Terminal/ShowConfirmation"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Terminal/ShowTrademark"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Inventory/MaxItemCount"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Inventory/ClearOnWipe"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Inventory/ChuteDelay"
+[Debug  :ainavt.lc.lethalconfig] Registered config "ShipInventoryUpdated/Mod/Language"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig.ConfigItems.GenericButtonConfigItem"
+[Info   :ShipInventoryUpdated] org.lethalcompanymodding.shipinventoryupdated v2.0.10 has loaded!
+[Info   :   BepInEx] Loading [Modpack Harmonizer 0.1.24]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - In charge/WhenEveryoneDies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - In charge/WhenFired"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - In charge/WhenFiredSeparately"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/Access"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/RequirePin"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/Pin"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/OnlyAtStartOfRun"
+[Info   :Modpack Harmonizer/Firing] Modpack Harmonizer: firing and team wipes 0.1.24 loaded
+[Info   :Modpack Harmonizer/Kills] Installed: LGU. They don't need anything from it, so it does nothing.
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Tweaks - General/TerminalAccess"
+[Info   :Modpack Harmonizer/Tweaks] Modpack Harmonizer: tweaks 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Suits - IDs/MatchHostSuitIds"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Suits - Rack/Order"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Suits - Rack/PackOrder"
+[Info   :Modpack Harmonizer/Suits] Modpack Harmonizer: suits 0.1.24 loaded
+[Info   :Modpack Harmonizer/Saving] Modpack Harmonizer: saving 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Startup - General/Enabled"
+[Info   :Modpack Harmonizer/Startup] Modpack Harmonizer: startup: FastStartup isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/MemeSoundboard - General/Enabled"
+[Info   :Modpack Harmonizer/MemeSoundboard] Modpack Harmonizer: MemeSoundboard: MemeSoundboard isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/MirrorDecor - General/Enabled"
+[Info   :Modpack Harmonizer/MirrorDecor] Modpack Harmonizer: MirrorDecor: MirrorDecor isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Tokucade Scrap - General/Enabled"
+[Info   :Modpack Harmonizer/Tokucade] Modpack Harmonizer: Tokucade Scrap: Tokucade Scrap isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/CreepyBrackens - General/Enabled"
+[Info   :Modpack Harmonizer/CreepyBrackens] Modpack Harmonizer: CreepyBrackens: CreepyBrackens isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/FasterItemDropship - General/Enabled"
+[Info   :Modpack Harmonizer/FasterItemDropship] Modpack Harmonizer: FasterItemDropship: FasterItemDropship isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/RouteRandomRedexed - General/Enabled"
+[Info   :Modpack Harmonizer/RouteRandom] Modpack Harmonizer: RouteRandomRedexed: RouteRandomRedexed isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Quota - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Quota - General/Guests get the carried-over quota"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Quota - General/Leaving the Company ends a met quota on its last day"
+[Info   :Modpack Harmonizer/Quota] Modpack Harmonizer: Quota: MoneyForKills isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Deadline - General/Enabled"
+[Info   :Modpack Harmonizer/Deadline] Modpack Harmonizer: Deadline: not two deadline mods, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Kill money - General/Enabled"
+[Info   :Modpack Harmonizer/KillMoney] Modpack Harmonizer: Kill money: MoneyForKills isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Surfaced clownfish - General/Enabled"
+[Info   :Modpack Harmonizer/Clownfish] Modpack Harmonizer: Surfaced clownfish: Surfaced isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Moon page - General/Enabled"
+[Info   :Modpack Harmonizer/MoonPage] Modpack Harmonizer: Moon page: Brutal Company Minus isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Enemies off the navmesh - General/Enabled"
+[Info   :Modpack Harmonizer/OffMesh] Patched EnemyAI.DoAIInterval: enemies left off the navmesh are put back on it.
+[Info   :Modpack Harmonizer/OffMesh] Patched EnemyAI.SetDestinationToPosition: no path search for an enemy whose agent is off the navmesh or turned off.
+[Info   :Modpack Harmonizer/OffMesh] Modpack Harmonizer: Enemies off the navmesh 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Hold until hour"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Also hold"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Never hold"
+[Info   :Modpack Harmonizer/OutsideHold] Patched RoundManager.SpawnRandomOutsideEnemy and EnemyAI.Start: dangerous monsters wait for their hour outside.
+[Info   :Modpack Harmonizer/OutsideHold] Modpack Harmonizer: Outside spawn hold 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/v81 call fixer - General/Enabled"
+[Info   :Modpack Harmonizer/CallFix] Modpack Harmonizer: v81 call fixer: None of the mods it fixes is installed, so there's nothing to do.
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Death fines - General/Enabled"
+[Info   :Modpack Harmonizer/Insurance] Modpack Harmonizer: Death fines: not both mods installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Fines window - General/Enabled"
+[Info   :Modpack Harmonizer/FinesWindow] Modpack Harmonizer: Fines window: CustomDeathPenalty isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Moon filter - General/Enabled"
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load type of field 'Dawn.Internal.LCBetterSaveCompat+<>O:<0>__OnFileDeleteSaveDataPatch' (0) due to: Could not load file or assembly 'LCBetterSaves, Version=1.7.3.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Could not load type of field 'Dawn.Internal.WeatherRegistryCompat+<>O:<0>__WeatherRegistry_EventManager_WeatherChanged' (0) due to: Could not load file or assembly 'MrovLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load type of field 'Dawn.Internal.LCBetterSaveCompat+<>O:<0>__OnFileDeleteSaveDataPatch' (0) due to: Could not load file or assembly 'LCBetterSaves, Version=1.7.3.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+System.TypeLoadException: Could not load type of field 'Dawn.Internal.WeatherRegistryCompat+<>O:<0>__WeatherRegistry_EventManager_WeatherChanged' (0) due to: Could not load file or assembly 'MrovLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load type of field 'Dawn.Internal.LCBetterSaveCompat+<>O:<0>__OnFileDeleteSaveDataPatch' (0) due to: Could not load file or assembly 'LCBetterSaves, Version=1.7.3.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Could not load type of field 'Dawn.Internal.WeatherRegistryCompat+<>O:<0>__WeatherRegistry_EventManager_WeatherChanged' (0) due to: Could not load file or assembly 'MrovLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load type of field 'Dawn.Internal.LCBetterSaveCompat+<>O:<0>__OnFileDeleteSaveDataPatch' (0) due to: Could not load file or assembly 'LCBetterSaves, Version=1.7.3.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+System.TypeLoadException: Could not load type of field 'Dawn.Internal.WeatherRegistryCompat+<>O:<0>__WeatherRegistry_EventManager_WeatherChanged' (0) due to: Could not load file or assembly 'MrovLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load type of field 'Dawn.Internal.LCBetterSaveCompat+<>O:<0>__OnFileDeleteSaveDataPatch' (0) due to: Could not load file or assembly 'LCBetterSaves, Version=1.7.3.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Could not load type of field 'Dawn.Internal.WeatherRegistryCompat+<>O:<0>__WeatherRegistry_EventManager_WeatherChanged' (0) due to: Could not load file or assembly 'MrovLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load type of field 'Dawn.Internal.LCBetterSaveCompat+<>O:<0>__OnFileDeleteSaveDataPatch' (0) due to: Could not load file or assembly 'LCBetterSaves, Version=1.7.3.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+System.TypeLoadException: Could not load type of field 'Dawn.Internal.WeatherRegistryCompat+<>O:<0>__WeatherRegistry_EventManager_WeatherChanged' (0) due to: Could not load file or assembly 'MrovLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib.compatibility, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load file or assembly 'me.loaforc.soundapi, Version=2.0.8.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly com.github.teamxiaolan.dawnlib, Version=0.9.27.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load type of field 'Dawn.Internal.LCBetterSaveCompat+<>O:<0>__OnFileDeleteSaveDataPatch' (0) due to: Could not load file or assembly 'LCBetterSaves, Version=1.7.3.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+Could not load type of field 'Dawn.Internal.WeatherRegistryCompat+<>O:<0>__WeatherRegistry_EventManager_WeatherChanged' (0) due to: Could not load file or assembly 'MrovLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load type of field 'Dawn.Internal.LCBetterSaveCompat+<>O:<0>__OnFileDeleteSaveDataPatch' (0) due to: Could not load file or assembly 'LCBetterSaves, Version=1.7.3.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+System.TypeLoadException: Could not load type of field 'Dawn.Internal.WeatherRegistryCompat+<>O:<0>__WeatherRegistry_EventManager_WeatherChanged' (0) due to: Could not load file or assembly 'MrovLib, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Info   :Modpack Harmonizer/MoonFilter] Patched DawnLib's DawnCommands.FilterCommand and MainGroupAlgorithm.Group: "filter weather" and "filter price" work as in LethalLevelLoader.
+[Info   :Modpack Harmonizer/MoonFilter] Modpack Harmonizer: Moon filter 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Keybinds - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Keybinds - General/Core mods"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Keybinds - General/Mods left alone"
+[Info   :Modpack Harmonizer/Keybinds] Patched MenuManager.Start, StartOfRound.Start and InputUtils' LcInputActions.Load: clashing keys are moved at the main menu.
+[Info   :Modpack Harmonizer/Keybinds] Modpack Harmonizer: Keybinds 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Older moons dropship - General/Enabled"
+[Info   :Modpack Harmonizer/MoonDropship] Patched ItemDropship.Start: a moon's dropship with no ropes gets a hidden stand-in.
+[Info   :Modpack Harmonizer/MoonDropship] Modpack Harmonizer: Older moons' dropship 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Join and leave handlers - General/Enabled"
+[Info   :Modpack Harmonizer/JoinHandlers] Patched NetworkConnectionManager.InvokeOnClientConnectedCallback and .InvokeOnClientDisconnectCallback: each join and leave handler runs on its own, the game's first.
+[Info   :Modpack Harmonizer/JoinHandlers] Modpack Harmonizer: Join and leave handlers 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Terminal after a leaver - General/Enabled"
+[Info   :Modpack Harmonizer/Leaver] Patched StartOfRound.OnPlayerDC: a leaving player's terminal (or other trigger) is freed on every game.
+[Info   :Modpack Harmonizer/Leaver] Modpack Harmonizer: Terminal after a leaver 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-3199 - General/Enabled"
+[Info   :Modpack Harmonizer/scp3199] Modpack Harmonizer: SCP-3199: SCP-3199 isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-966 - General/Enabled"
+[Info   :Modpack Harmonizer/scp966] Modpack Harmonizer: SCP-966: SCP-966 isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Observer - General/Enabled"
+[Info   :Modpack Harmonizer/observer] Modpack Harmonizer: Observer: Observer isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-4666 - General/Enabled"
+[Info   :Modpack Harmonizer/scp4666] Modpack Harmonizer: SCP-4666: SCP-4666 isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Lethal Casino - General/Enabled"
+[Info   :Modpack Harmonizer/casino] Modpack Harmonizer: Lethal Casino: Lethal Casino isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Lethal Radiation - General/Enabled"
+[Info   :Modpack Harmonizer/lethalradiation] Modpack Harmonizer: Lethal Radiation: Lethal Radiation isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Symbiosis - General/Enabled"
+[Info   :Modpack Harmonizer/symbiosis] Modpack Harmonizer: Symbiosis: Symbiosis isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Fairer Fire Exits - General/Enabled"
+[Info   :Modpack Harmonizer/fairerfireexits] Modpack Harmonizer: Fairer Fire Exits: Fairer Fire Exits isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Brutal Company Minus - General/Enabled"
+[Info   :Modpack Harmonizer/bcmwarzone] Modpack Harmonizer: Brutal Company Minus: Brutal Company Minus isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Brutal Company Minus names - General/Enabled"
+[Info   :Modpack Harmonizer/bcmnames] Modpack Harmonizer: Brutal Company Minus names: Brutal Company Minus isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Rats - General/Enabled"
+[Info   :Modpack Harmonizer/ratsquit] Modpack Harmonizer: Rats: Rats isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Rolling Giant - General/Enabled"
+[Info   :Modpack Harmonizer/rollinggiantquit] Modpack Harmonizer: Rolling Giant: Rolling Giant isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Emergency Dice - General/Enabled"
+[Info   :Modpack Harmonizer/dicequit] Modpack Harmonizer: Emergency Dice: Emergency Dice Updated isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Huntdown - General/Enabled"
+[Info   :Modpack Harmonizer/huntdownrewards] Modpack Harmonizer: Huntdown: Huntdown isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-427-1 - General/Enabled"
+[Info   :Modpack Harmonizer/scp4271] Modpack Harmonizer: SCP-427-1: HeavyItemSCPs isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Surfaced sea mines - General/Enabled"
+[Info   :Modpack Harmonizer/seamines] Modpack Harmonizer: Surfaced sea mines: Surfaced isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/LethalHands tulip snakes - General/Enabled"
+[Info   :Modpack Harmonizer/tulippunch] Modpack Harmonizer: LethalHands tulip snakes: LethalHands isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/ShipInventory chute - General/Enabled"
+[Info   :Modpack Harmonizer/chuteslot] Patched ShipInventoryUpdated's ChuteStore.StoreHeldItem: the chute removes the slot the stored item is in.
+[Info   :Modpack Harmonizer/chuteslot] Modpack Harmonizer: ShipInventory chute 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/ShipInventory chute blocked tip - General/Enabled"
+[Info   :Modpack Harmonizer/chuteblocked] Patched ShipInventoryUpdated's ChuteRetrieve.FixedUpdate and the crosshair tip: a blocked chute says what blocks it.
+[Info   :Modpack Harmonizer/chuteblocked] Modpack Harmonizer: ShipInventory chute blocked tip 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Item slot guard - General/Enabled"
+[Info   :JacobG5.DestroyItemInSlotFix] found 0 in GameNetcodeStuff.PlayerControllerB | 1
+[Info   :Modpack Harmonizer/slotguard] Patched PlayerControllerB.DestroyItemInSlotAndSync and DestroyItemInSlot: a slot that doesn't exist is skipped.
+[Info   :Modpack Harmonizer/slotguard] Modpack Harmonizer: Item slot guard 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Boombox Controller belt slot - General/Enabled"
+[Info   :Modpack Harmonizer/boomboxbelt] Modpack Harmonizer: Boombox Controller belt slot: Boombox Controller isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-498 mute - General/Enabled"
+[Info   :Modpack Harmonizer/scp498] Modpack Harmonizer: SCP-498 mute: ItemSCPs isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Ceiling (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Replacement headroom (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Enemy ceiling (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Item ceiling (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Ambience ceiling (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Music ceiling (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/UI ceiling (dB)"
+[Info   :Modpack Harmonizer/loudnesscap] Patched AudioSource.Play, PlayDelayed, PlayScheduled, PlayOneShot and PlayOneShotHelper: replaced game sounds at most 3 dB over the game's; modded sounds capped by kind at enemy -7.34, item -8.13, ambience -6.25, music -11.44, UI -11.62, other -6.25 dBFS (769 known loud modded clips, 1308 vanilla clips).
+[Info   :Modpack Harmonizer/loudnesscap] Modpack Harmonizer: Loudness cap 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Light cookie overflow - General/Enabled"
+[Info   :Modpack Harmonizer/cookieatlas] Patched HDRP's LightCookieManager.LayoutIfNeeded: when the cookie atlas is full, the farthest lights draw plain.
+[Info   :Modpack Harmonizer/cookieatlas] Modpack Harmonizer: Light cookie overflow 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Decals with no material - General/Enabled"
+[Info   :Modpack Harmonizer/decalnomaterial] Patched HDRP's DecalSet.SetCullResult: a decal with no material draws nothing instead of throwing.
+[Info   :Modpack Harmonizer/decalnomaterial] Modpack Harmonizer: Decals with no material 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/GetLootForKills values for guests - General/Enabled"
+[Info   :Modpack Harmonizer/lootvalues] Modpack Harmonizer: GetLootForKills values for guests: GetLootForKills isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/EnemyLoot with GetLootForKills - General/Enabled"
+[Info   :Modpack Harmonizer/enemylootunique] Modpack Harmonizer: EnemyLoot with GetLootForKills: EnemyLoot isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/PjonkGoose for guests - General/Enabled"
+[Info   :Modpack Harmonizer/pjonkgooseutils] Modpack Harmonizer: PjonkGoose for guests: PjonkGoose isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/LethalLevelLoader restored traps - General/Enabled"
+[Info   :Modpack Harmonizer/deadnetworkprefabs] Patched LethalLevelLoader's ContentRestorer.DestroyRestoredAssets: deleted copies leave the network prefab list.
+[Info   :Modpack Harmonizer/deadnetworkprefabs] Modpack Harmonizer: LethalLevelLoader restored traps 0.1.24 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/LethalPosters with CustomPosters - General/Enabled"
+[Info   :Modpack Harmonizer/posters] Modpack Harmonizer: LethalPosters with CustomPosters: LethalPosters isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SnowyLib: enemies with no eyes - General/Enabled"
+[Info   :Modpack Harmonizer/snowyeyes] Modpack Harmonizer: SnowyLib: enemies with no eyes: SnowyLib isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Swimming Lessons and Company R&D - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Swimming Lessons and Company R&D - General/SwimmingUnlockedBy"
+[Info   :Modpack Harmonizer/swimming] Modpack Harmonizer: Swimming Lessons and Company R&D: Swimming Lessons isn't installed, nothing to do
+[Info   :Modpack Harmonizer] Modpack Harmonizer 0.1.24 loaded. Firing and team wipes: on; Kill enemies: on; Tweaks: on; Suits: on; Saving: on; Startup: off; MemeSoundboard: off; MirrorDecor: off; Tokucade Scrap: off; CreepyBrackens: off; FasterItemDropship: off; RouteRandomRedexed: off; Quota: off; Deadline: off; Kill money: off; Surfaced clownfish: off; Moon page: off; Enemies off the navmesh: on; Outside spawn hold: on; v81 call fixer: off; Death fines: off; Fines window: off; Moon filter: on; Keybinds: on; Older moons' dropship: on; Join and leave handlers: on; Terminal after a leaver: on; SCP-3199: off; SCP-966: off; Observer: off; SCP-4666: off; Lethal Casino: off; Lethal Radiation: off; Symbiosis: off; Fairer Fire Exits: off; Brutal Company Minus: off; Brutal Company Minus names: off; Rats: off; Rolling Giant: off; Emergency Dice: off; Huntdown: off; SCP-427-1: off; Surfaced sea mines: off; LethalHands tulip snakes: off; ShipInventory chute: on; ShipInventory chute blocked tip: on; Item slot guard: on; Boombox Controller belt slot: off; SCP-498 mute: off; Loudness cap: on; Light cookie overflow: on; Decals with no material: on; GetLootForKills values for guests: off; EnemyLoot with GetLootForKills: off; PjonkGoose for guests: off; LethalLevelLoader restored traps: on; LethalPosters with CustomPosters: off; SnowyLib: enemies with no eyes: off; Swimming Lessons and Company R&D: off
+[Message:   BepInEx] Chainloader startup complete
+[Info   :LethalLevelLoader] Patching TimeOfDay speed multipliers!
+[Info   :LethalLevelLoader] DawnLib found! Enabling compatibility patches...
+[Info   :LethalLevelLoader] LethalLib found! Enabling compatibility patches...
+[Info   :LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+[Info   :ReservedFlashlightSlot-2.0.10] Initializing hotkeys.
+[Info   :BaconMemory] Game sounds: freed 3 of the game's sounds after InitSceneLaunchOptions loaded, 1 MB unpacked
+[Debug  :StaticNetcodeLib] Patched ReportCauseOfDeathServerRpc!
+[Debug  :StaticNetcodeLib] Patched BroadcastCauseOfDeathClientRpc!
+[Info   :Blame Finder] Indexed 28 plugins in 50 ms on the main thread.
+[Info   :Blame Finder] Missing method scan: 29 DLLs checked in 0.35 s on a background thread, 0 problem(s).
+[Warning: Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+[Info   : Unity Log] Saving changed settings
+[Warning: Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+[Warning: Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent Flowerman's area mask from 0x000026DF to 0x020026DF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent BaboonHawkEnemy's area mask from 0x00002BFD to 0x02002BFD to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent GiantKiwi's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent NutcrackerEnemy's area mask from 0x000026DF to 0x020026DF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent BaboonHawkEnemy's area mask from 0x00002BFD to 0x02002BFD to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent StingrayEnemy's area mask from 0x000026DF to 0x020026DF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent FlowerSnakeEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent Crawler's area mask from 0x0000267F to 0x0200267F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent SpringMan's area mask from 0x0000261F to 0x0200261F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent JesterEnemy's area mask from 0x000026DF to 0x020026DF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent PumaEnemy's area mask from 0x00002FFF to 0x02002FFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent Blob's area mask from 0x0000227B to 0x0200227B to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent CadaverGrowthMasterAI's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent CadaverBloomBurstEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent Centipede's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent ButlerEnemy's area mask from 0x000027DD to 0x020027DD to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent ButlerBees's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent SandSpider's area mask from 0x0000227F to 0x0200227F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent SandWorm's area mask from 0x0000320B to 0x0200320B to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent TestCapsuleEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent HoarderBug's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent DocileLocustBees's area mask from 0x000000EF to 0x020000EF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent BushWolfEnemy's area mask from 0x0000215F to 0x0200215F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent MaskedPlayerEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent MouthDog's area mask from 0x00002B5F to 0x02002B5F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent DoublewingedBird's area mask from 0x000020EF to 0x020020EF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent CaveDwellerEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent ForestGiant's area mask from 0x00002B1F to 0x02002B1F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent DressGirl's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent ClaySurgeon's area mask from 0x000027FD to 0x020027FD to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent RedLocustBees's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent RadMechEnemy's area mask from 0x00002B9F to 0x02002B9F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent PufferEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent LassoMan's area mask from 0x0000265F to 0x0200265F to allow traversal of non-smart off-mesh links.
+[Debug  :   DawnLib] Removing LethalLevelLoader dungeon generation transpiler.
+[Info   :BaconMemory] Game sounds: freed 303 of the game's sounds after InitSceneLANMode loaded, 89 MB unpacked
+[Info   :Company R&D] Made Breaching Hammer from the vanilla Shovel.
+[Info   :Company R&D] Made Frag Grenade from the vanilla Stun grenade.
+[Info   :Company R&D] Made Portable Mine from the vanilla Stun grenade.
+[Info   :LethalLevelLoader] Custom Content Processed. Unlocking Main Menu.
+[Info   :LethalLevelLoader] Registering Bundle Content!
+[Info   :LethalLevelLoader] Skipped Registering 0 NetworkObjects As They Were Already Registered.
+[Info   : Unity Log] Facepunch transport is disabled.
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Info   :Modpack Harmonizer/Suits] 9 suit pictures in 1 pack(s): x753-More_Suits
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly JLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load type of field 'JLL.API.Compatability.JWeatherRegistryHelper+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'WeatherRegistry, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load type of field 'JLL.API.Compatability.JWeatherRegistryHelper+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'WeatherRegistry, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Info   :Modpack Harmonizer/Keybinds] Moved More Ship Upgrades: Toggle NVG from leftalt to C: leftalt is ReservedItemSlotCore: Swap hotbars.
+[Info   :Modpack Harmonizer/Keybinds] Left as it is: More Ship Upgrades: Show Alternative Currency Counter (leftshift) shares a key with the game: Sprint: a core mod, left as it is
+[Warning: Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+[Debug  :ainavt.lc.lethalconfig] Injecting mod config menu into main menu...
+[Warning: Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+[Info   :MoreCompany] LANMenu startLAN Patched
+[Info   :BaconMemory] Sound bundles: 0 bundles loaded from copies: 0 long sounds kept compressed, 0 MB less RAM once they have all loaded, and 0 short sounds that load when they first play, 0 MB less until they do
+[Info   :BaconMemory] Game sounds: freed 2 of the game's sounds after MainMenu loaded, 0 MB unpacked
+[Info   :BaconMemory] Menu card: Preparing mod sounds: 0 of 18, working out the time left. Full speed in this menu, slow while you play.
+[Info   : Unity Log] Returning week num: 156
+[Info   : Unity Log] week num: 156
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly JLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load type of field 'JLL.API.Compatability.JWeatherRegistryHelper+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'WeatherRegistry, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load type of field 'JLL.API.Compatability.JWeatherRegistryHelper+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'WeatherRegistry, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Warning: Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+[Debug  :ainavt.lc.lethalconfig] Injecting mod config menu into main menu...
+[Debug  :ainavt.lc.lethalconfig] 28 mods loaded: ainavt.lc.lethalconfig;baconmemory;Xilophor.StaticNetcodeLib;com.elitemastereric.coroner;Zaggy1024.PathfindingLib;com.github.teamxiaolan.dawnlib;com.github.teamxiaolan.dawnlib.compatibility;com.github.teamxiaolan.dawnlib.dusk;com.github.xuuxiaolan.scpweapons;evaisa.lethallib;com.sigurd.csync;com.rune580.LethalCompanyInputUtils;WhiteSpike.InteractiveTerminalAPI;imabatby.lethallevelloader;com.malco.lethalcompany.moreshipupgrades;FlipMods.ReservedItemSlotCore;FlipMods.ReservedFlashlightSlot;JacobG5.DestroyItemInSlotFix;JacobG5.JLL;JacobG5.JLLItemModule;JacobG5.WesleyMoonScripts;me.swipez.melonloader.morecompany;nine78.blamefinder;nine78.companyrnd;x753.More_Suits;TooManySuits;org.lethalcompanymodding.shipinventoryupdated;nine78.modpackharmonizer
+[Debug  :ainavt.lc.lethalconfig] ainavt.lc.lethalconfig : LethalConfig : 1.4.6
+[Debug  :ainavt.lc.lethalconfig] baconmemory : BaconMemory : 1.1.0
+[Debug  :ainavt.lc.lethalconfig] Xilophor.StaticNetcodeLib : StaticNetcodeLib : 1.2.0
+[Debug  :ainavt.lc.lethalconfig] com.elitemastereric.coroner : Coroner : 2.3.0
+[Debug  :ainavt.lc.lethalconfig] Zaggy1024.PathfindingLib : PathfindingLib : 2.4.2
+[Debug  :ainavt.lc.lethalconfig] com.github.teamxiaolan.dawnlib : DawnLib : 0.9.27
+[Debug  :ainavt.lc.lethalconfig] com.github.teamxiaolan.dawnlib.compatibility : DawnLib.Compatibility : 0.9.27
+[Debug  :ainavt.lc.lethalconfig] com.github.teamxiaolan.dawnlib.dusk : DawnLib.DuskMod : 0.9.27
+[Debug  :ainavt.lc.lethalconfig] com.github.xuuxiaolan.scpweapons : SCPWeapons : 1.0.0
+[Debug  :ainavt.lc.lethalconfig] evaisa.lethallib : LethalLib : 1.2.0
+[Debug  :ainavt.lc.lethalconfig] com.sigurd.csync : CSync : 5.0.1
+[Debug  :ainavt.lc.lethalconfig] com.rune580.LethalCompanyInputUtils : Lethal Company Input Utils : 0.7.14
+[Debug  :ainavt.lc.lethalconfig] WhiteSpike.InteractiveTerminalAPI : Interactive Terminal API : 1.3.3
+[Debug  :ainavt.lc.lethalconfig] imabatby.lethallevelloader : LethalLevelLoader : 1.7.13
+[Debug  :ainavt.lc.lethalconfig] com.malco.lethalcompany.moreshipupgrades : More Ship Upgrades : 3.14.3
+[Debug  :ainavt.lc.lethalconfig] FlipMods.ReservedItemSlotCore : ReservedItemSlotCore : 2.0.55
+[Debug  :ainavt.lc.lethalconfig] FlipMods.ReservedFlashlightSlot : ReservedFlashlightSlot : 2.0.10
+[Debug  :ainavt.lc.lethalconfig] JacobG5.DestroyItemInSlotFix : DestroyItemInSlotFix : 1.0.0
+[Debug  :ainavt.lc.lethalconfig] JacobG5.JLL : JLL : 1.10.1
+[Debug  :ainavt.lc.lethalconfig] JacobG5.JLLItemModule : JLLItemModule : 1.3.7
+[Debug  :ainavt.lc.lethalconfig] JacobG5.WesleyMoonScripts : WesleyMoonScripts : 1.1.7
+[Debug  :ainavt.lc.lethalconfig] me.swipez.melonloader.morecompany : MoreCompany : 1.14.0
+[Debug  :ainavt.lc.lethalconfig] nine78.blamefinder : Blame Finder : 0.2.2
+[Debug  :ainavt.lc.lethalconfig] nine78.companyrnd : Company R&D : 0.8.0
+[Debug  :ainavt.lc.lethalconfig] x753.More_Suits : More Suits : 1.5.4
+[Debug  :ainavt.lc.lethalconfig] TooManySuits : TooManySuits : 2.0.4
+[Debug  :ainavt.lc.lethalconfig] org.lethalcompanymodding.shipinventoryupdated : ShipInventoryUpdated : 2.0.10
+[Debug  :ainavt.lc.lethalconfig] nine78.modpackharmonizer : Modpack Harmonizer : 0.1.24
+[Debug  :ainavt.lc.lethalconfig] Generated 11 mod entries.
+[Debug  :ainavt.lc.lethalconfig] Generated 1389 configs, of which 974 were missing and registered.
+[Warning: Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+[Info   :Company R&D] [SELFTEST] hosting LAN on save RnDSelfTest
+[Info   : Unity Log] Displaying menu message
+[Info   : Unity Log] Connection approval callback! Game version of client request: 
+[Info   : Unity Log] Joining client id: 0; Local/host client id: 0
+[Info   : Unity Log] Stopped connection approval callback, as the client in question was the host!
+[Warning: Unity Log] [Netcode] You cannot decline the host connection. The connection was automatically approved.
+[Info   : Unity Log] started host!
+[Info   : Unity Log] are we in a server?: True
+[Debug  :   DawnLib] Registry 'Surfaces' (DawnSurfaceInfo) contains '14' entries.
+[Debug  :   DawnLib] lethal_company:concrete -> Concrete
+[Debug  :   DawnLib] lethal_company:gravel -> Gravel
+[Debug  :   DawnLib] lethal_company:catwalk -> Catwalk
+[Debug  :   DawnLib] lethal_company:aluminum -> Aluminum
+[Debug  :   DawnLib] lethal_company:grass -> Grass
+[Debug  :   DawnLib] lethal_company:rock -> Rock
+[Debug  :   DawnLib] lethal_company:puddle -> Puddle
+[Debug  :   DawnLib] lethal_company:tiles -> Tiles
+[Debug  :   DawnLib] lethal_company:snow -> Snow
+[Debug  :   DawnLib] lethal_company:carpet -> Carpet
+[Debug  :   DawnLib] lethal_company:untagged -> Untagged
+[Debug  :   DawnLib] lethal_company:wood -> Wood
+[Debug  :   DawnLib] lethal_company:slime -> Slime
+[Debug  :   DawnLib] lethal_company:tree -> Tree
+[Debug  :More Ship Upgrades] [StartOfRoundPatcher] Initiating components...
+[Info   :More Ship Upgrades] [LguStore] No save file found for slot 1. Creating new.
+[Info   :More Ship Upgrades] Random upgrades seed wasn't set, calculating a new seed..
+[Info   :More Ship Upgrades] [LguStore] SteamID is not available yet, waiting...
+[Info   :More Ship Upgrades] Registering key item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering flashlight item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering walkie-talkie item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering shovel item under level 1 of Fusion Matter
+[Info   :More Ship Upgrades] Registering pro-flashlight item under level 1 of Fusion Matter
+[Info   :More Ship Upgrades] Registering belt bag item under level 2 of Fusion Matter
+[Info   :More Ship Upgrades] Registering radar-booster item under level 2 of Fusion Matter
+[Info   :More Ship Upgrades] [Hunter] Hoarding Bug set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Snare Flea set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Spore Lizard set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Bunker Spider set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Baboon Hawk set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Tulip Snake set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Kidnapper Fox set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Giant Kiwi set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Bracken set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Eyeless Dog set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Half/Thumper set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Manticoil set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Maneater set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Forest Giant set to be harvestable at level 4
+[Info   :More Ship Upgrades] [UpgradeBus] Successfully reconstructed with hosts config.
+[Info   :More Ship Upgrades] [LguStore] Successfully spawned 63 upgrade objects.
+[Debug  :More Ship Upgrades] [StartOfRoundPatcher] LguStore component initiated...
+[Info   :LethalLevelLoader] LethalLevelLoaderNetworkManager Spawned.
+[Info   :LethalLevelLoader] LethalLevelLoader Loaded The Following ExtendedLevels:
+1. 41 Experimentation (Vanilla)
+2. 220 Assurance (Vanilla)
+3. 56 Vow (Vanilla)
+4. 71 Gordion (Vanilla)
+5. 61 March (Vanilla)
+6. 20 Adamance (Vanilla)
+7. 85 Rend (Vanilla)
+8. 7 Dine (Vanilla)
+9. 21 Offense (Vanilla)
+10. 8 Titan (Vanilla)
+11. 68 Artifice (Vanilla)
+12. 44 Liquidation (Vanilla)
+13. 5 Embrion (Vanilla)
+LethalLevelLoader Loaded The Following ExtendedDungeonFlows:
+1. Facility (Level1Flow) (Vanilla)
+2. Haunted Mansion (Level2Flow) (Vanilla)
+3. FacilityExtraLarge (Level1FlowExtraLarge) (Vanilla)
+4. Facility3Exits (Level1Flow3Exits) (Vanilla)
+5. Mineshaft (Level3Flow) (Vanilla)
+
+[Info   :LethalLevelLoader] Initialized LLL Save File, Current Level Was: ExperimentationLevel, Current Vanilla Save Is: RnDSelfTest
+[Info   :LethalLevelLoader] LethalLevelLoader Has Finished Initializing.
+[Info   :LethalLevelLoader] NetworkBundleManager Initializing.
+[Info   :LethalLevelLoader] Refeshing Loaded Bundles Status!
+[Info   :LethalLevelLoader] Sending LoadedStatus: True To Server!
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 1)
+[Info   : Unity Log] Enabling connection callbacks in StartOfRound
+[Info   : Unity Log] Began listening to SceneManager_OnLoadComplete1 on this client
+[Debug  :   DawnLib] Registry 'Terminal Commands' (DawnTerminalCommandInfo) contains '92' entries.
+[Debug  :   DawnLib] dawn_lib:simulate_command -> DawnLibSimulate
+[Debug  :   DawnLib] dawn_lib:filter_command -> DawnLibFilter
+[Debug  :   DawnLib] lethal_company:buy -> BuyCommand
+[Debug  :   DawnLib] lethal_company:buyflashlighttwo -> BuyProFlashlightTwoCommand
+[Debug  :   DawnLib] lethal_company:buyflashtwo -> BuyFlashTwoCommand
+[Debug  :   DawnLib] lethal_company:buylockpickerstwo -> BuyLockpickersTwoCommand
+[Debug  :   DawnLib] lethal_company:buymappertwo -> BuyMapperTwoCommand
+[Debug  :   DawnLib] lethal_company:buyzapguntwo -> BuyZapGunTwoCommand
+[Debug  :   DawnLib] lethal_company:buyshoveltwo -> BuyShovelTwoCommand
+[Debug  :   DawnLib] lethal_company:buyboomboxtwo -> BuyBoomboxTwoCommand
+[Debug  :   DawnLib] lethal_company:buywalkietalkietwo -> BuyWalkieTalkieTwoCommand
+[Debug  :   DawnLib] lethal_company:buysurvivalkittwo -> BuySurvivalKitTwoCommand
+[Debug  :   DawnLib] lethal_company:greensuitbuyconfirm -> GreenSuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:hazardsuitbuyconfirm -> HazardSuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:pajamasuitbuyconfirm -> PajamaSuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:cozylightsbuyconfirm -> CozyLightsBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buystungrenadetwo -> BuyStunGrenadeTwoCommand
+[Debug  :   DawnLib] lethal_company:buyjetpacktwo -> BuyJetpackTwoCommand
+[Debug  :   DawnLib] lethal_company:televisionbuyconfirm -> TelevisionBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:teleporterbuyconfirm -> TeleporterBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:showerbuyconfirm -> ShowerBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:toiletbuyconfirm -> ToiletBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:recordplayerbuyconfirm -> RecordPlayerBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:tablebuyconfirm -> TableBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:romtablebuyconfirm -> RomTableBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buytzptwo -> BuyTZPTwoCommand
+[Debug  :   DawnLib] lethal_company:loudhornbuyone -> LoudHornBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buyextensladdertwo -> BuyExtensLadderTwoCommand
+[Debug  :   DawnLib] lethal_company:inverseteleporterbuyconfirm -> InverseTeleporterBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:jackolanternbuyconfirm -> JackOLanternBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buyradarboostertwo -> BuyRadarBoosterTwoCommand
+[Debug  :   DawnLib] lethal_company:welcomematbuyconfirm -> WelcomeMatBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:fishbowlbuyconfirm -> FishBowlBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:plushiepajamamanbuyconfirm -> PlushiePajamaManBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:signaltranslatorbuyconfirm -> SignalTranslatorBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buyspraypainttwo -> BuySpraypaintTwoCommand
+[Debug  :   DawnLib] lethal_company:purplesuitbuyconfirm -> PurpleSuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:beesuitbuyconfirm -> BeeSuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:bunnysuitbuyconfirm -> BunnySuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:discoballbuyconfirm -> DiscoBallBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buycruisertwo -> BuyCruiserTwoCommand
+[Debug  :   DawnLib] lethal_company:buyweedkillertwo -> BuyWeedKillerTwoCommand
+[Debug  :   DawnLib] lethal_company:buybeltbagtwo -> BuyBeltBagTwoCommand
+[Debug  :   DawnLib] lethal_company:microwavebuyconfirm -> MicrowaveBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:sofachairbuyconfirm -> SofaChairBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:fridgebuyconfirm -> FridgeBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:classicpaintingbuyconfirm -> ClassicPaintingBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:electricchairbuyconfirm -> ElectricChairBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:doghousebuy -> DoghouseBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:info -> InfoCommand
+[Debug  :   DawnLib] lethal_company:ch_resetcredits -> ChResetCreditsCommand
+[Debug  :   DawnLib] lethal_company:view -> ViewCommand
+[Debug  :   DawnLib] lethal_company:route -> RouteCommand
+[Debug  :   DawnLib] lethal_company:experimentationrouteconfirm -> ExperimentationRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:assurancerouteconfirm -> AdamanceRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:vowrouteconfirm -> VowRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:companymoonrouteconfirm -> CompanyMoonRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:marchrouteconfirm -> MarchRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:embrionrouteconfirm -> EmbrionRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:dinerouteconfirm -> DineRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:offenserouteconfirm -> OffenseRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:titanrouteconfirm -> TitanRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:bthree -> BThreeCommand
+[Debug  :   DawnLib] lethal_company:cone -> COneCommand
+[Debug  :   DawnLib] lethal_company:ctwo -> CTwoCommand
+[Debug  :   DawnLib] lethal_company:cseven -> CSevenCommand
+[Debug  :   DawnLib] lethal_company:dsix -> DSixCommand
+[Debug  :   DawnLib] lethal_company:ftwo -> FTwoCommand
+[Debug  :   DawnLib] lethal_company:hfive -> HFiveCommand
+[Debug  :   DawnLib] lethal_company:ione -> IOneCommand
+[Debug  :   DawnLib] lethal_company:jsix -> JSixCommand
+[Debug  :   DawnLib] lethal_company:knine -> KNineCommand
+[Debug  :   DawnLib] lethal_company:lzero -> LZeroCommand
+[Debug  :   DawnLib] lethal_company:msix -> MSixCommand
+[Debug  :   DawnLib] lethal_company:mnine -> MNineCommand
+[Debug  :   DawnLib] lethal_company:ofive -> OFiveCommand
+[Debug  :   DawnLib] lethal_company:pone -> POneCommand
+[Debug  :   DawnLib] lethal_company:rtwo -> RTwoCommand
+[Debug  :   DawnLib] lethal_company:rfour -> RFourCommand
+[Debug  :   DawnLib] lethal_company:ttwo -> TTwoCommand
+[Debug  :   DawnLib] lethal_company:utwo -> UTwoCommand
+[Debug  :   DawnLib] lethal_company:unine -> UNineCommand
+[Debug  :   DawnLib] lethal_company:vzero -> VZeroCommand
+[Debug  :   DawnLib] lethal_company:xeight -> XEightCommand
+[Debug  :   DawnLib] lethal_company:ynine -> YNineCommand
+[Debug  :   DawnLib] lethal_company:zthree -> ZThreeCommand
+[Debug  :   DawnLib] lethal_company:switchradarcamplayerone -> SwitchRadarCamPlayerOneCommand
+[Debug  :   DawnLib] lethal_company:eject_players -> EjectPlayersCommand
+[Debug  :   DawnLib] unknown_lib:previewkeyword -> PreviewKeywordCommand
+[Debug  :   DawnLib] unknown_lib:sortkeyword -> SortKeywordCommand
+[Debug  :   DawnLib] unknown_lib:filterkeyword -> FilterKeywordCommand
+[Debug  :   DawnLib] unknown_lib:simulatekeyword -> SimulateKeywordCommand
+[Info   : LethalLib] Adding 0 unlockables to unlockables list
+[Info   : LethalLib] Adding 2 items to terminal
+[Info   : Unity Log] item awake: LightSwitchContainer; id: 11
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: Bunkbeds; id: 15
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: FileCabinet; id: 8
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: StorageCloset; id: 7
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   : Unity Log] item awake: Terminal; id: 16
+[Info   : Unity Log] placedPosition: (0.00, 0.00, 0.00)
+[Info   :BaconMemory] Game sounds: freed 204 of the game's sounds after SampleSceneRelay loaded, 63 MB unpacked
+[Info   :MoreCompany] Resizing arrays from 4 to 32 with difference of 28
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #4'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #5'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #6'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #7'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #8'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #9'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #10'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #11'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #12'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #13'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #14'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #15'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #16'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #17'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #18'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #19'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #20'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #21'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #22'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #23'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #24'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #25'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #26'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #27'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #28'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #29'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #30'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Info   : Unity Log] DropAllHeldItems called on player 'Player #31'; itemsFall: False; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems; player pos: (1.26, 0.49, -15.27)
+[Info   : Unity Log] Item slot #0 null?: True
+[Info   : Unity Log] Item slot #1 null?: True
+[Info   : Unity Log] Item slot #2 null?: True
+[Info   : Unity Log] Item slot #3 null?: True
+[Warning: Unity Log] damageTrigger is disabled! Netcode for GameObjects does not support spawning disabled NetworkBehaviours! The InteractTrigger component was skipped during spawn!
+[Info   : LethalLib] Found 13 prefabs to fix
+[Info   :Modpack Harmonizer/Suits] More Suits' suits have IDs 35 to 134 (9 suits, 91 spare)
+[Warning:   DawnLib] UnlockableItem Orange suit is already registered by the same creator to LethalContent. This is likely to cause issues.
+[Debug  :   DawnLib] Registry 'Unlockables' (DawnUnlockableItemInfo) contains '44' entries.
+[Debug  :   DawnLib] lethal_company:orange_suit -> Orange suit
+[Debug  :   DawnLib] lethal_company:green_suit -> Green suit
+[Debug  :   DawnLib] lethal_company:hazard_suit -> Hazard suit
+[Debug  :   DawnLib] lethal_company:pajama_suit -> Pajama suit
+[Debug  :   DawnLib] lethal_company:cozy_lights -> Cozy lights
+[Debug  :   DawnLib] lethal_company:teleporter -> Teleporter
+[Debug  :   DawnLib] lethal_company:television -> Television
+[Debug  :   DawnLib] lethal_company:cupboard -> Cupboard
+[Debug  :   DawnLib] lethal_company:file_cabinet -> File Cabinet
+[Debug  :   DawnLib] lethal_company:toilet -> Toilet
+[Debug  :   DawnLib] lethal_company:shower -> Shower
+[Debug  :   DawnLib] lethal_company:light_switch -> Light switch
+[Debug  :   DawnLib] lethal_company:record_player -> Record player
+[Debug  :   DawnLib] lethal_company:table -> Table
+[Debug  :   DawnLib] lethal_company:romantic_table -> Romantic table
+[Debug  :   DawnLib] lethal_company:bunkbeds -> Bunkbeds
+[Debug  :   DawnLib] lethal_company:terminal -> Terminal
+[Debug  :   DawnLib] lethal_company:signal_translator -> Signal translator
+[Debug  :   DawnLib] lethal_company:loud_horn -> Loud horn
+[Debug  :   DawnLib] lethal_company:inverse_teleporter -> Inverse Teleporter
+[Debug  :   DawnLib] lethal_company:jackolantern -> JackOLantern
+[Debug  :   DawnLib] lethal_company:welcome_mat -> Welcome mat
+[Debug  :   DawnLib] lethal_company:goldfish -> Goldfish
+[Debug  :   DawnLib] lethal_company:plushie_pajama_man -> Plushie pajama man
+[Debug  :   DawnLib] lethal_company:purple_suit -> Purple Suit
+[Debug  :   DawnLib] lethal_company:bee_suit -> Bee Suit
+[Debug  :   DawnLib] lethal_company:bunny_suit -> Bunny Suit
+[Debug  :   DawnLib] lethal_company:disco_ball -> Disco Ball
+[Debug  :   DawnLib] lethal_company:microwave -> Microwave
+[Debug  :   DawnLib] lethal_company:sofa_chair -> Sofa chair
+[Debug  :   DawnLib] lethal_company:fridge -> Fridge
+[Debug  :   DawnLib] lethal_company:classic_painting -> Classic painting
+[Debug  :   DawnLib] lethal_company:electric_chair -> Electric chair
+[Debug  :   DawnLib] lethal_company:dog_house -> Dog house
+[Debug  :   DawnLib] unknown_lib:ship_inventory -> ship inventory
+[Debug  :   DawnLib] unknown_lib:glow -> Glow
+[Debug  :   DawnLib] unknown_lib:kirby -> Kirby
+[Debug  :   DawnLib] unknown_lib:knuckles -> Knuckles
+[Debug  :   DawnLib] unknown_lib:luigi -> Luigi
+[Debug  :   DawnLib] unknown_lib:mario -> Mario
+[Debug  :   DawnLib] unknown_lib:minion -> Minion
+[Debug  :   DawnLib] unknown_lib:skeleton -> Skeleton
+[Debug  :   DawnLib] unknown_lib:slayer -> Slayer
+[Debug  :   DawnLib] unknown_lib:smile -> Smile
+[Debug  :   DawnLib] Registry 'Archetypes' (DawnArchetypeInfo) contains '7' entries.
+[Debug  :   DawnLib] lethal_company:facility_archetype -> Level1Archetype
+[Debug  :   DawnLib] lethal_company:facility_maze_archetype -> Level1ArchetypeMaze
+[Debug  :   DawnLib] lethal_company:mansion_b_archetype -> Level2ArchetypeB
+[Debug  :   DawnLib] lethal_company:mansion_c_archetype -> Level2ArchetypeC
+[Debug  :   DawnLib] lethal_company:mineshaft_tunnels_archetype -> Level3Tunnels
+[Debug  :   DawnLib] lethal_company:mineshaft_caves_archetype -> Level3Caves
+[Debug  :   DawnLib] lethal_company:mineshaft_end_tunnels_archetype -> Level3EndTunnels
+[Debug  :   DawnLib] Registry 'Tile Sets' (DawnTileSetInfo) contains '12' entries.
+[Debug  :   DawnLib] lethal_company:facility_hallway_tiles -> Level1HallwayTiles
+[Debug  :   DawnLib] lethal_company:facility_room_tiles -> Level1RoomTiles
+[Debug  :   DawnLib] lethal_company:facility_maze_tiles -> Level1Maze
+[Debug  :   DawnLib] lethal_company:mansion_hallway_b_tiles -> Level2HallwayTilesB
+[Debug  :   DawnLib] lethal_company:mansion_cap_tiles -> Level2CapTiles
+[Debug  :   DawnLib] lethal_company:mansion_hallway_tiles -> Level2HallwayTiles
+[Debug  :   DawnLib] lethal_company:mansion_room_tiles -> Level2RoomTiles
+[Debug  :   DawnLib] lethal_company:mineshaft_tunnel_tiles -> Level3TunnelTiles
+[Debug  :   DawnLib] lethal_company:mineshaft_cave_branch_tiles -> Level3CaveTilesBranch
+[Debug  :   DawnLib] lethal_company:mineshaft_cave_tiles -> Level3CaveTiles
+[Debug  :   DawnLib] lethal_company:mineshaft_end_tunnel_tiles -> Level3EndTunnelTiles
+[Debug  :   DawnLib] lethal_company:mineshaft_end_tunnel_branch_caps_tiles -> Level3EndTunnelBranchCaps
+[Debug  :   DawnLib] Registry 'Dungeons' (DawnDungeonInfo) contains '5' entries.
+[Debug  :   DawnLib] lethal_company:facility -> Level1Flow
+[Debug  :   DawnLib] lethal_company:mansion -> Level2Flow
+[Debug  :   DawnLib] lethal_company:facility_extra_large -> Level1FlowExtraLarge
+[Debug  :   DawnLib] lethal_company:facility_three_exits -> Level1Flow3Exits
+[Debug  :   DawnLib] lethal_company:mineshaft -> Level3Flow
+[Warning:   DawnLib] Duplicate item found in level 220 Assurance with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] Duplicate item found in level 56 Vow with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] Duplicate item found in level 20 Adamance with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] Item Heart is already registered by the same creator to LethalContent. This is likely to cause issues.
+[Debug  :   DawnLib] Registry 'Items' (DawnItemInfo) contains '168' entries.
+[Debug  :   DawnLib] wiseweapons:crowbar -> Crowbar
+[Debug  :   DawnLib] <none>:metal_pipe -> Metal Pipe
+[Debug  :   DawnLib] wiseweapons:wooden_axe -> Wooden Axe
+[Debug  :   DawnLib] wiseweapons:hand_grenade -> Hand grenade
+[Debug  :   DawnLib] scp_weapons:invincible_katana -> Invincible Katana
+[Debug  :   DawnLib] scp_weapons:freezing_knife -> Chef's Knife
+[Debug  :   DawnLib] lethal_company:binoculars -> Binoculars
+[Debug  :   DawnLib] lethal_company:boombox -> Boombox
+[Debug  :   DawnLib] lethal_company:flashlight -> Flashlight
+[Debug  :   DawnLib] lethal_company:jetpack -> Jetpack
+[Debug  :   DawnLib] lethal_company:key -> Key
+[Debug  :   DawnLib] lethal_company:lockpicker -> Lockpicker
+[Debug  :   DawnLib] lethal_company:apparatus -> Apparatus
+[Debug  :   DawnLib] lethal_company:mapper -> Mapper
+[Debug  :   DawnLib] lethal_company:proflashlight -> Pro-flashlight
+[Debug  :   DawnLib] lethal_company:shovel -> Shovel
+[Debug  :   DawnLib] lethal_company:stun_grenade -> Stun grenade
+[Debug  :   DawnLib] lethal_company:extension_ladder -> Extension ladder
+[Debug  :   DawnLib] lethal_company:tzpinhalant -> TZP-Inhalant
+[Debug  :   DawnLib] lethal_company:walkietalkie -> Walkie-talkie
+[Debug  :   DawnLib] lethal_company:zap_gun -> Zap gun
+[Debug  :   DawnLib] lethal_company:magic_seven_ball -> Magic 7 ball
+[Debug  :   DawnLib] lethal_company:airhorn -> Airhorn
+[Debug  :   DawnLib] lethal_company:bell -> Bell
+[Debug  :   DawnLib] lethal_company:big_bolt -> Big bolt
+[Debug  :   DawnLib] lethal_company:bottles -> Bottles
+[Debug  :   DawnLib] lethal_company:brush -> Brush
+[Debug  :   DawnLib] lethal_company:candy -> Candy
+[Debug  :   DawnLib] lethal_company:cash_register -> Cash register
+[Debug  :   DawnLib] lethal_company:chemical_jug -> Chemical jug
+[Debug  :   DawnLib] lethal_company:clown_horn -> Clown horn
+[Debug  :   DawnLib] lethal_company:large_axle -> Large axle
+[Debug  :   DawnLib] lethal_company:teeth -> Teeth
+[Debug  :   DawnLib] lethal_company:dust_pan -> Dust pan
+[Debug  :   DawnLib] lethal_company:egg_beater -> Egg beater
+[Debug  :   DawnLib] lethal_company:vtype_engine -> V-type engine
+[Debug  :   DawnLib] lethal_company:golden_cup -> Golden cup
+[Debug  :   DawnLib] lethal_company:fancy_lamp -> Fancy lamp
+[Debug  :   DawnLib] lethal_company:painting -> Painting
+[Debug  :   DawnLib] lethal_company:plastic_fish -> Plastic fish
+[Debug  :   DawnLib] lethal_company:laser_pointer -> Laser pointer
+[Debug  :   DawnLib] lethal_company:gold_bar -> Gold bar
+[Debug  :   DawnLib] lethal_company:hairdryer -> Hairdryer
+[Debug  :   DawnLib] lethal_company:magnifying_glass -> Magnifying glass
+[Debug  :   DawnLib] lethal_company:metal_sheet -> Metal sheet
+[Debug  :   DawnLib] lethal_company:cookie_pan -> Cookie pan
+[Debug  :   DawnLib] lethal_company:mug -> Mug
+[Debug  :   DawnLib] lethal_company:perfume_bottle -> Perfume bottle
+[Debug  :   DawnLib] lethal_company:old_phone -> Old phone
+[Debug  :   DawnLib] lethal_company:jar_of_pickles -> Jar of pickles
+[Debug  :   DawnLib] lethal_company:pill_bottle -> Pill bottle
+[Debug  :   DawnLib] lethal_company:remote -> Remote
+[Debug  :   DawnLib] lethal_company:ring -> Ring
+[Debug  :   DawnLib] lethal_company:toy_robot -> Toy robot
+[Debug  :   DawnLib] lethal_company:rubber_ducky -> Rubber Ducky
+[Debug  :   DawnLib] lethal_company:red_soda -> Red soda
+[Debug  :   DawnLib] lethal_company:steering_wheel -> Steering wheel
+[Debug  :   DawnLib] lethal_company:stop_sign -> Stop sign
+[Debug  :   DawnLib] lethal_company:tea_kettle -> Tea kettle
+[Debug  :   DawnLib] lethal_company:toothpaste -> Toothpaste
+[Debug  :   DawnLib] lethal_company:toy_cube -> Toy cube
+[Debug  :   DawnLib] lethal_company:hive -> Hive
+[Debug  :   DawnLib] lethal_company:radarbooster -> Radar-booster
+[Debug  :   DawnLib] lethal_company:yield_sign -> Yield sign
+[Debug  :   DawnLib] lethal_company:shotgun -> Shotgun
+[Debug  :   DawnLib] lethal_company:ammo -> Ammo
+[Debug  :   DawnLib] lethal_company:spray_paint -> Spray paint
+[Debug  :   DawnLib] lethal_company:homemade_flashbang -> Homemade flashbang
+[Debug  :   DawnLib] lethal_company:gift -> Gift
+[Debug  :   DawnLib] lethal_company:flask -> Flask
+[Debug  :   DawnLib] lethal_company:tragedy -> Tragedy
+[Debug  :   DawnLib] lethal_company:comedy -> Comedy
+[Debug  :   DawnLib] lethal_company:whoopie_cushion -> Whoopie cushion
+[Debug  :   DawnLib] lethal_company:kitchen_knife -> Kitchen knife
+[Debug  :   DawnLib] lethal_company:easter_egg -> Easter egg
+[Debug  :   DawnLib] lethal_company:weed_killer -> Weed killer
+[Debug  :   DawnLib] lethal_company:soccer_ball -> Soccer ball
+[Debug  :   DawnLib] lethal_company:control_pad -> Control pad
+[Debug  :   DawnLib] lethal_company:garbage_lid -> Garbage lid
+[Debug  :   DawnLib] lethal_company:plastic_cup -> Plastic cup
+[Debug  :   DawnLib] lethal_company:toilet_paper -> Toilet paper
+[Debug  :   DawnLib] lethal_company:clock -> Clock
+[Debug  :   DawnLib] lethal_company:toy_train -> Toy train
+[Debug  :   DawnLib] lethal_company:zed_dog -> Zed Dog
+[Debug  :   DawnLib] lethal_company:belt_bag -> Belt bag
+[Debug  :   DawnLib] lethal_company:egg -> Egg
+[Debug  :   DawnLib] lethal_company:hand -> Hand
+[Debug  :   DawnLib] lethal_company:bone -> Bone
+[Debug  :   DawnLib] lethal_company:ribcage -> Ribcage
+[Debug  :   DawnLib] lethal_company:ear -> Ear
+[Debug  :   DawnLib] lethal_company:foot -> Foot
+[Debug  :   DawnLib] lethal_company:knee -> Knee
+[Debug  :   DawnLib] lethal_company:heart -> Heart
+[Debug  :   DawnLib] lethal_company:tongue -> Tongue
+[Debug  :   DawnLib] companyrnd:broken_robot -> Broken robot
+[Debug  :   DawnLib] companyrnd:broken_teleporter_core -> Broken teleporter core
+[Debug  :   DawnLib] companyrnd:cracked_jetpack_thruster -> Cracked jetpack thruster
+[Debug  :   DawnLib] moreshipupgrades:medic_bag -> Medic Bag
+[Debug  :   DawnLib] moreshipupgrades:night_vision_goggles -> Night Vision Goggles
+[Debug  :   DawnLib] moreshipupgrades:snare_flea_sample -> Snare Flea Sample
+[Debug  :   DawnLib] moreshipupgrades:bunker_spider_sample -> Bunker Spider Sample
+[Debug  :   DawnLib] moreshipupgrades:hoarding_bug_sample -> Hoarding Bug Sample
+[Debug  :   DawnLib] moreshipupgrades:bracken_sample -> Bracken Sample
+[Debug  :   DawnLib] moreshipupgrades:eyeless_dog_sample -> Eyeless Dog Sample
+[Debug  :   DawnLib] moreshipupgrades:baboon_hawk_sample -> Baboon Hawk Sample
+[Debug  :   DawnLib] moreshipupgrades:thumper_sample -> Thumper Sample
+[Debug  :   DawnLib] moreshipupgrades:forest_keeper_sample -> Forest Keeper Sample
+[Debug  :   DawnLib] moreshipupgrades:manticoil_sample -> Manticoil Sample
+[Debug  :   DawnLib] moreshipupgrades:tulip_snake_sample -> Tulip Snake Sample
+[Debug  :   DawnLib] moreshipupgrades:kidnapper_fox_sample -> Kidnapper Fox Sample
+[Debug  :   DawnLib] moreshipupgrades:spore_lizard_sample -> Spore Lizard Sample
+[Debug  :   DawnLib] moreshipupgrades:maneater_sample -> Maneater Sample
+[Debug  :   DawnLib] moreshipupgrades:giant_sapsucker_sample -> Giant Sapsucker Sample
+[Debug  :   DawnLib] moreshipupgrades:lost_scavenger -> Lost Scavenger
+[Debug  :   DawnLib] moreshipupgrades:hoarder_bug_egg -> Hoarder Bug Egg
+[Debug  :   DawnLib] moreshipupgrades:hoarding_bug_eggs -> Hoarding Bug Eggs
+[Debug  :   DawnLib] moreshipupgrades:data_disc -> Data Disc
+[Debug  :   DawnLib] moreshipupgrades:data_pc -> Data PC
+[Debug  :   DawnLib] moreshipupgrades:demonic_tome -> Demonic Tome
+[Debug  :   DawnLib] moreshipupgrades:crucifix -> Crucifix
+[Debug  :   DawnLib] moreshipupgrades:candelabra -> Candelabra
+[Debug  :   DawnLib] moreshipupgrades:teddy_bear -> Teddy Bear
+[Debug  :   DawnLib] moreshipupgrades:bones -> Bones
+[Debug  :   DawnLib] moreshipupgrades:pentagram -> Pentagram
+[Debug  :   DawnLib] moreshipupgrades:bomb -> Bomb
+[Debug  :   DawnLib] companyrnd:recall_beacon -> Recall Beacon
+[Debug  :   DawnLib] companyrnd:relay_beacon -> Relay Beacon
+[Debug  :   DawnLib] companyrnd:lidar_pulse -> LIDAR Pulse
+[Debug  :   DawnLib] companyrnd:trap_jammer -> Trap Jammer
+[Debug  :   DawnLib] companyrnd:scare_horn -> Scare Horn
+[Debug  :   DawnLib] companyrnd:stim_shot -> Stim Shot
+[Debug  :   DawnLib] companyrnd:flare_pack -> Flare Pack
+[Debug  :   DawnLib] companyrnd:turret_smg -> Turret SMG
+[Debug  :   DawnLib] companyrnd:arc_rifle -> Arc Rifle
+[Debug  :   DawnLib] companyrnd:shrink_ray -> Shrink Ray
+[Debug  :   DawnLib] companyrnd:freeze_ray -> Freeze Ray
+[Debug  :   DawnLib] companyrnd:specimen_jar -> Specimen Jar
+[Debug  :   DawnLib] companyrnd:spore_bomb -> Spore Bomb
+[Debug  :   DawnLib] companyrnd:slime_trap -> Slime Trap
+[Debug  :   DawnLib] companyrnd:ceiling_hook -> Ceiling Hook
+[Debug  :   DawnLib] companyrnd:shade_cloak -> Shade Cloak
+[Debug  :   DawnLib] companyrnd:stasis_mine -> Stasis Mine
+[Debug  :   DawnLib] companyrnd:music_box_decoy -> Music Box Decoy
+[Debug  :   DawnLib] companyrnd:hoarding_bug_specimen -> Hoarding bug specimen
+[Debug  :   DawnLib] companyrnd:spore_lizard_specimen -> Spore lizard specimen
+[Debug  :   DawnLib] companyrnd:hygrodere_specimen -> Hygrodere specimen
+[Debug  :   DawnLib] companyrnd:snare_flea_specimen -> Snare flea specimen
+[Debug  :   DawnLib] companyrnd:bracken_specimen -> Bracken specimen
+[Debug  :   DawnLib] companyrnd:coilhead_specimen -> Coil-head specimen
+[Debug  :   DawnLib] companyrnd:jester_specimen -> Jester specimen
+[Debug  :   DawnLib] companyrnd:earth_leviathan_tissue_sample -> Earth Leviathan tissue sample
+[Debug  :   DawnLib] companyrnd:forest_keeper_tissue_sample -> Forest Keeper tissue sample
+[Debug  :   DawnLib] companyrnd:old_bird_tissue_sample -> Old Bird tissue sample
+[Debug  :   DawnLib] companyrnd:eyeless_dog_tissue_sample -> Eyeless dog tissue sample
+[Debug  :   DawnLib] companyrnd:disarmed_turret -> Disarmed turret
+[Debug  :   DawnLib] companyrnd:disarmed_landmine -> Disarmed landmine
+[Debug  :   DawnLib] companyrnd:breaching_hammer -> Breaching Hammer
+[Debug  :   DawnLib] companyrnd:frag_grenade -> Frag Grenade
+[Debug  :   DawnLib] companyrnd:portable_mine -> Portable Mine
+[Debug  :   DawnLib] companyrnd:featherfall_kit -> Featherfall kit
+[Debug  :   DawnLib] companyrnd:plating_kit -> Plating kit
+[Debug  :   DawnLib] companyrnd:hushed_steps_kit -> Hushed Steps kit
+[Debug  :   DawnLib] companyrnd:low_profile_kit -> Low Profile kit
+[Debug  :   DawnLib] companyrnd:headlamp_kit -> Headlamp kit
+[Debug  :   DawnLib] companyrnd:wayfinder_kit -> Wayfinder kit
+[Debug  :   DawnLib] companyrnd:fog_vision_kit -> Fog Vision kit
+[Debug  :   DawnLib] companyrnd:hoarding_exoskeleton_kit -> Hoarding Exoskeleton kit
+[Debug  :   DawnLib] companyrnd:float_vest_kit -> Float Vest kit
+[Debug  :   DawnLib] Registry 'Enemies' (DawnEnemyInfo) contains '33' entries.
+[Debug  :   DawnLib] lethal_company:red_pill -> Red pill
+[Debug  :   DawnLib] lethal_company:flowerman -> Flowerman
+[Debug  :   DawnLib] lethal_company:centipede -> Centipede
+[Debug  :   DawnLib] lethal_company:mouthdog -> MouthDog
+[Debug  :   DawnLib] lethal_company:crawler -> Crawler
+[Debug  :   DawnLib] lethal_company:hoarding_bug -> Hoarding bug
+[Debug  :   DawnLib] lethal_company:bunker_spider -> Bunker Spider
+[Debug  :   DawnLib] lethal_company:blob -> Blob
+[Debug  :   DawnLib] lethal_company:forestgiant -> ForestGiant
+[Debug  :   DawnLib] lethal_company:girl -> Girl
+[Debug  :   DawnLib] lethal_company:lasso -> Lasso
+[Debug  :   DawnLib] lethal_company:spring -> Spring
+[Debug  :   DawnLib] lethal_company:earth_leviathan -> Earth Leviathan
+[Debug  :   DawnLib] lethal_company:jester -> Jester
+[Debug  :   DawnLib] lethal_company:puffer -> Puffer
+[Debug  :   DawnLib] lethal_company:manticoil -> Manticoil
+[Debug  :   DawnLib] lethal_company:docile_locust_bees -> Docile Locust Bees
+[Debug  :   DawnLib] lethal_company:red_locust_bees -> Red Locust Bees
+[Debug  :   DawnLib] lethal_company:baboon_hawk -> Baboon hawk
+[Debug  :   DawnLib] lethal_company:nutcracker -> Nutcracker
+[Debug  :   DawnLib] lethal_company:masked -> Masked
+[Debug  :   DawnLib] lethal_company:radmech -> RadMech
+[Debug  :   DawnLib] lethal_company:butler -> Butler
+[Debug  :   DawnLib] lethal_company:butler_bees -> Butler Bees
+[Debug  :   DawnLib] lethal_company:tulip_snake -> Tulip Snake
+[Debug  :   DawnLib] lethal_company:clay_surgeon -> Clay Surgeon
+[Debug  :   DawnLib] lethal_company:maneater -> Maneater
+[Debug  :   DawnLib] lethal_company:giantkiwi -> GiantKiwi
+[Debug  :   DawnLib] lethal_company:stingray -> Stingray
+[Debug  :   DawnLib] lethal_company:bush_wolf -> Bush Wolf
+[Debug  :   DawnLib] lethal_company:feiopar -> Feiopar
+[Debug  :   DawnLib] lethal_company:cadaver_growths -> Cadaver Growths
+[Debug  :   DawnLib] lethal_company:cadaver_bloom -> Cadaver Bloom
+[Debug  :   DawnLib] Registry 'Map Objects' (DawnMapObjectInfo) contains '31' entries.
+[Debug  :   DawnLib] lethal_company:landmine -> Landmine
+[Debug  :   DawnLib] lethal_company:turretcontainer -> TurretContainer
+[Debug  :   DawnLib] lethal_lib:medkitmap -> MedKitMap
+[Debug  :   DawnLib] lethal_lib:scavextract -> ScavExtract
+[Debug  :   DawnLib] lethal_lib:hoardingbugeggs -> HoardingBugEggs
+[Debug  :   DawnLib] lethal_lib:datapc -> DataPC
+[Debug  :   DawnLib] lethal_lib:heart -> Heart
+[Debug  :   DawnLib] lethal_lib:crucifix -> Crucifix
+[Debug  :   DawnLib] lethal_lib:candelabra -> candelabra
+[Debug  :   DawnLib] lethal_lib:teddy_bear -> Teddy Bear
+[Debug  :   DawnLib] lethal_lib:bones -> Bones
+[Debug  :   DawnLib] lethal_lib:pentagram -> Pentagram
+[Debug  :   DawnLib] lethal_lib:bomb -> Bomb
+[Debug  :   DawnLib] lethal_company:spikerooftraphazard -> SpikeRoofTrapHazard
+[Debug  :   DawnLib] lethal_company:snowman -> Snowman
+[Debug  :   DawnLib] lethal_company:snowmantall -> SnowmanTall
+[Debug  :   DawnLib] lethal_company:largerockone -> LargeRock1
+[Debug  :   DawnLib] lethal_company:largerocktwo -> LargeRock2
+[Debug  :   DawnLib] lethal_company:largerockthree -> LargeRock3
+[Debug  :   DawnLib] lethal_company:largerockfour -> LargeRock4
+[Debug  :   DawnLib] lethal_company:treeleaflessbrownzerozeroone_variant -> treeLeaflessBrown.001 Variant
+[Debug  :   DawnLib] lethal_company:greyrockgroupingtwo -> GreyRockGrouping2
+[Debug  :   DawnLib] lethal_company:giantpumpkin -> GiantPumpkin
+[Debug  :   DawnLib] lethal_company:largerockonegrey -> LargeRock1Grey
+[Debug  :   DawnLib] lethal_company:largerocktwogrey -> LargeRock2Grey
+[Debug  :   DawnLib] lethal_company:largerockthreegrey -> LargeRock3Grey
+[Debug  :   DawnLib] lethal_company:largerockfourgrey -> LargeRock4Grey
+[Debug  :   DawnLib] lethal_company:tree -> tree
+[Debug  :   DawnLib] lethal_company:greyrockgroupingfour -> GreyRockGrouping4
+[Debug  :   DawnLib] lethal_company:treeleaflesszerozerotwo_lodzero -> treeLeafless.002_LOD0
+[Debug  :   DawnLib] lethal_company:treeleaflesszerozerothree_lodzero -> treeLeafless.003_LOD0
+[Debug  :   DawnLib] Registry 'Moons' (DawnMoonInfo) contains '14' entries.
+[Debug  :   DawnLib] lethal_company:test -> 
+[Debug  :   DawnLib] lethal_company:experimentation -> 41 Experimentation
+[Debug  :   DawnLib] lethal_company:assurance -> 220 Assurance
+[Debug  :   DawnLib] lethal_company:vow -> 56 Vow
+[Debug  :   DawnLib] lethal_company:gordion -> 71 Gordion
+[Debug  :   DawnLib] lethal_company:march -> 61 March
+[Debug  :   DawnLib] lethal_company:adamance -> 20 Adamance
+[Debug  :   DawnLib] lethal_company:rend -> 85 Rend
+[Debug  :   DawnLib] lethal_company:dine -> 7 Dine
+[Debug  :   DawnLib] lethal_company:offense -> 21 Offense
+[Debug  :   DawnLib] lethal_company:titan -> 8 Titan
+[Debug  :   DawnLib] lethal_company:artifice -> 68 Artifice
+[Debug  :   DawnLib] lethal_company:liquidation -> 44 Liquidation
+[Debug  :   DawnLib] lethal_company:embrion -> 5 Embrion
+[Info   : Unity Log] 1107298560
+[Info   : Unity Log] 1107298560
+[Info   :LethalLevelLoader] Loading Previously Saved SelectableLevel: Experimentation
+[Info   : Unity Log] level id: 0
+[Info   : Unity Log] Changing level
+[Info   :LethalLevelLoader] Refeshing Loaded Bundles Status!
+[Info   :LethalLevelLoader] Sending LoadedStatus: True To Server!
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 1)
+[Info   :LethalLevelLoader] Saving Current SelectableLevel: 41 Experimentation
+[Info   : Unity Log] Loading from data: for 41 Experimentation: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 220 Assurance: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 56 Vow: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 71 Gordion: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 61 March: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 20 Adamance: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 85 Rend: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 7 Dine: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 21 Offense: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 8 Titan: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 68 Artifice: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 44 Liquidation: iterations at 0, starting at node #-1
+[Info   : Unity Log] Loading from data: for 5 Embrion: iterations at 0, starting at node #-1
+[Info   : Unity Log] Weather chance: 0.5933501; 1
+[Info   : Unity Log] Item sales percentages #0: 0
+[Info   : Unity Log] Item sales percentages #1: 0
+[Info   : Unity Log] Item sales percentages #2: 0
+[Info   : Unity Log] Item sales percentages #3: 0
+[Info   : Unity Log] Item sales percentages #4: 0
+[Info   : Unity Log] Item sales percentages #5: 0
+[Info   : Unity Log] Item sales percentages #6: 0
+[Info   : Unity Log] Item sales percentages #7: 0
+[Info   : Unity Log] Item sales percentages #8: 0
+[Info   : Unity Log] Item sales percentages #9: 0
+[Info   : Unity Log] Item sales percentages #10: 0
+[Info   : Unity Log] Item sales percentages #11: 0
+[Info   : Unity Log] Item sales percentages #12: 0
+[Info   : Unity Log] Item sales percentages #13: 0
+[Info   : Unity Log] Item sales percentages #14: 0
+[Info   : Unity Log] Item sales percentages #15: 0
+[Info   : Unity Log] Item sales percentages #16: 0
+[Info   : Unity Log] Item sales percentages #17: 0
+[Info   : Unity Log] Item sales percentages #18: 0
+[Info   : Unity Log] unlockable index: 7; Cupboard
+[Info   : Unity Log] Placing scene object at saved position: Cupboard
+[Info   : Unity Log] unlockable index: 8; File Cabinet
+[Info   : Unity Log] Placing scene object at saved position: File Cabinet
+[Info   : Unity Log] unlockable index: 11; Light switch
+[Info   : Unity Log] Placing scene object at saved position: Light switch
+[Info   : Unity Log] unlockable index: 15; Bunkbeds
+[Info   : Unity Log] Placing scene object at saved position: Bunkbeds
+[Info   : Unity Log] unlockable index: 16; Terminal
+[Info   : Unity Log] Placing scene object at saved position: Terminal
+[Info   : Unity Log] unlockable index: 0; Orange suit
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] unlockable index: 36; Kirby
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] unlockable index: 37; Knuckles
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] unlockable index: 38; Luigi
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] unlockable index: 39; Mario
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] unlockable index: 40; Minion
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] unlockable index: 41; Skeleton
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] unlockable index: 42; Slayer
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] unlockable index: 43; Smile
+[Info   : Unity Log] item awake: ChangableSuit(Clone); id: -1
+[Warning: Unity Log] NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+[Info   : Unity Log] Loaded vehicle ID: -1
+[Info   : Unity Log] april 1 date: Wednesday, April 1, 2026
+[Info   : Unity Log] DateTime.Today: Tuesday, December 8, 2026
+[Info   : Unity Log] item awake: TooManySuitsPageLabel; id: -1
+[Info   :More Ship Upgrades] Registering key item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering flashlight item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering walkie-talkie item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering shovel item under level 1 of Fusion Matter
+[Info   :More Ship Upgrades] Registering pro-flashlight item under level 1 of Fusion Matter
+[Info   :More Ship Upgrades] Registering belt bag item under level 2 of Fusion Matter
+[Info   :More Ship Upgrades] Registering radar-booster item under level 2 of Fusion Matter
+[Info   :More Ship Upgrades] [Hunter] Hoarding Bug set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Snare Flea set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Spore Lizard set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Bunker Spider set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Baboon Hawk set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Tulip Snake set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Kidnapper Fox set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Giant Kiwi set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Bracken set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Eyeless Dog set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Half/Thumper set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Manticoil set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Maneater set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Forest Giant set to be harvestable at level 4
+[Info   :More Ship Upgrades] [UpgradeBus] Successfully reconstructed with hosts config.
+[Info   :JacobG5.JLL] [User] JLL Network Manager Initialized.
+[Info   :Company R&D] Loaded R&D save from %USERPROFILE%AppDataocallowzeekerssrblxethal company\CompanyRnD\RnDSelfTest.json
+[Info   :Company R&D] Scrap items in this game: Apparatus | Magic 7 ball | Airhorn | Bell | Big bolt | Bottles | Brush | Candy | Cash register | Chemical jug | Clown horn | Large axle | Teeth | Dust pan | Egg beater | V-type engine | Golden cup | Fancy lamp | Painting | Plastic fish | Laser pointer | Gold bar | Hairdryer | Magnifying glass | Metal sheet | Cookie pan | Mug | Perfume bottle | Old phone | Jar of pickles | Pill bottle | Remote | Ring | Toy robot | Rubber Ducky | Red soda | Steering wheel | Stop sign | Tea kettle | Toothpaste | Toy cube | Hive | Yield sign | Shotgun | Homemade flashbang | Gift | Flask | Tragedy | Comedy | Whoopie cushion | Kitchen knife | Easter egg | Soccer ball | Control pad | Garbage lid | Plastic cup | Toilet paper | Clock | Toy train | Zed Dog | Egg | Hand | Bone | Ribcage | Ear | Foot | Knee | Heart | Tongue | Crowbar | Metal Pipe | Wooden Axe | Invincible Katana | Chef's Knife | Broken robot | Broken teleporter core | Cracked jetpack thruster | Snare Flea Sample | Bunker Spider Sample | Hoarding Bug Sample | Bracken Sample | Eyeless Dog Sample | Baboon Hawk Sample | Thumper Sample | Forest Keeper Sample | Manticoil Sample | Tulip Snake Sample | Kidnapper Fox Sample | Spore Lizard Sample | Maneater Sample | Giant Sapsucker Sample | Lost Scavenger | Hoarder Bug Egg | Data Disc | Demonic Tome | Bomb | Hoarding bug specimen | Spore lizard specimen | Hygrodere specimen | Snare flea specimen | Bracken specimen | Coil-head specimen | Jester specimen | Earth Leviathan tissue sample | Forest Keeper tissue sample | Old Bird tissue sample | Eyeless dog tissue sample | Disarmed turret | Disarmed landmine
+[Info   :Company R&D] Material Bench0: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Bench1: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ArcRifle: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_BreachingHammer: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FlarePack: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FragGrenade: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FreezeRay: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GearKit: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GrappleClaw: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GrappleHook: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_JetThruster: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_LidarDevice: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_MusicBox: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_PortableMine: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_RecallBeacon: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_RelayBeacon: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SampleVial: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ScareHorn: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ShadeCloak: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ShrinkRay: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SlimeTrap: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SpecimenJar: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SporeBomb: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_StasisMine: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_StimShot: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_TeleporterCore: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_TrapJammer: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Robot_factory: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Broken robot held like the Cash register: offset (-0.35, 0.10, -0.10), rotation (-34.40, -167.80, -245.00), anim HoldLung
+[Warning:  HarmonyX] AccessTools.GetTypesFromAssembly: assembly JLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null => System.Reflection.ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.
+Could not load type of field 'JLL.API.Compatability.JWeatherRegistryHelper+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'WeatherRegistry, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+  at (wrapper managed-to-native) System.Reflection.Assembly.GetTypes(System.Reflection.Assembly,bool)
+  at System.Reflection.Assembly.GetTypes () [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at HarmonyLib.AccessTools.GetTypesFromAssembly (System.Reflection.Assembly assembly) [0x0000d] in <474744d65d8e460fa08cd5fd82b5d65f>:IL_000D 
+System.TypeLoadException: Could not load type of field 'JLL.API.Compatability.JWeatherRegistryHelper+<>c:<>9__4_0' (1) due to: Could not load file or assembly 'WeatherRegistry, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null' or one of its dependencies.
+[Info   :Company R&D] WiseWeapons is installed: added Crowbar to the research ($30 each once researched)
+[Info   :Company R&D] WiseWeapons is installed: added Metal Pipe to the research ($30 each once researched)
+[Info   :Company R&D] WiseWeapons is installed: added Wooden Axe to the research ($30 each once researched)
+[Info   :Company R&D] WiseWeapons is installed: added Hand Grenade to the research ($24 each once researched)
+[Info   :Company R&D] SCPWeapons is installed: added Chef's Knife to the research ($65 each once researched)
+[Info   :Company R&D] SCPWeapons is installed: added Invincible Katana to the research ($5 each once researched)
+[Warning:DawnLib.DuskMod] Unlockable: Light switch doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Bunkbeds doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: File Cabinet doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Cupboard doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Terminal doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (1)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (3)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (2)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player
+[Info   : Unity Log] Group credits: 60
+[Debug  :   DawnLib] Registry 'Story Logs' (DawnStoryLogInfo) contains '16' entries.
+[Debug  :   DawnLib] lethal_company:first_log__aug_twotwo -> First Log - Aug 22
+[Debug  :   DawnLib] lethal_company:mummy__aug_twofour -> Mummy - Aug 24
+[Debug  :   DawnLib] lethal_company:swing_of_things__aug_twoseven -> Swing of things - Aug 27
+[Debug  :   DawnLib] lethal_company:autopilot__aug_threeone -> Autopilot - Aug 31
+[Debug  :   DawnLib] lethal_company:behind_the_wall__sep_four -> Behind The Wall - Sep 4
+[Debug  :   DawnLib] lethal_company:goodbye__sep_seven -> Goodbye - Sep 7
+[Debug  :   DawnLib] lethal_company:screams__sep_onethree -> Screams - Sep 13
+[Debug  :   DawnLib] lethal_company:golden_planet__sep_ -> Golden planet - Sep ??
+[Debug  :   DawnLib] lethal_company:idea__sep_oneeight -> Idea - Sep 18
+[Debug  :   DawnLib] lethal_company:nonsense__sep_twoseven -> Nonsense - Sep 27
+[Debug  :   DawnLib] lethal_company:hiding__sep_threezero -> Hiding - Sep 30
+[Debug  :   DawnLib] lethal_company:desmond__oct_seven -> Desmond - Oct 7
+[Debug  :   DawnLib] lethal_company:real_job__oct_one -> Real Job - Oct 1
+[Debug  :   DawnLib] lethal_company:team_synergy__oct_onezero -> Team Synergy - Oct 10
+[Debug  :   DawnLib] lethal_company:letter_of_resignation__oct_onethree -> Letter Of Resignation - Oct 13
+[Debug  :   DawnLib] lethal_company:work__oct_onefive -> Work - Oct 15
+[Debug  :   DawnLib] Registry 'Weathers' (DawnWeatherEffectInfo) contains '6' entries.
+[Debug  :   DawnLib] lethal_company:rolling_ground_fog -> rolling ground fog
+[Debug  :   DawnLib] lethal_company:rainy -> rainy
+[Debug  :   DawnLib] lethal_company:stormy -> stormy
+[Debug  :   DawnLib] lethal_company:foggy -> foggy
+[Debug  :   DawnLib] lethal_company:flooded -> flooded
+[Debug  :   DawnLib] lethal_company:eclipsed -> eclipsed
+[Debug  :ainavt.lc.lethalconfig] Injecting mod config menu into quick menu...
+[Warning: Unity Log] Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+[Info   :MoreCompany] Setting initial volume for 0 to 16
+[Info   :MoreCompany] Setting initial volume for 1 to 16
+[Info   :MoreCompany] Setting initial volume for 2 to 16
+[Info   :MoreCompany] Setting initial volume for 3 to 16
+[Info   : Unity Log] planet mold states length: 13
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (4)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (5)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (6)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (7)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (8)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (9)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (10)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (11)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (12)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (13)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (14)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (15)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (16)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (17)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (18)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (19)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (20)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (21)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (22)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (23)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (24)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (25)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (26)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (27)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (28)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (29)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (30)
+[Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (31)
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/LightSwitchContainer/PlacementCollider"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/Cube"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/AnimatedShipDoor/HangarDoorLeft (1)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (1)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ControlDesk.001"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (3)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (7)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/StorageCloset/Cube.000/Cube"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (6)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (8)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (5)"
+[Warning: Unity Log] BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (4)"
+[Info   : Unity Log] Current lobby is null. (Attempted to set lobby joinable True.)
+[Info   : Unity Log] Taking control of player Player and enabling camera!
+[Info   : Unity Log] Switch camera to 'MainCamera'
+[Info   :ReservedItemSlotCore-2.0.55] Unlocking reserved item slot: flashlight
+[Info   :MoreCompany] Server received 1 cosmetics from 0 | Request All: True
+[Info   :MoreCompany] Sending 1 cosmetics to the server | Request All: True
+[Info   : Unity Log] !!!! ENABLING CAMERA FOR PLAYER: Player
+[Info   : Unity Log] !!!! connectedPlayersAmount: 0
+[Info   :BaconMemory] Sound bundles: checked 18 bundles in the background in 4 s; copies of 4 change their sounds (19 MB less than unpacked, counted over all of them, though a game only loads some at a time). Moons use them when they load, the rest from the next start
+[Warning: Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+[Info   :More Ship Upgrades] [LguStore] LAN detected, loading under ID 0
+[Info   :More Ship Upgrades] [LguStore] 0 Was not found in save dictionary! Creating new save for ID.
+[Debug  :   DawnLib] Hiding error for `PlayerNameplateUI.Setup` because it's like a false positive.
+[Debug  :   DawnLib] Failed to set up player nameplate UI for player Player #0: Object reference not set to an instance of an object
+[Info   :ReservedItemSlotCore-2.0.55] Unlocking reserved item slot: flashlight
+[Warning: Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+[Warning: Unity Log] [Dissonance:Recording] (07:29:51.587) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.2040107)
+[Debug  :   DawnLib] DuskNetworker started.
+[Debug  :   Coroner] Querying target player parameters pre-death...
+[Debug  :   Coroner] Query successful!True
+[Info   :More Ship Upgrades] [LguStore] Applying loaded upgrades...
+[Info   :Company R&D] [SELFTEST] PASS  host  (in the ship, save RnDSelfTest, host=True)
+[Info   :Company R&D] [SELFTEST] NOTE  weapon prices: a = 21.80, k = 1.286; shovel $30, shotgun $666; WiseWeapons installed, SCPWeapons installed
+[Info   :Company R&D] [SELFTEST] PASS  weapons: the curve goes through the shovel ($30) and the shotgun ($666)
+[Info   :Company R&D] [SELFTEST] PASS  weapons: faster or harder hitting weapons cost more
+[Info   :Company R&D] [SELFTEST] PASS  weapons: shells cost Buyable Shotgun Plus's shell price
+[Info   :Company R&D] [SELFTEST] PASS  weapons: the Company Shotgun costs the Buyable Shotgun's price
+[Info   :Company R&D] [SELFTEST] PASS  weapons: every weapon that's installed is a research project, and no others
+[Info   :Company R&D] [SELFTEST] PASS  weapons: each one's item exists in the game
+[Info   :Company R&D] [SELFTEST] PASS  weapons: not in CRD STORE before they're researched
+[Info   :Company R&D] [SELFTEST] NOTE  weapon knife: Company Knife, $65, gives Kitchen knife
+[Info   :Company R&D] [SELFTEST] PASS  weapons: knife is in CRD STORE once researched, at its price, for one item a purchase
+[Info   :Company R&D] [SELFTEST] NOTE  weapon shells: Shotgun Shells, $20, gives Ammo
+[Info   :Company R&D] [SELFTEST] PASS  weapons: shells is in CRD STORE once researched, at its price, for one item a purchase
+[Info   :Company R&D] [SELFTEST] NOTE  weapon crowbar: Crowbar, $30, gives Crowbar
+[Info   :Company R&D] [SELFTEST] PASS  weapons: crowbar is in CRD STORE once researched, at its price, for one item a purchase
+[Info   :Company R&D] [SELFTEST] NOTE  weapon metalpipe: Metal Pipe, $30, gives Metal Pipe
+[Info   :Company R&D] [SELFTEST] PASS  weapons: metalpipe is in CRD STORE once researched, at its price, for one item a purchase
+[Info   :Company R&D] [SELFTEST] NOTE  weapon woodenaxe: Wooden Axe, $30, gives Wooden Axe
+[Info   :Company R&D] [SELFTEST] PASS  weapons: woodenaxe is in CRD STORE once researched, at its price, for one item a purchase
+[Info   :Company R&D] [SELFTEST] NOTE  weapon handgrenade: Hand Grenade, $24, gives Hand grenade
+[Info   :Company R&D] [SELFTEST] PASS  weapons: handgrenade is in CRD STORE once researched, at its price, for one item a purchase
+[Info   :Company R&D] [SELFTEST] NOTE  weapon chefsknife: Chef's Knife, $65, gives Chef's Knife
+[Info   :Company R&D] [SELFTEST] PASS  weapons: chefsknife is in CRD STORE once researched, at its price, for one item a purchase
+[Info   :Company R&D] [SELFTEST] NOTE  weapon katana: Invincible Katana, $5, gives Invincible Katana
+[Info   :Company R&D] [SELFTEST] PASS  weapons: katana is in CRD STORE once researched, at its price, for one item a purchase
+[Info   :Company R&D] [SELFTEST] NOTE  weapon shotgun: Company Shotgun, $666, gives Shotgun
+[Info   :Company R&D] [SELFTEST] PASS  weapons: shotgun is in CRD STORE once researched, at its price, for one item a purchase
+[Info   :Company R&D] [SELFTEST] PASS  weapons: up to the store's most each purchase, as often as you like
+[Info   :Company R&D] [SELFTEST] PASS  weapons: knife comes out as Kitchen knife
+[Info   :Company R&D] [SELFTEST] PASS  weapons: the knife is a real knife
+[Info   :Company R&D] [SELFTEST] PASS  weapons: shells comes out as Ammo
+[Info   :Company R&D] [SELFTEST] PASS  weapons: crowbar comes out as Crowbar
+[Info   :Company R&D] [SELFTEST] PASS  weapons: metalpipe comes out as Metal Pipe
+[Info   :Company R&D] [SELFTEST] PASS  weapons: woodenaxe comes out as Wooden Axe
+[Info   :Company R&D] [SELFTEST] PASS  weapons: handgrenade comes out as Hand grenade
+[Info   :Company R&D] [SELFTEST] PASS  weapons: chefsknife comes out as Chef's Knife
+[Info   :Company R&D] [SELFTEST] PASS  weapons: katana comes out as Invincible Katana
+[Info   :Company R&D] [SELFTEST] PASS  no Company R&D errors in the log
+[Info   :Company R&D] [SELFTEST] done: ALL PASSED: 28 passed, 0 failed  (2026-12-08 23:30:05, Company R&D 0.8.0)
+[Info   : Unity Log] Disconnect callback called
+[Info   : Unity Log] Is server: True; ishost: True; isConnectedClient: False
+[Info   : Unity Log] Disconnect callback called in gamenetworkmanager; disconnecting clientId: 0
+[Info   : Unity Log] Disconnect callback called for local client; ignoring.
+[Info   : Unity Log] Disconnecting and setting networkobjects to destroy with owner
+[Info   : Unity Log] saved vehicle: -1
+[Info   : Unity Log] SAVE ITEMS IN SHIP CALLED! inShipPhase: True
+[Info   :Modpack Harmonizer/Saving] ReservedItemSlotCore's save hook skipped: the game is quitting and its network manager is already gone.
+[Debug  :More Ship Upgrades] [GameNetworkManagerPatcher] Saving the LGU upgrades unto a json file...
+[Info   : Unity Log] Server is not active; quitting to main menu
+[Info   : Unity Log] Resetting unlockables list!
+[Debug  :More Ship Upgrades] [GameNetworkManagerPatcher] Resetting the Upgrade Bus due to disconnecting...
+[Info   : Unity Log] Interact trigger destroying! name: ChangableSuit(Clone)
+[Info   : Unity Log] Interact trigger destroying! name: ChangableSuit(Clone)
+[Info   : Unity Log] Interact trigger destroying! name: ChangableSuit(Clone)
+[Info   : Unity Log] DISABLING connection callbacks in round manager
+[Info   : Unity Log] Interact trigger destroying! name: ChangableSuit(Clone)
+[Info   : Unity Log] Terminal disabled, disabling ESC key listener
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube (1)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (3)
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
+[Info   : Unity Log] Interact trigger destroying! name: trigger
+[Info   : Unity Log] Interact trigger destroying! name: trigger
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
+[Info   : Unity Log] Interact trigger destroying! name: LadderTrigger
+[Info   : Unity Log] Interact trigger destroying! name: TerminalScript
+[Info   : Unity Log] Interact trigger destroying! name: StartGameLever
+[Info   : Unity Log] Interact trigger destroying! name: Trigger
+[Info   : Unity Log] Interact trigger destroying! name: Cube
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (2)
+[Info   : Unity Log] Interact trigger destroying! name: Cube (3)
+[Info   : Unity Log] Interact trigger destroying! name: LightSwitch
+[Info   : Unity Log] Interact trigger destroying! name: KillTrigger
+[Info   : Unity Log] Interact trigger destroying! name: MagnetLever
+[Info   : Unity Log] Interact trigger destroying! name: ChangableSuit(Clone)
+[Info   : Unity Log] Interact trigger destroying! name: ChangableSuit(Clone)
+[Info   : Unity Log] Interact trigger destroying! name: ChangableSuit(Clone)
+[Info   : Unity Log] Interact trigger destroying! name: ChangableSuit(Clone)
+[Info   : Unity Log] Interact trigger destroying! name: ChangableSuit(Clone)
+[Info   :MoreCompany] LANMenu startLAN Patched
+[Info   :BaconMemory] Game sounds: freed 3 of the game's sounds after MainMenu loaded, 4 MB unpacked
+[Info   :FixPluginTypesSerialization] Restored original AssemblyNames list

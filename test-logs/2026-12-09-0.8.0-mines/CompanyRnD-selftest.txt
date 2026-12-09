@@ -1,0 +1,22 @@
+ALL PASSED: 18 passed, 0 failed  (2026-12-08 23:26:03, Company R&D 0.7.1)
+PASS  host  (in the ship, save RnDSelfTest, host=True)
+PASS  mines landing 1  (21 Offense)
+NOTE  mines 1: 1 broken robots (by chance 0, moved near the entrance 0, moved out of the first room 0, added 1); first room above y=-185.9; elevator bottom (-14.25, -219.21, 71.73); robots at (-20.7, -219.4, 80.0); walk from the bottom 11.5 m
+PASS  mines 1: there's a broken robot
+PASS  mines 1: no broken robot is in the first room
+PASS  mines 1: the placed one is on walkable ground below the elevator, a short walk from it
+PASS  take off from mines landing 1
+PASS  mines landing 2  (21 Offense)
+NOTE  mines 2: 1 broken robots (by chance 0, moved near the entrance 0, moved out of the first room 0, added 1); first room above y=-185.9; elevator bottom (-14.25, -219.21, 71.73); robots at (-0.2, -219.3, 80.5); walk from the bottom 19.3 m
+PASS  mines 2: there's a broken robot
+PASS  mines 2: no broken robot is in the first room
+PASS  mines 2: the placed one is on walkable ground below the elevator, a short walk from it
+PASS  take off from mines landing 2
+PASS  mines landing 3  (21 Offense)
+NOTE  mines 3: 1 broken robots (by chance 1, moved near the entrance 1, moved out of the first room 0, added 0); first room above y=-185.9; elevator bottom (-14.25, -219.21, 71.73); robots at (-19.8, -219.3, 73.0); walk from the bottom 17.8 m
+PASS  mines 3: there's a broken robot
+PASS  mines 3: no broken robot is in the first room
+PASS  mines 3: the placed one is on walkable ground below the elevator, a short walk from it
+PASS  take off from mines landing 3
+PASS  mines: landed in the mines at least twice
+PASS  no Company R&D errors in the log

@@ -1,0 +1,29 @@
+save_guard: snapshot taken (113 files)
+Memory available: 6186 MB
+Blame Finder added for this run
+Core essentials: all there
+Starting Lethal Company (RnD-SelfTest) for the self-test...
+ALL PASSED: 16 passed, 0 failed  (2026-12-08 23:27:37, Company R&D 0.8.0)
+PASS  host  (in the ship, save RnDSelfTest, host=True)
+NOTE  weapon prices: a = 21.80, k = 1.286; shovel $30, shotgun $666; WiseWeapons not installed, SCPWeapons not installed
+PASS  weapons: the curve goes through the shovel ($30) and the shotgun ($666)
+PASS  weapons: faster or harder hitting weapons cost more
+PASS  weapons: shells cost Buyable Shotgun Plus's shell price
+PASS  weapons: the Company Shotgun costs the Buyable Shotgun's price
+PASS  weapons: every weapon that's installed is a research project, and no others
+PASS  weapons: each one's item exists in the game
+PASS  weapons: not in CRD STORE before they're researched
+NOTE  weapon knife: Company Knife, $65, gives Kitchen knife
+PASS  weapons: knife is in CRD STORE once researched, at its price, for one item a purchase
+NOTE  weapon shells: Shotgun Shells, $20, gives Ammo
+PASS  weapons: shells is in CRD STORE once researched, at its price, for one item a purchase
+NOTE  weapon shotgun: Company Shotgun, $666, gives Shotgun
+PASS  weapons: shotgun is in CRD STORE once researched, at its price, for one item a purchase
+PASS  weapons: up to the store's most each purchase, as often as you like
+PASS  weapons: knife comes out as Kitchen knife
+PASS  weapons: the knife is a real knife
+PASS  weapons: shells comes out as Ammo
+PASS  no Company R&D errors in the log
+save_guard: putting back LCGeneralSaveData (changed)
+save_guard: putting back RnDSelfTest (changed)
+save_guard: all 113 of the player's files match the snapshot (2 put back)

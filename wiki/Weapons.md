@@ -2,9 +2,9 @@
 
 > **Spoilers:** this page explains how everything works.
 
-There are eight weapons. Once you've unlocked one, you can buy it or have a robot make it. See [Buying and making gear](Buying-and-Making-Gear.md).
+There are ten weapons, and more with WiseWeapons or SCPWeapons installed (below). Once you've unlocked one, you can buy it or have a robot make it. See [Buying and making gear](Buying-and-Making-Gear.md).
 
-**Item pages:** [Arc Rifle](Item-Arc-Rifle.md), [Breaching Hammer](Item-Breaching-Hammer.md), [Company Shotgun](Item-Company-Shotgun.md), [Frag Grenade](Item-Frag-Grenade.md), [Freeze Ray](Item-Freeze-Ray.md), [Portable Mine](Item-Portable-Mine.md), [Shrink Ray](Item-Shrink-Ray.md), [Turret SMG](Item-Turret-SMG.md).
+**Item pages:** [Arc Rifle](Item-Arc-Rifle.md), [Breaching Hammer](Item-Breaching-Hammer.md), [Company Shotgun](Item-Company-Shotgun.md), [Frag Grenade](Item-Frag-Grenade.md), [Freeze Ray](Item-Freeze-Ray.md), [Company Knife](Item-Company-Knife.md), [Portable Mine](Item-Portable-Mine.md), [Shotgun Shells](Item-Shotgun-Shells.md), [Shrink Ray](Item-Shrink-Ray.md), [Turret SMG](Item-Turret-SMG.md).
 
 ## Recipes
 | Weapon | Items | Tag | Base price | Needs first | Paths |
@@ -12,13 +12,32 @@ There are eight weapons. Once you've unlocked one, you can buy it or have a robo
 | Breaching Hammer | Large axle, Big bolt | `metal` | 80 | - | Yield |
 | Portable Mine | Easter egg, Disarmed landmine | `explosive` | 50 | - | Yield |
 | Frag Grenade | Easter egg | `explosive` | 40 | Portable Mine | Effect, Yield |
-| Company Shotgun | Shotgun, Ammo | - | 250 | - | Yield |
+| Company Shotgun | Shotgun, Ammo | - | 666 | - | Yield |
+| Company Knife | Kitchen knife, Cookie pan | `blade` | 65 | - | Yield |
+| Shotgun Shells | Ammo | `explosive` | 20 | Company Shotgun | Yield |
 | Turret SMG | Shotgun, Disarmed turret | `electronic` | 150 | - | Cooldown |
 | Arc Rifle | Apparatus | - | 200 | - | Effect, Cooldown |
 | Shrink Ray | Apparatus, Magnifying glass | `optics` | 220 | Arc Rifle | Effect, Cooldown |
 | Freeze Ray | Apparatus, Chemical jug | `chemical` | 220 | Arc Rifle | Effect, Cooldown |
 
 The Apparatus, Shotgun and Kitchen knife are never used as the closest match for modded scrap. Modded scrap with the right tag can still be used for these weapons. See [Other mods](Other-Mods.md).
+
+## How weapon prices are worked out
+A weapon's price comes from how much damage it does a second (its damage per hit, divided by the seconds between hits). Two weapons set the scale: the Shovel (1 damage every 0.78 s, $30) and Buyable Shotgun Plus's shotgun (5 damage every 0.35 s, $666, or the price in its own settings file if you changed it). The price is the curve through both, so a weapon that does twice the damage a second costs more than twice as much. Things that get used up (shells, grenades) cost the shells' price per point of damage ($20 for 5 damage) times their damage. Every price is at least $5, and `PriceMultiplier` applies on top.
+
+| Weapon | Damage | Seconds between hits | Price |
+|---|---|---|---|
+| Shovel (for scale) | 1 | 0.78 | 30 |
+| Company Shotgun | 5 (close up) | 0.35 | 666 |
+| Company Knife (the game's Kitchen knife) | 1 | 0.43 | 65 |
+| Shotgun Shells | 5 | used up | 20 |
+| Crowbar, Metal Pipe, Wooden Axe (WiseWeapons) | 1 | 0.78 | 30 |
+| Hand Grenade (WiseWeapons) | 6 | used up | 24 |
+| Chef's Knife (SCPWeapons) | 1 | 0.43 | 65 |
+| Invincible Katana (SCPWeapons) | 0.1 on average | 0.78 | 5 |
+
+## Weapons from other mods
+If **WiseWeapons** is installed, its Crowbar, Metal Pipe, Wooden Axe and Hand Grenade become research projects too. If **SCPWeapons** is installed, so do its Chef's Knife and Invincible Katana. They're only added when their items are in the game, and they're research projects without pages of their own here. WiseWeapons' melee weapons are researched with `metal` scrap, the knives and the katana with `blade` scrap, and the Hand Grenade with `explosive` scrap. Once researched, CRD STORE sells them with no limit, like the rest.
 
 ## Breaching Hammer
 - Its hit strength is 2. A Shovel without upgrades has a hit strength of 1.

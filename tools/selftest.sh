@@ -8,7 +8,9 @@
 # Usage: sh tools/selftest.sh wiki|wikiplay|menushot [profile], or sh tools/selftest.sh [profile]   (default RnD-SelfTest: only Company R&D and LethalLib, so other mods can't skew it)
 EXTRA=""; if [ "$1" = "wiki" ]; then EXTRA="--rnd-wiki"; shift; elif [ "$1" = "wikiplay" ]; then EXTRA="--rnd-wiki-play"; shift
 elif [ "$1" = "menushot" ]; then EXTRA="--rnd-menushot"; shift   # one screenshot of a bench menu (BepInEx/CompanyRnD-menushot.png)
-elif [ "$1" = "arrivals" ]; then EXTRA="--rnd-arrivals"; shift   # how items rest when they arrive, and battery guns' real shots
+elif [ "$1" = "arrivals" ]; then EXTRA="--rnd-arrivals"; shift
+elif [ "$1" = "mines" ]; then EXTRA="--rnd-mines"; shift   # three landings in the mines: no broken robot in the first room (5ho)
+elif [ "$1" = "weapons" ]; then EXTRA="--rnd-weapons"; shift   # weapons research: prices, projects, CRD STORE, the items (5he)   # how items rest when they arrive, and battery guns' real shots
 else case "$1" in reload-crash|reload-quit|reload-check|reload-fired|reload-fired-deadline) EXTRA="--rnd-$1"; shift;; esac; fi
 PROFILE="${1:-RnD-SelfTest}"
 BASE="$APPDATA/Thunderstore Mod Manager/DataFolder/LethalCompany/profiles/$PROFILE"

@@ -129,7 +129,7 @@ namespace CompanyRnD
     internal static class BrokenRobotOnEveryMoon
     {
         /// <summary>At the last landing: how many the game spawned by chance, whether we moved one near the main entrance, and whether we added the guaranteed one.</summary>
-        internal static int MovedLast, AddedLast, ByChanceLast;
+        internal static int MovedLast, AddedLast, ByChanceLast, OutOfFirstRoomLast;
         /// <summary>Where the mod put the one it moved or added at the last landing (for the self-test).</summary>
         internal static Vector3? PlacedLast;
 
@@ -161,10 +161,24 @@ namespace CompanyRnD
                     old.Despawn(true);
                     spawnedScrap[i] = moved;
                     PlacedLast = to;
-                    TestLog.Log("ROBOT", $"moved_near_entrance at={TestLog.P(to)} value={scrapValues[i]} entrance={NearEntrance.LastEntrance} dist={NearEntrance.LastDistance:0.0}");
+                    TestLog.Log("ROBOT", $"moved_near_entrance at={TestLog.P(to)} value={scrapValues[i]} entrance={NearEntrance.LastEntrance} dist={NearEntrance.LastDistance:0.0}{NearEntrance.LiftNote(to)}");
                     placed++;
                 }
                 MovedLast = placed;
+                // the mines: none may stay in the first room, above the elevator (her answer, 2026-12-08), even ones the game put there
+                float floor = NearEntrance.RoomFloor();
+                OutOfFirstRoomLast = 0;
+                if (floor < float.MaxValue)
+                    for (int i = 0; i < spawnedScrap.Length; i++)
+                    {
+                        if (!spawnedScrap[i].TryGet(out var old) || old.GetComponent<GrabbableObject>()?.itemProperties != item || old.transform.position.y < floor) continue;
+                        if (!NearEntrance.Spot(__instance, rng, entrances, 1, out var to)) break;
+                        var moved = SpawnAt(__instance, item, to, scrapValues[i]);
+                        old.Despawn(true);
+                        spawnedScrap[i] = moved;
+                        OutOfFirstRoomLast++;
+                        TestLog.Log("ROBOT", $"moved_out_of_first_room at={TestLog.P(to)} value={scrapValues[i]}{NearEntrance.LiftNote(to)}");
+                    }
                 if (placed > 0) Plugin.Log.LogInfo($"Moved a broken robot near the facility's main entrance; any others stay where the game put them");
                 if (placed > 0 || spawnedScrap.Any(r => r.TryGet(out var o) && o.GetComponent<GrabbableObject>()?.itemProperties == item)) return;
 
@@ -179,7 +193,7 @@ namespace CompanyRnD
                 scrapValues = scrapValues.Append(value).ToArray();
                 AddedLast = 1;
                 Plugin.Log.LogInfo($"No broken robot on this moon: added one (${value}){(near ? $" {NearEntrance.LastDistance:0} m from the {NearEntrance.LastEntrance}" : ", anywhere (no entrance found)")}");
-                TestLog.Log("ROBOT", $"guaranteed at={TestLog.P(at)} value={value} near_entrance={near} entrance={NearEntrance.LastEntrance} dist={NearEntrance.LastDistance:0.0}");
+                TestLog.Log("ROBOT", $"guaranteed at={TestLog.P(at)} value={value} near_entrance={near} entrance={NearEntrance.LastEntrance} dist={NearEntrance.LastDistance:0.0}{NearEntrance.LiftNote(at)}");
             }
             catch (System.Exception e) { Plugin.Log.LogError($"Couldn't add a broken robot to this moon: {e}"); } // the game's own scrap still has to be sent
         }
@@ -200,6 +214,9 @@ namespace CompanyRnD
         {
             at = Vector3.zero;
             var all = Object.FindObjectsOfType<RandomScrapSpawn>().Where(s => s != null).ToList();
+            float floor = NearEntrance.RoomFloor(); // the mines: never the first room, above the elevator
+            var below = all.Where(s => s.transform.position.y < floor).ToList();
+            if (below.Count > 0) all = below;
             // not the spots for an exact place (a shelf or cupboard) if there are others: it's a big item
             var best = all.Where(s => !s.spawnUsed && !s.spawnedItemsCopyPosition).ToList();
             if (best.Count == 0) best = all.Where(s => !s.spawnUsed).ToList();
@@ -236,6 +253,17 @@ namespace CompanyRnD
         const int Choices = 5;
         public static string LastEntrance = "none";
         public static float LastDistance = -1f;
+        public static bool LastBelowLift; // the mines: measured from the bottom of the elevator, nothing in the first room
+        public static float LastRoomFloor = float.MaxValue;
+        /// <summary>The mines' first room is above this height (the elevator's top point less 4 m, the game's own line); elsewhere, no limit.</summary>
+        public static float RoomFloor(MineshaftElevatorController lift = null)
+        {
+            if (lift == null) lift = Object.FindObjectOfType<MineshaftElevatorController>();
+            return lift != null && lift.elevatorTopPoint != null ? lift.elevatorTopPoint.position.y - 4f : float.MaxValue;
+        }
+
+        /// <summary>For the test log: whether the mines have an elevator here, and if so whether this spot is in the first room.</summary>
+        public static string LiftNote(Vector3 at) => LastBelowLift ? $" lift=yes first_room={(at.y >= LastRoomFloor ? "yes" : "no")}" : " lift=no";
 
         /// <summary>The inside end of each entrance: the main entrance first, then fire exits.</summary>
         public static List<EntranceTeleport> Entrances() =>
@@ -268,9 +296,19 @@ namespace CompanyRnD
             var door = n == 0 ? main : entrances[rng.Next(entrances.Count)];
             var from = Door(door);
             var path = new NavMeshPath();
+            // the mines (her report, 2026-12-08: "It should be down the elevator. It can be close to the elevator, but it should
+            // never spawn in that first room"): the room you come into is above the elevator, so nothing goes up there, and the
+            // walk is measured from where the elevator lets you out at the bottom. The game's own line for that room is the
+            // elevator's top point less 4 m (EnemyAI.IsInMineshaftStartRoomWithPlayer)
+            var lift = Object.FindObjectOfType<MineshaftElevatorController>();
+            float roomFloor = RoomFloor(lift);
+            bool Below(Vector3 p) => p.y < roomFloor;
+            if (lift != null && lift.elevatorBottomPoint != null && Below(lift.elevatorBottomPoint.position) && !Below(from)) from = lift.elevatorBottomPoint.position;
+            LastBelowLift = lift != null; LastRoomFloor = roomFloor;
 
             // the facility's own scrap spots; not the exact-place ones (a shelf or cupboard) if there are others: it's a big item
             var spots = Object.FindObjectsOfType<RandomScrapSpawn>().Where(s => s != null).ToList();
+            spots = spots.Where(s => Below(s.transform.position)).ToList();
             var open = spots.Where(s => !s.spawnedItemsCopyPosition).ToList();
             if (open.Count == 0) open = spots.Where(s => !s.spawnUsed).ToList();
             var near = open.Select(s => (s, d: Walk(from, s.transform.position, path)))
@@ -287,7 +325,7 @@ namespace CompanyRnD
                 Vector3 cand = s.spawnedItemsCopyPosition
                     ? (s.spawnWithParent != null ? s.spawnWithParent.position : s.transform.position)
                     : rm.GetRandomNavMeshPositionInBoxPredictable(s.transform.position, Mathf.Min(s.itemSpawnRange, 2f), rm.navHit, rng, -8193, 1f);
-                if (!NavMesh.SamplePosition(cand, out _, 2f, NavMesh.AllAreas)) continue;
+                if (!NavMesh.SamplePosition(cand, out _, 2f, NavMesh.AllAreas) || !Below(cand)) continue;
                 if (s.spawnedItemsCopyPosition) s.spawnUsed = true;
                 at = cand;
                 LastEntrance = door.entranceId == 0 ? "main entrance" : $"fire exit {door.entranceId}";
@@ -295,12 +333,13 @@ namespace CompanyRnD
                 return true;
             }
             // no scrap spots: where enemies walk inside, near the door
-            var nodes = (rm.insideAINodes ?? new GameObject[0]).Where(x => x != null)
+            var nodes = (rm.insideAINodes ?? new GameObject[0]).Where(x => x != null && Below(x.transform.position))
                 .Select(x => (x, d: Walk(from, x.transform.position, path))).Where(x => x.d >= MinDistance && x.d <= MaxDistance)
                 .OrderBy(x => x.d).Take(Choices).ToList();
             if (nodes.Count == 0) return false;
             var (node, nd) = nodes[rng.Next(nodes.Count)];
             at = rm.GetRandomNavMeshPositionInBoxPredictable(node.transform.position, 2f, rm.navHit, rng, -8193, 1f);
+            if (!Below(at)) at = node.transform.position;
             LastEntrance = door.entranceId == 0 ? "main entrance" : $"fire exit {door.entranceId}";
             LastDistance = nd;
             return true;

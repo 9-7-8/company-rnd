@@ -33,10 +33,12 @@ The host's game checks the price and your credits again. If the price has change
 | Trap Jammer | 60 | Usable |
 | Arc Rifle | 200 | Weapon |
 | Breaching Hammer | 80 | Weapon |
-| Company Shotgun | 250 | Weapon |
+| Company Shotgun | 666 | Weapon |
 | Frag Grenade | 40 | Weapon |
 | Freeze Ray | 220 | Weapon |
+| Company Knife | 65 | Weapon |
 | Portable Mine | 50 | Weapon |
+| Shotgun Shells | 20 | Weapon |
 | Shrink Ray | 220 | Weapon |
 | Turret SMG | 150 | Weapon |
 
@@ -70,7 +72,7 @@ In version 0.5.5 and earlier, passive upgrades were bought as **kits**. One you 
 - **How many:** one for each player in the lobby, plus one for each yield level if the gear has a yield path. This is counted when the gear is finished.
 - The robot makes another batch every quota until you stop it. Stopping cancels the current batch, but keeps any gear already on the bench.
 - Finished gear stays on the bench until someone takes it.
-- Usable gear and weapons appear at your feet. Each Company Shotgun comes with two shells.
+- Usable gear and weapons appear at your feet. The Company Shotgun comes loaded; more shells are the Shotgun Shells research.
 - Robots don't make passive upgrades. One left on a bench from an older save is cleared off when someone tries to take it.
 
 ## Do upgrades change gear you already have?

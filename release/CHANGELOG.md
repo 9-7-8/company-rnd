@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 (2026-12-09)
+- **New: research the weapons, then buy as many as you like.** The Company Knife (the game's Kitchen knife) and Shotgun Shells are new research projects (the Company Shotgun already was). With WiseWeapons installed, its Crowbar, Metal Pipe, Wooden Axe and Hand Grenade are added too; with SCPWeapons, its Chef's Knife and Invincible Katana. Once researched, CRD STORE sells them with no limit.
+- **Weapon prices follow their damage.** Each weapon's price comes from how much damage it does a second, on a curve through the shovel ($30) and Buyable Shotgun Plus's shotgun ($666, or its own setting if you changed it). Things that get used up (shells, grenades) cost what the shells cost per point of damage ($20 a shell). So the knife is $65, the WiseWeapons melee weapons $30 like the shovel, the Hand Grenade $24.
+- **Change: the Company Shotgun costs $666 and comes loaded, without two extra shells** (it was $250 with two shells). Shells are their own research now.
+- **Fix: in the mines, broken robots were always just inside the entrance.** The mines' first room is above the elevator, and the walk to anything below it couldn't be measured, so the robot moved near the entrance always landed in that first room. Now no broken robot is ever in the first room (one the game put there by chance is moved too): the one placed near the entrance is a short walk from where the elevator lets you out at the bottom.
+
 ## 0.7.0 (2026-12-08)
 - **New for other mods:** `CompanyRnD.Api.AddUnlock` lets another mod add its own research project (for example, Trail Lines' lines as something you research), and `IsResearched` tells it when the crew has.
 - **Change: the pick-up tip says what scrap is for.** Every time you pick up scrap, a tip titled "Research this!" says "This can be used for Plating, Featherfall" (two projects, then how many more), so you know whether to take it to a robot or sell it. Before, it showed once per kind of item and only for some. New settings: `PickupTip` (turn it off) and `PickupTipProjects` (only say it can be researched).

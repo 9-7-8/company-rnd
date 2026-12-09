@@ -17,9 +17,12 @@ namespace CompanyRnD
         static PlayerControllerB P => StartOfRound.Instance.localPlayerController;
         static readonly string[] Gadgets = { "lidar", "jammer", "scare", "stim", "flare", "sporebomb", "slimetrap", "stasis", "decoy", "cloak" };   // the Portable Mine is a thrown stun-grenade copy, not a GearItem
 
+        static string moonScene; // a test that needs another moon (--rnd-mines: Offense)
+
         static int MoonIndex()
         {
             var sor = StartOfRound.Instance;
+            if (moonScene != null) { int m = Array.FindIndex(sor.levels, l => l.sceneName == moonScene); if (m >= 0) return m; }
             int moon = Array.FindIndex(sor.levels, l => l.sceneName == "Level1Experimentation");
             return moon >= 0 ? moon : Array.FindIndex(sor.levels, l => l.sceneName != Research.CompanyScene && l.spawnEnemiesAndScrap);
         }
