@@ -9,6 +9,7 @@ The **host's** values for these settings are sent to everyone:
 - all the per-item settings
 - `CostCurveBase`
 - `PriceMultiplier`
+- `StartingRobots`
 
 The host's values also count for everything in `Getting fired`.
 
@@ -26,11 +27,14 @@ The `Interface` settings only affect your own game.
 | Multiplayer | `AnyoneCanUse` | `true` | If this is off, only the host can start, switch or cancel research, start or stop making gear, and rename or move robots. Anyone can still buy gear or take finished gear. |
 | Balance | `CostCurveBase` | `2` | Sets how fast scrap costs grow. Values below 1 count as 1. |
 | Balance | `PriceMultiplier` | `1` | Multiplies gear prices, but not (stock) items |
+| Balance | `StartingRobots` | `1` | How many research robots a new game starts with (1 to 50). A save that already exists keeps its robots |
 | Upgrades | `BuyStockVersion` | `false` | Also sells (stock) items without upgrades in `CRD STORE`. Read the warning below first. Restart the game to apply it. |
 | Interface | `Spoilers` | `false` | Shows every recipe in the bench menu, and shows more on the terminal and in tips |
 | Interface | `HeadlampKey` | `H` | Turns your Headlamp on or off |
 | Interface | `ShowEffects` | `true` | Shows the effects list. If this is off, it never appears. |
 | Interface | `EffectsKey` | `J` | Hides or shows the effects list. Use `None` if you don't want a key. |
+| Interface | `PickupTip` | `true` | Picking up scrap shows a *Research this!* tip with what it can be used for |
+| Interface | `PickupTipProjects` | `true` | The pick-up tip names the projects. If off, it only says the scrap can be researched |
 | Interface | `ShowUsesLeft` | `true` | Shows how many uses are left on the gear you're holding |
 | Modded scrap | `ExtraTags` | Empty | Gives tags to any scrap. See [Other mods](Other-Mods.md). |
 | Debug | `Commands` | `false` | Turns on test commands in chat, for the host only |

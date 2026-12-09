@@ -17,7 +17,7 @@ If you use a mod manager, the `BepInEx` folder is in your profile. Keep each gam
 
 ## Adding, updating or removing the mod
 ### Adding it to a save you already have
-If there's no research file, the mod starts with one robot and no research. Your game save doesn't have to be new.
+If there's no research file, the mod starts with `StartingRobots` robots (one by default) and no research. Your game save doesn't have to be new.
 
 **Back up first.** The mod's notes say the game saves items by their place in its item list. Adding this mod can change that list, especially if you have other mods that add items. **Modded items already in the save could turn into different items.** We haven't confirmed which saves or mod combinations this affects. Use a copy of your save to check before you keep playing.
 

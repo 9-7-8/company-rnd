@@ -4,32 +4,43 @@ using GameNetcodeStuff;
 
 namespace CompanyRnD
 {
-    /// <summary>The user, 2026-11-27: picking up scrap that could be researched but never has been shows a tip on the
-    /// right of the screen saying so. Once per kind of item per session, so it doesn't nag.</summary>
+    /// <summary>Picking up scrap shows a tip saying what it can research (the user, 2026-12-08, Q36: title "Research this!",
+    /// text "This can be used for (project name), (second project if applicable)"), so you know at once whether to take it
+    /// to a robot or sell it. Every pick-up, not on switching slots. PickupTip turns it off; PickupTipProjects off says only
+    /// that it can be researched.</summary>
     internal static class ResearchHints
     {
-        static GrabbableObject last;
-        static readonly HashSet<string> shown = new HashSet<string>();
+        internal const string Title = "Research this!";
+        static readonly HashSet<GrabbableObject> had = new HashSet<GrabbableObject>();
 
         public static void Tick(PlayerControllerB p)
         {
-            var held = p?.currentlyHeldObjectServer;
-            if (held == last) return;
-            last = held;
-            var name = held?.itemProperties?.itemName;
-            if (string.IsNullOrEmpty(name) || held is GearItem || held is KitItem || Weapons.IsCopy(name)) return;
-            var key = Catalog.Norm(name);
-            if (shown.Contains(key)) return;
-            var feeds = Catalog.GearFedBy(name).ToList();
-            // every scrap has a use, so only point out what makes new gear, or vanilla gear that can be upgraded
-            if (!Catalog.DirectlyFedBy(name).Any(g => g.Vanilla == null || Catalog.Norm(g.Vanilla) == key)) return;
-            if (Store.S.SeenItems.Any(x => Catalog.Norm(x) == key)) return; // already researched once
-            shown.Add(key);
-            string what = Plugin.Config2.Spoilers.Value || feeds.Count == 1 && feeds[0].Id == "robot"
-                ? "researches into " + string.Join(", ", feeds.Select(g => g.Name)) + "."
-                : "bring it to a research bench at the Company.";
-            TestLog.Log("HINT", $"item=\"{name}\"");
-            Tips.Show($"Research this! {name}: {what}");
+            if (p?.ItemSlots == null) return;
+            GrabbableObject picked = null;
+            foreach (var it in p.ItemSlots) if (it != null && !had.Contains(it)) picked = it;
+            had.Clear();
+            foreach (var it in p.ItemSlots) if (it != null) had.Add(it);
+            if (picked == null || !Plugin.Config2.PickupTip.Value) return;
+            var text = TipFor(picked);
+            if (text == null) return;
+            TestLog.Log("HINT", $"item=\"{picked.itemProperties.itemName}\"");
+            Tips.Show(Title, text);
         }
+
+        /// <summary>The tip's text for this item, or null if it researches nothing (gear, kits, bodies, nothing left to research).</summary>
+        internal static string TipFor(GrabbableObject item)
+        {
+            if (!Runner.Researchable(item) || !item.itemProperties.isScrap) return null; // scrap only (her words: "pick up a piece of scrap")
+            var names = Projects(item.itemProperties.itemName);
+            if (names.Count == 0) return null;
+            return Plugin.Config2.PickupTipProjects.Value ? $"This can be used for {List(names)}." : "This can be researched.";
+        }
+
+        /// <summary>The projects this item can still start, by name, each once.</summary>
+        internal static List<string> Projects(string itemName) => Runner.Options(itemName).Select(o => o.g.Name).Distinct().ToList();
+
+        /// <summary>"A", "A, B", or "A, B and 3 more".</summary>
+        internal static string List(List<string> names) =>
+            names.Count <= 2 ? string.Join(", ", names) : $"{names[0]}, {names[1]} and {names.Count - 2} more";
     }
 }

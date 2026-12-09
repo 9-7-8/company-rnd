@@ -188,7 +188,9 @@ namespace CompanyRnD
             if (options.Count > 0)
             {
                 var o = options[0];
-                prompt = $"Research : {E}";
+                // the user, 2026-12-08: say what it researches while you hold it ("use this to research plating")
+                var names = ResearchHints.Projects(held.itemProperties.itemName);
+                prompt = $"Research {ResearchHints.List(names)} with {held.itemProperties.itemName} : {E}";
                 tips = options.Count > 1 ? new[] { "Place it, then pick the project with [R]" } : new[] { $"Project: {o.label}" };
                 if (Pressed(Key.E))
                     Net.Send(new Request { Type = "start", Robot = lookRobot, GearId = o.g.Id, Track = o.track,

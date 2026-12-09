@@ -45,7 +45,7 @@ This README is for developers, modpack makers and reviewers: what the mod does, 
 - **Tracks:** researching the same gear again improves one track: **effect** (stronger), **duration** (more uses for usable gear; longer battery, fuel or contents for vanilla gear; passive upgrades have no duration track because they're permanent), **yield** (more per purchase or production run) or **cooldown** (shorter wait between uses, never under 1 s). Step *n* of a track needs `CostCurveBase^(n-1)` copies (1, 2, 4, 8… by default; per-track curves in the config).
 - **Making gear:** with empty hands, **E** on a bench opens the bench menu (terminal-styled, `TerminalMenu`). A robot can **make** unlocked gear for free: by the deadline day there's one per player, wrapped on its bench, and it keeps making more each quota until stopped. A robot does one job at a time (research or making).
 - **Every scrap has a use,** modded scrap included: each one has at least one project that never runs out (unless the settings turn all of those off). Players' bodies can't be researched. See [Modded scrap](#modded-scrap-tags-and-matching).
-- **Research hints:** the first time a player picks up something never researched, a "Research this!" tip says so if it can go towards the mod's own gear or robots, or if it's upgradeable vanilla gear (once per kind of item per session).
+- **Research hints:** each time a player picks up scrap (not on switching slots), a tip titled "Research this!" says "This can be used for <project>, <project> and N more." (the projects it can still start, `Runner.Options`). `PickupTip` turns it off; `PickupTipProjects` off makes it say only "This can be researched." Holding scrap at an idle robot, the prompt is "Research <projects> with <item> : [E]".
 - **Robots have personality:** idle robots watch the nearest player; working robots look up when someone comes close; they wave while finished research waits to be confirmed, and celebrate when it is.
 
 ### Getting gear
@@ -167,6 +167,8 @@ Generated from the `Bind` calls in `Config/Cfg.cs` (`Cfg`) and `Rules.Bind` (per
 | `Interface` | `ShowEffects` | bool | `true` | Show the effects list at all |
 | `Interface` | `EffectsKey` | string | `J` | Key that hides/shows the effects list (`None` for no key) |
 | `Interface` | `ShowEffectDetails` | bool | `true` | Under each effect, a short line on what it does for you (at your level) and what happens when it ends |
+| `Interface` | `PickupTip` | bool | `true` | Picking up scrap shows a "Research this!" tip |
+| `Interface` | `PickupTipProjects` | bool | `true` | The pick-up tip names the projects (else only "This can be researched.") |
 | `Interface` | `ShowUsesLeft` | bool | `true` | Show uses left of held gear in the top-right tips |
 | `Interface` | `Spoilers` | bool | `false` | Bench and `RND ITEMS`/`COLLECTION` list everything from the start |
 | `Upgrades` | `BuyStockVersion` | bool | `false` | Also sell un-upgraded "(stock)" vanilla gear in `CRD STORE`. Restart to apply |

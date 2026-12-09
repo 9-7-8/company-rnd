@@ -67,7 +67,7 @@ namespace CompanyRnD
             catch (Exception e)
             {
                 Plugin.Log.LogError($"Couldn't load R&D save, starting fresh: {e}");
-                S = NewState();
+                S = NewState(Plugin.Config2.StartingRobots.Value);
             }
         }
 

@@ -11,7 +11,7 @@ Every tip pops up under the header **Company R&D**. Tips about one item start wi
 ## Research
 | Message | Why it appears, and what to do |
 |---|---|
-| *Research this!* (item)*: researches into...* or *bring it to a research bench...* | This item can make new gear, repair a robot or upgrade itself. With `Spoilers` on, it lists what it's for. A Broken robot always says what it's for. See [Getting started](Getting-Started.md) for why you don't always see this. |
+| *Research this!* *This can be used for* (projects) | You picked up scrap: these are the projects it can still start (two, then how many more). With `PickupTipProjects` off: *This can be researched.* `PickupTip` off: no tip. See [Getting started](Getting-Started.md). |
 | (Robot) *started researching...* | Someone started this project. Look at the scrap to check or change it before the ship leaves. |
 | (Robot) *will research...* | Someone switched the project. Check it's the one you want. |
 | (Robot) *stopped researching and returned...* | Someone took back the item and cancelled its research. They should have the item, or it should be on the bench. |

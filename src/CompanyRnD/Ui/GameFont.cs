@@ -43,10 +43,13 @@ namespace CompanyRnD
         /// <summary>The last tip shown (for the self-test).</summary>
         internal static string LastHeader, LastBody;
 
-        public static void Show(string body)
+        public static void Show(string body) => Show(Header, body);
+
+        /// <summary>A tip with its own title instead of the header (the user's pick for the pick-up tip, 2026-12-08: "Research this!").</summary>
+        public static void Show(string title, string body)
         {
-            LastHeader = Header; LastBody = body;
-            HUDManager.Instance?.DisplayTip(Header, body, false, false, "");
+            LastHeader = title; LastBody = body;
+            HUDManager.Instance?.DisplayTip(title, body, false, false, "");
         }
 
         /// <summary>A tip about one item: its name starts the sentence, under the Company R&D header.</summary>

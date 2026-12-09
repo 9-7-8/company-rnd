@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Change: the pick-up tip says what scrap is for.** Every time you pick up scrap, a tip titled "Research this!" says "This can be used for Plating, Featherfall" (two projects, then how many more), so you know whether to take it to a robot or sell it. Before, it showed once per kind of item and only for some. New settings: `PickupTip` (turn it off) and `PickupTipProjects` (only say it can be researched).
+- **Change: the robot says what you're researching.** Holding scrap at an idle robot, the prompt reads "Research Plating with Magic 7 ball" instead of just "Research".
 - **New setting: `StartingRobots`** (Balance, default 1, up to 50): how many research robots a new game starts with, so a modpack that sends a lot through research can start with more. A save that already exists keeps the robots it has. The host's setting applies to everyone.
 
 ## 0.6.2 (2026-12-07)

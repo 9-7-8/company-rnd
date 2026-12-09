@@ -39,7 +39,7 @@
 
 | Prompt | What it means, and what to do |
 |---|---|
-| `Research : (E)` | This robot is idle, and you can research the item you're holding. Press **E** to put it down. If it has several projects, use **R** to choose one afterwards. |
+| `Research (projects) with (item) : (E)` | This robot is idle, and you can research the item you're holding; the prompt names what it can be used for. Press **E** to put it down. If it has several projects, use **R** to choose one afterwards. |
 | `Use bench : (E)` | Press **E** to open the bench menu. If you hoped to research an item, check it can be used, that the robot is idle and that you're allowed to use it. |
 | `Confirm research : (E)` | This robot finished its research. Press **E** to see the result. It's applied now, for the whole crew. |
 | `Take (gear) : (E)` | Finished gear is ready. Press **E** to take one. |

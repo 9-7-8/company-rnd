@@ -178,6 +178,7 @@ namespace CompanyRnD
             yield return ResearchFlow();
             yield return FiredBeforeConfirm();
             yield return BuyAndMake();
+            yield return PickupFlow();
             yield return LooksFlow();
             yield return RepairFlow();
             yield return StorageFlow();

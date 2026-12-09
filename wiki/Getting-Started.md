@@ -36,13 +36,10 @@ Unlocking gear doesn't give you a copy. There are two ways to get one:
 See [Buying and making gear](Buying-and-Making-Gear.md).
 
 ## The "Research this!" tip
-This tip can appear when you hold an item. It only appears if **all** of these are true:
-- The item feeds the mod's own gear or robot repair, or it's a vanilla item that has upgrades.
-- That link comes from the item's name or tags, not from a closest match. See [Other mods](Other-Mods.md).
-- Nobody in this save has put that kind of item on a bench.
-- You haven't seen the tip for it since you started the game.
-
-If there's no tip, the scrap can still be useful. By default, the tip doesn't say what the item makes, except for a Broken robot. Turn on `Spoilers` in [Settings](Settings.md) to see everything.
+**Every time you pick up scrap,** a tip titled *Research this!* says what it can be used for: *This can be used for Plating, Featherfall* (two projects, then how many more). So you know at once whether to take it to a robot or sell it.
+- Switching to it in your hands doesn't show it again; picking it up again does.
+- Turn it off with `PickupTip`, or make it say only *This can be researched.* with `PickupTipProjects`. See [Settings](Settings.md).
+- Holding scrap at an idle robot, the prompt says the same: *Research Plating with Magic 7 ball : (E)*.
 
 ## Keys
 | Key | What it does |

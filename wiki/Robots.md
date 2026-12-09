@@ -2,7 +2,7 @@
 
 > **Spoilers:** this page explains how everything works.
 
-You start with one robot, in the original `factory` colour. Each extra robot lets you do one more job at a time. The mod doesn't limit how many you can have.
+You start with one robot, in the original `factory` colour (the host can start new games with more: `StartingRobots` in [Settings](Settings.md)). Each extra robot lets you do one more job at a time. The mod doesn't limit how many you can have.
 
 **Item pages:** [Broken robot](Item-Broken-robot.md).
 
