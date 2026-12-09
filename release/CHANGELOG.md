@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 (2026-12-08)
 - **New for other mods:** `CompanyRnD.Api.AddUnlock` lets another mod add its own research project (for example, Trail Lines' lines as something you research), and `IsResearched` tells it when the crew has.
 - **Change: the pick-up tip says what scrap is for.** Every time you pick up scrap, a tip titled "Research this!" says "This can be used for Plating, Featherfall" (two projects, then how many more), so you know whether to take it to a robot or sell it. Before, it showed once per kind of item and only for some. New settings: `PickupTip` (turn it off) and `PickupTipProjects` (only say it can be researched).
 - **Change: the robot says what you're researching.** Holding scrap at an idle robot, the prompt reads "Research Plating with Magic 7 ball" instead of just "Research".
