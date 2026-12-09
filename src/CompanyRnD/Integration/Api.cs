@@ -44,6 +44,22 @@ namespace CompanyRnD
             return true;
         }
 
+        /// <summary>For another mod: adds a research project that unlocks one of that mod's items for CRD STORE, where each
+        /// player then buys their own (5hd, the armor mod: her Q44 pick, 2026-12-08). "spawnItem" is the item's name as the
+        /// game knows it (register it before the save loads). "requires" is another project's id that must be researched
+        /// first, or null. "basePrice" is what CRD STORE charges before any discount. Call it from your plugin's Awake, with
+        /// Company R&amp;D as a dependency. False if the id is taken or something needed is missing.</summary>
+        public static bool AddItemGear(string id, string name, string effect, string[] tags, string[] items, string spawnItem, int basePrice, string requires)
+        {
+            if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(name) || string.IsNullOrEmpty(spawnItem) || basePrice < 0 || Catalog.Get(id) != null) return false;
+            if (requires != null && Catalog.Get(requires) == null) return false;
+            Catalog.Gear.Add(new GearDef { Id = id, Name = name, Effect = effect ?? "", Tags = tags ?? new string[0], Items = items ?? new string[0],
+                MaxEffect = 1, SpawnItem = spawnItem, BasePrice = basePrice, Requires = requires });
+            ScrapMatch.Reset();
+            Plugin.Log.LogInfo($"Another mod added an item project: {name} ({id}), sold as {spawnItem}");
+            return true;
+        }
+
         /// <summary>Has the crew researched this project? On a client this is the host's research, as last sent.</summary>
         public static bool IsResearched(string id) => id != null && Store.S.Gear.TryGetValue(id, out var p) && p != null && p.Unlocked;
 

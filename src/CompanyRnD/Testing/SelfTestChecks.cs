@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
@@ -25,6 +26,33 @@ namespace CompanyRnD
             var missing = Catalog.Gear.SelectMany(g => g.Items).Distinct().Where(i => !items.Contains(i)).ToList();
             Note($"catalog: {Catalog.Gear.Count} gear; feeding items not in this game: {(missing.Count == 0 ? "none" : string.Join(", ", missing))}");
             return problems.Count == 0 ? null : string.Join("; ", problems);
+        }
+
+        /// <summary>5dk: placing furniture at the Company stretches the ship's "inside" box for a moment. A bigger-ship mod
+        /// (Wider Ship, 2 Story Ship) makes that box bigger; leaving build mode must give back that bigger size, not the vanilla one.</summary>
+        static IEnumerator ShipBoxCheck()
+        {
+            var box = StartOfRound.Instance.shipInnerRoomBounds as BoxCollider;
+            var build = ShipBuildModeManager.Instance;
+            if (box == null || build == null) { Note("ship box: no BoxCollider or build mode here, not checked"); yield break; }
+            // placing is only stretched once the ship has really landed at the Company
+            for (float end = Time.realtimeSinceStartup + 20f; !CompanyDecor.AllowedHere() && Time.realtimeSinceStartup < end;) yield return null;
+            Note($"ship box: placing here is allowed: {CompanyDecor.AllowedHere()} (at the Company {Research.AtCompany}, landed {StartOfRound.Instance.shipHasLanded})");
+            var start = box.size;
+            Note($"ship box: {start.x:0.0} x {start.y:0.0} x {start.z:0.0} (vanilla is about 14 x 6 x 9; bigger means a bigger-ship mod)");
+            var bigger = start + new Vector3(4f, 0f, 2f); // as if another mod made the ship bigger after the game started
+            box.size = bigger;
+            yield return null;
+            bool was = build.InBuildMode;
+            build.InBuildMode = true;
+            yield return new WaitForSecondsRealtime(0.3f);
+            var stretchedTo = box.size;
+            build.InBuildMode = was;
+            yield return new WaitForSecondsRealtime(0.3f);
+            var after = box.size;
+            box.size = start;
+            Check("ship box: stretched while placing at the Company", () => stretchedTo.x > bigger.x + 100f ? null : $"was {stretchedTo}");
+            Check("ship box: a bigger ship's size comes back after placing", () => (after - bigger).sqrMagnitude < 0.0001f ? null : $"came back as {after}, the bigger ship had {bigger}");
         }
 
         /// <summary>The even spread (5hh, her answer Q43): no project over twice the average unless only named or locked scrap

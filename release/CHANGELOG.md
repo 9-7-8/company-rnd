@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0 (2026-12-09)
+- **Fixed: works with Wider Ship and 2 Story Ship.** Setting things down outside at the Company stretches the ship's "inside" for a moment; when that ended, Company R&D put back the size the ship had when the game started, which undid a bigger ship's own size (people and items in the new parts could count as outside the ship). It now puts back the size the ship had just before.
+- **New for other mods:** `Api.AddItemGear` adds a research project that unlocks one of their items in `CRD STORE`, optionally after another project. (For the coming armor mod.)
+
 ## 0.11.0 (2026-12-09)
 - **New: your unlocked gear is in the game's own store too.** The `STORE` page lists it under the game's items, marked (Company R&D), and `BUY <name>` (or just its name) orders it, like the game's items. It's the same order as `CRD STORE`: same price, same dropship. When the game has an item or word that starts the same way, the game's wins; use `CRD STORE` then.
 - **New: scrap is spread more evenly over the projects.** When the game starts, no project may take more than twice the average number of kinds of scrap. One that does lets go of scrap that only fits it by a tag (never scrap its recipe names), and that scrap keeps or gets another project that never runs out. It's worked out the same way on every PC with the same mods. Scrap keeps the projects it had the first time anyone researched it, in that save, even if you add mods later. With no other mods, only Weed killer changes: it no longer takes the Jar of pickles, Perfume bottle or Pill bottle.

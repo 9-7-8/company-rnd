@@ -174,6 +174,7 @@ namespace CompanyRnD
                 : $"at {Stations.All[0].Root.transform.position}, built-in {Stations.VanillaSpot.pos}");
             yield return new WaitForSecondsRealtime(8f);
             Pass("land at Company", "landed");
+            yield return ShipBoxCheck();
             if (waiting != null)
             {
                 Check("landing with a finished research waiting shows one reminder", () => ConfirmReminder.Shown == remindersBefore + 1 ? null : $"shown {ConfirmReminder.Shown - remindersBefore} times");

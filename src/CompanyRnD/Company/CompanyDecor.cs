@@ -82,11 +82,14 @@ namespace CompanyRnD
             if (!hooked) { Application.onBeforeRender += Hold; hooked = true; }
             var sor = StartOfRound.Instance;
             if (sor == null) return;
-            if (shipBox == null) { shipBox = sor.shipInnerRoomBounds as BoxCollider; if (shipBox != null) shipBoxSize = shipBox.size; }
+            // the ship's own "inside" box, read again each time it isn't stretched: bigger-ship mods (Wider Ship, 2 Story Ship)
+            // change it or swap it, and putting back an old size would undo theirs (5dk)
+            if (!stretched) shipBox = sor.shipInnerRoomBounds as BoxCollider;
             // while placing outside at the Company, the ship's "inside" is stretched so the game accepts the spot
             bool want = AllowedHere() && Build != null && Build.InBuildMode;
             if (shipBox != null && want != stretched)
             {
+                if (want) shipBoxSize = shipBox.size; // its size right now, whatever another mod made it
                 stretched = want;
                 shipBox.size = want ? shipBoxSize + new Vector3(160f, 60f, 160f) : shipBoxSize;
             }
