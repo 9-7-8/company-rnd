@@ -1,6 +1,6 @@
 {
  "about": "Made by tools/wiki_items.py: every number in the item pages. Don't edit it. Game numbers still need comparing with the real game.",
- "version": "0.5.5",
+ "version": "0.11.0",
  "default_settings": {
   "curve": 2.0,
   "price": 1.0,
@@ -10,7 +10,7 @@
   "items_on": "true",
   "stock": "false",
   "extra_tags": "",
-  "version": "0.5.5",
+  "version": "0.11.0",
   "start_effect": 1,
   "start_duration": 0,
   "permanent": 11
@@ -10645,21 +10645,6 @@
      ]
     },
     {
-     "item": "Jar of pickles",
-     "kind": "scrap",
-     "scrap": true,
-     "named": false,
-     "tags": [
-      "garden"
-     ],
-     "why": [
-      "tag `garden`: it has the word \"jar\""
-     ],
-     "works_for": [
-      "duration"
-     ]
-    },
-    {
      "item": "Mug",
      "kind": "scrap",
      "scrap": true,
@@ -10670,36 +10655,6 @@
      "why": [
       "named in the recipe",
       "tag `garden`: it has the word \"mug\""
-     ],
-     "works_for": [
-      "duration"
-     ]
-    },
-    {
-     "item": "Perfume bottle",
-     "kind": "scrap",
-     "scrap": true,
-     "named": false,
-     "tags": [
-      "garden"
-     ],
-     "why": [
-      "tag `garden`: it has the word \"bottle\""
-     ],
-     "works_for": [
-      "duration"
-     ]
-    },
-    {
-     "item": "Pill bottle",
-     "kind": "scrap",
-     "scrap": true,
-     "named": false,
-     "tags": [
-      "garden"
-     ],
-     "why": [
-      "tag `garden`: it has the word \"bottle\""
      ],
      "works_for": [
       "duration"
@@ -10756,10 +10711,7 @@
      "Bottles",
      "Chemical jug",
      "Golden cup",
-     "Jar of pickles",
      "Mug",
-     "Perfume bottle",
-     "Pill bottle",
      "Plastic cup",
      "Tea kettle"
     ],
@@ -10771,11 +10723,11 @@
       "moon": "8 Titan",
       "uncounted": false,
       "cost": 700,
-      "expected": 5.369295281341851,
+      "expected": 4.179690937571501,
       "buildings_known": true,
       "guaranteed_part": 0.0,
       "average_pieces": 30.961864406779657,
-      "accepted_weight": 167,
+      "accepted_weight": 130,
       "total_weight": 963,
       "most_common": "Bottles",
       "most_common_weight": 33
@@ -10784,37 +10736,24 @@
       "moon": "85 Rend",
       "uncounted": false,
       "cost": 550,
-      "expected": 4.033170636944223,
+      "expected": 3.32143464218936,
       "buildings_known": true,
       "guaranteed_part": 0.0,
       "average_pieces": 22.00450450450451,
-      "accepted_weight": 204,
+      "accepted_weight": 168,
       "total_weight": 1113,
       "most_common": "Bottles",
       "most_common_weight": 46
      },
      {
-      "moon": "68 Artifice",
-      "uncounted": false,
-      "cost": 1500,
-      "expected": 3.8620855665382847,
-      "buildings_known": true,
-      "guaranteed_part": 0.0,
-      "average_pieces": 30.985981308411212,
-      "accepted_weight": 173,
-      "total_weight": 1388,
-      "most_common": "Golden cup",
-      "most_common_weight": 55
-     },
-     {
       "moon": "220 Assurance",
       "uncounted": false,
       "cost": 0,
-      "expected": 3.222308972014956,
+      "expected": 2.8901121707763004,
       "buildings_known": true,
       "guaranteed_part": 0.0,
       "average_pieces": 14.699708454810494,
-      "accepted_weight": 194,
+      "accepted_weight": 174,
       "total_weight": 885,
       "most_common": "Bottles",
       "most_common_weight": 111
@@ -10823,14 +10762,27 @@
       "moon": "56 Vow",
       "uncounted": false,
       "cost": 0,
-      "expected": 3.150690620204026,
+      "expected": 2.7397309740904574,
       "buildings_known": true,
       "guaranteed_part": 0.0,
       "average_pieces": 15.327272727272724,
-      "accepted_weight": 207,
+      "accepted_weight": 180,
       "total_weight": 1007,
       "most_common": "Bottles",
       "most_common_weight": 54
+     },
+     {
+      "moon": "20 Adamance",
+      "uncounted": false,
+      "cost": 0,
+      "expected": 2.723464934886438,
+      "buildings_known": true,
+      "guaranteed_part": 0.0,
+      "average_pieces": 15.808988764044944,
+      "accepted_weight": 169,
+      "total_weight": 981,
+      "most_common": "Bottles",
+      "most_common_weight": 68
      }
     ],
     "best_free": null
@@ -13373,12 +13325,12 @@
    "id": "shotgun",
    "facts": {
     "type": "weapon",
-    "base_price": 250,
+    "base_price": 666,
     "requires": null,
     "unlock_pieces": 1,
     "comes_with": [
      "Shotgun",
-     2
+     0
     ],
     "upgrade_paths": [
      "yield"
@@ -13439,8 +13391,7 @@
        "pieces": 0,
        "total": 0,
        "results": {
-        "shotguns_per_purchase": 1,
-        "ammo_per_purchase": 2,
+        "per_purchase": 1,
         "per_robot_batch_extra": 0
        },
        "bench": "1",
@@ -13452,8 +13403,7 @@
        "pieces": 1,
        "total": 1,
        "results": {
-        "shotguns_per_purchase": 2,
-        "ammo_per_purchase": 4,
+        "per_purchase": 2,
         "per_robot_batch_extra": 1
        },
        "bench": "2",
@@ -13465,8 +13415,7 @@
        "pieces": 2,
        "total": 3,
        "results": {
-        "shotguns_per_purchase": 3,
-        "ammo_per_purchase": 6,
+        "per_purchase": 3,
         "per_robot_batch_extra": 2
        },
        "bench": "3",
@@ -13478,8 +13427,7 @@
        "pieces": 4,
        "total": 7,
        "results": {
-        "shotguns_per_purchase": 4,
-        "ammo_per_purchase": 8,
+        "per_purchase": 4,
         "per_robot_batch_extra": 3
        },
        "bench": "4",
@@ -13491,8 +13439,7 @@
        "pieces": 8,
        "total": 15,
        "results": {
-        "shotguns_per_purchase": 5,
-        "ammo_per_purchase": 10,
+        "per_purchase": 5,
         "per_robot_batch_extra": 4
        },
        "bench": "5",
@@ -13504,8 +13451,7 @@
        "pieces": 16,
        "total": 31,
        "results": {
-        "shotguns_per_purchase": 6,
-        "ammo_per_purchase": 12,
+        "per_purchase": 6,
         "per_robot_batch_extra": 5
        },
        "bench": "6",
@@ -13517,8 +13463,7 @@
        "pieces": 32,
        "total": 63,
        "results": {
-        "shotguns_per_purchase": 7,
-        "ammo_per_purchase": 14,
+        "per_purchase": 7,
         "per_robot_batch_extra": 6
        },
        "bench": "7",
@@ -13530,8 +13475,7 @@
        "pieces": 64,
        "total": 127,
        "results": {
-        "shotguns_per_purchase": 8,
-        "ammo_per_purchase": 16,
+        "per_purchase": 8,
         "per_robot_batch_extra": 7
        },
        "bench": "8",
@@ -13543,8 +13487,7 @@
        "pieces": 128,
        "total": 255,
        "results": {
-        "shotguns_per_purchase": 9,
-        "ammo_per_purchase": 18,
+        "per_purchase": 9,
         "per_robot_batch_extra": 8
        },
        "bench": "9",
@@ -13556,8 +13499,7 @@
        "pieces": 256,
        "total": 511,
        "results": {
-        "shotguns_per_purchase": 10,
-        "ammo_per_purchase": 20,
+        "per_purchase": 10,
         "per_robot_batch_extra": 9
        },
        "bench": "10",
@@ -13569,8 +13511,634 @@
        "pieces": 512,
        "total": 1023,
        "results": {
-        "shotguns_per_purchase": 11,
-        "ammo_per_purchase": 22,
+        "per_purchase": 11,
+        "per_robot_batch_extra": 10
+       },
+       "bench": "11",
+       "no_change": false,
+       "unchanged": []
+      }
+     }
+    }
+   }
+  },
+  "Company Knife": {
+   "type": "weapon",
+   "file": "Item-Company-Knife.md",
+   "id": "knife",
+   "facts": {
+    "type": "weapon",
+    "base_price": 65,
+    "requires": null,
+    "unlock_pieces": 1,
+    "comes_with": [
+     "Kitchen knife",
+     0
+    ],
+    "upgrade_paths": [
+     "yield"
+    ]
+   },
+   "accepts": [
+    {
+     "item": "Cookie pan",
+     "kind": "scrap",
+     "scrap": true,
+     "named": true,
+     "tags": [],
+     "why": [
+      "named in the recipe"
+     ],
+     "works_for": [
+      "unlock",
+      "yield"
+     ]
+    },
+    {
+     "item": "Kitchen knife",
+     "kind": "scrap",
+     "scrap": true,
+     "named": true,
+     "tags": [
+      "blade"
+     ],
+     "why": [
+      "named in the recipe",
+      "tag `blade`: it has the word \"knife\""
+     ],
+     "works_for": [
+      "unlock",
+      "yield"
+     ]
+    },
+    {
+     "item": "Teeth",
+     "kind": "scrap",
+     "scrap": true,
+     "named": false,
+     "tags": [
+      "blade"
+     ],
+     "why": [
+      "tag `blade`: it has the word \"teeth\""
+     ],
+     "works_for": [
+      "unlock",
+      "yield"
+     ]
+    }
+   ],
+   "best_moons": {
+    "wanted": [
+     "Cookie pan",
+     "Kitchen knife",
+     "Teeth"
+    ],
+    "not_on_lists": [
+     "Kitchen knife"
+    ],
+    "placed_separately": [],
+    "unsure": [
+     "Kitchen knife"
+    ],
+    "top": [
+     {
+      "moon": "5 Embrion",
+      "uncounted": false,
+      "cost": 150,
+      "expected": 1.1221924427163943,
+      "buildings_known": true,
+      "guaranteed_part": 0.0,
+      "average_pieces": 15.745762711864407,
+      "accepted_weight": 64,
+      "total_weight": 898,
+      "most_common": "Cookie pan",
+      "most_common_weight": 52
+     },
+     {
+      "moon": "220 Assurance",
+      "uncounted": false,
+      "cost": 0,
+      "expected": 0.8138821630347053,
+      "buildings_known": true,
+      "guaranteed_part": 0.0,
+      "average_pieces": 14.699708454810494,
+      "accepted_weight": 49,
+      "total_weight": 885,
+      "most_common": "Cookie pan",
+      "most_common_weight": 49
+     },
+     {
+      "moon": "56 Vow",
+      "uncounted": false,
+      "cost": 0,
+      "expected": 0.7458156540579578,
+      "buildings_known": true,
+      "guaranteed_part": 0.0,
+      "average_pieces": 15.327272727272724,
+      "accepted_weight": 49,
+      "total_weight": 1007,
+      "most_common": "Cookie pan",
+      "most_common_weight": 49
+     },
+     {
+      "moon": "8 Titan",
+      "uncounted": false,
+      "cost": 700,
+      "expected": 0.6751808437615501,
+      "buildings_known": true,
+      "guaranteed_part": 0.0,
+      "average_pieces": 30.961864406779657,
+      "accepted_weight": 21,
+      "total_weight": 963,
+      "most_common": "Teeth",
+      "most_common_weight": 21
+     },
+     {
+      "moon": "20 Adamance",
+      "uncounted": false,
+      "cost": 0,
+      "expected": 0.6446070851802219,
+      "buildings_known": true,
+      "guaranteed_part": 0.0,
+      "average_pieces": 15.808988764044944,
+      "accepted_weight": 40,
+      "total_weight": 981,
+      "most_common": "Cookie pan",
+      "most_common_weight": 40
+     }
+    ],
+    "best_free": null
+   },
+   "paths": {
+    "yield": {
+     "start": 0,
+     "cap": null,
+     "next_step_pieces": 1024,
+     "levels": {
+      "0": {
+       "step": 0,
+       "pieces": 0,
+       "total": 0,
+       "results": {
+        "per_purchase": 1,
+        "per_robot_batch_extra": 0
+       },
+       "bench": "1",
+       "no_change": false,
+       "unchanged": []
+      },
+      "1": {
+       "step": 1,
+       "pieces": 1,
+       "total": 1,
+       "results": {
+        "per_purchase": 2,
+        "per_robot_batch_extra": 1
+       },
+       "bench": "2",
+       "no_change": false,
+       "unchanged": []
+      },
+      "2": {
+       "step": 2,
+       "pieces": 2,
+       "total": 3,
+       "results": {
+        "per_purchase": 3,
+        "per_robot_batch_extra": 2
+       },
+       "bench": "3",
+       "no_change": false,
+       "unchanged": []
+      },
+      "3": {
+       "step": 3,
+       "pieces": 4,
+       "total": 7,
+       "results": {
+        "per_purchase": 4,
+        "per_robot_batch_extra": 3
+       },
+       "bench": "4",
+       "no_change": false,
+       "unchanged": []
+      },
+      "4": {
+       "step": 4,
+       "pieces": 8,
+       "total": 15,
+       "results": {
+        "per_purchase": 5,
+        "per_robot_batch_extra": 4
+       },
+       "bench": "5",
+       "no_change": false,
+       "unchanged": []
+      },
+      "5": {
+       "step": 5,
+       "pieces": 16,
+       "total": 31,
+       "results": {
+        "per_purchase": 6,
+        "per_robot_batch_extra": 5
+       },
+       "bench": "6",
+       "no_change": false,
+       "unchanged": []
+      },
+      "6": {
+       "step": 6,
+       "pieces": 32,
+       "total": 63,
+       "results": {
+        "per_purchase": 7,
+        "per_robot_batch_extra": 6
+       },
+       "bench": "7",
+       "no_change": false,
+       "unchanged": []
+      },
+      "7": {
+       "step": 7,
+       "pieces": 64,
+       "total": 127,
+       "results": {
+        "per_purchase": 8,
+        "per_robot_batch_extra": 7
+       },
+       "bench": "8",
+       "no_change": false,
+       "unchanged": []
+      },
+      "8": {
+       "step": 8,
+       "pieces": 128,
+       "total": 255,
+       "results": {
+        "per_purchase": 9,
+        "per_robot_batch_extra": 8
+       },
+       "bench": "9",
+       "no_change": false,
+       "unchanged": []
+      },
+      "9": {
+       "step": 9,
+       "pieces": 256,
+       "total": 511,
+       "results": {
+        "per_purchase": 10,
+        "per_robot_batch_extra": 9
+       },
+       "bench": "10",
+       "no_change": false,
+       "unchanged": []
+      },
+      "10": {
+       "step": 10,
+       "pieces": 512,
+       "total": 1023,
+       "results": {
+        "per_purchase": 11,
+        "per_robot_batch_extra": 10
+       },
+       "bench": "11",
+       "no_change": false,
+       "unchanged": []
+      }
+     }
+    }
+   }
+  },
+  "Shotgun Shells": {
+   "type": "weapon",
+   "file": "Item-Shotgun-Shells.md",
+   "id": "shells",
+   "facts": {
+    "type": "weapon",
+    "base_price": 20,
+    "requires": "Company Shotgun",
+    "unlock_pieces": 1,
+    "comes_with": [
+     "Ammo",
+     0
+    ],
+    "upgrade_paths": [
+     "yield"
+    ]
+   },
+   "accepts": [
+    {
+     "item": "Easter egg",
+     "kind": "scrap",
+     "scrap": true,
+     "named": false,
+     "tags": [
+      "explosive"
+     ],
+     "why": [
+      "tag `explosive`: \"egg\" is in its name"
+     ],
+     "works_for": [
+      "unlock",
+      "yield"
+     ]
+    },
+    {
+     "item": "Egg",
+     "kind": "scrap",
+     "scrap": true,
+     "named": false,
+     "tags": [
+      "explosive"
+     ],
+     "why": [
+      "tag `explosive`: \"egg\" is in its name"
+     ],
+     "works_for": [
+      "unlock",
+      "yield"
+     ]
+    },
+    {
+     "item": "Egg beater",
+     "kind": "scrap",
+     "scrap": true,
+     "named": false,
+     "tags": [
+      "explosive"
+     ],
+     "why": [
+      "tag `explosive`: \"egg\" is in its name"
+     ],
+     "works_for": [
+      "unlock",
+      "yield"
+     ]
+    },
+    {
+     "item": "Disarmed landmine",
+     "kind": "collected",
+     "scrap": true,
+     "named": false,
+     "tags": [
+      "explosive"
+     ],
+     "why": [
+      "tag `explosive`: \"mine\" is in its name"
+     ],
+     "works_for": [
+      "unlock",
+      "yield"
+     ]
+    },
+    {
+     "item": "Stun grenade",
+     "kind": "item",
+     "scrap": false,
+     "named": false,
+     "tags": [
+      "explosive"
+     ],
+     "why": [
+      "tag `explosive`: \"grenade\" is in its name"
+     ],
+     "works_for": [
+      "unlock",
+      "yield"
+     ]
+    },
+    {
+     "item": "Ammo",
+     "kind": "item",
+     "scrap": false,
+     "named": true,
+     "tags": [],
+     "why": [
+      "named in the recipe"
+     ],
+     "works_for": [
+      "unlock",
+      "yield"
+     ]
+    }
+   ],
+   "best_moons": {
+    "wanted": [
+     "Easter egg",
+     "Egg",
+     "Egg beater"
+    ],
+    "not_on_lists": [
+     "Egg"
+    ],
+    "placed_separately": [],
+    "unsure": [
+     "Egg"
+    ],
+    "top": [
+     {
+      "moon": "20 Adamance",
+      "uncounted": false,
+      "cost": 0,
+      "expected": 1.611517712950555,
+      "buildings_known": true,
+      "guaranteed_part": 0.0,
+      "average_pieces": 15.808988764044944,
+      "accepted_weight": 100,
+      "total_weight": 981,
+      "most_common": "Easter egg",
+      "most_common_weight": 50
+     },
+     {
+      "moon": "56 Vow",
+      "uncounted": false,
+      "cost": 0,
+      "expected": 1.2785411212422133,
+      "buildings_known": true,
+      "guaranteed_part": 0.0,
+      "average_pieces": 15.327272727272724,
+      "accepted_weight": 84,
+      "total_weight": 1007,
+      "most_common": "Egg beater",
+      "most_common_weight": 56
+     },
+     {
+      "moon": "85 Rend",
+      "uncounted": false,
+      "cost": 550,
+      "expected": 1.1269153250285329,
+      "buildings_known": true,
+      "guaranteed_part": 0.0,
+      "average_pieces": 22.00450450450451,
+      "accepted_weight": 57,
+      "total_weight": 1113,
+      "most_common": "Easter egg",
+      "most_common_weight": 57
+     },
+     {
+      "moon": "220 Assurance",
+      "uncounted": false,
+      "cost": 0,
+      "expected": 1.0962494440875623,
+      "buildings_known": true,
+      "guaranteed_part": 0.0,
+      "average_pieces": 14.699708454810494,
+      "accepted_weight": 66,
+      "total_weight": 885,
+      "most_common": "Egg beater",
+      "most_common_weight": 34
+     },
+     {
+      "moon": "61 March",
+      "uncounted": false,
+      "cost": 0,
+      "expected": 1.0357142857142858,
+      "buildings_known": true,
+      "guaranteed_part": 0.0,
+      "average_pieces": 14.5,
+      "accepted_weight": 65,
+      "total_weight": 910,
+      "most_common": "Easter egg",
+      "most_common_weight": 65
+     }
+    ],
+    "best_free": null
+   },
+   "paths": {
+    "yield": {
+     "start": 0,
+     "cap": null,
+     "next_step_pieces": 1024,
+     "levels": {
+      "0": {
+       "step": 0,
+       "pieces": 0,
+       "total": 0,
+       "results": {
+        "per_purchase": 1,
+        "per_robot_batch_extra": 0
+       },
+       "bench": "1",
+       "no_change": false,
+       "unchanged": []
+      },
+      "1": {
+       "step": 1,
+       "pieces": 1,
+       "total": 1,
+       "results": {
+        "per_purchase": 2,
+        "per_robot_batch_extra": 1
+       },
+       "bench": "2",
+       "no_change": false,
+       "unchanged": []
+      },
+      "2": {
+       "step": 2,
+       "pieces": 2,
+       "total": 3,
+       "results": {
+        "per_purchase": 3,
+        "per_robot_batch_extra": 2
+       },
+       "bench": "3",
+       "no_change": false,
+       "unchanged": []
+      },
+      "3": {
+       "step": 3,
+       "pieces": 4,
+       "total": 7,
+       "results": {
+        "per_purchase": 4,
+        "per_robot_batch_extra": 3
+       },
+       "bench": "4",
+       "no_change": false,
+       "unchanged": []
+      },
+      "4": {
+       "step": 4,
+       "pieces": 8,
+       "total": 15,
+       "results": {
+        "per_purchase": 5,
+        "per_robot_batch_extra": 4
+       },
+       "bench": "5",
+       "no_change": false,
+       "unchanged": []
+      },
+      "5": {
+       "step": 5,
+       "pieces": 16,
+       "total": 31,
+       "results": {
+        "per_purchase": 6,
+        "per_robot_batch_extra": 5
+       },
+       "bench": "6",
+       "no_change": false,
+       "unchanged": []
+      },
+      "6": {
+       "step": 6,
+       "pieces": 32,
+       "total": 63,
+       "results": {
+        "per_purchase": 7,
+        "per_robot_batch_extra": 6
+       },
+       "bench": "7",
+       "no_change": false,
+       "unchanged": []
+      },
+      "7": {
+       "step": 7,
+       "pieces": 64,
+       "total": 127,
+       "results": {
+        "per_purchase": 8,
+        "per_robot_batch_extra": 7
+       },
+       "bench": "8",
+       "no_change": false,
+       "unchanged": []
+      },
+      "8": {
+       "step": 8,
+       "pieces": 128,
+       "total": 255,
+       "results": {
+        "per_purchase": 9,
+        "per_robot_batch_extra": 8
+       },
+       "bench": "9",
+       "no_change": false,
+       "unchanged": []
+      },
+      "9": {
+       "step": 9,
+       "pieces": 256,
+       "total": 511,
+       "results": {
+        "per_purchase": 10,
+        "per_robot_batch_extra": 9
+       },
+       "bench": "10",
+       "no_change": false,
+       "unchanged": []
+      },
+      "10": {
+       "step": 10,
+       "pieces": 512,
+       "total": 1023,
+       "results": {
+        "per_purchase": 11,
         "per_robot_batch_extra": 10
        },
        "bench": "11",
@@ -20280,6 +20848,17 @@
      ],
      "paths": [
       "effect",
+      "yield"
+     ]
+    },
+    {
+     "gear": "Shotgun Shells",
+     "id": "shells",
+     "named": false,
+     "tags": [
+      "explosive"
+     ],
+     "paths": [
       "yield"
      ]
     }

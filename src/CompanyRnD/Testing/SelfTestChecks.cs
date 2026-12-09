@@ -27,6 +27,47 @@ namespace CompanyRnD
             return problems.Count == 0 ? null : string.Join("; ", problems);
         }
 
+        /// <summary>The even spread (5hh, her answer Q43): no project over twice the average unless only named or locked scrap
+        /// keeps it there; the scrap its recipe names still feeds it; the same spread every time; locked scrap keeps its projects.</summary>
+        static void SpreadChecks()
+        {
+            var before = Spread.Loads(after: false);
+            var now = Spread.Loads(after: true);
+            double cap = 2.0 * now.Values.Sum() / Math.Max(1, now.Count);
+            Note("spread: " + string.Join(", ", now.Where(kv => before[kv.Key] != kv.Value).Select(kv => $"{kv.Key} {before[kv.Key]}->{kv.Value}")) + $"; cap {cap:0.#}; most fed now: "
+                + string.Join(", ", now.OrderByDescending(kv => kv.Value).Take(4).Select(kv => $"{kv.Key} {kv.Value}")));
+            Check("spread: no project has more than twice the average, unless only scrap it names keeps it there", () =>
+            {
+                var over = now.Where(kv => kv.Value > cap).Select(kv => Catalog.Get(kv.Key))
+                    .Where(g => ScrapMatch.All().Any(n => Catalog.Feeds(g, n) && !Catalog.Lists(g, n) && !Store.S.LockedFeeds.ContainsKey(Catalog.Norm(n)))).Select(g => $"{g.Id} {now[g.Id]}").ToList();
+                return over.Count == 0 ? null : string.Join(", ", over);
+            });
+            Check("spread: scrap a recipe names still feeds it", () =>
+            {
+                var lost = Catalog.Active.SelectMany(g => g.Items.Where(i => ScrapMatch.IsScrap(i) && !Catalog.Feeds(g, i)).Select(i => $"{i} -> {g.Id}")).ToList();
+                return lost.Count == 0 ? null : string.Join(", ", lost);
+            });
+            var all = ScrapMatch.All();
+            string Snapshot() => string.Join(";", all.OrderBy(n => n, StringComparer.Ordinal).Select(n => n + ":" + string.Join(",", Catalog.GearFedBy(n).Select(g => g.Id).OrderBy(x => x, StringComparer.Ordinal))));
+            var first = Snapshot();
+            Spread.Reset();
+            Check("spread: the same every time it's worked out", () => Snapshot() == first ? null : "it changed");
+            // a lock: scrap the spread moved, researched back when it fed its old projects, keeps them
+            var movedName = all.FirstOrDefault(n => Catalog.Active.Any(g => Spread.Removed(n, g)));
+            if (movedName == null) { Note("spread: nothing moved in this game, so the lock isn't checked"); return; }
+            var lostTo = Catalog.Active.First(g => Spread.Removed(movedName, g));
+            var key = Catalog.Norm(movedName);
+            bool hadLock = Store.S.LockedFeeds.ContainsKey(key);
+            if (!hadLock)
+            {
+                Store.S.LockedFeeds[key] = Catalog.DirectlyFedBy(movedName).Concat(ScrapMatch.Extra(movedName)).Select(g => g.Id).Distinct().ToList();
+                Spread.Reset();
+                Check($"spread: locked scrap keeps its projects ({movedName} still feeds {lostTo.Name})", () => Catalog.Feeds(lostTo, movedName) ? null : "it was moved anyway");
+                Store.S.LockedFeeds.Remove(key);
+                Spread.Reset();
+            }
+        }
+
         /// <summary>Every scrap in this game (modded too) has a project that never runs out, and every upgradeable vanilla
         /// item can be researched from scrap that isn't itself.</summary>
         static string ScrapOk()

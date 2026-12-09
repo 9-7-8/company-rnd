@@ -14,6 +14,8 @@ You can **buy** unlocked gear with credits, or have a robot **make** it for free
 
 The host's game checks the price and your credits again. If the price has changed, or you can't afford it, nothing is bought.
 
+**From the game's own store too (since 0.11.0).** Unlocked gear is also listed on the game's `STORE` page, under its own items, marked *(Company R&D)*. Type `BUY <name> <amount>` or just the name, as with the game's items, and you get the same order page as `CRD STORE`. If the game (or another mod) has an item or word that starts the same way, the game's wins: use `CRD STORE` then. For example, `COMPANY KNIFE` on its own goes to the Company moon, but `BUY COMPANY KNIFE` orders the knife.
+
 ### Prices
 | Gear | Base price (credits) | Kind |
 |---|---|---|

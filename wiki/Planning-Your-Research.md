@@ -11,6 +11,7 @@ Most gear doesn't need anything else first. This table only shows gear that does
 |---|---|---|---|---|
 | [Relay Beacon](Item-Relay-Beacon.md) | [Recall Beacon](Item-Recall-Beacon.md) | Unlock [Recall Beacon](Item-Recall-Beacon.md), then [Relay Beacon](Item-Relay-Beacon.md). | 2 | 2 |
 | [Frag Grenade](Item-Frag-Grenade.md) | [Portable Mine](Item-Portable-Mine.md) | Unlock [Portable Mine](Item-Portable-Mine.md), then [Frag Grenade](Item-Frag-Grenade.md). | 2 | 2 |
+| [Shotgun Shells](Item-Shotgun-Shells.md) | [Company Shotgun](Item-Company-Shotgun.md) | Unlock [Company Shotgun](Item-Company-Shotgun.md), then [Shotgun Shells](Item-Shotgun-Shells.md). | 2 | 2 |
 | [Shrink Ray](Item-Shrink-Ray.md) | [Arc Rifle](Item-Arc-Rifle.md) | Unlock [Arc Rifle](Item-Arc-Rifle.md), then [Shrink Ray](Item-Shrink-Ray.md). | 2 | 2 |
 | [Freeze Ray](Item-Freeze-Ray.md) | [Arc Rifle](Item-Arc-Rifle.md) | Unlock [Arc Rifle](Item-Arc-Rifle.md), then [Freeze Ray](Item-Freeze-Ray.md). | 2 | 2 |
 | [Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md) | [Specimen Jar](Item-Specimen-Jar.md) and [Hoarding bug specimen](Item-Hoarding-bug-specimen.md) | Unlock the [Specimen Jar](Item-Specimen-Jar.md), get one, then use it to get [Hoarding bug specimen](Item-Hoarding-bug-specimen.md). Research that to unlock [Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md). | 2 | 2 |
@@ -95,6 +96,8 @@ Each path has its own count. This table includes every step up to that level, bu
 | [Portable Mine](Item-Portable-Mine.md) | 1 | Yield | Yield: 1, 7, 31, 1,023 |
 | [Frag Grenade](Item-Frag-Grenade.md) | 1 | Effect; Yield | Effect: 0, 3, 15, 511; Yield: 1, 7, 31, 1,023 |
 | [Company Shotgun](Item-Company-Shotgun.md) | 1 | Yield | Yield: 1, 7, 31, 1,023 |
+| [Company Knife](Item-Company-Knife.md) | 1 | Yield | Yield: 1, 7, 31, 1,023 |
+| [Shotgun Shells](Item-Shotgun-Shells.md) | 1 | Yield | Yield: 1, 7, 31, 1,023 |
 | [Turret SMG](Item-Turret-SMG.md) | 1 | Cooldown | Cooldown: 1, 7, 31, 1,023 |
 | [Arc Rifle](Item-Arc-Rifle.md) | 1 | Effect; Cooldown | Effect: 0, 3, 15, 511; Cooldown: 1, 7, 31, 1,023 |
 | [Shrink Ray](Item-Shrink-Ray.md) | 1 | Effect; Cooldown | Effect: 0, 3, 15, 511; Cooldown: 1, 7, 31, 1,023 |
@@ -188,16 +191,16 @@ This table shows all scrap that works for three or more items. "Projects altoget
 | Fancy lamp | 5 | 13 | [Featherfall](Item-Featherfall.md), [Headlamp](Item-Headlamp.md), [Flare Pack](Item-Flare-Pack.md), [Flashlight](Item-Flashlight.md), [Pro-flashlight](Item-Pro-flashlight.md) |
 | Old phone | 4 | 14 | [Trap Jammer](Item-Trap-Jammer.md), [Flare Pack](Item-Flare-Pack.md), [Walkie-talkie](Item-Walkie-talkie.md), [Turret SMG](Item-Turret-SMG.md) |
 | Magnifying glass | 4 | 12 | [Fog Vision](Item-Fog-Vision.md), [LIDAR Pulse](Item-LIDAR-Pulse.md), [Pro-flashlight](Item-Pro-flashlight.md), [Shrink Ray](Item-Shrink-Ray.md) |
-| Perfume bottle | 4 | 10 | [Stim Shot](Item-Stim-Shot.md), [TZP-Inhalant](Item-TZP-Inhalant.md), [Weed killer](Item-Weed-killer.md), [Freeze Ray](Item-Freeze-Ray.md) |
-| Pill bottle | 4 | 10 | [Stim Shot](Item-Stim-Shot.md), [TZP-Inhalant](Item-TZP-Inhalant.md), [Weed killer](Item-Weed-killer.md), [Freeze Ray](Item-Freeze-Ray.md) |
+| Egg beater | 4 | 9 | [Kitchen knife](Item-Kitchen-knife.md), [Portable Mine](Item-Portable-Mine.md), [Frag Grenade](Item-Frag-Grenade.md), [Shotgun Shells](Item-Shotgun-Shells.md) |
+| Easter egg | 4 | 8 | [Stun grenade](Item-Stun-grenade.md), [Portable Mine](Item-Portable-Mine.md), [Frag Grenade](Item-Frag-Grenade.md), [Shotgun Shells](Item-Shotgun-Shells.md) |
+| Egg | 4 | 8 | [Stun grenade](Item-Stun-grenade.md), [Portable Mine](Item-Portable-Mine.md), [Frag Grenade](Item-Frag-Grenade.md), [Shotgun Shells](Item-Shotgun-Shells.md) |
 | Apparatus | 3 | 9 | [Arc Rifle](Item-Arc-Rifle.md), [Shrink Ray](Item-Shrink-Ray.md), [Freeze Ray](Item-Freeze-Ray.md) |
 | Bottles | 3 | 9 | [Stim Shot](Item-Stim-Shot.md), [Weed killer](Item-Weed-killer.md), [Freeze Ray](Item-Freeze-Ray.md) |
 | Chemical jug | 3 | 9 | [Stim Shot](Item-Stim-Shot.md), [Weed killer](Item-Weed-killer.md), [Freeze Ray](Item-Freeze-Ray.md) |
+| Perfume bottle | 3 | 9 | [Stim Shot](Item-Stim-Shot.md), [TZP-Inhalant](Item-TZP-Inhalant.md), [Freeze Ray](Item-Freeze-Ray.md) |
+| Pill bottle | 3 | 9 | [Stim Shot](Item-Stim-Shot.md), [TZP-Inhalant](Item-TZP-Inhalant.md), [Freeze Ray](Item-Freeze-Ray.md) |
 | Remote | 3 | 8 | [Trap Jammer](Item-Trap-Jammer.md), [Radar-booster](Item-Radar-booster.md), [Turret SMG](Item-Turret-SMG.md) |
-| Egg beater | 3 | 7 | [Kitchen knife](Item-Kitchen-knife.md), [Portable Mine](Item-Portable-Mine.md), [Frag Grenade](Item-Frag-Grenade.md) |
 | [Shotgun](Item-Shotgun.md) | 3 | 7 | [Shotgun](Item-Shotgun.md), [Company Shotgun](Item-Company-Shotgun.md), [Turret SMG](Item-Turret-SMG.md) |
-| Easter egg | 3 | 6 | [Stun grenade](Item-Stun-grenade.md), [Portable Mine](Item-Portable-Mine.md), [Frag Grenade](Item-Frag-Grenade.md) |
-| Egg | 3 | 6 | [Stun grenade](Item-Stun-grenade.md), [Portable Mine](Item-Portable-Mine.md), [Frag Grenade](Item-Frag-Grenade.md) |
 | Stop sign | 3 | 6 | [Plating](Item-Plating.md), [Shovel](Item-Shovel.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
 | Yield sign | 3 | 6 | [Plating](Item-Plating.md), [Shovel](Item-Shovel.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
 | Big bolt | 3 | 5 | [Plating](Item-Plating.md), [Lockpicker](Item-Lockpicker.md), [Breaching Hammer](Item-Breaching-Hammer.md) |
@@ -218,9 +221,6 @@ This table shows all scrap that works for three or more items. "Projects altoget
 | Toy train | [Jetpack](Item-Jetpack.md) |
 | V-type engine | [Jetpack](Item-Jetpack.md) |
 | Bone | [Kitchen knife](Item-Kitchen-knife.md) |
-| Cookie pan | [Kitchen knife](Item-Kitchen-knife.md) |
-| Teeth | [Kitchen knife](Item-Kitchen-knife.md) |
-| [Kitchen knife](Item-Kitchen-knife.md) | [Kitchen knife](Item-Kitchen-knife.md) |
 | Gift | [Lockpicker](Item-Lockpicker.md) |
 | Hand | [Lockpicker](Item-Lockpicker.md) |
 | Toy cube | [Lockpicker](Item-Lockpicker.md) |
@@ -232,6 +232,7 @@ This table shows all scrap that works for three or more items. "Projects altoget
 | Ribcage | [Shotgun](Item-Shotgun.md) |
 | Dust pan | [Shovel](Item-Shovel.md) |
 | Garbage lid | [Shovel](Item-Shovel.md) |
+| Jar of pickles | [Specimen Jar](Item-Specimen-Jar.md) |
 | Brush | [Spray paint](Item-Spray-paint.md) |
 | Painting | [Spray paint](Item-Spray-paint.md) |
 | Toothpaste | [Spray paint](Item-Spray-paint.md) |
@@ -252,7 +253,7 @@ This table shows all scrap that works for three or more items. "Projects altoget
 **No scrap is only useful once.** Every piece of the game's and this mod's normal scrap works for at least one project that never runs out. You only need one piece if you just want to **unlock** something, and don't want to upgrade it. Look at the scrap on the bench and press **R** to see every project it can be used for. Before you leave the Company, you can take it back instead.
 
 ### Projects that never run out
-You can always use more accepted scrap for these: [robot repair](Robots.md), [Plating](Item-Plating.md), [Hushed Steps](Item-Hushed-Steps.md), [Low Profile](Item-Low-Profile.md), [Headlamp](Item-Headlamp.md), [Fog Vision](Item-Fog-Vision.md), [Recall Beacon](Item-Recall-Beacon.md), [LIDAR Pulse](Item-LIDAR-Pulse.md), [Trap Jammer](Item-Trap-Jammer.md), [Scare Horn](Item-Scare-Horn.md), [Stim Shot](Item-Stim-Shot.md), [Flare Pack](Item-Flare-Pack.md), [Shovel](Item-Shovel.md), [Kitchen knife](Item-Kitchen-knife.md), [Flashlight](Item-Flashlight.md), [Pro-flashlight](Item-Pro-flashlight.md), [Walkie-talkie](Item-Walkie-talkie.md), [Boombox](Item-Boombox.md), [Jetpack](Item-Jetpack.md), [Extension ladder](Item-Extension-ladder.md), [Lockpicker](Item-Lockpicker.md), [TZP-Inhalant](Item-TZP-Inhalant.md), [Radar-booster](Item-Radar-booster.md), [Spray paint](Item-Spray-paint.md), [Weed killer](Item-Weed-killer.md), [Stun grenade](Item-Stun-grenade.md), [Zap gun](Item-Zap-gun.md), [Shotgun](Item-Shotgun.md), [Breaching Hammer](Item-Breaching-Hammer.md), [Portable Mine](Item-Portable-Mine.md), [Company Shotgun](Item-Company-Shotgun.md), [Turret SMG](Item-Turret-SMG.md), [Arc Rifle](Item-Arc-Rifle.md), [Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md), [Specimen Jar](Item-Specimen-Jar.md), [Spore Bomb](Item-Spore-Bomb.md), [Slime Trap](Item-Slime-Trap.md), [Ceiling Hook](Item-Ceiling-Hook.md), [Shade Cloak](Item-Shade-Cloak.md), [Stasis Mine](Item-Stasis-Mine.md), [Music Box Decoy](Item-Music-Box-Decoy.md) and [Float Vest](Item-Float-Vest.md).
+You can always use more accepted scrap for these: [robot repair](Robots.md), [Plating](Item-Plating.md), [Hushed Steps](Item-Hushed-Steps.md), [Low Profile](Item-Low-Profile.md), [Headlamp](Item-Headlamp.md), [Fog Vision](Item-Fog-Vision.md), [Recall Beacon](Item-Recall-Beacon.md), [LIDAR Pulse](Item-LIDAR-Pulse.md), [Trap Jammer](Item-Trap-Jammer.md), [Scare Horn](Item-Scare-Horn.md), [Stim Shot](Item-Stim-Shot.md), [Flare Pack](Item-Flare-Pack.md), [Shovel](Item-Shovel.md), [Kitchen knife](Item-Kitchen-knife.md), [Flashlight](Item-Flashlight.md), [Pro-flashlight](Item-Pro-flashlight.md), [Walkie-talkie](Item-Walkie-talkie.md), [Boombox](Item-Boombox.md), [Jetpack](Item-Jetpack.md), [Extension ladder](Item-Extension-ladder.md), [Lockpicker](Item-Lockpicker.md), [TZP-Inhalant](Item-TZP-Inhalant.md), [Radar-booster](Item-Radar-booster.md), [Spray paint](Item-Spray-paint.md), [Weed killer](Item-Weed-killer.md), [Stun grenade](Item-Stun-grenade.md), [Zap gun](Item-Zap-gun.md), [Shotgun](Item-Shotgun.md), [Breaching Hammer](Item-Breaching-Hammer.md), [Portable Mine](Item-Portable-Mine.md), [Company Shotgun](Item-Company-Shotgun.md), [Company Knife](Item-Company-Knife.md), [Turret SMG](Item-Turret-SMG.md), [Arc Rifle](Item-Arc-Rifle.md), [Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md), [Specimen Jar](Item-Specimen-Jar.md), [Spore Bomb](Item-Spore-Bomb.md), [Slime Trap](Item-Slime-Trap.md), [Ceiling Hook](Item-Ceiling-Hook.md), [Shade Cloak](Item-Shade-Cloak.md), [Stasis Mine](Item-Stasis-Mine.md), [Music Box Decoy](Item-Music-Box-Decoy.md) and [Float Vest](Item-Float-Vest.md).
 
 For gear, unlock it first. Frag Grenade, Shrink Ray and Freeze Ray also have paths with no limit. The Relay Beacon's yield path has no limit either. They aren't in this list because they need other gear first.
 

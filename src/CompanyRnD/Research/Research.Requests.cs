@@ -39,6 +39,7 @@ namespace CompanyRnD
                     };
                     if (!S.SeenItems.Contains(r.Item)) S.SeenItems.Add(r.Item);
                     ScrapShop.Researched(r.Item);
+                    Spread.Lock(r.Item);
                     Net.ReplyTo(sender, new Reply { Type = "consume", Slot = r.Slot, Item = r.Item, NetId = r.NetId });
                     Net.NoticeAll($"{robot.Name} started researching {g.Name} ({TrackName(r.Track)}).");
                     TestLog.Log("RESEARCH", $"start robot={r.Robot} gear={g.Id} track={r.Track} item=\"{r.Item}\" finish_quota={robot.Current.FinishQuota}");

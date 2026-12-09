@@ -365,15 +365,35 @@ Throw it like a Stun grenade, and get well outside its damage radius. It disappe
 # Company Shotgun
 @code Shop.cs:Shop.ItemsFor Research.cs:Research.Give VanillaUpgrades.cs:VanillaUpgrades.HitHarder
 ## What it does
-It gives you the game's own Shotgun and 2 Ammo.
+It gives you the game's own Shotgun, loaded. More shells are their own research: [Shotgun Shells](Item-Shotgun-Shells.md). Its price is worked out from its damage, like every weapon: see [Weapons](Weapons.md).
 ## How to use it
 Use it in the same way as any other Shotgun. You can't tell this Shotgun apart from one you find.
 ## How it works with other things
 - **[Shotgun](Item-Shotgun.md) upgrades:** its damage, shell and reload upgrades also apply to this gun. They're researched separately from the Company Shotgun's yield path.
-- **Yield:** each level adds another Shotgun and 2 more Ammo to each purchase. For robots, each level adds one more set to a batch.
+- **Yield:** each level adds another Shotgun to each purchase. For robots, each level adds one more to a batch.
 - **[Freeze Ray](Item-Freeze-Ray.md):** frozen enemies take double damage from hits that use the game's normal enemy-hit function. The mod's notes say this includes guns, but we haven't confirmed it for the Shotgun.
 ## Finding it
 You need a Shotgun or Ammo to unlock this. If you already have either one, you can put it on a bench.
+
+# Company Knife
+@code WeaponResearch.cs:WeaponResearch.PriceOf WeaponResearch.cs:WeaponResearch.AddModded Shop.cs:Shop.ItemsFor
+## What it does
+It gives you the game's own [Kitchen knife](Item-Kitchen-knife.md), the one the Butler drops: quick stabs of 1 damage, one every 0.43 s. The Kitchen knife's own upgrades apply to it too. Its price is worked out from its damage: see [Weapons](Weapons.md).
+## How to use it
+Use it in the same way as any other Kitchen knife. You can't tell it apart from one the Butler drops.
+## How it works with other things
+- **[Kitchen knife](Item-Kitchen-knife.md) upgrades:** they apply to it too, because it is a Kitchen knife.
+- **[Freeze Ray](Item-Freeze-Ray.md):** frozen enemies take double damage from hits that use the game's normal enemy-hit function. We haven't confirmed it for the knife.
+
+# Shotgun Shells
+@code WeaponResearch.cs:WeaponResearch.PriceOf WeaponResearch.cs:WeaponResearch.AddModded Shop.cs:Shop.ItemsFor
+## What it does
+It gives you shells for the Shotgun, one per purchase. A shell does up to 5 damage (close up). The price matches Buyable Shotgun Plus's shells ($20, or its own setting).
+## How to use it
+Load them into any Shotgun, the same as shells you find.
+## How it works with other things
+- **[Company Shotgun](Item-Company-Shotgun.md):** it comes loaded, so you only need shells for reloads.
+- **[Shotgun](Item-Shotgun.md) upgrades:** the shell upgrade lets a Shotgun hold more of them.
 
 # Turret SMG
 @code Weapons.cs:Weapons.Fire Weapons.cs:Weapons.OnHostHit Weapons.cs:Weapons.Aim Weapons.cs:Weapons.StunAll
@@ -684,9 +704,9 @@ Look for it on moons. It's on every moon's normal scrap list. If a moon's normal
 - **Colour:** its colour depends on an ID from the game. If it's loaded again, or you take it back from a bench, it gets a new ID and may change colour.
 
 # Disarmed turret
-@code TrapItems.cs:TrapItems.Tick TrapItems.cs:TrapItems.ItemFor TrapItems.cs:TrapItems.OnHost TrapItems.cs:TrapItems.Target TrapItems.cs:TrapItems.Reach UsableItems.cs:UsableItems.SpawnScrapByName
+@code TrapItems.cs:TrapItems.Tick TrapItems.cs:TrapItems.ItemFor TrapItems.cs:TrapItems.OnHost TrapItems.cs:TrapItems.Target TrapItems.cs:TrapItems.Reach UsableItems.cs:UsableItems.SpawnScrapByName TrapItems.cs:TrapItems.Place TrapItems.cs:TrapItems.SetDownNow
 ## What it does
-It's a turret you've packed up. You can use it to research the [Turret SMG](Item-Turret-SMG.md), or sell it. It can't shoot.
+It's a turret you've packed up. You can use it to research the [Turret SMG](Item-Turret-SMG.md), sell it, or set it back down somewhere else. It can't shoot while it's packed up.
 ## How to get it
 1. Switch off a turret with a [Trap Jammer](Item-Trap-Jammer.md), or its code on the ship's terminal.
 2. Look at it from within 3 m, with nothing in the way.
@@ -695,6 +715,8 @@ It's a turret you've packed up. You can use it to research the [Turret SMG](Item
 The host's game checks that the turret is still off, and that you're alive and within 5 m. You can't do this at the Company. If one object holds more than one trap, you can't pack it up.
 ## How to use it
 Carry it to a bench at the Company with both hands.
+
+**Set it back down.** Hold it on a moon (not in the ship, not at the Company) and hold the interact key (`E`): the turret goes down at your feet, facing where you look. It stays switched off for `SetDownDelay` seconds (default 10) so everyone can clear out, then switches on. Once it's on, it works like the game's own turrets: **it shoots players too.** Pack it up again later (switch it off first) and you get the same item back, worth the same.
 ## How it works with other things
 - **[Trap Jammer](Item-Trap-Jammer.md):** it only switches traps off for a while. If the turret switches back on before you finish, you can't pack it up.
 - **[Hoarding Exoskeleton](Item-Hoarding-Exoskeleton.md):** it makes this feel lighter, but you still need both hands.
@@ -702,9 +724,9 @@ Carry it to a bench at the Company with both hands.
 Find a turret on a moon, switch it off and pack it up. These numbers don't cover where turrets appear.
 
 # Disarmed landmine
-@code TrapItems.cs:TrapItems.Tick TrapItems.cs:TrapItems.ItemFor TrapItems.cs:TrapItems.OnHost TrapItems.cs:TrapItems.Target TrapItems.cs:TrapItems.Reach UsableItems.cs:UsableItems.SpawnScrapByName
+@code TrapItems.cs:TrapItems.Tick TrapItems.cs:TrapItems.ItemFor TrapItems.cs:TrapItems.OnHost TrapItems.cs:TrapItems.Target TrapItems.cs:TrapItems.Reach UsableItems.cs:UsableItems.SpawnScrapByName TrapItems.cs:TrapItems.Place TrapItems.cs:TrapItems.SetDownNow
 ## What it does
-It's a landmine you've packed up. You can use it to research the [Portable Mine](Item-Portable-Mine.md), and then the [Frag Grenade](Item-Frag-Grenade.md). You can sell it instead. It can't explode.
+It's a landmine you've packed up. You can use it to research the [Portable Mine](Item-Portable-Mine.md), and then the [Frag Grenade](Item-Frag-Grenade.md). You can sell it instead, or set it back down somewhere else. It can't explode while it's packed up.
 ## How to get it
 1. Switch off a landmine with a [Trap Jammer](Item-Trap-Jammer.md), or its code on the ship's terminal.
 2. Look at it from within 3 m, with nothing in the way.
@@ -713,6 +735,8 @@ It's a landmine you've packed up. You can use it to research the [Portable Mine]
 The host's game checks that the landmine is still off and hasn't exploded, and that you're alive and within 5 m. You can't do this at the Company, or with a Portable Mine. If one object holds more than one trap, you can't pack it up.
 ## How to use it
 Carry it to a bench at the Company with both hands. Unlock Portable Mine before using one to unlock the Frag Grenade.
+
+**Set it back down.** Hold it on a moon (not in the ship, not at the Company) and hold the interact key (`E`): the landmine goes down at your feet, facing where you look. It stays switched off for `SetDownDelay` seconds (default 10) so everyone can clear out, then switches on. Once it's on, monsters set it off as well as players (like a Portable Mine), so **watch your step.** Pack it up again later (switch it off first) and you get the same item back, worth the same.
 ## How it works with other things
 - **[Trap Jammer](Item-Trap-Jammer.md):** it only switches traps off for a while. If the landmine switches back on before you finish, you can't pack it up. Move away before that happens.
 - **[Portable Mine](Item-Portable-Mine.md):** you can't pack one up to get another Disarmed landmine.

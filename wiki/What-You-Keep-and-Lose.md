@@ -12,7 +12,7 @@ There are two sets of saved data, and they don't always save at the same time:
 **They can get out of step** if the game closes between the two saves. For example, the research file might say you used some scrap, while the game's save still has that item. We haven't confirmed what happens in each case. The safest way to stop playing is to go into orbit, wait for the game to save, then quit.
 
 Two things are different:
-- **Orders** are only saved in orbit, at the same time as the game.
+- **Orders** are only saved in orbit, at the same time as the game. That includes scrap bought with `CRD SCRAP`.
 - **Items left at the Company** have their own rules. See *Quitting or crashing at the Company*, below.
 
 ## The table
@@ -30,6 +30,7 @@ Two things are different:
 | **Scrap on a bench** | It's part of its project | It's part of its project | It's part of its project | It's used up when the project finishes | Kept with its project. Lost with `Delete` | Kept with its project\* | Kept with its project\* | Deleted |
 | **Gear being made** | Kept | Kept | Kept | The batch finishes when the deadline day starts, then another one starts | Kept. In 0.5.2, it may finish late. See below | Kept\* | Kept\* | Deleted |
 | **Finished gear still on a bench** | Kept | Kept | Kept | Kept | Kept. If `KeepUpgrades` is off, unlock the gear again before you take it | Kept\* | Kept\* | Deleted |
+| **Scrap bought with `CRD SCRAP`, waiting** | Kept | Kept | Kept | Kept | Cancelled | Back to the game's last save in orbit | Back to the game's last save in orbit | Deleted |
 | **Orders waiting for a dropship** | Kept | Kept | Kept | Kept | Cancelled | Back to the game's last save in orbit | Back to the game's last save in orbit | Deleted |
 | **Gear on the dropship** | Kept until the dropship leaves | Lost when the dropship leaves | Lost when the dropship leaves | Doesn't change it | Lost | Not saved as being on the dropship. Its order goes back to the game's last save in orbit | Same as quitting | Deleted |
 | **Kit effects from older saves: one moon** | Kept | Count down when the ship leaves | Count down when the ship leaves. It doesn't matter who was left behind | Kept | Kept. Removed if `KeepGear` is off | Kept\* | Kept\* | Deleted |

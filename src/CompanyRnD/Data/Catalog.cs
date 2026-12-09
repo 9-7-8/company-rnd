@@ -325,9 +325,12 @@ namespace CompanyRnD
             return Active.Where(g => Lists(g, itemName) || tags.Overlaps(g.Tags));
         }
 
+        /// <summary>Does this item feed this gear: by name, tag or closest match, after the even spread (Spread, 5hh).</summary>
         public static bool Feeds(GearDef g, string itemName) =>
-            Lists(g, itemName) || TagsFor(itemName).Overlaps(g.Tags) || ScrapMatch.Extra(itemName).Contains(g);
+            ((Lists(g, itemName) || TagsFor(itemName).Overlaps(g.Tags) || ScrapMatch.Extra(itemName).Contains(g)) && !Spread.Removed(itemName, g))
+            || Spread.Added(itemName).Contains(g);
 
-        public static IEnumerable<GearDef> GearFedBy(string itemName) => DirectlyFedBy(itemName).Concat(ScrapMatch.Extra(itemName));
+        public static IEnumerable<GearDef> GearFedBy(string itemName) =>
+            DirectlyFedBy(itemName).Concat(ScrapMatch.Extra(itemName)).Where(g => !Spread.Removed(itemName, g)).Concat(Spread.Added(itemName)).Distinct();
     }
 }

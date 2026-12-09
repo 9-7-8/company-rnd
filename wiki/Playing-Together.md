@@ -17,6 +17,8 @@ Everyone needs the mod, and everyone needs the same version. **Multiplayer hasn'
 | Confirm finished research at a robot | Anyone at the Company | Anyone at the Company |
 | Use usable gear and weapons | Whoever is holding them | Whoever is holding them |
 | Pack up a trap | Any living player who's close enough, except at the Company | The same |
+| Set a packed-up trap down | Whoever is holding it, on a moon. The host places it. | The same |
+| Buy scrap with `CRD SCRAP` | Anyone at the terminal. The host checks the credits. | The same |
 | Use a Specimen Jar | Whoever is holding it | The same |
 | Read the `RND` pages | Anyone at the terminal. What they see depends on their own `Spoilers` setting. | The same |
 | Choose a robot's colour | Nobody can do this in the normal bench menu. Colours come from Broken robots. | The same |

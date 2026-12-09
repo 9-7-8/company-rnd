@@ -18,7 +18,7 @@ It's a vanilla melee weapon. Upgrades make it hit harder, and let it do damage a
 | Upgrade paths | Effect, Cooldown |
 
 ## How to get it
-Get it in the usual way for the game, or research the [Company Knife](Item-Company-Knife.md): then `CRD STORE` sells this knife with no limit. You don't unlock its upgrades: put one of the items below on a bench at the Company.
+Get it in the usual way for the game. `CRD STORE` doesn't sell the normal version. You don't unlock its upgrades: put one of the items below on a bench at the Company.
 
 ## What you can research it with
 These are all the vanilla and Company R&D items in the mod's lists that work, with default settings and no other mods. **Any of them can be mixed.** They all work for every upgrade path.

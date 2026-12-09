@@ -35,7 +35,14 @@ namespace CompanyRnD
             }
             confirmNode = null;
             var word = typed.Split(' ')[0];
-            if (word != "rnd" && word != "crd") return true;
+            if (word != "rnd" && word != "crd")
+            {
+                // the game's own store (5ec): "buy flare pack 2" or "flare pack" orders our gear, when nothing of the game's matches
+                var mine = VanillaStoreOrder(__instance, typed);
+                if (mine == null) return true;
+                __result = mine;
+                return false;
+            }
             var sub = typed.Substring(3).Trim();
             if (sub.StartsWith("store ")) __result = Order(__instance, sub.Substring(6).Trim());
             else if (sub == "scrap") __result = Node(ScrapShop.ListText());
@@ -67,6 +74,60 @@ namespace CompanyRnD
             confirmNode = Node($"Order {amount} x {entry.Name}?\nTotal: ${total} of your ${term.groupCredits}.\n{entry.About}\n"
                 + $"{pieces} item{(pieces == 1 ? "" : "s")}, delivered by dropship.\n\nPlease CONFIRM or DENY.");
             return confirmNode;
+        }
+
+        // ---------------- in the game's own store page (5ec) ----------------
+        // Her words (2026-12-05): "for crd, all the stuff we unlock should (if it doesn't already) appear in the normal store to
+        // buy (anything buyable)". Our unlocked gear is listed under the game's items on STORE, and typing its name (with or
+        // without "buy") orders it through CRD STORE's own order path, never the game's item indexes (other mods add to those).
+
+        /// <summary>Our lines for the game's STORE page.</summary>
+        internal static string VanillaStoreLines()
+        {
+            var all = Shop.Entries().Where(e => !e.Id.StartsWith("stock:")).ToList();
+            if (all.Count == 0) return "";
+            var sb = new StringBuilder("\n");
+            foreach (var e in all) sb.Append($"\n* {e.Name}  //  Price: ${e.Price}" + (e.Items.Count > 1 ? $"  ({e.Items.Count} items)" : "") + "  (Company R&D)");
+            return sb.ToString();
+        }
+
+        [HarmonyPrefix, HarmonyPatch("TextPostProcess")]
+        static void StorePage(ref string modifiedDisplayText)
+        {
+            if (modifiedDisplayText == null || !modifiedDisplayText.Contains("[buyableItemsList]")) return;
+            try { modifiedDisplayText = modifiedDisplayText.Replace("[buyableItemsList]", "[buyableItemsList]" + VanillaStoreLines()); }
+            catch (System.Exception e) { Plugin.Log.LogWarning("Couldn't add Company R&D gear to the store page: " + e.Message); }
+        }
+
+        /// <summary>The order page if what was typed names our gear and nothing of the game's (its items, its other words).</summary>
+        internal static TerminalNode VanillaStoreOrder(Terminal term, string typed)
+        {
+            var what = typed.StartsWith("buy ") ? typed.Substring(4).Trim() : typed;
+            if (what.Length < 3) return null;
+            var name = what; int gap = what.LastIndexOf(' ');
+            if (gap > 0 && int.TryParse(what.Substring(gap + 1), out _)) name = what.Substring(0, gap);
+            var found = Shop.Find(name).Where(e => !e.Id.StartsWith("stock:")).ToList();
+            if (found.Count != 1) return null;
+            if (GameMatches(term, name, typed.StartsWith("buy "))) return null;
+            return Order(term, what);
+        }
+
+        /// <summary>Would the game (or a mod adding to its words) take this? After "buy": anything the game sells (its items and
+        /// the words "buy" goes with). Without "buy": also any of its other words ("company" is a moon, so "company knife" alone
+        /// stays the game's; "buy company knife" is ours).</summary>
+        static bool GameMatches(Terminal term, string name, bool afterBuy)
+        {
+            var first = name.Split(' ')[0];
+            bool Clash(string w) => w != null && w != "buy" && (w.StartsWith(first) || first.StartsWith(w) && w.Length >= 3);
+            if ((term.buyableItemsList ?? new Item[0]).Any(i => i != null && i.itemName != null && Clash(i.itemName.ToLowerInvariant().Split(' ')[0]))) return true;
+            var words = term.terminalNodes?.allKeywords;
+            if (words == null) return false;
+            if (afterBuy)
+            {
+                var buy = words.FirstOrDefault(k => k != null && k.word == "buy");
+                return buy?.compatibleNouns != null && buy.compatibleNouns.Any(c => c?.noun != null && Clash(c.noun.word));
+            }
+            return words.Any(k => k != null && Clash(k.word));
         }
 
         /// <summary>"crd scrap NAME [amount]" (5hf): the confirm page, or what's wrong.</summary>

@@ -353,5 +353,15 @@
   "file": "docs/wiki-images/items/disarmed-landmine.jpg",
   "alt": "Disarmed landmine, on the ground at the Company",
   "caption": "Taken in the game (v81) with an extra light. It uses the game's own model."
+ },
+ "Company Knife": {
+  "file": "docs/wiki-images/items/kitchen-knife.jpg",
+  "alt": "Company Knife, on the ground at the Company",
+  "caption": "It's the game's own Kitchen knife, so this is its picture."
+ },
+ "Shotgun Shells": {
+  "file": "docs/wiki-images/items/shotgun.jpg",
+  "alt": "Shotgun Shells, on the ground at the Company",
+  "caption": "The game's Shotgun, which the shells go into. We don't have a picture of a shell yet."
  }
 }

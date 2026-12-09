@@ -7,7 +7,7 @@
 
 *Taken in the game (v81) with an extra light. It uses the game's own model.*
 
-It's a landmine you've packed up. You can use it to research the [Portable Mine](Item-Portable-Mine.md), and then the [Frag Grenade](Item-Frag-Grenade.md). You can sell it instead. It can't explode.
+It's a landmine you've packed up. You can use it to research the [Portable Mine](Item-Portable-Mine.md), and then the [Frag Grenade](Item-Frag-Grenade.md). You can sell it instead, or set it back down somewhere else. It can't explode while it's packed up.
 
 ## At a glance
 |  | Default |
@@ -34,6 +34,7 @@ The host's game checks that the landmine is still off and hasn't exploded, and t
 |---|---|---|---|
 | [Portable Mine](Item-Portable-Mine.md) | Named in the recipe; tag `explosive`: "mine" is in its name | Unlock and yield | Nothing |
 | [Frag Grenade](Item-Frag-Grenade.md) | Tag `explosive`: "mine" is in its name | Unlock and all its paths | [Portable Mine](Item-Portable-Mine.md) |
+| [Shotgun Shells](Item-Shotgun-Shells.md) | Tag `explosive`: "mine" is in its name | Unlock and yield | [Company Shotgun](Item-Company-Shotgun.md) |
 
 ## Best moons
 This isn't normal moon scrap, so there's no table for it. Find a landmine on a moon, switch it off and pack it up. These numbers don't cover where landmines appear.

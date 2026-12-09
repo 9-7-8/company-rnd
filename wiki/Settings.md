@@ -37,6 +37,7 @@ The `Interface` settings only affect your own game.
 | Interface | `Spoilers` | `false` | Shows every recipe in the bench menu, and shows more on the terminal and in tips |
 | Interface | `HeadlampKey` | `H` | Turns your Headlamp on or off |
 | Interface | `ShowEffects` | `true` | Shows the effects list. If this is off, it never appears. |
+| Interface | `ShowEffectDetails` | `true` | Under each effect on the list, a short line says what it does for you at your level, and what happens when it ends. If off, the list shows only names and time left. |
 | Interface | `EffectsKey` | `J` | Hides or shows the effects list. Use `None` if you don't want a key. |
 | Interface | `PickupTip` | `true` | Picking up scrap shows a *Research this!* tip with what it can be used for |
 | Interface | `PickupTipProjects` | `true` | The pick-up tip names the projects. If off, it only says the scrap can be researched |

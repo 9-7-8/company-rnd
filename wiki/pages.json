@@ -176,7 +176,8 @@
   },
   {
    "file": "Item-Company-Knife.md",
-   "title": "Item: Company Knife"
+   "title": "Item: Company Knife",
+   "id": null
   },
   {
    "file": "Item-Company-Shotgun.md",
@@ -365,7 +366,8 @@
   },
   {
    "file": "Item-Shotgun-Shells.md",
-   "title": "Item: Shotgun Shells"
+   "title": "Item: Shotgun Shells",
+   "id": null
   },
   {
    "file": "Item-Shovel.md",

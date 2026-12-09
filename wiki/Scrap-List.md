@@ -7,6 +7,7 @@ This page shows what each item can research, using the default settings and no e
 **How to read it:**
 - "X upgrades" means it improves that vanilla item.
 - Relay Beacon, Frag Grenade, Shrink Ray and Freeze Ray need other gear first. See [Research](Research.md).
+- It shows the even spread: no project takes more than twice the average number of kinds of scrap. That's why the Jar of pickles, Perfume bottle and Pill bottle have the `garden` tag but don't go towards Weed killer upgrades. See [Research](Research.md#the-even-spread).
 - *Metal* means conductive metal. The mod uses this and *Two-handed* to match modded scrap. Both come from the mod's own list, which was made from game version 81.
 
 ## The game's scrap
@@ -44,7 +45,7 @@ This page shows what each item can research, using the default settings and no e
 | Heart | TZP-Inhalant upgrades | `medicine` | - | Yes |
 | Hive | Zap gun upgrades | - | Yes | Yes |
 | Homemade flashbang | Stun grenade upgrades, Shotgun upgrades | `thrown` | - | - |
-| Jar of pickles | Weed killer upgrades, Specimen Jar | `garden` | - | - |
+| Jar of pickles | Specimen Jar | `garden` | - | - |
 | Kitchen knife | Kitchen knife upgrades | `blade` | Yes | - |
 | Knee | Extension ladder upgrades | - | - | - |
 | Large axle | Plating, Extension ladder upgrades, Breaching Hammer | `climbing`, `metal` | Yes | Yes |
@@ -55,8 +56,8 @@ This page shows what each item can research, using the default settings and no e
 | Mug | Weed killer upgrades | `garden` | - | - |
 | Old phone | Trap Jammer, Flare Pack, Walkie-talkie upgrades, Turret SMG | `electronic`, `speech` | - | - |
 | Painting | Spray paint upgrades | `paint` | - | Yes |
-| Perfume bottle | Stim Shot, TZP-Inhalant upgrades, Weed killer upgrades, Freeze Ray | `chemical`, `garden`, `medicine` | - | - |
-| Pill bottle | Stim Shot, TZP-Inhalant upgrades, Weed killer upgrades, Freeze Ray | `chemical`, `garden`, `medicine` | - | - |
+| Perfume bottle | Stim Shot, TZP-Inhalant upgrades, Freeze Ray | `chemical`, `garden`, `medicine` | - | - |
+| Pill bottle | Stim Shot, TZP-Inhalant upgrades, Freeze Ray | `chemical`, `garden`, `medicine` | - | - |
 | Plastic cup | Weed killer upgrades | `garden` | - | - |
 | Plastic fish | Float Vest | - | - | - |
 | Red soda | TZP-Inhalant upgrades | `medicine` | Yes | - |

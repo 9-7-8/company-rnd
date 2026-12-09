@@ -7,7 +7,7 @@
 
 *Taken in the game (v81) with an extra light. It uses the game's own model.*
 
-It's a turret you've packed up. You can use it to research the [Turret SMG](Item-Turret-SMG.md), or sell it. It can't shoot.
+It's a turret you've packed up. You can use it to research the [Turret SMG](Item-Turret-SMG.md), sell it, or set it back down somewhere else. It can't shoot while it's packed up.
 
 ## At a glance
 |  | Default |

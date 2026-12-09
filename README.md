@@ -147,6 +147,7 @@ With `[Upgrades] BuyStockVersion = true`, `CRD STORE` also sells an un-upgraded 
 |---|---|
 | `CRD STORE` | Everything you can buy from the mod, with prices and how many items are on the way; also lists the passive upgrades already researched (permanent, not sold) |
 | `CRD STORE <name> <amount>` | Order gear (part of the name is enough; 1 if left out, up to 10), then `CONFIRM` or `DENY` |
+| `STORE`, `BUY <name> <amount>`, `<name>` | 0.11.0 (queue 5ec): unlocked gear (not the (stock) copies) is listed on the game's STORE page (`Terminal.TextPostProcess` prefix: our lines go after the `[buyableItemsList]` token, marked "(Company R&D)"), and typing its name, with or without `buy`, opens CRD STORE's confirm page and order path (never the game's `buyableItemsList` indexes). Only when nothing of the game's matches: after `buy`, no buyable item or `buy` noun starts like it; without `buy`, no keyword at all |
 | `CRD SCRAP` / `CRD SCRAP <name> <amount>` | 0.10.0 (queue 5hf): buy scrap for research at `PriceTimes` (10) x its top value (`maxValue` x the game's 0.4); the list is `[Scrap store] Listed` (PickedUp default / Sold / Researched / SoldOrResearched / All / Off; the host notes held scrap every 2 s, sold scrap in a `DepositItemsDesk.SellItemsOnServer` prefix, researched scrap when a robot starts on it, all saved per save). `Shop/ScrapShop.cs`; orders wait in `Delivery.ScrapOrders` and only board the dropship at the Company, with a normal value roll. The Broken robot is never sold |
 | `RND` | The list of pages |
 | `RND STATUS` | Robots, what each is researching or making, and gear ready to take |
@@ -266,7 +267,7 @@ Rules for these settings:
 Every prefab the mod makes gets a `Findable` component that clears `HideAndDontSave` (LethalLib sets it, and `FindObjectsOfType` would otherwise skip our items in the game's own save, end-of-round clean-up and scrap totals).
 
 ### Lobby / session (`StartOfRound.Start` postfix)
-The host loads `%USERPROFILE%/AppData/LocalLow/ZeekerssRBLX/Lethal Company/CompanyRnD/<save slot>.json` (`Application.persistentDataPath`); a slot whose game save no longer exists starts fresh. Clients start with an empty state and receive the host's. Storage, rules and delivery are reset; named message handlers are registered; a client sends `hello` and gets rules then state.
+The host loads `%USERPROFILE%\AppData\LocalLow\ZeekerssRBLX\Lethal Company\CompanyRnD\<save slot>.json` (`Application.persistentDataPath`); a slot whose game save no longer exists starts fresh. Clients start with an empty state and receive the host's. Storage, rules and delivery are reset; named message handlers are registered; a client sends `hello` and gets rules then state.
 
 ### Round
 - **Landing:** on moons, the host moves one Broken robot in the freshly spawned scrap near the main entrance (the rest stay where the game put them) and makes sure there is at least one (`waitForScrapToSpawnToSync`), and per-item scrap rarities are re-applied before `SpawnScrapInLevel`. At the Company the stations show as soon as the Company scene is loaded, during the landing.
@@ -448,7 +449,7 @@ Requirements: .NET SDK 8; a Lethal Company install; a Thunderstore Mod Manager p
 **Help test it with two players:** [how to test](https://9-7-8.github.io/company-rnd/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
 - **Played by hand:** early builds (0.1 to 0.2), by one player.
-- **Our automated checks:** an in-game self-test on Lethal Company **v81**, one Windows PC, one player (the host). The last full self-test was on **0.6.1** (2026-12-07, a Debug build with Modpack Builder's Core essentials and Blame Finder installed): 175 of 175. The 0.6.1 release DLL is the same code without the test code; it passed the packaging check (no test code found) but hasn't been run in the game itself.
+- **Our automated checks:** an in-game self-test on Lethal Company **v81**, one Windows PC, one player (the host). The last full self-test was on **0.11.0** (2026-12-09, a Debug build with Modpack Builder's Core essentials and Blame Finder installed): 225 of 225. The 0.11.0 release DLL is the same code without the test code; it passed the packaging check (no test code found) and the automated two-copy LAN smoke test.
 - **Automated two-client LAN check of our items, 0.6.2 (2026-12-07, 5gj):** two copies of the game on one PC, with the Core essentials, Modpack Harmonizer 0.1.20 and Blame Finder, `--rnd-mp-items`: the host lays out one of each kind of our item; the client picks each up, carries it into the ship and drops it, and both sides check it's on the ship before and after take-off. With parent syncing left on, as in 0.6.1, the client logged 16 "Only the server can reparent NetworkObjects" errors; with 0.6.2: host 19 of 19, client 39 of 39, 0 errors. [Logs](test-logs/2026-12-07-5gj-items-lan/).
 - **Automated two-client LAN check of Company furniture, 0.6.1 (2026-12-07, 5fi):** two copies of the game on one PC, with the Core essentials, Modpack Harmonizer 0.1.18 and Blame Finder, `--rnd-mp-decor`: the host places ship furniture outside at the Company; the client asks for the game's join sync at the Company and again once the ship is routed away; both check the piece keeps its record and is hidden away from the Company. With the fix turned off the client lost the record and saw the piece (2 checks failed), which is the reported bug; with the fix: host 8 of 8, client 11 of 11, 0 differences. [Logs](test-logs/2026-12-07-5fi-decor-lan/).
 - **Automated two-client LAN check of 0.6.0 (2026-12-06):** two copies of the game on one PC, with the Core essentials and Blame Finder, `--rnd-mp` at the Company: the client picks up a Big bolt and hands it to the robot, the research finishes and waits, the client confirms it at the bench and the result is applied for both. Host 12 of 12, client 10 of 10, 0 differences between the two sides' facts; Blame Finder found no Company R&D errors. [Logs](test-logs/2026-12-06-0.6.0-core/lan/).
@@ -480,7 +481,7 @@ Other runs, started the same way with an extra word: `reload-crash` / `reload-qu
 
 Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in [docs/test-results.md](docs/test-results.md).
 
-<details><summary>Every test run (57)</summary>
+<details><summary>Every test run (70)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -551,6 +552,9 @@ Details and the checklist are in [TESTING.md](TESTING.md); confirmed results in 
 | 2026-12-09 | 0.9.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD090: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.9.0-lan) | 0 host/client differences, 0 reparent errors, no errors from Company R&D |
 | 2026-12-09 | 0.10.0 code | v81 | 1 | Core essentials, Blame Finder | Full self-test with the new scrap store checks (test-logs/2026-12-09-0.10.0-full; header says 0.9.0, the version number was raised after the build, same code) | 216/216: each Listed choice lists the right scrap, the price is 10x the top value and never below what it's worth, a wrong total is refused, the dropship brings two Large axles at the Company with normal values, researchable. Not run: an order made on a moon waiting for the Company |
 | 2026-12-09 | 0.10.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD0100: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.10.0-lan) | 0 host/client differences, 0 reparent errors, no errors from Company R&D |
+| 2026-12-09 | 0.11.0 code (store page) | v81 | 1 | Core essentials, Blame Finder | Full self-test with the game's-store checks (test-logs/2026-12-09-0.11.0-store; header says 0.10.0, the version number was raised after the build) | 221/221: unlocked gear is on the game's STORE page marked (Company R&D); BUY <name> 2 and the name alone order it; the game's own items stay the game's; it never touches the game's order list |
+| 2026-12-09 | 0.11.0 code | v81 | 1 | Core essentials, Blame Finder | Full self-test with the even scrap spread checks (test-logs/2026-12-09-0.11.0-full) | 225/225: no project over twice the average (6 evened out, cap 7.2), named scrap still feeds its recipe, the same spread when worked out again, locked scrap keeps its projects, every scrap still has a project that never runs out |
+| 2026-12-09 | 0.11.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD0110: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.11.0-lan) | 0 host/client differences, 0 reparent errors, no errors from Company R&D. The client didn't need the spread in this run, so only the host worked it out |
 
 </details>
 

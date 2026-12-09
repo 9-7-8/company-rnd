@@ -18,7 +18,7 @@ namespace CompanyRnD
         static int builtCount = -1;
 
         /// <summary>Forget the matches (settings changed, so different gear may be on).</summary>
-        public static void Reset() => extra.Clear();
+        public static void Reset() { extra.Clear(); Spread.Reset(); }
 
         static void Refresh()
         {
@@ -27,7 +27,7 @@ namespace CompanyRnD
             int count = list?.Count ?? 0;
             if (sor == builtFor && count == builtCount) return;
             builtFor = sor; builtCount = count;
-            scrap.Clear(); extra.Clear();
+            scrap.Clear(); extra.Clear(); Spread.Reset();
             if (list == null) return;
             foreach (var i in list)
             {

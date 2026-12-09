@@ -16,7 +16,7 @@ It gives you the game's own Shotgun, loaded. More shells are their own research:
 | Price | 666 credits |
 | Unlock first | Nothing |
 | To unlock it | 1 accepted piece (below) |
-| What you get | A loaded Shotgun |
+| What you get | Shotgun |
 | Upgrade paths | Yield |
 
 ## How to get it
@@ -58,7 +58,7 @@ These tables use the default settings. *Pieces* means accepted items. Each finis
 ### Yield
 You get more from each purchase, for the same price. Each robot batch makes more too.
 
-| Level | Pieces for this step | Total pieces | Shotguns from each purchase | Made in each robot batch |
+| Level | Pieces for this step | Total pieces | Items from each purchase | Made in each robot batch |
 |---|---|---|---|---|
 | 0 | Start | 0 | 1 | 1 per player |
 | 1 | 1 | 1 | 2 | 1 per player + 1 |
@@ -76,7 +76,7 @@ You get more from each purchase, for the same price. Each robot batch makes more
 
 ## How it works with other things
 - **[Shotgun](Item-Shotgun.md) upgrades:** its damage, shell and reload upgrades also apply to this gun. They're researched separately from the Company Shotgun's yield path.
-- **Yield:** each level adds another Shotgun to each purchase. For robots, each level adds one more set to a batch.
+- **Yield:** each level adds another Shotgun to each purchase. For robots, each level adds one more to a batch.
 - **[Freeze Ray](Item-Freeze-Ray.md):** frozen enemies take double damage from hits that use the game's normal enemy-hit function. The mod's notes say this includes guns, but we haven't confirmed it for the Shotgun.
 
 ## Related pages

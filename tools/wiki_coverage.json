@@ -296,7 +296,8 @@
   "Scrap and specimens/Old Bird tissue sample": "Settings.md",
   "Scrap and specimens/Eyeless dog tissue sample": "Settings.md",
   "Scrap and specimens/Disarmed turret": "Settings.md",
-  "Scrap and specimens/Disarmed landmine": "Settings.md"
+  "Scrap and specimens/Disarmed landmine": "Settings.md",
+  "Interface/ShowEffectDetails": "Settings.md"
  },
  "terminal": {
   "status": "Terminal-Commands.md",
@@ -310,7 +311,9 @@
   "store <name>": "Terminal-Commands.md",
   "confirm": "Terminal-Commands.md",
   "deny": "Terminal-Commands.md",
-  "(the list of pages)": "Terminal-Commands.md"
+  "(the list of pages)": "Terminal-Commands.md",
+  "scrap": "Terminal-Commands.md",
+  "scrap <name>": "Terminal-Commands.md"
  },
  "messages": {
   "BrokenRobotItem.cs: Value: ": "Keys-and-Prompts.md",
@@ -326,8 +329,6 @@
   "Codex.cs: COMPANY R&D: SPECIMEN COLLECTION\\n\\n": "Messages-and-Tips.md",
   "Codex.cs: [{(got ?  / )}] {(got || Plugin.Config2.Spoilers.Value ? k.Name :  / )}{(k.Big ? ": "Messages-and-Tips.md",
   "Codex.cs: \\n{have}/{kinds.Count} researched. /  A complete collection. The Company is mildly impressed.": "Messages-and-Tips.md",
-  "EffectsHud.cs: EFFECTS  [{Plugin.Config2.EffectsKey.Value.ToUpperInvariant()}]\\n": "Keys-and-Prompts.md",
-  "EffectsHud.cs: sporebomb /  cover": "Keys-and-Prompts.md",
   "EffectsHud.cs: {s.name}: {Mathf.CeilToInt(s.left)} s": "Keys-and-Prompts.md",
   "EffectsHud.cs: permanent": "Keys-and-Prompts.md",
   "EffectsHud.cs: 1 quota left / {q} quotas left": "Keys-and-Prompts.md",
@@ -366,7 +367,6 @@
   "Research.cs: {g.Name} now {(UsableItems.IsItemGear(g.Id) ?  / )}{DurationName(g, p.DurationLevel)}": "Messages-and-Tips.md",
   "Research.cs: {g.Name} duration: {p.DurationCopies}/{need} samples toward {DurationName(g, p.DurationLevel + 1)}": "Messages-and-Tips.md",
   "Research.cs: {robot.Name} finished! {what}. / Celebrate": "Messages-and-Tips.md",
-  "ResearchHints.cs: robot / researches into  / bring it to a research bench at the Company.": "Messages-and-Tips.md",
   "Runner.cs: Place : {Keys.Label(": "Keys-and-Prompts.md",
   "Runner.cs: Rotate : [R] / Cancel : [Tab]": "Keys-and-Prompts.md",
   "Runner.cs: Take {rg.Name} : {E}": "Keys-and-Prompts.md",
@@ -377,7 +377,6 @@
   "Runner.cs: Taking it back cancels research": "Keys-and-Prompts.md",
   "Runner.cs: Researching": "Keys-and-Prompts.md",
   "Runner.cs: {pr.InputItem} is locked in / Done on the deadline day": "Keys-and-Prompts.md",
-  "Runner.cs: Research : {E}": "Keys-and-Prompts.md",
   "Runner.cs: Place it, then pick the project with [R] / Project: {o.label}": "Keys-and-Prompts.md",
   "Runner.cs: Use bench : {E}": "Keys-and-Prompts.md",
   "Runner.cs: {robot.Name} / {held.itemProperties.itemName} can't be researched / {robot.Name} / Move : {Keys.Label( / {robot.Name}": "Keys-and-Prompts.md",
@@ -419,7 +418,6 @@
   "Specimens.cs: Got a {k.Item}!": "Messages-and-Tips.md",
   "Specimens.cs: Caught a {k.Name}!": "Messages-and-Tips.md",
   "Specimens.cs: Ceiling Hook / Nothing in reach to hook onto.": "Messages-and-Tips.md",
-  "TerminalCommands.cs: >CRD STORE\\nBuy Company R&D gear, delivered by dropship.\\n\\n>RND\\nCompany R&D: robots, research and what scrap is for.\\n\\n": "Terminal-Commands.md",
   "TerminalCommands.cs: Order cancelled.": "Messages-and-Tips.md",
   "TerminalCommands.cs: You can order 1 to {Shop.MaxAmount} at a time.": "Messages-and-Tips.md",
   "TerminalCommands.cs: Nothing for sale matches \\ / .\\n\\nType CRD STORE for the list.": "Messages-and-Tips.md",
@@ -508,6 +506,21 @@
   "TerminalCommands.cs:   using {r.Current.InputItem}: finished, waiting for you at the Company to confirm it /   using {r.Current.InputItem}, done  / this quota's deadline day / in {left + 1} deadline days": "Research.md",
   "TerminalCommands.cs: * {g.Name}  (permanent, whole crew)": "Wearable-Gear.md",
   "TerminalCommands.cs: \\nPassive upgrades work for the whole crew for good once researched. Buy other gear with CRD STORE, or have a robot make it for free at its bench on the Company moon.": "Wearable-Gear.md",
-  "ResearchHints.cs: Research this! {name}: {what}": "Messages-and-Tips.md"
+  "EffectsHud.cs: EFFECTS  [{Plugin.Config2.EffectsKey.Value.ToUpperInvariant()}]\\n / {e.line}\\n<size=14><indent=12>{e.detail}</indent></size>": "Keys-and-Prompts.md",
+  "EffectsHud.cs: cloak / cloak": "Keys-and-Prompts.md",
+  "EffectsHud.cs: sporebomb cover / sporebomb /  cover": "Keys-and-Prompts.md",
+  "ResearchHints.cs: This can be used for {List(names)}. / This can be researched.": "Messages-and-Tips.md",
+  "Runner.cs: Research {ResearchHints.List(names)} with {held.itemProperties.itemName} : {E}": "Messages-and-Tips.md",
+  "ScrapShop.cs: Ordered {r.Value} x {e.Name} for ${total} (${term.groupCredits} left). It comes by dropship the next time you land at the Company.": "Messages-and-Tips.md",
+  "TerminalCommands.cs: >CRD STORE\\nBuy Company R&D gear, delivered by dropship.\\n\\n>CRD SCRAP\\nBuy scrap for research, delivered at the Company.\\n\\n>RND\\nCompany R&D: robots, research and what scrap is for.\\n\\n": "Terminal-Commands.md",
+  "TerminalCommands.cs: \\n* {e.Name}  //  Price: ${e.Price} /   ({e.Items.Count} items) /   (Company R&D)": "Buying-and-Making-Gear.md",
+  "TerminalCommands.cs: buy ": "Buying-and-Making-Gear.md",
+  "TerminalCommands.cs: No scrap for sale matches \\ / .\\n\\nType CRD SCRAP for the list.": "Messages-and-Tips.md",
+  "TerminalCommands.cs: Which one?\\n\\n / \\n\\nType CRD SCRAP and more of its name.": "Messages-and-Tips.md",
+  "TerminalCommands.cs: Order {amount} x {entry.Name}?\\nTotal: ${total} of your ${term.groupCredits}.\\n / It comes by dropship the next time you land at the Company.\\n\\nPlease CONFIRM or DENY.": "Messages-and-Tips.md",
+  "TerminalCommands.cs: >CRD SCRAP\\nBuy scrap for research, delivered at the Company.\\n": "Terminal-Commands.md",
+  "TrapItems.cs: Set it down on a moon": "Keys-and-Prompts.md",
+  "TrapItems.cs: Not in the ship": "Keys-and-Prompts.md",
+  "TrapItems.cs: Setting down... {Mathf.Min(100, Mathf.RoundToInt(100f * held / HoldSeconds))}% / Set down {what} : {Keys.Label( / )} (hold)": "Keys-and-Prompts.md"
  }
 }

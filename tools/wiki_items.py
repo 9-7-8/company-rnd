@@ -210,12 +210,66 @@ def split_top(text):
     return [x for x in out + [text[start:].strip()] if x]
 
 
+def weapon_consts():
+    """WeaponResearch.cs: the two calibration points (5he). Buyable Shotgun Plus's own settings file can change the last two in
+    the game; the wiki uses its defaults."""
+    t = cs("WeaponResearch.cs")
+    def get(name):
+        m = re.search(rf"\b{name} = ([\d.]+)f?", t)
+        if not m: raise Stop(f"WeaponResearch.cs: {name} has moved")
+        return float(m[1])
+    return {k: get(k) for k in ("ShovelDamage", "ShovelSeconds", "ShotgunDamage", "ShotgunSeconds", "ShovelPrice", "ShotgunPrice", "ShellPrice")}
+
+
+def weapon_price(damage, seconds):
+    """@src WeaponResearch.cs:WeaponResearch.PriceOf WeaponResearch.cs:WeaponResearch.Curve"""
+    c = weapon_consts()
+    if seconds <= 0: return max(5, cs_round(damage * c["ShellPrice"] / c["ShotgunDamage"]))
+    d1, d2 = F(c["ShovelDamage"] / c["ShovelSeconds"]), F(c["ShotgunDamage"] / c["ShotgunSeconds"])
+    k = F(math.log(c["ShotgunPrice"] / c["ShovelPrice"]) / math.log(d2 / d1))
+    a = F(c["ShovelPrice"] / d1 ** k)
+    return max(5, cs_round(a * F(damage / seconds) ** k))
+
+
+def cs_round(x):
+    """Mathf.RoundToInt: an exact half goes to the even number."""
+    return int(decimal.Decimal(repr(float(x))).quantize(decimal.Decimal(1), rounding=decimal.ROUND_HALF_EVEN))
+
+
+def weapon_defs():
+    """The game's own weapons from WeaponResearch.All (From == null): the catalog adds them with VanillaDef("id")."""
+    t = cs("WeaponResearch.cs")
+    m = re.search(r"List<Weapon> All = new List<Weapon>\s*\{", t)
+    if not m: raise Stop("WeaponResearch.cs: the weapon list has moved")
+    out = {}
+    for entry in split_top(t[m.end():closing(t, m.end() - 1)]):
+        if not entry.startswith("new Weapon {"): continue
+        f = {}
+        for part in split_top(entry[entry.index("{") + 1:closing(entry, entry.index("{"))]):
+            k, v = part.split("=", 1); f[k.strip()] = v.strip()
+        if "From" in f: continue
+        out[quoted(f["Id"])[0]] = f
+    return out
+
+
 def load_gear():
     text = cs("Catalog.cs")
     m = re.search(r"List<GearDef> Gear = new List<GearDef>\s*\{", text)
     if not m: raise Stop("Catalog.cs: the gear list has moved")
     out = []
+    weapons = None
     for entry in split_top(text[m.end():closing(text, m.end() - 1)]):
+        if entry.startswith("WeaponResearch.VanillaDef("):
+            weapons = weapons or weapon_defs()
+            f = weapons[quoted(entry)[0]]
+            c = weapon_consts()
+            num = lambda v: c[v] if v in c else float(v.rstrip("f"))
+            dmg, sec = num(f["Damage"]), num(f["Seconds"])
+            g = dict(id=quoted(f["Id"])[0], name=quoted(f["Name"])[0], vanilla=None, tags=quoted(f.get("Tags", "")), items=names(f.get("Items", "")), effect=quoted(f["Effect"])[0],
+                     describe=None, price=weapon_price(dmg, sec), max=1, requires=quoted(f["Requires"])[0] if "Requires" in f else None, battery=0.0, cooldown=DEFAULT_WAIT,
+                     look=False, spawn=quoted(f["ItemNames"])[0], extra=0)
+            g["tracks"] = all_tracks(g); out.append(g)
+            continue
         if entry.startswith("V("):
             a = split_top(entry[2:closing(entry, 1)])
             if len(a) != 7: raise Stop(f"Catalog.cs: can't read this vanilla upgrade: {entry[:60]}")
@@ -229,11 +283,14 @@ def load_gear():
             k, v = part.split("=", 1); f[k.strip()] = v.strip()
         if set(f) - FIELDS: raise Stop(f"Catalog.cs: {f.get('Name')} uses something new: {', '.join(set(f) - FIELDS)}. Add it to tools/wiki_items.py.")
         n = lambda k, d: float(f[k].rstrip("f")) if k in f else d
+        if f.get("BasePrice", "").startswith("WeaponResearch.PriceOf("):
+            c = weapon_consts(); arg = f["BasePrice"][len("WeaponResearch.PriceOf("):-1].replace("WeaponResearch.", "").split(",")
+            f["BasePrice"] = str(weapon_price(*(c[x.strip()] if x.strip() in c else float(x.strip().rstrip("f")) for x in arg)))
         g = dict(id=quoted(f["Id"])[0], name=names(f["Name"])[0], vanilla=None, tags=quoted(f.get("Tags", "")), items=names(f.get("Items", "")), effect=quoted(f["Effect"])[0],
                  describe=f["DescribeLevel"], price=int(n("BasePrice", 0)), max=int(n("MaxEffect", 0)), requires=quoted(f["Requires"])[0] if "Requires" in f else None,
                  battery=n("Battery", 0.0), cooldown=n("Cooldown", DEFAULT_WAIT), look="Look" in f, spawn=names(f["SpawnItem"])[0] if "SpawnItem" in f else None, extra=int(n("SpawnExtraCount", 0)))
         g["tracks"] = all_tracks(g); out.append(g)
-    if len({g["id"] for g in out}) != len(out) or len(out) != len(re.findall(r'\bnew GearDef\s*\{\s*Id = "', text)) + len(re.findall(r'\bV\("v_', text)): raise Stop("Catalog.cs: some gear couldn't be read")
+    if len({g["id"] for g in out}) != len(out) or len(out) != len(re.findall(r'\bnew GearDef\s*\{\s*Id = "', text)) + len(re.findall(r'\bV\("v_', text)) + len(re.findall(r'\bWeaponResearch\.VanillaDef\(', text)): raise Stop("Catalog.cs: some gear couldn't be read")
     return out
 
 
@@ -555,10 +612,49 @@ def tags_why(name, is_scrap):
 @src("Catalog.cs:Catalog.Lists")
 def lists(g, name): return norm(name) in {norm(i) for i in g["items"]}
 
-@src("Catalog.cs:Catalog.DirectlyFedBy", "Catalog.cs:Catalog.Feeds", "Catalog.cs:Catalog.GearFedBy")
-def direct(name, is_scrap):
+@src("Catalog.cs:Catalog.DirectlyFedBy")
+def raw_direct(name, is_scrap):
     t = tags_why(name, is_scrap)
     return [g for g in GEAR if lists(g, name) or set(t) & set(g["tags"])]
+
+@src("Catalog.cs:Catalog.Feeds", "Catalog.cs:Catalog.GearFedBy")
+def direct(name, is_scrap):
+    """What this item feeds, after the even spread."""
+    out = [g for g in raw_direct(name, is_scrap) if g["id"] not in SPREAD_OFF.get(norm(name), ())]
+    return out + [g for g in GEAR if g["id"] in SPREAD_ON.get(norm(name), ()) and g not in out]
+
+def fnv(text):
+    h = 2166136261
+    for c in text.encode("utf-16-le").decode("utf-16-le"): h = ((h ^ ord(c)) * 16777619) & 0xFFFFFFFF
+    return h
+
+@src("Spread.cs:Spread.Build", "Spread.cs:Spread.Mix", "Spread.cs:Spread.Raw", "Spread.cs:Spread.Projects", "Spread.cs:Spread.Removed", "Spread.cs:Spread.Added", "Spread.cs:Spread.Mark")
+def spread(items):
+    """The even spread (queue 5hh) on a new save (nothing locked yet): {item: gear ids it lets go of}, {item: gear ids it gets}."""
+    off, on = {}, {}
+    projects = [g for g in GEAR if g["id"] != "robot"]
+    if not projects: return off, on
+    endless = {g["id"] for g in projects if open_ended(g)}
+    feeds = {n: {g["id"] for g in raw_direct(n, True) if g["id"] != "robot"} for n in items}
+    load = {g["id"]: sum(1 for f in feeds.values() if g["id"] in f) for g in projects}
+    cap = 2.0 * sum(load.values()) / len(projects)
+    mix = lambda a, b: fnv(norm(a) + "|" + b)
+    for g in sorted(projects, key=lambda p: (-load[p["id"]], p["id"].encode("utf-16-be"))):
+        gid = g["id"]
+        while load[gid] > cap:
+            can = [n for n in items if gid in feeds[n] and not lists(g, n)]
+            if not can: break
+            pick = min(can, key=lambda n: (-len(feeds[n]), mix(n, gid), n.encode("utf-16-be")))
+            feeds[pick].discard(gid); load[gid] -= 1
+            off.setdefault(norm(pick), set()).add(gid)
+            if feeds[pick] & endless: continue
+            to = [x for x in projects if x["id"] != gid and x["id"] in endless and x["id"] not in feeds[pick] and load[x["id"]] + 1 <= cap]
+            if not to:
+                feeds[pick].add(gid); load[gid] += 1; off[norm(pick)].discard(gid); break
+            t = min(to, key=lambda x: (load[x["id"]], mix(pick, x["id"]), x["id"].encode("utf-16-be")))
+            feeds[pick].add(t["id"]); load[t["id"]] += 1
+            on.setdefault(norm(pick), set()).add(t["id"])
+    return off, on
 
 @src("ScrapMatch.cs:ScrapMatch.OpenEnded")
 def open_ended(g):
@@ -571,7 +667,7 @@ def open_ended(g):
 def check_no_closest_match(name):
     """Scrap that only feeds projects that run out also counts as its closest vanilla scrap. Nothing the game or this mod
     adds needs that now, so it isn't worked out here. If something ever does, this stops instead of leaving it out."""
-    if not any(open_ended(g) for g in direct(name, True)):
+    if not any(open_ended(g) for g in raw_direct(name, True)):
         raise Stop(f"{name} needs a closest match (ScrapMatch.Closest), which tools/wiki_items.py doesn't work out. It has to be added before the pages can be right.")
 
 
@@ -591,6 +687,8 @@ def accepts(g, scrap, others):
         if lists(g, name): why.append("the item itself" if g["vanilla"] == name else "named in the recipe")
         hit = {k: t[k] for k in g["tags"] if k in t}
         why += [f"tag `{k}`: {v}" for k, v in hit.items()]
+        if is_scrap and g["id"] in SPREAD_OFF.get(norm(name), ()): why = []
+        if is_scrap and g["id"] in SPREAD_ON.get(norm(name), ()): why = ["the even spread: it had no other project that never runs out"]
         if why: out.append(dict(item=name, kind=kind, scrap=is_scrap, named=lists(g, name), tags=sorted(hit), why=why, works_for=ways))
     return out
 
@@ -1233,7 +1331,7 @@ def planning():
 
 # ---------------- putting it together ----------------
 def setup():
-    global KINDS, SET, GEAR, FOUND, GUESS, WORDS, FILLER, PATCHES, VANILLA, SPECIAL, BENCH, PAGES, TEXTS, MOON, DEFAULT_WAIT
+    global KINDS, SET, GEAR, FOUND, GUESS, WORDS, FILLER, PATCHES, VANILLA, SPECIAL, BENCH, PAGES, TEXTS, MOON, DEFAULT_WAIT, SPREAD_OFF, SPREAD_ON
     DEFAULT_WAIT = number("GearDef.cs", r"float Cooldown = ([\d.]+)f;")
     KINDS, SET = load_kinds(), load_settings()
     if SET["enabled"] != "true" or SET["items_on"] != "true" or SET["extra_tags"] or SET["gain"] <= 0: raise Stop("some items, paths or extra tags are different by default now, and tools/wiki_items.py doesn't allow for that")
@@ -1262,6 +1360,7 @@ def setup():
     for n, _, is_scrap in scrap + others:
         if is_scrap: check_no_closest_match(n)
     BENCH = (scrap, others)
+    SPREAD_OFF, SPREAD_ON = spread([n for n, _, is_scrap in scrap + others if is_scrap])
     TEXTS = load_text()
     PAGES = page_list()
     used = set(PAGES) | {"@specimen", "@sample"}

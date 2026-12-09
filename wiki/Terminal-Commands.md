@@ -12,6 +12,8 @@ Use these on the ship's terminal. Capital letters don't matter. `RND` and `CRD` 
 |---|---|
 | `CRD STORE` | Shows what you can buy, with prices, your credits and how many ordered items are on the way |
 | `CRD STORE <name> <amount>` | Orders gear |
+| `CRD SCRAP` | Lists scrap you can buy for research, with prices. Which scrap is listed is the `[Scrap store] Listed` setting. See [Buying and making gear](Buying-and-Making-Gear.md). |
+| `CRD SCRAP <name> <amount>` | Orders scrap. It comes by dropship the next time you land at the Company. |
 | `CONFIRM` or `DENY` | Answers when you've placed an order |
 | `RND` | Lists these pages |
 | `RND STATUS` | Shows what each robot is doing, and which gear is ready to take |

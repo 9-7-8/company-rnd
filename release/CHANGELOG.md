@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0 (2026-12-09)
+- **New: your unlocked gear is in the game's own store too.** The `STORE` page lists it under the game's items, marked (Company R&D), and `BUY <name>` (or just its name) orders it, like the game's items. It's the same order as `CRD STORE`: same price, same dropship. When the game has an item or word that starts the same way, the game's wins; use `CRD STORE` then.
+- **New: scrap is spread more evenly over the projects.** When the game starts, no project may take more than twice the average number of kinds of scrap. One that does lets go of scrap that only fits it by a tag (never scrap its recipe names), and that scrap keeps or gets another project that never runs out. It's worked out the same way on every PC with the same mods. Scrap keeps the projects it had the first time anyone researched it, in that save, even if you add mods later. With no other mods, only Weed killer changes: it no longer takes the Jar of pickles, Perfume bottle or Pill bottle.
+
 ## 0.10.0 (2026-12-09)
 - **New: buy scrap at the terminal, for research.** `CRD SCRAP` lists scrap and `CRD SCRAP <name> <amount>` orders it. It comes by dropship the next time you land at the Company. It costs 10 times its highest normal value, so selling it back is never worth it (`[Scrap store] PriceTimes`). Which scrap is listed is a setting, `[Scrap store] Listed`: scrap anyone has picked up (default), sold, researched, sold or researched, all, or off.
 

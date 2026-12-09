@@ -157,6 +157,35 @@ namespace CompanyRnD
         /// <summary>CRD STORE: a wrong total is refused, a real order is charged and queued (nothing is given yet), and the
         /// dropship comes and opens by itself at the Company with the gear. Passive upgrades aren't sold (permanent once
         /// researched, 2026-12-05); a kit left over from an old save adds nothing on top. The effects list counts down.</summary>
+        /// <summary>The game's own STORE page (5ec): unlocked gear is listed there, and typing its name (with or without "buy")
+        /// opens our order page; the game's own items still go to the game.</summary>
+        static void VanillaStoreCheck(GearDef g, Terminal term)
+        {
+            TerminalNode Type(string text)
+            {
+                term.modifyingText = true;
+                term.screenText.text = "\n" + text;
+                term.textAdded = text.Length;
+                var n = term.ParsePlayerSentence();
+                term.modifyingText = false;
+                return n;
+            }
+            var store = term.terminalNodes.allKeywords.FirstOrDefault(k => k != null && k.word == "store")?.specialKeywordResult;
+            string page = null, err = null;
+            try { page = store == null ? null : term.TextPostProcess(store.displayText, store); } catch (Exception e) { err = e.GetBaseException().Message; }
+            Check("game's store: lists unlocked Company R&D gear", () => err ?? (page == null ? "no store page" : page.Contains($"* {g.Name}  //  Price: $") && page.Contains("(Company R&D)") ? null : "not on the page"));
+            Note("game's store, our part:" + TerminalCommands.VanillaStoreLines().Replace("\n", " | "));
+            var withBuy = Type("buy " + g.Name.ToLowerInvariant() + " 2");
+            Check("game's store: \"buy <name> 2\" orders it", () => withBuy != null && withBuy.displayText.StartsWith($"Order 2 x {g.Name}?") ? null : withBuy?.displayText?.Split('\n')[0] ?? "nothing");
+            Type("deny");
+            var bare = Type(g.Name.ToLowerInvariant());
+            Check("game's store: its name alone orders it", () => bare != null && bare.displayText.StartsWith($"Order 1 x {g.Name}?") ? null : bare?.displayText?.Split('\n')[0] ?? "nothing");
+            Type("deny");
+            var shovel = Type("buy shovel");
+            Check("game's store: the game's own items stay the game's", () => shovel != null && !shovel.displayText.StartsWith("Order ") ? null : shovel?.displayText?.Split('\n')[0] ?? "nothing");
+            Check("game's store: ordering here never touches the game's order list", () => term.orderedItemsFromTerminal.Count == 0 ? null : $"{term.orderedItemsFromTerminal.Count} in the game's list");
+        }
+
         /// <summary>CRD SCRAP (5hf, her answer Q41): the list follows the Listed setting (picked up by default), the price is
         /// PriceTimes x the top value (never a profit), a wrong total is refused, and the dropship brings it at the Company with
         /// a normal value. Ordered on a moon, it waits for the Company.</summary>
@@ -317,6 +346,7 @@ namespace CompanyRnD
             var term = UnityEngine.Object.FindObjectOfType<Terminal>();
             term.groupCredits = 5000; term.SyncGroupCreditsClientRpc(5000, term.numberOfItemsInDropship);
             yield return BuyFlow(g, term);
+            VanillaStoreCheck(g, term);
             term.groupCredits = 5000; term.SyncGroupCreditsClientRpc(5000, term.numberOfItemsInDropship);
             yield return ScrapFlow(term);
 

@@ -140,6 +140,7 @@ namespace CompanyRnD
                 : $"{Store.S.Robots.Count} robots, setting {Plugin.Config2.StartingRobots.Value}");
             Check("catalog", CatalogOk);
             Check("every scrap can be researched", ScrapOk);
+            SpreadChecks();
             Check("names", NamesOk);
             Check("save round trip", SaveRoundTrip);
             yield return ShipSaveFlow();

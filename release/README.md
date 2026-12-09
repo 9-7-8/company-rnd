@@ -87,7 +87,7 @@ Settings are in `BepInEx/config/nine78.companyrnd.cfg`. With LethalConfig instal
 
 ## Testing
 - **Played by hand:** early builds, by one player.
-- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.10.0 (216 of 216), with More Company, Lategame Upgrades, LethalConfig, Coroner and the other popular core mods installed.
+- **Our automated checks:** an in-game self-test, with one player on Lethal Company v81, runs every gear item, weapon, research, the shop, storage, robot repair, saving and loading, and being fired. The last full run was on 0.11.0 (225 of 225), with More Company, Lategame Upgrades, LethalConfig, Coroner and the other popular core mods installed.
 - **Automated two-client LAN check of 0.6.1 (2026-12-07):** two copies of the game on one PC: furniture you placed outside at the Company stays hidden for a player who joins while the ship is away (host 8 of 8, client 11 of 11). These are automated checks, not human play.
 - **Automated two-client LAN check of 0.6.0 (2026-12-06):** two copies of the game on one PC: the client hands scrap to the robot, the research finishes, the client confirms it at the bench, and both sides agree on everything checked (host 12 of 12, client 10 of 10). These are automated checks, not human play.
 - **Automated two-client LAN checks (2026-12-02):** two copies of the game on one PC, driven by a test plugin, with 0.5.4: the client joined, the ship landed, the client died on the moon and was alive again in orbit, and both sides recorded the same facts. In a combined pack of all our mods the client couldn't join, which was traced to another of our mods (the Diversity v81 Patch). These are automated checks, not human play. [Logs on GitHub](https://github.com/9-7-8/company-rnd/tree/master/test-logs).
@@ -95,7 +95,7 @@ Settings are in `BepInEx/config/nine78.companyrnd.cfg`. With LethalConfig instal
 
 Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/company-rnd/blob/master/TESTING.md).
 
-<details><summary>Every test run (66)</summary>
+<details><summary>Every test run (69)</summary>
 
 | Date | Mod version | Game | Players | Other mods installed | What was done | Result |
 |---|---|---|---|---|---|---|
@@ -165,5 +165,8 @@ Every run is also listed in [TESTING.md on GitHub](https://github.com/9-7-8/comp
 | 2026-12-09 | 0.9.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD090: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.9.0-lan) | 0 host/client differences, 0 reparent errors, no errors from Company R&D |
 | 2026-12-09 | 0.10.0 code | v81 | 1 | Core essentials, Blame Finder | Full self-test with the new scrap store checks (test-logs/2026-12-09-0.10.0-full; header says 0.9.0, the version number was raised after the build, same code) | 216/216: each Listed choice lists the right scrap, the price is 10x the top value and never below what it's worth, a wrong total is refused, the dropship brings two Large axles at the Company with normal values, researchable. Not run: an order made on a moon waiting for the Company |
 | 2026-12-09 | 0.10.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD0100: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.10.0-lan) | 0 host/client differences, 0 reparent errors, no errors from Company R&D |
+| 2026-12-09 | 0.11.0 code (store page) | v81 | 1 | Core essentials, Blame Finder | Full self-test with the game's-store checks (test-logs/2026-12-09-0.11.0-store; header says 0.10.0, the version number was raised after the build) | 221/221: unlocked gear is on the game's STORE page marked (Company R&D); BUY <name> 2 and the name alone order it; the game's own items stay the game's; it never touches the game's order list |
+| 2026-12-09 | 0.11.0 code | v81 | 1 | Core essentials, Blame Finder | Full self-test with the even scrap spread checks (test-logs/2026-12-09-0.11.0-full) | 225/225: no project over twice the average (6 evened out, cap 7.2), named scrap still feeds its recipe, the same spread when worked out again, locked scrap keeps its projects, every scrap still has a project that never runs out |
+| 2026-12-09 | 0.11.0 release build | v81 | 2 (automated LAN, one PC) | MP-CRD0110: Core essentials, Blame Finder | Smoke test: menu, LAN join, land, client death, orbit (test-logs/2026-12-09-0.11.0-lan) | 0 host/client differences, 0 reparent errors, no errors from Company R&D. The client didn't need the spread in this run, so only the host worked it out |
 
 </details>

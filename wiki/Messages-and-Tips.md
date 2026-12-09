@@ -60,6 +60,7 @@ Project names say *unlock*, *stronger*, *lasts longer*, *more uses*, *more at a 
 | *Order (number) x (gear)? ... Please CONFIRM or DENY.* | Check the price, what the gear does and how many items you'll get. Type `CONFIRM` to buy it, or `DENY` to cancel. |
 | *Order cancelled.* | You denied the order, so you haven't paid for it. |
 | *Order sent...* | The request has been sent to the host. **Wait for a notice that says it was ordered.** You haven't paid for it until the host's game accepts it. |
+| *No scrap for sale matches...* | `CRD SCRAP` found nothing by that name in its list. Type `CRD SCRAP` for the list. |
 | *Ordered (number) x (gear)...* | You've paid. Land on a moon and wait for the dropship. |
 | *the price has changed...* or *not enough credits...* | Something changed before the host accepted your order, so nothing was bought. Check the store and order again. |
 | *The dropship left with (number) Company R&D item(s)...* | Nobody took those items in time. They're lost, and you can't get a refund. Open the dropship and collect everything next time. |

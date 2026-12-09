@@ -127,6 +127,13 @@ Every piece of scrap feeds at least one project that never runs out, unless the 
 
 Gear that needs other gear first doesn't count. If scrap would otherwise have no such project, it also gets its closest vanilla match's uses. See [Other mods](Other-Mods.md).
 
+## The even spread
+When the game starts, the mod counts how many kinds of scrap feed each project. **No project may have more than twice the average.** A project with too many lets go of scrap that only fits it by a tag or a closest match, starting with scrap that has the most other projects. Scrap its recipe names is never taken away. If the scrap it lets go of is left with no project that never runs out, it gets the one with the least scrap. It's worked out the same way on every PC with the same mods, and the user's rule is that a few projects shouldn't get all the scrap.
+
+- **The first time anyone researches a kind of scrap, its projects are fixed for that save.** Adding or removing mods later doesn't move it.
+- **With no other mods, only Weed killer changes:** it no longer takes the Jar of pickles, Perfume bottle or Pill bottle, which still have other projects. Scrap mods can change more. The log says what moved, in a line starting `Scrap spread:`.
+- The item pages and the [Scrap list](Scrap-List.md) show the spread with no other mods.
+
 ## Scrap this mod adds to moons
 | Scrap | Spawn weight | Value before the game's multiplier | Item weight | Used for |
 |---|---|---|---|---|

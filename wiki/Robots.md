@@ -12,7 +12,8 @@ You start with one robot, in the original `factory` colour (the host can start n
 1. The game places the moon's scrap as usual. A Broken robot has a spawn weight of **8**, so there can be more than one. See [Research](Research.md) for what spawn weight means.
 2. **One of them is moved near the main entrance**, so players are likely to find it. It goes to one of the facility's scrap spots 4 to 30 m inside, measured along the path you'd walk from the door, chosen at random from the nearest five. If it can, it avoids spots with an exact place, such as shelves and cupboards. If no spot is that close, it goes to one of the nearest three. If there are no scrap spots, it goes where enemies walk, 4 to 30 m from the door.
 3. **The others stay where the game put them**, anywhere scrap can spawn. The user's rule (2026-12-05): "only one needs to spawn close, and 4-30m is fine. The rest can spawn anywhere."
-4. If the game didn't place one, the host's game adds one, near the main entrance in the same way. If it can't find a place there, it goes in one of the moon's scrap spots, unused ones first, or where enemies walk. If there's nowhere to put it, it isn't added.
+4. **In the mines, none stay in the first room** (the one above the elevator), even ones the game put there: each is moved to a scrap spot below, in the same way. Spots are measured from the bottom of the elevator. The user's answer (2026-12-08).
+5. If the game didn't place one, the host's game adds one, near the main entrance in the same way. If it can't find a place there, it goes in one of the moon's scrap spots, unused ones first, or where enemies walk. If there's nowhere to put it, it isn't added.
 
 The extra robot gets a random value from 120 to 219. This is multiplied by the game's current scrap multiplier, then rounded down. The result depends on the game. A note in the code says Broken robots are usually worth about 48 to 88 credits. The extra one is added to the moon's scrap total.
 

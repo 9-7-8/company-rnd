@@ -29,10 +29,7 @@ These are all the vanilla and Company R&D items in the mod's lists that work, wi
 | Bottles | Named in the recipe; tag `garden`: it has the word "bottle" | Duration |
 | Chemical jug | Named in the recipe | Duration |
 | Golden cup | Tag `garden`: it has the word "cup" | Duration |
-| Jar of pickles | Tag `garden`: it has the word "jar" | Duration |
 | Mug | Named in the recipe; tag `garden`: it has the word "mug" | Duration |
-| Perfume bottle | Tag `garden`: it has the word "bottle" | Duration |
-| Pill bottle | Tag `garden`: it has the word "bottle" | Duration |
 | Plastic cup | Named in the recipe; tag `garden`: it has the word "cup" | Duration |
 | Tea kettle | Named in the recipe; tag `garden`: it has the word "kettle" | Duration |
 
@@ -48,11 +45,11 @@ The best moons for finding any of the scrap listed above, all counted together. 
 
 | Moon | Useful pieces you can expect | Route cost | Most common useful scrap |
 |---|---|---|---|
-| 8 Titan | 5.37 | 700 credits | Bottles |
-| 85 Rend | 4.03 | 550 credits | Bottles |
-| 68 Artifice | 3.86 | 1500 credits | Golden cup |
-| 220 Assurance | 3.22 | Free | Bottles |
-| 56 Vow | 3.15 | Free | Bottles |
+| 8 Titan | 4.18 | 700 credits | Bottles |
+| 85 Rend | 3.32 | 550 credits | Bottles |
+| 220 Assurance | 2.89 | Free | Bottles |
+| 56 Vow | 2.74 | Free | Bottles |
+| 20 Adamance | 2.72 | Free | Bottles |
 
 These are averages with default settings and no other mods. What you find each visit is random. [Scrap list](Scrap-List.md) explains the sums and what they leave out.
 

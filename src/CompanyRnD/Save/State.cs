@@ -74,7 +74,8 @@ namespace CompanyRnD
         public List<string> ScrapOrders = new List<string>();     // CRD SCRAP orders: they come at the Company (5hf)
         public List<string> PickedUpScrap = new List<string>();   // scrap names anyone has held (CRD SCRAP's list)
         public List<string> SoldScrap = new List<string>();       // scrap names sold to the Company
-        public List<string> ResearchedScrap = new List<string>(); // scrap names a robot has researched    // CRD STORE orders not delivered yet, as of the game's last save in orbit
+        public List<string> ResearchedScrap = new List<string>(); // scrap names a robot has researched
+        public Dictionary<string, List<string>> LockedFeeds = new Dictionary<string, List<string>>(); // even spread (5hh): scrap's projects, fixed the first time it's researched    // CRD STORE orders not delivered yet, as of the game's last save in orbit
         public int OnTheWay;         // how many ordered items are on the way right now (for everyone's terminal)
         public int FiredFrom = -1;   // fired, and the end dates haven't been moved yet: how many quotas had been met (-1: not fired)
         public int NextDeadline;     // the quota the next deadline day ends, worked out by the host (players who join late don't get the game's count)

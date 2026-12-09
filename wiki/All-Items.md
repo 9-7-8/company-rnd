@@ -2,7 +2,7 @@
 
 > **Spoilers:** this page explains how everything works.
 
-There are 63 item pages. They cover everything new that Company R&D adds for players to collect, carry, wear or place, and every vanilla item it can upgrade. Each page has what the item does, what you can research it with and its upgrade tables. If it can't be researched or upgraded, the page says what it's for instead.
+There are 65 item pages. They cover everything new that Company R&D adds for players to collect, carry, wear or place, and every vanilla item it can upgrade. Each page has what the item does, what you can research it with and its upgrade tables. If it can't be researched or upgraded, the page says what it's for instead.
 
 ## Passive upgrades
 Overview: [Passive upgrades](Wearable-Gear.md)
@@ -44,10 +44,10 @@ Overview: [Weapons](Weapons.md)
 
 - [Arc Rifle](Item-Arc-Rifle.md)
 - [Breaching Hammer](Item-Breaching-Hammer.md)
+- [Company Knife](Item-Company-Knife.md)
 - [Company Shotgun](Item-Company-Shotgun.md)
 - [Frag Grenade](Item-Frag-Grenade.md)
 - [Freeze Ray](Item-Freeze-Ray.md)
-- [Company Knife](Item-Company-Knife.md)
 - [Portable Mine](Item-Portable-Mine.md)
 - [Shotgun Shells](Item-Shotgun-Shells.md)
 - [Shrink Ray](Item-Shrink-Ray.md)

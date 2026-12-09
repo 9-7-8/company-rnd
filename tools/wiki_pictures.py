@@ -62,6 +62,12 @@ def credit(model):
     return f"The model is [{name}]({url}) by {who}, {licence}, changed for this mod (see [CREDITS.md](https://github.com/9-7-8/company-rnd/blob/master/CREDITS.md))."
 
 
+# Items that show another item's picture: (the item whose picture it is, the caption). The Company Knife is the game's own
+# Kitchen knife; there's no picture of a single shotgun shell yet (0.11.0), so Shotgun Shells shows the Shotgun.
+BORROW = {"Company Knife": ("Kitchen knife", "It's the game's own Kitchen knife, so this is its picture."),
+          "Shotgun Shells": ("Shotgun", "The game's Shotgun, which the shells go into. We don't have a picture of a shell yet.")}
+
+
 def main():
     src, play = sys.argv[1:3]
     items = json.load(open(os.path.join(ROOT, "tools", "wiki_items.json"), encoding="utf-8"))["items"]
@@ -76,6 +82,7 @@ def main():
     out, made = {}, {}
     first_kit = next(p for p, l in taken.items() if l[1].endswith(" kit") and not l[2].startswith("same"))
     for name, item in items.items():
+        if name in BORROW: continue
         if name not in taken: raise SystemExit(f"{name}: the test didn't take a picture of it")
         kind, note = item["type"], "Taken in the game (v81) with an extra light."
         if name in FROM_PLAY:
@@ -111,6 +118,8 @@ def main():
     for old in os.listdir(OUT):
         if old[:-4] not in made: os.remove(os.path.join(OUT, old)); print("removed", old)
     with open(os.path.join(ROOT, "tools", "wiki_pictures.json"), "w", encoding="utf-8", newline="\n") as f:
+        for name, (other, says) in BORROW.items():
+            if name in items: out[name] = dict(file=out[other]["file"], alt=out[other]["alt"].replace(other, name, 1), caption=says)
         json.dump(out, f, indent=1, ensure_ascii=False); f.write("\n")
     print(f"{len(out)} items, {len(made)} pictures, {sum(os.path.getsize(os.path.join(OUT, m + '.jpg')) for m in made) // 1024} KB")
 

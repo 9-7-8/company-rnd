@@ -80,6 +80,10 @@ The lines at the top right can tell you:
 |---|---|
 | `Pack up (trap) : (Interact) (hold)` | Hold your interact key for 1.5 seconds |
 | `Packing up...` | Keep holding the key and looking at the trap. The percentage shows how far you've got. |
+| `Set down (trap) : (Interact) (hold)` | You're holding a Disarmed turret or landmine on a moon. Hold the key to set it down at your feet, facing where you look. It switches on after `SetDownDelay` seconds (default 10). |
+| `Setting down...` | Keep holding the key. The percentage shows how far you've got. |
+| `Not in the ship` | You can't set a trap down inside the ship or the elevator |
+| `Set it down on a moon` | You can't set a trap down in the ship, in orbit or at the Company |
 | `Switch it off first` | Use a [Trap Jammer](Item-Trap-Jammer.md), or the trap's code on the ship's terminal |
 | `Portable Mines can't be packed up` | This isn't one of the moon's own landmines, so leave it there |
 | `Fire : [LMB]`, `Use : [LMB]` or `Use kit : [LMB]` (a kit from an older save) | Use the item you're holding. Your game's item control does this, even if it isn't left click. |
