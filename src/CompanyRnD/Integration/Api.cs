@@ -81,6 +81,7 @@ namespace CompanyRnD
             Catalog.Gear.Add(new GearDef { Id = id, Name = name, Effect = effect ?? "", Tags = tags ?? new string[0], Items = items ?? new string[0],
                 MaxEffect = UnityEngine.Mathf.Max(0, maxLevel), Requires = requires });
             ScrapMatch.Reset();
+            levelsByMods.Add(id);
             Plugin.Log.LogInfo($"Another mod added a project with levels: {name} ({id}), " + (maxLevel > 0 ? $"up to {maxLevel}" : "no cap"));
             return true;
         }
@@ -105,11 +106,28 @@ namespace CompanyRnD
             return true;
         }
 
+        /// <summary>For another mod: changes how far a project added with <see cref="AddLevels"/> can be researched, once that
+        /// mod knows (5hj: Lategame Upgrades builds its upgrade list after the plugins load). 0 = no cap. Levels already
+        /// researched stay in the save; a lower cap only stops further research and caps what <see cref="GetLevel"/> says.
+        /// False if there's no such project or it isn't another mod's levels project.</summary>
+        public static bool SetMaxLevel(string id, int maxLevel)
+        {
+            var g = id != null ? Catalog.Get(id) : null;
+            if (g == null || !levelsByMods.Contains(g.Id)) return false;
+            int max = UnityEngine.Mathf.Max(0, maxLevel);
+            if (g.MaxEffect == max) return true;
+            g.MaxEffect = max;
+            ScrapMatch.Reset(); // whether it's open-ended can change
+            return true;
+        }
+
         /// <summary>Is this project on (its setting, and no mod turned it off)? On a client these are the host's rules.</summary>
         public static bool IsOn(string id) => id != null && Catalog.Get(id) != null && Rules.On(id);
 
         /// <summary>Has the crew researched this project? On a client this is the host's research, as last sent.</summary>
         public static bool IsResearched(string id) => id != null && Store.S.Gear.TryGetValue(id, out var p) && p != null && p.Unlocked;
+
+        static readonly HashSet<string> levelsByMods = new HashSet<string>();
 
         static IEnumerable<GearDef> Carried() =>
             Catalog.Active.Where(g => g.Id != "robot" && g.Vanilla == null && ItemName(g) != null);
