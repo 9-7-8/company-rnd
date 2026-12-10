@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.0 (2026-12-09)
+- **New for other mods:** `Api.AddLevels` with a cap of 0 has no cap (researched forever, like Company R&D's own passive gear); `Api.SetMaxLevel` changes the cap later; `Api.TurnOff` turns any project off (or back on) as if its setting were off, the host's call counting for everyone; `Api.IsOn` reads it. Made for Lategame Research, which turns Lategame Upgrades' upgrades into research.
+- **Scrap spread:** a project another mod adds with no recipe at all gets its share of scrap too (the average number of kinds per project), from the scrap that feeds the fewest projects. With no such mod nothing changes.
 ## 0.13.0 (2026-12-09)
 - **New for other mods:** research with levels. `Api.AddLevels` adds a crew project that can be researched further after it's unlocked, up to a cap; `Api.GetLevel` reads how far the crew got (on a client, the host's research). `Api.AddItemGear` takes an optional cap too, so an item's project can keep going after it's sold. Made for Company Armor's wards and Weighted boots.
 
