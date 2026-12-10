@@ -1,3 +1,4 @@
+using HarmonyLib;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -248,10 +249,14 @@ namespace CompanyRnD
             Check($"set down a {name}: on once the delay is over", () => (t != null ? t.turretActive : m.mineActivated) ? null : "still off");
             if (m != null) Check($"set down a {name}: monsters set it off too", () => made.GetComponent<Weapons.EnemyTripsMine>() != null ? null : "it only reacts to players");
             Plugin.Config2.SetDownDelay.Value = keepDelay;
+            string safeGear = t != null ? SafeTraps.TurretId : SafeTraps.MineId;
+            bool keepSafe = Store.S.Progress(safeGear).Unlocked;
+            yield return SafeCase(name, made, t, m);
             cam.rotation = keep;
             // switch it off again and pack it back up: the same value comes back
             if (t != null) t.ToggleTurretServerRpc(false); else m.ToggleMineServerRpc(false);
             yield return new WaitForSecondsRealtime(1f);
+            Store.S.Progress(safeGear).Unlocked = keepSafe;
             var before = new HashSet<GrabbableObject>(UnityEngine.Object.FindObjectsOfType<GrabbableObject>());
             Net.Send(new Request { Type = "packup", Name = made.NetworkObjectId.ToString() });
             yield return new WaitForSecondsRealtime(2f);
@@ -259,6 +264,52 @@ namespace CompanyRnD
             Check($"set down a {name}: packing it up again gives back the same value", () => back == null ? "nothing came back" : back.scrapValue != value ? $"{back.scrapValue}, was {value}" : null);
             if (back != null && back.NetworkObject.IsSpawned) back.NetworkObject.Despawn(true);
             if (made != null && made.IsSpawned) made.Despawn(true);
+        }
+
+        /// <summary>5ht: Safe Turrets / Safe Landmines. Before the research the set-down trap is the game's own; after it, it
+        /// leaves the player alone (no target, no trigger, a blast that doesn't hurt) and a turret shoots a monster.</summary>
+        static IEnumerator SafeCase(string name, NetworkObject made, Turret t, Landmine m)
+        {
+            string gear = t != null ? SafeTraps.TurretId : SafeTraps.MineId;
+            var p = Store.S.Progress(gear);
+            p.Unlocked = false;
+            NetworkBehaviour trap = (NetworkBehaviour)t ?? m;
+            Check($"safe {name}: the game's own trap until researched", () => SafeTraps.Safe(trap, gear) ? "safe already" : null);
+            p.Unlocked = true;
+            Check($"safe {name}: researched, a set-down {name} leaves players alone", () => SafeTraps.Safe(trap, gear) ? null : "not safe (did every client hear it was set down?)");
+            if (t != null)
+            {
+                Check($"safe {name}: never picks a player as a target", () => t.CheckForPlayersInLineOfSight(3f) == null ? null : "it targets a player");
+                var at = t.aimPoint.position + t.forwardFacingPos.forward * 4f;
+                if (Physics.Raycast(at + Vector3.up, Vector3.down, out var floor, 6f, StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore)) at = floor.point;
+                var bug = SpawnBug(at, t.transform.eulerAngles.y + 180f);
+                int hp = bug != null ? bug.enemyHP : 0;
+                float until = Time.realtimeSinceStartup + 8f;
+                bool fired = false;
+                while (bug != null && !bug.isEnemyDead && Time.realtimeSinceStartup < until)
+                {
+                    fired |= t.turretMode == TurretMode.Firing;
+                    yield return null;
+                }
+                Check($"safe {name}: shoots a monster in front of it", () => bug == null ? "no Hoarding bug to spawn"
+                    : bug.isEnemyDead || bug.enemyHP < hp ? null : $"fired={fired} {State(bug)}");
+                Kill(bug);
+                yield return new WaitForSecondsRealtime(1.5f);
+                Check($"safe {name}: goes back to watching once the monster's gone", () => t.turretMode == TurretMode.Detection ? null : t.turretMode.ToString());
+            }
+            else
+            {
+                var body = P.GetComponent<Collider>();
+                AccessTools.Method(typeof(Landmine), "OnTriggerExit").Invoke(m, new object[] { body }); // the test player was standing on it before it was safe
+                Check($"safe {name}: a player already on it can step off", () => m.localPlayerOnMine || m.hasExploded ? "it went off" : null);
+                AccessTools.Method(typeof(Landmine), "OnTriggerEnter").Invoke(m, new object[] { body });
+                Check($"safe {name}: stepping on it does nothing", () => m.localPlayerOnMine ? "it clicked under the player" : null);
+                int health = P.health;
+                m.Detonate();
+                yield return new WaitForSecondsRealtime(0.5f);
+                Check($"safe {name}: its blast doesn't hurt a player standing on it", () => P.isPlayerDead ? "the player died" : P.health < health ? $"health {health} -> {P.health}" : null);
+            }
+            // research stays on until the caller has switched the trap off again
         }
 
         static IEnumerator TrapCase(string name, GameObject prefab, string itemName, string gear, bool byTerminal)

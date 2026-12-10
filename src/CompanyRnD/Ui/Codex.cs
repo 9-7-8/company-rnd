@@ -74,6 +74,8 @@ namespace CompanyRnD
             ["headlamp"] = "A lamp bulb grafted onto the helmet. Hands-free, always on, and impossible to turn off. Bring spare eyelids.",
             ["wayfinder"] = "A steering wheel's gyro, sewn into the visor. It points home. It does not judge you for needing it.",
             ["fogvision"] = "Ground magnifying lenses that sharpen the visor through fog. Side effects: seeing what's in the fog.",
+            ["safemine"] = "A pressure plate re-tuned to the weight and gait of things with too many legs. Employees are advised not to grow extra legs.",
+            ["safeturret"] = "A friend-or-foe chip from a walkie-talkie, wired into the turret's targeting. It knows your suit. It does not know your intentions.",
             ["floatvest"] = "Inflatable lining harvested from rubber ducks. It squeaks under pressure. So will you.",
             ["recall"] = "One shard of a broken ship teleporter, cradled in a phone handset. Press, pray, arrive. The first models forgot to bring your luggage.",
             ["relay"] = "Two shards of teleporter core in a radio housing, tuned to each other. One stays where you leave it. The other brings you back.",

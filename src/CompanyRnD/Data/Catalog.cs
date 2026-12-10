@@ -90,6 +90,15 @@ namespace CompanyRnD
                 Id = "fogvision", Name = "Fog Vision", Effect = "See further in fog.",
                 Items = new[] { "Magnifying glass" }, Tags = new[] { "optics" }, BasePrice = 40, MaxEffect = 0,
                 DescribeLevel = l => $"fog {GearEffects.FogMult(l):0.#}x thinner" },
+            // ---- traps the crew set down leave players alone (5ht, her Q51 answer) ----
+            new GearDef {
+                Id = SafeTraps.MineId, Name = "Safe Landmines", Effect = "Landmines your crew sets down only go off under monsters, and their blast spares players.",
+                Items = new[] { TrapItems.MineName }, Tags = new[] { "explosive" }, BasePrice = 60, MaxEffect = 1,
+                DescribeLevel = l => "set-down landmines ignore players" },
+            new GearDef {
+                Id = SafeTraps.TurretId, Name = "Safe Turrets", Effect = "Turrets your crew sets down never aim at players; they shoot monsters instead.",
+                Items = new[] { TrapItems.TurretName }, Tags = new[] { "electronic" }, BasePrice = 100, MaxEffect = 1,
+                DescribeLevel = l => "set-down turrets shoot only monsters" },
             // ---- usable gear (carried, LMB to use); borrowed vanilla models, recoloured, until real ones exist ----
             new GearDef {
                 Id = "recall", Name = "Recall Beacon", Effect = "Teleports you back to the ship.",

@@ -211,6 +211,7 @@ namespace CompanyRnD
             var no = go.GetComponent<NetworkObject>();
             no.Spawn(true);
             go.AddComponent<SetDownTrap>().Value = value;
+            Net.NoticeAllRaw(new Reply { Type = "setdowntrap", NetId = no.NetworkObjectId }); // SafeTraps: every client learns it was set down
             var t = go.GetComponentInChildren<Turret>(true);
             var m = go.GetComponentInChildren<Landmine>(true);
             if (m != null) go.AddComponent<Weapons.EnemyTripsMine>();

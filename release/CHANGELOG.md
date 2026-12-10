@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.16.0 (2026-12-10)
+- **New research: Safe Landmines and Safe Turrets.** Once researched, a landmine or turret your crew packed up and set back down leaves players alone: the landmine doesn't go off under you and its blast doesn't hurt you, and the turret never aims at you and shoots monsters instead. The game's own traps stay as they are. Each has its usual `Enabled` setting.
+
 ## 0.15.0 (2026-12-09)
 - **New: research for three other mods, when they're installed.** Each has its own setting in `[Other mods]`, on by default; the host's setting applies to everyone.
   - **SCPequipment:** the Jailbird is a weapon research project; once researched, CRD STORE sells it (priced like the other weapons, from its damage and swing speed). `SCPequipmentJailbird`.
