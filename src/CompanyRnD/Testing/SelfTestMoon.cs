@@ -111,6 +111,7 @@ namespace CompanyRnD
                 yield return GadgetTest(id, "outside");
             yield return RelayTest();
             yield return TrapTest();
+            yield return SafeTrapsTest();
 
             // inside the facility
             var node = RoundManager.Instance.insideAINodes?.FirstOrDefault(n => n != null);
@@ -276,7 +277,7 @@ namespace CompanyRnD
             NetworkBehaviour trap = (NetworkBehaviour)t ?? m;
             Check($"safe {name}: the game's own trap until researched", () => SafeTraps.Safe(trap, gear) ? "safe already" : null);
             p.Unlocked = true;
-            Check($"safe {name}: researched, a set-down {name} leaves players alone", () => SafeTraps.Safe(trap, gear) ? null : "not safe (did every client hear it was set down?)");
+            Check($"safe {name}: researched, a set-down {name} leaves players alone", () => SafeTraps.Safe(trap, gear) ? null : "not safe");
             if (t != null)
             {
                 Check($"safe {name}: never picks a player as a target", () => t.CheckForPlayersInLineOfSight(3f) == null ? null : "it targets a player");

@@ -31,6 +31,8 @@ namespace CompanyRnD
                 Description = "SCPequipment's Jailbird is a weapon research project; once researched, CRD STORE sells it. If off, it can't be researched or bought through Company R&D (the game's store still sells it). The host's setting applies to everyone." },
             new Link { Key = "EliteFlashlight", GearId = EliteId, Mod = "Elite Flashlight",
                 Description = "The Elite-flashlight is researched (after the Pro-flashlight upgrade) and then sold in CRD STORE, and the game's store stops selling it. If off, the game's store sells it as normal. A change counts from the next lobby. The host's setting applies to everyone." },
+            new Link { Key = "SafeModdedTraps", Mod = "Surfaced, Bozoros, PSCP106",
+                Description = "Other mods' traps get a Safe research project each, like Safe Landmines: Surfaced's Big Bertha and Old Seamine, Bozoros's banana peels and gullible writing, and SCP-106's corrosion traps (each only when its mod is installed). Once researched, that trap leaves players alone and works on monsters. If off, those traps stay as their mod made them. The host's setting applies to everyone." },
             new Link { Key = "ReservedItemSlots", Mod = "Reserved Item Slots",
                 Description = "Each reserved item slot (flashlight, walkie, weapon...) is a Utility belt research project for the whole crew, and the terminal's RESERVED page no longer sells them. If off, Reserved Item Slot Core's own settings decide (free from the start, or bought in the terminal). A change counts from the next lobby. The host's setting applies to everyone." },
         };
@@ -46,7 +48,7 @@ namespace CompanyRnD
 
         /// <summary>The gear ids turned off in [Other mods], for the rule set.</summary>
         internal static IEnumerable<string> OffGear => Links.Where(l => l.On != null && !l.On.Value)
-            .SelectMany(l => l.GearId != null ? new[] { l.GearId } : l.Key == "ReservedItemSlots" ? ReservedSlots.Ids : Enumerable.Empty<string>()).ToList();
+            .SelectMany(l => l.GearId != null ? new[] { l.GearId } : l.Key == "ReservedItemSlots" ? ReservedSlots.Ids : l.Key == "SafeModdedTraps" ? SafeTraps.ModdedIds : Enumerable.Empty<string>()).ToList();
 
         /// <summary>Once the game's item list is complete (with the weapons): the Elite-flashlight project, if that mod's item exists.</summary>
         internal static void AddModded(HashSet<string> names)
@@ -64,9 +66,12 @@ namespace CompanyRnD
                 Plugin.Log.LogInfo($"Elite Flashlight is installed: added the Elite Flashlight to the research (${item.creditsWorth} each once researched, after the Pro-flashlight upgrade)");
             }
             ReservedSlots.AddModded();
+            SafeTraps.Modded.Add(harmony);
             Rules.LocalChanged(); // projects added now can be in the host's turned-off list
             TakeOffGameStore();
         }
+
+        static readonly HarmonyLib.Harmony harmony = new HarmonyLib.Harmony(Plugin.Guid + ".othermods");
 
         static Terminal removedOn;   // the terminal it was taken off (a new lobby has a new one)
 

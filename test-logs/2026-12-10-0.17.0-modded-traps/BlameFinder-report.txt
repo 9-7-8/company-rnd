@@ -1,0 +1,139 @@
+Blame Finder 0.2.2 report
+Written 2026-12-10 11:49:16, 11 min 13 s after the game started. Now: quitting.
+Game version: v81 (mods changed the lobby version number to 10031). BepInEx plugins loaded: 30.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  Surfaced (SurfacedTeam-Surfaced 1.7.1): 1 distinct error, 29 times
+  Company R&D (CompanyRnD): 1 distinct error, 2 times
+  No mod named: 2 distinct errors, 30 times
+  In total: 61 errors (4 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 32 DLLs in 0.4 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+LAUNCH TIME AND MEMORY
+  Not measured: BlameFinder.Preloader.dll isn't in BepInEx/patchers (it comes in the same package).
+
+LANDINGS (how long each landing took, step by step)
+  The last 3 landing(s), oldest first. Each step: time since the step before (and since the lever), game memory.
+  From "doors opening" to "landed" the game waits 20 s on purpose (door animation, planet card); the rest is loading.
+
+  11:38:50 41 Experimentation, interior Level1Flow, seed 20331587, as host: 27.2 s
+               (  0.0 s)  lever pulled  [5.12 GB]
+    +   0.5 s  (  0.5 s)  moon scene loaded  [5.23 GB]
+    +   0.5 s  (  0.9 s)  every player loaded the moon (host)  [5.24 GB]
+    +   0.1 s  (  1.0 s)  dungeon generation started  [5.24 GB]
+    +   4.6 s  (  5.6 s)  dungeon generated  [5.24 GB]
+    +   0.0 s  (  5.6 s)  navmesh bake started  [5.24 GB]
+    +   0.1 s  (  5.7 s)  navmesh baked  [5.24 GB]
+    +   0.0 s  (  5.7 s)  dungeon set up (lights, weather, outside hazards)  [5.24 GB]
+    +   0.8 s  (  6.5 s)  level ready (scrap, enemies' vents, props)  [5.25 GB]
+    +   0.7 s  (  7.1 s)  doors opening (the game waits 20 s from here on purpose)  [5.29 GB]
+    +  20.1 s  ( 27.2 s)  landed (lever usable)  [5.28 GB]
+    Longest freezes (frames over 0.25 s):
+        0.4 s at 6.6 s, after "level ready (scrap, enemies' vents, props)"; last log line before it: [Unity Log] T
+
+  11:42:42 71 Gordion, interior Level1Flow, seed 33811301, as host: 22.2 s
+               (  0.0 s)  lever pulled  [5.58 GB]
+    +   0.3 s  (  0.3 s)  moon scene loaded  [5.62 GB]
+    +   0.4 s  (  0.7 s)  every player loaded the moon (host)  [5.65 GB]
+    +   0.4 s  (  1.1 s)  level ready (scrap, enemies' vents, props)  [5.65 GB]
+    +   1.0 s  (  2.1 s)  doors opening (the game waits 20 s from here on purpose)  [5.65 GB]
+    +  20.1 s  ( 22.2 s)  landed (lever usable)  [5.64 GB]
+
+  11:47:46 41 Experimentation, interior Level1Flow, seed 91615104, as host: 27.4 s
+               (  0.0 s)  lever pulled  [5.69 GB]
+    +   0.1 s  (  0.1 s)  moon scene loaded  [5.72 GB]
+    +   0.5 s  (  0.6 s)  every player loaded the moon (host)  [5.73 GB]
+    +   0.0 s  (  0.6 s)  dungeon generation started  [5.73 GB]
+    +   3.6 s  (  4.2 s)  dungeon generated  [5.72 GB]
+    +   0.0 s  (  4.2 s)  navmesh bake started  [5.72 GB]
+    +   0.1 s  (  4.3 s)  navmesh baked  [5.72 GB]
+    +   1.6 s  (  5.9 s)  dungeon set up (lights, weather, outside hazards)  [5.76 GB]
+    +   0.7 s  (  6.5 s)  level ready (scrap, enemies' vents, props)  [5.77 GB]
+    +   0.7 s  (  7.3 s)  doors opening (the game waits 20 s from here on purpose)  [5.79 GB]
+    +  20.1 s  ( 27.4 s)  landed (lever usable)  [5.79 GB]
+    Longest freezes (frames over 0.25 s):
+        1.7 s at 5.9 s, after "dungeon set up (lights, weather, outside hazards)"; last log line before it: [Unity Log] [Dissonance:Recording] (19:47:51.881) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+        0.3 s at 6.6 s, after "level ready (scrap, enemies' vents, props)"; last log line before it: [Unity Log] T
+
+  Mods patching these steps (their code runs inside that step's time):
+    lever pulled: Coroner (postfix), LethalLevelLoader (transpiler)
+    dungeon generated: BozorosPlugin (postfix)
+    dungeon set up (lights, weather, outside hazards): BozorosPlugin (postfix)
+    level ready (scrap, enemies' vents, props): LethalLevelLoader (prefix), BozorosPlugin (prefix), LethalLevelLoader (postfix), BozorosPlugin (postfix)
+    landed (lever usable): LethalLevelLoader (prefix)
+
+ERRORS BY MOD
+
+=== Surfaced (SurfacedTeam-Surfaced 1.7.1): 1 distinct error, 29 times
+[1] Agent 'Nemo' #0: Agent not on nav mesh when trying to set destination in EnemyAI.DoAIInterval: 29 times, first seen while the ship was leaving 41 Experimentation at 11:48:41
+    Error from Unity's log: Agent 'Nemo' #0: Agent not on nav mesh when trying to set destination
+    Why: most likely Surfaced: first mod code in the stack when it was logged
+    Mods patching EnemyAI.DoAIInterval: Modpack Harmonizer (prefix)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      EnemyAI.DMD<EnemyAI::DoAIInterval> (captured)
+      Surfaced.NemoAI.DoAIInterval (captured)
+      EnemyAI.Update (captured)
+      Surfaced.NemoAI.Update (captured)
+
+=== Company R&D (CompanyRnD): 1 distinct error, 2 times
+[2] Error! On player #0 'Player #0' : DiscardHeldObject was called while currentlyHeldObjectS… in PlayerControllerB.DiscardHeldObject: 2 times, first seen on the moon (41 Experimentation) at 11:40:34
+    Error from Unity's log: Error! On player #0 'Player #0' : DiscardHeldObject was called while currentlyHeldObjectServer is null!
+    Why: most likely Company R&D: first mod code in the stack when it was logged
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      GameNetcodeStuff.PlayerControllerB.DiscardHeldObject (captured)
+      CompanyRnD.SelfTest+<TrapCase>d__83.MoveNext (captured)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (captured)
+
+=== No mod named: 2 distinct errors, 30 times
+[3] NullReferenceException in HoarderBugAI.DetectAndLookAtPlayers: 29 times, first seen on the moon (41 Experimentation) at 11:39:55
+    Exception from Unity's log: NullReferenceException
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack:
+      HoarderBugAI.DetectAndLookAtPlayers () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0183)
+      HoarderBugAI.LateUpdate () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0035)
+[4] NullReferenceException in PlayerControllerB.GrabObject (coroutine): 1 time, first seen on the moon (71 Gordion) at 11:46:39
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack:
+      (wrapper dynamic-method) GameNetcodeStuff.PlayerControllerB+<GrabObject>d__427.DMD<GameNetcodeStuff.PlayerControllerB+<GrabObject>d__427::MoveNext>(GameNetcodeStuff.PlayerControllerB/<GrabObject>d__427)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+
+PLUGINS (30)
+  BaconMemory 1.1.0 (baconmemory) from baconya-BaconMemory 1.1.0
+  Barber Fixes 1.3.1 (butterystancakes.lethalcompany.barberfixes) from ButteryStancakes-BarberFixes 1.3.1
+  Blame Finder 0.2.2 (nine78.blamefinder) from BlameFinderTest
+  BozorosPlugin 3.0.4 (LethalMatt.Bozoros) from LethalMatt-Bozoros 3.0.4
+  Company R&D 0.17.0 (nine78.companyrnd) from CompanyRnD
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  itolib 0.10.2 (pacoito.itolib) from pacoito-itolib 0.10.2
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  Modpack Harmonizer 0.1.26 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.26
+  More Ship Upgrades 3.14.3 (com.malco.lethalcompany.moreshipupgrades) from malco-Lategame_Upgrades 3.14.3
+  More Suits 1.5.4 (x753.More_Suits) from x753-More_Suits 1.5.4
+  MoreCompany 1.14.0 (me.swipez.melonloader.morecompany) from notnotnotswipez-MoreCompany 1.14.0
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  SCP_106 1.1.4 (project_scp.scp_106) from ProjectSCP-PSCP106 1.1.4
+  ShipInventoryUpdated 2.0.10 (org.lethalcompanymodding.shipinventoryupdated) from LethalCompanyModding-ShipInventoryUpdated 2.0.10
+  Solid's Library 1.2.1 (solidlib) from SolidStone-SolidLib 1.3.1
+  Starlancer AI Fix 3.13.2 (AudioKnight.StarlancerAIFix) from AudioKnight-StarlancerAIFix 3.13.2
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  Surfaced 1.7.1 (Surfaced) from SurfacedTeam-Surfaced 1.7.1
+  TooManySuits 2.0.4 (TooManySuits) from Verity-TooManySuits 2.0.4

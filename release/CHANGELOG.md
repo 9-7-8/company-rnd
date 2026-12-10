@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.0 (2026-12-10)
+- **Safe Landmines and Safe Turrets now cover every landmine and turret**, not only the ones your crew set down. Monsters set off safe landmines.
+- **New research: Safe Spike Traps.** Spike roof traps never crush players. A laser-triggered one slams when a monster crosses its laser instead.
+- **New: Safe research for other mods' traps, when they're installed** (setting `[Other mods] SafeModdedTraps`, on by default): Surfaced's Big Bertha and Old Seamine (monsters set them off, the blast spares players), Bozoros's banana peels (monsters slip instead of players) and gullible writing (does nothing to players), and SCP-106's corrosion traps (players pass through; other monsters get hurt).
+
 ## 0.16.0 (2026-12-10)
 - **New research: Safe Landmines and Safe Turrets.** Once researched, a landmine or turret your crew packed up and set back down leaves players alone: the landmine doesn't go off under you and its blast doesn't hurt you, and the turret never aims at you and shoots monsters instead. The game's own traps stay as they are. Each has its usual `Enabled` setting.
 

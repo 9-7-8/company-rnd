@@ -229,7 +229,7 @@ namespace CompanyRnD
             CheckWith("passive upgrades: permanent for the whole crew once researched (2026-12-05)", () =>
             {
                 var gear = Kits.Passive.Where(x => !OtherMods.Foreign.Contains(x.Id)).ToList();
-                if (gear.Count != 11) return $"{gear.Count} passive upgrades, expected 11";
+                if (gear.Count != 12) return $"{gear.Count} passive upgrades, expected 12";
                 var term = UnityEngine.Object.FindObjectOfType<Terminal>();
                 foreach (var g in gear)
                 {

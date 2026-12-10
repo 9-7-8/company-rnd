@@ -13,7 +13,6 @@ namespace CompanyRnD
             if (r == null) return;
             if (r.Type == "shrink") { Weapons.Shrink(r.NetId, r.Slot); return; }
             if (r.Type == "value") { StartOfRound.Instance?.StartCoroutine(UsableItems.SetValue(r.NetId, r.Slot)); return; }
-            if (r.Type == "setdowntrap") { SafeTraps.Mark(r.NetId); return; }
             if (r.Type == "lamp") { GearEffects.SetLamp(r.NetId, r.Slot != 0); return; }
             if (r.Type == "beam" && r.Pos != null && r.Pos.Length >= 6)
             {
