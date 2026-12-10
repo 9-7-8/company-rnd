@@ -93,6 +93,20 @@ namespace CompanyRnD
             return UnityEngine.Mathf.Max(1, Rules.Whole(Rules.Effect(id, p.EffectLevel)));
         }
 
+        /// <summary>For another mod: turns a project off (or back on) as if its setting were off, for example when that mod's
+        /// own project does the same thing better (5hj). A project that's off can't be found, researched, bought or used, and
+        /// its progress comes back when it's on again. The host's call counts; it's sent to the clients. False if there's no
+        /// such project.</summary>
+        public static bool TurnOff(string id, bool off)
+        {
+            if (id == null || Catalog.Get(id) == null) return false;
+            Rules.SetOffByMod(id, off);
+            return true;
+        }
+
+        /// <summary>Is this project on (its setting, and no mod turned it off)? On a client these are the host's rules.</summary>
+        public static bool IsOn(string id) => id != null && Catalog.Get(id) != null && Rules.On(id);
+
         /// <summary>Has the crew researched this project? On a client this is the host's research, as last sent.</summary>
         public static bool IsResearched(string id) => id != null && Store.S.Gear.TryGetValue(id, out var p) && p != null && p.Unlocked;
 

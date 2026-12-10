@@ -37,11 +37,7 @@ namespace CompanyRnD
         static List<string> ItemsFor(GearDef g, GearProgress p)
         {
             var one = new List<string>();
-            if (g.SpawnItem != null)
-            {
-                one.Add(g.SpawnItem);
-                for (int i = 0; i < g.SpawnExtraCount; i++) one.Add(g.SpawnExtra);
-            }
+            if (g.SpawnItem != null) one.Add(g.SpawnItem);
             else one.Add(UsableItems.IsItemGear(g.Id) ? g.Name : Kits.NameFor(g));
             int n = Catalog.Has(g, "yield") ? Research.AtATime(g, p) : 1;
             return Enumerable.Repeat(one, n).SelectMany(x => x).ToList();

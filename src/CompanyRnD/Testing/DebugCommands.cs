@@ -149,7 +149,7 @@ namespace CompanyRnD
                     if (gd == null || (!UsableItems.IsItemGear(id) && gd.SpawnItem == null))
                     { Say("Gear items: " + string.Join(", ", Catalog.Gear.Where(x => UsableItems.IsItemGear(x.Id) || x.SpawnItem != null).Select(x => x.Id))); break; }
                     var here = StartOfRound.Instance.localPlayerController.transform.position;
-                    if (gd.SpawnItem != null) { UsableItems.SpawnByName(gd.SpawnItem, here); for (int i = 0; i < gd.SpawnExtraCount; i++) UsableItems.SpawnByName(gd.SpawnExtra, here); }
+                    if (gd.SpawnItem != null) UsableItems.SpawnByName(gd.SpawnItem, here);
                     else UsableItems.SpawnFor(id, here);
                     Say($"Here's a {Catalog.Get(id)?.Name}.");
                     break;
@@ -220,7 +220,6 @@ namespace CompanyRnD
             foreach (var g in Catalog.Gear.Where(x => x.SpawnItem != null))
             {
                 SpawnInShip(g.SpawnItem, 1, quiet: true);
-                if (g.SpawnExtra != null) SpawnInShip(g.SpawnExtra, g.SpawnExtraCount, quiet: true);
             }
             Say("Spawned one of every gear item and weapon (usable gear with unlimited uses).");
         }

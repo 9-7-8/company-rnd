@@ -220,10 +220,7 @@ namespace CompanyRnD
                 var pl = StartOfRound.Instance?.allPlayerScripts?.FirstOrDefault(x => x != null && x.isPlayerControlled && Effects.PlayerKey(x) == player);
                 var at = pl != null ? pl.transform.position : (StartOfRound.Instance?.elevatorTransform.position ?? Vector3.zero);
                 if (g.SpawnItem != null)
-                {
                     UsableItems.SpawnByName(g.SpawnItem, at);
-                    for (int i = 0; i < g.SpawnExtraCount; i++) UsableItems.SpawnByName(g.SpawnExtra, at);
-                }
                 else UsableItems.SpawnFor(g.Id, at);
                 return;
             }

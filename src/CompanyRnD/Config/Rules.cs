@@ -144,10 +144,21 @@ namespace CompanyRnD
             return $"Multiplies {what}. 1 = normal, 2 = each level counts as two, 0.5 = each counts as half, 0 = turns this upgrade path off. Things that only come whole (damage, shells, quotas, uses, items) round down.";
         }
 
+        /// <summary>Projects another mod turned off (Api.TurnOff), on top of the settings.</summary>
+        static readonly HashSet<string> offByMods = new HashSet<string>();
+
+        /// <summary>Api.TurnOff: a host (or a game not in a lobby yet) applies it now and tells the clients.</summary>
+        public static void SetOffByMod(string id, bool off)
+        {
+            if (!(off ? offByMods.Add(id) : offByMods.Remove(id))) return;
+            LocalChanged();
+        }
+
         static RuleSet FromConfig()
         {
             var r = new RuleSet { Curve = Plugin.Config2.CostCurveBase.Value, Price = Plugin.Config2.PriceMultiplier.Value };
             foreach (var kv in gearOn) if (!kv.Value.Value) r.OffGear.Add(kv.Key);
+            r.OffGear.UnionWith(offByMods);
             foreach (var kv in itemOn) if (!kv.Value.Value) r.OffItems.Add(kv.Key);
             foreach (var gear in tracks)
                 foreach (var t in gear.Value)

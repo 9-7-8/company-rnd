@@ -50,7 +50,7 @@ namespace CompanyRnD
             var items = StartOfRound.Instance.allItemsList.itemsList.Where(i => i != null).ToList();
             var gear = Catalog.Gear.Where(g => g.Id != "robot").Select(g => new
             {
-                id = g.Id, name = g.Name, vanilla = g.Vanilla, requires = g.Requires, spawns = g.SpawnItem, extra = g.SpawnExtraCount,
+                id = g.Id, name = g.Name, vanilla = g.Vanilla, requires = g.Requires, spawns = g.SpawnItem,
                 price = g.Vanilla != null ? (int?)null : Research.Price(g, new GearProgress()),
                 wait = g.Cooldown, battery = g.Battery, max_effect = g.MaxEffect, uses = GearUse.UsesFor(g.Id, 0),
                 tracks = Catalog.AllTracks(g).Where(t => Catalog.Has(g, t)).ToArray(),

@@ -19,7 +19,6 @@ namespace CompanyRnD
         public UnityEngine.Color Tint = UnityEngine.Color.white;
         public float Battery;                    // battery guns: share of a full charge one shot uses (0 = not a battery gun)
         public string SpawnItem;                 // gear that is a ready-made item (vanilla or a copy): its item name
-        public string SpawnExtra; public int SpawnExtraCount; // and something that comes with it (shells)
         public string Vanilla;                   // an upgrade path for this vanilla item (by item name): no unlock, upgrades every copy
         public string[] VTracks;                 // which tracks that vanilla item has
         public string Requires;                  // another gear that has to be unlocked before this one can be researched

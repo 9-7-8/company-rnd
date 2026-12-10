@@ -99,6 +99,22 @@ namespace CompanyRnD
                     Mark(added, pick, to.Id);
                 }
             }
+            // 5hj: a project another mod added with no recipe at all (no tags, no named scrap) gets its own share too: the
+            // average load of the projects that have a recipe, from the scrap that feeds the fewest projects (it still feeds those)
+            var bare = projects.Where(p => p.Tags.Length == 0 && p.Items.Length == 0).OrderBy(p => p.Id, StringComparer.Ordinal).ToList();
+            var withRecipe = projects.Where(p => !bare.Contains(p)).ToList();
+            int share = Math.Max(1, withRecipe.Count == 0 ? 1 : (int)Math.Floor((double)withRecipe.Sum(p => load[p.Id]) / withRecipe.Count));
+            int given = 0;
+            foreach (var p in bare)
+                while (load[p.Id] < share)
+                {
+                    var pick = items.Where(name => !feeds[name].Contains(p.Id) && !locks.ContainsKey(Catalog.Norm(name)))
+                        .OrderBy(name => feeds[name].Count).ThenBy(name => Mix(name, p.Id)).ThenBy(name => name, StringComparer.Ordinal).FirstOrDefault();
+                    if (pick == null) break;
+                    feeds[pick].Add(p.Id); load[p.Id]++; given++;
+                    Mark(added, pick, p.Id);
+                }
+            if (given > 0) Plugin.Log.LogInfo($"Scrap spread: {bare.Count} project(s) with no recipe got {share} kind(s) of scrap each ({given} links).");
             int moved = removed.Values.Sum(s => s.Count);
             if (moved > 0) Plugin.Log.LogInfo($"Scrap spread: {moved} scrap-to-project link(s) moved so no project has more than twice the average ({cap / 2:0.#} kinds of scrap each): "
                 + string.Join("; ", removed.Select(kv => $"{kv.Key} off {string.Join(",", kv.Value)}" + (added.TryGetValue(kv.Key, out var a) ? $" onto {string.Join(",", a)}" : ""))));
