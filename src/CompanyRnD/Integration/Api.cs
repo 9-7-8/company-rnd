@@ -72,15 +72,16 @@ namespace CompanyRnD
         /// <summary>For another mod: adds a research project for the whole crew that, once unlocked, can be researched
         /// further up to maxLevel (5hd: Company Armor's wards against one-shot kills, her Q58 answer). "requires" is
         /// another project's id that must be researched first, or null. Read the level with <see cref="GetLevel"/>.
+        /// maxLevel 0 (or less) means no cap: it can be researched forever, like Company R&amp;D's own passive gear (0.14.0).
         /// Call it from your plugin's Awake. False if the id is taken or something needed is missing.</summary>
         public static bool AddLevels(string id, string name, string effect, string[] tags, string[] items, int maxLevel, string requires)
         {
             if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(name) || Catalog.Get(id) != null) return false;
             if (requires != null && Catalog.Get(requires) == null) return false;
             Catalog.Gear.Add(new GearDef { Id = id, Name = name, Effect = effect ?? "", Tags = tags ?? new string[0], Items = items ?? new string[0],
-                MaxEffect = UnityEngine.Mathf.Max(1, maxLevel), Requires = requires });
+                MaxEffect = UnityEngine.Mathf.Max(0, maxLevel), Requires = requires });
             ScrapMatch.Reset();
-            Plugin.Log.LogInfo($"Another mod added a project with levels: {name} ({id}), up to {maxLevel}");
+            Plugin.Log.LogInfo($"Another mod added a project with levels: {name} ({id}), " + (maxLevel > 0 ? $"up to {maxLevel}" : "no cap"));
             return true;
         }
 
