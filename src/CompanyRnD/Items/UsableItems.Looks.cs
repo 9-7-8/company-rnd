@@ -186,9 +186,5 @@ namespace CompanyRnD
         }
     }
 
-    [HarmonyPatch(typeof(StartOfRound), "Start")]
-    internal static class BorrowLooksPatch
-    {
-        static void Postfix() => UsableItems.BorrowLooks();
-    }
+    // UsableItems.BorrowLooks runs from StartPatch (Core/SessionPatches.cs) since 0.14.1.
 }

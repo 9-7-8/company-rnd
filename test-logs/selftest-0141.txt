@@ -1,0 +1,11 @@
+save_guard: snapshot taken (113 files)
+Memory available: 5073 MB
+Blame Finder added for this run
+Core essentials: adding 1 to this test profile: 9_7_8-Modpack_Harmonizer
+installed 9_7_8-Modpack_Harmonizer 0.1.26 (local release zip)
+Core essentials: all there now
+Starting Lethal Company (RnD-SelfTest) for the self-test...
+save_guard: putting back LCGeneralSaveData (changed)
+save_guard: putting back RnDSelfTest (changed)
+save_guard: putting back RnDSelfTest.moddata (changed)
+save_guard: all 113 of the player's files match the snapshot (3 put back)

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.1 (2026-12-09)
+- Smaller: the setup at the start of a lobby is one game patch instead of three, and a part that fails no longer stops the others. No change in what you see.
+
 ## 0.14.0 (2026-12-09)
 - **New for other mods:** `Api.AddLevels` with a cap of 0 has no cap (researched forever, like Company R&D's own passive gear); `Api.SetMaxLevel` changes the cap later; `Api.TurnOff` turns any project off (or back on) as if its setting were off, the host's call counting for everyone; `Api.IsOn` reads it. Made for Lategame Research, which turns Lategame Upgrades' upgrades into research.
 - **Scrap spread:** a project another mod adds with no recipe at all gets its share of scrap too (the average number of kinds per project), from the scrap that feeds the fewest projects. With no such mod nothing changes.

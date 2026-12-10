@@ -356,7 +356,7 @@ Built-in gear tags: `air`, `metal`, `soft`, `disguise`, `light`, `navigation`, `
 ## Patched game methods
 Generated from the **Release** DLL (0.5.5) with a Mono.Cecil inventory of Harmony attributes, and cross-checked by hand against every `[HarmonyPatch]` in the non-test source files (55 patch methods in both; 54 since `ShipLandedPatch` was removed with `GlobalPriceMultiplier` on 2026-12-05, not yet re-inventoried from a DLL). The rebuilt DLL gives the same inventory as the one in `release/CompanyRnD-0.5.5.zip`. There are **no MonoMod hooks** and no manual `Harmony.Patch` calls. Patches use default priority except where noted. "Can skip original" means the prefix returns `bool`; each one returns `false` only in the case described.
 
-**45 game methods, 54 patches.** `PlayerControllerB` is `GameNetcodeStuff.PlayerControllerB`. Coroutine targets are patched on their compiler-generated `MoveNext` (`AccessTools.EnumeratorMoveNext`).
+**45 game methods, 52 patches** (54 before 0.14.1). `PlayerControllerB` is `GameNetcodeStuff.PlayerControllerB`. Coroutine targets are patched on their compiler-generated `MoveNext` (`AccessTools.EnumeratorMoveNext`).
 
 | # | Game method | Patch | Patch method (`CompanyRnD.`) | Why |
 |---|---|---|---|---|
@@ -403,9 +403,7 @@ Generated from the **Release** DLL (0.5.5) with a Mono.Cecil inventory of Harmon
 | 37 | `Shovel::HitShovel` | Postfix | `Weapons/HammerPatch.Postfix` | Breaching Hammer (local holder): sphere-cast ahead and unlock a locked door it hit |
 | 38 | `Shovel::reelUpShovel` (coroutine `MoveNext`) | Transpiler | `VanillaUpgrades/ShovelSwingPatch.Transpiler` | Shovel cooldown track: swing waits shortened via `VanillaUpgrades.Wait` ((stock) copies stay vanilla) |
 | 39 | `StartOfRound::ShipHasLeft` | Postfix | `ShipLeftPatch.Postfix` | Host: close the cancel window on bench research, count down one-moon effects (not when leaving the Company), save and broadcast |
-| 40 | `StartOfRound::Start` | Postfix | `BorrowPatch.Postfix` | Swap the bundle's shader for the game's own copy (bundled one can render pink/invisible); give the Broken robot the Large axle's sounds, icon and carry animation |
-|  | `StartOfRound::Start` | Postfix | `StartPatch.Postfix` | Session start: host loads the R&D save (clients start empty and wait for the host's state), storage/rules/delivery reset, named messages registered |
-|  | `StartOfRound::Start` | Postfix | `BorrowLooksPatch.Postfix` | Usable gear without its own model borrows (and tints) a vanilla item's model once the game's items exist |
+| 40 | `StartOfRound::Start` | Postfix | `StartPatch.Postfix` | One postfix since 0.14.1 (was three), each part in its own try: session start (host loads the R&D save, clients start empty and wait for the host's state; storage/rules/delivery reset; named messages); the stations' shader swap and the Broken robot's borrowed look; usable gear without its own model borrows (and tints) a vanilla item's model |
 | 41 | `StartOfRound::SyncShipUnlockablesClientRpc` | Prefix + Finalizer | `JoinSyncPatch.Prefix` / `.Finalizer` | On a joining player's game (not the host): mark the host's join sync, so the `PlaceShipObject` calls inside it don't count as moves and furniture standing at the Company keeps its record and stays hidden while away; the finalizer always clears the mark |
 | 42 | `StartOfRound::playersFiredGameOver` | Prefix | `FiredPatch.Prefix` | Apply the `[Getting fired]` settings (gear, upgrades, research in progress, orders) |
 | 43 | `StunGrenadeItem::ExplodeStunGrenade` | Prefix (can skip original) | `Weapons/MineArmsPatch.Prefix` | `Priority.First`; Portable Mine only: skip the explosion, host places a real landmine where it lies, item vanishes (returns false). Other grenades run normally |

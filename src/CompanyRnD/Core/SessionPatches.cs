@@ -4,17 +4,31 @@ using HarmonyLib;
 
 namespace CompanyRnD
 {
+    /// <summary>The one StartOfRound.Start postfix at normal priority (0.14.1: it was three). Each part runs on its own, so
+    /// one failing can't stop the others. The modded-weapon list is added later on purpose (WeaponResearch.AddPatch, low
+    /// priority, after other mods' Start postfixes).</summary>
     [HarmonyPatch(typeof(StartOfRound), "Start")]
     internal static class StartPatch
     {
         static void Postfix()
         {
-            if (Net.IsHost) Store.Load(); else Store.S = Store.NewState();
-            CompanyStorage.StartSession();
-            Rules.StartSession();
-            Delivery.StartSession();
-            Net.Init();
-            Runner.LogItemNamesOnce();
+            Step("the session", () =>
+            {
+                if (Net.IsHost) Store.Load(); else Store.S = Store.NewState();
+                CompanyStorage.StartSession();
+                Rules.StartSession();
+                Delivery.StartSession();
+                Net.Init();
+                Runner.LogItemNamesOnce();
+            });
+            Step("the stations' and broken robot's looks", () => { Stations.FixShaders(); BrokenRobotItem.BorrowFromVanilla(); });
+            Step("the usable items' looks", UsableItems.BorrowLooks);
+        }
+
+        static void Step(string what, System.Action a)
+        {
+            try { a(); }
+            catch (System.Exception e) { Plugin.Log.LogError($"Couldn't set up {what} at the start of the lobby: {e}"); }
         }
     }
 

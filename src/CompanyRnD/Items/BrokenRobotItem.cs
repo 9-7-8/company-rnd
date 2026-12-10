@@ -362,11 +362,7 @@ namespace CompanyRnD
         }
     }
 
-    [HarmonyPatch(typeof(StartOfRound), "Start")]
-    internal static class BorrowPatch
-    {
-        static void Postfix() { Stations.FixShaders(); BrokenRobotItem.BorrowFromVanilla(); }
-    }
+    // Stations.FixShaders and BrokenRobotItem.BorrowFromVanilla run from StartPatch (Core/SessionPatches.cs) since 0.14.1.
 }
 
 namespace CompanyRnD
