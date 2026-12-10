@@ -56,6 +56,10 @@ namespace CompanyRnD
                 Effect = "SCPWeapons' chef's knife: stabs like the kitchen knife, and charges up to freeze everything nearby.", Tags = new[] { "blade" } },
             new Weapon { Id = "katana", Name = "Invincible Katana", ItemNames = new[] { "Invincible Katana" }, Damage = 0.1f, Seconds = 0.78f, From = "SCPWeapons",
                 Effect = "SCPWeapons' katana: rarely hurts (1 hit in 10), but blocks most hits on you.", Tags = new[] { "blade" } },
+            // SCPequipment (ProjectSCP; queue 5hs, setting [Other mods] SCPequipmentJailbird): 3 damage and a 4.5 s stun on a
+            // charged hit (its swing takes 0.35 + 0.15 + 0.13 + 0.3 s), then 1 damage a hit until it's recharged.
+            new Weapon { Id = "jailbird", Name = "Jailbird", ItemNames = new[] { "Jailbird" }, Damage = 3f, Seconds = 0.93f, From = "SCPequipment",
+                Effect = "SCPequipment's Jailbird: a charged hit does 3 damage and stuns for 4.5 s; recharge it after each hit.", Tags = new[] { "metal" } },
         };
 
         /// <summary>The curve through the two calibration points: price = a x dps^k.</summary>
@@ -127,8 +131,10 @@ namespace CompanyRnD
                 }
                 if (item == null || have != null) continue;
                 Catalog.Gear.Add(Def(w, item));
+                OtherMods.Foreign.Add(w.Id);
                 Plugin.Log.LogInfo($"{w.From} is installed: added {w.Name} to the research (${PriceOf(w.Damage, w.Seconds)} each once researched)");
             }
+            OtherMods.AddModded(names);
             ScrapMatch.Reset();
         }
 
@@ -136,7 +142,7 @@ namespace CompanyRnD
         internal static class AddPatch
         {
             [HarmonyPriority(Priority.Low)]
-            static void Postfix() => AddModded();
+            static void Postfix() { AddModded(); OtherMods.TakeOffGameStore(); }
         }
     }
 }

@@ -38,6 +38,7 @@ namespace CompanyRnD
         public static bool AddUnlock(string id, string name, string effect, string[] tags, string[] items = null)
         {
             if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(name) || Catalog.Get(id) != null) return false;
+            OtherMods.Foreign.Add(id);
             Catalog.Gear.Add(new GearDef { Id = id, Name = name, Effect = effect ?? "", Tags = tags ?? new string[0], Items = items ?? new string[0], MaxEffect = 1 });
             ScrapMatch.Reset();
             Plugin.Log.LogInfo($"Another mod added a research project: {name} ({id})");
@@ -53,6 +54,7 @@ namespace CompanyRnD
         {
             if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(name) || string.IsNullOrEmpty(spawnItem) || basePrice < 0 || Catalog.Get(id) != null) return false;
             if (requires != null && Catalog.Get(requires) == null) return false;
+            OtherMods.Foreign.Add(id);
             Catalog.Gear.Add(new GearDef { Id = id, Name = name, Effect = effect ?? "", Tags = tags ?? new string[0], Items = items ?? new string[0],
                 MaxEffect = 1, SpawnItem = spawnItem, BasePrice = basePrice, Requires = requires });
             ScrapMatch.Reset();
@@ -78,6 +80,7 @@ namespace CompanyRnD
         {
             if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(name) || Catalog.Get(id) != null) return false;
             if (requires != null && Catalog.Get(requires) == null) return false;
+            OtherMods.Foreign.Add(id);
             Catalog.Gear.Add(new GearDef { Id = id, Name = name, Effect = effect ?? "", Tags = tags ?? new string[0], Items = items ?? new string[0],
                 MaxEffect = UnityEngine.Mathf.Max(0, maxLevel), Requires = requires });
             ScrapMatch.Reset();

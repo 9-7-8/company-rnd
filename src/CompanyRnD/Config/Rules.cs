@@ -110,6 +110,7 @@ namespace CompanyRnD
                     : TrapItems.Names.Contains(name) ? "If off, these can't be packed up. Any you already have can still be researched. The host's setting applies to everyone."
                     : name == BrokenRobotItem.ItemName ? "If off, broken robots don't spawn on moons. If on (and robot repair is on too), every moon has at least one, and they're placed a short walk inside the facility's entrances. Any you already have can still be researched. The host's setting applies to everyone."
                     : "If off, this scrap doesn't spawn on moons. Any you already have can still be researched. The host's setting applies to everyone.");
+            OtherMods.Bind(c);
             c.Save();
             c.SaveOnConfigSet = saveEach;
             c.SettingChanged += (_, __) => LocalChanged();
@@ -159,6 +160,7 @@ namespace CompanyRnD
             var r = new RuleSet { Curve = Plugin.Config2.CostCurveBase.Value, Price = Plugin.Config2.PriceMultiplier.Value };
             foreach (var kv in gearOn) if (!kv.Value.Value) r.OffGear.Add(kv.Key);
             r.OffGear.UnionWith(offByMods);
+            r.OffGear.UnionWith(OtherMods.OffGear);
             foreach (var kv in itemOn) if (!kv.Value.Value) r.OffItems.Add(kv.Key);
             foreach (var gear in tracks)
                 foreach (var t in gear.Value)
@@ -190,7 +192,7 @@ namespace CompanyRnD
         public static void StartSession() => Use(Net.IsHost ? FromConfig() : new RuleSet());
 
         /// <summary>A setting was changed while the game runs (by a config mod). A client's own settings don't count in a lobby.</summary>
-        static void LocalChanged()
+        internal static void LocalChanged()
         {
             if (!Net.IsHost && Net.InSession) return;
             Use(FromConfig());
@@ -203,6 +205,7 @@ namespace CompanyRnD
             ScrapMatch.Reset();
             Codex.Reset(); // which scrap is worth listing depends on what's on
             ApplyScrap();
+            OtherMods.TakeOffGameStore();
         }
 
         public static string ToJson() => JsonConvert.SerializeObject(Current);

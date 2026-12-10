@@ -183,6 +183,7 @@ Generated from the `Bind` calls in `Config/Cfg.cs` (`Cfg`) and `Rules.Bind` (per
 | `Balance` | `PriceMultiplier` | float | `1` | Multiplies every `CRD STORE` gear price (not (stock) copies) |
 | `Balance` | `StartingRobots` | int 1–50 | `1` | Research robots a new game starts with (host's value; a save that already exists keeps its robots) |
 | `Modded scrap` | `ExtraTags` | string | `""` | Extra research tags, e.g. `Golden Spoon=metal; Leaf Blower=air,noisy` |
+| `Other mods` | `SCPequipmentJailbird`, `EliteFlashlight`, `ReservedItemSlots` | bool | `true` | 0.15.0 (queue 5hs): research for those mods when they're installed (see Integrations). Host's setting applies to everyone |
 | `Debug` | `TestLog`, `Commands` | bool | `false` | **Debug builds only** (`#if DEBUG`); absent from Release builds |
 
 Up to 0.3.x the plugin GUID differed; `Plugin.MoveOldConfig` copies the old `*.companyrnd.cfg` over once and renames it `.old`.
@@ -411,7 +412,7 @@ Generated from the **Release** DLL (0.5.5) with a Mono.Cecil inventory of Harmon
 |  | `StunGrenadeItem::ExplodeStunGrenade` | Finalizer | `Weapons/GrenadePatch.Finalizer` | Always clear the frag flag, even if the original throws |
 |  | `StunGrenadeItem::ExplodeStunGrenade` | Postfix | `Weapons/GrenadePatch.Postfix` | Frag Grenade: `Landmine.SpawnExplosion` scaled by level, then vanish. Vanilla Stun grenade: upgraded wider/longer stun |
 | 44 | `StunGrenadeItem::StunExplosion` | Prefix (can skip original) | `Weapons/NoFlashPatch.Prefix` | Skip the stun flash while a Frag Grenade is exploding (returns false only then) |
-| 45 | `Terminal::ParsePlayerSentence` | Prefix (can skip original) | `TerminalCommands.Parse` | Handle `CRD`/`RND` commands and our own CONFIRM/DENY page; returns false (skips the original) only for those, true for everything else |
+| 45 | `Terminal::ParsePlayerSentence` | Prefix (can skip original) | `TerminalCommands.Parse` | Handle `CRD`/`RND` commands and our own CONFIRM/DENY page; returns false (skips the original) only for those, true for everything else Since 0.15.0 it runs before Reserved Item Slot Core (`HarmonyBefore`): while slots are researched, its RESERVED page/purchase is answered here. |
 | 46 | `Terminal::Start` | Postfix | `TerminalCommands.AddToHelp` | Add `CRD STORE` and `RND` to the terminal's HELP page |
 
 Not in Release builds: `Testing/TestLog.cs` adds logging postfixes/prefixes on `EnemyAI.HitEnemyOnLocalClient`, `EnemyAI.KillEnemy`, `EnemyAI.SetEnemyStunned`, `PlayerControllerB.DamagePlayer`, `PlayerControllerB.KillPlayer`, `Landmine.Detonate`, `Landmine.ToggleMineEnabledLocalClient`, `Turret.ToggleTurretEnabledLocalClient`, `DoorLock.UnlockDoor`, `ShotgunItem.ShootGun` and `ShotgunItem.ReloadGunEffectsClientRpc`, and `Testing/DebugCommands.cs` patches `HUDManager.SubmitChat_performed`. These exist only in Debug builds.
@@ -436,6 +437,10 @@ Value changes that are **not** patches: `VanillaUpgrades.Refresh` (every 2 s fro
   - `bool HasCharge(string itemName)`: false for our gear whose battery bar shows cooldown; true for battery guns and anything not ours.
   Used by [Crew Expendable](https://github.com/9-7-8/LC_CrewExpendable).
 - **`CompanyRnD.json`** (scrap tags) and **`CompanyRnD.colours.json`** (robot colours): any plugin can ship them.
+- **Other creators' mods (0.15.0, queue 5hs; `Integration/OtherMods.cs`, `Integration/ReservedSlots.cs`):** each only when installed, each with its own `[Other mods]` setting (on by default; the host's value rides in the rule set as turned-off gear). No extra game patches.
+  - **SCPequipment's Jailbird:** an entry in `WeaponResearch.All` (3 damage per charged hit, a swing of 0.93 s: $98 at the default calibration).
+  - **Elite Flashlight:** project `eliteflashlight` (`Requires = "v_proflashlight"`; a vanilla upgrade as a requirement counts once any step of it is researched, `Research.RequirementMet`), sold in CRD STORE at the item's own price. While on, LethalLib's `Items.RemoveShopItem` takes it off the game's store at every lobby start (LethalLib re-adds removed items whenever a terminal wakes).
+  - **Reserved Item Slots:** project `ris_<slot>` ("Utility belt: <slot>") per slot in `ReservedItemSlotData.allReservedItemSlotData`. The host sets Reserved Item Slot Core's `EnablePurchasingItemSlots` to true in memory only (`SaveOnConfigSet` off around it), so its slots start locked; `Runner` ticks `ReservedSlots.Tick` every 2 s and the host unlocks each researched slot with the mod's own `SendUnlockItemSlotUpdateToServer`. The terminal's RESERVED page (`[[[reservedItemSlotsSelectionList]]]`) and `RESERVED <slot>` are handled in our existing `TextPostProcess` and `ParsePlayerSentence` prefixes, which now run `HarmonyBefore` that mod.
 - **Coroner:** no integration. The mod adds no new cause of death of its own; the Frag Grenade and Portable Mine use the game's landmine explosion.
 - **Lategame Upgrades / More Company:** no code integration; tested alongside them (see the run table). Researched passive upgrades work crew-wide and for good, much like Lategame Upgrades' own upgrades; similar effects stack.
 

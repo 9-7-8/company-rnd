@@ -21,7 +21,7 @@ namespace CompanyRnD
             help.displayText = at >= 0 ? help.displayText.Insert(at, line) : help.displayText.TrimEnd('\n') + "\n\n" + line;
         }
 
-        [HarmonyPrefix, HarmonyPatch("ParsePlayerSentence")]
+        [HarmonyPrefix, HarmonyPatch("ParsePlayerSentence"), HarmonyBefore(ReservedSlots.Guid)]
         static bool Parse(Terminal __instance, ref TerminalNode __result)
         {
             var all = __instance.screenText?.text;
@@ -34,6 +34,8 @@ namespace CompanyRnD
                 if ("deny".StartsWith(typed)) { __result = Node("Order cancelled."); confirmNode = null; return false; }
             }
             confirmNode = null;
+            var refuse = ReservedSlots.Refuse(typed); // 5hs: slots are researched, not sold
+            if (refuse != null) { __result = Node(refuse); return false; }
             var word = typed.Split(' ')[0];
             if (word != "rnd" && word != "crd")
             {
@@ -91,9 +93,11 @@ namespace CompanyRnD
             return sb.ToString();
         }
 
-        [HarmonyPrefix, HarmonyPatch("TextPostProcess")]
+        [HarmonyPrefix, HarmonyPatch("TextPostProcess"), HarmonyBefore(ReservedSlots.Guid)]
         static void StorePage(ref string modifiedDisplayText)
         {
+            try { modifiedDisplayText = ReservedSlots.Page(modifiedDisplayText); } // 5hs: the RESERVED page, before that mod fills it
+            catch (System.Exception e) { Plugin.Log.LogWarning("Couldn't show the reserved slots as research: " + e.Message); }
             if (modifiedDisplayText == null || !modifiedDisplayText.Contains("[buyableItemsList]")) return;
             try { modifiedDisplayText = modifiedDisplayText.Replace("[buyableItemsList]", "[buyableItemsList]" + VanillaStoreLines()); }
             catch (System.Exception e) { Plugin.Log.LogWarning("Couldn't add Company R&D gear to the store page: " + e.Message); }

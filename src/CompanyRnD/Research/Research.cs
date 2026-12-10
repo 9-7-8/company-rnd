@@ -29,12 +29,17 @@ namespace CompanyRnD
         public static int CopiesNeeded(string gearId, string track, int step) =>
             Mathf.Max(1, Mathf.RoundToInt(Mathf.Min(1e6f, Mathf.Pow(Mathf.Max(1f, Rules.Curve(gearId, track)), step - 1))));
 
-        /// <summary>Is what this gear needs first unlocked? Needed gear that's turned off is skipped (what IT needs counts instead).</summary>
+        /// <summary>Is what this gear needs first unlocked? Needed gear that's turned off is skipped (what IT needs counts instead).
+        /// A vanilla item's upgrades have no unlock: there it counts once any step of them is researched (5hs: the Elite
+        /// Flashlight needs the Pro-flashlight upgrade).</summary>
         static bool RequirementMet(GearDef g)
         {
             var need = g.Requires;
             while (need != null && !Rules.On(need)) need = Catalog.Get(need)?.Requires;
-            return need == null || Store.S.Progress(need).Unlocked;
+            if (need == null) return true;
+            var p = Store.S.Progress(need);
+            if (Catalog.Get(need)?.Vanilla == null) return p.Unlocked;
+            return p.EffectLevel > 1 || p.DurationLevel > 0 || p.CooldownLevel > 0 || p.YieldLevel > 0;
         }
 
         /// <summary>Can this project be researched right now? The one place that decides: the bench and the host both ask it.

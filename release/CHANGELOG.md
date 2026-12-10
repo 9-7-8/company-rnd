@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0 (2026-12-09)
+- **New: research for three other mods, when they're installed.** Each has its own setting in `[Other mods]`, on by default; the host's setting applies to everyone.
+  - **SCPequipment:** the Jailbird is a weapon research project; once researched, CRD STORE sells it (priced like the other weapons, from its damage and swing speed). `SCPequipmentJailbird`.
+  - **Elite Flashlight:** the Elite-flashlight is a research project once the Pro-flashlight has been upgraded, then sold in CRD STORE; the game's store stops selling it. `EliteFlashlight`.
+  - **Reserved Item Slots:** each reserved slot (flashlight, walkie, weapon...) is a "Utility belt" research project for the whole crew; the slots start locked and the terminal's RESERVED page points to the research instead of selling them. `ReservedItemSlots`. Off = that mod's own settings decide, as before.
+- A project that needs a vanilla item's upgrade first now counts any researched step of that upgrade.
+
 ## 0.14.1 (2026-12-09)
 - Smaller: the setup at the start of a lobby is one game patch instead of three, and a part that fails no longer stops the others. No change in what you see.
 

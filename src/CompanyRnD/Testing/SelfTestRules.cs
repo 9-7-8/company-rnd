@@ -46,7 +46,7 @@ namespace CompanyRnD
 
             Check("config: every item and upgrade path has its settings", () =>
             {
-                foreach (var g in Catalog.Gear)
+                foreach (var g in Catalog.Gear.Where(x => !OtherMods.Foreign.Contains(x.Id))) // other mods' projects come after the settings file
                 {
                     var sec = Rules.SectionFor(g);
                     if (!Rules.File.TryGetEntry<bool>(sec, "Enabled", out _)) return $"[{sec}] has no Enabled";
@@ -228,7 +228,7 @@ namespace CompanyRnD
 
             CheckWith("passive upgrades: permanent for the whole crew once researched (2026-12-05)", () =>
             {
-                var gear = Kits.Passive.ToList();
+                var gear = Kits.Passive.Where(x => !OtherMods.Foreign.Contains(x.Id)).ToList();
                 if (gear.Count != 9) return $"{gear.Count} passive upgrades, expected 9";
                 var term = UnityEngine.Object.FindObjectOfType<Terminal>();
                 foreach (var g in gear)

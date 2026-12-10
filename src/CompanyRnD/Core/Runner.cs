@@ -29,7 +29,7 @@ namespace CompanyRnD
 
         void Update()
         {
-            if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); }
+            if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); ReservedSlots.Tick(); }
             ResearchHints.Tick(Local);
             TestLog.TickHeld(Local);
             // Headlamp on/off and effects list keys (not while typing in chat, at the terminal or in the bench menu)

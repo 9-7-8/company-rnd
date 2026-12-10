@@ -1,0 +1,50 @@
+save_guard: snapshot taken (113 files)
+Memory available: 5740 MB
+Blame Finder added for this run
+Core essentials: all there
+Starting Lethal Company (RnD-SelfTest) for the self-test...
+ALL PASSED: 32 passed, 0 failed  (2026-12-09 22:49:50, Company R&D 0.15.0)
+PASS  host  (in the ship, save RnDSelfTest, host=True)
+NOTE  weapon prices: a = 21.80, k = 1.286; shovel $30, shotgun $666; WiseWeapons not installed, SCPWeapons not installed
+PASS  weapons: the curve goes through the shovel ($30) and the shotgun ($666)
+PASS  weapons: faster or harder hitting weapons cost more
+PASS  weapons: shells cost Buyable Shotgun Plus's shell price
+PASS  weapons: the Company Shotgun costs the Buyable Shotgun's price
+PASS  weapons: every weapon that's installed is a research project, and no others
+PASS  weapons: each one's item exists in the game
+PASS  weapons: not in CRD STORE before they're researched
+NOTE  weapon knife: Company Knife, $65, gives Kitchen knife
+PASS  weapons: knife is in CRD STORE once researched, at its price, for one item a purchase
+NOTE  weapon shells: Shotgun Shells, $20, gives Ammo
+PASS  weapons: shells is in CRD STORE once researched, at its price, for one item a purchase
+NOTE  weapon jailbird: Jailbird, $98, gives Jailbird
+PASS  weapons: jailbird is in CRD STORE once researched, at its price, for one item a purchase
+NOTE  weapon shotgun: Company Shotgun, $666, gives Shotgun
+PASS  weapons: shotgun is in CRD STORE once researched, at its price, for one item a purchase
+PASS  weapons: up to the store's most each purchase, as often as you like
+PASS  weapons: knife comes out as Kitchen knife
+PASS  weapons: the knife is a real knife
+PASS  weapons: shells comes out as Ammo
+PASS  weapons: jailbird comes out as Jailbird
+NOTE  Elite Flashlight installed; SCPequipment installed
+PASS  elite flashlight: a research project that needs the Pro-flashlight upgrade first
+PASS  elite flashlight: can't be researched before the Pro-flashlight upgrade
+PASS  elite flashlight: can be researched once the Pro-flashlight is upgraded
+PASS  elite flashlight: not on the game's store page
+PASS  elite flashlight: the game's BUY no longer knows it
+PASS  elite flashlight: not in CRD STORE before it's researched
+PASS  elite flashlight: in CRD STORE once researched, as the Elite-flashlight
+NOTE  elite flashlight: $50
+PASS  elite flashlight: comes out as the real item
+NOTE  Reserved Item Slots installed
+NOTE  reserved slots: Utility belt: Flashlight
+PASS  reserved slots: a Utility belt project for each slot
+PASS  reserved slots: the setting is on, so they're researched
+PASS  reserved slots: the RESERVED page lists them as research, with no price
+PASS  reserved slots: RESERVED [slot] doesn't sell one
+PASS  reserved slots: locked before they're researched
+PASS  reserved slots: researching Utility belt: Flashlight unlocks that slot (and only that one)
+PASS  no Company R&D errors in the log
+save_guard: putting back LCGeneralSaveData (changed)
+save_guard: putting back RnDSelfTest (changed)
+save_guard: all 113 of the player's files match the snapshot (2 put back)
