@@ -44,9 +44,44 @@ namespace CompanyRnD
                 }
             }
             else Note("API: robot 0 was busy, so the project wasn't researched");
+            // 0.18.0 (api review A3, A5): projects by id or name, what an item feeds, setting a level, a section
+            Check("API: HasProject by id and by name, not a missing one", () => !Api.HasProject(id) ? "id not found"
+                : !Api.HasProject("self-test UNLOCK") ? "name not found" : Api.HasProject("no_such_project") ? "a missing one was found" : null);
+            Check("API: ProjectsFedBy lists the project for the scrap it names", () => Api.ProjectsFedBy(scrap).Contains(id) ? null : "got " + string.Join(",", Api.ProjectsFedBy(scrap)));
+            Check("API: SetLevel locks and unlocks; refuses vanilla upgrades", () =>
+                !Api.SetLevel(id, 0) || Api.IsResearched(id) ? "0 didn't lock it"
+                : !Api.SetLevel(id, 1) || !Api.IsResearched(id) ? "1 didn't unlock it"
+                : Api.SetLevel("v_shovel", 2) ? "a vanilla upgrade was accepted" : null);
+            Check("API: SetSection moves a project between RND PROJECTS sections", () =>
+                !Api.SetSection(id, "defense") ? "refused" : ProjectsPage.SectionOf(Catalog.Get(id)) != ProjectsPage.Defense ? "not moved"
+                : Api.SetSection(id, "nowhere") ? "a made-up section was accepted" : null);
+            ProjectsPage.Chosen.Remove(id);
+            ProjectsPageChecks();
             Catalog.Gear.RemoveAll(g => g.Id == id || g.Id == itemId);
             Store.S.Gear.Remove(id); Store.S.Gear.Remove(itemId);
             ScrapMatch.Reset();
+        }
+
+        /// <summary>RND PROJECTS (queue item 20): three sections, the shovel under offense with a DAMAGE column whose rows
+        /// are real scrap, one item on its own, lines that fit the terminal. The whole page goes to a file for a look.</summary>
+        static void ProjectsPageChecks()
+        {
+            var page = ProjectsPage.Text("");
+            int off = page.IndexOf("== OFFENSE =="), def = page.IndexOf("== DEFENSE =="), gear = page.IndexOf("== GEAR ==");
+            Check("RND PROJECTS: offense, defense and gear sections, in that order", () => off < 0 || def < off || gear < def ? $"at {off}, {def}, {gear}" : null);
+            var lines = page.Split('\n');
+            int sh = System.Array.IndexOf(lines, "SHOVEL");
+            Check("RND PROJECTS: the shovel is under offense, with a DAMAGE column and scrap rows", () =>
+                sh < 0 ? "no SHOVEL heading" : page.IndexOf("\nSHOVEL\n") > def ? "not under offense"
+                : !lines.Skip(sh).Take(4).Any(l => l.StartsWith("SCRAP") && l.Contains("DAMAGE")) ? "no DAMAGE column"
+                : !lines.Skip(sh + 2).TakeWhile(l => l.Trim() != "").Any(l => l.Contains(" X")) ? "no scrap rows" : null);
+            Check("RND PROJECTS: every line fits the terminal (51 characters)", () =>
+                lines.Where(l => l.TrimEnd().Length > 51).Select(l => l.TrimEnd()).FirstOrDefault());
+            var one = ProjectsPage.Text("shovel");
+            Check("RND PROJECTS SHOVEL: only the shovel", () => !one.Contains("\nSHOVEL\n") || one.Contains("== DEFENSE ==") ? one.Substring(0, System.Math.Min(200, one.Length)) : null);
+            Check("RND PROJECTS DEFENSE: only defense", () => ProjectsPage.Text("defense") is var d && d.Contains("== DEFENSE ==") && !d.Contains("== OFFENSE ==") ? null : "wrong sections");
+            try { System.IO.File.WriteAllText(System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-projects-page.txt"), page); } catch { }
+            Note($"RND PROJECTS: {lines.Length} lines; the page is in BepInEx/CompanyRnD-projects-page.txt");
         }
     }
 }

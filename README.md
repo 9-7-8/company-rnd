@@ -153,6 +153,7 @@ With `[Upgrades] BuyStockVersion = true`, `CRD STORE` also sells an un-upgraded 
 | `STORE`, `BUY <name> <amount>`, `<name>` | 0.11.0 (queue 5ec): unlocked gear (not the (stock) copies) is listed on the game's STORE page (`Terminal.TextPostProcess` prefix: our lines go after the `[buyableItemsList]` token, marked "(Company R&D)"), and typing its name, with or without `buy`, opens CRD STORE's confirm page and order path (never the game's `buyableItemsList` indexes). Only when nothing of the game's matches: after `buy`, no buyable item or `buy` noun starts like it; without `buy`, no keyword at all |
 | `CRD SCRAP` / `CRD SCRAP <name> <amount>` | 0.10.0 (queue 5hf): buy scrap for research at `PriceTimes` (10) x its top value (`maxValue` x the game's 0.4); the list is `[Scrap store] Listed` (PickedUp default / Sold / Researched / SoldOrResearched / All / Off; the host notes held scrap every 2 s, sold scrap in a `DepositItemsDesk.SellItemsOnServer` prefix, researched scrap when a robot starts on it, all saved per save). `Shop/ScrapShop.cs`; orders wait in `Delivery.ScrapOrders` and only board the dropship at the Company, with a normal value roll. The Broken robot is never sold |
 | `RND` | The list of pages |
+| `RND PROJECTS` / `RND PROJECTS OFFENSE`, `DEFENSE`, `GEAR` / `RND PROJECTS <name>` | 0.18.0 (queue item 20, `Ui/ProjectsPage.cs`): every research project in three sections by what it improves (offense hurts monsters; defense keeps the crew alive or holds monsters off without hurting them; gear is neither, like the TZP-Inhalant, walkie-talkie or flashlight). A heading per item, and under it a table: a row per kind of scrap that researches it (from the game's loaded item list, modded scrap included, matched the way the bench does: `Catalog.GearFedBy`), a column per stat (DAMAGE, SPEED, USES, AMOUNT, UNLOCK...), `X` where that scrap improves that stat. Capped stats are named above the table; before an unlock the other stats show `.`. It lists scrap nobody has held at a bench yet (the page is for planning what to find), so it ignores `Spoilers`. Other mods' projects go in the section they set with `Api.SetSection`, else one guessed from their name and effect. If the whole list is too long for the terminal's text (about 12,000 letters), it lists the headings and asks for a section or an item |
 | `RND STATUS` | Robots, what each is researching or making, and gear ready to take |
 | `RND UNLOCKED` | Researched gear with level, duration, price and how many are ready; passive upgrades show as permanent |
 | `RND ITEMS` | Which scrap researches into what, and which moons it turns up on (only scrap used at a bench, unless `Spoilers = true`) |
@@ -322,7 +323,7 @@ One namespace (`CompanyRnD`) throughout; folders are only for finding things, so
 | | `Mover.cs`, `PaintShop.cs` | Moving a station; in-game robot painting |
 | `Company/` | `CompanyStorage.cs`, `CompanyDecor.cs` | Items and furniture kept at the Company |
 | `Shop/` | `Shop.cs`, `Delivery.cs`, `Kits.cs` | `CRD STORE` orders; dropship delivery; kit items for passive gear (no longer sold since 2026-12-05; kept registered so old saves load) |
-| `Ui/` | `TerminalCommands.cs`, `Codex.cs` | Terminal pages, codex and moon tables |
+| `Ui/` | `TerminalCommands.cs`, `ProjectsPage.cs`, `Codex.cs` | Terminal pages (RND PROJECTS in its own file), codex and moon tables |
 | | `TerminalMenu.cs`, `Keys.cs`, `MenuInputPatches.cs` | Bench menu UI, key labels from the player's bindings, Esc/jump/crouch while it's open |
 | | `HoverTipPatch.cs`, `EffectsHud.cs` | Crosshair prompt; effects list |
 | `Effects/` | `Effects.cs`, `GearEffects.cs` | Effect levels per player, damage patch; passive gear effects run each frame |
@@ -334,7 +335,7 @@ One namespace (`CompanyRnD`) throughout; folders are only for finding things, so
 | `Weapons/` | `Weapons.cs`, `Weapons.Hammer.cs`, `Weapons.Grenades.cs`, `Weapons.BatteryGuns.cs` | Weapon clones; Breaching Hammer; Frag Grenade, Stun grenade upgrade and Portable Mine; battery guns |
 | | `ExactCharge.cs`, `FreezeRay.cs` | A battery gun's exact charge between syncs; freeze and shatter |
 | `Upgrades/` | `VanillaUpgrades.cs`, `VanillaUpgrades.Cooldowns.cs`, `VanillaUpgrades.Shotgun.cs` | Vanilla upgrade levels, refresh and (stock) copies; cooldown patches and transpilers; shotgun shells and damage |
-| `Integration/` | `Api.cs` | Public read-only API for other mods |
+| `Integration/` | `Api.cs` | Public API for other mods |
 | `Testing/` | `NoTestLogInRelease.cs` | Release-only no-op `TestLog` so shared code compiles without test code |
 | | `SelfTest*.cs`, `TestLog.cs`, `DebugCommands.cs` | **Debug builds only** (removed from Release by the csproj) |
 
@@ -441,6 +442,11 @@ Value changes that are **not** patches: `VanillaUpgrades.Refresh` (every 2 s fro
   - `bool TurnOff(string id, bool off)` (0.14.0): turns any project off (or back on) as if its setting were off; the host's call counts and is sent to the clients. Progress comes back when it's on again. `bool IsOn(string id)` reads it.
   - A project added with no tags and no items gets its share of scrap from the even spread (0.14.0): the average number of kinds of scrap per project.
   - `bool IsResearched(string id)`: has the crew researched that project (on a client, the host's research as last sent).
+  - `bool HasProject(string idOrName)` (0.18.0): is there a project with that id, or that name (letters and digits, case ignored)? Turned-off projects count, unlike `IsOn`.
+  - `string[] ProjectsFedBy(string itemName)` (0.18.0): the ids of the projects (turned on) that item can research at a bench, the same list the bench offers.
+  - `bool SetLevel(string id, int level)` (0.18.0, host only): 0 = locked, 1 = unlocked, higher = effect level (capped); saved and sent to everyone. False on clients, for unknown ids, robot repair and vanilla upgrades. For admin/debug commands and other mods' self-tests.
+  - `bool SetSection(string id, string section)` (0.18.0): `offense`, `defense` or `gear`, the section `RND PROJECTS` lists another mod's project in.
+  - **Company storage** (0.18.0, for mods that keep their own things at the Company, like Pegasus): `bool AtCompany`; `bool KeepsItemsAtCompany` (always true for now: read it rather than assume it); `bool KeepsStorageWhenFired` (the `Getting fired` / `KeepScrap` setting); `event Action StorageRestored` (host only, once a visit, after the stored items are put back about 1.5 s after the Company loads, also when there was nothing to put back or putting back failed); `event Action<bool> StorageFired` (host only, when the crew is fired, after the storage is dealt with; the argument says whether it was kept). Each handler is called on its own, so one mod's error doesn't stop the others.
   - `string[] GetCarriedGear(bool includeLocked)`: item names of carried gear as `CRD STORE` sells it (turned on; unlocked unless `includeLocked`).
   - `int GetPrice(string itemName)`: current `CRD STORE` price, 0 if not carried gear.
   - `bool HasCharge(string itemName)`: false for our gear whose battery bar shows cooldown; true for battery guns and anything not ours.

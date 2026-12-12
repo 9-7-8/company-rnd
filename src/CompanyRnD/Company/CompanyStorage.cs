@@ -77,8 +77,16 @@ namespace CompanyRnD
             if (sor == null) return;
             // as soon as the Company map is loaded (everyone has loaded it before the ship comes down), so it's
             // already there as you land; a short wait lets the map settle first
-            if (!restoredThisVisit) { if (arrivedAt < 0f) arrivedAt = Time.time; if (Time.time - arrivedAt > 1.5f) { restoredThisVisit = true; Restore(); } }
+            if (!restoredThisVisit) { if (arrivedAt < 0f) arrivedAt = Time.time; if (Time.time - arrivedAt > 1.5f) { restoredThisVisit = true; PutBack(); } }
             if (sor.shipHasLanded) OpenDropship();
+        }
+
+        /// <summary>Puts the items back, then tells other mods (Api.StorageRestored), even if putting back failed.</summary>
+        static void PutBack()
+        {
+            try { Restore(); }
+            catch (System.Exception e) { Plugin.Log.LogWarning("Company storage: couldn't put everything back: " + e.Message); }
+            Api.RaiseStorageRestored();
         }
 
         static void Restore()
@@ -125,9 +133,9 @@ namespace CompanyRnD
 
         public static void OnFired()
         {
-            if (Plugin.Config2.KeepScrap.Value) return;
-            Store.S.StoredItems.Clear();
-            unsaved = null;
+            bool kept = Plugin.Config2.KeepScrap.Value;
+            if (!kept) { Store.S.StoredItems.Clear(); unsaved = null; }
+            Api.RaiseStorageFired(kept);
         }
     }
 

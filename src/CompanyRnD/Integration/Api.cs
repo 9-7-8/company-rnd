@@ -3,8 +3,8 @@ using System.Linq;
 
 namespace CompanyRnD
 {
-    /// <summary>For other mods: what gear there is to carry, and what it costs. It only reads; nothing here changes the
-    /// game. Call it on the host, whose research and settings count, once a save is loaded. Names and parameters here won't
+    /// <summary>For other mods: what gear there is to carry and what it costs, research projects to add, and the Company
+    /// storage. Call it on the host, whose research and settings count, once a save is loaded. Names and parameters here won't
     /// change, so it's safe to find them by reflection ("CompanyRnD.Api").</summary>
     public static class Api
     {
@@ -129,6 +129,91 @@ namespace CompanyRnD
 
         /// <summary>Has the crew researched this project? On a client this is the host's research, as last sent.</summary>
         public static bool IsResearched(string id) => id != null && Store.S.Gear.TryGetValue(id, out var p) && p != null && p.Unlocked;
+
+        // ---------------- the Company storage (0.18.0, api review A2) ----------------
+
+        /// <summary>Is the ship at the Company now (the Company moon is loaded)? Items left outside the ship here are kept
+        /// while <see cref="KeepsItemsAtCompany"/> is true. The same answer on every player's game.</summary>
+        public static bool AtCompany => Research.AtCompany;
+
+        /// <summary>Does Company R&amp;D keep what's left outside the ship at the Company, and put it back on the next visit?
+        /// Always true in this version; read it rather than assume it, in case a later version adds a switch.</summary>
+        public static bool KeepsItemsAtCompany => true;
+
+        /// <summary>Is what's stored at the Company kept when the crew is fired? Company R&amp;D's "Getting fired" / KeepScrap
+        /// setting; the host's is the one that counts.</summary>
+        public static bool KeepsStorageWhenFired => Plugin.Config2 == null || Plugin.Config2.KeepScrap.Value;
+
+        /// <summary>Host only: raised once a visit, when Company R&amp;D has put back the items left at the Company (about 1.5 s
+        /// after the Company has loaded, before the ship lands), also when there was nothing to put back. Put back your own
+        /// things here instead of waiting a guessed time. Never raised on clients.</summary>
+        public static event System.Action StorageRestored;
+
+        /// <summary>Host only: raised when the crew is fired, after Company R&amp;D has dealt with its storage. The argument says
+        /// whether what's stored at the Company is kept (<see cref="KeepsStorageWhenFired"/>). Never raised on clients.</summary>
+        public static event System.Action<bool> StorageFired;
+
+        internal static void RaiseStorageRestored() => Raise(StorageRestored, "StorageRestored", h => h());
+        internal static void RaiseStorageFired(bool kept) => Raise(StorageFired, "StorageFired", h => h(kept));
+
+        /// <summary>Calls each handler on its own, so one mod's error doesn't stop the others.</summary>
+        static void Raise<T>(T handlers, string name, System.Action<T> call) where T : System.Delegate
+        {
+            if (handlers == null) return;
+            foreach (var d in handlers.GetInvocationList())
+            {
+                try { call((T)d); }
+                catch (System.Exception e) { Plugin.Log.LogWarning($"Another mod's {name} handler failed: {e.GetBaseException().Message}"); }
+            }
+        }
+
+        // ---------------- projects (0.18.0, api review A3 and A5) ----------------
+
+        /// <summary>Is there a research project with this id, or with this name (letters and digits only, case ignored, so
+        /// "Swimming Lessons" and "swimming-lessons" are the same)? Unlike <see cref="IsOn"/> it doesn't care whether the
+        /// project is turned off: "missing" and "off" are different answers here.</summary>
+        public static bool HasProject(string idOrName)
+        {
+            if (string.IsNullOrEmpty(idOrName)) return false;
+            if (Catalog.Get(idOrName) != null) return true;
+            var n = Catalog.Norm(idOrName);
+            return n.Length > 0 && Catalog.Gear.Any(g => Catalog.Norm(g.Name) == n || (g.Vanilla != null && Catalog.Norm(g.Vanilla) == n));
+        }
+
+        /// <summary>The ids of the projects (turned on) that this item can research at a bench: by name, by tag, by its closest
+        /// vanilla scrap, after the even spread. The same list the bench offers. Empty if none.</summary>
+        public static string[] ProjectsFedBy(string itemName) =>
+            string.IsNullOrEmpty(itemName) ? new string[0] : Catalog.GearFedBy(itemName).Select(g => g.Id).ToArray();
+
+        /// <summary>Host only: sets how far a project is researched, for admin or debug commands and tests. 0 = not
+        /// researched (locked again); 1 = unlocked; higher numbers are effect levels (the same numbers <see cref="GetLevel"/>
+        /// gives with the default settings), never past the project's cap. Saved and sent to every player. False on a
+        /// client, for an unknown id, for robot repair, and for upgrades of the game's own items (they have no unlock).</summary>
+        public static bool SetLevel(string id, int level)
+        {
+            var g = id != null ? Catalog.Get(id) : null;
+            if (!Net.IsHost || g == null || g.Id == "robot" || g.Vanilla != null) return false;
+            var p = Store.S.Progress(id);
+            level = UnityEngine.Mathf.Max(0, level);
+            if (g.MaxEffect > 0) level = UnityEngine.Mathf.Min(level, g.MaxEffect);
+            p.Unlocked = level > 0;
+            p.EffectLevel = UnityEngine.Mathf.Max(1, level);
+            p.EffectCopies = 0;
+            Store.Save(); Net.BroadcastState();
+            return true;
+        }
+
+        /// <summary>Which section RND PROJECTS lists another mod's project in: "offense" (hurts or kills monsters), "defense"
+        /// (keeps the crew alive, or holds monsters off without hurting them) or "gear" (neither). Without it, the section is
+        /// guessed from the project's name and effect. False for an unknown id or section.</summary>
+        public static bool SetSection(string id, string section)
+        {
+            section = (section ?? "").Trim().ToLowerInvariant();
+            if (section == "offence") section = ProjectsPage.Offense;
+            if (id == null || Catalog.Get(id) == null || (section != ProjectsPage.Offense && section != ProjectsPage.Defense && section != ProjectsPage.Gear)) return false;
+            ProjectsPage.Chosen[id] = section;
+            return true;
+        }
 
         static readonly HashSet<string> levelsByMods = new HashSet<string>();
 

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace CompanyRnD
 {
     /// <summary>Company R&D on the ship terminal, listed under HELP: CRD STORE, which sells gear (delivered by dropship),
-    /// and the read-only pages RND (the list), RND STATUS, RND UNLOCKED, RND ITEMS... CRD and RND both work for all of
+    /// and the read-only pages RND (the list), RND PROJECTS, RND STATUS, RND UNLOCKED, RND ITEMS... CRD and RND both work for all of
     /// them. Starting research still happens at the bench.</summary>
     [HarmonyPatch(typeof(Terminal))]
     internal static class TerminalCommands
@@ -198,6 +198,8 @@ namespace CompanyRnD
         {
             TestLog.Log("TERMINAL", $"page=\"rnd {sub}\"");
             if (sub == "store") return StorePage();
+            if (sub == "projects" || sub.StartsWith("projects ")) return ProjectsPage.Text(sub.Substring(8)); // queue item 20
+            if (sub == "project" || sub.StartsWith("project ")) return ProjectsPage.Text(sub.Substring(7));
             var S = Store.S;
             var sb = new StringBuilder();
             switch (sub)
@@ -323,6 +325,7 @@ namespace CompanyRnD
                     sb.AppendLine(">CRD STORE\nBuy gear, delivered by dropship.\n");
                     sb.AppendLine(">CRD SCRAP\nBuy scrap for research, delivered at the Company.\n");
                     sb.AppendLine(">RND STATUS\nYour research robots and what they're working on.\n");
+                    sb.AppendLine(">RND PROJECTS\nEvery project by what it improves, and the scrap\nthat improves each stat.\n");
                     sb.AppendLine(">RND UNLOCKED\nGear you've researched, with level and duration.\n");
                     sb.AppendLine(">RND ITEMS\nWhich scrap researches into what, and where it's found.\n");
                     sb.AppendLine(">RND MOONS\nWhich moons hold research scrap.\n");
