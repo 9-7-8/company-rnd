@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.18.1 (2026-12-12)
+- **`RND PROJECTS` follows the `Spoilers` setting**, like `RND ITEMS` and the bench. With Spoilers off (the default), only scrap your crew has held at a bench is named, and only projects that scrap feeds or that you've researched; the rest show as ??? with how many more there are to discover. With Spoilers on, it lists everything, as before. Each player's own setting counts.
+
 ## 0.18.0 (2026-12-12)
 - **New terminal page: `RND PROJECTS`.** Every research project, in three sections by what it improves: offense, defense and gear. Each item has a table of the scrap that improves each of its stats (damage, speed, uses...), built from the scrap actually in your game, modded scrap included. `RND PROJECTS OFFENSE` (or `DEFENSE`, `GEAR`) shows one section, `RND PROJECTS SHOVEL` one item.
 - **For other mods:** `Api.AtCompany`, `KeepsItemsAtCompany`, `KeepsStorageWhenFired`, and the events `StorageRestored` and `StorageFired`, so mods that keep their own things at the Company don't have to guess when Company R&D has put its items back; `Api.HasProject`, `ProjectsFedBy`, `SetLevel` and `SetSection`.

@@ -38,7 +38,7 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 **Find more robots:** every moon has at least one broken robot, waiting a short walk inside the facility entrance, so you'll run into it on your way in. Repair it and your base gets another robot.
 
 ## How it works
-1. **Find the scrap you want.** The terminal (`RND`) shows which scrap researches into what, and which moons it turns up on. `RND PROJECTS` lists every project by what it improves (offense, defense, gear), with a table of the scrap that improves each stat.
+1. **Find the scrap you want.** The terminal (`RND`) shows which scrap researches into what, and which moons it turns up on. `RND PROJECTS` lists every project by what it improves (offense, defense, gear), with a table of the scrap that improves each stat (with `Spoilers` off, the default, only scrap your crew has held at a bench is named).
 2. **Put it on a research bench.** At the Company, hold the scrap and look at an idle bench: **E** puts it down, **R** picks what it goes towards. The scrap is the price; there's no credit fee, and you can take it back the same day.
 3. **It's done on deadline day.** Research finishes on the next 100% buying day. Walk up to the robot and press **E** to see what it made, and it celebrates.
 4. **Get the gear:** upgrades like Plating and Featherfall are yours for good the moment you see the result. Gear you carry: buy it with ship credits from `CRD STORE` on the terminal and it comes by **dropship**, or let a robot **make** it for free by the next deadline.

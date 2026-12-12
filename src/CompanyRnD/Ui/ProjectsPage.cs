@@ -13,7 +13,11 @@ namespace CompanyRnD
     /// the bench uses (Catalog.GearFedBy: names, tags, closest match, the even spread), so the page and the bench agree.
     /// Any scrap that feeds a project can research any of its stats, so a row's marks differ only where a stat is capped,
     /// turned off, or (for gear not unlocked yet) waits for the unlock.
-    /// It lists every scrap, also ones nobody has held at a bench yet: the page exists to say what to go and find.</summary>
+    /// Spoilers (0.18.1, her words: "Rnd projects should follow spoilers"): the same rule as RND ITEMS, the bench and the
+    /// codex. With the player's own [Interface] Spoilers on, it lists every scrap and every project. Off (the default), a
+    /// scrap is named only once the crew has held it at a bench (the save's SeenItems: the host's, sent to every player),
+    /// and a project only once such scrap feeds it or it has been researched; the rest show as ??? with how many more there
+    /// are to discover. Spoilers is each player's own setting (it isn't one of the host's rules), as on the other pages.</summary>
     internal static class ProjectsPage
     {
         internal const string Offense = "offense", Defense = "defense", Gear = "gear";
@@ -120,13 +124,38 @@ namespace CompanyRnD
             return byGear;
         }
 
+        static bool Spoil => Plugin.Config2?.Spoilers?.Value ?? false;
+
+        /// <summary>A scrap the crew has held at a bench (RND ITEMS' rule).</summary>
+        static bool Seen(string item) => Store.S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(item));
+
+        /// <summary>Projects the player may see with Spoilers off: fed by scrap the crew has held at a bench, or researched
+        /// at all (unlocked, or any level of a vanilla item's upgrade). Null = every project (Spoilers on).</summary>
+        static HashSet<string> KnownIds()
+        {
+            if (Spoil) return null;
+            var ids = new HashSet<string>(Store.S.SeenItems.SelectMany(Catalog.GearFedBy).Select(g => g.Id));
+            foreach (var kv in Store.S.Gear)
+            {
+                var p = kv.Value;
+                if (p != null && (p.Unlocked || p.EffectLevel > 1 || p.DurationLevel > 0 || p.CooldownLevel > 0 || p.YieldLevel > 0)) ids.Add(kv.Key);
+            }
+            return ids;
+        }
+
+        static string MoreProjects(int n) => $"??? {n} more project{(n == 1 ? "" : "s")} to discover.";
+
         const int Width = 48; // characters a terminal line holds, with a little to spare
 
         /// <summary>The page for "rnd projects [offense|defense|gear|name]".</summary>
         internal static string Text(string query)
         {
             query = (query ?? "").Trim();
-            var all = Catalog.Active.Where(g => g.Id != "robot").ToList();
+            var everything = Catalog.Active.Where(g => g.Id != "robot").ToList();
+            var known = KnownIds();
+            // with Spoilers off, projects not found yet are only counted (and can't be looked up by name)
+            var all = known == null ? everything : everything.Where(g => known.Contains(g.Id)).ToList();
+            var hiddenIn = everything.Except(all).GroupBy(SectionOf).ToDictionary(x => x.Key, x => x.Count());
             var sb = new StringBuilder();
             List<string> sections = Order.ToList();
             List<GearDef> only = null;
@@ -141,6 +170,7 @@ namespace CompanyRnD
                 if (only.Count == 0) return $"No research project matches \"{query}\".\n\nType RND PROJECTS for the list.";
             }
 
+            int Hidden(string section) => only == null && hiddenIn.TryGetValue(section, out var n) ? n : 0;
             sb.AppendLine("COMPANY R&D: PROJECTS\n");
             if (only == null && q == "")
             {
@@ -148,15 +178,22 @@ namespace CompanyRnD
                 sb.AppendLine("researches it. X = that scrap improves that stat.");
                 sb.AppendLine("Type RND PROJECTS OFFENSE, DEFENSE or GEAR for one");
                 sb.AppendLine("section, or RND PROJECTS <name> for one item.\n");
+                if (known != null)
+                {
+                    sb.AppendLine("Spoilers are off: only scrap your crew has held");
+                    sb.AppendLine("at a bench is named. The rest shows as ???.\n");
+                }
             }
             var fed = FedBy();
             var body = new StringBuilder();
             foreach (var section in sections)
             {
                 var list = (only ?? all).Where(g => SectionOf(g) == section).OrderBy(Heading, StringComparer.Ordinal).ToList();
-                if (list.Count == 0) continue;
+                int hidden = Hidden(section);
+                if (list.Count == 0 && hidden == 0) continue;
                 body.AppendLine($"== {section.ToUpperInvariant()} ==\n");
-                foreach (var g in list) Item(body, g, fed.TryGetValue(g.Id, out var l) ? l : new List<string>());
+                foreach (var g in list) Item(body, g, fed.TryGetValue(g.Id, out var l) ? l : new List<string>(), known);
+                if (hidden > 0) body.AppendLine(MoreProjects(hidden) + "\n");
             }
             // The terminal's text can only draw so many letters (Unity's 65,000-vertex limit, about 16,000 letters; spaces
             // don't count). A big modpack's whole list can pass that: then the page lists the headings instead.
@@ -167,9 +204,12 @@ namespace CompanyRnD
                 foreach (var section in sections)
                 {
                     var names = (only ?? all).Where(g => SectionOf(g) == section).Select(Heading).OrderBy(x => x, StringComparer.Ordinal).ToList();
-                    if (names.Count == 0) continue;
+                    int hidden = Hidden(section);
+                    if (names.Count == 0 && hidden == 0) continue;
                     sb.AppendLine($">RND PROJECTS {section.ToUpperInvariant()}");
-                    sb.AppendLine(Wrap(string.Join(", ", names)) + "\n");
+                    if (names.Count > 0) sb.AppendLine(Wrap(string.Join(", ", names)));
+                    if (hidden > 0) sb.AppendLine(MoreProjects(hidden));
+                    sb.AppendLine();
                 }
                 sb.AppendLine("Or RND PROJECTS <name>, e.g. RND PROJECTS SHOVEL.");
                 return sb.ToString().TrimEnd();
@@ -193,18 +233,24 @@ namespace CompanyRnD
             return string.Join("\n", lines);
         }
 
-        static void Item(StringBuilder sb, GearDef g, List<string> scrap)
+        static void Item(StringBuilder sb, GearDef g, List<string> scrap, HashSet<string> known)
         {
             sb.AppendLine(Heading(g));
             var p = Store.S.Gear.TryGetValue(g.Id, out var have) && have != null ? have : new GearProgress();
             bool unlocked = g.Vanilla != null || p.Unlocked;
-            if (!RequirementOk(g)) sb.AppendLine($"Needs {Catalog.Get(g.Requires)?.Name ?? g.Requires} first.");
+            if (!RequirementOk(g))
+                sb.AppendLine($"Needs {(known == null || known.Contains(g.Requires) ? Catalog.Get(g.Requires)?.Name ?? g.Requires : "???")} first.");
             var tracks = Tracks(g);
             var capped = tracks.Where(t => Capped(g, t, unlocked)).ToList();
             var open = tracks.Except(capped).ToList();
             if (capped.Count > 0) sb.AppendLine("At its limit: " + string.Join(", ", capped.Select(t => Label(g, t))) + ".");
             if (open.Count == 0) { sb.AppendLine(tracks.Count == 0 ? "Nothing to research." : "Fully researched."); sb.AppendLine(); return; }
             if (scrap.Count == 0) { sb.AppendLine("No scrap in this game researches it."); sb.AppendLine(); return; }
+            // Spoilers off: scrap nobody has held at a bench yet is only counted
+            int unseen = 0;
+            if (known != null) { int all = scrap.Count; scrap = scrap.Where(Seen).ToList(); unseen = all - scrap.Count; }
+            string more = $"??? {unseen} more scrap to discover.";
+            if (scrap.Count == 0) { sb.AppendLine(more); sb.AppendLine(); return; }
 
             const int col = 7;
             int nameWidth = Math.Max(14, Width - col * open.Count);
@@ -223,6 +269,7 @@ namespace CompanyRnD
                 }
                 sb.AppendLine();
             }
+            if (unseen > 0) sb.AppendLine(more);
             if (!unlocked && open.Count > 1) sb.AppendLine(". = after the unlock.");
             sb.AppendLine();
         }
