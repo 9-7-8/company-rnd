@@ -155,11 +155,34 @@ namespace CompanyRnD
             LocalChanged();
         }
 
+        /// <summary>Projects other mods hide (Api.HideProject, 0.19.2), each with every mod's reason. A project stays off while
+        /// any reason is left, so one mod showing it again can't undo another mod's hiding (TurnOff is one switch for all).</summary>
+        static readonly Dictionary<string, HashSet<string>> hiddenByMods = new Dictionary<string, HashSet<string>>();
+
+        /// <summary>Api.HideProject / ShowProject: adds or takes away one mod's reason; applied like TurnOff when the answer changes.</summary>
+        public static void SetHiddenByMod(string id, string reason, bool hide)
+        {
+            if (!hiddenByMods.TryGetValue(id, out var why))
+            {
+                if (!hide) return;
+                hiddenByMods[id] = why = new HashSet<string>();
+            }
+            bool wasHidden = why.Count > 0;
+            if (!(hide ? why.Add(reason) : why.Remove(reason))) return;
+            if (why.Count == 0) hiddenByMods.Remove(id);
+            if (wasHidden != why.Count > 0) LocalChanged();
+        }
+
+        /// <summary>Why other mods hide this project (empty if none do).</summary>
+        public static string[] HiddenReasons(string id) =>
+            id != null && hiddenByMods.TryGetValue(id, out var why) ? why.ToArray() : new string[0];
+
         static RuleSet FromConfig()
         {
             var r = new RuleSet { Curve = Plugin.Config2.CostCurveBase.Value, Price = Plugin.Config2.PriceMultiplier.Value };
             foreach (var kv in gearOn) if (!kv.Value.Value) r.OffGear.Add(kv.Key);
             r.OffGear.UnionWith(offByMods);
+            r.OffGear.UnionWith(hiddenByMods.Keys);
             r.OffGear.UnionWith(OtherMods.OffGear);
             foreach (var kv in itemOn) if (!kv.Value.Value) r.OffItems.Add(kv.Key);
             foreach (var gear in tracks)

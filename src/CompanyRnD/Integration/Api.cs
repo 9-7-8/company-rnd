@@ -109,6 +109,34 @@ namespace CompanyRnD
             return true;
         }
 
+        /// <summary>For another mod (0.19.2): hides a project, giving the reason (your mod's name and why, e.g. "No Locked Doors:
+        /// no locked doors to pick"). Hidden works like <see cref="TurnOff"/>: the project isn't in CRD PROJECTS and can't be
+        /// researched, bought or used, and its progress comes back when it's shown again. The difference: each mod's reason is
+        /// kept on its own, and the project stays hidden while any mod still has one, so a mod that turns the same project
+        /// back on (TurnOff with false, or <see cref="ShowProject"/> with its own reason) doesn't undo another mod's hiding.
+        /// The id may be a project another mod adds later; it's hidden from the moment it's added. The host's call counts,
+        /// and it's sent to the clients. True if the project exists now.</summary>
+        public static bool HideProject(string id, string reason)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            reason = string.IsNullOrEmpty(reason) ? "another mod" : reason;
+            Rules.SetHiddenByMod(id, reason, true);
+            Plugin.Log.LogInfo($"Project {id} hidden: {reason}");
+            return Catalog.Get(id) != null;
+        }
+
+        /// <summary>Takes back one reason given to <see cref="HideProject"/> (the same text). The project shows again once no
+        /// mod has a reason left (and its setting and <see cref="TurnOff"/> allow it). True if the project exists now.</summary>
+        public static bool ShowProject(string id, string reason)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            Rules.SetHiddenByMod(id, string.IsNullOrEmpty(reason) ? "another mod" : reason, false);
+            return Catalog.Get(id) != null;
+        }
+
+        /// <summary>The reasons other mods gave for hiding this project (<see cref="HideProject"/>); empty if none.</summary>
+        public static string[] HiddenBecause(string id) => Rules.HiddenReasons(id);
+
         /// <summary>For another mod: changes how far a project added with <see cref="AddLevels"/> can be researched, once that
         /// mod knows (5hj: Lategame Upgrades builds its upgrade list after the plugins load). 0 = no cap. Levels already
         /// researched stay in the save; a lower cap only stops further research and caps what <see cref="GetLevel"/> says.

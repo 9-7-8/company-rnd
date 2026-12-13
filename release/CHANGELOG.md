@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.2 (2026-12-12)
+- **For other mods: `Api.HideProject(id, reason)` and `Api.ShowProject(id, reason)`.** A mod can hide a research project with its own reason; it stays hidden while any mod still has a reason, so two mods that both switch the same project can't undo each other (`TurnOff` is one switch for everyone). `Api.HiddenBecause(id)` lists the reasons. No Locked Doors uses it to hide the Lockpicker upgrades.
+
 ## 0.19.1 (2026-12-12)
 - **The terminal word is now `CRD`** (for Company R&D), matching `CRD STORE` and `CRD SCRAP`. `CRD`, `CRD PROJECTS` (with every section, page and name), `CRD PICK`, `CRD STATUS`, `CRD UNLOCKED`, `CRD ITEMS`, `CRD MOONS`, `CRD CODEX` and `CRD COLLECTION` are what the help page, the page footers ("next page: `CRD PROJECTS OFFENSE 2`") and the tips show.
 - **`RND` still works** as another name for every one of them, so nothing you're used to typing breaks.
