@@ -41,7 +41,7 @@ This isn't normal moon scrap, so there's no table for it. You get it by catching
 These are averages with default settings and no other mods. What you find each visit is random. [Scrap list](Scrap-List.md) explains the sums and what they leave out.
 
 ## How to use it
-Put it on an idle robot's bench at the Company to use it for research. You can sell it instead. The first time anyone puts one on a bench, it's ticked on `RND COLLECTION`. It stays ticked even if you take it back.
+Put it on an idle robot's bench at the Company to use it for research. You can sell it instead. The first time anyone puts one on a bench, it's ticked on `CRD COLLECTION`. It stays ticked even if you take it back.
 
 ## Upgrade paths
 **This item has no upgrade paths.** *At a glance* shows its value and weight, and *What it researches into* shows what it's for.

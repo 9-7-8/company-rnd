@@ -77,8 +77,8 @@ namespace CompanyRnD
             Net.Send(new Request { Type = "use", GearId = it.GearId, Value = raw, Pos = new[] { e.transform.position.x, e.transform.position.y, e.transform.position.z, 0f }, Name = e.NetworkObjectId.ToString() });
         }
 
-        /// <summary>The enemy under the crosshair, if no wall is in the way.</summary>
-        static EnemyAI Aim(PlayerControllerB p, float range)
+        /// <summary>The enemy under the crosshair, if no wall is in the way. Internal for the self-test (0.19.4).</summary>
+        internal static EnemyAI Aim(PlayerControllerB p, float range)
         {
             var cam = p.gameplayCamera.transform;
             int walls = StartOfRound.Instance.collidersAndRoomMaskAndDefault;

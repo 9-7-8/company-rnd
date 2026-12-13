@@ -110,11 +110,11 @@ A failed try doesn't use up one of the jar's uses. You can try again after 0.5 s
 | *not found on any moon's scrap list* | This item isn't in the normal scrap on your game's moons. That doesn't mean you can't get it, because it might be placed separately, dropped, sold or made. See its [item page](All-Items.md), if it has one, or [Scrap list](Scrap-List.md). |
 | *a turret on a moon...* or *a landmine on a moon...* | Switch off this kind of trap, then pack it up to get its item. |
 | *(number) undiscovered* | This moon has research scrap that hasn't been put on a bench in this save. |
-| *No unlocked entry matches...* | Check the name on `RND CODEX`. Without `Spoilers`, you can only read about robot repair and gear you've unlocked. |
-| *(number)/(number) researched* on `RND COLLECTION` | This really counts specimens and samples that have been **put on a bench**, even if you took them back. Creatures the host has turned off aren't counted. A complete collection gets an extra message, but not a reward. |
-| `???` on `RND COLLECTION` | You haven't put that kind of specimen or sample on a bench yet. Turn on `Spoilers` to see its name. |
+| *No unlocked entry matches...* | Check the name on `CRD CODEX`. Without `Spoilers`, you can only read about robot repair and gear you've unlocked. |
+| *(number)/(number) researched* on `CRD COLLECTION` | This really counts specimens and samples that have been **put on a bench**, even if you took them back. Creatures the host has turned off aren't counted. A complete collection gets an extra message, but not a reward. |
+| `???` on `CRD COLLECTION` | You haven't put that kind of specimen or sample on a bench yet. Turn on `Spoilers` to see its name. |
 
-The other lines on these pages list gear, its price and what it does, scrap and moons, or the page's commands. Percentages on `RND MOONS` show each item's share of the moon's scrap. They aren't the chance of finding at least one. [Terminal commands](Terminal-Commands.md) explains every page.
+The other lines on these pages list gear, its price and what it does, scrap and moons, or the page's commands. Percentages on `CRD MOONS` show each item's share of the moon's scrap. They aren't the chance of finding at least one. [Terminal commands](Terminal-Commands.md) explains every page.
 
 ## Settings descriptions
 The settings file has its own explanations, including what each Gain setting changes. [Settings](Settings.md) explains them all. The mod can also add warnings to the log. They aren't shown in the game, so check [Problems and fixes](Problems-and-Fixes.md) if something isn't working.

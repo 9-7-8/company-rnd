@@ -335,7 +335,7 @@ namespace CompanyRnD
                     sb.AppendLine(">CRD MOONS\nWhich moons hold research scrap.\n");
                     sb.AppendLine(">CRD CODEX\nNotes on each piece of gear.\n");
                     sb.AppendLine(">CRD COLLECTION\nThe creatures you've researched.\n");
-                    sb.AppendLine("At a bench: hold scrap, [E] puts it down. [R] (or\nRND PICK) then changes the project, until you\nleave the Company.");
+                    sb.AppendLine("At a bench: hold scrap, [E] puts it down. [R] (or\nCRD PICK) then changes the project, until you\nleave the Company.");
                     break;
             }
             return sb.ToString().TrimEnd();

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.4 (2026-12-12)
+- **The terminal says CRD everywhere.** The main `CRD` page still told you to type `RND PICK`, and `CRD PICK` and `CRD PROJECTS` said `RND PROJECTS` in two of their lines. They say `CRD` now; typing `RND` still works as before. The wiki's command names say `CRD` too.
+- No change to how anything plays. (For testers: the self-test's battery-gun checks now put the Hoarding bug where the gun can see it, and say so when they can't, instead of reporting "no effect"; the CRD check reads every terminal page.)
+
 ## 0.19.3 (2026-12-12)
 - **The effects list shows again after loading a save or joining a game.** Researched upgrades kept working after a reload (they're read from the save every time they apply), but the list could stay empty. The ways that could happen are closed: its key (J) also fired while typing in other mods' text boxes or with the pause menu open, hiding the list without a word until the game was restarted; and a player who joined could miss the host's research if the first ask went unanswered. Now the key is ignored while you type elsewhere and says on screen when it hides the list, every load or join shows the list again, a joining player keeps asking the host until its research arrives, and researched upgrades no longer wait for the player's name to be known.
 - **The log says what's in force** after a save loads (`Research in force after loading this save: ...`), and on each other player once the host's research arrives.

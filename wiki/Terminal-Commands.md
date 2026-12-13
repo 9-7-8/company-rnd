@@ -4,9 +4,9 @@
 
 ![The ship's terminal showing part of this mod's list of pages](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/terminal-rnd.jpg)
 
-*Part of the list of pages from `RND`. Taken in the game (v81).*
+*Part of the list of pages from `CRD`. Taken in the game (v81).*
 
-Use these on the ship's terminal. Capital letters don't matter. `RND` and `CRD` both work for every page, so `RND STATUS` and `CRD STATUS` are the same. `CRD STORE` and `RND` are also listed under the game's `HELP`.
+Use these on the ship's terminal. Capital letters don't matter. `CRD` is the word for every page. `RND`, the old word, still works the same way, so `RND STATUS` and `CRD STATUS` are the same. `CRD STORE`, `CRD SCRAP` and `CRD` are also listed under the game's `HELP`.
 
 | Command | What it does |
 |---|---|
@@ -15,14 +15,16 @@ Use these on the ship's terminal. Capital letters don't matter. `RND` and `CRD` 
 | `CRD SCRAP` | Lists scrap you can buy for research, with prices. Which scrap is listed is the `[Scrap store] Listed` setting. See [Buying and making gear](Buying-and-Making-Gear.md). |
 | `CRD SCRAP <name> <amount>` | Orders scrap. It comes by dropship the next time you land at the Company. |
 | `CONFIRM` or `DENY` | Answers when you've placed an order |
-| `RND` | Lists these pages |
-| `RND STATUS` | Shows what each robot is doing, and which gear is ready to take |
-| `RND UNLOCKED` | Shows unlocked gear and upgraded vanilla items, and what they do now. For unlocked gear, it also shows the price, how many are ready, and progress to the next effect level. |
-| `RND ITEMS` | Shows what discovered scrap researches into, and up to three moons where it's found |
-| `RND MOONS` | Shows the research scrap on each moon |
-| `RND CODEX` | Lists the notes you can read |
-| `RND CODEX <name>` | Shows one note and what that gear is researched from |
-| `RND COLLECTION` | Lists the creatures, and ticks those you've put on a bench as a specimen or sample |
+| `CRD` | Lists these pages |
+| `CRD STATUS` | Shows what each robot is doing, and which gear is ready to take |
+| `CRD PROJECTS` | Shows the research projects by what they improve: offense, defense and gear. `CRD PROJECTS OFFENSE` lists one kind a page at a time, `CRD PROJECTS NOW` only what your scrap can research now, and `CRD PROJECTS <name>` the scrap that improves each stat. |
+| `CRD PICK <name>` | Changes the project on a bench, the day its scrap goes down (the same as [R] at the bench) |
+| `CRD UNLOCKED` | Shows unlocked gear and upgraded vanilla items, and what they do now. For unlocked gear, it also shows the price, how many are ready, and progress to the next effect level. |
+| `CRD ITEMS` | Shows what discovered scrap researches into, and up to three moons where it's found |
+| `CRD MOONS` | Shows the research scrap on each moon |
+| `CRD CODEX` | Lists the notes you can read |
+| `CRD CODEX <name>` | Shows one note and what that gear is researched from |
+| `CRD COLLECTION` | Lists the creatures, and ticks those you've put on a bench as a specimen or sample |
 
 You can only order things from the store. The other pages just show information. To start research or make gear, go to a bench at the Company. See [Research](Research.md).
 
@@ -44,20 +46,20 @@ You can only order things from the store. The other pages just show information.
 See [Buying and making gear](Buying-and-Making-Gear.md) for prices and delivery.
 
 ## Discovering scrap
-By default, `RND ITEMS` and `RND MOONS` only name an item after someone has put it **on a bench** in this save. Holding it there isn't enough. You can put it down and take it straight back, and it still counts. It stays discovered for the rest of the save.
+By default, `CRD ITEMS` and `CRD MOONS` only name an item after someone has put it **on a bench** in this save. Holding it there isn't enough. You can put it down and take it straight back, and it still counts. It stays discovered for the rest of the save.
 
-`RND ITEMS` also says how many items are left to discover. This only counts items named in a recipe. Other scrap is added to the page after you've put it on a bench.
+`CRD ITEMS` also says how many items are left to discover. This only counts items named in a recipe. Other scrap is added to the page after you've put it on a bench.
 
 If you turn on `Spoilers` in [Settings](Settings.md), you'll see everything:
-- every named item and tag on `RND ITEMS`
-- all the research scrap on `RND MOONS`
-- every creature's name on `RND COLLECTION`
-- every note on `RND CODEX`
+- every named item and tag on `CRD ITEMS`
+- all the research scrap on `CRD MOONS`
+- every creature's name on `CRD COLLECTION`
+- every note on `CRD CODEX`
 
 This only changes what **you** see. When it's off, the codex only includes robot repair and gear you've unlocked. It doesn't include vanilla upgrades.
 
 ## Moon percentages
-On `RND MOONS`, each percentage is that item's share of the moon's scrap list:
+On `CRD MOONS`, each percentage is that item's share of the moon's scrap list:
 
 **item's spawn weight / total spawn weight for that moon x 100**
 

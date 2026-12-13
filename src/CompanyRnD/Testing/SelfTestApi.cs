@@ -123,7 +123,9 @@ namespace CompanyRnD
                 listed.FirstOrDefault(h => !nowHeads.Contains(h)) is string bad ? "lists " + bad
                 : nowHeads.Count > 0 && listed.Count == 0 ? "lists none" : TooWide(now));
             // 0.19.1: CRD is the word the pages show; RND still works when typed, but no page names it
-            Check("CRD: the terminal pages say CRD, never RND", () => new[] { page, offense, now, one, TerminalCommands.Page(""), ProjectPick.Text("") }
+            // 0.19.4: every read-only page and the PICK refusal too (the main page still said "RND PICK")
+            Check("CRD: the terminal pages say CRD, never RND", () => new[] { page, offense, now, one, ProjectPick.Text(""), ProjectPick.Text("zzqqx") }
+                .Concat(new[] { "", "store", "status", "unlocked", "items", "moons", "collection", "codex" }.Select(TerminalCommands.Page))
                 .FirstOrDefault(t => System.Text.RegularExpressions.Regex.IsMatch(t ?? "", @"\bRND\b")) is string bad ? bad.Split('\n').First(l => l.Contains("RND")) : null);
             try { System.IO.File.WriteAllText(System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-projects-page.txt"), page + "\n\n" + offense + "\n\n" + now + "\n\n" + one); } catch { }
             Note($"CRD PROJECTS: first screen {lines.Length} lines, offense {total} projects on {pages} page(s), now {nowIds.Count}; the pages are in BepInEx/CompanyRnD-projects-page.txt");

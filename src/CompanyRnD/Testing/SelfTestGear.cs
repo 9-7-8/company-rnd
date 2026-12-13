@@ -85,18 +85,63 @@ namespace CompanyRnD
 
         // ------------------------------------------------------------ tests
 
+        /// <summary>A spot about 5 m from the player that the camera can see, on the navmesh at about the player's height:
+        /// tries 8 directions, starting at a different one each try. Null if none is clear.</summary>
+        static Vector3? ClearSpot(int attempt)
+        {
+            var p = P;
+            var cam = p.gameplayCamera.transform.position;
+            int walls = StartOfRound.Instance.collidersAndRoomMaskAndDefault;
+            for (int j = 0; j < 8; j++)
+            {
+                var dir = Quaternion.Euler(0, p.transform.eulerAngles.y + (attempt * 3 + j) * 45f, 0) * Vector3.forward;
+                if (!NavMesh.SamplePosition(p.transform.position + dir * 5f, out var hit, 1.5f, NavMesh.AllAreas)) continue;
+                if (Mathf.Abs(hit.position.y - p.transform.position.y) > 1.5f) continue;
+                if (Physics.Linecast(cam, hit.position + Vector3.up * 0.4f, walls, QueryTriggerInteraction.Ignore)) continue;
+                return hit.position;
+            }
+            return null;
+        }
+
+        /// <summary>What stands between the camera and an enemy, for a failure message.</summary>
+        static string SightTo(EnemyAI e)
+        {
+            var cam = P.gameplayCamera.transform.position;
+            var to = e.transform.position + Vector3.up * 0.4f;
+            float d = Vector3.Distance(cam, to);
+            return Physics.Linecast(cam, to, out var w, StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore)
+                ? $"{w.collider.name} in the way at {w.distance:0.0} of {d:0.0} m" : $"clear line, {d:0.0} m, but not under the crosshair";
+        }
+
         static IEnumerator WeaponTest(string id)
         {
             var p = P;
-            var at = p.transform.position + p.transform.forward * 5f;
-            if (NavMesh.SamplePosition(at, out var hit, 4f, NavMesh.AllAreas)) at = hit.position;
-            var bug = SpawnBug(at, p.transform.eulerAngles.y + 180f);
-            if (bug == null) { Fail($"{id} on a Hoarding bug", "couldn't spawn a Hoarding bug"); yield break; }
-            yield return new WaitForSecondsRealtime(1.5f);
-            LookAt(bug.transform.position);
+            string name = $"{id} on a Hoarding bug";
+            if (!Rules.On(id)) { Fail(name, "the gun is turned off in this profile's settings"); yield break; }
+            // 0.19.4: the bug used to go 5 m straight ahead, wherever that was. On the laptop's light-profile run (0.19.2) all
+            // four guns hit nothing at all (hp and scale unchanged, no error), while no weapon code had changed since 0.18.1:
+            // the bug was out of the crosshair. Now it goes where the camera can see it, the gun's own aim (Weapons.Aim) must
+            // find it before firing, and a test that can't set up a shot says so instead of blaming the gun.
+            EnemyAI bug = null; string why = "no clear spot within 5 m";
+            for (int attempt = 0; attempt < 3 && bug == null; attempt++)
+            {
+                var at = ClearSpot(attempt);
+                if (at == null) break;
+                var b = SpawnBug(at.Value, p.transform.eulerAngles.y + 180f);
+                if (b == null) { Fail(name, "couldn't spawn a Hoarding bug"); yield break; }
+                yield return new WaitForSecondsRealtime(1.5f);
+                LookAt(b.transform.position);
+                var seen = Weapons.Aim(p, 25f);
+                if (seen == b) { bug = b; break; }
+                why = $"try {attempt + 1}: {(seen != null ? $"{seen.enemyType?.enemyName} in front of it" : SightTo(b))}";
+                Kill(b);
+                yield return new WaitForSecondsRealtime(0.3f);
+            }
+            if (bug == null) { Fail(name, $"test setup: no clear shot at the bug ({why}); the gun wasn't fired"); yield break; }
             int hp = bug.enemyHP; float scale = bug.transform.localScale.x;
             var it = SpawnGear(id);
-            if (it == null) { Fail($"{id} on a Hoarding bug", "gear didn't spawn"); Kill(bug); yield break; }
+            if (it == null) { Fail(name, "gear didn't spawn"); Kill(bug); yield break; }
+            LookAt(bug.transform.position);
             int errs = errors.Count;
             string threw = null;
             try { GearUse.Use(it); } catch (Exception e) { threw = e.GetBaseException().Message; }
@@ -104,10 +149,10 @@ namespace CompanyRnD
             var after = State(bug);
             bool changed = bug == null || !bug.NetworkObject.IsSpawned || bug.isEnemyDead || bug.enemyHP < hp || bug.stunNormalizedTimer > 0f || bug.transform.localScale.x < scale - 0.01f;
             if (id == "freeze") changed |= FreezeRay.IsChilled(bug);
-            if (threw != null) Fail($"{id} on a Hoarding bug", "threw " + threw);
-            else if (errors.Count > errs) Fail($"{id} on a Hoarding bug", errors[errs]);
-            else if (!changed) Fail($"{id} on a Hoarding bug", $"no effect: before hp={hp} scale={scale:0.00}, after {after}");
-            else Pass($"{id} on a Hoarding bug", after);
+            if (threw != null) Fail(name, "threw " + threw);
+            else if (errors.Count > errs) Fail(name, errors[errs]);
+            else if (!changed) Fail(name, $"no effect: before hp={hp} scale={scale:0.00}, after {after}; battery {it.insertedBattery?.charge:0.00}, {(bug != null && bug.NetworkObject.IsSpawned ? SightTo(bug) : "")}");
+            else Pass(name, after);
             Drop(it); Kill(bug);
             yield return new WaitForSecondsRealtime(0.5f);
         }

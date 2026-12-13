@@ -88,7 +88,7 @@ Repair Broken robots. Moons that spawn scrap the usual way have at least one eac
 Its colour depends on an ID the game gives it. It can get a new one if it's loaded again or you take it back off a bench.
 
 **Where can I find a certain piece of scrap?**
-Type `RND ITEMS` or `RND MOONS` on the terminal. By default, someone has to have put it on a bench first. See [Terminal commands](Terminal-Commands.md).
+Type `CRD ITEMS` or `CRD MOONS` on the terminal. By default, someone has to have put it on a bench first. See [Terminal commands](Terminal-Commands.md).
 
 **What's modded scrap used for?**
 That depends on its name and tags. If those don't give it a project that never runs out, it also gets its closest vanilla match's uses. See [Other mods](Other-Mods.md).

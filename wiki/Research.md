@@ -142,7 +142,7 @@ When the game starts, the mod counts how many kinds of scrap feed each project. 
 | Broken robot | 8 | 120-220 | 1.45 (about 45 lb) | A new robot ([Robots](Robots.md)) |
 
 - The mod adds all three to the scrap list for every moon. Moons that spawn scrap the usual way also get at least one Broken robot each time you land. See [Robots](Robots.md).
-- **Spawn weight isn't a percentage.** An item's share is its weight divided by the total weight of all the scrap on that moon's list. It's worked out from the game's lists, so it changes from moon to moon. Type `RND MOONS` to see it. See [Terminal commands](Terminal-Commands.md).
+- **Spawn weight isn't a percentage.** An item's share is its weight divided by the total weight of all the scrap on that moon's list. It's worked out from the game's lists, so it changes from moon to moon. Type `CRD MOONS` to see it. See [Terminal commands](Terminal-Commands.md).
 - The game picks a random value, then applies its own scrap multiplier.
 - *Item weight* is the game's own weight number, where 1 is weightless.
 

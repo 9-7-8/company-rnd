@@ -35,7 +35,7 @@
 | **Specimen** | An item you get by catching a small creature with a Specimen Jar. See [Specimens](Specimens.md). |
 | **Tissue sample** | An item you get by using the jar on a living big creature. Each one only gives one. |
 | **Discovered scrap** | An item someone has put on a bench in this save. It stays discovered even if you take it back. |
-| **Collection** | The list on `RND COLLECTION` that shows whose specimens or samples have been put on a bench. |
+| **Collection** | The list on `CRD COLLECTION` that shows whose specimens or samples have been put on a bench. |
 | **Spawn weight** | A number that affects how often scrap appears. Its share is its weight divided by the total for that moon's list. It isn't a percentage. |
 | **Expected pieces** | The average number of useful pieces on one visit. It isn't what you'll find each time. See [Scrap list](Scrap-List.md). |
 | **Disarmed trap** | A turret or landmine that's been packed up into an item. |

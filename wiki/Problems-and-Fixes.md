@@ -64,7 +64,7 @@ See [Settings](Settings.md).
 | **The Turret SMG or Disarmed turret looks see-through** | This is fixed in 0.5.3. Update the mod. |
 | **The Turret SMG is at an odd angle** | This is a known problem. See [Turret SMG](Item-Turret-SMG.md). |
 | **A robot is the wrong colour** | A new colour can take a moment to appear. If it's always `factory`, check that its colour file is in the right place and that the log doesn't have a warning. Everyone needs the same files. See [Robots](Robots.md). |
-| **A robot isn't moving** | Robots sleep when they don't have a job. Their movement is only for show. Check the bench menu or `RND STATUS` to see what it's doing. |
+| **A robot isn't moving** | Robots sleep when they don't have a job. Their movement is only for show. Check the bench menu or `CRD STATUS` to see what it's doing. |
 | **There aren't any Broken robots** | Check that `Broken robot` and `Robot repair` are both turned on. If the mod can't find anywhere to put the extra one, or the moon doesn't spawn scrap in the usual way, there might not be one. It also might not be close by. Check the host's log. |
 
 ### Keys and prompts
@@ -79,14 +79,14 @@ See [Settings](Settings.md).
 | **H or J doesn't work** | For H, your Headlamp needs to be on you with time left. For J, `ShowEffects` needs to be on. Neither works while you're typing, using the terminal or in a bench menu. Check the key's name in [Settings](Settings.md). If it isn't a real key name, or it's `None`, nothing happens. |
 | **One key does two things** | The mod checks some keys directly, so another mod can use the same one. You can change H and J in [Settings](Settings.md). You can't change the mod's **E**, **R**, **Tab** or **Esc**, so change the key in the other mod. See [Keys and prompts](Keys-and-Prompts.md). |
 | **A prompt shows the wrong key** | This is a known problem with benches. They use **E**, even if you've changed your interact key. Tips for gear always say `[LMB]`, but using gear goes through the game's own item control. |
-| **A message didn't appear** | The mod doesn't show a notice again if it's exactly the same as its last one. Other tips can also replace it. Check `RND STATUS`, the bench or your items. |
+| **A message didn't appear** | The mod doesn't show a notice again if it's exactly the same as its last one. Other tips can also replace it. Check `CRD STATUS`, the bench or your items. |
 
 ### Research
 | Problem | What might be causing it, and what to try |
 |---|---|
 | **A bench won't take my scrap** | Check its robot is idle and that you're allowed to use it. Players' bodies, kits and most of this mod's gear can't be researched. All the item's projects might be turned off, finished, or need other gear first. See [Research](Research.md). |
 | **I could choose a project, but nothing happened** | The host's game might have refused it. Another player might have started a project there first, or you might have different versions, settings or tags. Everyone should use the same ones. See [Playing together](Playing-Together.md). |
-| **A project hasn't finished** | If you started it on a deadline day, it finishes on the next one. Use `RND STATUS` to check its date. In 0.5.2, if you were fired while `ResearchInProgress` was `Keep`, it could take several more quotas. Updating won't fix a date that's already wrong. See [What you keep and lose](What-You-Keep-and-Lose.md). |
+| **A project hasn't finished** | If you started it on a deadline day, it finishes on the next one. Use `CRD STATUS` to check its date. In 0.5.2, if you were fired while `ResearchInProgress` was `Keep`, it could take several more quotas. Updating won't fix a date that's already wrong. See [What you keep and lose](What-You-Keep-and-Lose.md). |
 | **A project finished, but its level didn't change** | The step might need more pieces, or two robots might have researched the same unlock or last piece. The bench or its message shows your progress. If Gain is low, some steps don't change much by themselves. See [Research](Research.md) and [Settings](Settings.md). |
 | **Modded scrap has uses that don't make sense** | Its name might match part of another word, or the mod might have used its closest match. You can use `ExtraTags` or a tag file to change its tags. See [Other mods](Other-Mods.md). |
 | **My tags don't work** | Check the item's exact name and the way you've written the tags. Restart the game after changing them. If one JSON file can't be read, any files after it aren't loaded. Everyone should use the same tags. |
@@ -95,13 +95,13 @@ See [Settings](Settings.md).
 ### Gear, effects and orders
 | Problem | What might be causing it, and what to try |
 |---|---|
-| **`CRD STORE` or `RND` doesn't work** | Type the command on the ship's terminal, not in chat. `CRD` or `RND` has to be the first word. Try `RND` by itself. If that isn't recognised, check the mod is installed and look at the start of the log. Another terminal mod might handle the command first. |
+| **`CRD STORE` or `CRD` doesn't work** | Type the command on the ship's terminal, not in chat. `CRD` (or the old `RND`) has to be the first word. Try `CRD` by itself. If that isn't recognised, check the mod is installed and look at the start of the log. Another terminal mod might handle the command first. |
 | **The store doesn't have my gear** | Unlock the gear first. You can't buy vanilla upgrades or robot repair. Check that the host hasn't turned the gear off. |
 | **I can't use my kit** | Kits are from saves made with version 0.5.5 or earlier. Once that upgrade is researched, the crew doesn't need it. Otherwise you might already have an effect that's at least as good, or the host might have turned it off. You keep the kit. See [Passive upgrades](Wearable-Gear.md). |
 | **Research finished, but nothing changed** | Walk up to its robot at the Company and press **E** to confirm it. The result is applied then. |
 | **My order hasn't arrived** | Land on a moon and wait for the dropship. On other moons, you have to open it. At the Company, it opens by itself. See how many items are on the way on `CRD STORE`. If the game closed before saving in orbit, your order goes back to its last save. Being fired cancels it. |
 | **The store says something is on the way after it's been lost** | If the ship left while the dropship still had items, the number might not update until another dropship lands. We haven't confirmed when this happens. Those items can't be recovered. |
-| **Finished gear isn't on a bench** | Check `RND STATUS`. Someone else might have taken it, the batch might not have finished, or the gear might be turned off. If there are several kinds, the bench only offers one at a time. |
+| **Finished gear isn't on a bench** | Check `CRD STATUS`. Someone else might have taken it, the batch might not have finished, or the gear might be turned off. If there are several kinds, the bench only offers one at a time. |
 | **An effect has gone or ended early** | One-moon effects end after you leave a moon. Quota effects end when a deadline day starts, even if you only turned them on the day before. Check the host's settings. If you aren't using a Steam ID, check that your player name hasn't changed. See [What you keep and lose](What-You-Keep-and-Lose.md) and [Playing together](Playing-Together.md). |
 | **An upgrade didn't change my effect or item** | Wearable effects keep the levels they had when you turned them on. The number of uses on a usable item is set when you first use it. See [Buying and making gear](Buying-and-Making-Gear.md). |
 | **The effects list isn't there** | Press **J**, or your own key, then check `ShowEffects`. It's hidden if you don't have any effects or you're dead, at the terminal or in a bench menu. |

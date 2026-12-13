@@ -20,7 +20,7 @@ Everyone needs the mod, and everyone needs the same version. **Multiplayer hasn'
 | Set a packed-up trap down | Whoever is holding it, on a moon. The host places it. | The same |
 | Buy scrap with `CRD SCRAP` | Anyone at the terminal. The host checks the credits. | The same |
 | Use a Specimen Jar | Whoever is holding it | The same |
-| Read the `RND` pages | Anyone at the terminal. What they see depends on their own `Spoilers` setting. | The same |
+| Read the `CRD` pages | Anyone at the terminal. What they see depends on their own `Spoilers` setting. | The same |
 | Choose a robot's colour | Nobody can do this in the normal bench menu. Colours come from Broken robots. | The same |
 | Place ship furniture at the Company | Anyone the game allows to use build mode | The same |
 

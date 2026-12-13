@@ -5,7 +5,7 @@
 ## The short version
 - **All modded scrap can be researched.** Each piece feeds at least one project that never runs out, unless the settings have turned them all off.
 - **Scrap from 16 mods has hand-picked tags.** See [Modded scrap list](Modded-Scrap-List.md).
-- **Modded moons** appear on `RND MOONS` automatically, if they're in the game's list of moons and have a scrap list.
+- **Modded moons** appear on `CRD MOONS` automatically, if they're in the game's list of moons and have a scrap list.
 - The mod's README says it's tested alongside More Company and Lategame Upgrades. Multiplayer still hasn't been fully tested.
 - The README also says large modpacks may have rough edges. Please report any problems.
 

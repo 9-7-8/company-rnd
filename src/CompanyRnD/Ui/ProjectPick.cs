@@ -83,7 +83,7 @@ namespace CompanyRnD
                 if (named.Count > 0 && named.Any(g => ProjectsPage.Tracks(g).Concat(new[] { "unlock" }).Any(t => StatMatches(g, t, word))))
                 { found = named; stat = word; q = q.Substring(0, sp).Trim(); }
             }
-            if (found.Count == 0) return $"No research project matches \"{query}\".\n\nRND PROJECTS NOW lists what your scrap can\nresearch now.";
+            if (found.Count == 0) return $"No research project matches \"{query}\".\n\nCRD PROJECTS NOW lists what your scrap can\nresearch now.";
 
             var opts = onlyBench.SelectMany(i => Runner.Options(robots[i].Current.InputItem).Select(o => (bench: i, o))).Where(x => found.Contains(x.o.g)).ToList();
             if (opts.Count == 0) return WhyNot(found, onlyBench);
@@ -191,7 +191,7 @@ namespace CompanyRnD
             var can = benches.SelectMany(i => Runner.Options(robots[i].Current.InputItem)).Select(o => o.g).Where(x => x.Id != "robot")
                 .Select(ProjectsPage.Heading).Distinct().ToList();
             if (can.Count > 0) sb.AppendLine("\n" + ProjectsPage.Wrap("It can research: " + string.Join(", ", can) + "."));
-            sb.AppendLine("\nRND PROJECTS " + name + " shows the scrap it needs.");
+            sb.AppendLine("\nCRD PROJECTS " + name + " shows the scrap it needs.");
             return sb.ToString().TrimEnd();
         }
     }
