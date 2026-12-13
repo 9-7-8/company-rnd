@@ -93,7 +93,8 @@ namespace CompanyRnD
                 Line($"Status: researching {g?.Name} ({Research.TrackName(robot.Current.Track)})");
                 Line($"Sample: {robot.Current.InputItem}");
                 Line(robot.Current.Done ? "Finished! Close this, look at the bench and press [E] to confirm it."
-                    : robot.Current.CancelAllowed ? "Take the sample back off the bench to cancel (today only)." : "Locked in. Done on the deadline day.");
+                    : robot.Current.CancelAllowed ? "Today only: look at the bench and press [R] to change the project, or take the sample back to cancel."
+                    : "Locked in. Done on the deadline day.");
             }
             else
             {

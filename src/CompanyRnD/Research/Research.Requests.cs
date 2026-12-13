@@ -49,7 +49,8 @@ namespace CompanyRnD
                 case "confirm":
                 {
                     // walked up to the robot and confirmed its finished research: the result, the notice and the celebration
-                    if (!AtCompany || !Confirm(r.Robot)) return;
+                    if (!AtCompany) { Plugin.Log.LogInfo($"Confirm at robot {r.Robot}: not at the Company; nothing done"); return; }
+                    if (!Confirm(r.Robot)) return; // Confirm logs why
                     TestLog.Log("RESEARCH", $"confirmed robot={r.Robot}");
                     break;
                 }

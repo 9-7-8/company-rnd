@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.2 (2026-12-12)
+- **A repaired robot always gets a station you can see.** A new robot was put in the next spot along the row whatever was there, so it could end up inside a wall or off the floor at the Company. Now a spot needs floor and room to stand; if the next one along isn't clear, the robot goes further along the row, or to the other side of it.
+- **Switching a research project is easier to find.** The day you put scrap on a bench, **R** changes which project it goes to. That key is now in the top-right tips while you look at the scrap, it also works while you look at the bench, the bench menu says so, and so do `RND` and `RND STATUS` on the terminal. Once you leave the Company, the project is locked in.
+- **The log says what happened to research.** When you land at the Company, one line per robot says whether its research is finished and waiting, or when it's due. Finishing a robot repair, confirming it, and every reason a confirm does nothing (not finished yet, not at the Company) are logged too, as is a station that can't find a spot.
+
 ## 0.18.1 (2026-12-12)
 - **`RND PROJECTS` follows the `Spoilers` setting**, like `RND ITEMS` and the bench. With Spoilers off (the default), only scrap your crew has held at a bench is named, and only projects that scrap feeds or that you've researched; the rest show as ??? with how many more there are to discover. With Spoilers on, it lists everything, as before. Each player's own setting counts.
 

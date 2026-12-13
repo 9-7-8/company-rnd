@@ -24,6 +24,8 @@ namespace CompanyRnD
                     // the user, 2026-12-04: you walk up to the robot to confirm a finished research, then see it celebrate
                     pr.Done = true; pr.CancelAllowed = false;
                     Net.NoticeAll(DoneNotice(robot));
+                    if (pr.Track == "repair")
+                        Plugin.Log.LogInfo($"Robot repair finished at {robot.Name} (robot {Store.S.Robots.IndexOf(robot)}): the new robot appears once someone walks up and confirms it there");
                     TestLog.Log("RESEARCH", $"done_waiting robot={Store.S.Robots.IndexOf(robot)} gear={pr.GearId} track={pr.Track}");
                     continue;
                 }
@@ -58,13 +60,15 @@ namespace CompanyRnD
         internal static string DoneNotice(Robot robot) =>
             $"{robot.Name} finished its research! Walk up to it at the Company to see the result.";
 
-        /// <summary>Host: a player confirmed a finished research at its robot. The result is applied now, and it celebrates.</summary>
+        /// <summary>Host: a player confirmed a finished research at its robot. The result is applied now, and it celebrates.
+        /// 0.18.2: every refusal is logged, with why.</summary>
         internal static bool Confirm(int index)
         {
-            if (index < 0 || index >= Store.S.Robots.Count) return false;
+            if (index < 0 || index >= Store.S.Robots.Count) { Plugin.Log.LogWarning($"Confirm at robot {index}: no such robot ({Store.S.Robots.Count} robots); nothing done"); return false; }
             var robot = Store.S.Robots[index];
             var pr = robot.Current;
-            if (pr == null || !pr.Done) return false;
+            if (pr == null) { Plugin.Log.LogInfo($"Confirm at {robot.Name} (robot {index}): it has no research; nothing done"); return false; }
+            if (!pr.Done) { Plugin.Log.LogInfo($"Confirm at {robot.Name} (robot {index}): {Describe(pr)} isn't finished yet ({DueText(pr)}); nothing done"); return false; }
             Complete(robot, pr);
             robot.Current = null;
             return true;
@@ -90,6 +94,7 @@ namespace CompanyRnD
             {
                 var fixedBot = new Robot { Name = Names.Random(), Palette = string.IsNullOrEmpty(pr.Palette) ? "factory" : pr.Palette };
                 Store.S.Robots.Add(fixedBot);
+                Plugin.Log.LogInfo($"Robot repair confirmed at {robot.Name}: new robot {fixedBot.Name} ({fixedBot.Palette}) added as robot {Store.S.Robots.Count - 1}; its station appears at the Company{(AtCompany ? " now" : " at the next visit")}");
                 Net.NoticeAll($"{robot.Name} repaired the broken robot! Meet {fixedBot.Name}.", Store.S.Robots.IndexOf(robot), "Celebrate");
                 return;
             }
@@ -141,6 +146,27 @@ namespace CompanyRnD
             }
             Net.NoticeAll($"{robot.Name} finished! {what}.", Store.S.Robots.IndexOf(robot), "Celebrate");
             TestLog.Log("RESEARCH", $"complete gear={g.Id} track={pr.Track} effect={p.EffectLevel} duration={p.DurationLevel} yield={p.YieldLevel} cooldown={p.CooldownLevel} unlocked={p.Unlocked}");
+        }
+
+        /// <summary>A project in a log line: "Robot repair (repair)".</summary>
+        static string Describe(Project pr) => $"{Catalog.Get(pr.GearId)?.Name ?? pr.GearId} ({pr.Track})";
+
+        /// <summary>When a project is due, for the log: its deadline against today's.</summary>
+        static string DueText(Project pr) =>
+            $"due on the deadline day of quota {pr.FinishQuota + 1}; now quota {QuotaIndex + 1}, {(IsDeadlineDay ? "deadline day" : $"{TimeOfDay.Instance?.daysUntilDeadline} day(s) to the deadline")}";
+
+        /// <summary>Host, once per Company landing (0.18.2): one log line per robot with research, saying whether it's
+        /// waiting to be confirmed or when it's due, so a log shows why something did or didn't finish.</summary>
+        internal static void LogStatusAtCompany()
+        {
+            if (!Net.IsHost || Store.S == null) return;
+            for (int i = 0; i < Store.S.Robots.Count; i++)
+            {
+                var r = Store.S.Robots[i];
+                if (r.Current == null) continue;
+                Plugin.Log.LogInfo($"At the Company, {r.Name} (robot {i}): {Describe(r.Current)} " +
+                    (r.Current.Done ? "is finished and waits to be confirmed at the robot" : $"is still running, {DueText(r.Current)}"));
+            }
         }
 
         /// <summary>Ship left a moon. Clears cancel rights and counts down one-moon effects.</summary>

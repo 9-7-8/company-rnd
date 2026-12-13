@@ -93,6 +93,7 @@ namespace CompanyRnD
                     if (i != n && Vector3.Distance(Stations.All[i].Root.transform.position, st.Root.transform.position) < 0.35f) return $"it overlaps station {i}";
                 return null;
             });
+            Check("new robot: nothing stands inside its station", () => Stations.Blocker(st.Root.transform.position, st.Root.transform.rotation) is string b ? $"{b} is in the way" : null);
             Check("new robot: its bench can be looked at", () =>
             {
                 if (st.BenchCol == null || !st.BenchCol.enabled) return "no bench collider";
@@ -107,6 +108,20 @@ namespace CompanyRnD
             yield return new WaitForSecondsRealtime(2f);
             Check("new robot: starts research", () => bot.Current?.GearId == "v_shovel" ? S.Robots[0].Busy ? "it made the first robot busy too" : null : "didn't start");
             Check("new robot: works at its bench", () => st.ScrapVisual == null ? "no scrap on its bench" : st.State != "Working" ? $"animation is {st.State}" : null);
+            Check("confirming research that isn't finished does nothing", () => Research.Confirm(n) ? "it finished early" : bot.Current?.GearId == "v_shovel" ? null : "the project changed");
+            // 0.18.2: switching the project the day it starts (R at the bench), and back
+            var dustOpts = Runner.Options("Dust pan");
+            var other = dustOpts.FirstOrDefault(o => !(o.g.Id == "v_shovel" && o.track == "effect"));
+            if (dustOpts.Count > 1 && other.g != null)
+            {
+                Net.Send(new Request { Type = "retarget", Robot = n, GearId = other.g.Id, Track = other.track });
+                yield return new WaitForSecondsRealtime(1f);
+                Check("new robot: [R] switches the project the day it starts", () => bot.Current?.GearId == other.g.Id && bot.Current.Track == other.track ? null : $"still {bot.Current?.GearId}/{bot.Current?.Track}");
+                Net.Send(new Request { Type = "retarget", Robot = n, GearId = "v_shovel", Track = "effect" });
+                yield return new WaitForSecondsRealtime(1f);
+                Check("new robot: and back again", () => bot.Current?.GearId == "v_shovel" && bot.Current.Track == "effect" ? null : $"now {bot.Current?.GearId}/{bot.Current?.Track}");
+            }
+            else Note($"switching projects not checked: a dust pan has {dustOpts.Count} project(s) here");
             SetDays(0);
             for (float t = 0; t < 10 && bot.Current != null && !bot.Current.Done; t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
             Research.Handle(new Request { Type = "confirm", Robot = n }, Me);

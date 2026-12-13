@@ -48,6 +48,7 @@ namespace CompanyRnD
             {
                 atBase = want;
                 Plugin.Log.LogInfo($"At the Company: {want} (ship landed: {sor?.shipHasLanded}, t={Time.time:0.0})");
+                if (want) Research.LogStatusAtCompany();
                 if (!want) { CloseMenu(); Mover.Cancel(); Stations.Clear(); }
             }
             prompt = null; tips = null;
@@ -165,20 +166,19 @@ namespace CompanyRnD
                         prompt = opts.Count > 1
                             ? $"{label}\n{detail}\nNext project ({cur + 1}/{opts.Count}) : [R]     Take back : {E}"
                             : $"{label}\n{detail}\nTake back : {E}";
-                        tips = new[] { label, detail, "Taking it back cancels research" };
-                        if (opts.Count > 1 && Pressed(Key.R))
-                        {
-                            var nx = opts[(cur + 1) % opts.Count];
-                            Net.Send(new Request { Type = "retarget", Robot = lookRobot, GearId = nx.g.Id, Track = nx.track });
-                            TestLog.Log("RESEARCH", $"cycle item=\"{pr.InputItem}\" to={nx.g.Id}/{nx.track} option={(cur + 1) % opts.Count + 1}/{opts.Count}");
-                        }
+                        // 0.18.2 (the owner: "there doesn't appear to be a way to swap between research projects"): the
+                        // switch key is in the top-right tips too, not only in the crosshair prompt
+                        tips = opts.Count > 1
+                            ? new[] { label, $"Next project ({cur + 1}/{opts.Count}) : [R]", $"Take back : {E}", "Change it today; it locks when you leave" }
+                            : new[] { label, detail, "Taking it back cancels research" };
+                        if (opts.Count > 1 && Pressed(Key.R)) NextProject(lookRobot, opts, cur);
                         else if (Pressed(Key.E)) Net.Send(new Request { Type = "cancel", Robot = lookRobot });
                     }
                 }
                 else
                 {
                     prompt = "Researching";
-                    tips = new[] { $"{pr.InputItem} is locked in", "Done on the deadline day" };
+                    tips = new[] { $"{pr.InputItem} is locked in", "Done on the deadline day", "Projects change only the day they start" };
                 }
                 return;
             }
@@ -206,8 +206,25 @@ namespace CompanyRnD
             tips = held?.itemProperties != null && Researchable(held) && !robot.Busy
                 ? new[] { $"{robot.Name}", $"{held.itemProperties.itemName} can't be researched" }
                 : emptyHanded && CanManage ? new[] { $"{robot.Name}", $"Move : {Keys.Label("BuildMode", "B")}" } : new[] { $"{robot.Name}" };
+            // 0.18.2: looking at the bench (not the scrap on it) while its project can still change: R switches it here too
+            var cp = robot.Current;
+            var swap = cp != null && !cp.Done && cp.CancelAllowed && CanManage ? Options(cp.InputItem, cp) : null;
+            if (swap != null && swap.Count > 1)
+            {
+                int at = Mathf.Max(0, swap.FindIndex(o => o.g.Id == cp.GearId && o.track == cp.Track));
+                tips = tips.Concat(new[] { swap[at].label, $"Next project ({at + 1}/{swap.Count}) : [R]" }).ToArray();
+                if (Pressed(Key.R)) { NextProject(lookRobot, swap, at); return; }
+            }
             if (Pressed(Key.E)) OpenMenu(p, lookRobot);
             else if (emptyHanded && CanManage && BuildPressed()) Mover.Begin(lookRobot);
+        }
+
+        /// <summary>R at a bench whose project can still change: on to the next project this scrap can research.</summary>
+        static void NextProject(int robot, List<(GearDef g, string track, string label)> opts, int cur)
+        {
+            var nx = opts[(cur + 1) % opts.Count];
+            Net.Send(new Request { Type = "retarget", Robot = robot, GearId = nx.g.Id, Track = nx.track });
+            TestLog.Log("RESEARCH", $"cycle item=\"{Store.S.Robots[robot].Current?.InputItem}\" to={nx.g.Id}/{nx.track} option={(cur + 1) % opts.Count + 1}/{opts.Count}");
         }
 
         /// <summary>Shows our lines in the game's top-right control tips while they apply, then gives the

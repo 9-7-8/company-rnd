@@ -28,6 +28,7 @@ namespace CompanyRnD
             public float OneShotUntil; // a one-shot animation (Wave, Celebrate) is playing until then
             public float NextWave;    // finished research waiting to be confirmed: when it waves again
             public float NextTry;     // when to retry finding a default spot
+            public bool SaidNoSpot;   // logged once per visit that no default spot was found yet
             public bool ScrapVisualPainted;
             public GameObject ReadyVisual;  // a package on the bench: gear this robot made, ready to take
             public Transform Head;     // head bone, turned toward a nearby player after the animation
@@ -81,6 +82,11 @@ namespace CompanyRnD
                 {
                     st.NextTry = Time.time + 0.5f;
                     var spot = DefaultSpot(i);
+                    if (spot == null && !st.SaidNoSpot)
+                    {
+                        st.SaidNoSpot = true;
+                        Plugin.Log.LogInfo($"Station {i} ({r.Palette}): no spot for it yet (ship landed: {StartOfRound.Instance?.shipHasLanded}); trying again every 0.5 s");
+                    }
                     if (spot != null)
                     {
                         placedOne = true;

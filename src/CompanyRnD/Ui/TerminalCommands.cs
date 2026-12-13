@@ -215,10 +215,12 @@ namespace CompanyRnD
                         sb.AppendLine($"* {r.Name}: {g?.Name} ({Research.TrackName(r.Current.Track)})");
                         sb.AppendLine(r.Current.Done ? $"  using {r.Current.InputItem}: finished, waiting for you at the Company to confirm it"
                             : $"  using {r.Current.InputItem}, done " + (left == 0 ? "this quota's deadline day" : $"in {left + 1} deadline days"));
+                        if (!r.Current.Done && r.Current.CancelAllowed) sb.AppendLine("  project can still change today: [R] at its bench");
                     }
                     var ready = S.Robots.SelectMany(rb => rb.Ready.Where(kv => kv.Value > 0 && Rules.On(kv.Key)).Select(kv => $"{Catalog.Get(kv.Key)?.Name} x{kv.Value} ({rb.Name})")).ToList();
                     sb.AppendLine(ready.Count > 0 ? "\nReady to take: " + string.Join(", ", ready) : "\nNothing made and waiting yet.");
                     sb.AppendLine("Research and making are started at a bench on the Company moon.");
+                    sb.AppendLine("To change a project: [R] at its bench, the day you put the scrap down.");
                     break;
 
                 case "unlocked":
@@ -330,7 +332,8 @@ namespace CompanyRnD
                     sb.AppendLine(">RND ITEMS\nWhich scrap researches into what, and where it's found.\n");
                     sb.AppendLine(">RND MOONS\nWhich moons hold research scrap.\n");
                     sb.AppendLine(">RND CODEX\nNotes on each piece of gear.\n");
-                    sb.AppendLine(">RND COLLECTION\nThe creatures you've researched.");
+                    sb.AppendLine(">RND COLLECTION\nThe creatures you've researched.\n");
+                    sb.AppendLine("At a bench: hold scrap, [E] puts it down. [R] then\nchanges the project, until you leave the Company.");
                     break;
             }
             return sb.ToString().TrimEnd();

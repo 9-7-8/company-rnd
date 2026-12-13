@@ -173,25 +173,54 @@ namespace CompanyRnD
             return null;
         }
 
-        /// <summary>The first free spot in the row to the anchor robot's left, at its exact facing and height.</summary>
+        /// <summary>The first free spot in the row beside the anchor robot, at its exact facing and height: to its left first,
+        /// then its right. 0.18.2: a spot must have floor under it and room to stand. Before, the fourth robot and later ones
+        /// were put in the next slot whatever was there, so a repaired robot could stand inside a wall or off the edge, out
+        /// of sight. If no slot within reach is clear, it falls back to the first free one to the left, as before.</summary>
         static (Vector3 pos, float yaw) NextInRow(Vector3 basePos, float yaw, int index)
         {
-            var left = Quaternion.Euler(0, yaw, 0) * Vector3.left;
+            var rot = Quaternion.Euler(0, yaw, 0);
+            var left = rot * Vector3.left;
             var robots = Store.S.Robots;
-            for (int k = 1; k < 200; k++)
-            {
-                var slot = basePos + left * Spacing * k;
-                // taken by a saved spot, or by a station standing there right now
-                bool taken = robots.Where((r, j) => j != index && r.Placed)
-                                 .Any(r => Vector3.Distance(new Vector3(r.X, slot.y, r.Z), slot) < Spacing * 0.5f)
-                             || All.Where((s, j) => j != index && s.Root != null && s.Root.activeSelf)
-                                 .Any(s => Vector3.Distance(new Vector3(s.Root.transform.position.x, slot.y, s.Root.transform.position.z), slot) < Spacing * 0.5f);
-                if (taken) continue;
-                var g = Ground(slot, basePos.y + 1.5f, 3f);
-                if (g != null && Mathf.Abs(g.Value.point.y - basePos.y) < 0.5f) slot.y = g.Value.point.y;
-                return (slot, yaw);
-            }
-            return (basePos + left * Spacing * index, yaw);
+            bool Taken(Vector3 slot) =>
+                robots.Where((r, j) => j != index && r.Placed)
+                      .Any(r => Vector3.Distance(new Vector3(r.X, slot.y, r.Z), slot) < Spacing * 0.5f)
+                || All.Where((s, j) => j != index && s.Root != null && s.Root.activeSelf)
+                      .Any(s => Vector3.Distance(new Vector3(s.Root.transform.position.x, slot.y, s.Root.transform.position.z), slot) < Spacing * 0.5f);
+            (Vector3 pos, float yaw)? firstFree = null;
+            string lastWhy = "every slot taken";
+            for (int k = 1; k <= 40; k++)
+                foreach (int side in new[] { 1, -1 })
+                {
+                    var slot = basePos + left * Spacing * k * side;
+                    if (Taken(slot)) continue;
+                    if (side == 1 && firstFree == null) firstFree = (slot, yaw);
+                    var g = Ground(slot, basePos.y + 1.5f, 3f);
+                    if (g == null || Mathf.Abs(g.Value.point.y - basePos.y) >= 0.5f) { lastWhy = $"no floor at {slot}"; continue; }
+                    slot.y = g.Value.point.y;
+                    var block = Blocker(slot, rot);
+                    if (block != null) { lastWhy = $"{block} in the way at {slot}"; continue; }
+                    if (k > 1 || side < 0) Plugin.Log.LogInfo($"Station {index}: the row's next slot wasn't clear, so it stands {k} along to the {(side > 0 ? "left" : "right")}");
+                    return (slot, yaw);
+                }
+            var fallback = firstFree ?? (basePos + left * Spacing * index, yaw);
+            Plugin.Log.LogWarning($"Station {index}: no clear floor in the row ({lastWhy}); put at {fallback.pos} anyway. Move it with [B] at its bench if it's hard to reach.");
+            return fallback;
+        }
+
+        /// <summary>What would stand inside a station put here, or null if there's room: a solid collider in the space the robot
+        /// and its bench take, not counting the floor, triggers, items, players, the ship or our own stations.</summary>
+        internal static string Blocker(Vector3 at, Quaternion rot)
+        {
+            var sor = StartOfRound.Instance;
+            var skipLayers = new[] { "LineOfSight", "Triggers", "ScanNode", "MapRadar", "InteractableObject", "PhysicsObject", "Player", "Enemies", "Ignore Raycast", "Props" }
+                .Select(LayerMask.NameToLayer).Where(l => l >= 0).ToArray();
+            var centre = at + Vector3.up * 1.0f + rot * Vector3.forward * 0.45f; // between the robot and its bench
+            var hit = Physics.OverlapBox(centre, new Vector3(0.4f, 0.75f, 0.45f), rot, ~0, QueryTriggerInteraction.Ignore)
+                .FirstOrDefault(c => !skipLayers.Contains(c.gameObject.layer)
+                                     && (sor?.elevatorTransform == null || !c.transform.IsChildOf(sor.elevatorTransform))
+                                     && !All.Any(s => s.Root != null && c.transform.IsChildOf(s.Root.transform)));
+            return hit == null ? null : hit.name;
         }
 
         /// <summary>New stations line up to the first robot's left (the user, 2026-11-27).</summary>
