@@ -35,7 +35,23 @@ namespace CompanyRnD
         };
 
         static readonly HashSet<string> ArmorWords = new HashSet<string>(
-            "armor armour armored armoured vest helmet helm plate plating shield boots boot greaves gauntlets kevlar carrier ward suit".Split(' '));
+            "armor armour armored armoured vest helmet helm plate plating shield boots boot greaves gauntlets kevlar carrier ward suit harness gorget bracer bracers pauldron cuirass".Split(' '));
+        static readonly HashSet<string> ToolWords = new HashSet<string>("cutter cutters tool tools wrench pliers kit repair".Split(' '));
+
+        /// <summary>0.19.8: gear from Company Armor: its item's parts come from an assembly named like "armor", or its id
+        /// says armor.</summary>
+        static bool FromArmorMod(GearDef g, string itemName)
+        {
+            if (g == null || !OtherMods.Foreign.Contains(g.Id)) return false;
+            if ((g.Id ?? "").ToLowerInvariant().Contains("armor") || (g.Id ?? "").ToLowerInvariant().Contains("armour")) return true;
+            try
+            {
+                var it = StartOfRound.Instance?.allItemsList?.itemsList?.FirstOrDefault(x => x != null && x.itemName == itemName);
+                var parts = it?.spawnPrefab != null ? it.spawnPrefab.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true) : new UnityEngine.MonoBehaviour[0];
+                return parts.Any(c => c != null && c.GetType().Assembly.GetName().Name.ToLowerInvariant().Contains("armor"));
+            }
+            catch { return false; }
+        }
 
         static bool tried;
         static MethodInfo add, set, sectionOf;
@@ -65,12 +81,13 @@ namespace CompanyRnD
         {
             if (g != null && Map.TryGetValue(g.Id, out var s)) return s;
             if (g != null && WeaponResearch.All.Any(w => w.Id == g.Id)) return "WEAPONS";
+            var words = (lineName + " " + itemName).ToLowerInvariant().Split(new[] { ' ', '-', '_', '\'', '(', ')' }, StringSplitOptions.RemoveEmptyEntries);
+            if (FromArmorMod(g, itemName ?? lineName)) return words.Any(ToolWords.Contains) ? "TOOLS" : Armor;   // Company Armor (0.19.8)
             string natural = "OTHER";
             try { natural = sectionOf.Invoke(null, new object[] { itemName ?? lineName }) as string ?? "OTHER"; } catch { }
             if (natural == "OTHER" && itemName != null && itemName != lineName)
                 try { natural = sectionOf.Invoke(null, new object[] { lineName }) as string ?? "OTHER"; } catch { }
             if (natural != "OTHER") return natural;
-            var words = (lineName + " " + itemName).ToLowerInvariant().Split(new[] { ' ', '-', '_', '\'', '(', ')' }, StringSplitOptions.RemoveEmptyEntries);
             if (g != null && OtherMods.Foreign.Contains(g.Id) && words.Any(ArmorWords.Contains)) return Armor;
             return Ours;
         }

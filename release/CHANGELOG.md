@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.8 (2026-12-13)
+- With Store Sections, all of Company Armor's gear goes in ARMOR (the Bracing harness and Gorget were in COMPANY R&D), except its tools: the Web cutters are under TOOLS (they were under WEAPONS).
+
 ## 0.19.7 (2026-12-13)
 - With Store Sections, every piece of gear Company R&D can sell gets its store section as soon as the terminal starts, locked or not, and the log lists the plan once ("Store Sections plan: ... in ..."), so it can be checked on a fresh save. Nothing else changes.
 
