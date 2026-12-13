@@ -28,7 +28,25 @@ namespace CompanyRnD
             if (level > 0f) timedLevel[gearId] = level;
         }
 
-        public static void Toggle() { hidden = !hidden; next = 0f; TestLog.Log("HUD", $"effects_hidden={hidden}"); }
+        /// <summary>The key, pressed by the player. It says so on screen, so the list never goes away without a word (0.19.3).</summary>
+        public static void Toggle()
+        {
+            hidden = !hidden; next = 0f;
+            Plugin.Log.LogInfo($"Effects list {(hidden ? "hidden" : "shown")} with its key ({Plugin.Config2.EffectsKey.Value})");
+            var key = Plugin.Config2.EffectsKey.Value.ToUpperInvariant();
+            Tips.Show(hidden ? $"Effects list hidden. Show : [{key}]" : $"Effects list shown. Hide : [{key}]");
+        }
+
+        /// <summary>A game was loaded or joined (0.19.3, the owner: "on a reload, the effects are no longer listed"): the list
+        /// shows again even if its key hid it earlier in this run of the game, and is redrawn at once.</summary>
+        public static void SessionStart()
+        {
+            if (hidden) Plugin.Log.LogInfo("Effects list: shown again for this game (it was hidden with its key)");
+            hidden = false; next = 0f; timed.Clear(); timedLevel.Clear();
+        }
+
+        /// <summary>Redraw on the next frame (the host's research arrived, or the save loaded).</summary>
+        public static void Refresh() => next = 0f;
 
         public static void Tick(PlayerControllerB me)
         {
@@ -66,13 +84,13 @@ namespace CompanyRnD
                 lines.Add(($"{s.name}: {Mathf.CeilToInt(s.left)} s", EffectText.Short(s.id, lvl)));
             }
 
-            var key = Effects.PlayerKey(me);
-            if (key == null) return lines;
             // one line for each: researched ones are permanent for the whole crew (the user, 2026-12-05); otherwise a kit's
-            // effect from an old save, the strongest (the one that counts), then the longest lasting
+            // effect from an old save, the strongest (the one that counts), then the longest lasting. Researched ones don't
+            // depend on who you are (0.19.3: they used to wait for the player's name or Steam id)
+            var key = Effects.PlayerKey(me);
             var mine = Kits.Passive.Where(g => Rules.On(g.Id))
                 .Select(g => (g, e: Effects.ResearchedLevel(g.Id) > 0 ? new ActiveEffect { GearId = g.Id, Permanent = true }
-                    : Effects.Affecting(key, g.Id).OrderByDescending(e => e.Level).ThenByDescending(Research.Lasting).FirstOrDefault()))
+                    : key == null ? null : Effects.Affecting(key, g.Id).OrderByDescending(e => e.Level).ThenByDescending(Research.Lasting).FirstOrDefault()))
                 .Where(x => x.e != null).OrderBy(x => Research.Lasting(x.e)).ThenBy(x => x.g.Name).ToList();
             foreach (var (g, e) in mine)
             {

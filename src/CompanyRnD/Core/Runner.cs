@@ -34,12 +34,14 @@ namespace CompanyRnD
             TestLog.TickHeld(Local);
             // Headlamp on/off and effects list keys (not while typing in chat, at the terminal or in the bench menu)
             var me = Local;
-            if (me != null && !me.isTypingChat && !me.inTerminalMenu && !TerminalMenu.IsOpen )
+            // 0.19.3: nor while typing in another mod's text box or the pause menu, where a J would hide the list unnoticed
+            if (me != null && !me.isTypingChat && !me.inTerminalMenu && !TerminalMenu.IsOpen && !Keys.TypingElsewhere(me))
             {
                 if (Effects.LevelOf(me, "headlamp") > 0 && Pressed(Plugin.Config2.HeadlampKey.Value)) GearEffects.ToggleLamp(me);
                 if (Plugin.Config2.ShowEffects.Value && Pressed(Plugin.Config2.EffectsKey.Value)) EffectsHud.Toggle();
             }
             VanillaUpgrades.Tick();
+            Net.Tick();
 
             var sor = StartOfRound.Instance;
             // as soon as the Company moon is loaded (during the landing), not after touchdown
@@ -69,6 +71,7 @@ namespace CompanyRnD
             GearEffects.Tick(); // gear works on every moon, not only at the Company
             CompanyDecor.Tick();
             EffectsHud.Tick(Local);
+            RobotNames.Tick(Local, atBase);
         }
 
         /// <summary>The game's build-mode key (B by default), read through its own input action so rebinds work.</summary>

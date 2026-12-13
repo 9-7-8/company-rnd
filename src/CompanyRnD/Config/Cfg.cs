@@ -16,7 +16,7 @@ namespace CompanyRnD
         public ConfigEntry<bool> BuyStockVersion;
         public ConfigEntry<bool> ShowUsesLeft;
         public ConfigEntry<string> HeadlampKey, EffectsKey;
-        public ConfigEntry<bool> ShowEffects, ShowEffectDetails;
+        public ConfigEntry<bool> ShowEffects, ShowEffectDetails, RobotNames;
         public ConfigEntry<bool> PickupTip, PickupTipProjects;
         public ConfigEntry<float> PriceMultiplier;
         public ConfigEntry<int> StartingRobots;
@@ -38,7 +38,8 @@ namespace CompanyRnD
             HeadlampKey = c.Bind("Interface", "HeadlampKey", "H", "Key that turns your Headlamp on and off (a key name like H, L or F1).");
             ShowEffects = c.Bind("Interface", "ShowEffects", true, "Show the list of this mod's effects on you and how long each has left. If false, it never shows.");
             ShowEffectDetails = c.Bind("Interface", "ShowEffectDetails", true, "Under each effect on the list, a short line saying what it does for you (at your level) and what happens when it ends. If false, the list shows only names and time left.");
-            EffectsKey = c.Bind("Interface", "EffectsKey", "J", "Key that hides or shows the list of effects until you press it again or restart the game (a key name like J, K or F2; None for no key).");
+            EffectsKey = c.Bind("Interface", "EffectsKey", "J", "Key that hides or shows the list of effects until you press it again or load or join a game (a key name like J, K or F2; None for no key).");
+            RobotNames = c.Bind("Interface", "RobotNames", true, "When you look at a research robot at the Company (crosshair on it, within about 4 m), its name shows above its head, with what it's working on under it. It fades when you look away. Only on your own screen. If false, it never shows.");
             PickupTip = c.Bind("Interface", "PickupTip", true, "When you pick up scrap that can be researched, a tip says so (\"Research this!\"). If false, it never shows.");
             PickupTipProjects = c.Bind("Interface", "PickupTipProjects", true, "The pick-up tip names the projects the scrap can be used for (two, then how many more). If false, it only says it can be researched.");
             ShowUsesLeft = c.Bind("Interface", "ShowUsesLeft", true, "Show how many uses a held gear item has left, in the tips at the top right.");

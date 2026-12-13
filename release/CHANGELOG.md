@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.3 (2026-12-12)
+- **The effects list shows again after loading a save or joining a game.** Researched upgrades kept working after a reload (they're read from the save every time they apply), but the list could stay empty. The ways that could happen are closed: its key (J) also fired while typing in other mods' text boxes or with the pause menu open, hiding the list without a word until the game was restarted; and a player who joined could miss the host's research if the first ask went unanswered. Now the key is ignored while you type elsewhere and says on screen when it hides the list, every load or join shows the list again, a joining player keeps asking the host until its research arrives, and researched upgrades no longer wait for the player's name to be known.
+- **The log says what's in force** after a save loads (`Research in force after loading this save: ...`), and on each other player once the host's research arrives.
+- **Robot names:** look at a research robot (within about 4 m) and its name fades in above its head, with what it's working on underneath. Only on your screen; it fades when you look away. `[Interface] RobotNames` turns it off.
+
 ## 0.19.2 (2026-12-12)
 - **For other mods: `Api.HideProject(id, reason)` and `Api.ShowProject(id, reason)`.** A mod can hide a research project with its own reason; it stays hidden while any mod still has a reason, so two mods that both switch the same project can't undo each other (`TurnOff` is one switch for everyone). `Api.HiddenBecause(id)` lists the reasons. No Locked Doors uses it to hide the Lockpicker upgrades.
 

@@ -21,6 +21,12 @@ namespace CompanyRnD
                 Net.Init();
                 Runner.LogItemNamesOnce();
             });
+            Step("the effects list", () =>
+            {
+                EffectsHud.SessionStart();
+                // 0.19.3: what's in force once the save is loaded (a client logs it when the host's research arrives)
+                if (Net.IsHost) Plugin.Log.LogInfo($"Research in force after loading this save: {Effects.InForce()}");
+            });
             Step("the stations' and broken robot's looks", () => { Stations.FixShaders(); BrokenRobotItem.BorrowFromVanilla(); });
             Step("the usable items' looks", UsableItems.BorrowLooks);
         }

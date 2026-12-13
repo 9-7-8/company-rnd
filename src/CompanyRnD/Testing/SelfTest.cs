@@ -191,6 +191,7 @@ namespace CompanyRnD
                 int shown = Stations.All.Count(s => s.Root != null && s.Root.activeSelf);
                 return shown == Store.S.Robots.Count ? null : $"{shown} of {Store.S.Robots.Count} robots placed";
             });
+            yield return RobotNamesFlow();
             yield return ResearchFlow();
             yield return FiredBeforeConfirm();
             yield return BuyAndMake();

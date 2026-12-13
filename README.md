@@ -51,7 +51,8 @@ This README is for developers, modpack makers and reviewers: what the mod does, 
 ### Getting gear
 - **`CRD STORE`** on the ship's terminal sells all unlocked carried gear (not passive upgrades) for ship credits, from anywhere; it comes by the game's **dropship**. Items left on the dropship when it leaves are lost; being fired cancels undelivered orders.
 - **Passive upgrades are permanent (2026-12-05):** once a passive upgrade is researched at a robot (and confirmed there), it works for the **whole crew for the rest of the save**, at its researched effect level; researching its effect again raises it for everyone. Nothing is bought, made or turned back on (`Effects.ResearchedLevel`, read from the shared save, so clients and late joiners get it with the host's state). They aren't sold in `CRD STORE`, robots don't make them, and they have no duration track. **Old saves:** researched passives become permanent; timed effects already running from kits keep counting (the stronger of the two wins) until they run out; a robot that was making one stops and its ready copies are cleared; a leftover kit (the item stays registered so saves load) says the crew already has it.
-- **Effects list:** the left of the screen lists the mod's effects on you and how long each has left (seconds, moons or quotas), each with a smaller line under it saying what it means for you: what changes, with the numbers at your level (from the gear's own `DescribeLevel`, so they can't drift from the effect), and what happens when it ends (`Ui/EffectText.cs`; `ShowEffectDetails = false` hides those lines). **J** toggles the list (`EffectsKey`); `ShowEffects = false` turns it off.
+- **Effects list:** the left of the screen lists the mod's effects on you and how long each has left (seconds, moons or quotas), each with a smaller line under it saying what it means for you: what changes, with the numbers at your level (from the gear's own `DescribeLevel`, so they can't drift from the effect), and what happens when it ends (`Ui/EffectText.cs`; `ShowEffectDetails = false` hides those lines). **J** toggles the list (`EffectsKey`; ignored while a text box or the pause menu has the keyboard, and it says so on screen); loading or joining a game always shows it again; `ShowEffects = false` turns it off. The list is read from the save every 0.25 s, so it shows researched effects straight after a load (host) or as soon as the host's research arrives (a player who joins asks every 4 s until it does). The log says `Research in force after loading this save: ...` on the host and `Research in force (the host's, just arrived): ...` on the others.
+- **Robot names (0.19.3):** look at a research robot at the Company (crosshair on its body or bench, within 4 m, nothing in between) and its name fades in above its head, with what it's doing under it (researching, finished, making, idle). Each player's own screen; it fades out when you look away (`Ui/RobotNames.cs`, a screen-space label placed from the gameplay camera's viewport point; `RobotNames = false` turns it off). The log says `Robot name shown: <name> (<status>)` once per robot per visit.
 - **Uses left** for usable gear show in the top-right tips (`ShowUsesLeft`); the battery bar shows the cooldown refilling.
 
 ### Gear (passive)
@@ -180,6 +181,7 @@ Generated from the `Bind` calls in `Config/Cfg.cs` (`Cfg`) and `Rules.Bind` (per
 | `Interface` | `HeadlampKey` | string | `H` | Key that toggles the Headlamp |
 | `Interface` | `ShowEffects` | bool | `true` | Show the effects list at all |
 | `Interface` | `EffectsKey` | string | `J` | Key that hides/shows the effects list (`None` for no key) |
+| `Interface` | `RobotNames` | bool | `true` | A robot's name (and what it's doing) above its head while you look at it |
 | `Interface` | `ShowEffectDetails` | bool | `true` | Under each effect, a short line on what it does for you (at your level) and what happens when it ends |
 | `Interface` | `PickupTip` | bool | `true` | Picking up scrap shows a "Research this!" tip |
 | `Interface` | `PickupTipProjects` | bool | `true` | The pick-up tip names the projects (else only "This can be researched.") |
@@ -329,7 +331,7 @@ One namespace (`CompanyRnD`) throughout; folders are only for finding things, so
 | `Shop/` | `Shop.cs`, `Delivery.cs`, `Kits.cs` | `CRD STORE` orders; dropship delivery; kit items for passive gear (no longer sold since 2026-12-05; kept registered so old saves load) |
 | `Ui/` | `TerminalCommands.cs`, `ProjectsPage.cs`, `ProjectPick.cs`, `Codex.cs` | Terminal pages (CRD PROJECTS and CRD PICK in their own files), codex and moon tables |
 | | `TerminalMenu.cs`, `Keys.cs`, `MenuInputPatches.cs` | Bench menu UI, key labels from the player's bindings, Esc/jump/crouch while it's open |
-| | `HoverTipPatch.cs`, `EffectsHud.cs` | Crosshair prompt; effects list |
+| | `HoverTipPatch.cs`, `EffectsHud.cs`, `RobotNames.cs` | Crosshair prompt; effects list; robot names |
 | `Effects/` | `Effects.cs`, `GearEffects.cs` | Effect levels per player, damage patch; passive gear effects run each frame |
 | | `StealthPatches.cs`, `Exoskeleton.cs`, `Lidar.cs`, `Wayfinder.cs` | Hushed Steps and Low Profile patches; Hoarding Exoskeleton; LIDAR Pulse; Wayfinder compass |
 | `Items/` | `UsableItems.cs`, `UsableItems.Looks.cs` | Usable gear prefabs and spawning; borrowed and tinted vanilla looks |

@@ -30,11 +30,26 @@ namespace CompanyRnD
         /// <summary>The level a player's gear works at (0 = they don't have it, or it's turned off).</summary>
         public static float LevelOf(PlayerControllerB p, string gearId)
         {
-            if (!Rules.On(gearId)) return 0f;
+            if (!Rules.On(gearId) || p == null) return 0f;
+            // researched upgrades are the crew's, so they don't wait for this player's name or Steam id (0.19.3)
             var key = PlayerKey(p);
-            if (key == null) return 0f;
-            int level = Mathf.Max(ResearchedLevel(gearId), Affecting(key, gearId).Select(e => e.Level).DefaultIfEmpty(0).Max());
+            int level = Mathf.Max(ResearchedLevel(gearId), key == null ? 0 : Affecting(key, gearId).Select(e => e.Level).DefaultIfEmpty(0).Max());
             return level <= 0 ? 0f : Rules.Effect(gearId, level);
+        }
+
+        /// <summary>For the log after a save loads or the host's research arrives (0.19.3): every researched project that
+        /// works for the whole crew, with its level, and the ones researched but turned off. Read from the same state the
+        /// effects read every time they apply, so this is what's in force.</summary>
+        public static string InForce()
+        {
+            var on = new List<string>(); var off = new List<string>();
+            foreach (var g in Kits.Passive)
+            {
+                if (!Store.S.Gear.TryGetValue(g.Id, out var p) || p == null || !p.Unlocked) continue;
+                if (!Rules.On(g.Id)) { off.Add(g.Id); continue; }
+                on.Add(g.MaxEffect == 1 ? g.Id : $"{g.Id} level {Mathf.Max(1, Rules.Whole(Rules.Effect(g.Id, p.EffectLevel)))}");
+            }
+            return (on.Count == 0 ? "none" : string.Join(", ", on)) + (off.Count > 0 ? $" (researched but turned off: {string.Join(", ", off)})" : "");
         }
     }
 

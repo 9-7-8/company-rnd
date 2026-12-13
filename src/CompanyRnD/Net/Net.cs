@@ -14,13 +14,51 @@ namespace CompanyRnD
         public static bool IsHost => NM != null && NM.IsServer;
         public static bool InSession => NM != null && NM.IsListening;
 
+        // 0.19.3: a player who joins asks the host for its research until it arrives (it used to ask once, and only if the
+        // game's messaging was ready at that moment), so a late joiner's upgrades and effects list can't stay empty
+        static bool started, registered, haveState;
+        static int asks;
+        static float nextAsk;
+
+        /// <summary>Has this game got the research it plays by? The host's own save, or the host's copy on a client.</summary>
+        public static bool HaveState => haveState;
+
         public static void Init()
+        {
+            started = true; registered = false; haveState = IsHost; asks = 0; nextAsk = 0f;
+            Register();
+        }
+
+        /// <summary>Every frame (Runner.Update): a client that hasn't got the host's research yet asks again every 4 s.</summary>
+        public static void Tick()
+        {
+            if (!started || NM == null || !InSession || StartOfRound.Instance == null) return;
+            if (!registered) { Register(); return; }
+            if (IsHost || haveState || asks >= 8 || UnityEngine.Time.realtimeSinceStartup < nextAsk) return;
+            Plugin.Log.LogInfo($"No research from the host yet: asking again ({asks + 1})");
+            Ask();
+        }
+
+        static void Ask()
+        {
+            asks++; nextAsk = UnityEngine.Time.realtimeSinceStartup + 4f;
+            Send(new Request { Type = "hello" });
+        }
+
+        static void Register()
         {
             var cm = NM?.CustomMessagingManager;
             if (cm == null) return;
+            registered = true;
             foreach (var n in new[] { MState, MReq, MReply, MRules }) cm.UnregisterNamedMessageHandler(n);
             // the host owns the state: never overwrite it with a (possibly older) copy of its own broadcast
-            cm.RegisterNamedMessageHandler(MState, (id, r) => { if (IsHost) return; r.ReadValueSafe(out string s); Store.FromJson(s); });
+            cm.RegisterNamedMessageHandler(MState, (id, r) =>
+            {
+                if (IsHost) return;
+                r.ReadValueSafe(out string s); Store.FromJson(s);
+                if (!haveState) { haveState = true; Plugin.Log.LogInfo($"Research in force (the host's, just arrived): {Effects.InForce()}"); }
+                EffectsHud.Refresh();
+            });
             cm.RegisterNamedMessageHandler(MRules, (id, r) => { if (IsHost) return; r.ReadValueSafe(out string s); Rules.FromJson(s); });
             cm.RegisterNamedMessageHandler(MReply, (id, r) => { r.ReadValueSafe(out string s); Runner.OnReply(JsonConvert.DeserializeObject<Reply>(s)); });
             cm.RegisterNamedMessageHandler(MReq, (id, r) =>
@@ -29,7 +67,7 @@ namespace CompanyRnD
                 r.ReadValueSafe(out string s);
                 Research.Handle(JsonConvert.DeserializeObject<Request>(s), id);
             });
-            if (!IsHost) Send(new Request { Type = "hello" });
+            if (!IsHost) Ask();
         }
 
         static void Write(string name, string payload, Action<string, FastBufferWriter> send)
