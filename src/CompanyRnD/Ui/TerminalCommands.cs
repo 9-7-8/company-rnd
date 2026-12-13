@@ -6,7 +6,7 @@ using UnityEngine;
 namespace CompanyRnD
 {
     /// <summary>Company R&D on the ship terminal, listed under HELP: CRD STORE, which sells gear (delivered by dropship),
-    /// and the pages RND (the list), RND PROJECTS, RND PICK (0.19.0: changes a bench's project), RND STATUS, RND UNLOCKED, RND ITEMS... CRD and RND both work for all of
+    /// and the pages CRD (the list), CRD PROJECTS, CRD PICK (0.19.0: changes a bench's project), CRD STATUS, CRD UNLOCKED, CRD ITEMS... RND still works as another name for all of
     /// them. Starting research still happens at the bench.</summary>
     [HarmonyPatch(typeof(Terminal))]
     internal static class TerminalCommands
@@ -16,7 +16,7 @@ namespace CompanyRnD
         {
             var help = __instance.terminalNodes?.allKeywords?.FirstOrDefault(k => k != null && k.word == "help")?.specialKeywordResult;
             if (help == null || help.displayText.Contains(">CRD STORE")) return;
-            const string line = ">CRD STORE\nBuy Company R&D gear, delivered by dropship.\n\n>CRD SCRAP\nBuy scrap for research, delivered at the Company.\n\n>RND\nCompany R&D: robots, research and what scrap is for.\n\n";
+            const string line = ">CRD STORE\nBuy Company R&D gear, delivered by dropship.\n\n>CRD SCRAP\nBuy scrap for research, delivered at the Company.\n\n>CRD\nCompany R&D: robots, research and what scrap is for.\n\n";
             int at = help.displayText.IndexOf("[numberOfItemsOnRoute]");
             help.displayText = at >= 0 ? help.displayText.Insert(at, line) : help.displayText.TrimEnd('\n') + "\n\n" + line;
         }
@@ -37,7 +37,7 @@ namespace CompanyRnD
             var refuse = ReservedSlots.Refuse(typed); // 5hs: slots are researched, not sold
             if (refuse != null) { __result = Node(refuse); return false; }
             var word = typed.Split(' ')[0];
-            if (word != "rnd" && word != "crd")
+            if (word != "crd" && word != "rnd") // 0.19.1: CRD is the word shown everywhere; RND (the old one) still works
             {
                 // the game's own store (5ec): "buy flare pack 2" or "flare pack" orders our gear, when nothing of the game's matches
                 var mine = VanillaStoreOrder(__instance, typed);
@@ -194,9 +194,9 @@ namespace CompanyRnD
             return n;
         }
 
-        static string Page(string sub)
+        internal static string Page(string sub)
         {
-            TestLog.Log("TERMINAL", $"page=\"rnd {sub}\"");
+            TestLog.Log("TERMINAL", $"page=\"crd {sub}\"");
             if (sub == "store") return StorePage();
             if (sub == "projects" || sub.StartsWith("projects ")) return ProjectsPage.Text(sub.Substring(8)); // queue item 20
             if (sub == "project" || sub.StartsWith("project ")) return ProjectsPage.Text(sub.Substring(7));
@@ -216,12 +216,12 @@ namespace CompanyRnD
                         sb.AppendLine($"* {r.Name}: {g?.Name} ({Research.TrackName(r.Current.Track)})");
                         sb.AppendLine(r.Current.Done ? $"  using {r.Current.InputItem}: finished, waiting for you at the Company to confirm it"
                             : $"  using {r.Current.InputItem}, done " + (left == 0 ? "this quota's deadline day" : $"in {left + 1} deadline days"));
-                        if (!r.Current.Done && r.Current.CancelAllowed) sb.AppendLine("  project can still change today: [R] at its bench, or RND PICK");
+                        if (!r.Current.Done && r.Current.CancelAllowed) sb.AppendLine("  project can still change today: [R] at its bench, or CRD PICK");
                     }
                     var ready = S.Robots.SelectMany(rb => rb.Ready.Where(kv => kv.Value > 0 && Rules.On(kv.Key)).Select(kv => $"{Catalog.Get(kv.Key)?.Name} x{kv.Value} ({rb.Name})")).ToList();
                     sb.AppendLine(ready.Count > 0 ? "\nReady to take: " + string.Join(", ", ready) : "\nNothing made and waiting yet.");
                     sb.AppendLine("Research and making are started at a bench on the Company moon.");
-                    sb.AppendLine("To change a project: [R] at its bench or RND PICK, the day you put the scrap down.");
+                    sb.AppendLine("To change a project: [R] at its bench or CRD PICK, the day you put the scrap down.");
                     break;
 
                 case "unlocked":
@@ -309,7 +309,7 @@ namespace CompanyRnD
                     {
                         sb.AppendLine("COMPANY R&D: CODEX\n");
                         foreach (var g in unlocked) sb.AppendLine($"* {g.Name}");
-                        sb.AppendLine("\nType RND CODEX <name> to read an entry. Entries appear as gear is unlocked.");
+                        sb.AppendLine("\nType CRD CODEX <name> to read an entry. Entries appear as gear is unlocked.");
                         break;
                     }
                     var e = unlocked.FirstOrDefault(g => g.Name.ToLowerInvariant().StartsWith(q) || g.Id == q)
@@ -327,14 +327,14 @@ namespace CompanyRnD
                     sb.AppendLine("COMPANY R&D\n");
                     sb.AppendLine(">CRD STORE\nBuy gear, delivered by dropship.\n");
                     sb.AppendLine(">CRD SCRAP\nBuy scrap for research, delivered at the Company.\n");
-                    sb.AppendLine(">RND STATUS\nYour research robots and what they're working on.\n");
-                    sb.AppendLine(">RND PROJECTS\nProjects by what they improve: offense, defense,\ngear. RND PROJECTS NOW: what your scrap can do.\n");
-                    sb.AppendLine(">RND PICK <name>\nChange the project on a bench (the day its scrap\ngoes down).\n");
-                    sb.AppendLine(">RND UNLOCKED\nGear you've researched, with level and duration.\n");
-                    sb.AppendLine(">RND ITEMS\nWhich scrap researches into what, and where it's found.\n");
-                    sb.AppendLine(">RND MOONS\nWhich moons hold research scrap.\n");
-                    sb.AppendLine(">RND CODEX\nNotes on each piece of gear.\n");
-                    sb.AppendLine(">RND COLLECTION\nThe creatures you've researched.\n");
+                    sb.AppendLine(">CRD STATUS\nYour research robots and what they're working on.\n");
+                    sb.AppendLine(">CRD PROJECTS\nProjects by what they improve: offense, defense,\ngear. CRD PROJECTS NOW: what your scrap can do.\n");
+                    sb.AppendLine(">CRD PICK <name>\nChange the project on a bench (the day its scrap\ngoes down).\n");
+                    sb.AppendLine(">CRD UNLOCKED\nGear you've researched, with level and duration.\n");
+                    sb.AppendLine(">CRD ITEMS\nWhich scrap researches into what, and where it's found.\n");
+                    sb.AppendLine(">CRD MOONS\nWhich moons hold research scrap.\n");
+                    sb.AppendLine(">CRD CODEX\nNotes on each piece of gear.\n");
+                    sb.AppendLine(">CRD COLLECTION\nThe creatures you've researched.\n");
                     sb.AppendLine("At a bench: hold scrap, [E] puts it down. [R] (or\nRND PICK) then changes the project, until you\nleave the Company.");
                     break;
             }

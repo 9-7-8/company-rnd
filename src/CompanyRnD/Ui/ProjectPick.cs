@@ -4,12 +4,12 @@ using System.Text;
 
 namespace CompanyRnD
 {
-    /// <summary>RND PICK NAME [STAT] [BENCH] (0.19.0): changes a bench's research project from the terminal, the same as R at
+    /// <summary>CRD PICK NAME [STAT] [BENCH] (0.19.0): changes a bench's research project from the terminal, the same as R at
     /// the bench. The owner (play night 2026-12-12): "We DEFINITELY need a better way of viewing / controlling all the research
     /// project options". Same rules as R: only the scrap on a bench whose project can still change (the day it went down,
     /// until you leave the Company), only projects that scrap can research now, only if this player may manage research
     /// (AnyoneCanUse, else the host). It sends the bench's own "retarget" request, so the host checks it again and everyone
-    /// sees the same notice. NAME is the name RND PROJECTS shows; STAT is a column of its table (DAMAGE, SPEED...); BENCH is
+    /// sees the same notice. NAME is the name CRD PROJECTS shows; STAT is a column of its table (DAMAGE, SPEED...); BENCH is
     /// a robot's name, needed only when two benches could both take it.</summary>
     internal static class ProjectPick
     {
@@ -22,7 +22,7 @@ namespace CompanyRnD
             return Enumerable.Range(0, robots.Count).Where(i => robots[i].Current != null && !robots[i].Current.Done && robots[i].Current.CancelAllowed).ToList();
         }
 
-        /// <summary>The word for a stat, as in RND PROJECTS NAME's table (lower case).</summary>
+        /// <summary>The word for a stat, as in CRD PROJECTS NAME's table (lower case).</summary>
         static string StatWord(GearDef g, string track) => ProjectsPage.Label(g, track).ToLowerInvariant();
 
         static bool StatMatches(GearDef g, string track, string word)
@@ -48,7 +48,7 @@ namespace CompanyRnD
             return pool.Where(g => ProjectsPage.Heading(g).ToLowerInvariant().Contains(q) || g.Name.ToLowerInvariant().Contains(q)).ToList();
         }
 
-        /// <summary>The page for "rnd pick [name]".</summary>
+        /// <summary>The page for "crd pick [name]".</summary>
         internal static string Text(string query)
         {
             query = (query ?? "").Trim();
@@ -60,7 +60,7 @@ namespace CompanyRnD
             if (!CanManage) return "Only the host can change research projects.\n(The host's AnyoneCanUse setting is off.)";
             if (benches.Count == 0) return NoBench();
 
-            // a bench's name at the end ("rnd pick shovel ems-806")
+            // a bench's name at the end ("crd pick shovel ems-806")
             var onlyBench = benches;
             foreach (var i in benches.OrderByDescending(i => robots[i].Name?.Length ?? 0))
             {
@@ -68,7 +68,7 @@ namespace CompanyRnD
                 if (rn != "" && q.EndsWith(" " + rn)) { onlyBench = new List<int> { i }; q = q.Substring(0, q.Length - rn.Length).Trim(); break; }
             }
 
-            // the projects that may be named: those RND PROJECTS shows, and whatever the scrap on a bench feeds
+            // the projects that may be named: those CRD PROJECTS shows, and whatever the scrap on a bench feeds
             var v = ProjectsPage.Look();
             var pool = v.Visible.Concat(benches.SelectMany(i => Catalog.GearFedBy(robots[i].Current.InputItem)))
                 .Where(g => g.Id != "robot").Distinct().ToList();
@@ -77,7 +77,7 @@ namespace CompanyRnD
             int sp = q.LastIndexOf(' ');
             if (sp > 0 && found.All(g => ProjectsPage.Heading(g).ToLowerInvariant() != q && g.Name.ToLowerInvariant() != q))
             {
-                // a stat at the end ("rnd pick shovel speed")
+                // a stat at the end ("crd pick shovel speed")
                 var named = Match(pool, q.Substring(0, sp).Trim());
                 var word = q.Substring(sp + 1);
                 if (named.Count > 0 && named.Any(g => ProjectsPage.Tracks(g).Concat(new[] { "unlock" }).Any(t => StatMatches(g, t, word))))
@@ -104,7 +104,7 @@ namespace CompanyRnD
             {
                 var exact = gears.Where(g => ProjectsPage.Heading(g).ToLowerInvariant() == q || g.Name.ToLowerInvariant() == q).ToList();
                 if (exact.Count != 1)
-                    return "Which one?\n\n" + string.Join("\n", gears.Select(g => "* " + g.Name.ToUpperInvariant())) + "\n\nType RND PICK and more of its name.";
+                    return "Which one?\n\n" + string.Join("\n", gears.Select(g => "* " + g.Name.ToUpperInvariant())) + "\n\nType CRD PICK and more of its name.";
                 opts = opts.Where(x => x.o.g == exact[0]).ToList();
             }
             var g1 = opts[0].o.g;
@@ -115,7 +115,7 @@ namespace CompanyRnD
                 var notYet = onIt.Where(i => robots[i].Current.GearId != g1.Id).ToList();
                 if (notYet.Count != 1)
                     return "Which bench?\n\n" + string.Join("\n", onIt.Select(i => $"* {robots[i].Name} ({robots[i].Current.InputItem})"))
-                        + $"\n\nType RND PICK {ProjectsPage.Heading(g1)} <bench name>.";
+                        + $"\n\nType CRD PICK {ProjectsPage.Heading(g1)} <bench name>.";
                 onIt = notYet;
             }
             int r = onIt[0];
@@ -127,7 +127,7 @@ namespace CompanyRnD
             {
                 var others = Runner.Options(cur.InputItem).Where(o => o.g.Id == g1.Id && o.track != cur.Track).ToList();
                 return $"{robot.Name} already researches {g1.Name} ({Research.TrackName(cur.Track)})."
-                    + (others.Count > 0 ? "\n\nFor another stat:\n" + string.Join("\n", others.Select(o => $">RND PICK {ProjectsPage.Heading(g1)} {StatWord(g1, o.track).ToUpperInvariant()}")) : "");
+                    + (others.Count > 0 ? "\n\nFor another stat:\n" + string.Join("\n", others.Select(o => $">CRD PICK {ProjectsPage.Heading(g1)} {StatWord(g1, o.track).ToUpperInvariant()}")) : "");
             }
             Net.Send(new Request { Type = "retarget", Robot = r, GearId = pick.g.Id, Track = pick.track });
             TestLog.Log("RESEARCH", $"pick robot={r} item=\"{cur.InputItem}\" to={pick.g.Id}/{pick.track}");
@@ -137,7 +137,7 @@ namespace CompanyRnD
                 + $"\n\nThe {cur.InputItem} on its bench goes to this\nproject. It can change until you leave the Company.";
         }
 
-        /// <summary>RND PICK alone: each bench whose project can change, and what it could change to.</summary>
+        /// <summary>CRD PICK alone: each bench whose project can change, and what it could change to.</summary>
         static string Overview(List<int> benches)
         {
             var robots = Store.S.Robots;
@@ -154,8 +154,8 @@ namespace CompanyRnD
                 sb.AppendLine();
             }
             if (!CanManage) sb.AppendLine("Only the host can change them (AnyoneCanUse is off).\n");
-            sb.AppendLine(">RND PICK <name>        e.g. RND PICK SHOVEL");
-            sb.AppendLine(">RND PICK <name> <stat> e.g. RND PICK SHOVEL SPEED");
+            sb.AppendLine(">CRD PICK <name>        e.g. CRD PICK SHOVEL");
+            sb.AppendLine(">CRD PICK <name> <stat> e.g. CRD PICK SHOVEL SPEED");
             sb.AppendLine("Changes until you leave the Company today.");
             return sb.ToString().TrimEnd();
         }
@@ -167,7 +167,7 @@ namespace CompanyRnD
             sb.AppendLine("A project can change only on the day its scrap");
             sb.AppendLine("goes on a bench, until you leave the Company");
             sb.AppendLine("(the same as [R] at the bench). Put scrap on a");
-            sb.AppendLine("bench with [E], then RND PICK <name>.");
+            sb.AppendLine("bench with [E], then CRD PICK <name>.");
             var locked = robots.Where(rb => rb.Current != null && !rb.Current.Done && !rb.Current.CancelAllowed).ToList();
             if (locked.Count > 0) sb.AppendLine();
             foreach (var rb in locked) sb.AppendLine($"{rb.Name}: {Catalog.Get(rb.Current.GearId)?.Name ?? rb.Current.GearId} is locked in.");

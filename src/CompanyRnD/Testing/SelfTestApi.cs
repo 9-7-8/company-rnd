@@ -52,7 +52,7 @@ namespace CompanyRnD
                 !Api.SetLevel(id, 0) || Api.IsResearched(id) ? "0 didn't lock it"
                 : !Api.SetLevel(id, 1) || !Api.IsResearched(id) ? "1 didn't unlock it"
                 : Api.SetLevel("v_shovel", 2) ? "a vanilla upgrade was accepted" : null);
-            Check("API: SetSection moves a project between RND PROJECTS sections", () =>
+            Check("API: SetSection moves a project between CRD PROJECTS sections", () =>
                 !Api.SetSection(id, "defense") ? "refused" : ProjectsPage.SectionOf(Catalog.Get(id)) != ProjectsPage.Defense ? "not moved"
                 : Api.SetSection(id, "nowhere") ? "a made-up section was accepted" : null);
             ProjectsPage.Chosen.Remove(id);
@@ -62,7 +62,7 @@ namespace CompanyRnD
             ScrapMatch.Reset();
         }
 
-        /// <summary>RND PROJECTS (queue item 20): three sections, the shovel under offense with a DAMAGE column whose rows
+        /// <summary>CRD PROJECTS (queue item 20): three sections, the shovel under offense with a DAMAGE column whose rows
         /// are real scrap, one item on its own, lines that fit the terminal. The whole page goes to a file for a look.</summary>
         static void ProjectsPageChecks()
         {
@@ -80,7 +80,7 @@ namespace CompanyRnD
         }
 
         /// <summary>Spoilers on: every project. 0.19.0: the first screen is only the sections with counts; a section is a paged
-        /// list of names; the scrap x stat table is at RND PROJECTS NAME; NOW lists only what the crew's scrap can research.</summary>
+        /// list of names; the scrap x stat table is at CRD PROJECTS NAME; NOW lists only what the crew's scrap can research.</summary>
         static void ProjectsPageSpoilersOn()
         {
             string Page(string q) => ProjectsPage.Text(q).Replace("\r\n", "\n");   // AppendLine gives \r\n in the game; the terminal shows both alike
@@ -88,45 +88,48 @@ namespace CompanyRnD
             var page = Page("");
             var lines = page.Split('\n');
             int off = page.IndexOf("\nOFFENSE "), def = page.IndexOf("\nDEFENSE "), gear = page.IndexOf("\nGEAR ");
-            Check("RND PROJECTS: offense, defense and gear sections, in that order", () => off < 0 || def < off || gear < def ? $"at {off}, {def}, {gear}" : null);
-            Check("RND PROJECTS: one short screen (no more than 20 lines, no tables)", () => lines.Length > 20 ? $"{lines.Length} lines" : page.Contains("SCRAP ") ? "has a table" : null);
-            Check("RND PROJECTS: every line fits the terminal (51 characters)", () => TooWide(page));
+            Check("CRD PROJECTS: offense, defense and gear sections, in that order", () => off < 0 || def < off || gear < def ? $"at {off}, {def}, {gear}" : null);
+            Check("CRD PROJECTS: one short screen (no more than 20 lines, no tables)", () => lines.Length > 20 ? $"{lines.Length} lines" : page.Contains("SCRAP ") ? "has a table" : null);
+            Check("CRD PROJECTS: every line fits the terminal (51 characters)", () => TooWide(page));
             var offense = Page("offense");
             var offLines = offense.Split('\n');
             int total = ProjectsPage.Look().Visible.Count(g => ProjectsPage.SectionOf(g) == ProjectsPage.Offense);
             int pages = (total + ProjectsPage.PageSize - 1) / ProjectsPage.PageSize;
-            Check("RND PROJECTS OFFENSE: one line per project, the shovel among them", () =>
+            Check("CRD PROJECTS OFFENSE: one line per project, the shovel among them", () =>
                 !offLines.Any(l => l.StartsWith("SHOVEL ")) && pages <= 1 ? "no SHOVEL line" : offense.Contains("== DEFENSE ==") ? "other sections" : null);
-            Check($"RND PROJECTS OFFENSE: a page holds {ProjectsPage.PageSize} projects at most, and says how to see the next", () =>
+            Check($"CRD PROJECTS OFFENSE: a page holds {ProjectsPage.PageSize} projects at most, and says how to see the next", () =>
             {
                 int rows = offLines.SkipWhile(l => !l.StartsWith("NAME TO TYPE")).Skip(1).TakeWhile(l => l.Trim() != "").Count(l => !l.StartsWith(" "));
                 if (rows > ProjectsPage.PageSize) return $"{rows} rows";
-                if (pages > 1 && !offense.Contains(">RND PROJECTS OFFENSE 2")) return "no page 2 footer";
+                if (pages > 1 && !offense.Contains(">CRD PROJECTS OFFENSE 2")) return "no page 2 footer";
                 if (pages > 1 && !Page($"offense {pages}").Contains($"(PAGE {pages}/{pages})")) return "no last page";
                 return null;
             });
-            Check("RND PROJECTS OFFENSE: every line fits the terminal", () => TooWide(offense));
+            Check("CRD PROJECTS OFFENSE: every line fits the terminal", () => TooWide(offense));
             var one = Page("shovel");
             var oneLines = one.Split('\n');
             int sh = System.Array.IndexOf(oneLines, "SHOVEL");
-            Check("RND PROJECTS SHOVEL: only the shovel, with a DAMAGE column and scrap rows", () =>
+            Check("CRD PROJECTS SHOVEL: only the shovel, with a DAMAGE column and scrap rows", () =>
                 sh < 0 ? "no SHOVEL heading" : one.Contains("== DEFENSE ==") ? "other sections"
                 : !oneLines.Skip(sh).Take(4).Any(l => l.StartsWith("SCRAP") && l.Contains("DAMAGE")) ? "no DAMAGE column"
                 : !oneLines.Skip(sh + 2).TakeWhile(l => l.Trim() != "").Any(l => l.Contains(" X")) ? "no scrap rows" : null);
-            Check("RND PROJECTS DEFENSE: no offense projects", () => Page("defense") is var d && d.Split('\n').Any(l => l.StartsWith("SHOVEL ")) ? "lists the shovel" : null);
+            Check("CRD PROJECTS DEFENSE: no offense projects", () => Page("defense") is var d && d.Split('\n').Any(l => l.StartsWith("SHOVEL ")) ? "lists the shovel" : null);
             var now = Page("now");
             var nowIds = new System.Collections.Generic.HashSet<string>(ProjectsPage.AvailableScrap().SelectMany(n => Runner.Options(n)).Select(o => o.g.Id));
             var nowHeads = new System.Collections.Generic.HashSet<string>(ProjectsPage.Look().Visible.Where(g => nowIds.Contains(g.Id)).Select(ProjectsPage.Heading));
             var listed = now.Split('\n').SkipWhile(l => !l.StartsWith("NAME TO TYPE")).Skip(1).TakeWhile(l => l.Trim() != "")
                 .Where(l => !l.StartsWith(" ")).Select(l => nowHeads.Contains(l.Trim()) ? l.Trim() : (l.Length > 27 ? l.Substring(0, 27) : l).Trim()).ToList();
-            Check("RND PROJECTS NOW: only projects the crew's scrap can research now", () =>
+            Check("CRD PROJECTS NOW: only projects the crew's scrap can research now", () =>
                 listed.FirstOrDefault(h => !nowHeads.Contains(h)) is string bad ? "lists " + bad
                 : nowHeads.Count > 0 && listed.Count == 0 ? "lists none" : TooWide(now));
+            // 0.19.1: CRD is the word the pages show; RND still works when typed, but no page names it
+            Check("CRD: the terminal pages say CRD, never RND", () => new[] { page, offense, now, one, TerminalCommands.Page(""), ProjectPick.Text("") }
+                .FirstOrDefault(t => System.Text.RegularExpressions.Regex.IsMatch(t ?? "", @"\bRND\b")) is string bad ? bad.Split('\n').First(l => l.Contains("RND")) : null);
             try { System.IO.File.WriteAllText(System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-projects-page.txt"), page + "\n\n" + offense + "\n\n" + now + "\n\n" + one); } catch { }
-            Note($"RND PROJECTS: first screen {lines.Length} lines, offense {total} projects on {pages} page(s), now {nowIds.Count}; the pages are in BepInEx/CompanyRnD-projects-page.txt");
+            Note($"CRD PROJECTS: first screen {lines.Length} lines, offense {total} projects on {pages} page(s), now {nowIds.Count}; the pages are in BepInEx/CompanyRnD-projects-page.txt");
         }
 
-        /// <summary>Spoilers off: scrap nobody has held at a bench isn't named (??? and a count, like RND ITEMS); once a
+        /// <summary>Spoilers off: scrap nobody has held at a bench isn't named (??? and a count, like CRD ITEMS); once a
         /// scrap that feeds the shovel has been held, the shovel shows with that scrap only. The crew's list is put back.</summary>
         static void ProjectsPageSpoilersOff()
         {
@@ -139,17 +142,17 @@ namespace CompanyRnD
                 seen.Clear();
                 var page = ProjectsPage.Text("").Replace("\r\n", "\n");
                 var lines = page.Split('\n');
-                Check("RND PROJECTS, spoilers off, nothing held yet: no scrap named, ??? counted", () =>
+                Check("CRD PROJECTS, spoilers off, nothing held yet: no scrap named, ??? counted", () =>
                     lines.FirstOrDefault(l => scrapNames.Any(n => IsRow(l, n))) is string row ? "named: " + row.TrimEnd()
                     : !page.Contains("???") ? "no ???" : null);
-                Check("RND PROJECTS, spoilers off: every line fits the terminal (51 characters)", () =>
+                Check("CRD PROJECTS, spoilers off: every line fits the terminal (51 characters)", () =>
                     lines.Where(l => l.TrimEnd().Length > 51).Select(l => l.TrimEnd()).FirstOrDefault());
                 var shovelScrap = scrapNames.FirstOrDefault(n => Catalog.GearFedBy(n).Any(g => g.Id == "v_shovel"));
-                if (shovelScrap == null) { Note("RND PROJECTS, spoilers off: no scrap feeds the shovel; the held-scrap check is skipped"); return; }
+                if (shovelScrap == null) { Note("CRD PROJECTS, spoilers off: no scrap feeds the shovel; the held-scrap check is skipped"); return; }
                 seen.Add(shovelScrap);
                 var one = ProjectsPage.Text("shovel").Replace("\r\n", "\n");
                 var oneLines = one.Split('\n');
-                Check($"RND PROJECTS SHOVEL, spoilers off, {shovelScrap} held: the shovel with that scrap only", () =>
+                Check($"CRD PROJECTS SHOVEL, spoilers off, {shovelScrap} held: the shovel with that scrap only", () =>
                     !one.Contains("\nSHOVEL\n") ? one.Substring(0, System.Math.Min(200, one.Length))
                     : !oneLines.Any(l => IsRow(l, shovelScrap)) ? $"no {shovelScrap} row"
                     : oneLines.FirstOrDefault(l => scrapNames.Any(n => n != shovelScrap && IsRow(l, n))) is string other ? "also named: " + other.TrimEnd() : null);

@@ -122,21 +122,21 @@ namespace CompanyRnD
                 Check("new robot: and back again", () => bot.Current?.GearId == "v_shovel" && bot.Current.Track == "effect" ? null : $"now {bot.Current?.GearId}/{bot.Current?.Track}");
             }
             else Note($"switching projects not checked: a dust pan has {dustOpts.Count} project(s) here");
-            // 0.19.0: the same switch from the terminal, RND PICK NAME [STAT] [BENCH], and its refusals
+            // 0.19.0: the same switch from the terminal, CRD PICK NAME [STAT] [BENCH], and its refusals
             if (other.g != null && other.g.Id != "v_shovel")
             {
                 var said = ProjectPick.Text($"{ProjectsPage.Heading(other.g)} {bot.Name}");
                 yield return new WaitForSecondsRealtime(1f);
-                Check("RND PICK: picks a project for the scrap on a bench", () => !said.Contains("will research") ? said.Replace("\n", " | ")
+                Check("CRD PICK: picks a project for the scrap on a bench", () => !said.Contains("will research") ? said.Replace("\n", " | ")
                     : bot.Current?.GearId == other.g.Id ? null : $"still {bot.Current?.GearId}/{bot.Current?.Track}");
                 said = ProjectPick.Text($"shovel damage {bot.Name}");
                 yield return new WaitForSecondsRealtime(1f);
-                Check("RND PICK SHOVEL DAMAGE: picks a stat, and back", () => bot.Current?.GearId == "v_shovel" && bot.Current.Track == "effect" ? null : said.Replace("\n", " | "));
+                Check("CRD PICK SHOVEL DAMAGE: picks a stat, and back", () => bot.Current?.GearId == "v_shovel" && bot.Current.Track == "effect" ? null : said.Replace("\n", " | "));
             }
-            Check("RND PICK: an unknown name is refused", () => ProjectPick.Text("zzqqx").Contains("No research project matches") ? null : "not refused");
+            Check("CRD PICK: an unknown name is refused", () => ProjectPick.Text("zzqqx").Contains("No research project matches") ? null : "not refused");
             var nofeed = ProjectsPage.Look().Visible.FirstOrDefault(g => S.Robots.All(rb => rb.Current == null || !Catalog.Feeds(g, rb.Current.InputItem)));
             if (nofeed != null)
-                Check("RND PICK: a project the bench's scrap can't research is refused, saying why", () =>
+                Check("CRD PICK: a project the bench's scrap can't research is refused, saying why", () =>
                     ProjectPick.Text(ProjectsPage.Heading(nofeed) + " " + bot.Name) is var t && t.Contains("can't research") && bot.Current?.GearId == "v_shovel" ? null : t.Replace("\n", " | "));
             SetDays(0);
             for (float t = 0; t < 10 && bot.Current != null && !bot.Current.Done; t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);

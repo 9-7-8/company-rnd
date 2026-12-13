@@ -139,7 +139,7 @@ namespace CompanyRnD
             try { term.BeginUsingTerminal(); } catch (Exception e) { opened = e.GetBaseException().Message; }
             if (opened != null) { Fail("wiki play: open the terminal", opened); yield break; }
             yield return new WaitForSecondsRealtime(2f);
-            foreach (var (file, text) in new[] { ("terminal-rnd", "rnd"), ("terminal-store", "crd store"), ("terminal-unlocked", "rnd unlocked"), ("terminal-collection", "rnd collection") })
+            foreach (var (file, text) in new[] { ("terminal-rnd", "crd"), ("terminal-store", "crd store"), ("terminal-unlocked", "crd unlocked"), ("terminal-collection", "crd collection") })
             {
                 string err = null; TerminalNode node = null;
                 try

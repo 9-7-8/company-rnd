@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.1 (2026-12-12)
+- **The terminal word is now `CRD`** (for Company R&D), matching `CRD STORE` and `CRD SCRAP`. `CRD`, `CRD PROJECTS` (with every section, page and name), `CRD PICK`, `CRD STATUS`, `CRD UNLOCKED`, `CRD ITEMS`, `CRD MOONS`, `CRD CODEX` and `CRD COLLECTION` are what the help page, the page footers ("next page: `CRD PROJECTS OFFENSE 2`") and the tips show.
+- **`RND` still works** as another name for every one of them, so nothing you're used to typing breaks.
+
 ## 0.19.0 (2026-12-12)
 - **`RND PROJECTS` is one short screen.** A big modpack can have well over 100 research projects, which was a lot to scroll through. The first screen now shows only the three kinds (offense, defense, gear), with how many projects each has and how many your scrap can research right now.
 - **Short lists, a page at a time.** `RND PROJECTS OFFENSE` (or `DEFENSE`, `GEAR`) lists one line per project: the name to type, its level and top level, `NOW` if your scrap can research it now, and `ACTIVE` if a robot is working on it. 12 to a page; `RND PROJECTS OFFENSE 2` is the next page, and the bottom of each page says so. `RND PROJECTS <name>` still shows that item's table of scrap and stats.

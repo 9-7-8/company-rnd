@@ -5,7 +5,7 @@ using System.Text;
 
 namespace CompanyRnD
 {
-    /// <summary>RND PROJECTS (queue item 20): every research project, in three sections by what it improves (offense,
+    /// <summary>CRD PROJECTS (queue item 20): every research project, in three sections by what it improves (offense,
     /// defense, gear), a heading per item, and under it a table of which scrap improves which of its stats. Her words
     /// (2026-12-12): "you could go offense > shovel > damage column, and in the damage column it'll show you what you need
     /// to find to improve the damage of the shovel. And this table needs to be built dynamically off of actual scrap
@@ -13,7 +13,7 @@ namespace CompanyRnD
     /// the bench uses (Catalog.GearFedBy: names, tags, closest match, the even spread), so the page and the bench agree.
     /// Any scrap that feeds a project can research any of its stats, so a row's marks differ only where a stat is capped,
     /// turned off, or (for gear not unlocked yet) waits for the unlock.
-    /// Spoilers (0.18.1, her words: "Rnd projects should follow spoilers"): the same rule as RND ITEMS, the bench and the
+    /// Spoilers (0.18.1, her words: "Rnd projects should follow spoilers"): the same rule as CRD ITEMS, the bench and the
     /// codex. With the player's own [Interface] Spoilers on, it lists every scrap and every project. Off (the default), a
     /// scrap is named only once the crew has held it at a bench (the save's SeenItems: the host's, sent to every player),
     /// and a project only once such scrap feeds it or it has been researched; the rest show as ??? with how many more there
@@ -126,7 +126,7 @@ namespace CompanyRnD
 
         static bool Spoil => Plugin.Config2?.Spoilers?.Value ?? false;
 
-        /// <summary>A scrap the crew has held at a bench (RND ITEMS' rule).</summary>
+        /// <summary>A scrap the crew has held at a bench (CRD ITEMS' rule).</summary>
         static bool Seen(string item) => Store.S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(item));
 
         /// <summary>Projects the player may see with Spoilers off: fed by scrap the crew has held at a bench, or researched
@@ -147,12 +147,12 @@ namespace CompanyRnD
 
         const int Width = 48; // characters a terminal line holds, with a little to spare
 
-        // ---------------- 0.19.0: a short first screen, paged lists, NOW, and RND PICK ----------------
+        // ---------------- 0.19.0: a short first screen, paged lists, NOW, and CRD PICK ----------------
         // The owner (play night 2026-12-12): "We DEFINITELY need a better way of viewing / controlling all the research
         // project options, cause I think in this modpack we now have like 100 and it's very overwhelming." So: the first
         // screen is only the three sections with counts; a section is a paged list, one line per project; NOW lists only what
-        // the crew's scrap can research now; and RND PICK (ProjectPick.cs) changes a bench's project from the terminal. The
-        // per-item scrap tables stay at RND PROJECTS <name>.
+        // the crew's scrap can research now; and CRD PICK (ProjectPick.cs) changes a bench's project from the terminal. The
+        // per-item scrap tables stay at CRD PROJECTS <name>.
 
         internal const int PageSize = 12; // project lines per page
 
@@ -188,7 +188,7 @@ namespace CompanyRnD
             return names.Where(n => !string.IsNullOrEmpty(n)).GroupBy(Catalog.Norm).Select(x => x.First()).ToList();
         }
 
-        /// <summary>The name to type for a project (RND PROJECTS NAME, RND PICK NAME).</summary>
+        /// <summary>The name to type for a project (CRD PROJECTS NAME, CRD PICK NAME).</summary>
         internal static string NameOf(GearDef g) => Heading(g);
 
         /// <summary>A project's level and its most: the effect level (vanilla items: upgrades above the base), "-" if it has
@@ -205,7 +205,7 @@ namespace CompanyRnD
 
         static string Abbrev(string section) => section == Offense ? "OFF" : section == Defense ? "DEF" : "GEAR";
 
-        /// <summary>The page for "rnd projects [offense|defense|gear|now [page]|name]".</summary>
+        /// <summary>The page for "crd projects [offense|defense|gear|now [page]|name]".</summary>
         internal static string Text(string query)
         {
             query = (query ?? "").Trim();
@@ -223,7 +223,7 @@ namespace CompanyRnD
             return ItemPages(v, query, q);
         }
 
-        /// <summary>RND PROJECTS: the three sections, each with how many projects and how many can be researched now.</summary>
+        /// <summary>CRD PROJECTS: the three sections, each with how many projects and how many can be researched now.</summary>
         static string Overview(View v)
         {
             var sb = new StringBuilder();
@@ -240,10 +240,10 @@ namespace CompanyRnD
             sb.AppendLine("\nRESEARCH NOW = scrap in the ship, in hand, or on");
             sb.AppendLine("a bench today can research it.");
             if (hide) sb.AppendLine("??? = not discovered yet (Spoilers are off).");
-            sb.AppendLine("\n>RND PROJECTS OFFENSE (or DEFENSE, GEAR)");
-            sb.AppendLine(">RND PROJECTS NOW    only what you can research");
-            sb.AppendLine(">RND PROJECTS <name> its scrap and stats");
-            sb.AppendLine(">RND PICK <name>     change a bench's project");
+            sb.AppendLine("\n>CRD PROJECTS OFFENSE (or DEFENSE, GEAR)");
+            sb.AppendLine(">CRD PROJECTS NOW    only what you can research");
+            sb.AppendLine(">CRD PROJECTS <name> its scrap and stats");
+            sb.AppendLine(">CRD PICK <name>     change a bench's project");
             return sb.ToString().TrimEnd();
         }
 
@@ -283,19 +283,19 @@ namespace CompanyRnD
                 sb.AppendLine(section == null ? "PART = OFF(ense), DEF(ense) or GEAR. ACTIVE = a"
                     : "NOW = your scrap can research it. ACTIVE = a");
             if (list.Count > 0) sb.AppendLine("robot is researching it.");
-            if (pages > 1) sb.AppendLine(page < pages ? $">RND PROJECTS {cmd} {page + 1}   next page ({page + 1}/{pages})" : $">RND PROJECTS {cmd} 1   back to the first page");
-            sb.AppendLine(">RND PROJECTS <name>   its scrap and stats");
-            sb.AppendLine(">RND PICK <name>   make it a bench's project");
+            if (pages > 1) sb.AppendLine(page < pages ? $">CRD PROJECTS {cmd} {page + 1}   next page ({page + 1}/{pages})" : $">CRD PROJECTS {cmd} 1   back to the first page");
+            sb.AppendLine(">CRD PROJECTS <name>   its scrap and stats");
+            sb.AppendLine(">CRD PICK <name>   make it a bench's project");
             return sb.ToString().TrimEnd();
         }
 
-        /// <summary>RND PROJECTS NAME: the table of scrap x stats for each project that matches (as in 0.18).</summary>
+        /// <summary>CRD PROJECTS NAME: the table of scrap x stats for each project that matches (as in 0.18).</summary>
         static string ItemPages(View v, string query, string q)
         {
             var all = v.Visible;
             var only = all.Where(g => Heading(g).ToLowerInvariant().StartsWith(q) || g.Name.ToLowerInvariant().StartsWith(q) || g.Id == q).ToList();
             if (only.Count == 0) only = all.Where(g => Heading(g).ToLowerInvariant().Contains(q) || g.Name.ToLowerInvariant().Contains(q)).ToList();
-            if (only.Count == 0) return $"No research project matches \"{query}\".\n\nType RND PROJECTS for the list.";
+            if (only.Count == 0) return $"No research project matches \"{query}\".\n\nType CRD PROJECTS for the list.";
             var sb = new StringBuilder();
             sb.AppendLine("COMPANY R&D: PROJECTS\n");
             var fed = FedBy();
@@ -317,7 +317,7 @@ namespace CompanyRnD
             }
             sb.Append(body);
             sb.AppendLine("X = that scrap improves that stat.");
-            sb.AppendLine(">RND PICK <name>   make it a bench's project");
+            sb.AppendLine(">CRD PICK <name>   make it a bench's project");
             return sb.ToString().TrimEnd();
         }
 

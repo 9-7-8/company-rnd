@@ -203,7 +203,7 @@ namespace CompanyRnD
             return true;
         }
 
-        /// <summary>Which section RND PROJECTS lists another mod's project in: "offense" (hurts or kills monsters), "defense"
+        /// <summary>Which section CRD PROJECTS lists another mod's project in: "offense" (hurts or kills monsters), "defense"
         /// (keeps the crew alive, or holds monsters off without hurting them) or "gear" (neither). Without it, the section is
         /// guessed from the project's name and effect. False for an unknown id or section.</summary>
         public static bool SetSection(string id, string section)
