@@ -13,7 +13,7 @@ namespace CompanyRnD
     {
         public const string Guid = "nine78.companyrnd";
         public const string Name = "Company R&D";
-        public const string Version = "0.18.2";
+        public const string Version = "0.19.0";
 
         internal static ManualLogSource Log;
         internal static Cfg Config2;

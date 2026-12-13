@@ -51,10 +51,10 @@ namespace CompanyRnD
         }
 
         /// <summary>The heading: the vanilla item's own name for its upgrades, else the project's name.</summary>
-        static string Heading(GearDef g) => (g.Vanilla ?? g.Name).ToUpperInvariant();
+        internal static string Heading(GearDef g) => (g.Vanilla ?? g.Name).ToUpperInvariant();
 
         /// <summary>The column title for a stat (six letters at most, so five columns fit the terminal).</summary>
-        static string Label(GearDef g, string track)
+        internal static string Label(GearDef g, string track)
         {
             switch (track)
             {
@@ -81,7 +81,7 @@ namespace CompanyRnD
         }
 
         /// <summary>The stats a project has at all (its own tracks that are on, and can ever go up).</summary>
-        static List<string> Tracks(GearDef g)
+        internal static List<string> Tracks(GearDef g)
         {
             var list = new List<string>();
             var p = Store.S.Gear.TryGetValue(g.Id, out var have) && have != null ? have : new GearProgress();
@@ -95,7 +95,7 @@ namespace CompanyRnD
         static bool Capped(GearDef g, string track, bool unlocked) =>
             track != "unlock" && (unlocked || g.Vanilla != null) && !Research.CanResearch(g, track) && RequirementOk(g);
 
-        static bool RequirementOk(GearDef g)
+        internal static bool RequirementOk(GearDef g)
         {
             var need = g.Requires;
             while (need != null && !Rules.On(need)) need = Catalog.Get(need)?.Requires;
@@ -147,81 +147,184 @@ namespace CompanyRnD
 
         const int Width = 48; // characters a terminal line holds, with a little to spare
 
-        /// <summary>The page for "rnd projects [offense|defense|gear|name]".</summary>
+        // ---------------- 0.19.0: a short first screen, paged lists, NOW, and RND PICK ----------------
+        // The owner (play night 2026-12-12): "We DEFINITELY need a better way of viewing / controlling all the research
+        // project options, cause I think in this modpack we now have like 100 and it's very overwhelming." So: the first
+        // screen is only the three sections with counts; a section is a paged list, one line per project; NOW lists only what
+        // the crew's scrap can research now; and RND PICK (ProjectPick.cs) changes a bench's project from the terminal. The
+        // per-item scrap tables stay at RND PROJECTS <name>.
+
+        internal const int PageSize = 12; // project lines per page
+
+        /// <summary>What every page of this call needs, worked out once.</summary>
+        internal class View
+        {
+            public List<GearDef> Everything, Visible;
+            public HashSet<string> Known;                 // null = Spoilers on
+            public Dictionary<string, int> HiddenIn;      // section -> projects not discovered yet
+            public HashSet<string> NowIds, ActiveIds;
+        }
+
+        internal static View Look()
+        {
+            var v = new View { Everything = Catalog.Active.Where(g => g.Id != "robot").ToList(), Known = KnownIds() };
+            v.Visible = v.Known == null ? v.Everything : v.Everything.Where(g => v.Known.Contains(g.Id)).ToList();
+            v.HiddenIn = v.Everything.Except(v.Visible).GroupBy(SectionOf).ToDictionary(x => x.Key, x => x.Count());
+            v.NowIds = new HashSet<string>(AvailableScrap().SelectMany(n => Runner.Options(n)).Select(o => o.g.Id));
+            v.ActiveIds = new HashSet<string>(Store.S.Robots.Where(r => r.Current != null && !r.Current.Done).Select(r => r.Current.GearId));
+            return v;
+        }
+
+        /// <summary>The scrap the crew can put on a bench now, the way the bench counts it (Runner.Researchable): everything in
+        /// the ship, in someone's hands or pockets, and the scrap on a bench whose project can still change today.</summary>
+        internal static List<string> AvailableScrap()
+        {
+            var names = new List<string>();
+            foreach (var o in UnityEngine.Object.FindObjectsOfType<GrabbableObject>())
+                if (o != null && o.itemProperties != null && !o.deactivated && (o.isInShipRoom || o.isInElevator || o.isHeld || o.isPocketed) && Runner.Researchable(o))
+                    names.Add(o.itemProperties.itemName);
+            foreach (var r in Store.S.Robots)
+                if (r.Current != null && !r.Current.Done && r.Current.CancelAllowed) names.Add(r.Current.InputItem);
+            return names.Where(n => !string.IsNullOrEmpty(n)).GroupBy(Catalog.Norm).Select(x => x.First()).ToList();
+        }
+
+        /// <summary>The name to type for a project (RND PROJECTS NAME, RND PICK NAME).</summary>
+        internal static string NameOf(GearDef g) => Heading(g);
+
+        /// <summary>A project's level and its most: the effect level (vanilla items: upgrades above the base), "-" if it has
+        /// no top.</summary>
+        internal static string Level(GearDef g)
+        {
+            var p = Store.S.Gear.TryGetValue(g.Id, out var have) && have != null ? have : new GearProgress();
+            int level = g.Vanilla != null ? p.EffectLevel - 1 : p.Unlocked ? p.EffectLevel : 0;
+            int top = -1;
+            if (g.MaxEffect > 0)
+                for (int l = 1; l <= 100; l++) if (Rules.Effect(g.Id, l) >= g.MaxEffect) { top = g.Vanilla != null ? l - 1 : l; break; }
+            return $"{level}/{(top >= 0 ? top.ToString() : "-")}";
+        }
+
+        static string Abbrev(string section) => section == Offense ? "OFF" : section == Defense ? "DEF" : "GEAR";
+
+        /// <summary>The page for "rnd projects [offense|defense|gear|now [page]|name]".</summary>
         internal static string Text(string query)
         {
             query = (query ?? "").Trim();
-            var everything = Catalog.Active.Where(g => g.Id != "robot").ToList();
-            var known = KnownIds();
-            // with Spoilers off, projects not found yet are only counted (and can't be looked up by name)
-            var all = known == null ? everything : everything.Where(g => known.Contains(g.Id)).ToList();
-            var hiddenIn = everything.Except(all).GroupBy(SectionOf).ToDictionary(x => x.Key, x => x.Count());
-            var sb = new StringBuilder();
-            List<string> sections = Order.ToList();
-            List<GearDef> only = null;
             string q = query.ToLowerInvariant();
-            if (q == "") { }
-            else if (q == "offence") sections = new List<string> { Offense };
-            else if (Order.Contains(q)) sections = new List<string> { q };
+            // "offense 2", "now 3": a page number after a section or NOW
+            int page = 1;
+            var words = q.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (words.Length == 2 && int.TryParse(words[1], out var n) && (Order.Contains(words[0]) || words[0] == "offence" || words[0] == "now"))
+            { page = n; q = words[0]; }
+            if (q == "offence") q = Offense;
+            var v = Look();
+            if (q == "") return Overview(v);
+            if (Order.Contains(q)) return ListPage(v, q, page);
+            if (q == "now") return ListPage(v, null, page);
+            return ItemPages(v, query, q);
+        }
+
+        /// <summary>RND PROJECTS: the three sections, each with how many projects and how many can be researched now.</summary>
+        static string Overview(View v)
+        {
+            var sb = new StringBuilder();
+            bool hide = v.Known != null;
+            sb.AppendLine("COMPANY R&D: PROJECTS\n");
+            sb.AppendLine("SECTION   PROJECTS  RESEARCH NOW" + (hide ? "   ???" : ""));
+            foreach (var s in Order)
+            {
+                var list = v.Visible.Where(g => SectionOf(g) == s).ToList();
+                int now = list.Count(g => v.NowIds.Contains(g.Id));
+                int hidden = v.HiddenIn.TryGetValue(s, out var h) ? h : 0;
+                sb.AppendLine(s.ToUpperInvariant().PadRight(10) + list.Count.ToString().PadLeft(8) + now.ToString().PadLeft(14) + (hide ? hidden.ToString().PadLeft(6) : ""));
+            }
+            sb.AppendLine("\nRESEARCH NOW = scrap in the ship, in hand, or on");
+            sb.AppendLine("a bench today can research it.");
+            if (hide) sb.AppendLine("??? = not discovered yet (Spoilers are off).");
+            sb.AppendLine("\n>RND PROJECTS OFFENSE (or DEFENSE, GEAR)");
+            sb.AppendLine(">RND PROJECTS NOW    only what you can research");
+            sb.AppendLine(">RND PROJECTS <name> its scrap and stats");
+            sb.AppendLine(">RND PICK <name>     change a bench's project");
+            return sb.ToString().TrimEnd();
+        }
+
+        const int NameCol = 27;
+
+        /// <summary>One section, or (section null) every project the crew's scrap can research now, a page at a time.</summary>
+        static string ListPage(View v, string section, int page)
+        {
+            var list = (section == null ? v.Visible.Where(g => v.NowIds.Contains(g.Id)) : v.Visible.Where(g => SectionOf(g) == section))
+                .OrderBy(g => section == null ? Array.IndexOf(Order, SectionOf(g)) : 0).ThenBy(Heading, StringComparer.Ordinal).ToList();
+            string cmd = section == null ? "NOW" : section.ToUpperInvariant();
+            int pages = Math.Max(1, (list.Count + PageSize - 1) / PageSize);
+            page = Math.Max(1, Math.Min(page, pages));
+            var sb = new StringBuilder();
+            sb.AppendLine($"COMPANY R&D: {(section == null ? "RESEARCH NOW" : cmd)}" + (pages > 1 ? $" (PAGE {page}/{pages})" : "") + "\n");
+            int hidden = section == null ? 0 : v.HiddenIn.TryGetValue(section, out var h) ? h : 0;
+            if (list.Count == 0)
+            {
+                sb.AppendLine(section == null ? "Nothing your scrap can research right now.\nBring scrap into the ship, or hold it."
+                    : hidden > 0 ? "Nothing discovered here yet." : "No projects in this section.");
+            }
             else
             {
-                only = all.Where(g => Heading(g).ToLowerInvariant().StartsWith(q) || g.Name.ToLowerInvariant().StartsWith(q) || g.Id == q).ToList();
-                if (only.Count == 0) only = all.Where(g => Heading(g).ToLowerInvariant().Contains(q) || g.Name.ToLowerInvariant().Contains(q)).ToList();
-                if (only.Count == 0) return $"No research project matches \"{query}\".\n\nType RND PROJECTS for the list.";
-            }
-
-            int Hidden(string section) => only == null && hiddenIn.TryGetValue(section, out var n) ? n : 0;
-            sb.AppendLine("COMPANY R&D: PROJECTS\n");
-            if (only == null && q == "")
-            {
-                sb.AppendLine("What each project improves, and the scrap that");
-                sb.AppendLine("researches it. X = that scrap improves that stat.");
-                sb.AppendLine("Type RND PROJECTS OFFENSE, DEFENSE or GEAR for one");
-                sb.AppendLine("section, or RND PROJECTS <name> for one item.\n");
-                if (known != null)
+                sb.AppendLine("NAME TO TYPE".PadRight(NameCol) + "LEVEL  " + (section == null ? "PART" : "NOW"));
+                foreach (var g in list.Skip((page - 1) * PageSize).Take(PageSize))
                 {
-                    sb.AppendLine("Spoilers are off: only scrap your crew has held");
-                    sb.AppendLine("at a bench is named. The rest shows as ???.\n");
+                    var name = Heading(g);
+                    var rest = Level(g).PadRight(7) + (section == null ? Abbrev(SectionOf(g)) : v.NowIds.Contains(g.Id) ? "NOW" : "-").PadRight(5)
+                        + (v.ActiveIds.Contains(g.Id) ? "ACTIVE" : "");
+                    if (name.Length < NameCol) sb.AppendLine(name.PadRight(NameCol) + rest.TrimEnd());
+                    else { sb.AppendLine(name); sb.AppendLine(new string(' ', NameCol) + rest.TrimEnd()); }
                 }
             }
+            if (hidden > 0 && page == pages) sb.AppendLine(MoreProjects(hidden));
+            sb.AppendLine();
+            if (list.Count > 0)
+                sb.AppendLine(section == null ? "PART = OFF(ense), DEF(ense) or GEAR. ACTIVE = a"
+                    : "NOW = your scrap can research it. ACTIVE = a");
+            if (list.Count > 0) sb.AppendLine("robot is researching it.");
+            if (pages > 1) sb.AppendLine(page < pages ? $">RND PROJECTS {cmd} {page + 1}   next page ({page + 1}/{pages})" : $">RND PROJECTS {cmd} 1   back to the first page");
+            sb.AppendLine(">RND PROJECTS <name>   its scrap and stats");
+            sb.AppendLine(">RND PICK <name>   make it a bench's project");
+            return sb.ToString().TrimEnd();
+        }
+
+        /// <summary>RND PROJECTS NAME: the table of scrap x stats for each project that matches (as in 0.18).</summary>
+        static string ItemPages(View v, string query, string q)
+        {
+            var all = v.Visible;
+            var only = all.Where(g => Heading(g).ToLowerInvariant().StartsWith(q) || g.Name.ToLowerInvariant().StartsWith(q) || g.Id == q).ToList();
+            if (only.Count == 0) only = all.Where(g => Heading(g).ToLowerInvariant().Contains(q) || g.Name.ToLowerInvariant().Contains(q)).ToList();
+            if (only.Count == 0) return $"No research project matches \"{query}\".\n\nType RND PROJECTS for the list.";
+            var sb = new StringBuilder();
+            sb.AppendLine("COMPANY R&D: PROJECTS\n");
             var fed = FedBy();
             var body = new StringBuilder();
-            foreach (var section in sections)
+            foreach (var section in Order)
             {
-                var list = (only ?? all).Where(g => SectionOf(g) == section).OrderBy(Heading, StringComparer.Ordinal).ToList();
-                int hidden = Hidden(section);
-                if (list.Count == 0 && hidden == 0) continue;
+                var list = only.Where(g => SectionOf(g) == section).OrderBy(Heading, StringComparer.Ordinal).ToList();
+                if (list.Count == 0) continue;
                 body.AppendLine($"== {section.ToUpperInvariant()} ==\n");
-                foreach (var g in list) Item(body, g, fed.TryGetValue(g.Id, out var l) ? l : new List<string>(), known);
-                if (hidden > 0) body.AppendLine(MoreProjects(hidden) + "\n");
+                foreach (var g in list) Item(body, g, fed.TryGetValue(g.Id, out var l) ? l : new List<string>(), v.Known);
             }
             // The terminal's text can only draw so many letters (Unity's 65,000-vertex limit, about 16,000 letters; spaces
-            // don't count). A big modpack's whole list can pass that: then the page lists the headings instead.
-            if (Letters(body) > MaxLetters && only?.Count != 1)
+            // don't count). Many matches can pass that: then the page lists the names instead.
+            if (Letters(body) > MaxLetters && only.Count != 1)
             {
-                sb.AppendLine("Too much to show at once here. One section or one");
-                sb.AppendLine("item at a time:\n");
-                foreach (var section in sections)
-                {
-                    var names = (only ?? all).Where(g => SectionOf(g) == section).Select(Heading).OrderBy(x => x, StringComparer.Ordinal).ToList();
-                    int hidden = Hidden(section);
-                    if (names.Count == 0 && hidden == 0) continue;
-                    sb.AppendLine($">RND PROJECTS {section.ToUpperInvariant()}");
-                    if (names.Count > 0) sb.AppendLine(Wrap(string.Join(", ", names)));
-                    if (hidden > 0) sb.AppendLine(MoreProjects(hidden));
-                    sb.AppendLine();
-                }
-                sb.AppendLine("Or RND PROJECTS <name>, e.g. RND PROJECTS SHOVEL.");
+                sb.AppendLine($"{only.Count} projects match. Type more of the name:\n");
+                sb.AppendLine(Wrap(string.Join(", ", only.Select(Heading).Distinct().OrderBy(x => x, StringComparer.Ordinal))));
                 return sb.ToString().TrimEnd();
             }
             sb.Append(body);
+            sb.AppendLine("X = that scrap improves that stat.");
+            sb.AppendLine(">RND PICK <name>   make it a bench's project");
             return sb.ToString().TrimEnd();
         }
 
         const int MaxLetters = 12000;
         static int Letters(StringBuilder sb) { int n = 0; for (int i = 0; i < sb.Length; i++) if (!char.IsWhiteSpace(sb[i])) n++; return n; }
 
-        static string Wrap(string text)
+        internal static string Wrap(string text)
         {
             var lines = new List<string>(); var line = "";
             foreach (var w in text.Split(' '))

@@ -79,25 +79,51 @@ namespace CompanyRnD
             finally { spoilers.Value = wasOn; }
         }
 
-        /// <summary>Spoilers on: every scrap and every project, as in 0.18.0.</summary>
+        /// <summary>Spoilers on: every project. 0.19.0: the first screen is only the sections with counts; a section is a paged
+        /// list of names; the scrap x stat table is at RND PROJECTS NAME; NOW lists only what the crew's scrap can research.</summary>
         static void ProjectsPageSpoilersOn()
         {
-            var page = ProjectsPage.Text("").Replace("\r\n", "\n");   // AppendLine gives \r\n in the game; the terminal shows both alike
-            int off = page.IndexOf("== OFFENSE =="), def = page.IndexOf("== DEFENSE =="), gear = page.IndexOf("== GEAR ==");
-            Check("RND PROJECTS: offense, defense and gear sections, in that order", () => off < 0 || def < off || gear < def ? $"at {off}, {def}, {gear}" : null);
+            string Page(string q) => ProjectsPage.Text(q).Replace("\r\n", "\n");   // AppendLine gives \r\n in the game; the terminal shows both alike
+            string TooWide(string text) => text.Split('\n').Where(l => l.TrimEnd().Length > 51).Select(l => l.TrimEnd()).FirstOrDefault();
+            var page = Page("");
             var lines = page.Split('\n');
-            int sh = System.Array.IndexOf(lines, "SHOVEL");
-            Check("RND PROJECTS: the shovel is under offense, with a DAMAGE column and scrap rows", () =>
-                sh < 0 ? "no SHOVEL heading" : page.IndexOf("\nSHOVEL\n") > def ? "not under offense"
-                : !lines.Skip(sh).Take(4).Any(l => l.StartsWith("SCRAP") && l.Contains("DAMAGE")) ? "no DAMAGE column"
-                : !lines.Skip(sh + 2).TakeWhile(l => l.Trim() != "").Any(l => l.Contains(" X")) ? "no scrap rows" : null);
-            Check("RND PROJECTS: every line fits the terminal (51 characters)", () =>
-                lines.Where(l => l.TrimEnd().Length > 51).Select(l => l.TrimEnd()).FirstOrDefault());
-            var one = ProjectsPage.Text("shovel").Replace("\r\n", "\n");
-            Check("RND PROJECTS SHOVEL: only the shovel", () => !one.Contains("\nSHOVEL\n") || one.Contains("== DEFENSE ==") ? one.Substring(0, System.Math.Min(200, one.Length)) : null);
-            Check("RND PROJECTS DEFENSE: only defense", () => ProjectsPage.Text("defense") is var d && d.Contains("== DEFENSE ==") && !d.Contains("== OFFENSE ==") ? null : "wrong sections");
-            try { System.IO.File.WriteAllText(System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-projects-page.txt"), page); } catch { }
-            Note($"RND PROJECTS: {lines.Length} lines; the page is in BepInEx/CompanyRnD-projects-page.txt");
+            int off = page.IndexOf("\nOFFENSE "), def = page.IndexOf("\nDEFENSE "), gear = page.IndexOf("\nGEAR ");
+            Check("RND PROJECTS: offense, defense and gear sections, in that order", () => off < 0 || def < off || gear < def ? $"at {off}, {def}, {gear}" : null);
+            Check("RND PROJECTS: one short screen (no more than 20 lines, no tables)", () => lines.Length > 20 ? $"{lines.Length} lines" : page.Contains("SCRAP ") ? "has a table" : null);
+            Check("RND PROJECTS: every line fits the terminal (51 characters)", () => TooWide(page));
+            var offense = Page("offense");
+            var offLines = offense.Split('\n');
+            int total = ProjectsPage.Look().Visible.Count(g => ProjectsPage.SectionOf(g) == ProjectsPage.Offense);
+            int pages = (total + ProjectsPage.PageSize - 1) / ProjectsPage.PageSize;
+            Check("RND PROJECTS OFFENSE: one line per project, the shovel among them", () =>
+                !offLines.Any(l => l.StartsWith("SHOVEL ")) && pages <= 1 ? "no SHOVEL line" : offense.Contains("== DEFENSE ==") ? "other sections" : null);
+            Check($"RND PROJECTS OFFENSE: a page holds {ProjectsPage.PageSize} projects at most, and says how to see the next", () =>
+            {
+                int rows = offLines.SkipWhile(l => !l.StartsWith("NAME TO TYPE")).Skip(1).TakeWhile(l => l.Trim() != "").Count(l => !l.StartsWith(" "));
+                if (rows > ProjectsPage.PageSize) return $"{rows} rows";
+                if (pages > 1 && !offense.Contains(">RND PROJECTS OFFENSE 2")) return "no page 2 footer";
+                if (pages > 1 && !Page($"offense {pages}").Contains($"(PAGE {pages}/{pages})")) return "no last page";
+                return null;
+            });
+            Check("RND PROJECTS OFFENSE: every line fits the terminal", () => TooWide(offense));
+            var one = Page("shovel");
+            var oneLines = one.Split('\n');
+            int sh = System.Array.IndexOf(oneLines, "SHOVEL");
+            Check("RND PROJECTS SHOVEL: only the shovel, with a DAMAGE column and scrap rows", () =>
+                sh < 0 ? "no SHOVEL heading" : one.Contains("== DEFENSE ==") ? "other sections"
+                : !oneLines.Skip(sh).Take(4).Any(l => l.StartsWith("SCRAP") && l.Contains("DAMAGE")) ? "no DAMAGE column"
+                : !oneLines.Skip(sh + 2).TakeWhile(l => l.Trim() != "").Any(l => l.Contains(" X")) ? "no scrap rows" : null);
+            Check("RND PROJECTS DEFENSE: no offense projects", () => Page("defense") is var d && d.Split('\n').Any(l => l.StartsWith("SHOVEL ")) ? "lists the shovel" : null);
+            var now = Page("now");
+            var nowIds = new System.Collections.Generic.HashSet<string>(ProjectsPage.AvailableScrap().SelectMany(n => Runner.Options(n)).Select(o => o.g.Id));
+            var nowHeads = new System.Collections.Generic.HashSet<string>(ProjectsPage.Look().Visible.Where(g => nowIds.Contains(g.Id)).Select(ProjectsPage.Heading));
+            var listed = now.Split('\n').SkipWhile(l => !l.StartsWith("NAME TO TYPE")).Skip(1).TakeWhile(l => l.Trim() != "")
+                .Where(l => !l.StartsWith(" ")).Select(l => nowHeads.Contains(l.Trim()) ? l.Trim() : (l.Length > 27 ? l.Substring(0, 27) : l).Trim()).ToList();
+            Check("RND PROJECTS NOW: only projects the crew's scrap can research now", () =>
+                listed.FirstOrDefault(h => !nowHeads.Contains(h)) is string bad ? "lists " + bad
+                : nowHeads.Count > 0 && listed.Count == 0 ? "lists none" : TooWide(now));
+            try { System.IO.File.WriteAllText(System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-projects-page.txt"), page + "\n\n" + offense + "\n\n" + now + "\n\n" + one); } catch { }
+            Note($"RND PROJECTS: first screen {lines.Length} lines, offense {total} projects on {pages} page(s), now {nowIds.Count}; the pages are in BepInEx/CompanyRnD-projects-page.txt");
         }
 
         /// <summary>Spoilers off: scrap nobody has held at a bench isn't named (??? and a count, like RND ITEMS); once a
@@ -113,7 +139,7 @@ namespace CompanyRnD
                 seen.Clear();
                 var page = ProjectsPage.Text("").Replace("\r\n", "\n");
                 var lines = page.Split('\n');
-                Check("RND PROJECTS, spoilers off, nothing held yet: no scrap named, ??? instead", () =>
+                Check("RND PROJECTS, spoilers off, nothing held yet: no scrap named, ??? counted", () =>
                     lines.FirstOrDefault(l => scrapNames.Any(n => IsRow(l, n))) is string row ? "named: " + row.TrimEnd()
                     : !page.Contains("???") ? "no ???" : null);
                 Check("RND PROJECTS, spoilers off: every line fits the terminal (51 characters)", () =>

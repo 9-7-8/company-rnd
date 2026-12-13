@@ -6,7 +6,7 @@ using UnityEngine;
 namespace CompanyRnD
 {
     /// <summary>Company R&D on the ship terminal, listed under HELP: CRD STORE, which sells gear (delivered by dropship),
-    /// and the read-only pages RND (the list), RND PROJECTS, RND STATUS, RND UNLOCKED, RND ITEMS... CRD and RND both work for all of
+    /// and the pages RND (the list), RND PROJECTS, RND PICK (0.19.0: changes a bench's project), RND STATUS, RND UNLOCKED, RND ITEMS... CRD and RND both work for all of
     /// them. Starting research still happens at the bench.</summary>
     [HarmonyPatch(typeof(Terminal))]
     internal static class TerminalCommands
@@ -200,6 +200,7 @@ namespace CompanyRnD
             if (sub == "store") return StorePage();
             if (sub == "projects" || sub.StartsWith("projects ")) return ProjectsPage.Text(sub.Substring(8)); // queue item 20
             if (sub == "project" || sub.StartsWith("project ")) return ProjectsPage.Text(sub.Substring(7));
+            if (sub == "pick" || sub.StartsWith("pick ")) return ProjectPick.Text(sub.Substring(4)); // 0.19.0
             var S = Store.S;
             var sb = new StringBuilder();
             switch (sub)
@@ -215,12 +216,12 @@ namespace CompanyRnD
                         sb.AppendLine($"* {r.Name}: {g?.Name} ({Research.TrackName(r.Current.Track)})");
                         sb.AppendLine(r.Current.Done ? $"  using {r.Current.InputItem}: finished, waiting for you at the Company to confirm it"
                             : $"  using {r.Current.InputItem}, done " + (left == 0 ? "this quota's deadline day" : $"in {left + 1} deadline days"));
-                        if (!r.Current.Done && r.Current.CancelAllowed) sb.AppendLine("  project can still change today: [R] at its bench");
+                        if (!r.Current.Done && r.Current.CancelAllowed) sb.AppendLine("  project can still change today: [R] at its bench, or RND PICK");
                     }
                     var ready = S.Robots.SelectMany(rb => rb.Ready.Where(kv => kv.Value > 0 && Rules.On(kv.Key)).Select(kv => $"{Catalog.Get(kv.Key)?.Name} x{kv.Value} ({rb.Name})")).ToList();
                     sb.AppendLine(ready.Count > 0 ? "\nReady to take: " + string.Join(", ", ready) : "\nNothing made and waiting yet.");
                     sb.AppendLine("Research and making are started at a bench on the Company moon.");
-                    sb.AppendLine("To change a project: [R] at its bench, the day you put the scrap down.");
+                    sb.AppendLine("To change a project: [R] at its bench or RND PICK, the day you put the scrap down.");
                     break;
 
                 case "unlocked":
@@ -327,13 +328,14 @@ namespace CompanyRnD
                     sb.AppendLine(">CRD STORE\nBuy gear, delivered by dropship.\n");
                     sb.AppendLine(">CRD SCRAP\nBuy scrap for research, delivered at the Company.\n");
                     sb.AppendLine(">RND STATUS\nYour research robots and what they're working on.\n");
-                    sb.AppendLine(">RND PROJECTS\nEvery project by what it improves, and the scrap\nthat improves each stat.\n");
+                    sb.AppendLine(">RND PROJECTS\nProjects by what they improve: offense, defense,\ngear. RND PROJECTS NOW: what your scrap can do.\n");
+                    sb.AppendLine(">RND PICK <name>\nChange the project on a bench (the day its scrap\ngoes down).\n");
                     sb.AppendLine(">RND UNLOCKED\nGear you've researched, with level and duration.\n");
                     sb.AppendLine(">RND ITEMS\nWhich scrap researches into what, and where it's found.\n");
                     sb.AppendLine(">RND MOONS\nWhich moons hold research scrap.\n");
                     sb.AppendLine(">RND CODEX\nNotes on each piece of gear.\n");
                     sb.AppendLine(">RND COLLECTION\nThe creatures you've researched.\n");
-                    sb.AppendLine("At a bench: hold scrap, [E] puts it down. [R] then\nchanges the project, until you leave the Company.");
+                    sb.AppendLine("At a bench: hold scrap, [E] puts it down. [R] (or\nRND PICK) then changes the project, until you\nleave the Company.");
                     break;
             }
             return sb.ToString().TrimEnd();

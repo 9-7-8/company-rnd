@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.0 (2026-12-12)
+- **`RND PROJECTS` is one short screen.** A big modpack can have well over 100 research projects, which was a lot to scroll through. The first screen now shows only the three kinds (offense, defense, gear), with how many projects each has and how many your scrap can research right now.
+- **Short lists, a page at a time.** `RND PROJECTS OFFENSE` (or `DEFENSE`, `GEAR`) lists one line per project: the name to type, its level and top level, `NOW` if your scrap can research it now, and `ACTIVE` if a robot is working on it. 12 to a page; `RND PROJECTS OFFENSE 2` is the next page, and the bottom of each page says so. `RND PROJECTS <name>` still shows that item's table of scrap and stats.
+- **`RND PROJECTS NOW`:** only the projects the scrap you have right now can research (in the ship, in your hands or pockets, or on a bench today), checked the same way the bench checks it.
+- **`RND PICK <name>`: change a bench's project from the terminal**, like **R** at the bench and with the same rules: only on the day the scrap goes on the bench (until you leave the Company), only projects that scrap can research, and only if you're allowed to manage research (`AnyoneCanUse`, else the host). Add a stat to pick it (`RND PICK SHOVEL SPEED`), or a robot's name when two benches could take it. `RND PICK` on its own shows each bench that can still change and what it could be. When it can't, it says why.
+- `Spoilers` still applies: projects you haven't discovered stay hidden and are only counted.
+
 ## 0.18.2 (2026-12-12)
 - **A repaired robot always gets a station you can see.** A new robot was put in the next spot along the row whatever was there, so it could end up inside a wall or off the floor at the Company. Now a spot needs floor and room to stand; if the next one along isn't clear, the robot goes further along the row, or to the other side of it.
 - **Switching a research project is easier to find.** The day you put scrap on a bench, **R** changes which project it goes to. That key is now in the top-right tips while you look at the scrap, it also works while you look at the bench, the bench menu says so, and so do `RND` and `RND STATUS` on the terminal. Once you leave the Company, the project is locked in.
