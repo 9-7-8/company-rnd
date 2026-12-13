@@ -82,7 +82,7 @@ namespace CompanyRnD
         /// <summary>Spoilers on: every scrap and every project, as in 0.18.0.</summary>
         static void ProjectsPageSpoilersOn()
         {
-            var page = ProjectsPage.Text("");
+            var page = ProjectsPage.Text("").Replace("\r\n", "\n");   // AppendLine gives \r\n in the game; the terminal shows both alike
             int off = page.IndexOf("== OFFENSE =="), def = page.IndexOf("== DEFENSE =="), gear = page.IndexOf("== GEAR ==");
             Check("RND PROJECTS: offense, defense and gear sections, in that order", () => off < 0 || def < off || gear < def ? $"at {off}, {def}, {gear}" : null);
             var lines = page.Split('\n');
@@ -93,7 +93,7 @@ namespace CompanyRnD
                 : !lines.Skip(sh + 2).TakeWhile(l => l.Trim() != "").Any(l => l.Contains(" X")) ? "no scrap rows" : null);
             Check("RND PROJECTS: every line fits the terminal (51 characters)", () =>
                 lines.Where(l => l.TrimEnd().Length > 51).Select(l => l.TrimEnd()).FirstOrDefault());
-            var one = ProjectsPage.Text("shovel");
+            var one = ProjectsPage.Text("shovel").Replace("\r\n", "\n");
             Check("RND PROJECTS SHOVEL: only the shovel", () => !one.Contains("\nSHOVEL\n") || one.Contains("== DEFENSE ==") ? one.Substring(0, System.Math.Min(200, one.Length)) : null);
             Check("RND PROJECTS DEFENSE: only defense", () => ProjectsPage.Text("defense") is var d && d.Contains("== DEFENSE ==") && !d.Contains("== OFFENSE ==") ? null : "wrong sections");
             try { System.IO.File.WriteAllText(System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-projects-page.txt"), page); } catch { }
@@ -111,7 +111,7 @@ namespace CompanyRnD
                 var scrapNames = ScrapMatch.All().Where(n => !string.IsNullOrEmpty(n) && n.Length <= 13).ToList();
                 bool IsRow(string line, string name) => line.StartsWith(name + " ", System.StringComparison.Ordinal) && line.Contains(" X");
                 seen.Clear();
-                var page = ProjectsPage.Text("");
+                var page = ProjectsPage.Text("").Replace("\r\n", "\n");
                 var lines = page.Split('\n');
                 Check("RND PROJECTS, spoilers off, nothing held yet: no scrap named, ??? instead", () =>
                     lines.FirstOrDefault(l => scrapNames.Any(n => IsRow(l, n))) is string row ? "named: " + row.TrimEnd()
@@ -121,7 +121,7 @@ namespace CompanyRnD
                 var shovelScrap = scrapNames.FirstOrDefault(n => Catalog.GearFedBy(n).Any(g => g.Id == "v_shovel"));
                 if (shovelScrap == null) { Note("RND PROJECTS, spoilers off: no scrap feeds the shovel; the held-scrap check is skipped"); return; }
                 seen.Add(shovelScrap);
-                var one = ProjectsPage.Text("shovel");
+                var one = ProjectsPage.Text("shovel").Replace("\r\n", "\n");
                 var oneLines = one.Split('\n');
                 Check($"RND PROJECTS SHOVEL, spoilers off, {shovelScrap} held: the shovel with that scrap only", () =>
                     !one.Contains("\nSHOVEL\n") ? one.Substring(0, System.Math.Min(200, one.Length))

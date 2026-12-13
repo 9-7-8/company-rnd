@@ -1,0 +1,435 @@
+COMPANY R&D: PROJECTS
+
+What each project improves, and the scrap that
+researches it. X = that scrap improves that stat.
+Type RND PROJECTS OFFENSE, DEFENSE or GEAR for one
+section, or RND PROJECTS <name> for one item.
+
+== OFFENSE ==
+
+ARC RIFLE
+SCRAP                       UNLOCK DAMAGE SHOTS 
+Apparatus                     X      .      .   
+. = after the unlock.
+
+BREACHING HAMMER
+SCRAP                              UNLOCK AMOUNT
+Big bolt                             X      .   
+Large axle                           X      .   
+Metal sheet                          X      .   
+Stop sign                            X      .   
+Yield sign                           X      .   
+. = after the unlock.
+
+COMPANY KNIFE
+SCRAP                              UNLOCK AMOUNT
+Cookie pan                           X      .   
+Kitchen knife                        X      .   
+Teeth                                X      .   
+. = after the unlock.
+
+COMPANY SHOTGUN
+SCRAP                              UNLOCK AMOUNT
+Ammo                                 X      .   
+Shotgun                              X      .   
+. = after the unlock.
+
+FRAG GRENADE
+Needs Portable Mine first.
+SCRAP                       UNLOCK DAMAGE AMOUNT
+Bomb                          X      .      .   
+Disarmed landmine             X      .      .   
+Easter egg                    X      .      .   
+Egg beater                    X      .      .   
+Hoarder Bug Egg               X      .      .   
+Maneater Sample               X      .      .   
+Snare Flea Sample             X      .      .   
+Stun grenade                  X      .      .   
+. = after the unlock.
+
+FREEZE RAY
+Needs Arc Rifle first.
+SCRAP                       UNLOCK DAMAGE SHOTS 
+Apparatus                     X      .      .   
+Bottles                       X      .      .   
+Chemical jug                  X      .      .   
+Flask                         X      .      .   
+Perfume bottle                X      .      .   
+Pill bottle                   X      .      .   
+. = after the unlock.
+
+KITCHEN KNIFE
+SCRAP                              DAMAGE SPEED 
+Bone                                 X      X   
+Cookie pan                           X      X   
+Egg beater                           X      X   
+Kitchen knife                        X      X   
+Spore Lizard Sample                  X      X   
+Teeth                                X      X   
+
+PORTABLE MINE
+SCRAP                              UNLOCK AMOUNT
+Bomb                                 X      .   
+Disarmed landmine                    X      .   
+Easter egg                           X      .   
+Egg                                  X      .   
+Hoarder Bug Egg                      X      .   
+Maneater Sample                      X      .   
+Snare Flea Sample                    X      .   
+Stun grenade                         X      .   
+. = after the unlock.
+
+SHOTGUN
+SCRAP                       DAMAGE SHELLS SPEED 
+Bracken Sample                X      X      X   
+Bunker Spider Sample          X      X      X   
+Homemade flashbang            X      X      X   
+Lost Scavenger                X      X      X   
+Ribcage                       X      X      X   
+Shotgun                       X      X      X   
+
+SHOTGUN SHELLS
+Needs Company Shotgun first.
+SCRAP                              UNLOCK AMOUNT
+Ammo                                 X      .   
+Bomb                                 X      .   
+Disarmed landmine                    X      .   
+Easter egg                           X      .   
+Egg                                  X      .   
+Egg beater                           X      .   
+Hoarder Bug Egg                      X      .   
+Stun grenade                         X      .   
+. = after the unlock.
+
+SHOVEL
+SCRAP                              DAMAGE SPEED 
+Dust pan                             X      X   
+Garbage lid                          X      X   
+Shovel                               X      X   
+Stop sign                            X      X   
+Yield sign                           X      X   
+
+SHRINK RAY
+Needs Arc Rifle first.
+SCRAP                       UNLOCK DAMAGE SHOTS 
+Apparatus                     X      .      .   
+Magnifying glass              X      .      .   
+. = after the unlock.
+
+TURRET SMG
+SCRAP                              UNLOCK SHOTS 
+Disarmed turret                      X      .   
+Old phone                            X      .   
+Remote                               X      .   
+Shotgun                              X      .   
+. = after the unlock.
+
+== DEFENSE ==
+
+FEATHERFALL
+SCRAP                                     POWER 
+Cracked jetpack thruster                    X   
+Fancy lamp                                  X   
+Hairdryer                                   X   
+Jetpack                                     X   
+
+FLOAT VEST
+SCRAP                              UNLOCK POWER 
+Giant Sapsucker Sample               X      .   
+Plastic fish                         X      .   
+Rubber Ducky                         X      .   
+. = after the unlock.
+
+HUSHED STEPS
+SCRAP                              UNLOCK POWER 
+Earth Leviathan tissue sample        X      .   
+Eyeless dog tissue sample            X      .   
+Forest Keeper tissue sample          X      .   
+Old Bird tissue sample               X      .   
+Toilet paper                         X      .   
+Whoopie cushion                      X      .   
+. = after the unlock.
+
+LOW PROFILE
+SCRAP                              UNLOCK POWER 
+Comedy                               X      .   
+Earth Leviathan tissue sample        X      .   
+Eyeless dog tissue sample            X      .   
+Forest Keeper tissue sample          X      .   
+Old Bird tissue sample               X      .   
+Tragedy                              X      .   
+. = after the unlock.
+
+MUSIC BOX DECOY
+SCRAP          UNLOCK POWER  USES   AMOUNT SPEED 
+Jester speci.    X      .     .       .      .   
+. = after the unlock.
+
+PLATING
+SCRAP                              UNLOCK ARMOR 
+Big bolt                             X      .   
+Large axle                           X      .   
+Metal sheet                          X      .   
+Stop sign                            X      .   
+Yield sign                           X      .   
+. = after the unlock.
+
+SAFE LANDMINES
+SCRAP                                     UNLOCK
+Bomb                                        X   
+Disarmed landmine                           X   
+Easter egg                                  X   
+Egg                                         X   
+Egg beater                                  X   
+Hoarder Bug Egg                             X   
+Stun grenade                                X   
+
+SAFE SPIKE TRAPS
+SCRAP                                     UNLOCK
+Big bolt                                    X   
+Large axle                                  X   
+Metal sheet                                 X   
+Stop sign                                   X   
+Yield sign                                  X   
+
+SAFE TURRETS
+SCRAP                                     UNLOCK
+Disarmed turret                             X   
+Old phone                                   X   
+Remote                                      X   
+
+SCARE HORN
+SCRAP          UNLOCK STUN   USES   AMOUNT SPEED 
+Airhorn          X     .      .       .      .   
+Bell             X     .      .       .      .   
+Clown horn       X     .      .       .      .   
+Data Disc        X     .      .       .      .   
+. = after the unlock.
+
+SHADE CLOAK
+SCRAP          UNLOCK POWER  USES   AMOUNT SPEED 
+Bracken spec.    X      .     .       .      .   
+. = after the unlock.
+
+SLIME TRAP
+SCRAP          UNLOCK POWER  USES   AMOUNT SPEED 
+Hygrodere sp.    X      .     .       .      .   
+. = after the unlock.
+
+SPORE BOMB
+SCRAP          UNLOCK POWER  USES   AMOUNT SPEED 
+Spore lizard.    X      .     .       .      .   
+. = after the unlock.
+
+STASIS MINE
+SCRAP          UNLOCK POWER  USES   AMOUNT SPEED 
+Coil-head sp.    X      .     .       .      .   
+. = after the unlock.
+
+STUN GRENADE
+SCRAP                                     STUN  
+Bracken Sample                             X    
+Bunker Spider Sample                       X    
+Easter egg                                 X    
+Egg                                        X    
+Homemade flashbang                         X    
+Magic 7 ball                               X    
+Soccer ball                                X    
+Stun grenade                               X    
+
+TRAP JAMMER
+SCRAP          UNLOCK POWER  USES   AMOUNT SPEED 
+Demonic Tome     X      .     .       .      .   
+Old phone        X      .     .       .      .   
+Remote           X      .     .       .      .   
+. = after the unlock.
+
+ZAP GUN
+SCRAP                              LOCKON LASTS 
+Gold bar                             X      X   
+Golden cup                           X      X   
+Hive                                 X      X   
+Ring                                 X      X   
+Toy robot                            X      X   
+Zap gun                              X      X   
+
+== GEAR ==
+
+BOOMBOX
+SCRAP                                     LASTS 
+Airhorn                                     X   
+Bell                                        X   
+Boombox                                     X   
+Cash register                               X   
+Clown horn                                  X   
+Data Disc                                   X   
+Eyeless Dog Sample                          X   
+Zed Dog                                     X   
+
+CEILING HOOK
+SCRAP          UNLOCK RANGE  USES   AMOUNT SPEED 
+Snare flea s.    X      .     .       .      .   
+. = after the unlock.
+
+EXTENSION LADDER
+SCRAP                                     LASTS 
+Extension ladder                            X   
+Foot                                        X   
+Knee                                        X   
+Large axle                                  X   
+Metal sheet                                 X   
+
+FLARE PACK
+SCRAP          UNLOCK POWER  USES   AMOUNT SPEED 
+Fancy lamp       X      .     .       .      .   
+Flashlight       X      .     .       .      .   
+Old phone        X      .     .       .      .   
+Pro-flashlig.    X      .     .       .      .   
+. = after the unlock.
+
+FLASHLIGHT
+SCRAP                              LIGHT  LASTS 
+Fancy lamp                           X      X   
+Flashlight                           X      X   
+Kidnapper Fox Sample                 X      X   
+
+FOG VISION
+SCRAP                              UNLOCK POWER 
+Magnifying glass                     X      .   
+. = after the unlock.
+
+HEADLAMP
+SCRAP                              UNLOCK LIGHT 
+Fancy lamp                           X      .   
+Flashlight                           X      .   
+Pro-flashlight                       X      .   
+. = after the unlock.
+
+HOARDING EXOSKELETON
+SCRAP                              UNLOCK POWER 
+Hoarding bug specimen                X      .   
+. = after the unlock.
+
+JETPACK
+SCRAP                              THRUST LASTS 
+Cracked jetpack thruster             X      X   
+Hairdryer                            X      X   
+Jetpack                              X      X   
+Toy train                            X      X   
+V-type engine                        X      X   
+
+LIDAR PULSE
+SCRAP          UNLOCK RANGE  USES   AMOUNT SPEED 
+Laser pointer    X      .     .       .      .   
+Magnifying g.    X      .     .       .      .   
+. = after the unlock.
+
+LOCKPICKER
+SCRAP                                     SPEED 
+Baboon Hawk Sample                          X   
+Big bolt                                    X   
+Gift                                        X   
+Hand                                        X   
+Lockpicker                                  X   
+Toy cube                                    X   
+
+PRO-FLASHLIGHT
+SCRAP                              LIGHT  LASTS 
+Fancy lamp                           X      X   
+Laser pointer                        X      X   
+Magnifying glass                     X      X   
+Pro-flashlight                       X      X   
+
+RADAR-BOOSTER
+SCRAP                                     SPEED 
+Clock                                       X   
+Control pad                                 X   
+Demonic Tome                                X   
+Hoarding Bug Sample                         X   
+Magic 7 ball                                X   
+Radar-booster                               X   
+Remote                                      X   
+Steering wheel                              X   
+
+RECALL BEACON
+SCRAP                POWER  USES   AMOUNT SPEED 
+Broken teleporter .    X     X       X      X   
+
+RELAY BEACON
+SCRAP          UNLOCK POWER  USES   AMOUNT SPEED 
+Broken telep.    X      .     .       .      .   
+. = after the unlock.
+
+SELF-TEST ITEM
+SCRAP                                     AMOUNT
+Apparatus                                   X   
+
+SELF-TEST UNLOCK
+Nothing to research.
+
+SPECIMEN JAR
+SCRAP          UNLOCK RANGE  USES   AMOUNT SPEED 
+Jar of pickl.    X      .     .       .      .   
+. = after the unlock.
+
+SPRAY PAINT
+SCRAP                                     LASTS 
+Brush                                       X   
+Painting                                    X   
+Spray paint                                 X   
+Toothpaste                                  X   
+
+STIM SHOT
+SCRAP          UNLOCK POWER  USES   AMOUNT SPEED 
+Bottles          X      .     .       .      .   
+Chemical jug     X      .     .       .      .   
+Flask            X      .     .       .      .   
+Perfume bott.    X      .     .       .      .   
+Pill bottle      X      .     .       .      .   
+. = after the unlock.
+
+TZP-INHALANT
+SCRAP                                     LASTS 
+Candy                                       X   
+Forest Keeper Sample                        X   
+Heart                                       X   
+Perfume bottle                              X   
+Pill bottle                                 X   
+Red soda                                    X   
+Thumper Sample                              X   
+TZP-Inhalant                                X   
+
+UTILITY BELT: FLASHLIGHT
+SCRAP                                     UNLOCK
+Big bolt                                    X   
+Large axle                                  X   
+Metal sheet                                 X   
+Stop sign                                   X   
+Toilet paper                                X   
+Whoopie cushion                             X   
+Yield sign                                  X   
+
+WALKIE-TALKIE
+SCRAP                              RANGE  LASTS 
+Ear                                  X      X   
+Old phone                            X      X   
+Tongue                               X      X   
+Tulip Snake Sample                   X      X   
+Walkie-talkie                        X      X   
+
+WAYFINDER
+SCRAP                              UNLOCK POWER 
+Hoarding Bug Sample                  X      .   
+Steering wheel                       X      .   
+. = after the unlock.
+
+WEED KILLER
+SCRAP                                     LASTS 
+Bottles                                     X   
+Chemical jug                                X   
+Golden cup                                  X   
+Manticoil Sample                            X   
+Mug                                         X   
+Plastic cup                                 X   
+Tea kettle                                  X   
+Weed killer                                 X

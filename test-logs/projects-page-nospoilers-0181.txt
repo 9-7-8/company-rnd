@@ -1,0 +1,36 @@
+COMPANY R&D: PROJECTS
+
+What each project improves, and the scrap that
+researches it. X = that scrap improves that stat.
+Type RND PROJECTS OFFENSE, DEFENSE or GEAR for one
+section, or RND PROJECTS <name> for one item.
+
+Spoilers are off: only scrap your crew has held
+at a bench is named. The rest shows as ???.
+
+== OFFENSE ==
+
+SHOVEL
+??? 5 more scrap to discover.
+
+??? 12 more projects to discover.
+
+== DEFENSE ==
+
+FEATHERFALL
+??? 4 more scrap to discover.
+
+??? 16 more projects to discover.
+
+== GEAR ==
+
+RECALL BEACON
+??? 1 more scrap to discover.
+
+SELF-TEST ITEM
+??? 1 more scrap to discover.
+
+SELF-TEST UNLOCK
+Nothing to research.
+
+??? 22 more projects to discover.
