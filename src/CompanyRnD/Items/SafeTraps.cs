@@ -97,7 +97,25 @@ namespace CompanyRnD
         }
 
         static IEnumerable<EnemyAI> Living() =>
-            (RoundManager.Instance?.SpawnedEnemies ?? new List<EnemyAI>()).Where(e => e != null && !e.isEnemyDead && e.enemyType != null);
+            (RoundManager.Instance?.SpawnedEnemies ?? new List<EnemyAI>()).Where(e => e != null && !e.isEnemyDead && e.enemyType != null && !IsTrap(e));
+
+        static Func<EnemyType, bool> ecIsTrap;
+        static bool ecLooked;
+
+        /// <summary>A mob that can't move at all (the Vile Vending Machine, a Tour Bus) is a trap, not a monster (the owner's rule 2026-12-13,
+        /// for all her mods), by Extermination Crew's Api.IsTrap when it's installed (0.4.20 or later; soft, by reflection). A safe turret
+        /// never fires at one (a shot Tour Bus explodes) and a trap never sets off a safe trap.</summary>
+        static bool IsTrap(EnemyAI e)
+        {
+            if (!ecLooked)
+            {
+                ecLooked = true;
+                var m = AccessTools.TypeByName("ExterminationCrew.Api")?.GetMethod("IsTrap", new[] { typeof(EnemyType) });
+                if (m != null) ecIsTrap = (Func<EnemyType, bool>)Delegate.CreateDelegate(typeof(Func<EnemyType, bool>), m);
+            }
+            try { return ecIsTrap != null && ecIsTrap(e.enemyType); }
+            catch { return false; }
+        }
 
         /// <summary>A monster touching one of the trap's triggers (anywhere in its network object), or within a small
         /// radius of the trap.</summary>

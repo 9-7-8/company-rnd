@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.5 (2026-12-13)
+- **Traps aren't monsters.** With Extermination Crew 0.4.20 or later, mobs that can't move at all (the Vile Vending Machine, Lethal Anomalies' Spark Tower and Tour Bus) count as traps: a safe turret never fires at them (a shot Tour Bus blows up), and they never set off a safe spike trap or mine.
+
 ## 0.19.4 (2026-12-12)
 - **The terminal says CRD everywhere.** The main `CRD` page still told you to type `RND PICK`, and `CRD PICK` and `CRD PROJECTS` said `RND PROJECTS` in two of their lines. They say `CRD` now; typing `RND` still works as before. The wiki's command names say `CRD` too.
 - No change to how anything plays. (For testers: the self-test's battery-gun checks now put the Hoarding bug where the gun can see it, and say so when they can't, instead of reporting "no effect"; the CRD check reads every terminal page.)
