@@ -9,11 +9,12 @@ namespace CompanyRnD
     [BepInPlugin(Guid, Name, Version)]
     [BepInDependency("ainavt.lc.lethalconfig", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("evaisa.lethallib")]
+    [BepInDependency(StoreSectionsLink.Guid, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "nine78.companyrnd";
         public const string Name = "Company R&D";
-        public const string Version = "0.19.5";
+        public const string Version = "0.19.6";
 
         internal static ManualLogSource Log;
         internal static Cfg Config2;

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.6 (2026-12-13)
+- **Store Sections puts our gear in the usual store sections.** With Store Sections 0.2.0 or later, the gear you've unlocked is listed under the store's own headings instead of below them: weapons (and what stuns or stops an enemy) under WEAPONS, the Flare Pack and Elite Flashlight under LIGHTS, the Ceiling Hook, Specimen Jar, Trap Jammer and Stim Shot under TOOLS, the beacons and the LIDAR Pulse under UTILITY. Only gear that fits none of them (Spore Bomb, Slime Trap, Shade Cloak, Music Box Decoy) gets a COMPANY R&D section; another mod's armor sold through Company R&D gets ARMOR. Without Store Sections nothing changes.
+
 ## 0.19.5 (2026-12-13)
 - **Traps aren't monsters.** With Extermination Crew 0.4.20 or later, mobs that can't move at all (the Vile Vending Machine, Lethal Anomalies' Spark Tower and Tour Bus) count as traps: a safe turret never fires at them (a shot Tour Bus blows up), and they never set off a safe spike trap or mine.
 

@@ -88,6 +88,7 @@ namespace CompanyRnD
         {
             var all = Shop.Entries().Where(e => !e.Id.StartsWith("stock:")).ToList();
             if (all.Count == 0) return "";
+            StoreSectionsLink.Sort(all); // with Store Sections: each line in its section (0.19.6)
             var sb = new StringBuilder("\n");
             foreach (var e in all) sb.Append($"\n* {e.Name}  //  Price: ${e.Price}" + (e.Items.Count > 1 ? $"  ({e.Items.Count} items)" : "") + "  (Company R&D)");
             return sb.ToString();
