@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.9 (2026-12-13)
+- **One listing per item.** When another mod sells on the store an item that Company R&D also sells (a Jailbird, a Hand grenade, Buyable Shotgun Plus's shotgun and shells, a Kitchen knife, a Crowbar ...), only Company R&D's listing is kept: the other one is taken off the store page and can't be bought, so the item comes once it's researched. Typing its name orders Company R&D's if it's researched, or says to research it. The game's own store items are never affected. Each replaced listing is logged once.
+- With Store Sections 0.3.0, the weapons go in its new MELEE, GUNS and EXPLOSIVES & TRAPS sections.
+
 ## 0.19.8 (2026-12-13)
 - With Store Sections, all of Company Armor's gear goes in ARMOR (the Bracing harness and Gorget were in COMPANY R&D), except its tools: the Web cutters are under TOOLS (they were under WEAPONS).
 

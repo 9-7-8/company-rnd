@@ -21,9 +21,10 @@ namespace CompanyRnD
         /// <summary>Our gear by id. Anything not here goes by Store Sections' sorting, then COMPANY R&amp;D.</summary>
         static readonly Dictionary<string, string> Map = new Dictionary<string, string>
         {
-            // weapons, and what stuns or stops an enemy (the game's stun grenade is under WEAPONS too)
-            ["hammer"] = "WEAPONS", ["mine"] = "WEAPONS", ["frag"] = "WEAPONS", ["shotgun"] = "WEAPONS", ["smg"] = "WEAPONS",
-            ["arc"] = "WEAPONS", ["shrink"] = "WEAPONS", ["freeze"] = "WEAPONS", ["stasis"] = "WEAPONS", ["scare"] = "WEAPONS",
+            // weapons (0.19.9: in Store Sections 0.3.0's three; with an older one, all WEAPONS), and what stuns or stops an enemy
+            ["hammer"] = "MELEE",
+            ["shotgun"] = "GUNS", ["smg"] = "GUNS", ["arc"] = "GUNS", ["shrink"] = "GUNS", ["freeze"] = "GUNS",
+            ["mine"] = "EXPLOSIVES", ["frag"] = "EXPLOSIVES", ["stasis"] = "EXPLOSIVES", ["scare"] = "EXPLOSIVES",
             // lights
             ["flare"] = "LIGHTS", [OtherMods.EliteId] = "LIGHTS",
             // tools (the grapple next to the ladder and jetpack; the stim next to the TZP)
@@ -53,6 +54,12 @@ namespace CompanyRnD
             catch { return false; }
         }
 
+        static readonly HashSet<string> WeaponKinds = new HashSet<string> { "MELEE", "GUNS", "EXPLOSIVES" };
+        static bool split;   // Store Sections 0.3.0 or later: WEAPONS shown as MELEE, GUNS and EXPLOSIVES
+
+        /// <summary>One of the three weapon sections, or WEAPONS with a Store Sections older than 0.3.0.</summary>
+        static string Kind(string s) => !split && WeaponKinds.Contains(s) ? "WEAPONS" : s;
+
         static bool tried;
         static MethodInfo add, set, sectionOf;
         static readonly Dictionary<string, string> done = new Dictionary<string, string>();   // line name -> section given
@@ -68,6 +75,7 @@ namespace CompanyRnD
                 add = AccessTools.Method(api, "AddSection", new[] { typeof(string), typeof(string), typeof(int) });
                 set = AccessTools.Method(api, "SetSection", new[] { typeof(string), typeof(string) });
                 sectionOf = AccessTools.Method(api, "SectionOf", new[] { typeof(string) });
+                split = AccessTools.Field(api, "Melee") != null;
                 if (add == null || sectionOf == null) { set = null; Plugin.Log.LogInfo("Store Sections is older than 0.2.0: our gear stays in its OTHER section"); return false; }
                 add.Invoke(null, new object[] { Armor, Armor, 150 });   // just after WEAPONS; hidden while empty
                 add.Invoke(null, new object[] { Ours, Ours, 650 });     // after FUN, above OTHER; hidden while empty
@@ -79,8 +87,8 @@ namespace CompanyRnD
         /// <summary>The section for one of our STORE page lines.</summary>
         internal static string SectionFor(GearDef g, string lineName, string itemName)
         {
-            if (g != null && Map.TryGetValue(g.Id, out var s)) return s;
-            if (g != null && WeaponResearch.All.Any(w => w.Id == g.Id)) return "WEAPONS";
+            if (g != null && Map.TryGetValue(g.Id, out var s)) return Kind(s);
+            if (g != null && WeaponResearch.All.Any(w => w.Id == g.Id)) return "WEAPONS";   // Store Sections 0.3.0 sorts it into its three by name
             var words = (lineName + " " + itemName).ToLowerInvariant().Split(new[] { ' ', '-', '_', '\'', '(', ')' }, StringSplitOptions.RemoveEmptyEntries);
             if (FromArmorMod(g, itemName ?? lineName)) return words.Any(ToolWords.Contains) ? "TOOLS" : Armor;   // Company Armor (0.19.8)
             string natural = "OTHER";

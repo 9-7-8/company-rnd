@@ -124,7 +124,8 @@ namespace CompanyRnD
         {
             var first = name.Split(' ')[0];
             bool Clash(string w) => w != null && w != "buy" && (w.StartsWith(first) || first.StartsWith(w) && w.Length >= 3);
-            if ((term.buyableItemsList ?? new Item[0]).Any(i => i != null && i.itemName != null && Clash(i.itemName.ToLowerInvariant().Split(' ')[0]))) return true;
+            var hidden = StoreDoubles.Hidden(term);   // 0.19.9: another mod's copy of our gear isn't the game's to sell
+            if ((term.buyableItemsList ?? new Item[0]).Where((i, k) => !hidden.ContainsKey(k)).Any(i => i != null && i.itemName != null && Clash(i.itemName.ToLowerInvariant().Split(' ')[0]))) return true;
             var words = term.terminalNodes?.allKeywords;
             if (words == null) return false;
             if (afterBuy)
@@ -185,6 +186,9 @@ namespace CompanyRnD
             if (perm.Count > 0) sb.AppendLine("Researched: " + string.Join(", ", perm) + ".");
             return sb.ToString().TrimEnd();
         }
+
+        internal static TerminalNode OrderFor(Terminal term, string what) => Order(term, what);   // 0.19.9 (StoreDoubles)
+        internal static TerminalNode Message(string text) => Node(text);
 
         static TerminalNode Node(string text)
         {
