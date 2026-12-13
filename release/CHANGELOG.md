@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.7 (2026-12-13)
+- With Store Sections, every piece of gear Company R&D can sell gets its store section as soon as the terminal starts, locked or not, and the log lists the plan once ("Store Sections plan: ... in ..."), so it can be checked on a fresh save. Nothing else changes.
+
 ## 0.19.6 (2026-12-13)
 - **Store Sections puts our gear in the usual store sections.** With Store Sections 0.2.0 or later, the gear you've unlocked is listed under the store's own headings instead of below them: weapons (and what stuns or stops an enemy) under WEAPONS, the Flare Pack and Elite Flashlight under LIGHTS, the Ceiling Hook, Specimen Jar, Trap Jammer and Stim Shot under TOOLS, the beacons and the LIDAR Pulse under UTILITY. Only gear that fits none of them (Spore Bomb, Slime Trap, Shade Cloak, Music Box Decoy) gets a COMPANY R&D section; another mod's armor sold through Company R&D gets ARMOR. Without Store Sections nothing changes.
 

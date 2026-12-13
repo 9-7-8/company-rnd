@@ -13,6 +13,7 @@ namespace CompanyRnD
     /// Our own gear is sorted by the map below; other mods' gear by Store Sections' own sorting of its item (which also
     /// follows that mod's own choice, such as Pegasus's PEGASUS), then armor words, then COMPANY R&amp;D.
     /// Without Store Sections, or with one older than 0.2.0, nothing changes.</summary>
+    [HarmonyPatch]
     internal static class StoreSectionsLink
     {
         internal const string Guid = "nine78.storesections", Ours = "COMPANY R&D", Armor = "ARMOR";
@@ -72,6 +73,41 @@ namespace CompanyRnD
             var words = (lineName + " " + itemName).ToLowerInvariant().Split(new[] { ' ', '-', '_', '\'', '(', ')' }, StringSplitOptions.RemoveEmptyEntries);
             if (g != null && OtherMods.Foreign.Contains(g.Id) && words.Any(ArmorWords.Contains)) return Armor;
             return Ours;
+        }
+
+        /// <summary>0.19.7: as each terminal starts, every piece of gear we could sell gets its section now, unlocked or not, under its
+        /// STORE line name and its item's name, and each is logged once ("Store Sections plan: NAME (id) in SECTION"). So the plan can
+        /// be read on a fresh save, and Store Sections' Api.SectionOf (its --ss-test) reports our choice for locked gear too.</summary>
+        internal static void Plan()
+        {
+            if (!Ready()) return;
+            foreach (var g in Catalog.Gear.ToList())
+            {
+                try
+                {
+                    if (g == null || g.Id == "robot" || g.Vanilla != null || Catalog.IsPassive(g)) continue;
+                    string item = g.SpawnItem ?? g.Name;
+                    var section = SectionFor(g, g.Name, item);
+                    bool changed = !(done.TryGetValue(g.Name, out var was) && was == section);
+                    Give(g.Name, section);
+                    if (item != g.Name) Give(item, section);
+                    if (changed) Plugin.Log.LogInfo($"Store Sections plan: {g.Name} ({g.Id}{(item != g.Name ? ", item " + item : "")}) in {section}");
+                }
+                catch (Exception x) { Plugin.Log.LogWarning($"Couldn't plan a store section for {g?.Name}: {x.Message}"); }
+            }
+        }
+
+        static void Give(string name, string section)
+        {
+            if (done.TryGetValue(name, out var was) && was == section) return;
+            done[name] = section;
+            set.Invoke(null, new object[] { name, section });
+        }
+
+        [HarmonyPatch(typeof(Terminal), "Start"), HarmonyPostfix]
+        static void OnTerminalStart()
+        {
+            try { Plan(); } catch (Exception e) { Plugin.Log.LogWarning("Couldn't plan Store Sections' sections: " + e.Message); }
         }
 
         /// <summary>Called as our lines are written onto the STORE page: each gets its section (logged once each).</summary>
