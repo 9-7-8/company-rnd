@@ -19,9 +19,13 @@ namespace CompanyRnD
         /// <summary>The newest list, until the game saves the ship's items too. Store.S.StoredItems always matches the game's
         /// last save, so a crash, or quitting during a visit, goes back to both together: nothing is lost or doubled.</summary>
         static List<StoredItem> unsaved;
+        /// <summary>0.19.10: items of the list in use that couldn't be put back this visit (their mod missing, say). They stay in the
+        /// list written at the end of the visit, so they come back once they can, instead of being lost.</summary>
+        static List<StoredItem> notPutBack = new List<StoredItem>();
+        static readonly HashSet<string> toldUnkept = new HashSet<string>();
 
         /// <summary>A save has just been loaded.</summary>
-        internal static void StartSession() { unsaved = null; outThere = restoredThisVisit = false; arrivedAt = -1f; }
+        internal static void StartSession() { unsaved = null; notPutBack = new List<StoredItem>(); outThere = restoredThisVisit = false; arrivedAt = -1f; }
 
         /// <summary>Everything lying outside the ship at the Company right now.</summary>
         internal static List<StoredItem> Snapshot()
@@ -31,10 +35,21 @@ namespace CompanyRnD
             {
                 if (g == null || g.itemProperties == null || g.isHeld || g.isPocketed || g.isInShipRoom || g.isInElevator || g.deactivated) continue;
                 if (g.NetworkObject == null || !g.NetworkObject.IsSpawned) continue;
+                // 0.19.10: kept by the prefab it was made from (its network hash), which comes back even when the item has a name
+                // of its own made at run time (Extermination Crew's "Urchin body"). An item whose prefab isn't any listed item's
+                // (Lethal Casino's bar mugs, "Beer": the casino makes four of them at its bar on every visit) can't be made again
+                // here, so it isn't kept, and the log says so once.
+                uint hash = g.NetworkObject.PrefabIdHash;
+                if (Resolve(hash, g.itemProperties.itemName, null) == null)
+                {
+                    if (toldUnkept.Add(g.itemProperties.itemName))
+                        Plugin.Log.LogInfo($"Company storage: {g.itemProperties.itemName} isn't in the game's item list (its mod makes it itself), so it can't be kept here");
+                    continue;
+                }
                 var t = g.transform; var e = t.eulerAngles;
                 list.Add(new StoredItem
                 {
-                    Name = g.itemProperties.itemName, Value = g.scrapValue,
+                    Name = g.itemProperties.itemName, Prefab = hash, Value = g.scrapValue,
                     X = t.position.x, Y = t.position.y, Z = t.position.z, RX = e.x, RY = e.y, RZ = e.z,
                     Charge = g.insertedBattery != null ? g.insertedBattery.charge : -1f,
                     Data = DataOf(g),
@@ -56,6 +71,12 @@ namespace CompanyRnD
             if (!Net.IsHost || !Research.AtCompany || !outThere) return;
             unsaved = Snapshot();
             outThere = false;
+            if (notPutBack.Count > 0)
+            {
+                unsaved.AddRange(notPutBack);
+                Plugin.Log.LogInfo($"Company storage: {notPutBack.Count} items that couldn't be put back this visit stay on the list");
+                notPutBack = new List<StoredItem>();
+            }
             Plugin.Log.LogInfo($"Company storage: {unsaved.Count} items left at the Company are kept (saved when the game saves in orbit)");
         }
 
@@ -92,30 +113,80 @@ namespace CompanyRnD
         static void Restore()
         {
             outThere = true;
+            notPutBack = new List<StoredItem>();
             var items = unsaved ?? Store.S.StoredItems;
             if (items.Count == 0) return;
-            var all = StartOfRound.Instance.allItemsList.itemsList;
             var refs = new List<NetworkObjectReference>(); var vals = new List<int>();
             int put = 0;
             foreach (var s in items)
             {
-                var item = all.FirstOrDefault(i => i != null && i.itemName == s.Name);
-                if (item?.spawnPrefab == null) { Plugin.Log.LogWarning($"Company storage: no item called {s.Name} any more; skipped"); continue; }
+                var item = Resolve(s.Prefab, s.Name, s.Data);
+                if (item?.spawnPrefab == null)
+                {
+                    // a list saved before 0.19.10 may hold items that can't be kept at all (Lethal Casino's "Beer"): its mod
+                    // still makes it, but not from the game's item list, so it never could come back; it leaves the list
+                    if (!s.Prefab.HasValue && MadeByItsMod(s.Name)) { Plugin.Log.LogInfo($"Company storage: {s.Name} can't be kept here (its mod makes it itself); taken off the list"); continue; }
+                    Plugin.Log.LogWarning($"Company storage: no item called {s.Name} any more; kept on the list for later"); notPutBack.Add(s); continue;
+                }
                 // a little above where it was, then the game drops it onto the floor or shelf below
                 var go = Object.Instantiate(item.spawnPrefab, new Vector3(s.X, s.Y + 0.1f, s.Z), Quaternion.Euler(s.RX, s.RY, s.RZ),
                                             RoundManager.Instance.spawnedScrapContainer);
                 var g = go.GetComponent<GrabbableObject>();
                 g.fallTime = 0f;
-                if (s.Data.HasValue && item.saveItemVariable) g.LoadItemSaveData(s.Data.Value); // before it spawns, as the game does
+                if (s.Data.HasValue && (item.saveItemVariable || g.itemProperties != null && g.itemProperties.saveItemVariable)) g.LoadItemSaveData(s.Data.Value); // before it spawns, as the game does
                 var no = go.GetComponent<NetworkObject>();
                 no.Spawn();
-                if (item.isScrap) { g.SetScrapValue(s.Value); refs.Add(no); vals.Add(s.Value); }
+                if (item.isScrap || g.itemProperties != null && g.itemProperties.isScrap) { g.SetScrapValue(s.Value); refs.Add(no); vals.Add(s.Value); }
                 if (s.Charge >= 0f && g.insertedBattery != null) { g.insertedBattery.charge = s.Charge; g.SyncBatteryServerRpc((int)(s.Charge * 100f)); }
                 put++;
             }
             if (refs.Count > 0) RoundManager.Instance.SyncScrapValuesClientRpc(refs.ToArray(), vals.ToArray());
             // The list is kept until a new one is saved. They're real items now, but the game doesn't save items here
-            Plugin.Log.LogInfo($"Company storage: put back {put} items");
+            Plugin.Log.LogInfo($"Company storage: put back {put} items" + (notPutBack.Count > 0 ? $"; {notPutBack.Count} couldn't be and stay on the list" : ""));
+        }
+
+        /// <summary>A network prefab of an item called this exists, but no listed item makes it: its mod spawns it itself.</summary>
+        static bool MadeByItsMod(string name)
+        {
+            var prefabs = NetworkManager.Singleton?.NetworkConfig?.Prefabs?.Prefabs;
+            if (prefabs == null || string.IsNullOrEmpty(name)) return false;
+            foreach (var np in prefabs)
+            {
+                var g = np?.Prefab != null ? np.Prefab.GetComponent<GrabbableObject>() : null;
+                if (g != null && g.itemProperties != null && g.itemProperties.itemName == name) return true;
+            }
+            return false;
+        }
+
+        /// <summary>Extermination Crew's listed body item: every kind of body is made from its prefab, and the kind is the body's
+        /// saved number. Used for lists saved before 0.19.10, which have only the name ("Urchin body").</summary>
+        const string BodyItemName = "Monster body", BodySuffix = " body";
+
+        /// <summary>The listed item to make a stored item from: the one made from its prefab (by network hash), the one with its
+        /// name among those, or any one made from it; for older lists, by name; and an Extermination Crew body by its listed body
+        /// item (its kind comes back from its saved number). Null if none.</summary>
+        static Item Resolve(uint? prefab, string name, int? data)
+        {
+            var all = StartOfRound.Instance?.allItemsList?.itemsList;
+            if (all == null) return null;
+            if (prefab.HasValue && prefab.Value != 0)
+            {
+                Item first = null;
+                foreach (var i in all)
+                {
+                    if (i == null || i.spawnPrefab == null) continue;
+                    var no = i.spawnPrefab.GetComponent<NetworkObject>();
+                    if (no == null || no.PrefabIdHash != prefab.Value) continue;
+                    if (i.itemName == name) return i;
+                    first ??= i;
+                }
+                if (first != null) return first;
+            }
+            var byName = all.FirstOrDefault(i => i != null && i.spawnPrefab != null && i.itemName == name);
+            if (byName != null) return byName;
+            if (name != null && name.EndsWith(BodySuffix) && data.HasValue)
+                return all.FirstOrDefault(i => i != null && i.spawnPrefab != null && i.itemName == BodyItemName);
+            return null;
         }
 
         /// <summary>At the Company the drop ship opens by itself once it's down, through its own "open" function
@@ -139,7 +210,8 @@ namespace CompanyRnD
         }
     }
 
-    internal class StoredItem { public int? Data; /* what the item saves about itself (gear: uses left); null in older saves */ public string Name; public int Value; public float X, Y, Z, RX, RY, RZ; public float Charge = -1f; }
+    internal class StoredItem { public int? Data; /* what the item saves about itself (gear: uses left); null in older saves */ public string Name;
+        public uint? Prefab; /* 0.19.10: the network hash of the prefab it was made from; null in older saves */ public int Value; public float X, Y, Z, RX, RY, RZ; public float Charge = -1f; }
 
     [HarmonyPatch(typeof(RoundManager), nameof(RoundManager.DespawnPropsAtEndOfRound))]
     internal static class StorageDespawnPatch

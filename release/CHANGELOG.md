@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.10 (2026-12-18, not released; code only, not run in the game yet)
+- **Monster bodies left at the Company come back.** Extermination Crew's bodies each have a name of their own ("Urchin body"), which isn't in the game's item list, so Company storage skipped every one on the next visit ("no item called Urchin body any more") and they were gone. Stored items are now kept by the prefab they were made from as well as their name, and a body comes back as its own kind. Lists saved by older versions find bodies by Extermination Crew's body item.
+- An item that can't be put back (its mod missing, say) now stays on the list for a later visit instead of being dropped.
+- Lethal Casino's bar mugs ("Beer") aren't kept any more: they aren't in the game's item list and the casino puts four new ones on its bar every visit. The log says so once, and the mugs in older saved lists are taken off the list.
+
 ## 0.19.9 (2026-12-13)
 - **One listing per item.** When another mod sells on the store an item that Company R&D also sells (a Jailbird, a Hand grenade, Buyable Shotgun Plus's shotgun and shells, a Kitchen knife, a Crowbar ...), only Company R&D's listing is kept: the other one is taken off the store page and can't be bought, so the item comes once it's researched. Typing its name orders Company R&D's if it's researched, or says to research it. The game's own store items are never affected. Each replaced listing is logged once.
 - With Store Sections 0.3.0, the weapons go in its new MELEE, GUNS and EXPLOSIVES & TRAPS sections.
