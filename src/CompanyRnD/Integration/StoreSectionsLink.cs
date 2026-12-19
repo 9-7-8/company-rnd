@@ -71,7 +71,7 @@ namespace CompanyRnD
             if (!Chainloader.PluginInfos.ContainsKey(Guid)) return false;
             try
             {
-                var api = AccessTools.TypeByName("StoreSectionsMod.Api");
+                var api = TypeFinder.Find("StoreSectionsMod.Api");
                 add = AccessTools.Method(api, "AddSection", new[] { typeof(string), typeof(string), typeof(int) });
                 set = AccessTools.Method(api, "SetSection", new[] { typeof(string), typeof(string) });
                 sectionOf = AccessTools.Method(api, "SectionOf", new[] { typeof(string) });

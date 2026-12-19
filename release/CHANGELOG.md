@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.12 (2026-12-19, not released)
+- Loads faster in big packs. Looking up other mods' types no longer searches every type of every loaded mod each time.
+
 ## 0.19.11 (2026-12-19, not released; code only, not run in the game yet)
 - **Other mods' things at the Company can be moved with B, like the benches.** A new API call, `Api.AddMovable`, lets another mod hand Company R&D an object (first user: Cosmetics As Scrap's re-roll machine). Look at it empty-handed and press B; it follows where you look, R rotates, B or a click places, Tab cancels. The host keeps the spot in the save and every player sees it there, on later visits too.
 

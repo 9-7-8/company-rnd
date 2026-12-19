@@ -110,7 +110,7 @@ namespace CompanyRnD
             if (!ecLooked)
             {
                 ecLooked = true;
-                var m = AccessTools.TypeByName("ExterminationCrew.Api")?.GetMethod("IsTrap", new[] { typeof(EnemyType) });
+                var m = TypeFinder.Find("ExterminationCrew.Api")?.GetMethod("IsTrap", new[] { typeof(EnemyType) });
                 if (m != null) ecIsTrap = (Func<EnemyType, bool>)Delegate.CreateDelegate(typeof(Func<EnemyType, bool>), m);
             }
             try { return ecIsTrap != null && ecIsTrap(e.enemyType); }
@@ -319,7 +319,7 @@ namespace CompanyRnD
             static Type Find(string guid, string asm, string name)
             {
                 if (!Chainloader.PluginInfos.ContainsKey(guid)) return null;
-                var t = AccessTools.TypeByName(name);
+                var t = TypeFinder.Find(name);
                 return t != null && t.Assembly.GetName().Name == asm ? t : null;
             }
 
@@ -333,7 +333,7 @@ namespace CompanyRnD
                 Bertha = Find(SurfacedGuid, "Surfaced", "Bertha");
                 Seamine = Find(SurfacedGuid, "Surfaced", "Seamine");
                 Corrosion = Find(Scp106Guid, "SCP106", "SCP106.Scripts.SCP106Trap");
-                Attachable = Chainloader.PluginInfos.ContainsKey(BozorosGuid) ? AccessTools.TypeByName("itolib.Behaviours.Networking.PlayerAttachable") : null;
+                Attachable = Chainloader.PluginInfos.ContainsKey(BozorosGuid) ? TypeFinder.Find("itolib.Behaviours.Networking.PlayerAttachable") : null;
                 BerthaExplode = Bertha == null ? null : AccessTools.Method(Bertha, "ExplodeMineServerRpc", new[] { typeof(int) });
                 SeamineExplode = Seamine == null ? null : AccessTools.Method(Seamine, "ExplodeMineServerRpc", new Type[0]);
                 berthaDone = Bertha == null ? null : AccessTools.Field(Bertha, "hasExploded");
