@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.19.12 (2026-12-19, not released)
+## 0.19.12 (2026-12-19, released as a pre-release)
 - Loads faster in big packs. Looking up other mods' types no longer searches every type of every loaded mod each time.
 
 ## 0.19.11 (2026-12-19, not released; code only, not run in the game yet)
