@@ -69,6 +69,7 @@ namespace CompanyRnD
         public Dictionary<string, List<ActiveEffect>> Players = new Dictionary<string, List<ActiveEffect>>();
         public List<string> SeenItems = new List<string>(); // for "no spoilers"
         public List<DecorSpot> CompanyDecor = new List<DecorSpot>(); // ship furniture placed outside at the Company
+        public Dictionary<string, float[]> Movables = new Dictionary<string, float[]>(); // 0.19.11: other mods' things moved with B (Api.AddMovable): x, y, z, yaw
         public List<StoredItem> StoredItems = new List<StoredItem>(); // items left at the Company, put back next visit
         public List<string> Orders = new List<string>();
         public List<string> ScrapOrders = new List<string>();     // CRD SCRAP orders: they come at the Company (5hf)

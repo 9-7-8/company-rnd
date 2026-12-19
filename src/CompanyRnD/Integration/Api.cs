@@ -195,6 +195,24 @@ namespace CompanyRnD
             }
         }
 
+        // ---------------- things moved with B at the Company (0.19.11) ----------------
+
+        /// <summary>Every game (not only the host), each time your object is made at the Company: players can move it with B
+        /// like Company R&amp;D's benches (look at it empty-handed, B; then it follows where you look, R rotates, B or a click
+        /// places, Tab cancels; the same "AnyoneCanUse" rule). Where it was moved to is kept in the R&amp;D save by the host and
+        /// sent to everyone, and Company R&amp;D puts every game's copy there, now and on later visits, for that save. Until
+        /// it's moved, it stays where your mod put it. "id" is yours to choose and must stay the same between visits and
+        /// versions; "name" is shown in the control tips. The object needs a collider to be looked at. Registering the same id
+        /// again replaces the old object. False for an empty id or no object.</summary>
+        public static bool AddMovable(string id, UnityEngine.GameObject obj, string name) => Movables.Add(id, obj, name);
+
+        /// <summary>Stops Company R&amp;D moving this object (it forgets it by itself once the object is destroyed). The saved
+        /// spot stays.</summary>
+        public static void RemoveMovable(string id) => Movables.Remove(id);
+
+        /// <summary>Where players moved this object to, if they have (in this save; on a client, as last sent by the host).</summary>
+        public static bool GetMovedSpot(string id, out UnityEngine.Vector3 position, out float yaw) => Movables.Saved(id, out position, out yaw);
+
         // ---------------- projects (0.18.0, api review A3 and A5) ----------------
 
         /// <summary>Is there a research project with this id, or with this name (letters and digits only, case ignored, so

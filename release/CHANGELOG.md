@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.11 (2026-12-19, not released; code only, not run in the game yet)
+- **Other mods' things at the Company can be moved with B, like the benches.** A new API call, `Api.AddMovable`, lets another mod hand Company R&D an object (first user: Cosmetics As Scrap's re-roll machine). Look at it empty-handed and press B; it follows where you look, R rotates, B or a click places, Tab cancels. The host keeps the spot in the save and every player sees it there, on later visits too.
+
 ## 0.19.10 (2026-12-18, not released; code only, not run in the game yet)
 - **Monster bodies left at the Company come back.** Extermination Crew's bodies each have a name of their own ("Urchin body"), which isn't in the game's item list, so Company storage skipped every one on the next visit ("no item called Urchin body any more") and they were gone. Stored items are now kept by the prefab they were made from as well as their name, and a body comes back as its own kind. Lists saved by older versions find bodies by Extermination Crew's body item.
 - An item that can't be put back (its mod missing, say) now stays on the list for a later visit instead of being dropped.

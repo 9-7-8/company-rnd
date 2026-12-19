@@ -51,13 +51,14 @@ namespace CompanyRnD
                 atBase = want;
                 Plugin.Log.LogInfo($"At the Company: {want} (ship landed: {sor?.shipHasLanded}, t={Time.time:0.0})");
                 if (want) Research.LogStatusAtCompany();
-                if (!want) { CloseMenu(); Mover.Cancel(); Stations.Clear(); }
+                if (!want) { CloseMenu(); Mover.Cancel(); Movables.Cancel(); Stations.Clear(); }
             }
             prompt = null; tips = null;
             var p = Local;
             PaintShop.Pump();
             CompanyStorage.Tick(atBase);
             ConfirmReminder.Tick(atBase);
+            if (atBase) Movables.Tick();
             if (atBase && p != null) Decide(p);
             TrapItems.Tick(atBase ? null : p);
             SafeTraps.Tick();
@@ -109,6 +110,16 @@ namespace CompanyRnD
                 return;
             }
 
+            if (Movables.Moving != null)
+            {
+                // another mod's thing (0.19.11): the same keys as moving a bench
+                bool place = (!Movables.JustStarted && BuildPressed()) || (Mouse.current?.leftButton.wasPressedThisFrame ?? false);
+                Movables.Update(p, place, Pressed(Key.Tab) || Pressed(Key.Escape) || p.isPlayerDead, Pressed(Key.R));
+                prompt = $"Place : {Keys.Label("BuildMode", "B")}";
+                tips = new[] { "Rotate : [R]", "Cancel : [Tab]" };
+                return;
+            }
+
             if (TerminalMenu.IsOpen)
             {
                 if (p.isPlayerDead || menuRobot >= Stations.All.Count
@@ -119,6 +130,17 @@ namespace CompanyRnD
             }
 
             FindLookTarget(p);
+            if (lookRobot < 0 && !p.inTerminalMenu && !p.isTypingChat)
+            {
+                // 0.19.11: looking at another mod's movable thing; its own hover prompt stays, the B tip goes top right
+                var m = Movables.LookedAt(p);
+                if (m != null && p.currentlyHeldObjectServer == null && CanManage)
+                {
+                    tips = new[] { m.Name, $"Move : {Keys.Label("BuildMode", "B")}" };
+                    if (BuildPressed()) Movables.Begin(m);
+                    return;
+                }
+            }
             if (Pressed(Key.R))
             {
                 var h = p.currentlyHeldObjectServer;

@@ -78,6 +78,11 @@ namespace CompanyRnD
                     break;
                 }
 
+                case "moveother":
+                    // 0.19.11: another mod's thing (Api.AddMovable) placed with B
+                    if (!allowed || !AtCompany || !Movables.OnHost(r)) return;
+                    break;
+
                 case "cancel":
                 {
                     if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
