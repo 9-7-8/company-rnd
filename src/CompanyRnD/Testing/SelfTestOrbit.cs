@@ -304,8 +304,15 @@ namespace CompanyRnD
                     S.EffectsOf(MyKey).Count(e => e.GearId == passive.Id) != before ? "it added an effect" : kit.Used ? "it was used up" : null);
                 if (kit.NetworkObject.IsSpawned) kit.NetworkObject.Despawn(true);
             }
-            Check("effects list: a researched passive upgrade shows as permanent", () =>
-                EffectsHud.Lines(P).Any(l => l == $"{passive.Name}: permanent") ? null : string.Join(" | ", EffectsHud.Lines(P)));
+            Check("effects list: a researched passive upgrade shows by its name alone (lasts the whole game)", () =>
+                EffectsHud.Lines(P).Any(l => l == passive.Name) ? null : string.Join(" | ", EffectsHud.Lines(P)));
+            Check("effects list: another mod's line (Api.AddEffectLine) shows, and goes again", () =>
+            {
+                Api.AddEffectLine("selftest", () => "Test armor: 5/10");
+                bool shown = EffectsHud.Lines(P).Contains("Test armor: 5/10");
+                Api.RemoveEffectLine("selftest");
+                return !shown ? "not shown" : EffectsHud.Lines(P).Contains("Test armor: 5/10") ? "still shown after removing it" : null;
+            });
             EffectsHud.Start("stim", 10f);
             Check("effects list: counts down seconds", () => EffectsHud.Lines(P).Any(l => l == Catalog.Get("stim").Name + ": 10 s") ? null : string.Join(" | ", EffectsHud.Lines(P)));
             // 5eu: every effect on the list says what it means for you, with the level's numbers where it has a level
@@ -330,7 +337,7 @@ namespace CompanyRnD
                     Same("one moon", EffectsHud.Left(new ActiveEffect { MoonsLeft = 1 }), "1 moon left"),
                     Same("one quota", EffectsHud.Left(new ActiveEffect { UntilQuota = Research.FinishQuotaFor(1) }), "1 quota left"),
                     Same("three quotas", EffectsHud.Left(new ActiveEffect { UntilQuota = Research.FinishQuotaFor(3) }), "3 quotas left"),
-                    Same("permanent", EffectsHud.Left(new ActiveEffect { Permanent = true }), "permanent"));
+                    Same("whole game", EffectsHud.Left(new ActiveEffect { Permanent = true }), ""));
             });
         }
 

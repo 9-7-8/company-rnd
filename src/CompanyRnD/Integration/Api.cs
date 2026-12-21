@@ -206,6 +206,20 @@ namespace CompanyRnD
         /// again replaces the old object. False for an empty id or no object.</summary>
         public static bool AddMovable(string id, UnityEngine.GameObject obj, string name) => Movables.Add(id, obj, name);
 
+        /// <summary>Every game: adds a line to the effects list on the left of the screen, for the local player. "line" is asked
+        /// for each time the list is drawn (a few times a second) and returns what to show, such as "Leather armor: 80/100",
+        /// or null or "" to show nothing now; "detail" (optional) is the smaller line under it. Registering the same id again
+        /// replaces it. A line that throws is taken off the list with a warning. False for an empty id or no line.
+        /// (0.19.13)</summary>
+        public static bool AddEffectLine(string id, System.Func<string> line, System.Func<string> detail = null)
+        {
+            if (string.IsNullOrEmpty(id) || line == null) return false;
+            EffectsHud.Extra[id] = (line, detail); EffectsHud.Refresh(); return true;
+        }
+
+        /// <summary>Takes a line added with AddEffectLine off the effects list. (0.19.13)</summary>
+        public static void RemoveEffectLine(string id) { if (id != null && EffectsHud.Extra.Remove(id)) EffectsHud.Refresh(); }
+
         /// <summary>Stops Company R&amp;D moving this object (it forgets it by itself once the object is destroyed). The saved
         /// spot stays.</summary>
         public static void RemoveMovable(string id) => Movables.Remove(id);

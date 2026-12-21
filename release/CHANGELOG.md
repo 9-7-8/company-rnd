@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.13
+- The effects list on the left no longer says "permanent". Researched upgrades last the whole game, like most things, so each shows by its name alone; only effects that run out say how long they have left.
+- For other mods: `Api.AddEffectLine(id, line, detail)` and `Api.RemoveEffectLine(id)` add a line of their own to the effects list (Company Armor 0.3.1 uses it for the armor you wear).
+
 ## 0.19.12 (2026-12-19, released as a pre-release)
 - Loads faster in big packs. Looking up other mods' types no longer searches every type of every loaded mod each time.
 

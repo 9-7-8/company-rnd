@@ -95,14 +95,29 @@ namespace CompanyRnD
             foreach (var (g, e) in mine)
             {
                 bool off = g.Id == "headlamp" && GearEffects.LampOff.Contains(me.playerClientId);
-                lines.Add(($"{g.Name}{(off ? " (off)" : "")}: {Left(e)}", EffectText.Passive(g, Effects.LevelOf(me, g.Id), off)));
+                // a researched one lasts the whole game, like most things, so it's just its name (her words 2026-12-20: "stuff
+                // shouldn't say "permanent" since most of it is permanent by default"); only ones that run out say how long
+                var left = Left(e);
+                lines.Add(($"{g.Name}{(off ? " (off)" : "")}{(left.Length > 0 ? ": " + left : "")}", EffectText.Passive(g, Effects.LevelOf(me, g.Id), off)));
+            }
+            // other mods' lines (Api.AddEffectLine), e.g. Company Armor's worn armor (her ask 2026-12-20: "armor should show up as an effect on the left")
+            foreach (var x in Extra.ToList())
+            {
+                string line = null, detail = null;
+                try { line = x.Value.line?.Invoke(); detail = x.Value.detail?.Invoke(); }
+                catch (System.Exception ex) { Plugin.Log.LogWarning($"Effects list: another mod's line '{x.Key}' failed and is left out: {ex.Message}"); Extra.Remove(x.Key); continue; }
+                if (!string.IsNullOrEmpty(line)) lines.Add((line, detail));
             }
             return lines;
         }
 
+        /// <summary>Lines other mods add (Api.AddEffectLine): id -> (line, detail), asked for each time the list is drawn.</summary>
+        internal static readonly Dictionary<string, (System.Func<string> line, System.Func<string> detail)> Extra = new Dictionary<string, (System.Func<string>, System.Func<string>)>();
+
+        /// <summary>How long it has left, or "" for one that lasts the whole game.</summary>
         internal static string Left(ActiveEffect e)
         {
-            if (e.Permanent) return "permanent";
+            if (e.Permanent) return "";
             if (e.UntilQuota >= 0)
             {
                 int q = Mathf.Max(1, e.UntilQuota - Store.S.NextDeadline + 1); // 1: ends at the next deadline

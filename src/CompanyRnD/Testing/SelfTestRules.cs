@@ -243,7 +243,7 @@ namespace CompanyRnD
                     if (Effects.ResearchedLevel(g.Id) != 1) return $"{g.Id}: the crew's researched level is {Effects.ResearchedLevel(g.Id)}";
                     p.EffectLevel = 3;
                     if (Effects.LevelOf(P, g.Id) != Rules.Effect(g.Id, 3)) return $"{g.Id}: improving the effect didn't carry over";
-                    if (!EffectsHud.Lines(P).Any(x => x.StartsWith(g.Name) && x.EndsWith("permanent"))) return $"{g.Id}: not on the effects list as permanent ({string.Join(" | ", EffectsHud.Lines(P))})";
+                    if (!EffectsHud.Lines(P).Any(x => x == g.Name || x == g.Name + " (off)")) return $"{g.Id}: not on the effects list by its name alone ({string.Join(" | ", EffectsHud.Lines(P))})";
                     if (!Catalog.Summary(g, p).Contains("permanent")) return $"{g.Id}: its summary doesn't say permanent: {Catalog.Summary(g, p)}";
                     // no re-paying: not sold, not made, no duration project, a leftover kit adds nothing
                     if (Shop.Entries().Any(e => e.Id == g.Id)) return $"{g.Id}: still sold in CRD STORE";
