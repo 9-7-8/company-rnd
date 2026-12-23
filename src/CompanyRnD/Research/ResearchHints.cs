@@ -7,7 +7,8 @@ namespace CompanyRnD
     /// <summary>Picking up scrap shows a tip saying what it can research (the user, 2026-12-08, Q36: title "Research this!",
     /// text "This can be used for (project name), (second project if applicable)"), so you know at once whether to take it
     /// to a robot or sell it. Every pick-up, not on switching slots. PickupTip turns it off; PickupTipProjects off says only
-    /// that it can be researched.</summary>
+    /// that it can be researched. With PickupTipOnlyAtCompany (the default, the owner 2026-12-23) it shows only at the Company
+    /// (Gordion): anywhere else a pick-up does no research lookup at all.</summary>
     internal static class ResearchHints
     {
         internal const string Title = "Research this!";
@@ -21,6 +22,7 @@ namespace CompanyRnD
             had.Clear();
             foreach (var it in p.ItemSlots) if (it != null) had.Add(it);
             if (picked == null || !Plugin.Config2.PickupTip.Value) return;
+            if (Plugin.Config2.PickupTipOnlyAtCompany.Value && !Research.AtCompany) return; // on a moon: no lookups, no list, no tip
             var text = TipFor(picked);
             if (text == null) return;
             TestLog.Log("HINT", $"item=\"{picked.itemProperties.itemName}\"");

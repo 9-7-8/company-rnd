@@ -17,7 +17,7 @@ namespace CompanyRnD
         public ConfigEntry<bool> ShowUsesLeft;
         public ConfigEntry<string> HeadlampKey, EffectsKey;
         public ConfigEntry<bool> ShowEffects, ShowEffectDetails, RobotNames;
-        public ConfigEntry<bool> PickupTip, PickupTipProjects;
+        public ConfigEntry<bool> PickupTip, PickupTipProjects, PickupTipOnlyAtCompany;
         public ConfigEntry<float> PriceMultiplier;
         public ConfigEntry<int> StartingRobots;
         public ConfigEntry<float> SetDownDelay;
@@ -42,6 +42,7 @@ namespace CompanyRnD
             RobotNames = c.Bind("Interface", "RobotNames", true, "When you look at a research robot at the Company (crosshair on it, within about 4 m), its name shows above its head, with what it's working on under it. It fades when you look away. Only on your own screen. If false, it never shows.");
             PickupTip = c.Bind("Interface", "PickupTip", true, "When you pick up scrap that can be researched, a tip says so (\"Research this!\"). If false, it never shows.");
             PickupTipProjects = c.Bind("Interface", "PickupTipProjects", true, "The pick-up tip names the projects the scrap can be used for (two, then how many more). If false, it only says it can be researched.");
+            PickupTipOnlyAtCompany = c.Bind("Interface", "PickupTipOnlyAtCompany", true, "The pick-up tip shows only at the Company (Gordion). If false, it shows on every moon too.");
             ShowUsesLeft = c.Bind("Interface", "ShowUsesLeft", true, "Show how many uses a held gear item has left, in the tips at the top right.");
             BuyStockVersion = c.Bind("Upgrades", "BuyStockVersion", false, "Upgrading a piece of vanilla gear upgrades every copy. If true, CRD STORE on the terminal also sells an un-upgraded \"(stock)\" copy of each. Restart to apply.");
             AnyoneCanUse = c.Bind("Multiplayer", "AnyoneCanUse", true, "If false, only the host can start, cancel or rename research. Anyone can still buy gear for themselves.");

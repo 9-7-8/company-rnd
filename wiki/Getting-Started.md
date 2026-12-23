@@ -36,8 +36,9 @@ Unlocking gear doesn't give you a copy. There are two ways to get one:
 See [Buying and making gear](Buying-and-Making-Gear.md).
 
 ## The "Research this!" tip
-**Every time you pick up scrap,** a tip titled *Research this!* says what it can be used for: *This can be used for Plating, Featherfall* (two projects, then how many more). So you know at once whether to take it to a robot or sell it.
+**Every time you pick up scrap at the Company,** a tip titled *Research this!* says what it can be used for: *This can be used for Plating, Featherfall* (two projects, then how many more). So you know at once whether to take it to a robot or sell it.
 - Switching to it in your hands doesn't show it again; picking it up again does.
+- On moons it doesn't show (so it never gets in the way while you're looting). Turn `PickupTipOnlyAtCompany` off to see it there too.
 - Turn it off with `PickupTip`, or make it say only *This can be researched.* with `PickupTipProjects`. See [Settings](Settings.md).
 - Holding scrap at an idle robot, the prompt says the same: *Research Plating with Magic 7 ball : (E)*.
 

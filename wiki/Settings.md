@@ -41,6 +41,7 @@ The `Interface` settings only affect your own game.
 | Interface | `EffectsKey` | `J` | Hides or shows the effects list. Use `None` if you don't want a key. |
 | Interface | `PickupTip` | `true` | Picking up scrap shows a *Research this!* tip with what it can be used for |
 | Interface | `PickupTipProjects` | `true` | The pick-up tip names the projects. If off, it only says the scrap can be researched |
+| Interface | `PickupTipOnlyAtCompany` | `true` | The pick-up tip shows only at the Company (Gordion). If off, it shows on moons too |
 | Interface | `ShowUsesLeft` | `true` | Shows how many uses are left on the gear you're holding |
 | Modded scrap | `ExtraTags` | Empty | Gives tags to any scrap. See [Other mods](Other-Mods.md). |
 | Debug | `Commands` | `false` | Turns on test commands in chat, for the host only |

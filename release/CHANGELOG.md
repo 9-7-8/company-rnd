@@ -1,6 +1,9 @@
 # Changelog
 
-## 0.19.13
+## 0.19.14 (2026-12-23, released as a pre-release)
+- **The "Research this!" tip shows only at the Company.** Picking up scrap on a moon no longer lists what it can be researched for; at the Company (Gordion) it does, as before. On a moon the pick-up skips the research lookup altogether. `[Interface] PickupTipOnlyAtCompany` (on by default) set to false shows it everywhere again. Research itself doesn't change.
+
+## 0.19.13 (2026-12-20, released as a pre-release)
 - The effects list on the left no longer says "permanent". Researched upgrades last the whole game, like most things, so each shows by its name alone; only effects that run out say how long they have left.
 - For other mods: `Api.AddEffectLine(id, line, detail)` and `Api.RemoveEffectLine(id)` add a line of their own to the effects list (Company Armor 0.3.1 uses it for the armor you wear).
 
