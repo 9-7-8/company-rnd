@@ -117,8 +117,8 @@ namespace CompanyRnD
             {
                 // the weight of what's really left in the slots
                 float w = 1f;
-                if (p.ItemSlots != null) foreach (var s in p.ItemSlots) if (s != null && s.itemProperties != null) w += Mathf.Max(0f, s.itemProperties.weight - 1f);
-                if (p.ItemOnlySlot != null && p.ItemOnlySlot.itemProperties != null) w += Mathf.Max(0f, p.ItemOnlySlot.itemProperties.weight - 1f);
+                if (p.ItemSlots != null) foreach (var s in p.ItemSlots) if (s != null && s.itemProperties != null) w += EcWeight.Extra(s);
+                if (p.ItemOnlySlot != null && p.ItemOnlySlot.itemProperties != null) w += EcWeight.Extra(p.ItemOnlySlot);
                 p.carryWeight = Mathf.Clamp(w, 1f, 10f);
                 Plugin.Log.LogInfo($"Cleared a used-up or missing item from player #{p.playerClientId}'s hands");
             }

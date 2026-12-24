@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.9 (2026-12-23, released as a pre-release; code only, not run in the game yet)
+- **Carried weight stays true with Extermination Crew's drops.** Handing an item in at a research bench takes away the weight it really added: with Extermination Crew 0.4.38 or later installed, its `Api.WeightOf` (a monster's dropped scrap can weigh more or less than its Item says), found at run time; without it, the item's own weight, as before. The used-up safety net that adds up what's left in a player's hands uses the same weight.
+- **Fixed: the Hoarding Exoskeleton could leave weight behind after everything was dropped.** If the game emptied a player's hands during its update (death, dropping everything), the lighter-feeling share was added back as weight nothing carried. Now an empty-handed player carries nothing; the weight is also kept between the game's own limits.
+
 ## 0.20.8 (2026-12-23, released as a pre-release; code only, not run in the game yet)
 - **Storage Shelves: buy more of the ship's cupboards and arrange them around the Company** (the owner, 2026-12-23: "you should be able to buy more of those shelves you see on the ship and arrange them around gordion"). `BUY STORAGE SHELF` (or CRD STORE), $60 each (times `PriceMultiplier`), on the STORE under UTILITY. Each is a copy of the ship's cupboard that stands at the Company: it's put up straight away if you're there, otherwise on your next visit, in a row in front of the benches. Look at it with empty hands and press B to move it, like the benches (R turns it, B or a click places it, Tab cancels).
 - Items left on a shelf stay there through takeoffs, landings and saves, with the rest of what's kept at the Company. Where each shelf stands and how many there are are in the R&D save.

@@ -136,7 +136,7 @@ namespace CompanyRnD
         {
             bool owner = pl == Local;
             var hud = HUDManager.Instance;
-            pl.carryWeight = Mathf.Clamp(pl.carryWeight - (g.itemProperties.weight - 1f), 1f, 10f);
+            pl.carryWeight = Mathf.Clamp(pl.carryWeight - (EcWeight.Of(g) - 1f), 1f, 10f); // the weight it really added (0.20.9: Extermination Crew's WeightOf)
             if (pl.isHoldingObject && pl.currentItemSlot == slot)
             {
                 pl.isHoldingObject = false;

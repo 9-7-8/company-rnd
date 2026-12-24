@@ -25,11 +25,21 @@ namespace CompanyRnD
             __state = (true, real, shown);
         }
 
+        static bool EmptyHanded(PlayerControllerB p)
+        {
+            if (p.ItemOnlySlot != null) return false;
+            if (p.ItemSlots != null) foreach (var s in p.ItemSlots) if (s != null) return false;
+            return true;
+        }
+
         static void Postfix(PlayerControllerB __instance, (bool on, float real, float shown) __state)
         {
             if (!__state.on || __instance == null) return;
+            // the game emptied their hands during the update (dropping everything sets carryWeight to exactly 1): nothing is carried,
+            // so nothing is put back (0.20.9; before, the lighter-feeling share stayed on as weight that wasn't there)
+            if (__instance.carryWeight <= 1.0001f && EmptyHanded(__instance)) { __instance.carryWeight = 1f; return; }
             // anything picked up or dropped during the update changed the shown value: carry that change over
-            __instance.carryWeight = __state.real + (__instance.carryWeight - __state.shown);
+            __instance.carryWeight = Mathf.Clamp(__state.real + (__instance.carryWeight - __state.shown), 1f, 10f);
         }
     }
 }
