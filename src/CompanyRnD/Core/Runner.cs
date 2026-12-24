@@ -56,6 +56,7 @@ namespace CompanyRnD
             prompt = null; tips = null;
             var p = Local;
             PaintShop.Pump();
+            CompanyShelves.Tick(atBase); // 0.20.8: before Company storage puts items back onto them
             CompanyStorage.Tick(atBase);
             ConfirmReminder.Tick(atBase);
             if (atBase) Movables.Tick();

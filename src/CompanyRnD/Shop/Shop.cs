@@ -43,6 +43,7 @@ namespace CompanyRnD
                 int price = Ammo.PriceOf(d);
                 list.Add(new Entry { Id = "ammo:" + d.GearId, Name = d.Name, About = about, Price = price, ListPrice = price, Items = new List<string> { d.Name } });
             }
+            var shelf = CompanyShelves.Entry(); if (shelf != null) list.Add(shelf); // 0.20.8
             foreach (var s in VanillaUpgrades.Stock)
                 list.Add(new Entry { Id = "stock:" + s.name, Name = s.name, About = "Without your upgrades.", Price = s.price, ListPrice = s.price, Items = new List<string> { s.name } });
             return list;
@@ -82,9 +83,22 @@ namespace CompanyRnD
             string problem = total != r.Slot ? $"{e.Name}: the price has changed to ${e.Price} each. Nothing was bought."
                 : term.groupCredits < total ? $"{e.Name}: not enough credits (${term.groupCredits} of ${total}). Nothing was bought." : null;
             if (problem != null) { TerminalCommands.Refused(e.Name, problem); Net.ReplyTo(sender, new Reply { Type = "notice", Text = problem }); return false; }
+            if (e.Id == CompanyShelves.Id && Store.S.Shelves + r.Value > CompanyShelves.Max)
+            {
+                var full = $"{e.Name}: you can have {CompanyShelves.Max} at most ({Store.S.Shelves} now). Nothing was bought.";
+                TerminalCommands.Refused(e.Name, full); Net.ReplyTo(sender, new Reply { Type = "notice", Text = full }); return false;
+            }
             TestLog.Log("SHOP", $"buy id={e.Id} amount={r.Value} total={total} credits_before={term.groupCredits}");
             term.groupCredits -= total;
             term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship);
+            if (e.Id == CompanyShelves.Id)
+            {
+                // 0.20.8: furniture at the Company, not a delivery
+                CompanyShelves.Bought(r.Value);
+                Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"Bought {r.Value} x {e.Name} for ${total} (${term.groupCredits} left). " +
+                    (Research.AtCompany ? "It's standing in front of the benches: move it with B." : "It'll stand at the Company on your next visit: move it with B.") });
+                return true;
+            }
             for (int i = 0; i < r.Value; i++) Delivery.Orders.AddRange(e.Items);
             Delivery.Changed();
             Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"Ordered {r.Value} x {e.Name} for ${total} (${term.groupCredits} left). It's coming by dropship." });

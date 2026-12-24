@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.8 (2026-12-23, released as a pre-release; code only, not run in the game yet)
+- **Storage Shelves: buy more of the ship's cupboards and arrange them around the Company** (the owner, 2026-12-23: "you should be able to buy more of those shelves you see on the ship and arrange them around gordion"). `BUY STORAGE SHELF` (or CRD STORE), $60 each (times `PriceMultiplier`), on the STORE under UTILITY. Each is a copy of the ship's cupboard that stands at the Company: it's put up straight away if you're there, otherwise on your next visit, in a row in front of the benches. Look at it with empty hands and press B to move it, like the benches (R turns it, B or a click places it, Tab cancels).
+- Items left on a shelf stay there through takeoffs, landings and saves, with the rest of what's kept at the Company. Where each shelf stands and how many there are are in the R&D save.
+- Up to 30 shelves (each is a networked object with its own shelves and doors; more could cost frame rate). Being fired removes them unless `KeepScrap` keeps what's at the Company.
+- The ship's own cupboard, and the rule that the ship's chute stays inside the ship at the Company, are unchanged.
+
 ## 0.20.7 (2026-12-23, released as a pre-release; code only, not run in the game yet)
 - **Fixed: typing "freeze ray" on the terminal didn't order the Freeze Ray** (pack D35: "I can't seem to buy a freeze ray?"). The research was there all along (it was on CRD STORE); the word was taken by a route filter's FREE, a terminal word that "freeze" starts with, so the order page never opened. The whole name of a CRD line now orders it with or without BUY, unless a game word is exactly its first word ("company knife" alone is still the Company moon). `BUY FREEZE RAY` and `CRD STORE FREEZE RAY` worked before and still do.
 - A refused store order of CRD gear is logged with the reason (not researched on the host's save, turned off, the price changed, not enough credits), and so is a typed name the game's own word takes. After a save loads, the log lists the gear that's for sale (the "Research in force" line lists only passive upgrades, so the Arc Rifle and Freeze Ray were never on it).

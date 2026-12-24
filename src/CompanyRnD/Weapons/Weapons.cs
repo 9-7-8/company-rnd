@@ -45,6 +45,7 @@ namespace CompanyRnD
                 .Select(p => p?.Prefab).Where(p => p != null).Distinct().ToList();
             made = true;
             VanillaUpgrades.MakeStockCopies(prefabs);
+            CompanyShelves.MakePrefab(prefabs); // 0.20.8: the ship cupboard's copy for the Company
             foreach (var c in copies)
             {
                 var src = prefabs.FirstOrDefault(p => p.GetComponent<GrabbableObject>()?.itemProperties?.itemName == c.From);

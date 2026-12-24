@@ -217,6 +217,7 @@ namespace CompanyRnD
             if (!c.KeepUpgrades.Value) Store.S.Gear.Clear();
             if (!c.KeepGear.Value) Store.S.Players.Clear();
             CompanyStorage.OnFired();
+            CompanyShelves.OnFired(); // 0.20.8
             Delivery.OnFired();
             FiredResearch(c.FiredResearch.Value);
             // The game only sets its count of quotas met back to 0 about 25 s from now (in ResetShip). Moving the dates

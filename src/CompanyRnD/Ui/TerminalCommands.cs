@@ -86,7 +86,8 @@ namespace CompanyRnD
             order = new Request { Type = "buy", GearId = entry.Id, Value = amount, Slot = total };
             int pieces = entry.Items.Count * amount;
             confirmNode = Node($"Order {amount} x {entry.Name}?\nTotal: ${total} of your ${term.groupCredits} ({entry.PriceText} each).\n{entry.About}\n"
-                + $"{pieces} item{(pieces == 1 ? "" : "s")}, delivered by dropship.\n\nPlease CONFIRM or DENY.");
+                + (entry.Id == CompanyShelves.Id ? "Put up at the Company (now if you're there, else on your next visit).\n\nPlease CONFIRM or DENY."
+                   : $"{pieces} item{(pieces == 1 ? "" : "s")}, delivered by dropship.\n\nPlease CONFIRM or DENY."));
             return confirmNode;
         }
 

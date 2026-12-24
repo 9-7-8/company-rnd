@@ -113,6 +113,7 @@ namespace CompanyRnD
         internal static void Plan()
         {
             if (!Ready()) return;
+            if (CompanyShelves.Ready) Give(CompanyShelves.Name, "UTILITY"); // 0.20.8
             foreach (var g in Catalog.Gear.ToList())
             {
                 try
@@ -151,9 +152,9 @@ namespace CompanyRnD
             {
                 try
                 {
-                    // 0.20.7: ammo goes in its gear's section
+                    // 0.20.7: ammo goes in its gear's section; 0.20.8: the Storage Shelf with the utility gear (storage, like the belt bag)
                     var g = Catalog.Get(e.Id != null && e.Id.StartsWith("ammo:") ? e.Id.Substring(5) : e.Id);
-                    var section = SectionFor(g, e.Name, e.Items != null && e.Items.Count > 0 ? e.Items[0] : null);
+                    var section = e.Id == CompanyShelves.Id ? "UTILITY" : SectionFor(g, e.Name, e.Items != null && e.Items.Count > 0 ? e.Items[0] : null);
                     if (done.TryGetValue(e.Name, out var was) && was == section) continue;
                     done[e.Name] = section;
                     set.Invoke(null, new object[] { e.Name, section });

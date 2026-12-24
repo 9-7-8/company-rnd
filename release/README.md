@@ -55,6 +55,7 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 - **"Need more weapons in Lethal Company":** a hammer, grenades, mines, an SMG and three ray guns.
 - **"How do I buy a shotgun or knife in Lethal Company?":** research them once, then the terminal's STORE (and CRD STORE) sells them with no limit.
 - **"Can't find the scrap I need to research":** buy it with CRD SCRAP on the terminal; it comes on the dropship at the Company.
+- **Storage Shelves:** buy more of the ship's cupboards (STORE, $60) and arrange them around the Company with B. What you leave on them stays.
 - **Nothing runs out for good:** gadgets recharge on the ship's charger; the Stim Shot, Flare Pack, Specimen Jar, Spore Bomb, Slime Trap, Stasis Mine, Frag Grenade and Portable Mine reload from cheap ammo on the STORE. An empty item stays in your hand.
 - **Keys are research:** a key found on a moon can go to any project you've already started (one sample, like any scrap). Bought keys don't count.
 - **"Credits shouldn't buy progression":** money buys gear, scrap buys progression. Anything bought from a store can't be researched (CRD SCRAP's scrap still can), money like silver bars and chip bags never counts, and the ship's upgrades (Teleporter, Inverse Teleporter, Signal Translator, Loud Horn, and the Gold Store's upgrades with LCGoldScrapMod) are researched instead of bought.
