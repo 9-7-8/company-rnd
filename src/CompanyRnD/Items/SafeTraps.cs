@@ -20,7 +20,11 @@ namespace CompanyRnD
     /// - Other mods' traps (added only when that mod is installed; [Other mods] SafeModdedTraps turns them all off):
     ///   Surfaced's Big Bertha and Old Seamine (monsters set them off, the blast spares players), Bozoros's banana peels
     ///   (players don't slip; monsters slip and are stunned) and gullible writing (does nothing to players), and SCP-106's
-    ///   corrosion traps (players pass through; other monsters are hurt).</summary>
+    ///   corrosion traps (players pass through; other monsters are hurt).
+    /// 0.20.5 (the owner, 2026-12-23: the Masked are treated exactly like players, and safe traps spare them too): while Extermination Crew
+    /// says so (its Api.SafeTrapsSpareMasked, 0.4.44 or later, soft by reflection; off without it), every Masked (MaskedPlayerEnemy and
+    /// anything made from it) is spared as a player is: no safe trap aims at it, goes off under it, slams for it, crushes it, trips it
+    /// or hurts it, including Fair AI's turrets and mines and the modded mines' blasts.</summary>
     internal static class SafeTraps
     {
         public const string MineId = "safemine", TurretId = "safeturret", SpikeId = "safespike",
@@ -97,7 +101,31 @@ namespace CompanyRnD
         }
 
         static IEnumerable<EnemyAI> Living() =>
-            (RoundManager.Instance?.SpawnedEnemies ?? new List<EnemyAI>()).Where(e => e != null && !e.isEnemyDead && e.enemyType != null && !IsTrap(e));
+            (RoundManager.Instance?.SpawnedEnemies ?? new List<EnemyAI>()).Where(e => e != null && !e.isEnemyDead && e.enemyType != null && !IsTrap(e) && !Spared(e));
+
+        static Func<bool> ecSpare;
+        static bool ecSpareLooked;
+
+        /// <summary>0.20.5: a Masked that the safe traps spare like a player (Extermination Crew's Api.SafeTrapsSpareMasked).</summary>
+        internal static bool Spared(EnemyAI e)
+        {
+            if (!(e is MaskedPlayerEnemy)) return false;
+            if (!ecSpareLooked)
+            {
+                ecSpareLooked = true;
+                var g = TypeFinder.Find("ExterminationCrew.Api")?.GetProperty("SafeTrapsSpareMasked", BindingFlags.Public | BindingFlags.Static)?.GetGetMethod();
+                if (g != null) ecSpare = (Func<bool>)Delegate.CreateDelegate(typeof(Func<bool>), g);
+            }
+            try { return ecSpare != null && ecSpare(); }
+            catch { return false; }
+        }
+
+        static bool SparedCollider(Collider c)
+        {
+            if (c == null) return false;
+            var e = c.GetComponent<EnemyAICollisionDetect>()?.mainScript ?? c.GetComponentInParent<EnemyAICollisionDetect>()?.mainScript;
+            return e != null && Spared(e);
+        }
 
         static Func<EnemyType, bool> ecIsTrap;
         static bool ecLooked;
@@ -238,7 +266,7 @@ namespace CompanyRnD
                 else if (c.gameObject.layer == 19)
                 {
                     var e = c.gameObject.GetComponentInChildren<EnemyAICollisionDetect>()?.mainScript;
-                    if (e != null && e.IsOwner && d < 4.5f && hurt.Add(e)) { e.HitEnemyOnLocalClient(6); e.HitFromExplosion(d); }
+                    if (e != null && e.IsOwner && d < 4.5f && !Spared(e) && hurt.Add(e)) { e.HitEnemyOnLocalClient(6); e.HitFromExplosion(d); }
                 }
             }
             TestLog.Log("TRAP", "safemine blast");
@@ -406,6 +434,8 @@ namespace CompanyRnD
             }
 
             static bool NoDamagePrefix() => sparing <= 0;
+
+            internal static bool Sparing => sparing > 0;
         }
 
         // ---------------- patches ----------------
@@ -473,6 +503,15 @@ namespace CompanyRnD
             }
         }
 
+        /// <summary>0.20.5: while a Safe Turret runs (Fair AI's turrets shoot every monster in the line of fire) or a safe modded mine
+        /// blows, a spared Masked takes no hit.</summary>
+        [HarmonyPatch(typeof(EnemyAI), nameof(EnemyAI.HitEnemyOnLocalClient))]
+        static class NoMaskedHit
+        {
+            [HarmonyPriority(Priority.First)]
+            static bool Prefix(EnemyAI __instance) => !((guarding > 0 || Modded.Sparing) && Spared(__instance));
+        }
+
         /// <summary>Fair AI (soft, by reflection; called once at start-up): its own player check sees no player at a Safe
         /// Turret.</summary>
         internal static void FairAi(Harmony h)
@@ -484,9 +523,41 @@ namespace CompanyRnD
                 var los = patch == null ? null : AccessTools.Method(patch, "CheckForPlayersInLOS", new[] { typeof(Turret), typeof(float), typeof(bool) });
                 if (los == null) { Plugin.Log.LogWarning("Safe Turrets: Fair AI's turret player check wasn't found; Safe Turrets still can't hurt players, but may aim at them."); return; }
                 h.Patch(los, prefix: new HarmonyMethod(typeof(SafeTraps), nameof(FairAiNoPlayer)) { priority = Priority.First });
+                FairAiMasked(h, info.Instance.GetType().Assembly, patch);
                 Plugin.Log.LogInfo("Safe Turrets: Fair AI's turrets see no players once Safe Turrets is researched.");
             }
             catch (Exception e) { Plugin.Log.LogWarning("Safe Turrets: couldn't patch Fair AI's turret player check (Safe Turrets still can't hurt players): " + e.GetBaseException().Message); }
+        }
+
+        /// <summary>0.20.5: Fair AI's turrets don't aim at a spared Masked from a Safe Turret, and its mines (and Surfaced's) don't go off
+        /// for one when that kind is safe.</summary>
+        static void FairAiMasked(Harmony h, Assembly fair, Type turretPatch)
+        {
+            try
+            {
+                var enemies = AccessTools.Method(turretPatch, "CheckForEnemiesInLineOfSight");
+                if (enemies != null) h.Patch(enemies, postfix: new HarmonyMethod(typeof(SafeTraps), nameof(FairAiNoMaskedTarget)));
+                var trig = new HarmonyMethod(typeof(SafeTraps), nameof(FairAiNoMaskedTrigger)) { priority = Priority.First };
+                foreach (var (type, method) in new[] { ("FairAI.Patches.MineAIPatch", "PatchOnTriggerEnter"), ("FairAI.Patches.MineAIPatch", "PatchOnTriggerExit"),
+                    ("FairAI.Patches.SurfacedMinePatch", "PatchOnTriggerEnter"), ("FairAI.Patches.SurfacedMinePatch", "PatchBerthaOnTriggerEnter") })
+                {
+                    var m = AccessTools.Method(fair.GetType(type) ?? fair.GetTypes().FirstOrDefault(t => t.Name == type.Substring(type.LastIndexOf('.') + 1)), method);
+                    if (m != null) h.Patch(m, prefix: trig);
+                }
+            }
+            catch (Exception e) { Plugin.Log.LogWarning("Safe traps: couldn't make Fair AI's traps spare the Masked: " + e.GetBaseException().Message); }
+        }
+
+        static void FairAiNoMaskedTarget(object[] __args, ref EnemyAICollisionDetect __result)
+        {
+            if (__result != null && __args.Length > 0 && __args[0] is Turret t && Safe(t, TurretId) && Spared(__result.mainScript)) __result = null;
+        }
+
+        static bool FairAiNoMaskedTrigger(object[] __args)
+        {
+            if (__args.Length < 2 || !(__args[0] is Component trap) || !(__args[1] is Collider c) || !SparedCollider(c)) return true;
+            string id = trap is Landmine ? MineId : trap.GetType() == Modded.Bertha ? BerthaId : trap.GetType() == Modded.Seamine ? SeamineId : null;
+            return id == null || !Safe(trap, id);
         }
 
         static bool FairAiNoPlayer(Turret __0, ref PlayerControllerB __result)
@@ -530,7 +601,7 @@ namespace CompanyRnD
         static class NoCrush
         {
             static bool Prefix(SpikeRoofTrap __instance, Collider other) =>
-                !(other != null && other.GetComponent<PlayerControllerB>() != null && Safe(__instance, SpikeId));
+                !(other != null && (other.GetComponent<PlayerControllerB>() != null || SparedCollider(other)) && Safe(__instance, SpikeId));
         }
 
         /// <summary>A laser-triggered Safe Spike Trap ignores players breaking its laser; the host slams it when a monster
@@ -546,7 +617,7 @@ namespace CompanyRnD
                 if (Physics.Raycast(t.laserEye.position, t.laserEye.forward, out var hit, 4.4f, 524288, QueryTriggerInteraction.Collide))
                 {
                     var e = hit.collider.GetComponentInParent<EnemyAICollisionDetect>()?.mainScript ?? hit.collider.GetComponentInParent<EnemyAI>();
-                    if (e != null && !e.isEnemyDead)
+                    if (e != null && !e.isEnemyDead && !Spared(e))
                     {
                         t.slammingDown = true;
                         t.SpikeTrapSlam();
