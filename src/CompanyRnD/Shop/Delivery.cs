@@ -98,7 +98,7 @@ namespace CompanyRnD
                     var no = go.GetComponent<NetworkObject>();
                     no.Spawn();
                     no.TrySetParent(parent);
-                    if (scrap.Contains(k)) ScrapShop.GiveValue(go.GetComponent<GrabbableObject>());
+                    if (scrap.Contains(k)) { ScrapShop.GiveValue(go.GetComponent<GrabbableObject>()); Bought.FromScrapStore.Add(no.NetworkObjectId); } // 0.20.0: CRD SCRAP stays researchable
                 }
                 TestLog.Log("SHOP", $"dropship_opened delivered={put}/{all.Count} scrap={AboardScrap.Count}");
                 Aboard.Clear(); AboardScrap.Clear();

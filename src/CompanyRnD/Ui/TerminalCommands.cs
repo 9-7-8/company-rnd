@@ -14,11 +14,20 @@ namespace CompanyRnD
         [HarmonyPostfix, HarmonyPatch("Start")]
         static void AddToHelp(Terminal __instance)
         {
+            // 0.20.0, the owner's words: "CRD should have just one entry on the main menu (the one you see as soon as you sit
+            // down at the terminal) and the other entries should be under it": one line on HELP, and on the start screens when
+            // they list the commands too; the CRD page lists the rest (STORE, SCRAP, PROJECTS...)
             var help = __instance.terminalNodes?.allKeywords?.FirstOrDefault(k => k != null && k.word == "help")?.specialKeywordResult;
-            if (help == null || help.displayText.Contains(">CRD STORE")) return;
-            const string line = ">CRD STORE\nBuy Company R&D gear, delivered by dropship.\n\n>CRD SCRAP\nBuy scrap for research, delivered at the Company.\n\n>CRD\nCompany R&D: robots, research and what scrap is for.\n\n";
-            int at = help.displayText.IndexOf("[numberOfItemsOnRoute]");
-            help.displayText = at >= 0 ? help.displayText.Insert(at, line) : help.displayText.TrimEnd('\n') + "\n\n" + line;
+            var special = __instance.terminalNodes?.specialNodes;
+            var menus = new[] { help, special != null && special.Count > 1 ? special[1] : null, special != null && special.Count > 13 ? special[13] : null };
+            foreach (var node in menus.Where(n => n != null).Distinct())
+            {
+                if (node.displayText == null || node.displayText.Contains(">CRD\n")) continue;
+                if (node != help && !node.displayText.Contains(">MOONS") && !node.displayText.Contains(">STORE")) continue; // a start screen without the list
+                const string line = ">CRD\nCompany R&D: research, its store, scrap and more.\n\n";
+                int at = node.displayText.IndexOf("[numberOfItemsOnRoute]");
+                node.displayText = at >= 0 ? node.displayText.Insert(at, line) : node.displayText.TrimEnd('\n') + "\n\n" + line;
+            }
         }
 
         [HarmonyPrefix, HarmonyPatch("ParsePlayerSentence"), HarmonyBefore(ReservedSlots.Guid)]
@@ -330,6 +339,7 @@ namespace CompanyRnD
 
                 default:
                     sb.AppendLine("COMPANY R&D\n");
+                    sb.AppendLine("Type one of these (CRD and a word):\n");
                     sb.AppendLine(">CRD STORE\nBuy gear, delivered by dropship.\n");
                     sb.AppendLine(">CRD SCRAP\nBuy scrap for research, delivered at the Company.\n");
                     sb.AppendLine(">CRD STATUS\nYour research robots and what they're working on.\n");

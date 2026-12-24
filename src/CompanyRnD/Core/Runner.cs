@@ -29,7 +29,7 @@ namespace CompanyRnD
 
         void Update()
         {
-            if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); ReservedSlots.Tick(); }
+            if ((tickTimer -= Time.deltaTime) <= 0f) { tickTimer = 2f; Research.Tick(); ReservedSlots.Tick(); ShipUnlocks.Tick(); Bought.HostTick(); }
             ResearchHints.Tick(Local);
             TestLog.TickHeld(Local);
             // Headlamp on/off and effects list keys (not while typing in chat, at the terminal or in the bench menu)
@@ -228,7 +228,11 @@ namespace CompanyRnD
 
             prompt = $"Use bench : {E}";
             bool emptyHanded = held == null;
-            tips = held?.itemProperties != null && Researchable(held) && !robot.Busy
+            // 0.20.0: bought in a store, or money: say so, instead of nothing happening
+            var refused = held?.itemProperties != null && !robot.Busy && KindResearchable(held) ? Bought.Refusal(held) : null;
+            if (refused != null) prompt = $"{refused}\nUse bench : {E}";
+            tips = refused != null ? new[] { $"{robot.Name}", refused, "Scrap found on moons, or from CRD SCRAP, can be" }
+                : held?.itemProperties != null && Researchable(held) && !robot.Busy
                 ? new[] { $"{robot.Name}", $"{held.itemProperties.itemName} can't be researched" }
                 : emptyHanded && CanManage ? new[] { $"{robot.Name}", $"Move : {Keys.Label("BuildMode", "B")}" } : new[] { $"{robot.Name}" };
             // 0.18.2: looking at the bench (not the scrap on it) while its project can still change: R switches it here too

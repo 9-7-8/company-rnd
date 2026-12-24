@@ -24,6 +24,8 @@ namespace CompanyRnD
         public ConfigEntry<ScrapListed> ScrapListed;
         public ConfigEntry<float> ScrapPriceTimes;
         public ConfigEntry<string> ExtraTags;
+        public ConfigEntry<bool> RefuseBought, ShipUpgradesResearched, GoldStoreUpgradesResearched;
+        public ConfigEntry<string> MoneyScrap;
 #if DEBUG
         public ConfigEntry<bool> DebugCommands;
         public ConfigEntry<bool> TestLog;
@@ -57,6 +59,11 @@ namespace CompanyRnD
             TestLog = c.Bind("Debug", "TestLog", false, "Write a [RNDTEST] line to the log for everything gear, weapons and research do, so a test run can be checked afterwards. Debug builds only.");
             DebugCommands = c.Bind("Debug", "Commands", false, "Testing shortcuts typed into chat (open it with /), host only. Type 'crd help' in chat for the list. Debug builds only.");
 #endif
+            // 0.20.0, the owner's rule: money buys gear, scrap buys progression
+            RefuseBought = c.Bind("Money and research", "RefuseBoughtItems", true, "Items bought from any store (the terminal's STORE, CRD STORE, other mods' store items, all delivered by the dropship) and gear a robot made can't be researched, even when the same kind of item found on a moon can. Each bought item is marked by itself and keeps its mark through saves, Company storage and ShipInventoryUpdated's chute. Scrap from CRD SCRAP stays researchable. The host's setting applies.");
+            MoneyScrap = c.Bind("Money and research", "MoneyScrap", Bought.DefaultMoneyScrap, "Money, not scrap: these items can never be researched, wherever they came from (found, bought or paid out). Item names separated by commas; * stands for anything; case doesn't matter. The host's setting applies.");
+            ShipUpgradesResearched = c.Bind("Money and research", "ShipUpgradesAreResearch", true, "The ship's upgrades (Teleporter, Inverse Teleporter, Signal translator, Loud horn) are Company R&D research projects instead of store purchases: the store doesn't list or sell them, and researching one installs it on the ship. One the ship already has counts as researched. Restart to apply. The host's setting applies.");
+            GoldStoreUpgradesResearched = c.Bind("Money and research", "GoldStoreUpgradesAreResearch", true, "With LCGoldScrapMod: the Gold Store's upgrades (Directory-LOG, Cat o' Gold, Safe Box) are research projects instead of Gold Store purchases, the same way. Its tools, cosmetics and furniture stay in the Gold Store. Restart to apply. The host's setting applies.");
             ExtraTags = c.Bind("Modded scrap", "ExtraTags", "", "Give research tags to any scrap, e.g.  Golden Spoon=metal; Leaf Blower=air,noisy");
         }
     }

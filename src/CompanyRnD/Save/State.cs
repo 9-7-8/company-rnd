@@ -81,6 +81,12 @@ namespace CompanyRnD
         public int FiredFrom = -1;   // fired, and the end dates haven't been moved yet: how many quotas had been met (-1: not fired)
         public int NextDeadline;     // the quota the next deadline day ends, worked out by the host (players who join late don't get the game's count)
         public Dictionary<string, int> Stock = new Dictionary<string, int>(); // (old saves) moved onto robot 0's bench on load
+        // 0.20.0: bought items can't be researched (Bought.cs)
+        public List<ulong> Bought = new List<ulong>();          // this session's bought items, by network id (the host's list, sent to everyone)
+        public List<int> BoughtSaved = new List<int>();         // at the game's last save: the places of the bought ones in the ship's item list
+        public List<string> BoughtSavedNames = new List<string>(); // and their names (a check when they're put back)
+        public int BoughtSavedCount;                            // and how many items that list had
+        public List<string> ChuteBought = new List<string>();   // bought items in ShipInventoryUpdated's chute: "name|value"
 
         public GearProgress Progress(string id)
         {

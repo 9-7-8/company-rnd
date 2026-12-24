@@ -88,7 +88,7 @@ namespace CompanyRnD
             // effect from an old save, the strongest (the one that counts), then the longest lasting. Researched ones don't
             // depend on who you are (0.19.3: they used to wait for the player's name or Steam id)
             var key = Effects.PlayerKey(me);
-            var mine = Kits.Passive.Where(g => Rules.On(g.Id))
+            var mine = Kits.Passive.Where(g => Rules.On(g.Id) && !ShipUnlocks.IsShip(g.Id)) // 0.20.0: ship upgrades are on the ship, not on you
                 .Select(g => (g, e: Effects.ResearchedLevel(g.Id) > 0 ? new ActiveEffect { GearId = g.Id, Permanent = true }
                     : key == null ? null : Effects.Affecting(key, g.Id).OrderByDescending(e => e.Level).ThenByDescending(Research.Lasting).FirstOrDefault()))
                 .Where(x => x.e != null).OrderBy(x => Research.Lasting(x.e)).ThenBy(x => x.g.Name).ToList();

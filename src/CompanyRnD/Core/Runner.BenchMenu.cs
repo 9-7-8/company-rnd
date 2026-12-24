@@ -8,8 +8,12 @@ namespace CompanyRnD
     // What a bench offers for the held item, what the player looks at, and the bench menu. See Runner.cs.
     internal partial class Runner
     {
-        /// <summary>Scrap, or any item a recipe asks for (vanilla gear for its upgrades, stun grenades, specimens). Not our own gear.</summary>
-        internal static bool Researchable(GrabbableObject held) =>
+        /// <summary>Scrap, or any item a recipe asks for (vanilla gear for its upgrades, stun grenades, specimens). Not our own gear,
+        /// and (0.20.0) nothing bought in a store and no money scrap (Bought.Refusal).</summary>
+        internal static bool Researchable(GrabbableObject held) => KindResearchable(held) && Bought.Refusal(held) == null;
+
+        /// <summary>Would this kind of item be research scrap, whatever its own history (bought or found)?</summary>
+        internal static bool KindResearchable(GrabbableObject held) =>
             held != null && !(held is GearItem) && !(held is KitItem) && !Weapons.IsCopy(held.itemProperties.itemName) && !(held is RagdollGrabbableObject) && (held.itemProperties.isScrap || Catalog.GearFedBy(held.itemProperties.itemName).Any());
 
         /// <summary>Every project this item could start, in a sensible order: unlocks first.</summary>

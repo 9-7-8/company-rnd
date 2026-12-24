@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.20.0 (2026-12-23, released as a pre-release; code only, not run in the game yet)
+Money buys gear, scrap buys progression.
+- **Nothing bought from a store can be researched.** Each bought item is marked by itself: a shovel from the store can't go on a bench, but a shovel found on a moon still can. That covers everything the dropship brings (the terminal's STORE, CRD STORE, other mods' store items, the Gold Store's scrap) and gear a robot made. Scrap bought with CRD SCRAP stays researchable, so one missing piece can't sink a run. The mark stays through saving and loading, at the Company, and in ShipInventoryUpdated's chute. The bench says "Bought items can't be researched". Items bought before this version aren't marked. `[Money and research] RefuseBoughtItems` (on) turns it off.
+- **Money isn't research fuel.** Silver Bars' bars, gold nuggets and ore, the Credits Card and Lethal Casino's chip bags can never be researched, even when found. The list is `[Money and research] MoneyScrap`; other mods can add to it (`Api.AddMoneyScrap`).
+- **The ship's upgrades are research projects.** The Teleporter, Inverse Teleporter, Signal Translator and Loud Horn aren't sold any more: research one at a bench and it's installed on the ship. One your ship already has counts as researched, and KeepUnlocks still works. `[Money and research] ShipUpgradesAreResearch` (on; restart to change).
+- **The Gold Store's upgrades too** (with LCGoldScrapMod): Directory-LOG, Cat o' Gold and Safe Box are research projects and leave the Gold Store. Its tools, cosmetics and furniture stay. `[Money and research] GoldStoreUpgradesAreResearch` (on; restart to change).
+- **ShipInventoryUpdated's chute stays inside the ship at the Company.** It can't be placed outside any more, and one that was goes back into the ship.
+- **One Company R&D line on the terminal's menu.** HELP shows only `CRD`; the CRD page lists every command (STORE, SCRAP, PROJECTS and the rest), and they all still work when typed.
+- For other mods: `Api.IsBought`, `Api.MarkBought`, `Api.AddMoneyScrap`, `Api.IsMoneyScrap`. The README explains how a mod moves a store unlock to research with `Api.AddUnlock` and `Api.IsResearched`.
+
 ## 0.19.14 (2026-12-23, released as a pre-release)
 - **The "Research this!" tip shows only at the Company.** Picking up scrap on a moon no longer lists what it can be researched for; at the Company (Gordion) it does, as before. On a moon the pick-up skips the research lookup altogether. `[Interface] PickupTipOnlyAtCompany` (on by default) set to false shows it everywhere again. Research itself doesn't change.
 

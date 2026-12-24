@@ -86,7 +86,9 @@ namespace CompanyRnD
             // change it or swap it, and putting back an old size would undo theirs (5dk)
             if (!stretched) shipBox = sor.shipInnerRoomBounds as BoxCollider;
             // while placing outside at the Company, the ship's "inside" is stretched so the game accepts the spot
-            bool want = AllowedHere() && Build != null && Build.InBuildMode;
+            // (0.20.0: not for ShipInventoryUpdated's chute, which stays inside the ship; the owner's words: "ship chute should
+            // not be allowed to be placed outside the ship on gordion")
+            bool want = AllowedHere() && Build != null && Build.InBuildMode && !InsideOnly(Build.placingObject);
             if (shipBox != null && want != stretched)
             {
                 if (want) shipBoxSize = shipBox.size; // its size right now, whatever another mod made it
@@ -95,7 +97,44 @@ namespace CompanyRnD
             }
             WatchBuildMode();
             RecordPending();
+            BringInsideOnlyBack();
             Hold();
+        }
+
+        // ---------------- things that stay inside the ship (0.20.0) ----------------
+        static readonly Dictionary<int, bool> insideOnly = new Dictionary<int, bool>();
+
+        /// <summary>ShipInventoryUpdated's chute: it can be moved about inside the ship, never out of it at the Company.
+        /// Known by its own scripts (ShipInventoryUpdated.Scripts.Chute...), so a renamed unlockable is still found.</summary>
+        internal static bool InsideOnly(PlaceableShipObject p)
+        {
+            if (p == null) return false;
+            if (insideOnly.TryGetValue(p.unlockableID, out var known)) return known;
+            var root = p.parentObject != null ? p.parentObject.gameObject : p.transform.root.gameObject;
+            bool chute = root.GetComponentsInChildren<MonoBehaviour>(true).Concat(p.GetComponentsInParent<MonoBehaviour>(true))
+                .Any(m => m != null && (m.GetType().FullName ?? "").StartsWith("ShipInventoryUpdated.Scripts.Chute"));
+            insideOnly[p.unlockableID] = chute;
+            if (chute) Plugin.Log.LogInfo($"Decoration {p.unlockableID} ({p.name}) is ShipInventoryUpdated's chute: it stays inside the ship at the Company");
+            return chute;
+        }
+
+        static float insideCheck;
+        /// <summary>A chute that was put outside at the Company by an older version goes back to the ship.</summary>
+        static void BringInsideOnlyBack()
+        {
+            if (Time.time < insideCheck || Store.S.CompanyDecor.Count == 0) return;
+            insideCheck = Time.time + 2f;
+            foreach (var d in Store.S.CompanyDecor.ToList())
+            {
+                var p = Find(d.Id);
+                if (p == null || !InsideOnly(p)) continue;
+                Store.S.CompanyDecor.Remove(d);
+                Release(p);
+                Build?.ResetShipObjectToDefaultPosition(p); // its spot inside the ship it came with (every game does this, as the list is shared)
+                if (p.parentObject != null) p.parentObject.MoveToOffset();
+                Plugin.Log.LogInfo($"Decoration {p.unlockableID} ({p.name}) was outside at the Company; it's back in the ship");
+                if (Net.IsHost) { Store.Save(); Net.BroadcastState(); }
+            }
         }
 
         /// <summary>Holds pieces at their Company spot while the Company is loaded, hides them otherwise. Runs in
@@ -237,7 +276,7 @@ namespace CompanyRnD
                 pending.Remove(kv.Key);
                 var p = kv.Value.p; var placedAt = kv.Value.at;
                 if (p == null) continue;
-                if (Research.AtCompany && OutsideShip(placedAt))
+                if (Research.AtCompany && OutsideShip(placedAt) && !InsideOnly(p))
                 {
                     var spot = new DecorSpot { Id = p.unlockableID };
                     foreach (var t in Parts(p))

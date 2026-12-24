@@ -53,6 +53,7 @@ namespace CompanyRnD
                     X = t.position.x, Y = t.position.y, Z = t.position.z, RX = e.x, RY = e.y, RZ = e.z,
                     Charge = g.insertedBattery != null ? g.insertedBattery.charge : -1f,
                     Data = DataOf(g),
+                    Bought = Bought.Is(g),
                 });
             }
             return list;
@@ -138,6 +139,7 @@ namespace CompanyRnD
                 no.Spawn();
                 if (item.isScrap || g.itemProperties != null && g.itemProperties.isScrap) { g.SetScrapValue(s.Value); refs.Add(no); vals.Add(s.Value); }
                 if (s.Charge >= 0f && g.insertedBattery != null) { g.insertedBattery.charge = s.Charge; g.SyncBatteryServerRpc((int)(s.Charge * 100f)); }
+                if (s.Bought) Bought.Mark(g, "Company storage");
                 put++;
             }
             if (refs.Count > 0) RoundManager.Instance.SyncScrapValuesClientRpc(refs.ToArray(), vals.ToArray());
@@ -211,7 +213,8 @@ namespace CompanyRnD
     }
 
     internal class StoredItem { public int? Data; /* what the item saves about itself (gear: uses left); null in older saves */ public string Name;
-        public uint? Prefab; /* 0.19.10: the network hash of the prefab it was made from; null in older saves */ public int Value; public float X, Y, Z, RX, RY, RZ; public float Charge = -1f; }
+        public uint? Prefab; /* 0.19.10: the network hash of the prefab it was made from; null in older saves */ public int Value; public float X, Y, Z, RX, RY, RZ; public float Charge = -1f;
+        public bool Bought; /* 0.20.0: bought in a store (can't be researched) */ }
 
     [HarmonyPatch(typeof(RoundManager), nameof(RoundManager.DespawnPropsAtEndOfRound))]
     internal static class StorageDespawnPatch

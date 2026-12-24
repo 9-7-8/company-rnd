@@ -16,6 +16,8 @@ namespace CompanyRnD
             {
                 if (Net.IsHost) Store.Load(); else Store.S = Store.NewState();
                 CompanyStorage.StartSession();
+                Bought.Chute.StartSession();
+                Bought.Chute.TryPatch(new Harmony(Plugin.Guid));
                 Rules.StartSession();
                 Delivery.StartSession();
                 Net.Init();

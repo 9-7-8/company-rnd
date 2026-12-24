@@ -158,6 +158,33 @@ namespace CompanyRnD
         /// <summary>Has the crew researched this project? On a client this is the host's research, as last sent.</summary>
         public static bool IsResearched(string id) => id != null && Store.S.Gear.TryGetValue(id, out var p) && p != null && p.Unlocked;
 
+        // ---------------- bought items and money scrap (0.20.0: money buys gear, scrap buys progression) ----------------
+
+        /// <summary>Is this item marked as bought from a store (so a research bench refuses it)? Every game: on a client this
+        /// is the host's list, as last sent.</summary>
+        public static bool IsBought(UnityEngine.Object item) => Bought.Is(AsItem(item));
+
+        /// <summary>Host only: marks an item your mod sold for credits and spawned itself (not through the dropship, which is
+        /// marked already), so it can't be researched. The mark is saved with the ship and sent to everyone. False on a client
+        /// or for something that isn't a spawned item.</summary>
+        public static bool MarkBought(UnityEngine.Object item)
+        {
+            var g = AsItem(item);
+            if (!Net.IsHost || g == null || g.NetworkObject == null || !g.NetworkObject.IsSpawned) return false;
+            Bought.Mark(g, "another mod"); Bought.HostTick();
+            return true;
+        }
+
+        /// <summary>Every game, from your plugin's Awake: an item name that is money, not scrap (Silver Bars' bars, a currency
+        /// item), so it can never be researched, found or bought. Adds to the MoneyScrap setting; case doesn't matter.</summary>
+        public static void AddMoneyScrap(string itemName) { if (!string.IsNullOrEmpty(itemName)) Bought.FromMods.Add(itemName.Trim()); }
+
+        /// <summary>Is this item name money scrap (the MoneyScrap setting, or <see cref="AddMoneyScrap"/>)?</summary>
+        public static bool IsMoneyScrap(string itemName) => Bought.IsMoneyName(itemName);
+
+        static GrabbableObject AsItem(UnityEngine.Object o) =>
+            o is GrabbableObject g ? g : o is UnityEngine.GameObject go ? go.GetComponent<GrabbableObject>() : o is UnityEngine.Component c ? c.GetComponent<GrabbableObject>() : null;
+
         // ---------------- the Company storage (0.18.0, api review A2) ----------------
 
         /// <summary>Is the ship at the Company now (the Company moon is loaded)? Items left outside the ship here are kept

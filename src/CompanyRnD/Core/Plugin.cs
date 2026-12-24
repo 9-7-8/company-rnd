@@ -10,11 +10,12 @@ namespace CompanyRnD
     [BepInDependency("ainavt.lc.lethalconfig", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("evaisa.lethallib")]
     [BepInDependency(StoreSectionsLink.Guid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(ShipUnlocks.GoldGuid, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "nine78.companyrnd";
         public const string Name = "Company R&D";
-        public const string Version = "0.19.14";
+        public const string Version = "0.20.0";
 
         internal static ManualLogSource Log;
         internal static Cfg Config2;
@@ -26,15 +27,16 @@ namespace CompanyRnD
             Config2 = new Cfg(Config);
             Rules.Bind(Config);
             // only these two are read once at start: every other setting is read each time it's used, so it applies live
-            var needRestart = new[] { "Upgrades/BuyStockVersion", "Modded scrap/ExtraTags" };
+            var needRestart = new[] { "Upgrades/BuyStockVersion", "Modded scrap/ExtraTags", "Money and research/ShipUpgradesAreResearch", "Money and research/GoldStoreUpgradesAreResearch" };
             var live = Config.Keys.Select(k => k.Section + "/" + k.Key).Where(k => !needRestart.Contains(k)).ToArray();
-            LethalConfigSupport.TryRegister(Config, "Research and upgrade every item at the R&D bench. Only BuyStockVersion and ExtraTags need a restart.", Logger, live);
+            LethalConfigSupport.TryRegister(Config, "Research and upgrade every item at the R&D bench. Only BuyStockVersion, ExtraTags and the two ...AreResearch settings need a restart.", Logger, live);
             Catalog.LoadExternalTagFiles(Paths.PluginPath);
             Stations.LoadBundle(System.IO.Path.GetDirectoryName(Info.Location));
             BrokenRobotItem.Register(Stations.Bundle);
             UsableItems.Register();
             Specimens.Register();
             TrapItems.Register();   // last: saves store items by their place in the list
+            ShipUnlocks.Register(); // 0.20.0: ship upgrades (and the Gold Store's) as research projects
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
 
             // A persistent object that runs the bench, research checks and the menu

@@ -41,6 +41,18 @@ namespace CompanyRnD
             return Path.Combine(Application.persistentDataPath, "CompanyRnD", slot + ".json");
         }
 
+        /// <summary>The R&amp;D save as it is on disk, without loading it (0.20.0: the game puts the ship's items back before
+        /// this save loads). Null if there's none or it can't be read.</summary>
+        public static SaveState Peek()
+        {
+            try
+            {
+                var p = FilePath();
+                return File.Exists(p) ? JsonConvert.DeserializeObject<SaveState>(File.ReadAllText(p)) : null;
+            }
+            catch (Exception e) { Plugin.Log.LogWarning($"Couldn't read the R&D save early: {e.Message}"); return null; }
+        }
+
         public static void Load()
         {
             try
@@ -62,6 +74,7 @@ namespace CompanyRnD
                     S.PlaceVersion = CurrentPlaceVersion;
                 }
                 if (S.Robots.Count == 0) S.Robots.Add(new Robot { Name = Names.Random() });
+                S.Bought = Bought.TakeLoaded(); // network ids from the last session mean nothing now: the ship's items were just matched again
                 Plugin.Log.LogInfo($"Loaded R&D save from {p}");
             }
             catch (Exception e)

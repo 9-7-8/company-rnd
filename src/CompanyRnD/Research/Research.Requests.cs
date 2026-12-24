@@ -31,6 +31,13 @@ namespace CompanyRnD
                     var robot = S.Robots[r.Robot];
                     var g = Catalog.Get(r.GearId);
                     if (robot.Busy || g == null || Weapons.IsCopy(r.Item) || !Catalog.Feeds(g, r.Item)) return; // not our own weapons: robots make those for free
+                    // 0.20.0: nothing bought in a store, and no money scrap (the host checks the exact item handed in)
+                    if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(r.NetId, out var handed))
+                    {
+                        var why = Bought.Refusal(handed.GetComponent<GrabbableObject>());
+                        if (why != null) { Net.ReplyTo(sender, new Reply { Type = "notice", Text = why + "." }); return; }
+                    }
+                    else if (Bought.IsMoneyName(r.Item)) { Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"{r.Item} is money: it can't be researched." }); return; }
                     if (!CanResearch(g, r.Track)) return;
                     robot.Current = new Project
                     {
@@ -207,6 +214,11 @@ namespace CompanyRnD
                     break;
                 }
 
+                case "chutebought":
+                    // 0.20.0: a bought item went into ShipInventoryUpdated's chute; it's bought again when it comes out
+                    Bought.Chute.OnHost(r);
+                    break;
+
                 case "usekit":
                     if (!Kits.OnHost(r, sender)) return;
                     break;
@@ -226,7 +238,7 @@ namespace CompanyRnD
                 var pl = StartOfRound.Instance?.allPlayerScripts?.FirstOrDefault(x => x != null && x.isPlayerControlled && Effects.PlayerKey(x) == player);
                 var at = pl != null ? pl.transform.position : (StartOfRound.Instance?.elevatorTransform.position ?? Vector3.zero);
                 if (g.SpawnItem != null)
-                    UsableItems.SpawnByName(g.SpawnItem, at);
+                    Bought.Mark(UsableItems.SpawnByName(g.SpawnItem, at), "made by a robot"); // 0.20.0: free gear isn't research scrap either
                 else UsableItems.SpawnFor(g.Id, at);
                 return;
             }
