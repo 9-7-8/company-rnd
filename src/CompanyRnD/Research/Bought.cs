@@ -136,7 +136,7 @@ namespace CompanyRnD
                     var sor = StartOfRound.Instance;
                     if (!Net.IsHost || sor == null || sor.isChallengeFile) return;
                     var array = Object.FindObjectsByType<GrabbableObject>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-                    var places = new List<int>(); var names = new List<string>();
+                    var places = new List<int>(); var names = new List<string>(); var spent = new List<int>();
                     int k = 0;
                     var items = sor.allItemsList.itemsList;
                     for (int i = 0; i < array.Length && i <= sor.maxShipItemCapacity; i++)
@@ -144,9 +144,10 @@ namespace CompanyRnD
                         var g = array[i];
                         if (!items.Contains(g.itemProperties) || g.deactivated || g.itemProperties.spawnPrefab == null || g.itemUsedUp) continue;
                         if (Is(g)) { places.Add(k); names.Add(g.itemProperties.itemName); }
+                        if (Weapons.IsSpentCasing(g)) spent.Add(k); // 0.20.7: empty grenade casings, by the same places
                         k++;
                     }
-                    Store.S.BoughtSaved = places; Store.S.BoughtSavedNames = names; Store.S.BoughtSavedCount = k;
+                    Store.S.BoughtSaved = places; Store.S.BoughtSavedNames = names; Store.S.BoughtSavedCount = k; Store.S.SpentSaved = spent;
                     // the dropship-to-chute route: ShipInventoryUpdated keeps its own list
                     Store.S.ChuteBought = Chute.Saved();
                 }
@@ -187,8 +188,10 @@ namespace CompanyRnD
             try
             {
                 var s = ReadSaved();
-                if (s == null || s.places.Count == 0) return;
+                if (s == null || (s.places.Count == 0 && s.spent.Count == 0)) return;
                 if (back.Count != s.count) { Plugin.Log.LogWarning($"Bought items: the game put back {back.Count} ship items but {s.count} were noted; the bought marks are dropped this time"); return; }
+                // 0.20.7: empty grenade casings stay empty (only our casings are touched, whatever the place)
+                foreach (int at in s.spent) if (at >= 0 && at < back.Count) Weapons.MarkSpent(back[at]);
                 for (int i = 0; i < s.places.Count; i++)
                 {
                     int at = s.places[i];
@@ -203,14 +206,14 @@ namespace CompanyRnD
             catch (System.Exception e) { Plugin.Log.LogWarning("Couldn't read which ship items were bought: " + e.Message); }
         }
 
-        class SavedList { public List<int> places; public List<string> names; public int count; }
+        class SavedList { public List<int> places; public List<string> names; public int count; public List<int> spent; }
 
         /// <summary>The R&amp;D save's bought list, read straight from its file (the save itself loads a moment later).</summary>
         static SavedList ReadSaved()
         {
             var s = Store.Peek();
             if (s == null) return null;
-            return new SavedList { places = s.BoughtSaved ?? new List<int>(), names = s.BoughtSavedNames ?? new List<string>(), count = s.BoughtSavedCount };
+            return new SavedList { places = s.BoughtSaved ?? new List<int>(), names = s.BoughtSavedNames ?? new List<string>(), count = s.BoughtSavedCount, spent = s.SpentSaved ?? new List<int>() };
         }
 
         // ---------------- ShipInventoryUpdated's chute (soft: only if it's installed) ----------------

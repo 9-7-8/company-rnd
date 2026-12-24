@@ -133,7 +133,7 @@ namespace CompanyRnD
                 case "duration":
                     what = g.Id == "v_shotgun" ? "how many more shells each level adds (normally +1)"
                         : g.Vanilla != null ? "how much longer each level makes it last (normally +50%)"
-                        : "how many more uses each level adds (normally +2; unlimited after 11 normal levels' worth)";
+                        : "how many more uses per charge or refill each level adds (normally +2; gear that recharges is unlimited after 11 normal levels' worth, gear that takes store ammo stops at 21 a refill)";
                     break;
                 case "yield": what = "how much each price level lowers the price of one (normally level n costs 1/(1+n) of the price: half, a third; never under a third)"; break;
                 default:

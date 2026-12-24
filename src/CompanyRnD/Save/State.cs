@@ -87,6 +87,7 @@ namespace CompanyRnD
         public List<string> BoughtSavedNames = new List<string>(); // and their names (a check when they're put back)
         public int BoughtSavedCount;                            // and how many items that list had
         public List<string> ChuteBought = new List<string>();   // bought items in ShipInventoryUpdated's chute: "name|value"
+        public List<int> SpentSaved = new List<int>();          // 0.20.7: at the game's last save, the places of empty grenade casings (same list as BoughtSaved)
 
         public GearProgress Progress(string id)
         {

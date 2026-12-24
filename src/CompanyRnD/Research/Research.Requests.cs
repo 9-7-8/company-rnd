@@ -17,6 +17,7 @@ namespace CompanyRnD
             {
                 case "hello":
                     Net.SendStateTo(sender);
+                    Weapons.TellSpent(sender); // 0.20.7: empty grenade casings
                     return;
 
                 case "rename":
@@ -155,6 +156,10 @@ namespace CompanyRnD
                     StartOfRound.Instance.StartCoroutine(DespawnSoon(cobj));
                     return;
                 }
+
+                case "recharge": case "reload":
+                    Ammo.OnHost(r); // 0.20.7: the ship's charger, or store ammo
+                    return;
 
                 case "despawn":
                 {

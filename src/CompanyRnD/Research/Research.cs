@@ -54,7 +54,8 @@ namespace CompanyRnD
             switch (track)
             {
                 case "effect": return g.MaxEffect == 0 || Rules.Effect(g.Id, p.EffectLevel) < g.MaxEffect;
-                case "duration": return g.Vanilla != null || Rules.Steps(g.Id, "duration", p.DurationLevel) < Permanent;
+                // 0.20.7: gear that takes store ammo stops at 21 uses a refill (GearUse.MaxAmmoSteps), never unlimited
+                case "duration": return g.Vanilla != null || Rules.Steps(g.Id, "duration", p.DurationLevel) < (Ammo.TakesAmmo(g.Id) ? GearUse.MaxAmmoSteps : Permanent);
                 case "cooldown": return g.Vanilla != null || g.Battery > 0 || CooldownFor(g, p.CooldownLevel) > 1f;
                 default: return PriceShare(g.Id, p.YieldLevel) > PriceFloor + 0.0001f; // price: until it reaches its floor
             }
@@ -121,7 +122,7 @@ namespace CompanyRnD
                     level = p.DurationLevel; have = p.DurationCopies;
                     if (g.Id == "v_shotgun") { label = "Shells it holds: "; at = l => VanillaUpgrades.Shells(l).ToString(); }
                     else if (g.Vanilla != null) { label = "Battery, fuel or contents last (times as long): "; at = l => $"{VanillaUpgrades.Lasts(g, l):0.##}x"; }
-                    else if (g.Look != null) { label = "Uses per item: "; at = l => UsesName(g.Id, l); }
+                    else if (g.Look != null) { label = Ammo.TakesAmmo(g.Id) ? "Uses per refill: " : "Uses per charge: "; at = l => UsesName(g.Id, l); }
                     else { label = "How long it lasts: "; at = l => DurationName(g, l); }
                     break;
                 case "yield":

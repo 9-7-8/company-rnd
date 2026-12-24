@@ -33,6 +33,16 @@ namespace CompanyRnD
                 int price = Research.Price(g, p);
                 list.Add(new Entry { Id = g.Id, Name = g.Name, About = Catalog.Summary(g, p), Price = price, ListPrice = Mathf.Max(price, Mathf.RoundToInt(Research.ListPrice(g, p))), Items = ItemsFor(g) });
             }
+            // 0.20.7: ammo for gear that reloads from the store (Ammo.cs), once that gear is researched; a fixed price
+            foreach (var d in Ammo.Defs)
+            {
+                var g = Catalog.Get(d.GearId);
+                if (g == null || !Rules.On(g.Id) || !Store.S.Progress(g.Id).Unlocked) continue;
+                int uses = GearUse.UsesFor(g.Id, Store.S.Progress(g.Id).DurationLevel);
+                string about = UsableItems.IsItemGear(g.Id) ? $"Reloads an empty {g.Name}: {uses} use{(uses == 1 ? "" : "s")} a refill." : $"Reloads an empty {g.Name} casing for one more throw.";
+                int price = Ammo.PriceOf(d);
+                list.Add(new Entry { Id = "ammo:" + d.GearId, Name = d.Name, About = about, Price = price, ListPrice = price, Items = new List<string> { d.Name } });
+            }
             foreach (var s in VanillaUpgrades.Stock)
                 list.Add(new Entry { Id = "stock:" + s.name, Name = s.name, About = "Without your upgrades.", Price = s.price, ListPrice = s.price, Items = new List<string> { s.name } });
             return list;
@@ -60,11 +70,18 @@ namespace CompanyRnD
         {
             var term = Object.FindObjectOfType<Terminal>();
             var e = Entries().FirstOrDefault(x => x.Id == r.GearId);
-            if (term == null || e == null || r.Value < 1 || r.Value > MaxAmount) return false;
+            if (term == null || e == null || r.Value < 1 || r.Value > MaxAmount)
+            {
+                // 0.20.7: say why in the log (pack D35's "can't buy a freeze ray")
+                var g = Catalog.Get(r.GearId);
+                TerminalCommands.Refused(g?.Name ?? r.GearId, term == null ? "no terminal" : e != null ? $"amount {r.Value} (1 to {MaxAmount})"
+                    : g == null ? "no such gear" : !Rules.On(g.Id) ? "turned off by the host" : !Store.S.Progress(g.Id).Unlocked ? "not researched on the host's save" : "not for sale");
+                return false;
+            }
             int total = e.Price * r.Value;
             string problem = total != r.Slot ? $"{e.Name}: the price has changed to ${e.Price} each. Nothing was bought."
                 : term.groupCredits < total ? $"{e.Name}: not enough credits (${term.groupCredits} of ${total}). Nothing was bought." : null;
-            if (problem != null) { Net.ReplyTo(sender, new Reply { Type = "notice", Text = problem }); return false; }
+            if (problem != null) { TerminalCommands.Refused(e.Name, problem); Net.ReplyTo(sender, new Reply { Type = "notice", Text = problem }); return false; }
             TestLog.Log("SHOP", $"buy id={e.Id} amount={r.Value} total={total} credits_before={term.groupCredits}");
             term.groupCredits -= total;
             term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship);

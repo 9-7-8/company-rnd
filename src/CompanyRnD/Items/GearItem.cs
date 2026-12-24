@@ -7,7 +7,8 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>A piece of usable gear. LMB uses it; it has a number of uses that's kept when the game saves.</summary>
+    /// <summary>A piece of usable gear. LMB uses it; it has a number of uses that's kept when the game saves. 0.20.7: at 0 it
+    /// stays, and recharges on the ship's charger or reloads from store ammo (Ammo.cs).</summary>
     internal class GearItem : PhysicsProp
     {
         public string GearId;
@@ -26,7 +27,7 @@ namespace CompanyRnD
             if (g == null || g.Battery > 0 || insertedBattery == null) return; // battery guns keep their real charge
             // the bar shows the cooldown: empty right after a use, full when it's ready again
             float left = NextUse - Time.time;
-            insertedBattery.charge = left > 0f ? Mathf.Clamp01(1f - left / cooldownLength) : 1f;
+            insertedBattery.charge = UsesLeft == 0 ? 0f : left > 0f ? Mathf.Clamp01(1f - left / cooldownLength) : 1f; // 0.20.7: empty shows empty
             insertedBattery.empty = false; // never "dead": the game would refuse to use it
         }
         public bool HasMark; public Vector3 Mark; public bool MarkInside; // Relay Beacon: the spot it sends you back to
@@ -49,7 +50,7 @@ namespace CompanyRnD
 #if DEBUG
                 if (Store.S.DebugUnlimited) left = int.MaxValue;
 #endif
-                tips = tips.Concat(new[] { left == int.MaxValue ? "Uses left : unlimited" : $"Uses left : {left}" }).ToArray();
+                tips = tips.Concat(new[] { left == int.MaxValue ? "Uses left : unlimited" : left == 0 ? (Ammo.TakesAmmo(GearId) ? $"Empty : load a {Ammo.For(GearId).Name}" : "Empty : ship's charger") : $"Uses left : {left}" }).ToArray();
             }
             HUDManager.Instance?.ChangeControlTipMultiple(tips, true, itemProperties);
         }

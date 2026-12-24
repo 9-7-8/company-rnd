@@ -30,7 +30,7 @@ namespace CompanyRnD
         internal static class MakeCopiesPatch
         {
             // a prefix, so the copies are registered before LethalLib hands its list to the network
-            [HarmonyPrefix] static void Prefix() { MakeCopies(); Kits.Register(); }
+            [HarmonyPrefix] static void Prefix() { MakeCopies(); Kits.Register(); Ammo.Register(); } // 0.20.7: ammo last (saves keep items by their place)
         }
 
         static void MakeCopies()
@@ -71,7 +71,10 @@ namespace CompanyRnD
                 foreach (var r in go.GetComponentsInChildren<Renderer>(true))
                     r.sharedMaterials = r.sharedMaterials.Select(m => Tint(m, c.Tint)).ToArray();
                 var sg = go.GetComponent<StunGrenadeItem>();
-                if (sg != null) sg.DestroyGrenade = true; // no useless spent shell left behind
+                // 0.20.7 (the owner's rule: nothing CRD makes is ever used up): the grenade's casing stays when it goes off, and
+                // reloads from a Frag Refill or Mine Charge (Ammo.cs, Weapons.Spent.cs). Whether it's empty is kept in our own
+                // save (Bought.SavePatch), not the game's item data: a new saved number would shift every other item's in old saves.
+                if (sg != null) sg.DestroyGrenade = false;
                 if (c.GearId == "hammer")
                 {
                     var sh = go.GetComponent<Shovel>(); if (sh != null) sh.shovelHitForce = 2;

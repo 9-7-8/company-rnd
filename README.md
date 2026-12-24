@@ -22,6 +22,7 @@ This README is for developers, modpack makers and reviewers: what the mod does, 
 | Status | Early development. Single-player tested only; no human multiplayer test yet (see [Testing](#testing)) |
 
 ## Contents
+- [Design rules](#design-rules)
 - [What the mod does](#what-the-mod-does)
 - [Terminal commands](#terminal-commands)
 - [Configuration](#configuration)
@@ -33,6 +34,12 @@ This README is for developers, modpack makers and reviewers: what the mod does, 
 - [Known limits and compatibility](#known-limits-and-compatibility)
 - [Robot colours](#robot-colours)
 - [Licence and credits](#licence-and-credits)
+
+## Design rules
+The owner's standing rules. Every change keeps to them.
+- **Money buys gear, scrap buys progression (0.20.0).** Credits buy items; research needs found scrap. Nothing bought in a store can be researched (`Research/Bought.cs`), money scrap never counts, and ship upgrades are researched instead of bought. Details under "Research at the Company".
+- **Nothing CRD makes is ever used up (0.20.7).** Her words: "no item made by crd should ever be used up to the point of being useless-- all items should either be reacharabale, or take ammo you buy from the store". Every limited-use item either recharges on the ship's charger or reloads from an ammo item bought on the STORE (`Items/Ammo.cs`). An empty item stays in your hand, usable again after a charge or a reload; nothing is despawned for running out. New gear must pick one of the two.
+- **Keys research any started project (0.20.6).** A key found on a moon is a sample for every project with a level (`Research/KeyResearch.cs`).
 
 ## What the mod does
 
@@ -75,7 +82,7 @@ Permanent for the whole crew once researched (see above). These nine are the mod
 | Safe Spike Traps (0.17.0) | Spike roof traps never crush a player (monsters and bodies as in the game); a laser-triggered one ignores players and slams when a monster crosses its laser (host); timed ones keep their timer | `metal` |
 
 ### Usable gear
-Carried like any item (in hand, not on the utility belt); **LMB** uses it.
+Carried like any item (in hand, not on the utility belt); **LMB** uses it. **0.20.7: none is ever used up.** An empty one stays in your hand: the Recall Beacon, Relay Beacon, LIDAR Pulse, Trap Jammer, Scare Horn, Ceiling Hook, Shade Cloak and Music Box Decoy **recharge** on the ship's charger (`ItemCharger.ChargeItem` prefix, `Ammo.ChargerPatch`: the host sets its uses back to full); the Stim Shot, Flare Pack, Specimen Jar, Spore Bomb, Slime Trap and Stasis Mine **reload** from store ammo (Stim Refill $10, Flare Cartridge $5, Spare Specimen Jar $15, Spore Canister $20, Slime Refill $15, Stasis Charge $25; times `PriceMultiplier`), carried in a slot and used up by LMB on the empty item (`PlayerControllerB.DestroyItemInSlotAndSync`, then the host sets the uses). The **duration** track is uses per charge or per refill: 1, 3, 5, ...; gear that recharges is unlimited at 11 steps, gear that takes ammo stops at 21 a refill (a save past that gets 21). Ammo is on the STORE and CRD STORE once its gear is researched, in its gear's Store Sections section; it is bought, so it can't be researched. Ammo items are registered last (after kits), so older saves keep their item places.
 | Gear | Looks like | Does | Researched from |
 |---|---|---|---|
 | Recall Beacon | a big old brick phone | Teleports you to the ship. Level 1 drops what you carry; level 2 keeps it | Broken teleporter core (new scrap) |
@@ -99,8 +106,8 @@ Big creatures (Earth Leviathan, Forest Keeper, Old Bird, Eyeless dog) give **tis
 | Weapon | Implementation | Does | Researched from |
 |---|---|---|---|
 | Breaching Hammer | clone of the Shovel prefab, own model | Hits twice as hard as a shovel; breaks locked doors open | Large axle, Big bolt, `metal` |
-| Portable Mine | clone of the Stun grenade | Thrown like a stun grenade; when its timer runs out it quietly becomes a real `Landmine` where it lies. Enemies trigger it too | Easter egg, Disarmed landmine, `explosive` |
-| Frag Grenade | clone of the Stun grenade | Explodes (`Landmine.SpawnExplosion`) instead of flashing. Needs Portable Mine | Easter egg, `explosive` |
+| Portable Mine | clone of the Stun grenade | Thrown like a stun grenade; when its timer runs out it quietly arms a real `Landmine` 1.5 m past where it landed (away from the thrower). Enemies trigger it too. 0.20.7: the empty casing stays and reloads from a **Mine Charge** ($20) | Easter egg, Disarmed landmine, `explosive` |
+| Frag Grenade | clone of the Stun grenade | Explodes (`Landmine.SpawnExplosion`) instead of flashing. Needs Portable Mine. 0.20.7: the casing stays (`DestroyGrenade` off) and reloads from a **Frag Refill** ($15) | Easter egg, `explosive` |
 | Company Shotgun | the vanilla Shotgun | A loaded shotgun, $666 | Shotgun, Ammo |
 | Company Knife | the vanilla Kitchen knife | The Butler's knife, $65 | Kitchen knife, Cookie pan, `blade` |
 | Shotgun Shells | the vanilla Ammo | One shell, $20. Needs Company Shotgun | Ammo, `explosive` |
@@ -110,6 +117,8 @@ Big creatures (Earth Leviathan, Forest Keeper, Old Bird, Eyeless dog) give **tis
 | Arc Rifle | our item | Damages and stuns; kills small enemies; battery | Apparatus |
 | Shrink Ray | our item | Shrinks an enemy to half size for a while; battery. Needs Arc Rifle | Apparatus, Magnifying glass, `optics` |
 | Freeze Ray | our item | Each hit chills and slows; enough hits (4, fewer with upgrades) freeze it solid; frozen enemies take **double damage** from anything. Needs Arc Rifle | Apparatus, Chemical jug, `chemical` |
+
+**0.20.7, empty casings (`Weapons/Weapons.Spent.cs`):** a casing that went off has `hasExploded` set; LMB on it (a `StunGrenadeItem.ItemActivate` prefix) uses a carried refill, and the host tells every game to rearm it (pin back in, timer reset). Whether a casing is empty is kept in the R&D save beside the bought marks (`SaveState.SpentSaved`, by the same places as `BoughtSaved`), not in the game's item data, which would shift every other item's saved number in older saves; a player who joins is told which casings are empty. The hammer, knife and shotgun never run out (the shotgun takes the game's shells).
 
 The four battery guns recharge on the ship's charger; **effect** raises damage, the **cooldown** track gives more shots per charge.
 

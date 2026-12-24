@@ -31,12 +31,17 @@ namespace CompanyRnD
             Object.Destroy(mesh);
         }
 
-        /// <summary>Uses come from the duration track: 1, 3, 5, ... and unlimited once it's permanent.</summary>
+        /// <summary>Uses per charge or per refill (0.20.7) come from the duration track: 1, 3, 5, ... For gear that recharges,
+        /// unlimited once it's permanent (it never needs the charger). Gear that takes store ammo stops at 21 a refill, so
+        /// ammo keeps its point (money buys gear); a save past that gets 21.</summary>
         public static int UsesFor(string gearId, int durationLevel)
         {
             float steps = Rules.Steps(gearId, "duration", durationLevel);
+            if (Ammo.TakesAmmo(gearId)) return Rules.Whole(1f + 2f * Mathf.Min(steps, MaxAmmoSteps));
             return steps >= Research.Permanent ? int.MaxValue : Rules.Whole(1f + 2f * steps);
         }
+        /// <summary>The last duration step for gear that takes ammo: 21 uses a refill.</summary>
+        public const int MaxAmmoSteps = Research.Permanent - 1;
 
         public static void Use(GearItem it)
         {
@@ -69,6 +74,15 @@ namespace CompanyRnD
                 TestLog.Log("USE", $"gear={it.GearId} blocked=cooldown seconds_left={it.NextUse - Time.time:0.0}");
                 return;
             }
+            // 0.20.7: empty gear stays in the hand; it reloads from carried ammo, or waits for the ship's charger
+            if (it.UsesLeft == 0)
+            {
+                if (Ammo.TakesAmmo(it.GearId)) Ammo.TryReload(p, it, it.GearId);
+                else Tips.About(g?.Name, Ammo.EmptyText(it.GearId));
+                it.NextUse = Time.time + 1f; // a reload waits for the host's answer
+                TestLog.Log("USE", $"gear={it.GearId} empty ammo={Ammo.TakesAmmo(it.GearId)}");
+                return;
+            }
             it.StartCooldown(Research.CooldownFor(g, prog.CooldownLevel));
 
             // the Specimen Jar only gets used up when there's something to catch
@@ -77,7 +91,7 @@ namespace CompanyRnD
             {
                 Tips.About(g?.Name, why);
                 TestLog.Log("JAR", $"no_catch reason=\"{why}\"");
-                it.NextUse = Time.time + 0.5f;
+                it.NextUse = Time.time + 1f; // a reload waits for the host's answer
                 return;
             }
 
@@ -90,7 +104,7 @@ namespace CompanyRnD
                 return;
             }
 
-            // use up a charge first: an item used up is gone before anything moves the player or drops their items
+            // spend a use first, before anything moves the player or drops their items (0.20.7: an empty item stays)
             var at = p.transform.position; var fwd = p.transform.forward;
 #if DEBUG
             if (!Store.S.DebugUnlimited)
@@ -98,7 +112,6 @@ namespace CompanyRnD
             if (it.UsesLeft != int.MaxValue) it.UsesLeft--;
             bool gone = it.UsesLeft <= 0;
             Net.Send(new Request { Type = "spend", Name = it.NetworkObjectId.ToString() }); // the host keeps the real count
-            if (gone) UsedUp.Take(p, it); // 0.20.2: once, and the hand is always freed (see UsedUp)
             switch (it.GearId)
             {
                 case "recall": Recall(p, lvl); break;
@@ -129,8 +142,8 @@ namespace CompanyRnD
                 case "hook": Specimens.Hook(p, lvl); break;
             }
             TestLog.Log("USE", $"gear={it.GearId} done uses_after={it.UsesLeft} gone={gone} cooldown={Research.CooldownFor(g, prog.CooldownLevel):0.0}");
-            if (gone) Tips.About(g?.Name, "Used up.");
-            else it.RefreshTips(); // the count at the top right
+            if (gone) Tips.About(g?.Name, Ammo.EmptyText(it.GearId));
+            it.RefreshTips(); // the count at the top right
         }
 
         /// <summary>Back to the spot the Relay Beacon marked. Level 1 drops what you carry; level 2+ keeps it.</summary>

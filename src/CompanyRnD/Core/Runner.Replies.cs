@@ -50,12 +50,13 @@ namespace CompanyRnD
                     {
                         gi.UsesLeft = r.Slot;
                         gi.RefreshTips();
-                        // someone who thought it had uses left (joined late, or was handed it) finds out it's empty
-                        if (r.Slot <= 0 && gi.playerHeldBy != null && gi.playerHeldBy == Local && Local.currentlyHeldObjectServer == gi && !UsedUp.Already(gi)) UsedUp.Take(Local, gi);
+                        // 0.20.7: an empty item stays where it is (recharge or reload it); nothing is taken away
                     }
                 }
                 return;
             }
+            if (r.Type == "rearm") { Weapons.Rearm(r.NetId); return; } // 0.20.7: a reloaded grenade
+            if (r.Type == "spent") { StartOfRound.Instance?.StartCoroutine(Weapons.MarkSpentSoon(r.NetId)); return; } // 0.20.7: an empty casing
             if (r.Type == "consume") Consume(r);
             else if (r.Type == "unslot") Unslot(r.NetId);
             else if (r.Type == "grab")

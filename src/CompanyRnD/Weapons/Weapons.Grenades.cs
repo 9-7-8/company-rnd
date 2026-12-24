@@ -13,7 +13,8 @@ namespace CompanyRnD
         static bool fragExploding;
 
         /// <summary>A Portable Mine skips the grenade's explosion entirely (sound, flash, effect): when its timer runs out it
-        /// quietly becomes a landmine where it lies, and the thrown item disappears.</summary>
+        /// quietly arms a landmine where it lies. 0.20.7: the empty casing stays (a step short of the mine, toward whoever
+        /// threw it), to be reloaded with a Mine Charge.</summary>
         [HarmonyPatch(typeof(StunGrenadeItem), "ExplodeStunGrenade")]
         internal static class MineArmsPatch
         {
@@ -25,8 +26,7 @@ namespace CompanyRnD
                 __instance.hasExploded = true;
                 if (Net.IsHost) PlaceMine(SafeSpot(__instance));
                 if (__instance.playerThrownBy != null) __instance.playerThrownBy.activatingItem = false;
-                __instance.DestroyObjectInHand(__instance.playerThrownBy);
-                Vanish(__instance);
+                Spent(__instance);
                 return false;
             }
         }
@@ -45,7 +45,7 @@ namespace CompanyRnD
             static void Postfix(StunGrenadeItem __instance, bool __state)
             {
                 fragExploding = false;
-                if (__state && Is(__instance, FragName)) Vanish(__instance);
+                if (__state && Is(__instance, FragName)) Spent(__instance); // 0.20.7: the casing stays, to reload
                 if (!__state) return;
                 var at = __instance.transform.position + Vector3.up * 0.2f;
                 if (Is(__instance, FragName))
@@ -93,10 +93,10 @@ namespace CompanyRnD
         static Vector3 SafeSpot(StunGrenadeItem g)
         {
             var at = g.transform.position;
-            var who = g.playerThrownBy ?? g.playerHeldBy;
+            var who = g.playerThrownBy ?? g.playerHeldBy ?? Nearest(at);
             if (who == null) return at;
             var feet = who.transform.position;
-            if (!g.isHeld && Vector3.Distance(new Vector3(at.x, feet.y, at.z), feet) > 2f) { TestLog.Log("MINE", $"lands_where_thrown at={TestLog.P(at)} from_player={Vector3.Distance(at, feet):0.0}"); return at; }
+            if (!g.isHeld && Vector3.Distance(new Vector3(at.x, feet.y, at.z), feet) > 2f) { TestLog.Log("MINE", $"lands_where_thrown at={TestLog.P(at)} from_player={Vector3.Distance(at, feet):0.0}"); return Beyond(at, feet); }
             TestLog.Log("MINE", $"moved_ahead held={g.isHeld} landed={TestLog.P(at)} player={TestLog.P(feet)}");
             var fwd = Vector3.ProjectOnPlane(who.transform.forward, Vector3.up).normalized;
             float dist = 2.5f;
@@ -104,6 +104,23 @@ namespace CompanyRnD
                 dist = Mathf.Max(1.3f, wall.distance - 0.4f);
             return feet + fwd * dist + Vector3.up * 0.3f;
         }
+
+        /// <summary>0.20.7: the mine arms 1.5 m past where its casing landed, away from the thrower (short of any wall), so the
+        /// empty casing can be picked up without stepping on it.</summary>
+        static Vector3 Beyond(Vector3 at, Vector3 from)
+        {
+            var dir = Vector3.ProjectOnPlane(at - from, Vector3.up);
+            if (dir.sqrMagnitude < 0.01f) return at;
+            dir.Normalize();
+            float dist = 1.5f;
+            if (Physics.Raycast(at + Vector3.up * 0.3f, dir, out var wall, dist + 0.4f, StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore))
+                dist = Mathf.Max(0f, wall.distance - 0.4f);
+            return at + dir * dist;
+        }
+
+        static GameNetcodeStuff.PlayerControllerB Nearest(Vector3 at) =>
+            StartOfRound.Instance?.allPlayerScripts?.Where(pl => pl != null && pl.isPlayerControlled && !pl.isPlayerDead)
+                .OrderBy(pl => Vector3.Distance(pl.transform.position, at)).FirstOrDefault();
 
         public static void PlaceMine(Vector3 at)
         {

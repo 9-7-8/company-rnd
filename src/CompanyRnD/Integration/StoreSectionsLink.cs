@@ -123,6 +123,7 @@ namespace CompanyRnD
                     bool changed = !(done.TryGetValue(g.Name, out var was) && was == section);
                     Give(g.Name, section);
                     if (item != g.Name) Give(item, section);
+                    var ammo = Ammo.For(g.Id); if (ammo != null) Give(ammo.Name, section); // 0.20.7: its ammo beside it
                     if (changed) Plugin.Log.LogInfo($"Store Sections plan: {g.Name} ({g.Id}{(item != g.Name ? ", item " + item : "")}) in {section}");
                 }
                 catch (Exception x) { Plugin.Log.LogWarning($"Couldn't plan a store section for {g?.Name}: {x.Message}"); }
@@ -150,7 +151,8 @@ namespace CompanyRnD
             {
                 try
                 {
-                    var g = Catalog.Get(e.Id);
+                    // 0.20.7: ammo goes in its gear's section
+                    var g = Catalog.Get(e.Id != null && e.Id.StartsWith("ammo:") ? e.Id.Substring(5) : e.Id);
                     var section = SectionFor(g, e.Name, e.Items != null && e.Items.Count > 0 ? e.Items[0] : null);
                     if (done.TryGetValue(e.Name, out var was) && was == section) continue;
                     done[e.Name] = section;

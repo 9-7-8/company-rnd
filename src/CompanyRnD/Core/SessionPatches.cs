@@ -28,6 +28,8 @@ namespace CompanyRnD
                 EffectsHud.SessionStart();
                 // 0.19.3: what's in force once the save is loaded (a client logs it when the host's research arrives)
                 if (Net.IsHost) Plugin.Log.LogInfo($"Research in force after loading this save: {Effects.InForce()}");
+                // 0.20.7: that line lists passive upgrades only; the gear the store sells is its own line (pack D35's freeze ray)
+                if (Net.IsHost) Plugin.Log.LogInfo("Gear unlocked (for sale) after loading this save: " + (string.Join(", ", Shop.Entries().Where(e => !e.Id.StartsWith("stock:") && !e.Id.StartsWith("ammo:")).Select(e => e.Id)) is var ids && ids != "" ? ids : "none"));
             });
             Step("the stations' and broken robot's looks", () => { Stations.FixShaders(); BrokenRobotItem.BorrowFromVanilla(); });
             Step("the usable items' looks", UsableItems.BorrowLooks);

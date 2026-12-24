@@ -63,6 +63,9 @@ namespace CompanyRnD
         }
 
         // ---------------- buying ----------------
+        /// <summary>0.20.7: every refused store order of our gear is logged, with why.</summary>
+        internal static void Refused(string what, string why) => Plugin.Log.LogInfo($"Store: order for \"{what}\" refused: {why}");
+
         static TerminalNode confirmNode;       // the page that's waiting for an answer
         static Request order;                  // and what it's about
 
@@ -75,11 +78,11 @@ namespace CompanyRnD
             TestLog.Log("TERMINAL", $"order=\"{what}\" amount={amount}");
             if (amount < 1 || amount > Shop.MaxAmount) return Node($"You can order 1 to {Shop.MaxAmount} at a time.");
             var found = Shop.Find(what);
-            if (found.Count == 0) return Node($"Nothing for sale matches \"{what}\".\n\nType CRD STORE for the list.");
+            if (found.Count == 0) { Refused(what, "nothing for sale matches (not researched, turned off, or another name)"); return Node($"Nothing for sale matches \"{what}\".\n\nType CRD STORE for the list."); }
             if (found.Count > 1) return Node("Which one?\n\n" + string.Join("\n", found.Select(e => "* " + e.Name)) + "\n\nType CRD STORE and more of its name.");
             var entry = found[0];
             int total = entry.Price * amount;
-            if (term.groupCredits < total) return Node($"You can't afford that.\n{amount} x {entry.Name} costs ${total}. You have ${term.groupCredits}.");
+            if (term.groupCredits < total) { Refused(entry.Name, $"not enough credits (${term.groupCredits} of ${total})"); return Node($"You can't afford that.\n{amount} x {entry.Name} costs ${total}. You have ${term.groupCredits}."); }
             order = new Request { Type = "buy", GearId = entry.Id, Value = amount, Slot = total };
             int pieces = entry.Items.Count * amount;
             confirmNode = Node($"Order {amount} x {entry.Name}?\nTotal: ${total} of your ${term.groupCredits} ({entry.PriceText} each).\n{entry.About}\n"
@@ -127,10 +130,28 @@ namespace CompanyRnD
             if (found.Count != 1) return null;
             bool afterBuy = typed.StartsWith("buy ");
             // 0.20.1: "buy" and the whole name of one of our lines orders ours, unless something of the game's has that very
-            // name (a game word that only starts the same, such as SHOVEL for "Shovel (stock)", no longer wins)
-            bool whole = afterBuy && Catalog.Norm(found[0].Name) == Catalog.Norm(name);
-            if (whole ? GameHasExactly(term, name) : GameMatches(term, name, afterBuy)) return null;
+            // name (a game word that only starts the same, such as SHOVEL for "Shovel (stock)", no longer wins).
+            // 0.20.7 (pack D35: "I can't seem to buy a freeze ray?"): the whole name without "buy" too. "freeze ray" went to a
+            // route filter's word FREE (a game word that "freeze" starts with), so typing the name never reached our order.
+            // Now a game word only wins over the whole name if it is that name's first word exactly ("company knife" alone is
+            // still the Company moon's).
+            bool whole = Catalog.Norm(found[0].Name) == Catalog.Norm(name);
+            string clash = whole ? (GameHasExactly(term, name) ? name : !afterBuy ? GameWordIs(term, name.Split(' ')[0]) : null) : GameMatches(term, name, afterBuy);
+            if (clash != null)
+            {
+                if (loggedClash.Add(name)) Plugin.Log.LogInfo($"Store: \"{typed}\" names Company R&D's {found[0].Name}, but the game's word \"{clash}\" takes it; BUY {found[0].Name.ToUpperInvariant()} or CRD STORE {found[0].Name.ToUpperInvariant()} orders ours");
+                return null;
+            }
             return Order(term, what);
+        }
+
+        static readonly System.Collections.Generic.HashSet<string> loggedClash = new System.Collections.Generic.HashSet<string>();
+
+        /// <summary>0.20.7: a game word that is exactly this word (null if none).</summary>
+        static string GameWordIs(Terminal term, string word)
+        {
+            var words = term.terminalNodes?.allKeywords;
+            return words?.FirstOrDefault(k => k != null && k.word != null && k.word != "buy" && k.word.ToLowerInvariant() == word)?.word;
         }
 
         /// <summary>0.20.1: does the game sell something with exactly this name (an item on the store, not one we replaced, or
@@ -146,21 +167,22 @@ namespace CompanyRnD
 
         /// <summary>Would the game (or a mod adding to its words) take this? After "buy": anything the game sells (its items and
         /// the words "buy" goes with). Without "buy": also any of its other words ("company" is a moon, so "company knife" alone
-        /// stays the game's; "buy company knife" is ours).</summary>
-        static bool GameMatches(Terminal term, string name, bool afterBuy)
+        /// stays the game's; "buy company knife" is ours). 0.20.7: what clashes (an item name or word), or null.</summary>
+        static string GameMatches(Terminal term, string name, bool afterBuy)
         {
             var first = name.Split(' ')[0];
             bool Clash(string w) => w != null && w != "buy" && (w.StartsWith(first) || first.StartsWith(w) && w.Length >= 3);
             var hidden = StoreDoubles.Hidden(term);   // 0.19.9: another mod's copy of our gear isn't the game's to sell
-            if ((term.buyableItemsList ?? new Item[0]).Where((i, k) => !hidden.ContainsKey(k)).Any(i => i != null && i.itemName != null && Clash(i.itemName.ToLowerInvariant().Split(' ')[0]))) return true;
+            var item = (term.buyableItemsList ?? new Item[0]).Where((i, k) => !hidden.ContainsKey(k)).FirstOrDefault(i => i != null && i.itemName != null && Clash(i.itemName.ToLowerInvariant().Split(' ')[0]));
+            if (item != null) return item.itemName;
             var words = term.terminalNodes?.allKeywords;
-            if (words == null) return false;
+            if (words == null) return null;
             if (afterBuy)
             {
                 var buy = words.FirstOrDefault(k => k != null && k.word == "buy");
-                return buy?.compatibleNouns != null && buy.compatibleNouns.Any(c => c?.noun != null && Clash(c.noun.word));
+                return buy?.compatibleNouns?.FirstOrDefault(c => c?.noun != null && Clash(c.noun.word))?.noun.word;
             }
-            return words.Any(k => k != null && Clash(k.word));
+            return words.FirstOrDefault(k => k != null && Clash(k.word))?.word;
         }
 
         /// <summary>"crd scrap NAME [amount]" (5hf): the confirm page, or what's wrong.</summary>

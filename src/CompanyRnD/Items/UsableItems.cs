@@ -57,7 +57,7 @@ namespace CompanyRnD
             rests.Add(m.Item);
         }
 
-        internal static Made Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight, string kitFor = null, Vector3 turn = default)
+        internal static Made Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight, string kitFor = null, Vector3 turn = default, string ammoFor = null)
         {
             var prefab = NetworkPrefabs.CreateNetworkPrefab("CompanyRnD_" + name.Replace(" ", ""));
             ParentSync.Off(prefab); // like the game's own items (5gj)
@@ -98,6 +98,7 @@ namespace CompanyRnD
                 if (def != null) c.insertedBattery = new Battery(false, 1f); // copies start fully charged / ready
             }
             else if (kitFor != null) { var k = prefab.AddComponent<KitItem>(); k.GearId = kitFor; g = k; }
+            else if (ammoFor != null) { var a = prefab.AddComponent<AmmoItem>(); a.GearId = ammoFor; g = a; } // 0.20.7 (Ammo.cs)
             else g = prefab.AddComponent<PhysicsProp>();
             g.grabbable = true; g.grabbableToEnemies = true; g.itemProperties = item;
             g.mainObjectRenderer = placeholder.GetComponent<MeshRenderer>();
