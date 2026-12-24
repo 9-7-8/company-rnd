@@ -302,6 +302,20 @@ namespace CompanyRnD
             return true;
         }
 
+        /// <summary>Every game (0.20.1), optional: the Store Sections section for the STORE page line of a project added with
+        /// <see cref="AddItemGear(string, string, string, string[], string[], string, int, string)"/>, such as "TOOLS", "ARMOR" or
+        /// "WEAPONS" (Store Sections sorts WEAPONS into MELEE, GUNS or EXPLOSIVES by the name), or one your mod added with
+        /// Store Sections' own AddSection. Without it, the line goes where Store Sections sorts its item. Researched item gear
+        /// is listed on the game's STORE page either way, and BUY works on it. Does nothing without Store Sections. Call it
+        /// any time; null or "" takes the choice back. False for an unknown id.</summary>
+        public static bool SetStoreSection(string id, string section)
+        {
+            if (id == null || Catalog.Get(id) == null) return false;
+            var s = (section ?? "").Trim().ToUpperInvariant();
+            if (s.Length == 0) StoreSectionsLink.Asked.Remove(id); else StoreSectionsLink.Asked[id] = s;
+            return true;
+        }
+
         static readonly HashSet<string> levelsByMods = new HashSet<string>();
 
         static IEnumerable<GearDef> Carried() =>

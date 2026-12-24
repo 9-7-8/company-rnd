@@ -9,14 +9,19 @@ namespace CompanyRnD
 {
     /// <summary>Store Sections (soft dependency, 0.2.0 or later; the owner, 2026-12-13): the gear we list on the game's STORE page
     /// goes in the store's usual sections (an unlocked weapon under WEAPONS, a light under LIGHTS ...), not a section of ours.
-    /// Only what fits none of them goes in COMPANY R&amp;D, and another mod's armor (Company Armor's, through our Api) in ARMOR.
-    /// Our own gear is sorted by the map below; other mods' gear by Store Sections' own sorting of its item (which also
-    /// follows that mod's own choice, such as Pegasus's PEGASUS), then armor words, then COMPANY R&amp;D.
-    /// Without Store Sections, or with one older than 0.2.0, nothing changes.</summary>
+    /// 0.20.1 (the owner, 2026-12-23: "all CRD gear unlocks should show up in the normal store, in their correct categories by
+    /// store categories"): no COMPANY R&amp;D section any more. Our own gear is sorted by the map below; other mods' gear by the
+    /// section that mod asked for (<see cref="Api.SetStoreSection"/>), then Company Armor's to ARMOR, then Store Sections' own
+    /// sorting of its item (which also follows that mod's own choice, such as Pegasus's PEGASUS), then armor words, then
+    /// wherever Store Sections puts it (OTHER if nothing fits). Without Store Sections, or with one older than 0.2.0, the lines
+    /// stay in one list under the game's items.</summary>
     [HarmonyPatch]
     internal static class StoreSectionsLink
     {
-        internal const string Guid = "nine78.storesections", Ours = "COMPANY R&D", Armor = "ARMOR";
+        internal const string Guid = "nine78.storesections", Armor = "ARMOR";
+
+        /// <summary>0.20.1: the store section another mod asked for, by project id (<see cref="Api.SetStoreSection"/>).</summary>
+        internal static readonly Dictionary<string, string> Asked = new Dictionary<string, string>();
 
         /// <summary>Our gear by id. Anything not here goes by Store Sections' sorting, then COMPANY R&amp;D.</summary>
         static readonly Dictionary<string, string> Map = new Dictionary<string, string>
@@ -31,8 +36,9 @@ namespace CompanyRnD
             ["hook"] = "TOOLS", ["jar"] = "TOOLS", ["jammer"] = "TOOLS", ["stim"] = "TOOLS",
             // utility (teleports and scans, next to the radar booster)
             ["recall"] = "UTILITY", ["relay"] = "UTILITY", ["lidar"] = "UTILITY",
-            // sporebomb, slimetrap, cloak, decoy: fit none of the usual sections, so COMPANY R&D
-            ["sporebomb"] = Ours, ["slimetrap"] = Ours, ["cloak"] = Ours, ["decoy"] = Ours,
+            // 0.20.1: these four had a COMPANY R&D section; now in the store's own: the bomb and the trap with the explosives
+            // and traps, the cloak and the decoy (a tune that draws enemies away) with the utility gear
+            ["sporebomb"] = "EXPLOSIVES", ["slimetrap"] = "EXPLOSIVES", ["cloak"] = "UTILITY", ["decoy"] = "UTILITY",
         };
 
         static readonly HashSet<string> ArmorWords = new HashSet<string>(
@@ -78,15 +84,16 @@ namespace CompanyRnD
                 split = AccessTools.Field(api, "Melee") != null;
                 if (add == null || sectionOf == null) { set = null; Plugin.Log.LogInfo("Store Sections is older than 0.2.0: our gear stays in its OTHER section"); return false; }
                 add.Invoke(null, new object[] { Armor, Armor, 150 });   // just after WEAPONS; hidden while empty
-                add.Invoke(null, new object[] { Ours, Ours, 650 });     // after FUN, above OTHER; hidden while empty
                 return true;
             }
             catch (Exception e) { set = null; Plugin.Log.LogWarning("Couldn't use Store Sections: " + e.Message); return false; }
         }
 
-        /// <summary>The section for one of our STORE page lines.</summary>
+        /// <summary>The section for one of our STORE page lines: always one of Store Sections' (or ARMOR, or one another mod
+        /// asked for), never a section of ours.</summary>
         internal static string SectionFor(GearDef g, string lineName, string itemName)
         {
+            if (g != null && Asked.TryGetValue(g.Id, out var asked)) return Kind(asked);   // 0.20.1: the mod's own choice
             if (g != null && Map.TryGetValue(g.Id, out var s)) return Kind(s);
             if (g != null && WeaponResearch.All.Any(w => w.Id == g.Id)) return "WEAPONS";   // Store Sections 0.3.0 sorts it into its three by name
             var words = (lineName + " " + itemName).ToLowerInvariant().Split(new[] { ' ', '-', '_', '\'', '(', ')' }, StringSplitOptions.RemoveEmptyEntries);
@@ -97,7 +104,7 @@ namespace CompanyRnD
                 try { natural = sectionOf.Invoke(null, new object[] { lineName }) as string ?? "OTHER"; } catch { }
             if (natural != "OTHER") return natural;
             if (g != null && OtherMods.Foreign.Contains(g.Id) && words.Any(ArmorWords.Contains)) return Armor;
-            return Ours;
+            return "OTHER";   // 0.20.1: Store Sections' own last section (was COMPANY R&D)
         }
 
         /// <summary>0.19.7: as each terminal starts, every piece of gear we could sell gets its section now, unlocked or not, under its

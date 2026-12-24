@@ -41,7 +41,7 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 1. **Find the scrap you want.** The terminal (`CRD`, the one Company R&D line on HELP, lists every command; the old `RND` still works) shows which scrap researches into what, and which moons it turns up on. `CRD PROJECTS` shows the three kinds of project (offense, defense, gear) with how many you can research now; `CRD PROJECTS OFFENSE` lists one kind a page at a time (`CRD PROJECTS OFFENSE 2` for the next page), `CRD PROJECTS NOW` only what the scrap you have can research, and `CRD PROJECTS <name>` a table of the scrap that improves each stat (with `Spoilers` off, the default, only scrap your crew has held at a bench is named).
 2. **Put it on a research bench.** At the Company, hold the scrap and look at an idle bench: **E** puts it down, **R** picks what it goes towards (or type `CRD PICK <name>` on the ship's terminal, the same day). The scrap is the price; there's no credit fee, and you can take it back the same day.
 3. **It's done on deadline day.** Research finishes on the next 100% buying day. Walk up to the robot and press **E** to see what it made, and it celebrates.
-4. **Get the gear:** upgrades like Plating and Featherfall are yours for good the moment you see the result. Gear you carry: buy it with ship credits from `CRD STORE` on the terminal and it comes by **dropship**, or let a robot **make** it for free by the next deadline.
+4. **Get the gear:** upgrades like Plating and Featherfall are yours for good the moment you see the result. Gear you carry: buy it with ship credits on the terminal's `STORE` (it's listed with the game's items, under the usual headings such as WEAPONS, TOOLS and ARMOR when Store Sections is installed; `BUY <name>` works) or from `CRD STORE`, and it comes by **dropship**, or let a robot **make** it for free by the next deadline.
 
 ![The ship's terminal showing the Company R&D store](https://raw.githubusercontent.com/9-7-8/company-rnd/master/docs/wiki-images/terminal-store.jpg)
 
@@ -53,7 +53,7 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 - **"Upgrade my shovel / shotgun / flashlight in Lethal Company":** every vanilla item has upgrade paths, with no cap.
 - **"Flashlight battery runs out too fast" / "dying to fall damage" / "can't find the exit":** research longer-lasting flashlights, Featherfall and the Wayfinder.
 - **"Need more weapons in Lethal Company":** a hammer, grenades, mines, an SMG and three ray guns.
-- **"How do I buy a shotgun or knife in Lethal Company?":** research them once, then CRD STORE sells them with no limit.
+- **"How do I buy a shotgun or knife in Lethal Company?":** research them once, then the terminal's STORE (and CRD STORE) sells them with no limit.
 - **"Can't find the scrap I need to research":** buy it with CRD SCRAP on the terminal; it comes on the dropship at the Company.
 - **"Credits shouldn't buy progression":** money buys gear, scrap buys progression. Anything bought from a store can't be researched (CRD SCRAP's scrap still can), money like silver bars and chip bags never counts, and the ship's upgrades (Teleporter, Inverse Teleporter, Signal Translator, Loud Horn, and the Gold Store's upgrades with LCGoldScrapMod) are researched instead of bought.
 - **"Want progression like Lategame Upgrades, but earned with scrap":** researched upgrades are permanent and work for the whole crew. It's tested alongside Lategame Upgrades, and similar effects stack.

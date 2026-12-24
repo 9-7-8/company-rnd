@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.1 (2026-12-23, released as a pre-release; code only, not run in the game yet)
+- **Everything Company R&D sells is on the terminal's STORE, under the store's own headings.** With Store Sections, the Spore Bomb and Slime Trap are under EXPLOSIVES & TRAPS and the Shade Cloak and Music Box Decoy under UTILITY; there's no COMPANY R&D heading any more. Other mods' gear goes where Store Sections sorts it (Company Armor's under ARMOR, its Web cutters under TOOLS), or under OTHER if nothing fits. The "(stock)" copies (`BuyStockVersion`) are on STORE too. Gear isn't listed until it's researched.
+- **`BUY` and an item's whole name always orders Company R&D's line** unless the game sells something with exactly that name ("buy shovel (stock)" now orders the stock copy, not the game's shovel).
+- CRD STORE stays as a shortcut to the same items, and says so.
+- For other mods: `Api.SetStoreSection(id, section)` picks the Store Sections heading for an `AddItemGear` project's STORE line (optional).
+
 ## 0.20.0 (2026-12-23, released as a pre-release; code only, not run in the game yet)
 Money buys gear, scrap buys progression.
 - **Nothing bought from a store can be researched.** Each bought item is marked by itself: a shovel from the store can't go on a bench, but a shovel found on a moon still can. That covers everything the dropship brings (the terminal's STORE, CRD STORE, other mods' store items, the Gold Store's scrap) and gear a robot made. Scrap bought with CRD SCRAP stays researchable, so one missing piece can't sink a run. The mark stays through saving and loading, at the Company, and in ShipInventoryUpdated's chute. The bench says "Bought items can't be researched". Items bought before this version aren't marked. `[Money and research] RefuseBoughtItems` (on) turns it off.

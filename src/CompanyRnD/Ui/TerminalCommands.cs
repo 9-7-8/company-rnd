@@ -91,11 +91,14 @@ namespace CompanyRnD
         // Her words (2026-12-05): "for crd, all the stuff we unlock should (if it doesn't already) appear in the normal store to
         // buy (anything buyable)". Our unlocked gear is listed under the game's items on STORE, and typing its name (with or
         // without "buy") orders it through CRD STORE's own order path, never the game's item indexes (other mods add to those).
+        // Again (2026-12-23): "all CRD gear unlocks should show up in the normal store, in their correct categories by store
+        // categories". 0.20.1: every line CRD STORE has is here, each in one of Store Sections' categories (StoreSectionsLink).
 
-        /// <summary>Our lines for the game's STORE page.</summary>
+        /// <summary>Our lines for the game's STORE page: everything CRD STORE sells (0.20.1: the (stock) copies too, so the
+        /// game's STORE is complete and CRD STORE is only a shortcut to the same things).</summary>
         internal static string VanillaStoreLines()
         {
-            var all = Shop.Entries().Where(e => !e.Id.StartsWith("stock:")).ToList();
+            var all = Shop.Entries();
             if (all.Count == 0) return "";
             StoreSectionsLink.Sort(all); // with Store Sections: each line in its section (0.19.6)
             var sb = new StringBuilder("\n");
@@ -120,10 +123,25 @@ namespace CompanyRnD
             if (what.Length < 3) return null;
             var name = what; int gap = what.LastIndexOf(' ');
             if (gap > 0 && int.TryParse(what.Substring(gap + 1), out _)) name = what.Substring(0, gap);
-            var found = Shop.Find(name).Where(e => !e.Id.StartsWith("stock:")).ToList();
+            var found = Shop.Find(name);
             if (found.Count != 1) return null;
-            if (GameMatches(term, name, typed.StartsWith("buy "))) return null;
+            bool afterBuy = typed.StartsWith("buy ");
+            // 0.20.1: "buy" and the whole name of one of our lines orders ours, unless something of the game's has that very
+            // name (a game word that only starts the same, such as SHOVEL for "Shovel (stock)", no longer wins)
+            bool whole = afterBuy && Catalog.Norm(found[0].Name) == Catalog.Norm(name);
+            if (whole ? GameHasExactly(term, name) : GameMatches(term, name, afterBuy)) return null;
             return Order(term, what);
+        }
+
+        /// <summary>0.20.1: does the game sell something with exactly this name (an item on the store, not one we replaced, or
+        /// a word "buy" goes with)?</summary>
+        static bool GameHasExactly(Terminal term, string name)
+        {
+            var n = Catalog.Norm(name);
+            var hidden = StoreDoubles.Hidden(term);
+            if ((term.buyableItemsList ?? new Item[0]).Where((i, k) => !hidden.ContainsKey(k)).Any(i => i != null && Catalog.Norm(i.itemName) == n)) return true;
+            var buy = term.terminalNodes?.allKeywords?.FirstOrDefault(k => k != null && k.word == "buy");
+            return buy?.compatibleNouns != null && buy.compatibleNouns.Any(c => c?.noun != null && Catalog.Norm(c.noun.word) == n);
         }
 
         /// <summary>Would the game (or a mod adding to its words) take this? After "buy": anything the game sells (its items and
@@ -186,7 +204,8 @@ namespace CompanyRnD
             if (all.Count == 0) sb.AppendLine("Nothing for sale yet. Unlock gear by researching scrap at a bench.");
             else
             {
-                sb.AppendLine("\nTo order: CRD STORE <name> <amount>");
+                sb.AppendLine("\nTo order: CRD STORE <name> <amount>, or BUY <name> <amount>.");
+                sb.AppendLine("All of it is on the STORE page too, in its sections.");
                 sb.AppendLine("Robots can make any gear you've unlocked for free.");
             }
             // the user, 2026-12-05: passive upgrades aren't sold; researching one at a robot is enough, for good
@@ -340,7 +359,7 @@ namespace CompanyRnD
                 default:
                     sb.AppendLine("COMPANY R&D\n");
                     sb.AppendLine("Type one of these (CRD and a word):\n");
-                    sb.AppendLine(">CRD STORE\nBuy gear, delivered by dropship.\n");
+                    sb.AppendLine(">CRD STORE\nThe gear you've researched (it's on STORE too).\n");
                     sb.AppendLine(">CRD SCRAP\nBuy scrap for research, delivered at the Company.\n");
                     sb.AppendLine(">CRD STATUS\nYour research robots and what they're working on.\n");
                     sb.AppendLine(">CRD PROJECTS\nProjects by what they improve: offense, defense,\ngear. CRD PROJECTS NOW: what your scrap can do.\n");
