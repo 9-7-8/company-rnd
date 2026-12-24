@@ -59,7 +59,7 @@ namespace CompanyRnD
             switch (track)
             {
                 case "unlock": return "UNLOCK";
-                case "yield": return "AMOUNT";
+                case "yield": return "PRICE";
                 case "duration":
                     if (g.Id == "v_shotgun") return "SHELLS";
                     return g.Vanilla == null && g.Look != null && g.Battery <= 0 ? "USES" : "LASTS";

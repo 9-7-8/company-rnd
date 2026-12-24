@@ -379,8 +379,8 @@ def step_for(path, level):
     """Which step takes you to this level: effect starts at 1, the others at 0."""
     return level - 1 if path == "effect" else level
 
-@src("Research.cs:Research.AtATime", "Research.cs:Research.ExtraYield", "Research.cs:Research.Yield", "Shop.cs:Shop.ItemsFor")
-def extra(level): return whole(steps(level))
+@src("Research.cs:Research.PriceShare", "Research.cs:Research.Yield", "Shop.cs:Shop.ItemsFor")
+def share(level): return max(F(1 / 3), F(1 / (1 + steps(level))))   # 0.20.3: the price path; one item per purchase
 
 @src("Research.cs:Research.Price")
 def price(g, level): return round_int(F(g["price"] * (1 + 0.5 * steps(level)) * SET["price"]))
@@ -549,9 +549,8 @@ def results(g, path, level):
         if g["id"] not in EFFECT: raise Stop(f"{g['name']} has an effect path, but there's no formula for it in tools/wiki_items.py")
         return EFFECT[g["id"]](effect(g, level))
     if path == "yield":
-        n, e = 1 + extra(level), extra(level)
-        each = [col("per_purchase", "Items from each purchase", n)] if not g["extra"] else [col("shotguns_per_purchase", "Shotguns from each purchase", n), col("ammo_per_purchase", "Ammo from each purchase", n * g["extra"])]
-        return each + [dict(key="per_robot_batch_extra", title="Made in each robot batch", value=e, text="1 per player" + (f" + {e}" if e else ""))], str(n)
+        p = round_int(F(g["price"] * SET["price"] * share(level)))
+        return [col("price_each", "Price of one", p, " credits")], str(p)
     if path == "duration":
         if g["id"] == "v_shotgun": return [col("shells", "Shells it holds", shells(level))], str(shells(level))
         if g["vanilla"]: return [col("lasts_times", VDURATION[g["id"]], lasts(level), "x as long")], net(lasts(level), 2) + "x"
@@ -661,7 +660,7 @@ def open_ended(g):
     if g["id"] == "robot": return True
     if g["requires"]: return False
     if g["vanilla"]: return bool(g["tracks"])
-    return (g["max"] == 0 and "effect" in g["tracks"]) or "yield" in g["tracks"] or (g["battery"] > 0 and "cooldown" in g["tracks"])
+    return (g["max"] == 0 and "effect" in g["tracks"]) or (g["battery"] > 0 and "cooldown" in g["tracks"])   # 0.20.3: the price path stops at a third
 
 @src("ScrapMatch.cs:ScrapMatch.Extra", "ScrapMatch.cs:ScrapMatch.Closest", "ScrapMatch.cs:ScrapMatch.Overlap", "ScrapMatch.cs:ScrapMatch.Trigrams", "ScrapMatch.cs:ScrapMatch.Mix", "ScrapMatch.cs:ScrapMatch.special")
 def check_no_closest_match(name):
@@ -865,12 +864,12 @@ def load_text():
     return out
 
 HEADINGS = ["What it does", "How to get it", "How to use it", "How it works with other things", "Good to know", "Related pages"]
-PATH_NAME = {"effect": "Effect", "duration": "Duration", "yield": "Yield", "cooldown": "Cooldown"}
+PATH_NAME = {"effect": "Effect", "duration": "Duration", "yield": "Price", "cooldown": "Cooldown"}
 
 
 def path_note(g, path):
     """What a path changes, in one sentence."""
-    if path == "yield": return "You get more from each purchase, for the same price. Each robot batch makes more too."
+    if path == "yield": return "One purchase is always one item; each level makes it cheaper (half at level 1, a third at level 2, never under a third). Robot batches don't change."
     if path == "duration":
         if g["id"] == "v_shotgun": return "The Shotgun holds more shells."
         if g["vanilla"]: return "It lasts longer. The vanilla time comes from the game, so the table shows how many times longer it is."

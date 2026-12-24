@@ -33,7 +33,7 @@ namespace CompanyRnD
                 case "effect": return word == "stronger" || word == "damage" || word == "power" || word == "level";
                 case "duration": return word == "longer" || word == "lasts" || word == "uses" || word == "duration";
                 case "cooldown": return word == "faster" || word == "speed" || word == "shots" || word == "cooldown";
-                case "yield": return word == "more" || word == "amount" || word == "yield";
+                case "yield": return word == "price" || word == "cheaper" || word == "more" || word == "amount" || word == "yield";
             }
             return false;
         }

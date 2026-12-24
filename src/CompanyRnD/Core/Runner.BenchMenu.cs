@@ -41,7 +41,7 @@ namespace CompanyRnD
                 Add("unlock", $"Unlock {g.Name}");
                 Add("effect", $"{g.Name}: {(g.Battery > 0 ? "more damage" : "stronger")}");
                 Add("duration", $"{g.Name}: {(g.Look != null ? "more uses" : "lasts longer")}");
-                Add("yield", $"{g.Name}: more at a time");
+                Add("yield", $"{g.Name}: cheaper ({Research.Price(g, Store.S.Progress(g.Id))} credits now)");
                 Add("cooldown", $"{g.Name}: {(g.Battery > 0 ? "more shots per charge" : "recharges faster")}");
             }
             return list.OrderBy(o => o.Item2 == "unlock" ? 0 : 1).ToList();

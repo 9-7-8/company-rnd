@@ -135,7 +135,7 @@ namespace CompanyRnD
                         : g.Vanilla != null ? "how much longer each level makes it last (normally +50%)"
                         : "how many more uses each level adds (normally +2; unlimited after 11 normal levels' worth)";
                     break;
-                case "yield": what = "how many more you get at a time per level (normally +1)"; break;
+                case "yield": what = "how much each price level lowers the price of one (normally level n costs 1/(1+n) of the price: half, a third; never under a third)"; break;
                 default:
                     what = g.Battery > 0 ? "how much less battery a shot uses per level (normally 25% less)"
                         : g.Vanilla != null ? "how much faster each level makes it (normally 20% less time)"

@@ -123,8 +123,8 @@ namespace CompanyRnD
             {
                 p.YieldCopies++;
                 int need = CopiesNeeded(g.Id, "yield", p.YieldLevel + 1);
-                if (p.YieldCopies >= need) { p.YieldLevel++; p.YieldCopies = 0; what = $"{g.Name} now comes {AtATime(g, p)} at a time"; }
-                else what = $"{g.Name} yield: {p.YieldCopies}/{need} samples toward +{p.YieldLevel + 1}";
+                if (p.YieldCopies >= need) { p.YieldLevel++; p.YieldCopies = 0; what = $"{g.Name} now costs {Price(g, p)} credits"; }
+                else what = $"{g.Name} price: {p.YieldCopies}/{need} samples toward the next drop";
             }
             else if (pr.Track == "cooldown")
             {

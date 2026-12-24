@@ -43,7 +43,7 @@ namespace CompanyRnD
 
         /// <summary>0.20.2 (the owner, 2026-12-23: "should only show research projects you still have left available to
         /// research"): the projects this item can still start that no bench is researching right now. Finished unlocks and
-        /// tracks at their cap are already out (Research.CanResearch); repeatable ones (more at a time, robot repairs) stay.</summary>
+        /// tracks at their cap are already out (Research.CanResearch); repeatable ones (robot repairs) stay; 0.20.3: the price track stops at its floor like a cap.</summary>
         internal static List<string> LeftToResearch(string itemName)
         {
             var busy = new HashSet<(string, string)>();

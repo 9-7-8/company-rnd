@@ -91,7 +91,7 @@ The [Broken robot](Item-Broken-robot.md) is never sold, because it repairs into 
 3. The finished gear appears on the bench on the deadline day. If you start on the deadline day, it's ready on the next one.
 4. Look at the package and press **E** to take one. A bench can hold more than one kind of gear, but only offers one kind at a time.
 
-- **How many:** one for each player in the lobby, plus one for each yield level if the gear has a yield path. This is counted when the gear is finished.
+- **How many:** one for each player in the lobby. This is counted when the gear is finished. (Before 0.20.3 the yield path added one per level; it's the price path now and lowers the store price instead.)
 - The robot makes another batch every quota until you stop it. Stopping cancels the current batch, but keeps any gear already on the bench.
 - Finished gear stays on the bench until someone takes it.
 - Usable gear and weapons appear at your feet. The Company Shotgun comes loaded; more shells are the Shotgun Shells research.

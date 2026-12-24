@@ -50,8 +50,8 @@ namespace CompanyRnD
                 return string.Join(", ", parts);
             }
             if (g.Battery > 0) return $"{d}, {Weapons.Shots(g, p.CooldownLevel)} shots per charge";
-            if (g.SpawnItem != null) return Research.AtATime(g, p) > 1 ? $"{d}, {Research.AtATime(g, p)} at a time" : d;
-            if (g.Look != null) return $"{d}, {Research.UsesName(g.Id, p.DurationLevel)}, {Research.AtATime(g, p)} at a time, {Research.CooldownFor(g, p.CooldownLevel):0.#} s recharge";
+            if (g.SpawnItem != null) return d;
+            if (g.Look != null) return $"{d}, {Research.UsesName(g.Id, p.DurationLevel)}, {Research.CooldownFor(g, p.CooldownLevel):0.#} s recharge";
             return $"{d}, permanent for the whole crew";
         }
 

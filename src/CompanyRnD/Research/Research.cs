@@ -56,15 +56,22 @@ namespace CompanyRnD
                 case "effect": return g.MaxEffect == 0 || Rules.Effect(g.Id, p.EffectLevel) < g.MaxEffect;
                 case "duration": return g.Vanilla != null || Rules.Steps(g.Id, "duration", p.DurationLevel) < Permanent;
                 case "cooldown": return g.Vanilla != null || g.Battery > 0 || CooldownFor(g, p.CooldownLevel) > 1f;
-                default: return true; // yield: no cap, each step just costs more
+                default: return PriceShare(g.Id, p.YieldLevel) > PriceFloor + 0.0001f; // price: until it reaches its floor
             }
         }
 
         public const int Permanent = 11; // duration steps after which gear lasts for good (or never runs out of uses)
 
-        /// <summary>How many come at a time when ordering usable gear (or ready-made items).</summary>
-        public static int AtATime(GearDef g, GearProgress p) => 1 + ExtraYield(g.Id, p.YieldLevel);
-        static int ExtraYield(string gearId, int level) => Rules.Whole(Rules.Steps(gearId, "yield", level));
+        /// <summary>0.20.3 (the owner, 2026-12-23: "Instead of one purchase getting more armors, the price of one armor should
+        /// just drop instead"): the "yield" track no longer gives more items per purchase; one purchase is always one item, and
+        /// each level makes that item cheaper. A level is worth what it was before, per item: level n used to give 1 + n items
+        /// for the price of one (default gain), so the price of one is now 1 / (1 + n) of the list price (50%, 33%, ...), which
+        /// is how saves researched before keep what they paid for. Never under <see cref="PriceFloor"/>.</summary>
+        public static float PriceShare(string gearId, int level) => Mathf.Max(PriceFloor, 1f / (1f + Rules.Steps(gearId, "yield", level)));
+        /// <summary>A third of the list price: what two levels give at the default gain, so a save researched up to level 2 pays
+        /// exactly what each item used to cost it. Lower and the money side of "money buys gear" (0.20.0) stops mattering: the
+        /// cheapest gear would cost a few credits. Saves past level 2 (they paid a quarter or less per item) stop at a third.</summary>
+        public const float PriceFloor = 1f / 3f;
 
         /// <summary>Seconds between uses of a usable item: 30% shorter per level, never under 1 s (TECH-TREE L3).</summary>
         public static float CooldownFor(GearDef g, int level) => Mathf.Max(1f, (g?.Cooldown ?? 10f) * Mathf.Pow(0.7f, Rules.Steps(g?.Id, "cooldown", level)));
@@ -79,12 +86,18 @@ namespace CompanyRnD
         static string QuotasName(int quotas) =>
             quotas <= 0 ? "one moon" : quotas == 1 ? "one quota" : quotas < Permanent ? $"{quotas} quotas" : "permanent";
 
-        public static int Price(GearDef g, GearProgress p) =>
-            Mathf.RoundToInt(g.BasePrice * (1 + 0.5f * Rules.Steps(g.Id, "duration", p.DurationLevel)) * Rules.Current.Price);
+        /// <summary>What one costs now: the list price, made cheaper by the price research (0.20.3).</summary>
+        public static int Price(GearDef g, GearProgress p) => PriceAt(g, p, p.YieldLevel);
+        static int PriceAt(GearDef g, GearProgress p, int priceLevel) =>
+            Mathf.RoundToInt(ListPrice(g, p) * (Catalog.Has(g, "yield") ? PriceShare(g.Id, priceLevel) : 1f));
+        /// <summary>The price before the price research (longer-lasting gear costs more; the config's PriceMultiplier).</summary>
+        public static float ListPrice(GearDef g, GearProgress p) =>
+            g.BasePrice * (1 + 0.5f * Rules.Steps(g.Id, "duration", p.DurationLevel)) * Rules.Current.Price;
 
-        /// <summary>How many a production run makes: one per player in the lobby (TECH-TREE P1).</summary>
+        /// <summary>How many a production run makes: one per player in the lobby (TECH-TREE P1). 0.20.3: the price research
+        /// doesn't add to it (robots make gear for free, so a cheaper price changes nothing there).</summary>
         public static int Yield() => Mathf.Max(1, StartOfRound.Instance != null ? StartOfRound.Instance.connectedPlayersAmount + 1 : 1);
-        public static int Yield(string gearId) { var g = Catalog.Get(gearId); return Yield() + (g != null && Catalog.Has(g, "yield") ? ExtraYield(gearId, Store.S.Progress(gearId).YieldLevel) : 0); }
+        public static int Yield(string gearId) => Yield();
 
         /// <summary>What researching this track changes, in plain words, now -> after (the user, 2026-11-27: labels like
         /// "effect" didn't say what they meant). Also how many copies of the item it takes.</summary>
@@ -94,7 +107,7 @@ namespace CompanyRnD
             if (track == "unlock") return Catalog.IsPassive(g) ? g.Effect + " Permanent for the whole crew once researched." : g.Effect;
             var p = Store.S.Progress(g.Id);
             int level, have;
-            string label;
+            string label, unit = "";
             Func<int, string> at;
             switch (track)
             {
@@ -113,7 +126,8 @@ namespace CompanyRnD
                     break;
                 case "yield":
                     level = p.YieldLevel; have = p.YieldCopies;
-                    label = "How many you get per purchase or production run: "; at = l => (1 + ExtraYield(g.Id, l)).ToString();
+                    // 0.20.3: "Armor: 60 -> 45 credits", one item per purchase
+                    label = $"{g.Name} price: "; unit = " credits"; at = l => PriceAt(g, p, l).ToString();
                     break;
                 case "cooldown":
                     level = p.CooldownLevel; have = p.CooldownCopies;
@@ -127,14 +141,14 @@ namespace CompanyRnD
             // with a small gain, a step can change nothing you'd notice yet: say how many it takes
             int steps = 1;
             while (steps < 50 && at(level + steps) == now) steps++;
-            string text = steps == 1 ? $"{label}{now} -> {at(level + 1)}"
-                : steps < 50 ? $"{label}{now} -> {at(level + steps)} after {steps} steps"
-                : $"{label}{now} (a very small step)";
+            string text = steps == 1 ? $"{label}{now} -> {at(level + 1)}{unit}"
+                : steps < 50 ? $"{label}{now} -> {at(level + steps)}{unit} after {steps} steps"
+                : $"{label}{now}{unit} (a very small step)";
             int need = CopiesNeeded(g.Id, track, track == "effect" ? level : level + 1);
             return need > 1 ? $"{text} ({have}/{need} copies so far)" : text;
         }
 
         public static string TrackName(string t) => t == "unlock" ? "unlock" : t == "effect" ? "improve effect" : t == "repair" ? "repair"
-            : t == "yield" ? "improve yield" : t == "cooldown" ? "improve cooldown" : "improve duration";
+            : t == "yield" ? "lower price" : t == "cooldown" ? "improve cooldown" : "improve duration";
     }
 }

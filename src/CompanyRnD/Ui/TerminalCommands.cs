@@ -82,7 +82,7 @@ namespace CompanyRnD
             if (term.groupCredits < total) return Node($"You can't afford that.\n{amount} x {entry.Name} costs ${total}. You have ${term.groupCredits}.");
             order = new Request { Type = "buy", GearId = entry.Id, Value = amount, Slot = total };
             int pieces = entry.Items.Count * amount;
-            confirmNode = Node($"Order {amount} x {entry.Name}?\nTotal: ${total} of your ${term.groupCredits}.\n{entry.About}\n"
+            confirmNode = Node($"Order {amount} x {entry.Name}?\nTotal: ${total} of your ${term.groupCredits} ({entry.PriceText} each).\n{entry.About}\n"
                 + $"{pieces} item{(pieces == 1 ? "" : "s")}, delivered by dropship.\n\nPlease CONFIRM or DENY.");
             return confirmNode;
         }
@@ -102,7 +102,7 @@ namespace CompanyRnD
             if (all.Count == 0) return "";
             StoreSectionsLink.Sort(all); // with Store Sections: each line in its section (0.19.6)
             var sb = new StringBuilder("\n");
-            foreach (var e in all) sb.Append($"\n* {e.Name}  //  Price: ${e.Price}" + (e.Items.Count > 1 ? $"  ({e.Items.Count} items)" : "") + "  (Company R&D)");
+            foreach (var e in all) sb.Append($"\n* {e.Name}  //  Price: {e.PriceText}" + "  (Company R&D)");
             return sb.ToString();
         }
 
@@ -198,7 +198,7 @@ namespace CompanyRnD
             var all = Shop.Entries();
             foreach (var e in all)
             {
-                sb.AppendLine($"* {e.Name}  ${e.Price}" + (e.Items.Count > 1 ? $"  ({e.Items.Count} items)" : ""));
+                sb.AppendLine($"* {e.Name}  {e.PriceText}");
                 sb.AppendLine($"  {e.About}");
             }
             if (all.Count == 0) sb.AppendLine("Nothing for sale yet. Unlock gear by researching scrap at a bench.");

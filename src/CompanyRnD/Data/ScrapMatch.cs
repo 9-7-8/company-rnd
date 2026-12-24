@@ -52,7 +52,7 @@ namespace CompanyRnD
             if (g.Id == "robot") return true;
             if (g.Requires != null) return false;
             if (g.Vanilla != null) return g.VTracks.Any(t => Catalog.Has(g, t));
-            return (g.MaxEffect == 0 && Catalog.Has(g, "effect")) || Catalog.Has(g, "yield") || (g.Battery > 0 && Catalog.Has(g, "cooldown"));
+            return (g.MaxEffect == 0 && Catalog.Has(g, "effect")) || (g.Battery > 0 && Catalog.Has(g, "cooldown")); // 0.20.3: the price track stops at its floor
         }
 
         /// <summary>Gear this scrap feeds only because of its closest match (empty if it doesn't need one).</summary>

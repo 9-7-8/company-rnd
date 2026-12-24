@@ -254,7 +254,7 @@ namespace CompanyRnD
             var entry = Shop.Entries().FirstOrDefault(e => e.Id == g.Id);
             Check("store: lists unlocked gear, and finds it by name", () => entry == null ? "not listed"
                 : !Shop.Find(g.Name.Substring(0, 5)).Any(e => e.Id == g.Id) ? "not found by the start of its name"
-                : entry.Items.SequenceEqual(Enumerable.Repeat(g.Name, Research.AtATime(g, S.Progress(g.Id)))) ? null : "would deliver: " + string.Join(", ", entry.Items));
+                : entry.Items.Count == 1 && entry.Items[0] == g.Name && entry.Price == Research.Price(g, S.Progress(g.Id)) ? null : $"would deliver: {string.Join(", ", entry.Items)} for ${entry.Price}");
             Check("store: no passive upgrades, in CRD STORE or the game's own store", () =>
             {
                 var ours = Shop.Entries().Where(e => Kits.Passive.Any(k => k.Id == e.Id)).Select(e => e.Name).ToList();

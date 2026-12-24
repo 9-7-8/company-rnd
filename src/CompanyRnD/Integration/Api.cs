@@ -14,9 +14,18 @@ namespace CompanyRnD
         public static string[] GetCarriedGear(bool includeLocked) =>
             Carried().Where(g => includeLocked || Progress(g).Unlocked).Select(ItemName).Distinct().ToArray();
 
-        /// <summary>What CRD STORE charges now for this gear (or would, if it isn't unlocked yet), by item name. 0 if it
-        /// isn't carried gear.</summary>
+        /// <summary>The normal price of one of this gear (or what it would be, if it isn't unlocked yet), by item name: before
+        /// the crew's price research makes it cheaper, like a store item's price before a sale (0.20.3; Crew Expendable's draw
+        /// uses it). 0 if it isn't carried gear. What CRD STORE charges now is <see cref="GetStorePrice"/>.</summary>
         public static int GetPrice(string itemName)
+        {
+            var g = Carried().FirstOrDefault(x => ItemName(x) == itemName);
+            return g == null ? 0 : UnityEngine.Mathf.RoundToInt(Research.ListPrice(g, Progress(g)));
+        }
+
+        /// <summary>What CRD STORE charges now for one of this gear, after the price research (0.20.3), by item name. 0 if it
+        /// isn't carried gear. One purchase is always one item.</summary>
+        public static int GetStorePrice(string itemName)
         {
             var g = Carried().FirstOrDefault(x => ItemName(x) == itemName);
             return g == null ? 0 : Research.Price(g, Progress(g));

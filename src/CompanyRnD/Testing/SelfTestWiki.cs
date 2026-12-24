@@ -93,7 +93,7 @@ namespace CompanyRnD
             {
                 if (t == "effect") { if (l >= 1) d["effect"] = g.DescribeLevel != null ? g.DescribeLevel(Rules.Effect(g.Id, l)) : g.Effect; }
                 else if (t == "duration") d["duration"] = g.Id == "v_shotgun" ? VanillaUpgrades.Shells(l).ToString() : g.Vanilla != null ? VanillaUpgrades.Lasts(g, l).ToString("0.######") : Research.DurationName(g, l);
-                else if (t == "yield") d["yield"] = Research.AtATime(g, new GearProgress { YieldLevel = l });
+                else if (t == "yield") d["yield"] = Research.Price(g, new GearProgress { Unlocked = true, YieldLevel = l });   // 0.20.3: the price of one
                 else if (t == "cooldown") d["cooldown"] = g.Battery > 0 ? (object)Weapons.Shots(g, l) : g.Vanilla != null ? (double)VanillaUpgrades.TimeShare(g, l) : Research.CooldownFor(g, l);
                 // the pieces needed to reach this level from the one before
                 int first = t == "effect" ? 1 : 0;

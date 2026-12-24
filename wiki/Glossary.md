@@ -16,7 +16,7 @@
 | **Level** | How far you've got on a path. Effect starts at 1, and the others start at 0. |
 | **Effect path** | Makes something stronger, reach further or last longer once used. What it changes depends on the item. |
 | **Duration path** | Gives usable gear more uses, makes vanilla items last longer, or lets the Shotgun hold more shells. |
-| **Yield path** | Gives you more from each purchase and robot batch. |
+| **Price path** (was the yield path) | Makes one item cheaper in the store: level 1 is half the price, level 2 a third, and it never goes under a third. One purchase is always one item. |
 | **Cooldown path** | Makes something wait less, work faster or use less battery for each shot. |
 | **Tag** | A kind of scrap, such as `metal` or `light`. One item can have several tags, and you can use it in any recipe with one of them. |
 | **Match** | Any way an item fits a recipe, such as its name or tag. |
@@ -28,7 +28,7 @@
 | **Confirm** | Walking up to a robot with finished research and pressing **E**. The result is applied then. |
 | **Gain** | A host setting that changes how much each level gives you. It doesn't change the level saved by the mod. See [Settings](Settings.md). |
 | **Cost curve** | A host setting that changes how many pieces each step needs. |
-| **Batch**, or **production run** | What a robot has made when one making job finishes. It has one item for each player, plus any extra from yield. |
+| **Batch**, or **production run** | What a robot has made when one making job finishes. It has one item for each player. |
 | **(Stock)** | A copy of a vanilla item without upgrades of its own. You can only buy one if the host turns on `BuyStockVersion`. See [Upgrading vanilla items](Upgrading-Vanilla-Items.md) for an exception. |
 | **Quota** | How much the crew has to sell by the deadline. The mod uses the number of quotas you've met to time its jobs and effects. |
 | **Deadline day** | The last day of a quota, when the Company pays 100%. Research and batches finish when a deadline day starts. |

@@ -67,8 +67,8 @@ def compare(items, moons, game):
                         n["prices"] += 1
                         if r["price_credits"] != real["price"]: bad.append(f"{name} duration {lv}: {r['price_credits']} credits / {real['price']}")
                 if track == "yield":
-                    per = r.get("per_purchase", r.get("shotguns_per_purchase"))
-                    if per is not None and per != v: bad.append(f"{name} yield {lv}: {per} at a time / {v}")
+                    per = r.get("price_each")
+                    if per is not None and per != v: bad.append(f"{name} price {lv}: {per} credits / {v}")
 
     # What each real item can research, both ways. Robots aren't gear pages (the Robots page covers repairs).
     for name, w in items.items():

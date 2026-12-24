@@ -141,7 +141,10 @@ namespace CompanyRnD
                     Want("hushed level 3 (untouched)", Rules.Effect("hushed", 3), 3),
                     Want("lidar uses at duration 1, gain 0.5", GearUse.UsesFor("lidar", 1), 2),
                     Want("lidar wait at cooldown 1, gain 2", Research.CooldownFor(Catalog.Get("lidar"), 1), 7.35f),
-                    Want("lidars at a time at yield 1, gain 3", Research.AtATime(Catalog.Get("lidar"), new GearProgress { YieldLevel = 1 }), 4),
+                    Want("lidar price share at price level 1, gain 3 (stops at the floor)", Research.PriceShare("lidar", 1), Research.PriceFloor),
+                    Want("flare price share at price level 1 (normal gain)", Research.PriceShare("flare", 1), 0.5f),
+                    Want("flare price share at price level 5 (floor)", Research.PriceShare("flare", 5), 1f / 3f),
+                    Want("flare price research stops at the floor", Research.CanResearch(Catalog.Get("flare"), "yield") == (Research.PriceShare("flare", S.Progress("flare").YieldLevel) > Research.PriceFloor + 0.0001f) ? 1 : 0, 1),
                     Want("shotgun shells at duration 2, gain 2", VanillaUpgrades.Shells(2), 6));
             });
 

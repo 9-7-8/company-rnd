@@ -100,7 +100,7 @@ Enemies can still find you in other ways. Whether sound makes an enemy come afte
 
 ## Upgrade paths
 - **Duration and price:** each duration level adds 50% of the gear's **base** price. These are added together, not multiplied. `PriceMultiplier` then multiplies the total. It's rounded once at the end.
-- **Yield and price:** you get more from each purchase, but pay the same. Each robot batch gives you one for each player, plus your extra yield. The extra isn't multiplied by the number of players.
+- **Price path:** one purchase is always one item, and each level makes it cheaper: half the price at level 1, a third at level 2, never under a third. A longer-lasting item's higher price is lowered by the same share. Robot batches give one for each player, whatever the price level.
 - **Cooldown:** each usable gear level multiplies the wait by 0.7, but never below 1 second. Each vanilla cooldown level multiplies its time by 0.8. Each battery gun level multiplies the battery each shot uses by 0.75.
 - **Vanilla duration:** each level adds 50% of the normal time. For the Shotgun, it adds one shell instead.
 - **Duration and cooldown on usable gear:** duration gives you more uses, and cooldown makes the wait between them shorter. Neither one makes the effect itself last longer.

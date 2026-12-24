@@ -13,7 +13,10 @@ namespace CompanyRnD
         {
             public string Id, Name, About;
             public int Price;
-            public List<string> Items; // what one purchase delivers, by item name
+            public List<string> Items; // what one purchase delivers, by item name (0.20.3: always one item)
+            public int ListPrice;      // the price before the price research (0.20.3); the same as Price if none
+            /// <summary>"$45 (research: $60 -> $45)", or "$60".</summary>
+            public string PriceText => ListPrice > Price ? $"${Price} (research: ${ListPrice} -> ${Price})" : $"${Price}";
         }
 
         public const int MaxAmount = 10;
@@ -27,21 +30,17 @@ namespace CompanyRnD
                 if (g.Id == "robot" || g.Vanilla != null || Catalog.IsPassive(g)) continue; // passives are permanent once researched
                 var p = Store.S.Progress(g.Id);
                 if (!p.Unlocked) continue;
-                list.Add(new Entry { Id = g.Id, Name = g.Name, About = Catalog.Summary(g, p), Price = Research.Price(g, p), Items = ItemsFor(g, p) });
+                int price = Research.Price(g, p);
+                list.Add(new Entry { Id = g.Id, Name = g.Name, About = Catalog.Summary(g, p), Price = price, ListPrice = Mathf.Max(price, Mathf.RoundToInt(Research.ListPrice(g, p))), Items = ItemsFor(g) });
             }
             foreach (var s in VanillaUpgrades.Stock)
-                list.Add(new Entry { Id = "stock:" + s.name, Name = s.name, About = "Without your upgrades.", Price = s.price, Items = new List<string> { s.name } });
+                list.Add(new Entry { Id = "stock:" + s.name, Name = s.name, About = "Without your upgrades.", Price = s.price, ListPrice = s.price, Items = new List<string> { s.name } });
             return list;
         }
 
-        static List<string> ItemsFor(GearDef g, GearProgress p)
-        {
-            var one = new List<string>();
-            if (g.SpawnItem != null) one.Add(g.SpawnItem);
-            else one.Add(UsableItems.IsItemGear(g.Id) ? g.Name : Kits.NameFor(g));
-            int n = Catalog.Has(g, "yield") ? Research.AtATime(g, p) : 1;
-            return Enumerable.Repeat(one, n).SelectMany(x => x).ToList();
-        }
+        /// <summary>One purchase is one item (0.20.3: the price research makes it cheaper instead of giving more).</summary>
+        static List<string> ItemsFor(GearDef g) =>
+            new List<string> { g.SpawnItem ?? (UsableItems.IsItemGear(g.Id) ? g.Name : Kits.NameFor(g)) };
 
         /// <summary>Entries matching what was typed: an exact name, else names starting with it, else names containing it.</summary>
         public static List<Entry> Find(string typed)
