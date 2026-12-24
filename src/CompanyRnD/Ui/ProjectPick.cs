@@ -70,7 +70,7 @@ namespace CompanyRnD
 
             // the projects that may be named: those CRD PROJECTS shows, and whatever the scrap on a bench feeds
             var v = ProjectsPage.Look();
-            var pool = v.Visible.Concat(benches.SelectMany(i => Catalog.GearFedBy(robots[i].Current.InputItem)))
+            var pool = v.Visible.Concat(benches.SelectMany(i => KeyResearch.FedBy(robots[i].Current.InputItem)))
                 .Where(g => g.Id != "robot").Distinct().ToList();
             string stat = null;
             var found = Match(pool, q);
@@ -180,7 +180,7 @@ namespace CompanyRnD
             var robots = Store.S.Robots;
             var g = found[0];
             var name = ProjectsPage.Heading(g);
-            if (benches.Any(i => Catalog.Feeds(g, robots[i].Current.InputItem)))
+            if (benches.Any(i => KeyResearch.Feeds(g, robots[i].Current.InputItem)))
             {
                 if (!ProjectsPage.RequirementOk(g)) return $"{name} needs {Catalog.Get(g.Requires)?.Name ?? g.Requires} first.";
                 return $"{name} can't be researched any further now\n(at its limit, or turned off).";

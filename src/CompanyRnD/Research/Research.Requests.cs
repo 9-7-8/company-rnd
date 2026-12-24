@@ -30,7 +30,7 @@ namespace CompanyRnD
                     if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
                     var robot = S.Robots[r.Robot];
                     var g = Catalog.Get(r.GearId);
-                    if (robot.Busy || g == null || Weapons.IsCopy(r.Item) || !Catalog.Feeds(g, r.Item)) return; // not our own weapons: robots make those for free
+                    if (robot.Busy || g == null || Weapons.IsCopy(r.Item) || !KeyResearch.Feeds(g, r.Item)) return; // not our own weapons: robots make those for free
                     // 0.20.0: nothing bought in a store, and no money scrap (the host checks the exact item handed in)
                     if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(r.NetId, out var handed))
                     {
@@ -69,7 +69,7 @@ namespace CompanyRnD
                     var robot = S.Robots[r.Robot];
                     var pr = robot.Current;
                     var g = Catalog.Get(r.GearId);
-                    if (pr == null || !pr.CancelAllowed || g == null || !Catalog.Feeds(g, pr.InputItem)) return;
+                    if (pr == null || !pr.CancelAllowed || g == null || !KeyResearch.Feeds(g, pr.InputItem)) return;
                     if (!CanResearch(g, r.Track)) return;
                     pr.GearId = g.Id; pr.Track = r.Track;
                     TestLog.Log("RESEARCH", $"retarget robot={r.Robot} gear={g.Id} track={r.Track}");

@@ -14,7 +14,7 @@ namespace CompanyRnD
 
         /// <summary>Would this kind of item be research scrap, whatever its own history (bought or found)?</summary>
         internal static bool KindResearchable(GrabbableObject held) =>
-            held != null && !(held is GearItem) && !(held is KitItem) && !Weapons.IsCopy(held.itemProperties.itemName) && !(held is RagdollGrabbableObject) && (held.itemProperties.isScrap || Catalog.GearFedBy(held.itemProperties.itemName).Any());
+            held != null && !(held is GearItem) && !(held is KitItem) && !Weapons.IsCopy(held.itemProperties.itemName) && !(held is RagdollGrabbableObject) && (held.itemProperties.isScrap || KeyResearch.IsKey(held) || Catalog.GearFedBy(held.itemProperties.itemName).Any());
 
         /// <summary>Every project this item could start, in a sensible order: unlocks first.</summary>
         static List<(GearDef g, string track, string label)> Options(string itemName, Project onBench)
@@ -26,7 +26,8 @@ namespace CompanyRnD
         internal static List<(GearDef g, string track, string label)> Options(string itemName)
         {
             var list = new List<(GearDef, string, string)>();
-            foreach (var g in Catalog.GearFedBy(itemName))
+            // 0.20.6: a key also goes to every project already started (KeyResearch)
+            foreach (var g in KeyResearch.FedBy(itemName))
             {
                 if (g.Id == "robot") { list.Add((g, "repair", "Repair into a new robot")); continue; }
                 void Add(string track, string label) { if (Research.CanResearch(g, track)) list.Add((g, track, label)); }

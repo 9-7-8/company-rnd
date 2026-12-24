@@ -55,6 +55,7 @@ Shovel, kitchen knife, flashlights, shotgun (more shells, more damage, faster re
 - **"Need more weapons in Lethal Company":** a hammer, grenades, mines, an SMG and three ray guns.
 - **"How do I buy a shotgun or knife in Lethal Company?":** research them once, then the terminal's STORE (and CRD STORE) sells them with no limit.
 - **"Can't find the scrap I need to research":** buy it with CRD SCRAP on the terminal; it comes on the dropship at the Company.
+- **Keys are research:** a key found on a moon can go to any project you've already started (one sample, like any scrap). Bought keys don't count.
 - **"Credits shouldn't buy progression":** money buys gear, scrap buys progression. Anything bought from a store can't be researched (CRD SCRAP's scrap still can), money like silver bars and chip bags never counts, and the ship's upgrades (Teleporter, Inverse Teleporter, Signal Translator, Loud Horn, and the Gold Store's upgrades with LCGoldScrapMod) are researched instead of bought.
 - **"Want progression like Lategame Upgrades, but earned with scrap":** researched upgrades are permanent and work for the whole crew. It's tested alongside Lategame Upgrades, and similar effects stack.
 - **"Modded scrap is useless besides selling":** popular scrap mods have hand-picked research uses, and all other modded scrap gets uses from its name.

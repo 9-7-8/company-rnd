@@ -32,7 +32,7 @@ namespace CompanyRnD
         /// <summary>The tip's text for this item, or null if it researches nothing (gear, kits, bodies, nothing left to research).</summary>
         internal static string TipFor(GrabbableObject item)
         {
-            if (!Runner.Researchable(item) || !item.itemProperties.isScrap) return null; // scrap only (her words: "pick up a piece of scrap")
+            if (!Runner.Researchable(item) || (!item.itemProperties.isScrap && !KeyResearch.IsKey(item))) return null; // scrap only (the owner's words: "pick up a piece of scrap"), and keys (0.20.6)
             var names = LeftToResearch(item.itemProperties.itemName);
             if (names.Count == 0) return null; // 0.20.2: nothing left for it: no tip at all
             return Plugin.Config2.PickupTipProjects.Value ? $"This can be used for {List(names)}." : "This can be researched.";

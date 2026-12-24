@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.6 (2026-12-23, released as a pre-release; code only, not run in the game yet)
+- **Keys can be researched into any project you've started** (the owner, 2026-12-23: "to make keys more useful"). Hold a key at a bench and it can go to any project with at least one level: gear that's unlocked, or a vanilla item with an upgrade researched. Pick the project with [R] as usual, or `CRD PICK`. Works for the game's Key and other mods' keys (any KeyItem).
+- **One key is one sample**, like any other piece of scrap: research counts samples, not credits, so a key moves a track one step (or one copy toward a step that takes several copies), the same as the scrap that track normally takes. Its scrap value doesn't change that.
+- Projects at level 0 still need their own scrap (a key can't unlock gear, but still feeds whatever it fed before). Tracks at their cap are left out, and a key **bought in a store can't be researched**, like any bought item.
+- The "Research this!" pick-up tip for a key lists the started projects that aren't finished yet.
+- Opening locked doors with a key is unchanged.
+
 ## 0.20.5 (2026-12-23, released as a pre-release; code only, not run in the game yet)
 - **Safe traps spare the Masked, exactly as they spare players** (the owner's pick, 2026-12-23, with Extermination Crew 0.4.44 treating the Masked like players). A Safe Turret never aims at or hurts a Masked, a Safe Landmine doesn't go off under one and its blast spares it, a Safe Spike Trap neither slams for nor crushes one, and the safe modded traps (Big Bertha, Seamine, banana peels, corrosion) leave them alone. Fair AI's turrets and mines follow this at safe traps too. Traps nobody made safe still treat the Masked as players (Extermination Crew does that part).
 - Needs Extermination Crew 0.4.44 or later with its `Masked like players` / `SafeTrapsSpareMasked` setting on (the default; the host's value counts). Without it, the Masked are monsters to the safe traps, as before.
