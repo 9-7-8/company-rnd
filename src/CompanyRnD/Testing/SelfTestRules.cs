@@ -63,7 +63,8 @@ namespace CompanyRnD
             });
 
             Check("config: the defaults change nothing", () => First(
-                Want("items off", Rules.Current.OffGear.Count + Rules.Current.OffItems.Count, 0),
+                // other mods' projects (their own settings decide) and projects another mod turned off or hid don't count (0.20.11)
+                Want("items off", Rules.Current.OffGear.Count(id => !OtherMods.Foreign.Contains(id) && !Rules.OffByAMod(id)) + Rules.Current.OffItems.Count, 0),
                 Want("changed gains and costs", Rules.Current.Gain.Count + Rules.Current.Cost.Count, 0),
                 Want("plating level 3", Rules.Effect("plating", 3), 3),
                 Want("recall level 5 (caps at 2)", Rules.Effect("recall", 5), 2),
@@ -144,9 +145,25 @@ namespace CompanyRnD
                     Want("lidar price share at price level 1, gain 3 (stops at the floor)", Research.PriceShare("lidar", 1), Research.PriceFloor),
                     Want("flare price share at price level 1 (normal gain)", Research.PriceShare("flare", 1), 0.5f),
                     Want("flare price share at price level 5 (floor)", Research.PriceShare("flare", 5), 1f / 3f),
-                    Want("flare price research stops at the floor", Research.CanResearch(Catalog.Get("flare"), "yield") == (Research.PriceShare("flare", S.Progress("flare").YieldLevel) > Research.PriceFloor + 0.0001f) ? 1 : 0, 1),
+                    FlareStopsAtFloor(),
                     Want("shotgun shells at duration 2, gain 2", VanillaUpgrades.Shells(2), 6));
             });
+
+            // 0.20.11: unlocked here, whatever the save had (a locked Flare Pack can't be researched at all, so the old check
+            // failed on a save where it wasn't unlocked yet)
+            string FlareStopsAtFloor()
+            {
+                var g = Catalog.Get("flare"); var p = S.Progress("flare");
+                bool unlocked = p.Unlocked; int was = p.YieldLevel;
+                try
+                {
+                    p.Unlocked = true;
+                    p.YieldLevel = 1; bool above = Research.CanResearch(g, "yield");   // half price: one more level to go
+                    p.YieldLevel = 2; bool atFloor = Research.CanResearch(g, "yield"); // a third: the floor
+                    return First(above ? null : "flare price research is closed at half price", atFloor ? "flare price research goes on past the floor" : null);
+                }
+                finally { p.Unlocked = unlocked; p.YieldLevel = was; }
+            }
 
             CheckWith("config: caps can be reached at any gain", () =>
             {
@@ -309,7 +326,8 @@ namespace CompanyRnD
 
             CheckWith("config: every description reads properly at odd gains", () =>
             {
-                foreach (var g in Catalog.Gear)
+                // other mods' projects have no per-item settings (OtherMods.Foreign); they're still read below, at their gains
+                foreach (var g in Catalog.Gear.Where(x => !OtherMods.Foreign.Contains(x.Id)))
                     foreach (var t in Rules.ConfigTracks(g)) SetFor(g.Id, char.ToUpperInvariant(t[0]) + t.Substring(1) + "Gain", 0.37f);
                 foreach (var g in Catalog.Gear.Where(x => x.Id != "robot"))
                     for (int level = 1; level <= 6; level++)

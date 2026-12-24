@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.11 (2026-12-24, released as a pre-release; code only, not run in the game yet)
+- **Self-test only: three config checks no longer fail in a pack with other mods** (pack run, 2026-12-24: 274 pass, 3 fail). Nothing changes in play.
+  - "The defaults change nothing" no longer counts projects that other mods add and turn off through their own settings (Pegasus's two homing projects are off unless its FlyBackToShip / FlyToMainEntrance say CompanyRnD), or projects another mod turned off or hid. Company R&D's own settings still have to leave everything on.
+  - "Flare price research stops at the floor" now unlocks the Flare Pack for the check (a locked one can't be researched at all, so on a save where it wasn't unlocked the check failed) and checks both sides: open at half price, closed at a third.
+  - "Every description reads properly at odd gains" no longer tries to set gains on other mods' projects (Pegasus's Saddlebag has no per-item settings, like every project another mod adds); their descriptions are still checked.
+
 ## 0.20.10 (2026-12-23, released as a pre-release; code only, not run in the game yet)
 - **Fixed: typing just "freeze" (or "freeze 2") opened the moons page instead of ordering the Freeze Ray** (pack D35). LethalLevelLoader adds a FILTER word for every moon tag (FREE, PAID, VALLEY, CANYON, ...), and the game takes such a word for any longer word that starts with it, so "freeze" became FILTER FREE. Such a cut-down match no longer beats a Company R&D name; typing the filter word itself (`free`, `fre`, `filter free`) still filters the moons. 0.20.7 already fixed the whole name ("freeze ray").
 

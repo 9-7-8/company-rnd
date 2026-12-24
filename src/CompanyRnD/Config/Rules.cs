@@ -173,6 +173,9 @@ namespace CompanyRnD
             if (wasHidden != why.Count > 0) LocalChanged();
         }
 
+        /// <summary>Another mod turned this project off (Api.TurnOff) or hid it (Api.HideProject): not this mod's own settings.</summary>
+        internal static bool OffByAMod(string id) => id != null && (offByMods.Contains(id) || hiddenByMods.ContainsKey(id));
+
         /// <summary>Why other mods hide this project (empty if none do).</summary>
         public static string[] HiddenReasons(string id) =>
             id != null && hiddenByMods.TryGetValue(id, out var why) ? why.ToArray() : new string[0];
