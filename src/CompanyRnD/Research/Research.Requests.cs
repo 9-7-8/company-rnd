@@ -174,7 +174,8 @@ namespace CompanyRnD
 #if DEBUG
                     if (!S.DebugUnlimited)
 #endif
-                    if (gi.UsesLeft != int.MaxValue) gi.UsesLeft = Mathf.Max(0, gi.UsesLeft - 1);
+                    // 0.20.2: the host's own use already counted on this very item (it's the same object here): not twice
+                    if (gi.UsesLeft != int.MaxValue && sender != NetworkManager.Singleton.LocalClientId) gi.UsesLeft = Mathf.Max(0, gi.UsesLeft - 1);
                     Net.NoticeAllRaw(new Reply { Type = "uses", NetId = nid, Slot = gi.UsesLeft });
                     return;
                 }

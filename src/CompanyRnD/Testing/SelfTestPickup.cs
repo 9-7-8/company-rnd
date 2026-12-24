@@ -18,11 +18,11 @@ namespace CompanyRnD
                 && ResearchHints.List(new List<string> { "A", "B", "C", "D" }) == "A, B and 2 more" ? null : "wrong wording");
             var p = P;
             var scrap = StartOfRound.Instance.allItemsList.itemsList.FirstOrDefault(i => i != null && i.isScrap && i.spawnPrefab != null && !i.twoHanded
-                && ResearchHints.Projects(i.itemName).Count > 0);
+                && ResearchHints.LeftToResearch(i.itemName).Count > 0);
             if (scrap == null) { Fail("pick-up tip", "no one-handed scrap that researches anything"); yield break; }
             var cfg = Plugin.Config2;
             cfg.PickupTip.ConfigFile.SaveOnConfigSet = false; // only for this run, not in the profile's settings file
-            var want = ResearchHints.List(ResearchHints.Projects(scrap.itemName));
+            var want = ResearchHints.List(ResearchHints.LeftToResearch(scrap.itemName));
             foreach (var (on, names) in new[] { (true, true), (true, false), (false, true) })
             {
                 cfg.PickupTip.Value = on; cfg.PickupTipProjects.Value = names;

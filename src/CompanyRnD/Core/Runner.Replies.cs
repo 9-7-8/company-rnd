@@ -51,7 +51,7 @@ namespace CompanyRnD
                         gi.UsesLeft = r.Slot;
                         gi.RefreshTips();
                         // someone who thought it had uses left (joined late, or was handed it) finds out it's empty
-                        if (r.Slot <= 0 && gi.playerHeldBy != null && gi.playerHeldBy == Local && Local.currentlyHeldObjectServer == gi) Local.DespawnHeldObject();
+                        if (r.Slot <= 0 && gi.playerHeldBy != null && gi.playerHeldBy == Local && Local.currentlyHeldObjectServer == gi && !UsedUp.Already(gi)) UsedUp.Take(Local, gi);
                     }
                 }
                 return;

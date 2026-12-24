@@ -8,7 +8,7 @@ namespace CompanyRnD
     /// text "This can be used for (project name), (second project if applicable)"), so you know at once whether to take it
     /// to a robot or sell it. Every pick-up, not on switching slots. PickupTip turns it off; PickupTipProjects off says only
     /// that it can be researched. With PickupTipOnlyAtCompany (the default, the owner 2026-12-23) it shows only at the Company
-    /// (Gordion): anywhere else a pick-up does no research lookup at all.</summary>
+    /// (Gordion): anywhere else a pick-up does no research lookup at all. 0.20.2: it lists only what is left to research.</summary>
     internal static class ResearchHints
     {
         internal const string Title = "Research this!";
@@ -33,13 +33,24 @@ namespace CompanyRnD
         internal static string TipFor(GrabbableObject item)
         {
             if (!Runner.Researchable(item) || !item.itemProperties.isScrap) return null; // scrap only (her words: "pick up a piece of scrap")
-            var names = Projects(item.itemProperties.itemName);
-            if (names.Count == 0) return null;
+            var names = LeftToResearch(item.itemProperties.itemName);
+            if (names.Count == 0) return null; // 0.20.2: nothing left for it: no tip at all
             return Plugin.Config2.PickupTipProjects.Value ? $"This can be used for {List(names)}." : "This can be researched.";
         }
 
         /// <summary>The projects this item can still start, by name, each once.</summary>
         internal static List<string> Projects(string itemName) => Runner.Options(itemName).Select(o => o.g.Name).Distinct().ToList();
+
+        /// <summary>0.20.2 (the owner, 2026-12-23: "should only show research projects you still have left available to
+        /// research"): the projects this item can still start that no bench is researching right now. Finished unlocks and
+        /// tracks at their cap are already out (Research.CanResearch); repeatable ones (more at a time, robot repairs) stay.</summary>
+        internal static List<string> LeftToResearch(string itemName)
+        {
+            var busy = new HashSet<(string, string)>();
+            var robots = Store.S?.Robots;
+            if (robots != null) foreach (var r in robots) if (r?.Current != null) busy.Add((r.Current.GearId, r.Current.Track));
+            return Runner.Options(itemName).Where(o => !busy.Contains((o.g.Id, o.track))).Select(o => o.g.Name).Distinct().ToList();
+        }
 
         /// <summary>"A", "A, B", or "A, B and 3 more".</summary>
         internal static string List(List<string> names) =>

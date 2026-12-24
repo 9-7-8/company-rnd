@@ -174,7 +174,7 @@ namespace CompanyRnD
             float yaw = p.gameplayCamera.transform.eulerAngles.y;
             var at = p.transform.position;
             Net.Send(new Request { Type = "setdown", Item = g.itemProperties.itemName, Value = g.scrapValue, NetId = g.NetworkObjectId, Pos = new[] { at.x, at.y, at.z, yaw } });
-            p.DespawnHeldObject();
+            UsedUp.Take(p, g); // 0.20.2: guarded, the hand is always freed
         }
 
         /// <summary>A trap that was set down from a packed-up item: packing it up again gives back the same value.</summary>

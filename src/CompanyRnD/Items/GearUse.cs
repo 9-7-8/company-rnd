@@ -98,7 +98,7 @@ namespace CompanyRnD
             if (it.UsesLeft != int.MaxValue) it.UsesLeft--;
             bool gone = it.UsesLeft <= 0;
             Net.Send(new Request { Type = "spend", Name = it.NetworkObjectId.ToString() }); // the host keeps the real count
-            if (gone) p.DespawnHeldObject();
+            if (gone) UsedUp.Take(p, it); // 0.20.2: once, and the hand is always freed (see UsedUp)
             switch (it.GearId)
             {
                 case "recall": Recall(p, lvl); break;

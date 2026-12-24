@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.2 (2026-12-23, released as a pre-release; code only, not run in the game yet)
+- **Fixed: using up gear could leave you unable to grab, drop, switch or use anything, even after dying, orbit and landing.** On the host, a piece of gear on its last use was taken out of the hand twice. The second time the game failed ("Object is not spawned") before it finished the throw, and the game never clears that, not even when you die or are revived. Used-up gear now leaves the hand exactly once, on every player's game, and if the game's own despawn fails or the item isn't spawned, the slot, the held item, the hand flags and the slot icon are cleared anyway.
+- **A safety net for stuck hands.** On every player's game, a hand or slot that points at an item that's destroyed or not spawned, or a throw that never finished with nothing in hand, is cleared after 2 seconds, and again on revive and on landing. This also frees players who are already stuck.
+- **Fixed: the host's gear used two uses per use.** The host's own uses were counted twice; now one use is one use for everyone.
+- **The "Research this!" pick-up tip lists only what's left to research.** Projects already finished and tracks at their cap are left out, and so are projects a robot is researching right now. Repeatable ones (more at a time, robot repairs) stay. If nothing is left for that item, there's no tip.
+
 ## 0.20.1 (2026-12-23, released as a pre-release; code only, not run in the game yet)
 - **Everything Company R&D sells is on the terminal's STORE, under the store's own headings.** With Store Sections, the Spore Bomb and Slime Trap are under EXPLOSIVES & TRAPS and the Shade Cloak and Music Box Decoy under UTILITY; there's no COMPANY R&D heading any more. Other mods' gear goes where Store Sections sorts it (Company Armor's under ARMOR, its Web cutters under TOOLS), or under OTHER if nothing fits. The "(stock)" copies (`BuyStockVersion`) are on STORE too. Gear isn't listed until it's researched.
 - **`BUY` and an item's whole name always orders Company R&D's line** unless the game sells something with exactly that name ("buy shovel (stock)" now orders the stock copy, not the game's shovel).
