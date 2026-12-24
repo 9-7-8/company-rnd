@@ -50,7 +50,7 @@ namespace CompanyRnD
 
         static void Clear()
         {
-            targets.Clear(); lastSeen.Clear(); nextShot.Clear(); done.Clear(); tamed.Clear(); peelUsed.Clear();
+            targets.Clear(); lastSeen.Clear(); nextShot.Clear(); done.Clear(); tamed.Clear(); peelUsed.Clear(); spared.Clear();
             turrets = new Turret[0]; mines = new Landmine[0];
             berthas = seamines = corrosions = new Component[0]; peels = writings = new GameObject[0];
         }
@@ -351,6 +351,7 @@ namespace CompanyRnD
 
                 if (patched) return;
                 patched = true;
+                FairAi(h);
                 try
                 {
                     var noPlayer = new HarmonyMethod(typeof(Modded), nameof(NoPlayerPrefix));
@@ -417,6 +418,82 @@ namespace CompanyRnD
                 __result = null;
                 return false;
             }
+        }
+
+        /// <summary>0.20.4: a Safe Turret never hurts a player, in any mode (detecting, charging, firing, berserk) and whoever
+        /// switched it on. Fair AI replaces Turret.Update with its own (its prefix always skips the game's) and checks for
+        /// players its own way, so the game's CheckForPlayersInLineOfSight above never runs there: a turret firing at a
+        /// monster shot the player standing in its line of fire. Two guards, on every player's game (each game damages only
+        /// its own player, from inside Turret.Update):
+        /// 1. While a Safe Turret's Update runs (our prefix runs first, before Fair AI's), the local player can't be damaged
+        ///    or killed, and the turret drops any player it was tracking.
+        /// 2. Fair AI's player check (TurretAIPatch.CheckForPlayersInLOS) sees no player at a Safe Turret, so it doesn't aim,
+        ///    charge or fire at players (FairAi below).</summary>
+        static int guarding;
+        static readonly HashSet<int> spared = new HashSet<int>();
+
+        [HarmonyPatch(typeof(Turret), "Update")]
+        [HarmonyPriority(Priority.First)]
+        [HarmonyBefore("GoldenKitten.FairAI")]
+        static class GuardTurretUpdate
+        {
+            static void Prefix(Turret __instance, out bool __state)
+            {
+                __state = Safe(__instance, TurretId);
+                if (!__state) return;
+                guarding++;
+                if (__instance.targetPlayerWithRotation != null) __instance.targetPlayerWithRotation = null;
+            }
+
+            static Exception Finalizer(Exception __exception, bool __state)
+            {
+                if (__state && guarding > 0) guarding--;
+                return __exception;
+            }
+        }
+
+        /// <summary>The local player isn't hurt while a Safe Turret's Update runs.</summary>
+        [HarmonyPatch]
+        static class NoTurretDamage
+        {
+            static IEnumerable<MethodBase> TargetMethods()
+            {
+                yield return AccessTools.Method(typeof(PlayerControllerB), nameof(PlayerControllerB.DamagePlayer));
+                yield return AccessTools.Method(typeof(PlayerControllerB), nameof(PlayerControllerB.KillPlayer));
+            }
+
+            [HarmonyPriority(Priority.First)]
+            static bool Prefix(PlayerControllerB __instance)
+            {
+                if (guarding <= 0) return true;
+                if (spared.Add(__instance.GetInstanceID()))
+                    Plugin.Log.LogInfo("Safe Turrets: a turret's shot at a player was stopped (it only shoots monsters).");
+                TestLog.Log("TRAP", "safeturret spared a player");
+                return false;
+            }
+        }
+
+        /// <summary>Fair AI (soft, by reflection; called once at start-up): its own player check sees no player at a Safe
+        /// Turret.</summary>
+        internal static void FairAi(Harmony h)
+        {
+            try
+            {
+                if (!Chainloader.PluginInfos.TryGetValue("GoldenKitten.FairAI", out var info) || info.Instance == null) return;
+                var patch = info.Instance.GetType().Assembly.GetType("TurretAIPatch");
+                var los = patch == null ? null : AccessTools.Method(patch, "CheckForPlayersInLOS", new[] { typeof(Turret), typeof(float), typeof(bool) });
+                if (los == null) { Plugin.Log.LogWarning("Safe Turrets: Fair AI's turret player check wasn't found; Safe Turrets still can't hurt players, but may aim at them."); return; }
+                h.Patch(los, prefix: new HarmonyMethod(typeof(SafeTraps), nameof(FairAiNoPlayer)) { priority = Priority.First });
+                Plugin.Log.LogInfo("Safe Turrets: Fair AI's turrets see no players once Safe Turrets is researched.");
+            }
+            catch (Exception e) { Plugin.Log.LogWarning("Safe Turrets: couldn't patch Fair AI's turret player check (Safe Turrets still can't hurt players): " + e.GetBaseException().Message); }
+        }
+
+        static bool FairAiNoPlayer(Turret __0, ref PlayerControllerB __result)
+        {
+            if (!Safe(__0, TurretId)) return true;
+            __result = null;
+            return false;
         }
 
         /// <summary>Players, their bodies and what they drop don't set off a Safe Landmine; monsters do (Tick, and

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.4 (2026-12-23, released as a pre-release; code only, not run in the game yet)
+- **Fixed: a Safe Turret could still shoot and kill a player.** With Fair AI installed (it's in the pack), Fair AI runs every turret with its own code and its own check for players, so the Safe Turrets research never got a say: a turret switched back on (for example with No Unfair Traps' hold-E switch) aimed at the player, and while it fired at a monster it also hit the player standing in its line of fire.
+- **Safe Turrets now means: turrets never target, damage or kill a player, in any mode** (watching, charging, firing or berserk), whoever switched them on. They still shoot monsters. The guard runs on every player's game, since each game applies the damage to its own player: while a Safe Turret runs, its shots can't hurt the local player, and a turret drops any player it was tracking. With Fair AI, its turrets also see no players at all, so they don't wind up or fire at you.
+- Before Safe Turrets is researched, turrets are as before (the game's, or Fair AI's).
+
 ## 0.20.3 (2026-12-23, released as a pre-release; code only, not run in the game yet)
 - **The "more at a time" research lowers the price instead.** One purchase is always one item now, on the terminal's STORE, CRD STORE and Store Sections' headings alike, and the dropship brings exactly what was ordered. Each level of that track (now called **price**, `PRICE` in CRD PROJECTS) makes one item cheaper: level 1 costs half the list price, level 2 a third, and it never goes under a third, so the track stops there at the default settings (with a smaller `YieldGain` it takes more, smaller steps).
 - **Saves keep what they researched.** A level is worth the same per item as before: at level 1 you used to get 2 for the price of one, now one costs half. Saves at level 3 or more (a quarter or less per item before) stop at a third, which keeps money worth something for gear ("money buys gear", 0.20.0). Nothing in the save changes; the level is read the new way.
