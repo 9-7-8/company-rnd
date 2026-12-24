@@ -183,8 +183,15 @@ namespace CompanyRnD
                 var buy = words.FirstOrDefault(k => k != null && k.word == "buy");
                 return buy?.compatibleNouns?.FirstOrDefault(c => c?.noun != null && Clash(c.noun.word))?.noun.word;
             }
-            return words.FirstOrDefault(k => k != null && Clash(k.word))?.word;
+            return words.FirstOrDefault(k => k != null && Clash(k.word) && !MoonFilterCut(k, first))?.word;
         }
+
+        /// <summary>0.20.10 (pack D35: "freeze" and "freeze 1" still went to the moons page): LethalLevelLoader makes a FILTER word
+        /// for every moon tag (FREE, PAID, VALLEY, CANYON, ...), and the game takes such a word for any longer word it starts
+        /// ("freeze" -> FREE, so FILTER FREE). That cut-down match doesn't beat one of our names; typing the filter word itself
+        /// (or less of it, "fre") still does.</summary>
+        static bool MoonFilterCut(TerminalKeyword k, string first) =>
+            !k.isVerb && k.word != null && k.defaultVerb != null && k.defaultVerb.word == "filter" && first.Length > k.word.Length;
 
         /// <summary>"crd scrap NAME [amount]" (5hf): the confirm page, or what's wrong.</summary>
         static TerminalNode OrderScrap(Terminal term, string what)

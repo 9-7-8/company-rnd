@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.20.10 (2026-12-23, released as a pre-release; code only, not run in the game yet)
+- **Fixed: typing just "freeze" (or "freeze 2") opened the moons page instead of ordering the Freeze Ray** (pack D35). LethalLevelLoader adds a FILTER word for every moon tag (FREE, PAID, VALLEY, CANYON, ...), and the game takes such a word for any longer word that starts with it, so "freeze" became FILTER FREE. Such a cut-down match no longer beats a Company R&D name; typing the filter word itself (`free`, `fre`, `filter free`) still filters the moons. 0.20.7 already fixed the whole name ("freeze ray").
+
 ## 0.20.9 (2026-12-23, released as a pre-release; code only, not run in the game yet)
 - **Carried weight stays true with Extermination Crew's drops.** Handing an item in at a research bench takes away the weight it really added: with Extermination Crew 0.4.38 or later installed, its `Api.WeightOf` (a monster's dropped scrap can weigh more or less than its Item says), found at run time; without it, the item's own weight, as before. The used-up safety net that adds up what's left in a player's hands uses the same weight.
 - **Fixed: the Hoarding Exoskeleton could leave weight behind after everything was dropped.** If the game emptied a player's hands during its update (death, dropping everything), the lighter-feeling share was added back as weight nothing carried. Now an empty-handed player carries nothing; the weight is also kept between the game's own limits.
