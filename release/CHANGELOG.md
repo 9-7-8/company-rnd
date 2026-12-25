@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.12 (2026-12-24, code only, not run in the game yet)
+- **Less memory held all session.** The robot paint data (12 MB) used to be read when the game started and kept until it closed. It is now read when a robot colour is first needed and let go as soon as the colours are painted; one of the three paint pictures (6 MB) is only loaded for that moment. Colours come out the same.
+- **Less work every frame and every two seconds.** Furniture left at the Company no longer has its parts worked out twice a frame on every moon (they are remembered for a second, and at once forgotten when you pick the piece up, place it or store it). The gear upgrade refresh walks the items once instead of six times. The robot paint check does nothing when there is nothing to paint.
+- The per-item numbers the upgrade refresh remembers are cleared in the main menu (they only grew).
+
 ## 0.20.11 (2026-12-24, released as a pre-release; code only, not run in the game yet)
 - **Self-test only: three config checks no longer fail in a pack with other mods** (pack run, 2026-12-24: 274 pass, 3 fail). Nothing changes in play.
   - "The defaults change nothing" no longer counts projects that other mods add and turn off through their own settings (Pegasus's two homing projects are off unless its FlyBackToShip / FlyToMainEntrance say CompanyRnD), or projects another mod turned off or hid. Company R&D's own settings still have to leave everything on.

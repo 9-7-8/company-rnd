@@ -76,6 +76,26 @@ namespace CompanyRnD
             return string.Join("/", parts);
         }
 
+        // ---------------- each piece's parts, remembered (0.20.12) ----------------
+        // Hold runs twice a frame for every piece standing at the Company, on every moon. Working out a piece's parts walks
+        // its hierarchy several times, so the answer is kept for a second, and dropped at once when the piece is released
+        // (picked up in build mode, placed, stored).
+        class Known { public PlaceableShipObject Piece; public List<Transform> Parts; public string[] Paths; public float Until; }
+        static readonly Dictionary<int, Known> known = new Dictionary<int, Known>();
+
+        static Known PartsOf(PlaceableShipObject p)
+        {
+            if (known.TryGetValue(p.unlockableID, out var k) && k.Piece == p && Time.time < k.Until && Alive(k.Parts)) return k;
+            var parts = Parts(p);
+            return known[p.unlockableID] = new Known { Piece = p, Parts = parts, Paths = parts.Select(PathOf).ToArray(), Until = Time.time + 1f };
+        }
+
+        static bool Alive(List<Transform> parts)
+        {
+            foreach (var t in parts) if (t == null) return false;
+            return true;
+        }
+
         // ---------------- every frame ----------------
         public static void Tick()
         {
@@ -151,12 +171,13 @@ namespace CompanyRnD
                 if (Build != null && Build.InBuildMode && Build.placingObject == p) continue; // being moved right now
                 if (pending.ContainsKey(d.Id)) continue;                                         // just placed: settling
                 if (p.parentObject != null) p.parentObject.enabled = !here; // stop it following the ship meanwhile
-                var parts = Parts(p);
+                var k = PartsOf(p);
+                var parts = k.Parts;
                 for (int i = 0; i < parts.Count; i++)
                 {
                     if (here)
                     {
-                        var pose = d.PoseFor(PathOf(parts[i]), i);
+                        var pose = d.PoseFor(k.Paths[i], i);
                         if (pose != null) parts[i].SetPositionAndRotation(new Vector3(pose[0], pose[1], pose[2]), Quaternion.Euler(pose[3], pose[4], pose[5]));
                     }
                     Show(parts[i].gameObject, here);
@@ -237,6 +258,7 @@ namespace CompanyRnD
         static void Release(PlaceableShipObject p)
         {
             if (p == null) return;
+            known.Remove(p.unlockableID);
             if (p.parentObject != null) p.parentObject.enabled = true;
             foreach (var t in Parts(p)) Show(t.gameObject, true);
         }

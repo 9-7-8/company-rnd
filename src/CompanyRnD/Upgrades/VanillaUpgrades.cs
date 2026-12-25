@@ -36,12 +36,17 @@ namespace CompanyRnD
         static readonly Dictionary<Item, float> batteryBase = new Dictionary<Item, float>();
         static readonly Dictionary<int, (float range, float intensity)> lightBase = new Dictionary<int, (float, float)>();
         static readonly Dictionary<int, float> numberBase = new Dictionary<int, float>();
-        static List<ExtensionLadderItem> ladders = new List<ExtensionLadderItem>();
+        static readonly List<ExtensionLadderItem> ladders = new List<ExtensionLadderItem>();
         static float nextRefresh;
+
+        /// <summary>No lobby (the main menu): every item is gone, so the numbers remembered per item go too (0.20.12; they
+        /// only ever grew, and an item's number can be given to a new item later). batteryBase stays: an Item is shared by
+        /// every lobby of the session, and so is the battery time written into it.</summary>
+        static void Forget() { lightBase.Clear(); numberBase.Clear(); ladders.Clear(); }
 
         public static void Tick()
         {
-            if (StartOfRound.Instance == null) return;
+            if (StartOfRound.Instance == null) { Forget(); return; }
             if (Time.time >= nextRefresh) { nextRefresh = Time.time + 2f; Refresh(); }
             // ladders stay up longer: their timer counts up, so let it run slower
             foreach (var l in ladders)
@@ -66,44 +71,57 @@ namespace CompanyRnD
                 item.batteryUsage = b * Lasts(g.Id);
                 TestLog.Log("UPGRADE", $"battery item=\"{item.itemName}\" seconds={item.batteryUsage:0} base={b:0}", 60f, "bat" + item.itemName);
             }
-            foreach (var s in Object.FindObjectsOfType<Shovel>())
-                if (s.itemProperties?.itemName == "Shovel") { s.shovelHitForce = Rules.Whole(EffectLevel(IdFor(s) ?? "v_shovel")); TestLog.Log("UPGRADE", $"shovel force={s.shovelHitForce} swing_time_share={TimeShare("v_shovel"):0.00}", 60f, "shovel"); }
-            foreach (var k in Object.FindObjectsOfType<KnifeItem>())
+            // one walk over the items for all six kinds (0.20.12: it was a walk of the whole scene per kind)
+            ladders.Clear();
+            foreach (var o in Object.FindObjectsOfType<GrabbableObject>())
             {
-                var id = IdFor(k); if (id == null) continue;
-                int key = k.GetInstanceID();
-                if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = k.knifeHitForce;
-                k.knifeHitForce = Mathf.RoundToInt(b) + Rules.Whole(EffectLevel(id)) - 1;
-                TestLog.Log("UPGRADE", $"knife force={k.knifeHitForce} base={b:0}", 60f, "knife");
+                if (o is ExtensionLadderItem ladder) { ladders.Add(ladder); continue; }
+                if (o is Shovel s)
+                {
+                    if (s.itemProperties?.itemName != "Shovel") continue;
+                    s.shovelHitForce = Rules.Whole(EffectLevel(IdFor(s) ?? "v_shovel"));
+                    TestLog.Log("UPGRADE", $"shovel force={s.shovelHitForce} swing_time_share={TimeShare("v_shovel"):0.00}", 60f, "shovel");
+                    continue;
+                }
+                if (!(o is KnifeItem || o is FlashlightItem || o is JetpackItem || o is WalkieTalkie)) continue;
+                var id = IdFor(o); if (id == null) continue;
+                int key = o.GetInstanceID();
+                switch (o)
+                {
+                    case KnifeItem k:
+                    {
+                        if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = k.knifeHitForce;
+                        k.knifeHitForce = Mathf.RoundToInt(b) + Rules.Whole(EffectLevel(id)) - 1;
+                        TestLog.Log("UPGRADE", $"knife force={k.knifeHitForce} base={b:0}", 60f, "knife");
+                        break;
+                    }
+                    case FlashlightItem f:
+                    {
+                        if (f.flashlightBulb == null) break;
+                        if (!lightBase.TryGetValue(key, out var b)) lightBase[key] = b = (f.flashlightBulb.range, f.initialIntensity);
+                        float strength = Strength(id);
+                        f.flashlightBulb.range = b.range * strength;
+                        f.initialIntensity = b.intensity * strength;
+                        TestLog.Log("UPGRADE", $"light item=\"{f.itemProperties.itemName}\" range={f.flashlightBulb.range:0.0} intensity={f.initialIntensity:0}", 60f, "light" + key);
+                        if (f.flashlightBulb.enabled && f.flashlightBulb.intensity > 0f) f.flashlightBulb.intensity = f.initialIntensity;
+                        break;
+                    }
+                    case JetpackItem j:
+                    {
+                        if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = j.jetpackAcceleration;
+                        j.jetpackAcceleration = b * Strength(id);
+                        TestLog.Log("UPGRADE", $"jetpack acceleration={j.jetpackAcceleration:0.0} base={b:0.0}", 60f, "jet");
+                        break;
+                    }
+                    case WalkieTalkie w:
+                    {
+                        if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = w.recordingRange;
+                        w.recordingRange = b * Strength(id);
+                        TestLog.Log("UPGRADE", $"walkie range={w.recordingRange:0.0} base={b:0.0}", 60f, "walkie");
+                        break;
+                    }
+                }
             }
-            foreach (var f in Object.FindObjectsOfType<FlashlightItem>())
-            {
-                var id = IdFor(f); if (id == null || f.flashlightBulb == null) continue;
-                int key = f.GetInstanceID();
-                if (!lightBase.TryGetValue(key, out var b)) lightBase[key] = b = (f.flashlightBulb.range, f.initialIntensity);
-                float k = Strength(id);
-                f.flashlightBulb.range = b.range * k;
-                f.initialIntensity = b.intensity * k;
-                TestLog.Log("UPGRADE", $"light item=\"{f.itemProperties.itemName}\" range={f.flashlightBulb.range:0.0} intensity={f.initialIntensity:0}", 60f, "light" + key);
-                if (f.flashlightBulb.enabled && f.flashlightBulb.intensity > 0f) f.flashlightBulb.intensity = f.initialIntensity;
-            }
-            foreach (var j in Object.FindObjectsOfType<JetpackItem>())
-            {
-                var id = IdFor(j); if (id == null) continue;
-                int key = j.GetInstanceID();
-                if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = j.jetpackAcceleration;
-                j.jetpackAcceleration = b * Strength(id);
-                TestLog.Log("UPGRADE", $"jetpack acceleration={j.jetpackAcceleration:0.0} base={b:0.0}", 60f, "jet");
-            }
-            foreach (var w in Object.FindObjectsOfType<WalkieTalkie>())
-            {
-                var id = IdFor(w); if (id == null) continue;
-                int key = w.GetInstanceID();
-                if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = w.recordingRange;
-                w.recordingRange = b * Strength(id);
-                TestLog.Log("UPGRADE", $"walkie range={w.recordingRange:0.0} base={b:0.0}", 60f, "walkie");
-            }
-            ladders = Object.FindObjectsOfType<ExtensionLadderItem>().ToList();
         }
 
         // TZP, spray paint and weed killer: the held one empties more slowly

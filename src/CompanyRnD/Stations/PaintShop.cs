@@ -12,7 +12,9 @@ namespace CompanyRnD
     /// paint-area map (R = panels, G = trim, B = metal) and the colour list. Same maths as
     /// tools/robot_palettes.py, so colours match the previews. Keeps the mod small however many colours exist.
     /// The per-pixel work runs on a background thread; only the upload to the graphics card happens in game,
-    /// one colour per frame, so landing doesn't hitch.</summary>
+    /// one colour per frame, so landing doesn't hitch.
+    /// The three source pictures' pixels (12 MB) are read when a colour is first asked for and let go when the last one
+    /// is painted (0.20.12; they used to be held from the game's start to its end).</summary>
     internal static class PaintShop
     {
 #pragma warning disable CS0649 // filled from JSON
@@ -22,7 +24,9 @@ namespace CompanyRnD
         class Job { public Palette P; public Task<(Color32[] baseCol, Color32[] mask)> Work; }
 
         static Material factory;
-        static Color32[] basePx, paintPx, maskPx;
+        static AssetBundle source;
+        static Texture2D baseTex, maskTex;        // the factory robot's own textures: drawn, so they stay loaded
+        static Color32[] basePx, paintPx, maskPx; // only while colours are being painted (ReadPixels, DropPixels)
         static int w, h;
         static Dictionary<string, float> refs;
         static List<Palette> list = new List<Palette>();
@@ -37,15 +41,14 @@ namespace CompanyRnD
             factory = bundle.LoadAsset<Material>("Robot_factory");
             var pal = bundle.LoadAsset<TextAsset>("palettes");
             var rf = bundle.LoadAsset<TextAsset>("paint_refs");
-            var bt = bundle.LoadAsset<Texture2D>("Robot_BaseColor_factory");
-            var pt = bundle.LoadAsset<Texture2D>("Robot_PaintMask");
-            var mt = bundle.LoadAsset<Texture2D>("Robot_MaskMap");
-            if (factory == null || pal == null || rf == null || bt == null || pt == null || mt == null)
+            baseTex = bundle.LoadAsset<Texture2D>("Robot_BaseColor_factory");
+            maskTex = bundle.LoadAsset<Texture2D>("Robot_MaskMap");
+            if (factory == null || pal == null || rf == null || baseTex == null || maskTex == null)
             { Plugin.Log.LogWarning("Robot paint data missing from the bundle; robots stay in factory colours."); return; }
+            source = bundle;
             list = JsonConvert.DeserializeObject<List<Palette>>(pal.text) ?? new List<Palette>();
             refs = JsonConvert.DeserializeObject<Dictionary<string, float>>(rf.text);
-            w = bt.width; h = bt.height;
-            basePx = bt.GetPixels32(); paintPx = pt.GetPixels32(); maskPx = mt.GetPixels32();
+            w = baseTex.width; h = baseTex.height;
             cache["factory"] = factory;
             AddPlayerColours();
             Plugin.Log.LogInfo($"Robot paint shop ready: {list.Count} colours");
@@ -63,16 +66,51 @@ namespace CompanyRnD
             if (p == null) return factory;
             if (p.texture != null) return cache[name] = HandPainted(p);
             if (!jobs.ContainsKey(name))
-                jobs[name] = new Job { P = p, Work = Task.Run(() => (PaintBase(p), p.metallic != null && p.metal != null ? PaintMask((float)p.metallic.Value) : null)) };
+            {
+                if (!ReadPixels()) return cache[name] = factory;
+                // the job keeps its own hold on the arrays, so letting go of ours never pulls them from under it
+                Color32[] b = basePx, pt = paintPx, mk = maskPx;
+                jobs[name] = new Job { P = p, Work = Task.Run(() => (PaintBase(p, b, pt), p.metallic != null && p.metal != null ? PaintMask((float)p.metallic.Value, mk, pt) : null)) };
+            }
             return null;
         }
+
+        /// <summary>Reads the three source pictures' pixels unless they're held already. The paint-area map is never drawn,
+        /// so its texture is unloaded again straight away; the open bundle gives it back next time.</summary>
+        static bool ReadPixels()
+        {
+            if (basePx != null) return true;
+            var t0 = Time.realtimeSinceStartup;
+            Texture2D paintTex = null;
+            try
+            {
+                paintTex = source.LoadAsset<Texture2D>("Robot_PaintMask");
+                if (paintTex == null) throw new Exception("Robot_PaintMask is not in the bundle");
+                var b = baseTex.GetPixels32(); var pt = paintTex.GetPixels32(); var mk = maskTex.GetPixels32();
+                if (pt.Length != b.Length || mk.Length != b.Length) throw new Exception("the three pictures aren't the same size");
+                basePx = b; paintPx = pt; maskPx = mk;
+            }
+            catch (Exception e)
+            {
+                Plugin.Log.LogWarning($"Couldn't read the robot paint data ({e.Message}); robots stay in factory colours.");
+                return false;
+            }
+            finally { if (paintTex != null) Resources.UnloadAsset(paintTex); }
+            Plugin.Log.LogInfo($"Robot paint data read: {w}x{h}, {(basePx.Length * 12L) >> 20} MB held while painting ({(Time.realtimeSinceStartup - t0) * 1000f:0} ms)");
+            return true;
+        }
+
+        static void DropPixels() { basePx = paintPx = maskPx = null; }
 
         /// <summary>Called every frame: uploads at most one finished colour to the graphics card.</summary>
         public static void Pump()
         {
-            var done = jobs.Values.FirstOrDefault(j => j.Work.IsCompleted);
+            if (jobs.Count == 0) return;
+            Job done = null;
+            foreach (var j in jobs.Values) if (j.Work.IsCompleted) { done = j; break; }
             if (done == null) return;
             jobs.Remove(done.P.name);
+            if (jobs.Count == 0) DropPixels(); // nothing left to paint
             if (done.Work.IsFaulted) { Plugin.Log.LogError($"Painting '{done.P.name}' failed: {done.Work.Exception?.InnerException}"); cache[done.P.name] = factory; return; }
             var t0 = Time.realtimeSinceStartup;
             var (bc, mk) = done.Work.Result;
@@ -179,6 +217,7 @@ namespace CompanyRnD
                 cache.Remove(kv.Key); n++;
             }
             jobs.Clear();
+            DropPixels();
             if (n > 0) Plugin.Log.LogInfo($"Released {n} painted robot colours");
         }
 
@@ -200,7 +239,7 @@ namespace CompanyRnD
 
         static float Clamp01(float x) => x < 0 ? 0 : x > 1 ? 1 : x;
 
-        static Color32[] PaintBase(Palette p)
+        static Color32[] PaintBase(Palette p, Color32[] basePx, Color32[] paintPx)
         {
             var groups = new[] { (hx: p.body, rf: refs["body"]), (hx: p.accent, rf: refs["accent"]), (hx: p.metal, rf: refs["metal"]) };
             var fixedCol = groups.Select(g => g.hx != null && g.hx.StartsWith("#") ? Hex(g.hx) : (0f, 0f, 0f)).ToArray();
@@ -248,7 +287,7 @@ namespace CompanyRnD
         }
 
         /// <summary>Metal palettes (gold, chrome...) get their own metal shine.</summary>
-        static Color32[] PaintMask(float metallic)
+        static Color32[] PaintMask(float metallic, Color32[] maskPx, Color32[] paintPx)
         {
             var outPx = new Color32[maskPx.Length];
             for (int i = 0; i < maskPx.Length; i++)
