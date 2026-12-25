@@ -65,7 +65,7 @@
 
   <!-- After each build, copy the plugin into the RnD-SelfTest profile.
        Never while the game is running: replacing the asset bundle under a running game crashes it (2026-11-27). -->
-  <Target Name="DeployToProfile" AfterTargets="Build">
+  <Target Name="DeployToProfile" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug'">
     <Exec Command="tasklist /FI &quot;IMAGENAME eq Lethal Company.exe&quot; /NH" ConsoleToMSBuild="true" StandardOutputImportance="low" IgnoreExitCode="true">
       <Output TaskParameter="ConsoleOutput" PropertyName="GameRunning" />
     </Exec>
