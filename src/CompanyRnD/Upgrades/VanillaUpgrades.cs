@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection.Emit;
-using HarmonyLib;
 using LethalLib.Modules;
 using UnityEngine;
 using NetworkPrefabs = LethalLib.Modules.NetworkPrefabs;
@@ -10,7 +8,7 @@ using Object = UnityEngine.Object;
 
 namespace CompanyRnD
 {
-    /// <summary>Upgrade paths for every piece of vanilla gear (the user, 2026-11-27). Researching a vanilla item upgrades
+    /// <summary>Upgrade paths for every piece of vanilla gear. Researching a vanilla item upgrades
     /// every copy of it the crew has or buys ("upgrades replace vanilla"). Tracks:
     ///   effect   = stronger (shovel hits, light range, jetpack thrust, walkie range, stun time)
     ///   duration = lasts longer (battery, fuel, paint, how long a ladder stays up)
@@ -23,11 +21,11 @@ namespace CompanyRnD
         /// <summary>Strength multiplier: +25% per effect level above 1.</summary>
         public static float Strength(string id) => 1f + 0.25f * (EffectLevel(id) - 1);
         /// <summary>How much longer things last: +50% per duration level.</summary>
-        public static float Lasts(string id) => 1f + 0.5f * Rules.Steps(id, "duration", Store.S.Progress(id).DurationLevel);
-        public static float Lasts(GearDef g, int lvl) => 1f + 0.5f * Rules.Steps(g.Id, "duration", lvl);
+        public static float Lasts(string id) => 1f + 0.5f * Rules.Steps(id, TrackId.Duration, Store.S.Progress(id).DurationLevel);
+        public static float Lasts(GearDef g, int lvl) => 1f + 0.5f * Rules.Steps(g.Id, TrackId.Duration, lvl);
         /// <summary>Time taken, as a share of vanilla: 20% less per cooldown level.</summary>
-        public static float TimeShare(string id) => Mathf.Pow(0.8f, Rules.Steps(id, "cooldown", Store.S.Progress(id).CooldownLevel));
-        public static float TimeShare(GearDef g, int lvl) => Mathf.Pow(0.8f, Rules.Steps(g.Id, "cooldown", lvl));
+        public static float TimeShare(string id) => Mathf.Pow(0.8f, Rules.Steps(id, TrackId.Cooldown, Store.S.Progress(id).CooldownLevel));
+        public static float TimeShare(GearDef g, int lvl) => Mathf.Pow(0.8f, Rules.Steps(g.Id, TrackId.Cooldown, lvl));
 
         static GearDef Def(string itemName) => Catalog.Gear.FirstOrDefault(g => g.Vanilla == itemName);
         static string IdFor(GrabbableObject o) => o?.itemProperties != null ? Def(o.itemProperties.itemName)?.Id : null;
@@ -39,7 +37,7 @@ namespace CompanyRnD
         static readonly List<ExtensionLadderItem> ladders = new List<ExtensionLadderItem>();
         static float nextRefresh;
 
-        /// <summary>No lobby (the main menu): every item is gone, so the numbers remembered per item go too (0.20.12; they
+        /// <summary>No lobby (the main menu): every item is gone, so the numbers remembered per item go too (they
         /// only ever grew, and an item's number can be given to a new item later). batteryBase stays: an Item is shared by
         /// every lobby of the session, and so is the battery time written into it.</summary>
         static void Forget() { lightBase.Clear(); numberBase.Clear(); ladders.Clear(); }
@@ -63,7 +61,7 @@ namespace CompanyRnD
         {
             // batteries last longer: the item's battery time is shared by every copy
             // (AllTracks, not Has: one that has just been turned off has to be put back to normal)
-            foreach (var g in Catalog.Gear.Where(x => x.Vanilla != null && Catalog.AllTracks(x).Contains("duration")))
+            foreach (var g in Catalog.Gear.Where(x => x.Vanilla != null && Catalog.AllTracks(x).Contains(TrackId.Duration)))
             {
                 var item = StartOfRound.Instance.allItemsList?.itemsList?.FirstOrDefault(i => i != null && i.itemName == g.Vanilla);
                 if (item == null || !item.requiresBattery) continue;
@@ -71,7 +69,7 @@ namespace CompanyRnD
                 item.batteryUsage = b * Lasts(g.Id);
                 TestLog.Log("UPGRADE", $"battery item=\"{item.itemName}\" seconds={item.batteryUsage:0} base={b:0}", 60f, "bat" + item.itemName);
             }
-            // one walk over the items for all six kinds (0.20.12: it was a walk of the whole scene per kind)
+            // one walk over the items for all six kinds (it was a walk of the whole scene per kind)
             ladders.Clear();
             foreach (var o in Object.FindObjectsOfType<GrabbableObject>())
             {
@@ -89,37 +87,37 @@ namespace CompanyRnD
                 switch (o)
                 {
                     case KnifeItem k:
-                    {
-                        if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = k.knifeHitForce;
-                        k.knifeHitForce = Mathf.RoundToInt(b) + Rules.Whole(EffectLevel(id)) - 1;
-                        TestLog.Log("UPGRADE", $"knife force={k.knifeHitForce} base={b:0}", 60f, "knife");
-                        break;
-                    }
+                        {
+                            if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = k.knifeHitForce;
+                            k.knifeHitForce = Mathf.RoundToInt(b) + Rules.Whole(EffectLevel(id)) - 1;
+                            TestLog.Log("UPGRADE", $"knife force={k.knifeHitForce} base={b:0}", 60f, "knife");
+                            break;
+                        }
                     case FlashlightItem f:
-                    {
-                        if (f.flashlightBulb == null) break;
-                        if (!lightBase.TryGetValue(key, out var b)) lightBase[key] = b = (f.flashlightBulb.range, f.initialIntensity);
-                        float strength = Strength(id);
-                        f.flashlightBulb.range = b.range * strength;
-                        f.initialIntensity = b.intensity * strength;
-                        TestLog.Log("UPGRADE", $"light item=\"{f.itemProperties.itemName}\" range={f.flashlightBulb.range:0.0} intensity={f.initialIntensity:0}", 60f, "light" + key);
-                        if (f.flashlightBulb.enabled && f.flashlightBulb.intensity > 0f) f.flashlightBulb.intensity = f.initialIntensity;
-                        break;
-                    }
+                        {
+                            if (f.flashlightBulb == null) break;
+                            if (!lightBase.TryGetValue(key, out var b)) lightBase[key] = b = (f.flashlightBulb.range, f.initialIntensity);
+                            float strength = Strength(id);
+                            f.flashlightBulb.range = b.range * strength;
+                            f.initialIntensity = b.intensity * strength;
+                            TestLog.Log("UPGRADE", $"light item=\"{f.itemProperties.itemName}\" range={f.flashlightBulb.range:0.0} intensity={f.initialIntensity:0}", 60f, "light" + key);
+                            if (f.flashlightBulb.enabled && f.flashlightBulb.intensity > 0f) f.flashlightBulb.intensity = f.initialIntensity;
+                            break;
+                        }
                     case JetpackItem j:
-                    {
-                        if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = j.jetpackAcceleration;
-                        j.jetpackAcceleration = b * Strength(id);
-                        TestLog.Log("UPGRADE", $"jetpack acceleration={j.jetpackAcceleration:0.0} base={b:0.0}", 60f, "jet");
-                        break;
-                    }
+                        {
+                            if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = j.jetpackAcceleration;
+                            j.jetpackAcceleration = b * Strength(id);
+                            TestLog.Log("UPGRADE", $"jetpack acceleration={j.jetpackAcceleration:0.0} base={b:0.0}", 60f, "jet");
+                            break;
+                        }
                     case WalkieTalkie w:
-                    {
-                        if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = w.recordingRange;
-                        w.recordingRange = b * Strength(id);
-                        TestLog.Log("UPGRADE", $"walkie range={w.recordingRange:0.0} base={b:0.0}", 60f, "walkie");
-                        break;
-                    }
+                        {
+                            if (!numberBase.TryGetValue(key, out var b)) numberBase[key] = b = w.recordingRange;
+                            w.recordingRange = b * Strength(id);
+                            TestLog.Log("UPGRADE", $"walkie range={w.recordingRange:0.0} base={b:0.0}", 60f, "walkie");
+                            break;
+                        }
                 }
             }
         }
@@ -143,7 +141,7 @@ namespace CompanyRnD
         static void SetAmount(GrabbableObject o, float v) { if (o is TetraChemicalItem t) t.fuel = v; else if (o is SprayPaintItem s) s.sprayCanTank = v; }
 
         // ---------------- a stun grenade stuns longer ----------------
-        // (the user, 2026-11-27: Stun Grenade+ is folded into this upgrade path)
+        // (Stun Grenade+ is folded into this upgrade path)
         public static float StunRadius(float lvl) => 12f + 2f * (lvl - 1);
         public static float StunSeconds(float lvl) => 5f + 1.5f * (lvl - 1);
 
@@ -173,7 +171,7 @@ namespace CompanyRnD
                 var orig = src.GetComponent<GrabbableObject>().itemProperties;
                 if (orig.creditsWorth <= 0) continue; // not sold in the store
                 var go = NetworkPrefabs.CloneNetworkPrefab(src, "CompanyRnD_stock_" + g.Id);
-                ParentSync.Off(go); // as the game's own items (5gj); the copy keeps theirs, this makes sure
+                ParentSync.Off(go); // as the game's own items; the copy keeps theirs, this makes sure
                 go.AddComponent<Findable>();
                 var item = Object.Instantiate(orig);
                 item.name = "CompanyRnD_stock_" + g.Id + "Item";

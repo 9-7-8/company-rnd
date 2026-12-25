@@ -3,19 +3,17 @@ using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
-using Unity.Netcode;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace CompanyRnD
 {
     // Shotgun: more shells and harder hits. See VanillaUpgrades.cs.
     internal static partial class VanillaUpgrades
     {
-        // ---------------- the shotgun holds more shells (the user, 2026-11-27: "lasts longer" on the shotgun) ----------------
+        // ---------------- the shotgun holds more shells (the user: "lasts longer" on the shotgun) ----------------
         /// <summary>Shells a shotgun holds: 2, plus one per duration level.</summary>
         public static int MaxShells() => Shells(Store.S.Progress("v_shotgun").DurationLevel);
-        public static int Shells(int durationLevel) => 2 + Rules.Whole(Rules.Steps("v_shotgun", "duration", durationLevel));
+        public static int Shells(int durationLevel) => 2 + Rules.Whole(Rules.Steps("v_shotgun", TrackId.Duration, durationLevel));
 
         /// <summary>The game hard-codes 2 shells in the reload check and the two clamps; swap each 2 for MaxShells().</summary>
         static IEnumerable<CodeInstruction> MoreShells(IEnumerable<CodeInstruction> code)
@@ -37,6 +35,7 @@ namespace CompanyRnD
             return list;
         }
 
+        // Firing: the shell clamp (MoreShells) and the hit on whatever is shot (MoreDamage).
         [HarmonyPatch(typeof(ShotgunItem), "ShootGun")]
         internal static class ShellsShoot { static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> c) => MoreDamage(MoreShells(c)); }
 
@@ -62,10 +61,15 @@ namespace CompanyRnD
                 else yield return ci;
             }
         }
+
+        // The three places the game checks or clamps the shell count when reloading: the key press, the reload seen by
+        // everyone, and the reload animation.
         [HarmonyPatch(typeof(ShotgunItem), "ItemInteractLeftRight")]
         internal static class ShellsReloadCheck { static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> c) => MoreShells(c); }
+        // The reload as every player's game plays it.
         [HarmonyPatch(typeof(ShotgunItem), "ReloadGunEffectsClientRpc")]
         internal static class ShellsReloadRpc { static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> c) => MoreShells(c); }
+        // The reload animation coroutine.
         [HarmonyPatch]
         internal static class ShellsReloadAnim
         {

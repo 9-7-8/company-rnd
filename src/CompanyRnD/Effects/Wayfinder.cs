@@ -1,9 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
-using HarmonyLib;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering.HighDefinition;
 using UnityEngine.UI;
 
 namespace CompanyRnD

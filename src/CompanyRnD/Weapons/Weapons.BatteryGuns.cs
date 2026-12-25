@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using GameNetcodeStuff;
-using LethalLib.Modules;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -16,7 +15,7 @@ namespace CompanyRnD
         static readonly int EnemyMask = 1 << 19; // the game's "Enemies" layer
 
         /// <summary>Battery used per shot: 25% less per cooldown level (TECH-TREE: the battery is the magazine).</summary>
-        public static float Cost(GearDef g, int lvl) => Mathf.Max(0.0001f, g.Battery * Mathf.Pow(0.75f, Rules.Steps(g.Id, "cooldown", lvl)));
+        public static float Cost(GearDef g, int lvl) => Mathf.Max(0.0001f, g.Battery * Mathf.Pow(0.75f, Rules.Steps(g.Id, TrackId.Cooldown, lvl)));
         public static int Shots(GearDef g, int lvl) => Mathf.FloorToInt(1f / Cost(g, lvl) + 0.001f);
         /// <summary>Is there enough charge for a shot? The tiny margin is for rounding: 25 shots of 4% should all fit in a full charge.</summary>
         public static bool CanFire(float charge, float cost) => charge >= cost * 0.998f;
@@ -77,7 +76,7 @@ namespace CompanyRnD
             Net.Send(new Request { Type = "use", GearId = it.GearId, Value = raw, Pos = new[] { e.transform.position.x, e.transform.position.y, e.transform.position.z, 0f }, Name = e.NetworkObjectId.ToString() });
         }
 
-        /// <summary>The enemy under the crosshair, if no wall is in the way. Internal for the self-test (0.19.4).</summary>
+        /// <summary>The enemy under the crosshair, if no wall is in the way. Internal for the self-test.</summary>
         internal static EnemyAI Aim(PlayerControllerB p, float range)
         {
             var cam = p.gameplayCamera.transform;
@@ -121,7 +120,7 @@ namespace CompanyRnD
         public static void StunHere(EnemyAI e, float seconds)
         {
             if (e == null || e.isEnemyDead) return;
-            e.postStunInvincibilityTimer = -1f; // the game only accepts a stun while this is below 0 (0 blocked every stun, 2026-11-27)
+            e.postStunInvincibilityTimer = -1f; // the game only accepts a stun while this is below 0 (0 blocked every stun)
             e.SetEnemyStunned(true, seconds, null);
         }
         public static void StunHere(ulong id, float seconds)

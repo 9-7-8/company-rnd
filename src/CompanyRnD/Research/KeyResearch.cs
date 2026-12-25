@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace CompanyRnD
 {
-    /// <summary>0.20.6 (the owner, 2026-12-23: "to make keys more useful: in CRD, they should be able to be researched into any
+    /// <summary>(The owner: "to make keys more useful: in CRD, they should be able to be researched into any
     /// research project you have at least one level in"): a key (the game's Key, and other mods' keys that are KeyItems) is a
     /// sample for every project already started: gear that's unlocked, or a vanilla item with an upgrade researched. It counts
     /// as one sample, like any other scrap (research counts samples, not credits). Projects at level 0 still need their own

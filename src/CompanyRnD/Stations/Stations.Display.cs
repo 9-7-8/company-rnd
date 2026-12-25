@@ -1,4 +1,3 @@
-using System.IO;
 using System.Linq;
 using UnityEngine;
 
@@ -160,7 +159,7 @@ namespace CompanyRnD
             if (m.determinant < 0f)
             {
                 // a mirrored part (negative scale): splitting it into rotation and scale loses the mirroring and turns the
-                // part inside out, so you see through it (the Turret SMG looked "weirdly transparent", 2026-11-27).
+                // part inside out, so you see through it (the Turret SMG looked "weirdly transparent").
                 // Take the mirror off one axis first, then put it back as a negative scale.
                 var flip = Matrix4x4.Scale(new Vector3(-1f, 1f, 1f));
                 var m2 = m * flip;

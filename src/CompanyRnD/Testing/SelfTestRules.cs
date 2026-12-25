@@ -50,7 +50,7 @@ namespace CompanyRnD
                 {
                     var sec = Rules.SectionFor(g);
                     if (!Rules.File.TryGetEntry<bool>(sec, "Enabled", out _)) return $"[{sec}] has no Enabled";
-                    // passives are permanent once researched (2026-12-05): no Scope and no duration path any more
+                    // passives are permanent once researched: no Scope and no duration path any more
                     if (Kits.Passive.Contains(g) && (Rules.File.TryGetEntry<string>(sec, "Scope", out _) || Rules.File.TryGetEntry<float>(sec, "DurationGain", out _))) return $"[{sec}] still has a Scope or DurationGain setting";
                     foreach (var t in Rules.ConfigTracks(g))
                     {
@@ -63,12 +63,12 @@ namespace CompanyRnD
             });
 
             Check("config: the defaults change nothing", () => First(
-                // other mods' projects (their own settings decide) and projects another mod turned off or hid don't count (0.20.11)
+                // other mods' projects (their own settings decide) and projects another mod turned off or hid don't count
                 Want("items off", Rules.Current.OffGear.Count(id => !OtherMods.Foreign.Contains(id) && !Rules.OffByAMod(id)) + Rules.Current.OffItems.Count, 0),
                 Want("changed gains and costs", Rules.Current.Gain.Count + Rules.Current.Cost.Count, 0),
                 Want("plating level 3", Rules.Effect("plating", 3), 3),
                 Want("recall level 5 (caps at 2)", Rules.Effect("recall", 5), 2),
-                Want("copies for step 4", Research.CopiesNeeded("plating", "effect", 4), 8),
+                Want("copies for step 4", Research.CopiesNeeded("plating", TrackId.Effect, 4), 8),
                 Want("lidar uses at duration 2", GearUse.UsesFor("lidar", 2), 5),
                 Want("lidar uses at duration 11", GearUse.UsesFor("lidar", 11), int.MaxValue),
                 Want("lidar wait at cooldown 1", Research.CooldownFor(Catalog.Get("lidar"), 1), 10.5f),
@@ -90,7 +90,7 @@ namespace CompanyRnD
                 Research.Handle(new Request { Type = "buy", GearId = "plating", Value = 1, Slot = Research.Price(g, p) }, Me);
                 Research.Handle(new Request { Type = "make", Robot = 0, GearId = "plating" }, Me);
                 bool making = S.Robots[0].Making != null;
-                Research.Handle(new Request { Type = "start", Robot = 0, GearId = "plating", Track = "effect", Item = "Metal sheet", Value = 1 }, Me);
+                Research.Handle(new Request { Type = "start", Robot = 0, GearId = "plating", Track = TrackId.Effect, Item = "Metal sheet", Value = 1 }, Me);
                 bool researching = S.Robots[0].Current != null;
                 S.Robots[0].Making = null; S.Robots[0].Current = null;
                 var problem = First(
@@ -124,9 +124,9 @@ namespace CompanyRnD
             CheckWith("config: needing gear that's off doesn't block what comes after it", () =>
             {
                 S.Progress("arc").Unlocked = false; S.Progress("shrink").Unlocked = false;
-                if (Research.CanResearch(Catalog.Get("shrink"), "unlock")) return "the Shrink Ray didn't need the Arc Rifle to begin with";
+                if (Research.CanResearch(Catalog.Get("shrink"), TrackId.Unlock)) return "the Shrink Ray didn't need the Arc Rifle to begin with";
                 SetFor("arc", "Enabled", false);
-                return Research.CanResearch(Catalog.Get("shrink"), "unlock") ? null : "the Shrink Ray can't be unlocked";
+                return Research.CanResearch(Catalog.Get("shrink"), TrackId.Unlock) ? null : "the Shrink Ray can't be unlocked";
             });
 
             CheckWith("config: gains change what each level gives", () =>
@@ -149,7 +149,7 @@ namespace CompanyRnD
                     Want("shotgun shells at duration 2, gain 2", VanillaUpgrades.Shells(2), 6));
             });
 
-            // 0.20.11: unlocked here, whatever the save had (a locked Flare Pack can't be researched at all, so the old check
+            // unlocked here, whatever the save had (a locked Flare Pack can't be researched at all, so the old check
             // failed on a save where it wasn't unlocked yet)
             string FlareStopsAtFloor()
             {
@@ -158,8 +158,8 @@ namespace CompanyRnD
                 try
                 {
                     p.Unlocked = true;
-                    p.YieldLevel = 1; bool above = Research.CanResearch(g, "yield");   // half price: one more level to go
-                    p.YieldLevel = 2; bool atFloor = Research.CanResearch(g, "yield"); // a third: the floor
+                    p.YieldLevel = 1; bool above = Research.CanResearch(g, TrackId.Yield);   // half price: one more level to go
+                    p.YieldLevel = 2; bool atFloor = Research.CanResearch(g, TrackId.Yield); // a third: the floor
                     return First(above ? null : "flare price research is closed at half price", atFloor ? "flare price research goes on past the floor" : null);
                 }
                 finally { p.Unlocked = unlocked; p.YieldLevel = was; }
@@ -169,22 +169,22 @@ namespace CompanyRnD
             {
                 var g = Catalog.Get("recall"); var p = S.Progress("recall"); p.Unlocked = true;
                 SetFor("recall", "EffectGain", 0.5f);
-                p.EffectLevel = 2; if (!Research.CanResearch(g, "effect")) return "recall stopped at 1.5 of 2";
-                p.EffectLevel = 3; if (Research.CanResearch(g, "effect") || Rules.Effect("recall", 3) != 2f) return $"recall level 3 gives {Rules.Effect("recall", 3)}, still improvable={Research.CanResearch(g, "effect")}";
+                p.EffectLevel = 2; if (!Research.CanResearch(g, TrackId.Effect)) return "recall stopped at 1.5 of 2";
+                p.EffectLevel = 3; if (Research.CanResearch(g, TrackId.Effect) || Rules.Effect("recall", 3) != 2f) return $"recall level 3 gives {Rules.Effect("recall", 3)}, still improvable={Research.CanResearch(g, TrackId.Effect)}";
                 var f = Catalog.Get("featherfall"); var fp = S.Progress("featherfall"); fp.Unlocked = true;
                 SetFor("featherfall", "EffectGain", 0.1f);
                 fp.EffectLevel = 41; // 40 tenths above 1: exactly 5
                 return First(Want("featherfall level 41 at gain 0.1", Rules.Effect("featherfall", 41), 5),
                     Want("fall damage there", Effects.FeatherfallMult(Rules.Effect("featherfall", 41)), 0),
-                    Research.CanResearch(f, "effect") ? "featherfall can still be improved" : null);
+                    Research.CanResearch(f, TrackId.Effect) ? "featherfall can still be improved" : null);
             });
 
             CheckWith("config: a gain of 0 turns one upgrade path off", () =>
             {
                 var g = Catalog.Get("lidar"); S.Progress("lidar").Unlocked = true; S.Progress("lidar").EffectLevel = 1;
                 SetFor("lidar", "EffectGain", 0f);
-                return First(Research.CanResearch(g, "effect") ? "the effect path is still there" : null,
-                    Research.CanResearch(g, "duration") ? null : "the duration path went too",
+                return First(Research.CanResearch(g, TrackId.Effect) ? "the effect path is still there" : null,
+                    Research.CanResearch(g, TrackId.Duration) ? null : "the duration path went too",
                     Want("lidar level 4 at gain 0", Rules.Effect("lidar", 4), 1));
             });
 
@@ -193,17 +193,17 @@ namespace CompanyRnD
                 SetFor("plating", "EffectCostCurve", 3f);
                 SetFor("hushed", "EffectCostCurve", 100f);
                 var first = First(
-                    Want("plating effect step 3 at curve 3", Research.CopiesNeeded("plating", "effect", 3), 9),
-                    Want("lidar duration step 3 (shared curve)", Research.CopiesNeeded("lidar", "duration", 3), 4),
-                    Want("a huge step (capped, not wrapped round)", Research.CopiesNeeded("hushed", "effect", 30), 1000000));
+                    Want("plating effect step 3 at curve 3", Research.CopiesNeeded("plating", TrackId.Effect, 3), 9),
+                    Want("lidar duration step 3 (shared curve)", Research.CopiesNeeded("lidar", TrackId.Duration, 3), 4),
+                    Want("a huge step (capped, not wrapped round)", Research.CopiesNeeded("hushed", TrackId.Effect, 30), 1000000));
                 if (first != null) return first;
                 Set("Balance", "CostCurveBase", 1f);
-                if (Research.CopiesNeeded("lidar", "duration", 5) != 1) return "the shared curve isn't used";
+                if (Research.CopiesNeeded("lidar", TrackId.Duration, 5) != 1) return "the shared curve isn't used";
                 // and for real: at curve 3, level 2 -> 3 takes three pieces
                 var p = S.Progress("plating"); p.Unlocked = true; p.EffectLevel = 2; p.EffectCopies = 0;
                 for (int i = 1; i <= 3; i++)
                 {
-                    Research.Handle(new Request { Type = "start", Robot = 0, GearId = "plating", Track = "effect", Item = "Metal sheet", Value = 1 }, Me);
+                    Research.Handle(new Request { Type = "start", Robot = 0, GearId = "plating", Track = TrackId.Effect, Item = "Metal sheet", Value = 1 }, Me);
                     if (S.Robots[0].Current == null) return $"piece {i} wasn't accepted";
                     Finish(0);
                     if (p.EffectLevel != (i < 3 ? 2 : 3)) return $"level {p.EffectLevel} after {i} piece(s)";
@@ -267,8 +267,8 @@ namespace CompanyRnD
                     if (!Catalog.Summary(g, p).Contains("permanent")) return $"{g.Id}: its summary doesn't say permanent: {Catalog.Summary(g, p)}";
                     // no re-paying: not sold, not made, no duration project, a leftover kit adds nothing
                     if (Shop.Entries().Any(e => e.Id == g.Id)) return $"{g.Id}: still sold in CRD STORE";
-                    if (Research.CanResearch(g, "duration")) return $"{g.Id}: still has a duration project";
-                    if (Runner.Options(g.Items.FirstOrDefault() ?? "").Any(o => o.g == g && o.track == "duration")) return $"{g.Id}: the bench still offers a duration project";
+                    if (Research.CanResearch(g, TrackId.Duration)) return $"{g.Id}: still has a duration project";
+                    if (Runner.Options(g.Items.FirstOrDefault() ?? "").Any(o => o.g == g && o.track == TrackId.Duration)) return $"{g.Id}: the bench still offers a duration project";
                     if (Research.WouldImprove(MyKey, g)) return $"{g.Id}: a kit could still be used on top";
                     S.Robots[0].Making = null; S.Robots[0].Current = null;
                     Research.Handle(new Request { Type = "make", Robot = 0, GearId = g.Id }, Me);
@@ -320,7 +320,7 @@ namespace CompanyRnD
                 Rules.FromJson(sent);
                 return First(Rules.ToJson() == sent ? null : "it changed on the way", Rules.On("plating") ? "plating is on" : null,
                     Want("price multiplier", Rules.Current.Price, 3),
-                    Want("lidar yield gain", Rules.Gain("lidar", "yield"), 2.5f), Want("hushed cost", Rules.Curve("hushed", "effect"), 4), Want("shared curve", Rules.Curve("lidar", "duration"), 1.5f),
+                    Want("lidar yield gain", Rules.Gain("lidar", TrackId.Yield), 2.5f), Want("hushed cost", Rules.Curve("hushed", TrackId.Effect), 4), Want("shared curve", Rules.Curve("lidar", TrackId.Duration), 1.5f),
                     Rules.ItemOn(Specimens.ItemOf("jester")) ? "jester specimens are on" : null);
             });
 
@@ -338,7 +338,7 @@ namespace CompanyRnD
                         var bad = texts.FirstOrDefault(x => string.IsNullOrEmpty(x) || Regex.IsMatch(x, @"\d\.\d{3,}|NaN|Infinity|E[+-]\d"));
                         if (bad != null) return $"{g.Id} level {level}: \"{bad}\"";
                     }
-                Note("example: " + Research.Explain(Catalog.Get("lidar"), "yield"));
+                Note("example: " + Research.Explain(Catalog.Get("lidar"), TrackId.Yield));
                 return null;
             });
 

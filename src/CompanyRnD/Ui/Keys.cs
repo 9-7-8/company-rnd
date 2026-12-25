@@ -1,8 +1,5 @@
-using System.Collections.Generic;
-using System.Linq;
 using GameNetcodeStuff;
 using TMPro;
-using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace CompanyRnD
@@ -18,12 +15,12 @@ namespace CompanyRnD
                 var s = a?.GetBindingDisplayString(InputBinding.DisplayStringOptions.DontIncludeInteractions);
                 if (!string.IsNullOrEmpty(s)) return $"[{s.Split('|')[0].Trim()}]";
             }
-            catch { }
+            catch { /* the input system isn't ready or the action is missing: show the default key */ }
             return $"[{fallback}]";
         }
 
         /// <summary>Is this player typing somewhere a letter key isn't meant for us: another mod's text box (any focused
-        /// input field), or with the pause menu open (0.19.3)?</summary>
+        /// input field), or with the pause menu open?</summary>
         public static bool TypingElsewhere(PlayerControllerB me)
         {
             try

@@ -14,7 +14,7 @@ namespace CompanyRnD
     /// The per-pixel work runs on a background thread; only the upload to the graphics card happens in game,
     /// one colour per frame, so landing doesn't hitch.
     /// The three source pictures' pixels (12 MB) are read when a colour is first asked for and let go when the last one
-    /// is painted (0.20.12; they used to be held from the game's start to its end).</summary>
+    /// is painted (they used to be held from the game's start to its end).</summary>
     internal static class PaintShop
     {
 #pragma warning disable CS0649 // filled from JSON
@@ -140,7 +140,7 @@ namespace CompanyRnD
             var jsons = new List<string>();
             var own = System.IO.Path.Combine(dir, "colours.json");
             if (System.IO.File.Exists(own)) jsons.Add(own);
-            try { jsons.AddRange(System.IO.Directory.GetFiles(BepInEx.Paths.PluginPath, "CompanyRnD.colours.json", System.IO.SearchOption.AllDirectories)); } catch { }
+            try { jsons.AddRange(System.IO.Directory.GetFiles(BepInEx.Paths.PluginPath, "CompanyRnD.colours.json", System.IO.SearchOption.AllDirectories)); } catch { /* a plugin folder that can't be read: only its extra colours are missed */ }
             foreach (var f in jsons)
             {
                 try

@@ -150,12 +150,12 @@ namespace CompanyRnD
             }
             int due = Research.FinishQuotaFor(1), left = due - 5; // on deadline day, new things finish at the next one
             Store.S.Robots[0].Making = null;
-            Store.S.Robots[0].Current = new Project { GearId = "plating", Track = "unlock", InputItem = "Metal sheet", FinishQuota = due };
+            Store.S.Robots[0].Current = new Project { GearId = "plating", Track = TrackId.Unlock, InputItem = "Metal sheet", FinishQuota = due };
             var second = new Robot { Name = "Second", Making = new Production { GearId = "flare", FinishQuota = due } };
             Store.S.Robots.Add(second);
-            // finished but not confirmed: counts as research in progress (the user, 2026-12-05, Q6)
+            // finished but not confirmed: counts as research in progress
             var ug = UnconfirmedGear();
-            var third = ug == null ? null : new Robot { Name = "Third", Current = new Project { GearId = ug.Id, Track = "unlock", InputItem = ug.Items[0], FinishQuota = 4, Done = true } };
+            var third = ug == null ? null : new Robot { Name = "Third", Current = new Project { GearId = ug.Id, Track = TrackId.Unlock, InputItem = ug.Items[0], FinishQuota = 4, Done = true } };
             if (third != null) Store.S.Robots.Add(third);
             var effect = new ActiveEffect { GearId = "plating", Level = 1, UntilQuota = due };
             Store.S.EffectsOf(MyKey).Add(effect);

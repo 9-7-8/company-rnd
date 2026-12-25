@@ -4,8 +4,8 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>--rnd-weapons (5he): the weapons research. In orbit: the prices come from the shovel and Buyable Shotgun Plus
-    /// (her Q40 answer), the game's weapons are research projects, the weapon mods' ones are added only when their items
+    /// <summary>--rnd-weapons: the weapons research. In orbit: the prices come from the shovel and Buyable Shotgun Plus
+    /// (her answer), the game's weapons are research projects, the weapon mods' ones are added only when their items
     /// exist, and once researched CRD STORE lists each with no limit and the right item comes out.</summary>
     internal static partial class SelfTest
     {
@@ -24,7 +24,7 @@ namespace CompanyRnD
                 WeaponResearch.PriceOf(1f, 0.43f) > WeaponResearch.PriceOf(1f, 0.78f) && WeaponResearch.PriceOf(2f, 0.78f) > WeaponResearch.PriceOf(1f, 0.78f) ? null : "they don't");
             Check("weapons: shells cost Buyable Shotgun Plus's shell price", () => Catalog.Get("shells")?.BasePrice == WeaponResearch.ShellPrice ? null : $"${Catalog.Get("shells")?.BasePrice}");
             Check("weapons: the Company Shotgun costs the Buyable Shotgun's price", () => Catalog.Get("shotgun")?.BasePrice == WeaponResearch.ShotgunPrice ? null : $"${Catalog.Get("shotgun")?.BasePrice}");
-            // a weapon mod's weapon is expected when its item exists and (5hs) its [Other mods] setting is on
+            // a weapon mod's weapon is expected when its item exists and its [Other mods] setting is on
             var expect = WeaponResearch.All.Where(w => w.From == null || (w.ItemNames.Any(names.Contains) && !OtherMods.OffGear.Contains(w.Id))).Select(w => w.Id).ToList();
             var notExpect = WeaponResearch.All.Select(w => w.Id).Except(expect).ToList();
             Check("weapons: every weapon that's installed is a research project, and no others", () =>
@@ -71,7 +71,7 @@ namespace CompanyRnD
             Check("no Company R&D errors in the log", () => errors.Count == 0 ? null : $"{errors.Count} error(s); first: {errors[0]}");
         }
 
-        /// <summary>5hs: Reserved Item Slots, when installed: a Utility belt project per slot, the slots locked until
+        /// <summary>Reserved Item Slots, when installed: a Utility belt project per slot, the slots locked until
         /// researched, unlocked by the host within a few seconds of the research, and the terminal points to the research.</summary>
         static IEnumerator SlotsRun()
         {
@@ -99,7 +99,7 @@ namespace CompanyRnD
             Store.S.Progress(first).Unlocked = false;
         }
 
-        /// <summary>5hs: Elite Flashlight, when installed: a project after the Pro-flashlight upgrade, sold in CRD STORE once
+        /// <summary>Elite Flashlight, when installed: a project after the Pro-flashlight upgrade, sold in CRD STORE once
         /// researched, and gone from the game's store (page and BUY word) while its setting is on.</summary>
         static IEnumerator EliteRun(System.Collections.Generic.List<string> names)
         {
@@ -112,9 +112,9 @@ namespace CompanyRnD
             var pro = Store.S.Progress("v_proflashlight");
             int was = pro.EffectLevel;
             pro.EffectLevel = 1;
-            Check("elite flashlight: can't be researched before the Pro-flashlight upgrade", () => Research.CanResearch(g, "unlock") ? "it can" : null);
+            Check("elite flashlight: can't be researched before the Pro-flashlight upgrade", () => Research.CanResearch(g, TrackId.Unlock) ? "it can" : null);
             pro.EffectLevel = 2;
-            Check("elite flashlight: can be researched once the Pro-flashlight is upgraded", () => Research.CanResearch(g, "unlock") ? null : "it can't");
+            Check("elite flashlight: can be researched once the Pro-flashlight is upgraded", () => Research.CanResearch(g, TrackId.Unlock) ? null : "it can't");
             pro.EffectLevel = was;
             var term = UnityEngine.Object.FindObjectOfType<Terminal>();
             var storeNode = term.terminalNodes.allKeywords.FirstOrDefault(k => k.word == "store")?.specialKeywordResult;

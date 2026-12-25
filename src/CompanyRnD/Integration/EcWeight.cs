@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>0.20.9: what an item weighs now, in the game's Item.weight units. Extermination Crew (0.4.38+, soft, by reflection) can give a
+    /// <summary>What an item weighs now, in the game's Item.weight units. Extermination Crew (0.4.38+, soft, by reflection) can give a
     /// monster's dropped scrap a weight other than its Item's, and asks mods that add or take away carried weight to use its
     /// Api.WeightOf, so pick-up and drop always match. Without it (or an older version), the Item's own weight.</summary>
     internal static class EcWeight

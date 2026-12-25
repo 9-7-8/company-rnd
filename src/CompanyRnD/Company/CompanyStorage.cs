@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Items left at the Company stay there (Phase 3 storage, 2026-11-27). The game deletes every item outside
+    /// <summary>Items left at the Company stay there (Phase 3 storage). The game deletes every item outside
     /// the ship when the ship leaves a moon; just before it does that at the Company, the host writes down each item
     /// left outside (what it is, its value, where, its battery), and puts them all back the next time you're there.
     /// Also: at the Company the drop ship opens by itself as soon as it lands, since nothing left there is lost.</summary>
@@ -19,7 +19,7 @@ namespace CompanyRnD
         /// <summary>The newest list, until the game saves the ship's items too. Store.S.StoredItems always matches the game's
         /// last save, so a crash, or quitting during a visit, goes back to both together: nothing is lost or doubled.</summary>
         static List<StoredItem> unsaved;
-        /// <summary>0.19.10: items of the list in use that couldn't be put back this visit (their mod missing, say). They stay in the
+        /// <summary>Items of the list in use that couldn't be put back this visit (their mod missing, say). They stay in the
         /// list written at the end of the visit, so they come back once they can, instead of being lost.</summary>
         static List<StoredItem> notPutBack = new List<StoredItem>();
         static readonly HashSet<string> toldUnkept = new HashSet<string>();
@@ -35,7 +35,7 @@ namespace CompanyRnD
             {
                 if (g == null || g.itemProperties == null || g.isHeld || g.isPocketed || g.isInShipRoom || g.isInElevator || g.deactivated) continue;
                 if (g.NetworkObject == null || !g.NetworkObject.IsSpawned) continue;
-                // 0.19.10: kept by the prefab it was made from (its network hash), which comes back even when the item has a name
+                // kept by the prefab it was made from (its network hash), which comes back even when the item has a name
                 // of its own made at run time (Extermination Crew's "Urchin body"). An item whose prefab isn't any listed item's
                 // (Lethal Casino's bar mugs, "Beer": the casino makes four of them at its bar on every visit) can't be made again
                 // here, so it isn't kept, and the log says so once.
@@ -49,8 +49,15 @@ namespace CompanyRnD
                 var t = g.transform; var e = t.eulerAngles;
                 list.Add(new StoredItem
                 {
-                    Name = g.itemProperties.itemName, Prefab = hash, Value = g.scrapValue,
-                    X = t.position.x, Y = t.position.y, Z = t.position.z, RX = e.x, RY = e.y, RZ = e.z,
+                    Name = g.itemProperties.itemName,
+                    Prefab = hash,
+                    Value = g.scrapValue,
+                    X = t.position.x,
+                    Y = t.position.y,
+                    Z = t.position.z,
+                    RX = e.x,
+                    RY = e.y,
+                    RZ = e.z,
                     Charge = g.insertedBattery != null ? g.insertedBattery.charge : -1f,
                     Data = DataOf(g),
                     Bought = Bought.Is(g),
@@ -212,16 +219,26 @@ namespace CompanyRnD
         }
     }
 
-    internal class StoredItem { public int? Data; /* what the item saves about itself (gear: uses left); null in older saves */ public string Name;
-        public uint? Prefab; /* 0.19.10: the network hash of the prefab it was made from; null in older saves */ public int Value; public float X, Y, Z, RX, RY, RZ; public float Charge = -1f;
-        public bool Bought; /* 0.20.0: bought in a store (can't be researched) */ }
+    internal class StoredItem
+    {
+        // The order of these fields is the order they are written to the save: add new ones at the end.
+        public int? Data;    // what the item saves about itself (gear: uses left); null in older saves
+        public string Name;
+        public uint? Prefab; // the network hash of the prefab it was made from; null in older saves
+        public int Value;
+        public float X, Y, Z, RX, RY, RZ;
+        public float Charge = -1f;
+        public bool Bought;  // bought in a store (can't be researched)
+    }
 
+    /// <summary>Just before the game deletes every item outside the ship: write down what was left at the Company.</summary>
     [HarmonyPatch(typeof(RoundManager), nameof(RoundManager.DespawnPropsAtEndOfRound))]
     internal static class StorageDespawnPatch
     {
         static void Prefix() => CompanyStorage.BeforeDespawn();
     }
 
+    /// <summary>The stored list is saved only when the game saves, so the two can't disagree.</summary>
     [HarmonyPatch(typeof(GameNetworkManager), nameof(GameNetworkManager.SaveGame))]
     internal static class StorageSavePatch
     {

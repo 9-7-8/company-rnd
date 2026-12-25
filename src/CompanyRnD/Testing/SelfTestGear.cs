@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -118,7 +117,7 @@ namespace CompanyRnD
             var p = P;
             string name = $"{id} on a Hoarding bug";
             if (!Rules.On(id)) { Fail(name, "the gun is turned off in this profile's settings"); yield break; }
-            // 0.19.4: the bug used to go 5 m straight ahead, wherever that was. On the laptop's light-profile run (0.19.2) all
+            // the bug used to go 5 m straight ahead, wherever that was. On the laptop's light-profile run all
             // four guns hit nothing at all (hp and scale unchanged, no error), while no weapon code had changed since 0.18.1:
             // the bug was out of the crosshair. Now it goes where the camera can see it, the gun's own aim (Weapons.Aim) must
             // find it before firing, and a test that can't set up a shot says so instead of blaming the gun.
@@ -170,7 +169,7 @@ namespace CompanyRnD
             bug.postStunInvincibilityTimer = -1f;
             LookAt(bug.transform.position);
             yield return new WaitForSecondsRealtime(0.3f);
-            bool can = Specimens.CanJar(p, Rules.Effect("jar", Store.S.Progress("jar").EffectLevel), out var target, out var why);
+            bool can = Specimens.CanJar(p, Rules.Effect("jar", Store.S.Progress("jar").EffectLevel), out _, out var why);
             if (!can) { Fail("Specimen Jar", $"can't catch the stunned bug: {why} ({State(bug)}, {Vector3.Distance(p.transform.position, bug.transform.position):0.0} m)"); Kill(bug); yield break; }
             var it = SpawnGear("jar");
             int errs = errors.Count;

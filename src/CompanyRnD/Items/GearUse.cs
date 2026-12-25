@@ -2,8 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using GameNetcodeStuff;
-using LethalLib.Modules;
-using Unity.Netcode;
 using UnityEngine;
 
 namespace CompanyRnD
@@ -31,12 +29,12 @@ namespace CompanyRnD
             Object.Destroy(mesh);
         }
 
-        /// <summary>Uses per charge or per refill (0.20.7) come from the duration track: 1, 3, 5, ... For gear that recharges,
+        /// <summary>Uses per charge or per refill come from the duration track: 1, 3, 5, ... For gear that recharges,
         /// unlimited once it's permanent (it never needs the charger). Gear that takes store ammo stops at 21 a refill, so
         /// ammo keeps its point (money buys gear); a save past that gets 21.</summary>
         public static int UsesFor(string gearId, int durationLevel)
         {
-            float steps = Rules.Steps(gearId, "duration", durationLevel);
+            float steps = Rules.Steps(gearId, TrackId.Duration, durationLevel);
             if (Ammo.TakesAmmo(gearId)) return Rules.Whole(1f + 2f * Mathf.Min(steps, MaxAmmoSteps));
             return steps >= Research.Permanent ? int.MaxValue : Rules.Whole(1f + 2f * steps);
         }
@@ -74,7 +72,7 @@ namespace CompanyRnD
                 TestLog.Log("USE", $"gear={it.GearId} blocked=cooldown seconds_left={it.NextUse - Time.time:0.0}");
                 return;
             }
-            // 0.20.7: empty gear stays in the hand; it reloads from carried ammo, or waits for the ship's charger
+            // empty gear stays in the hand; it reloads from carried ammo, or waits for the ship's charger
             if (it.UsesLeft == 0)
             {
                 if (Ammo.TakesAmmo(it.GearId)) Ammo.TryReload(p, it, it.GearId);
@@ -104,12 +102,12 @@ namespace CompanyRnD
                 return;
             }
 
-            // spend a use first, before anything moves the player or drops their items (0.20.7: an empty item stays)
+            // spend a use first, before anything moves the player or drops their items (an empty item stays)
             var at = p.transform.position; var fwd = p.transform.forward;
 #if DEBUG
             if (!Store.S.DebugUnlimited)
 #endif
-            if (it.UsesLeft != int.MaxValue) it.UsesLeft--;
+                if (it.UsesLeft != int.MaxValue) it.UsesLeft--;
             bool gone = it.UsesLeft <= 0;
             Net.Send(new Request { Type = "spend", Name = it.NetworkObjectId.ToString() }); // the host keeps the real count
             switch (it.GearId)
@@ -124,7 +122,7 @@ namespace CompanyRnD
                     break;
                 case "stim":
                     p.StartCoroutine(Stim(p, lvl));
-                    // feedback (the user, 2026-11-27): a hiss, a jolt, a wobble, and green sparks everyone sees
+                    // feedback: a hiss, a jolt, a wobble, and green sparks everyone sees
                     if (StimClip != null && p.itemAudio != null) p.itemAudio.PlayOneShot(StimClip);
                     HUDManager.Instance?.ShakeCamera(ScreenShakeType.Small);
                     p.drunkness = Mathf.Max(p.drunkness, 0.35f);
@@ -133,7 +131,10 @@ namespace CompanyRnD
                 case "flare": Net.Send(new Request { Type = "use", GearId = "flare", Value = raw, Pos = V(at + fwd * 0.6f) }); break;
                 case "mine": Net.Send(new Request { Type = "use", GearId = "mine", Value = raw, Pos = V(at + fwd * 1.2f) }); break;
                 case "jar": Net.Send(new Request { Type = "use", GearId = "jar", Value = raw, Pos = V(at), Name = jarTarget.NetworkObjectId.ToString() }); break;
-                case "sporebomb": case "slimetrap": case "stasis": case "decoy":
+                case "sporebomb":
+                case "slimetrap":
+                case "stasis":
+                case "decoy":
                     Net.Send(new Request { Type = "use", GearId = it.GearId, Value = raw, Pos = V(at + fwd * (it.GearId == "sporebomb" ? 0f : 1.2f)) }); break;
                 case "cloak":
                     Net.Send(new Request { Type = "use", GearId = "cloak", Value = raw, Pos = V(at), Slot = (int)p.playerClientId });
@@ -200,26 +201,26 @@ namespace CompanyRnD
                 case "mine": Weapons.PlaceMine(at); break;
                 case "jar": case "cloak": case "sporebomb": case "slimetrap": case "stasis": case "decoy": Specimens.OnHost(r); break;
                 case "jammer":
-                {
-                    float range = 12f + 4f * lvl, time = JamSeconds(lvl);
-                    var turrets = Object.FindObjectsOfType<Turret>().Where(t => t.turretActive && Vector3.Distance(t.transform.position, at) < range).ToList();
-                    var mines = Object.FindObjectsOfType<Landmine>().Where(m => m.mineActivated && Vector3.Distance(m.transform.position, at) < range).ToList();
-                    TestLog.Log("JAMMER", $"range={range:0} seconds={time:0} turrets={turrets.Count} mines={mines.Count}");
-                    foreach (var t in turrets) t.ToggleTurretServerRpc(false);
-                    foreach (var m in mines) m.ToggleMineServerRpc(false);
-                    Net.NoticeAllRaw(new Reply { Type = "jam", Pos = new[] { at.x, at.y, at.z, range, time } });
-                    StartOfRound.Instance.StartCoroutine(Rearm(turrets, mines, time));
-                    break;
-                }
+                    {
+                        float range = 12f + 4f * lvl, time = JamSeconds(lvl);
+                        var turrets = Object.FindObjectsOfType<Turret>().Where(t => t.turretActive && Vector3.Distance(t.transform.position, at) < range).ToList();
+                        var mines = Object.FindObjectsOfType<Landmine>().Where(m => m.mineActivated && Vector3.Distance(m.transform.position, at) < range).ToList();
+                        TestLog.Log("JAMMER", $"range={range:0} seconds={time:0} turrets={turrets.Count} mines={mines.Count}");
+                        foreach (var t in turrets) t.ToggleTurretServerRpc(false);
+                        foreach (var m in mines) m.ToggleMineServerRpc(false);
+                        Net.NoticeAllRaw(new Reply { Type = "jam", Pos = new[] { at.x, at.y, at.z, range, time } });
+                        StartOfRound.Instance.StartCoroutine(Rearm(turrets, mines, time));
+                        break;
+                    }
                 case "scare":
-                {
-                    float range = 10f + 3f * lvl, time = 1.5f + 0.75f * lvl;
-                    foreach (var e in Object.FindObjectsOfType<EnemyAI>())
-                        if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < range) Weapons.StunAll(e, time);
-                    RoundManager.Instance.PlayAudibleNoise(at, 30f, 1f, 0, false, 0);
-                    TestLog.Log("SCARE", $"range={range:0} stun={time:0.0} enemies_in_range={Object.FindObjectsOfType<EnemyAI>().Count(e => !e.isEnemyDead && Vector3.Distance(e.transform.position, at) < range)}");
-                    break;
-                }
+                    {
+                        float range = 10f + 3f * lvl, time = 1.5f + 0.75f * lvl;
+                        foreach (var e in Object.FindObjectsOfType<EnemyAI>())
+                            if (!e.isEnemyDead && Vector3.Distance(e.transform.position, at) < range) Weapons.StunAll(e, time);
+                        RoundManager.Instance.PlayAudibleNoise(at, 30f, 1f, 0, false, 0);
+                        TestLog.Log("SCARE", $"range={range:0} stun={time:0.0} enemies_in_range={Object.FindObjectsOfType<EnemyAI>().Count(e => !e.isEnemyDead && Vector3.Distance(e.transform.position, at) < range)}");
+                        break;
+                    }
                 case "flare":
                     Net.NoticeAllRaw(new Reply { Type = "flare", Pos = new[] { at.x, at.y, at.z, 60f + 30f * lvl } });
                     break;

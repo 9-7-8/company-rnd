@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using HarmonyLib;
-using Unity.Netcode;
 using UnityEngine;
 
 namespace CompanyRnD
@@ -41,10 +39,10 @@ namespace CompanyRnD
                         if (mf.sharedMesh == null) continue;
                         var mb = mf.sharedMesh.bounds;
                         for (int cx = -1; cx <= 1; cx += 2) for (int cy = -1; cy <= 1; cy += 2) for (int cz = -1; cz <= 1; cz += 2)
-                        {
-                            var corner = m.Prefab.transform.InverseTransformPoint(mf.transform.TransformPoint(mb.center + Vector3.Scale(mb.extents, new Vector3(cx, cy, cz))));
-                            if (b == null) b = new Bounds(corner, Vector3.zero); else { var x = b.Value; x.Encapsulate(corner); b = x; }
-                        }
+                                {
+                                    var corner = m.Prefab.transform.InverseTransformPoint(mf.transform.TransformPoint(mb.center + Vector3.Scale(mb.extents, new Vector3(cx, cy, cz))));
+                                    if (b == null) b = new Bounds(corner, Vector3.zero); else { var x = b.Value; x.Encapsulate(corner); b = x; }
+                                }
                     }
                     if (b != null)
                     {
@@ -78,7 +76,7 @@ namespace CompanyRnD
         /// <summary>How the turret gun is turned inside the Turret SMG; adjustable live with "crd turn x y z" while holding it.</summary>
         public static Vector3 TurretTurn = new Vector3(90f, 0f, 0f);
 
-        /// <summary>The map turret's gun without its legs (the user, 2026-11-27), sized to carry: about 0.6 m long.</summary>
+        /// <summary>The map turret's gun without its legs, sized to carry: about 0.6 m long.</summary>
         static GameObject TurretGun()
         {
             var turret = TrapItems.Prefab<Turret>()?.GetComponentInChildren<Turret>(true);
@@ -88,11 +86,11 @@ namespace CompanyRnD
             var b = MeshBounds(gun);
             if (b == null) { Object.Destroy(gun); return null; }
             float longest = Mathf.Max(b.Value.size.x, Mathf.Max(b.Value.size.y, b.Value.size.z));
-            float k = longest > 0.001f ? 1.2f / longest : 1f; // the user, 2026-11-27: twice the first size
+            float k = longest > 0.001f ? 1.2f / longest : 1f; // twice the first size
             // centre it on the item's pivot, then shrink
             var holder = new GameObject("TurretGun");
             var turn = new GameObject("Turn"); turn.transform.SetParent(holder.transform, false);
-            // the turret's rod stands its gun upright; tip it flat so the barrel points forward (the user, 2026-11-27: "upright, should be flat")
+            // the turret's rod stands its gun upright; tip it flat so the barrel points forward (the user: "upright, should be flat")
             turn.transform.localRotation = Quaternion.Euler(TurretTurn);
             gun.transform.SetParent(turn.transform, false);
             gun.transform.localPosition = -b.Value.center;
@@ -103,7 +101,7 @@ namespace CompanyRnD
         /// <summary>Takes the see-through parts off a copied model.</summary>
         internal static void RemoveSeeThrough(GameObject gun)
         {
-            // leave out see-through parts (laser, light cone, glass): they made the gun look translucent (the user, 2026-11-27)
+            // leave out see-through parts (laser, light cone, glass): they made the gun look translucent
             foreach (var mr in gun.GetComponentsInChildren<MeshRenderer>(true).ToList())
             {
                 var mats = mr.sharedMaterials;
@@ -123,17 +121,17 @@ namespace CompanyRnD
                 if (mf.sharedMesh == null) continue;
                 var mb = mf.sharedMesh.bounds;
                 for (int cx = -1; cx <= 1; cx += 2) for (int cy = -1; cy <= 1; cy += 2) for (int cz = -1; cz <= 1; cz += 2)
-                {
-                    var c = gun.transform.InverseTransformPoint(mf.transform.TransformPoint(mb.center + Vector3.Scale(mb.extents, new Vector3(cx, cy, cz))));
-                    if (b == null) b = new Bounds(c, Vector3.zero); else { var x = b.Value; x.Encapsulate(c); b = x; }
-                }
+                        {
+                            var c = gun.transform.InverseTransformPoint(mf.transform.TransformPoint(mb.center + Vector3.Scale(mb.extents, new Vector3(cx, cy, cz))));
+                            if (b == null) b = new Bounds(c, Vector3.zero); else { var x = b.Value; x.Encapsulate(c); b = x; }
+                        }
             }
             return b;
         }
 
         static readonly Dictionary<(Material, Color), Material> tinted = new Dictionary<(Material, Color), Material>();
-        /// <summary>Battery guns all borrow the pro-flashlight, so a tint alone can look like a plain flashlight
-        /// (the user, 2026-11-27): they also glow in their colour.</summary>
+        /// <summary>Battery guns all borrow the pro-flashlight, so a tint alone can look like a plain flashlight:
+        /// they also glow in their colour.</summary>
         static bool GlowsFor(string gearId) { var d = Catalog.Get(gearId); return d != null && d.Battery > 0 && d.Tint != Color.white; } // not the uncoloured Turret SMG
 
         static Material Tint(Material src, Color tint) => Tint(src, tint, false);
@@ -163,7 +161,7 @@ namespace CompanyRnD
         }
 
         /// <summary>Switches a material to the game's own copy of its shader, but keeps its draw order. Setting the shader
-        /// resets the order, and materials with cutouts (like the turret's, at 2475) can't be seen at 2000 (2026-11-29).</summary>
+        /// resets the order, and materials with cutouts (like the turret's, at 2475) can't be seen at 2000.</summary>
         static void UseGameShader(Material m)
         {
             var game = Shader.Find(m.shader.name);
@@ -186,5 +184,5 @@ namespace CompanyRnD
         }
     }
 
-    // UsableItems.BorrowLooks runs from StartPatch (Core/SessionPatches.cs) since 0.14.1.
+    // UsableItems.BorrowLooks runs from StartPatch (Core/SessionPatches.cs).
 }

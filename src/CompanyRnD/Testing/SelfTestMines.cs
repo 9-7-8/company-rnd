@@ -5,14 +5,14 @@ using UnityEngine.AI;
 
 namespace CompanyRnD
 {
-    /// <summary>--rnd-mines (5ho): lands three times with the mines as the facility and checks that no broken robot is in the
-    /// first room, above the elevator (her answer, 2026-12-08: "It should be down the elevator. It can be close to the
+    /// <summary>--rnd-mines: lands three times with the mines as the facility and checks that no broken robot is in the
+    /// first room, above the elevator (her answer: "It should be down the elevator. It can be close to the
     /// elevator, but it should never spawn in that first room"), and that the one placed near the entrance is a short walk
     /// from where the elevator lets you out.</summary>
     internal static partial class SelfTest
     {
         internal static bool Mines => HasFlag("--rnd-mines");
-        const int MinesKind = 4; // the game's dungeon type for the mines
+
 
         static IEnumerator MinesRun()
         {

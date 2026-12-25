@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace CompanyRnD
 {
-    /// <summary>0.19.3 (the owner, 2026-12-12: "looking at our CRD research bots should pop their names up above their heads"):
+    /// <summary>(The owner: "looking at our CRD research bots should pop their names up above their heads"):
     /// look at a research robot (crosshair on it or its bench, within about 4 m) and its name shows above its head, with what
     /// it's working on under it. Each player's own screen only; it fades in, and out again when you look away. In the
     /// style book's look: the terminal font, in capitals, in the orange. [Interface] RobotNames turns it off.</summary>
@@ -72,7 +72,7 @@ namespace CompanyRnD
             var pr = r.Current;
             if (pr != null)
             {
-                if (pr.Track == "repair") return pr.Done ? "Repair finished: confirm at the bench" : "Repairing a broken robot";
+                if (pr.Track == TrackId.Repair) return pr.Done ? "Repair finished: confirm at the bench" : "Repairing a broken robot";
                 var g = Catalog.Get(pr.GearId);
                 var what = g != null ? $"{g.Name} ({Research.TrackName(pr.Track)})" : pr.InputItem;
                 return pr.Done ? $"Finished: {what}" : $"Researching {what}";

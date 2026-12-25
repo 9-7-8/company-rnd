@@ -1,13 +1,9 @@
-using System.Collections.Generic;
 using System.Linq;
-using HarmonyLib;
-using LethalLib.Modules;
-using Unity.Netcode;
 using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>A piece of usable gear. LMB uses it; it has a number of uses that's kept when the game saves. 0.20.7: at 0 it
+    /// <summary>A piece of usable gear. LMB uses it; it has a number of uses that's kept when the game saves. At 0 it
     /// stays, and recharges on the ship's charger or reloads from store ammo (Ammo.cs).</summary>
     internal class GearItem : PhysicsProp
     {
@@ -27,7 +23,7 @@ namespace CompanyRnD
             if (g == null || g.Battery > 0 || insertedBattery == null) return; // battery guns keep their real charge
             // the bar shows the cooldown: empty right after a use, full when it's ready again
             float left = NextUse - Time.time;
-            insertedBattery.charge = UsesLeft == 0 ? 0f : left > 0f ? Mathf.Clamp01(1f - left / cooldownLength) : 1f; // 0.20.7: empty shows empty
+            insertedBattery.charge = UsesLeft == 0 ? 0f : left > 0f ? Mathf.Clamp01(1f - left / cooldownLength) : 1f; // empty shows empty
             insertedBattery.empty = false; // never "dead": the game would refuse to use it
         }
         public bool HasMark; public Vector3 Mark; public bool MarkInside; // Relay Beacon: the spot it sends you back to
@@ -39,7 +35,7 @@ namespace CompanyRnD
             GearUse.Use(this);
         }
 
-        /// <summary>The tips at the top right, plus how many uses are left (the user, 2026-11-27: like the shotgun's shells).</summary>
+        /// <summary>The tips at the top right, plus how many uses are left (like the shotgun's shells).</summary>
         public override void SetControlTipsForItem()
         {
             var tips = itemProperties?.toolTips ?? new string[0];

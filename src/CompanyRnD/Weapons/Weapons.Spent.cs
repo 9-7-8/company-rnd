@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    // 0.20.7: the Frag Grenade and Portable Mine are never used up (the owner's rule). See Ammo.cs.
+    // the Frag Grenade and Portable Mine are never used up (the owner's rule). See Ammo.cs.
     internal static partial class Weapons
     {
         /// <summary>Our grenades whose casing stays when they go off and reloads from store ammo.</summary>
@@ -36,7 +36,7 @@ namespace CompanyRnD
             if (g.pullPinCoroutine != null) { g.StopCoroutine(g.pullPinCoroutine); g.pullPinCoroutine = null; }
             g.hasExploded = false; g.pinPulled = false; g.inPullingPinAnimation = false; g.explodeTimer = 0f;
             g.hasCollided = false; g.gotExplodeOnThrowRPC = false;
-            try { g.itemAnimator?.Rebind(); } catch { }
+            try { g.itemAnimator?.Rebind(); } catch { /* an animator that is switched off can't rebind: it starts fresh when it comes back on */ }
             if (g.playerHeldBy != null && g.playerHeldBy == StartOfRound.Instance?.localPlayerController) g.SetControlTipForGrenade();
             TestLog.Log("GRENADE", $"rearmed item=\"{g.itemProperties?.itemName}\"");
         }
@@ -78,7 +78,7 @@ namespace CompanyRnD
         /// <summary>Every player's game: the host says this casing is empty (it may take a moment to appear here).</summary>
         public static System.Collections.IEnumerator MarkSpentSoon(ulong id)
         {
-            for (float until = Time.time + 10f; Time.time < until; )
+            for (float until = Time.time + 10f; Time.time < until;)
             {
                 var sm = NetworkManager.Singleton?.SpawnManager;
                 if (sm != null && sm.SpawnedObjects.TryGetValue(id, out var no)) { MarkSpent(no.GetComponent<GrabbableObject>()); yield break; }

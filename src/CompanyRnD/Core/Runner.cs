@@ -34,7 +34,7 @@ namespace CompanyRnD
             TestLog.TickHeld(Local);
             // Headlamp on/off and effects list keys (not while typing in chat, at the terminal or in the bench menu)
             var me = Local;
-            // 0.19.3: nor while typing in another mod's text box or the pause menu, where a J would hide the list unnoticed
+            // nor while typing in another mod's text box or the pause menu, where a J would hide the list unnoticed
             if (me != null && !me.isTypingChat && !me.inTerminalMenu && !TerminalMenu.IsOpen && !Keys.TypingElsewhere(me))
             {
                 if (Effects.LevelOf(me, "headlamp") > 0 && Pressed(Plugin.Config2.HeadlampKey.Value)) GearEffects.ToggleLamp(me);
@@ -56,7 +56,7 @@ namespace CompanyRnD
             prompt = null; tips = null;
             var p = Local;
             PaintShop.Pump();
-            CompanyShelves.Tick(atBase); // 0.20.8: before Company storage puts items back onto them
+            CompanyShelves.Tick(atBase); // before Company storage puts items back onto them
             CompanyStorage.Tick(atBase);
             ConfirmReminder.Tick(atBase);
             if (atBase) Movables.Tick();
@@ -84,7 +84,7 @@ namespace CompanyRnD
                 var a = IngamePlayerSettings.Instance?.playerInput?.actions?.FindAction("BuildMode");
                 if (a != null) return a.WasPressedThisFrame();
             }
-            catch { }
+            catch { /* the input system isn't ready or the action is missing: use the default key below */ }
             return Pressed(Key.B);
         }
 
@@ -113,7 +113,7 @@ namespace CompanyRnD
 
             if (Movables.Moving != null)
             {
-                // another mod's thing (0.19.11): the same keys as moving a bench
+                // another mod's thing: the same keys as moving a bench
                 bool place = (!Movables.JustStarted && BuildPressed()) || (Mouse.current?.leftButton.wasPressedThisFrame ?? false);
                 Movables.Update(p, place, Pressed(Key.Tab) || Pressed(Key.Escape) || p.isPlayerDead, Pressed(Key.R));
                 prompt = $"Place : {Keys.Label("BuildMode", "B")}";
@@ -133,7 +133,7 @@ namespace CompanyRnD
             FindLookTarget(p);
             if (lookRobot < 0 && !p.inTerminalMenu && !p.isTypingChat)
             {
-                // 0.19.11: looking at another mod's movable thing; its own hover prompt stays, the B tip goes top right
+                // looking at another mod's movable thing; its own hover prompt stays, the B tip goes top right
                 var m = Movables.LookedAt(p);
                 if (m != null && p.currentlyHeldObjectServer == null && CanManage)
                 {
@@ -166,7 +166,7 @@ namespace CompanyRnD
 
             if (robot.Current != null && robot.Current.Done)
             {
-                // finished research waits here until someone confirms it (the user, 2026-12-04); then the result and the celebration
+                // finished research waits here until someone confirms it; then the result and the celebration
                 var dg = Catalog.Get(robot.Current.GearId);
                 prompt = $"Confirm research : {E}";
                 tips = new[] { $"{robot.Name} finished researching", dg != null ? $"{dg.Name} ({Research.TrackName(robot.Current.Track)})" : robot.Current.InputItem };
@@ -183,8 +183,8 @@ namespace CompanyRnD
                         prompt = "[Hands full]";
                     else
                     {
-                        // The user, 2026-11-27: the project is chosen AFTER placing, with R, shown in the centre of the screen
-                        var opts = Options(pr.InputItem, pr);
+                        // the project is chosen AFTER placing, with R, shown in the centre of the screen
+                        var opts = Options(pr.InputItem);
                         int cur = Mathf.Max(0, opts.FindIndex(o => o.g.Id == pr.GearId && o.track == pr.Track));
                         var label = opts.Count > 0 ? opts[cur].label : $"{Catalog.Get(pr.GearId)?.Name} ({Research.TrackName(pr.Track)})";
                         var g0 = Catalog.Get(pr.GearId);
@@ -192,7 +192,7 @@ namespace CompanyRnD
                         prompt = opts.Count > 1
                             ? $"{label}\n{detail}\nNext project ({cur + 1}/{opts.Count}) : [R]     Take back : {E}"
                             : $"{label}\n{detail}\nTake back : {E}";
-                        // 0.18.2 (the owner: "there doesn't appear to be a way to swap between research projects"): the
+                        // (the owner: "there doesn't appear to be a way to swap between research projects"): the
                         // switch key is in the top-right tips too, not only in the crosshair prompt
                         tips = opts.Count > 1
                             ? new[] { label, $"Next project ({cur + 1}/{opts.Count}) : [R]", $"Take back : {E}", "Change it today; it locks when you leave" }
@@ -216,29 +216,38 @@ namespace CompanyRnD
             if (options.Count > 0)
             {
                 var o = options[0];
-                // the user, 2026-12-08: say what it researches while you hold it ("use this to research plating")
+                // say what it researches while you hold it ("use this to research plating")
                 var names = ResearchHints.Projects(held.itemProperties.itemName);
                 prompt = $"Research {ResearchHints.List(names)} with {held.itemProperties.itemName} : {E}";
                 tips = options.Count > 1 ? new[] { "Place it, then pick the project with [R]" } : new[] { $"Project: {o.label}" };
                 if (Pressed(Key.E))
-                    Net.Send(new Request { Type = "start", Robot = lookRobot, GearId = o.g.Id, Track = o.track,
-                        Item = held.itemProperties.itemName, Value = held.scrapValue, Slot = p.currentItemSlot, NetId = held.NetworkObjectId,
-                        Palette = held.itemProperties.itemName == BrokenRobotItem.ItemName ? BrokenRobotItem.PaletteFor(held.NetworkObjectId) : null });
+                    Net.Send(new Request
+                    {
+                        Type = "start",
+                        Robot = lookRobot,
+                        GearId = o.g.Id,
+                        Track = o.track,
+                        Item = held.itemProperties.itemName,
+                        Value = held.scrapValue,
+                        Slot = p.currentItemSlot,
+                        NetId = held.NetworkObjectId,
+                        Palette = held.itemProperties.itemName == BrokenRobotItem.ItemName ? BrokenRobotItem.PaletteFor(held.NetworkObjectId) : null
+                    });
                 return;
             }
 
             prompt = $"Use bench : {E}";
             bool emptyHanded = held == null;
-            // 0.20.0: bought in a store, or money: say so, instead of nothing happening
+            // bought in a store, or money: say so, instead of nothing happening
             var refused = held?.itemProperties != null && !robot.Busy && KindResearchable(held) ? Bought.Refusal(held) : null;
             if (refused != null) prompt = $"{refused}\nUse bench : {E}";
             tips = refused != null ? new[] { $"{robot.Name}", refused, "Scrap found on moons, or from CRD SCRAP, can be" }
                 : held?.itemProperties != null && Researchable(held) && !robot.Busy
                 ? new[] { $"{robot.Name}", $"{held.itemProperties.itemName} can't be researched" }
                 : emptyHanded && CanManage ? new[] { $"{robot.Name}", $"Move : {Keys.Label("BuildMode", "B")}" } : new[] { $"{robot.Name}" };
-            // 0.18.2: looking at the bench (not the scrap on it) while its project can still change: R switches it here too
+            // looking at the bench (not the scrap on it) while its project can still change: R switches it here too
             var cp = robot.Current;
-            var swap = cp != null && !cp.Done && cp.CancelAllowed && CanManage ? Options(cp.InputItem, cp) : null;
+            var swap = cp != null && !cp.Done && cp.CancelAllowed && CanManage ? Options(cp.InputItem) : null;
             if (swap != null && swap.Count > 1)
             {
                 int at = Mathf.Max(0, swap.FindIndex(o => o.g.Id == cp.GearId && o.track == cp.Track));

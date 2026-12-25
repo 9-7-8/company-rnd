@@ -26,11 +26,12 @@ namespace CompanyRnD
         };
         static bool made;
 
+        /// <summary>The last moment to add network prefabs: the weapon copies, kits and ammo are made here.</summary>
         [HarmonyPatch(typeof(GameNetworkManager), "Start")]
         internal static class MakeCopiesPatch
         {
             // a prefix, so the copies are registered before LethalLib hands its list to the network
-            [HarmonyPrefix] static void Prefix() { MakeCopies(); Kits.Register(); Ammo.Register(); } // 0.20.7: ammo last (saves keep items by their place)
+            [HarmonyPrefix] static void Prefix() { MakeCopies(); Kits.Register(); Ammo.Register(); } // ammo last (saves keep items by their place)
         }
 
         static void MakeCopies()
@@ -45,13 +46,13 @@ namespace CompanyRnD
                 .Select(p => p?.Prefab).Where(p => p != null).Distinct().ToList();
             made = true;
             VanillaUpgrades.MakeStockCopies(prefabs);
-            CompanyShelves.MakePrefab(prefabs); // 0.20.8: the ship cupboard's copy for the Company
+            CompanyShelves.MakePrefab(prefabs); // the ship cupboard's copy for the Company
             foreach (var c in copies)
             {
                 var src = prefabs.FirstOrDefault(p => p.GetComponent<GrabbableObject>()?.itemProperties?.itemName == c.From);
                 if (src == null) { Plugin.Log.LogWarning($"Weapons: no vanilla '{c.From}' to copy for {c.Name}"); continue; }
                 var go = NetworkPrefabs.CloneNetworkPrefab(src, "CompanyRnD_" + c.GearId);
-                ParentSync.Off(go); // as the game's own items (5gj); the copy keeps theirs, this makes sure
+                ParentSync.Off(go); // as the game's own items; the copy keeps theirs, this makes sure
                 go.AddComponent<Findable>();
                 var item = Object.Instantiate(src.GetComponent<GrabbableObject>().itemProperties);
                 item.name = "CompanyRnD_" + c.GearId + "Item";
@@ -69,10 +70,10 @@ namespace CompanyRnD
                 }
                 if (UseModel(go, c)) item.verticalOffset += c.Lift;
                 else
-                foreach (var r in go.GetComponentsInChildren<Renderer>(true))
-                    r.sharedMaterials = r.sharedMaterials.Select(m => Tint(m, c.Tint)).ToArray();
+                    foreach (var r in go.GetComponentsInChildren<Renderer>(true))
+                        r.sharedMaterials = r.sharedMaterials.Select(m => Tint(m, c.Tint)).ToArray();
                 var sg = go.GetComponent<StunGrenadeItem>();
-                // 0.20.7 (the owner's rule: nothing CRD makes is ever used up): the grenade's casing stays when it goes off, and
+                // (the owner's rule: nothing CRD makes is ever used up): the grenade's casing stays when it goes off, and
                 // reloads from a Frag Refill or Mine Charge (Ammo.cs, Weapons.Spent.cs). Whether it's empty is kept in our own
                 // save (Bought.SavePatch), not the game's item data: a new saved number would shift every other item's in old saves.
                 if (sg != null) sg.DestroyGrenade = false;

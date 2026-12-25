@@ -10,8 +10,8 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Queue 5ht, her Q51 answer (2026-12-08): "a way for players to research it that each type of trap doesn't
-    /// trigger on them, only on monsters". One research per trap type. Queue 5ib (2026-12-10, her answers): once researched,
+    /// <summary>Her answer: "a way for players to research it that each type of trap doesn't
+    /// trigger on them, only on monsters". One research per trap type. Once researched,
     /// EVERY trap of that kind is safe, not only the ones the crew set down; spike roof traps and the modded traps in the
     /// Extermination Company Modpack get the same research.
     /// - Safe Turrets never aim at a player and shoot monsters instead.
@@ -21,7 +21,7 @@ namespace CompanyRnD
     ///   Surfaced's Big Bertha and Old Seamine (monsters set them off, the blast spares players), Bozoros's banana peels
     ///   (players don't slip; monsters slip and are stunned) and gullible writing (does nothing to players), and SCP-106's
     ///   corrosion traps (players pass through; other monsters are hurt).
-    /// 0.20.5 (the owner, 2026-12-23: the Masked are treated exactly like players, and safe traps spare them too): while Extermination Crew
+    /// The Masked are treated exactly like players, and safe traps spare them too: while Extermination Crew
     /// says so (its Api.SafeTrapsSpareMasked, 0.4.44 or later, soft by reflection; off without it), every Masked (MaskedPlayerEnemy and
     /// anything made from it) is spared as a player is: no safe trap aims at it, goes off under it, slams for it, crushes it, trips it
     /// or hurts it, including Fair AI's turrets and mines and the modded mines' blasts.</summary>
@@ -106,7 +106,7 @@ namespace CompanyRnD
         static Func<bool> ecSpare;
         static bool ecSpareLooked;
 
-        /// <summary>0.20.5: a Masked that the safe traps spare like a player (Extermination Crew's Api.SafeTrapsSpareMasked).</summary>
+        /// <summary>A Masked that the safe traps spare like a player (Extermination Crew's Api.SafeTrapsSpareMasked).</summary>
         internal static bool Spared(EnemyAI e)
         {
             if (!(e is MaskedPlayerEnemy)) return false;
@@ -130,7 +130,7 @@ namespace CompanyRnD
         static Func<EnemyType, bool> ecIsTrap;
         static bool ecLooked;
 
-        /// <summary>A mob that can't move at all (the Vile Vending Machine, a Tour Bus) is a trap, not a monster (the owner's rule 2026-12-13,
+        /// <summary>A mob that can't move at all (the Vile Vending Machine, a Tour Bus) is a trap, not a monster (the owner's rule,
         /// for all her mods), by Extermination Crew's Api.IsTrap when it's installed (0.4.20 or later; soft, by reflection). A safe turret
         /// never fires at one (a shot Tour Bus explodes) and a trap never sets off a safe trap.</summary>
         static bool IsTrap(EnemyAI e)
@@ -450,7 +450,7 @@ namespace CompanyRnD
             }
         }
 
-        /// <summary>0.20.4: a Safe Turret never hurts a player, in any mode (detecting, charging, firing, berserk) and whoever
+        /// <summary>A Safe Turret never hurts a player, in any mode (detecting, charging, firing, berserk) and whoever
         /// switched it on. Fair AI replaces Turret.Update with its own (its prefix always skips the game's) and checks for
         /// players its own way, so the game's CheckForPlayersInLineOfSight above never runs there: a turret firing at a
         /// monster shot the player standing in its line of fire. Two guards, on every player's game (each game damages only
@@ -462,6 +462,7 @@ namespace CompanyRnD
         static int guarding;
         static readonly HashSet<int> spared = new HashSet<int>();
 
+        // Guard 1: a turret aims and fires from inside its Update, so that is the stretch during which the player is protected.
         [HarmonyPatch(typeof(Turret), "Update")]
         [HarmonyPriority(Priority.First)]
         [HarmonyBefore("GoldenKitten.FairAI")]
@@ -503,7 +504,7 @@ namespace CompanyRnD
             }
         }
 
-        /// <summary>0.20.5: while a Safe Turret runs (Fair AI's turrets shoot every monster in the line of fire) or a safe modded mine
+        /// <summary>While a Safe Turret runs (Fair AI's turrets shoot every monster in the line of fire) or a safe modded mine
         /// blows, a spared Masked takes no hit.</summary>
         [HarmonyPatch(typeof(EnemyAI), nameof(EnemyAI.HitEnemyOnLocalClient))]
         static class NoMaskedHit
@@ -529,7 +530,7 @@ namespace CompanyRnD
             catch (Exception e) { Plugin.Log.LogWarning("Safe Turrets: couldn't patch Fair AI's turret player check (Safe Turrets still can't hurt players): " + e.GetBaseException().Message); }
         }
 
-        /// <summary>0.20.5: Fair AI's turrets don't aim at a spared Masked from a Safe Turret, and its mines (and Surfaced's) don't go off
+        /// <summary>Fair AI's turrets don't aim at a spared Masked from a Safe Turret, and its mines (and Surfaced's) don't go off
         /// for one when that kind is safe.</summary>
         static void FairAiMasked(Harmony h, Assembly fair, Type turretPatch)
         {
@@ -585,6 +586,7 @@ namespace CompanyRnD
             }
         }
 
+        /// <summary>A Safe Landmine goes off with our own blast (Blast), which skips players, in place of the game's.</summary>
         [HarmonyPatch(typeof(Landmine), nameof(Landmine.Detonate))]
         static class SparePlayers
         {

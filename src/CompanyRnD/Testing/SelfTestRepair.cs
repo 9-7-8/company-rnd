@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Netcode;
 using UnityEngine;
 
 namespace CompanyRnD
@@ -53,11 +52,11 @@ namespace CompanyRnD
 
             // hand it in: the bench's own choice of project, and the request its E key sends
             var options = Runner.Researchable(broken) ? Runner.Options(broken.itemProperties.itemName) : new List<(GearDef g, string track, string label)>();
-            Check("repair: the bench offers it", () => options.Count == 1 && options[0].g.Id == "robot" && options[0].track == "repair" ? null : $"{options.Count} options");
+            Check("repair: the bench offers it", () => options.Count == 1 && options[0].g.Id == "robot" && options[0].track == TrackId.Repair ? null : $"{options.Count} options");
             int slot = p.currentItemSlot;
-            Net.Send(new Request { Type = "start", Robot = 0, GearId = "robot", Track = "repair", Item = broken.itemProperties.itemName, Value = broken.scrapValue, Slot = slot, Palette = colour });
+            Net.Send(new Request { Type = "start", Robot = 0, GearId = "robot", Track = TrackId.Repair, Item = broken.itemProperties.itemName, Value = broken.scrapValue, Slot = slot, Palette = colour });
             yield return new WaitForSecondsRealtime(3f);
-            Check("repair: starts in its own colour", () => S.Robots[0].Current?.Track == "repair" && S.Robots[0].Current.Palette == colour ? null : $"track {S.Robots[0].Current?.Track ?? "none"}, colour {S.Robots[0].Current?.Palette}, expected {colour}");
+            Check("repair: starts in its own colour", () => S.Robots[0].Current?.Track == TrackId.Repair && S.Robots[0].Current.Palette == colour ? null : $"track {S.Robots[0].Current?.Track ?? "none"}, colour {S.Robots[0].Current?.Palette}, expected {colour}");
             Check("repair: the broken robot leaves your hands", () => broken != null && p.ItemSlots.Contains(broken) ? "still carried" : p.currentlyHeldObjectServer != null ? "still holding something" : null);
             Check("repair: it's shown on the bench", () => Stations.All[0].ScrapVisual != null ? null : "nothing on the bench");
             yield return new WaitForSecondsRealtime(5f);
@@ -104,25 +103,25 @@ namespace CompanyRnD
             // it does real work: research with scrap (a dust pan, for the shovel)...
             var shovel = S.Progress("v_shovel");
             int level = shovel.EffectLevel, copies = shovel.EffectCopies;
-            Net.Send(new Request { Type = "start", Robot = n, GearId = "v_shovel", Track = "effect", Item = "Dust pan", Value = 10, Slot = -1 });
+            Net.Send(new Request { Type = "start", Robot = n, GearId = "v_shovel", Track = TrackId.Effect, Item = "Dust pan", Value = 10, Slot = -1 });
             yield return new WaitForSecondsRealtime(2f);
             Check("new robot: starts research", () => bot.Current?.GearId == "v_shovel" ? S.Robots[0].Busy ? "it made the first robot busy too" : null : "didn't start");
             Check("new robot: works at its bench", () => st.ScrapVisual == null ? "no scrap on its bench" : st.State != "Working" ? $"animation is {st.State}" : null);
             Check("confirming research that isn't finished does nothing", () => Research.Confirm(n) ? "it finished early" : bot.Current?.GearId == "v_shovel" ? null : "the project changed");
-            // 0.18.2: switching the project the day it starts (R at the bench), and back
+            // switching the project the day it starts (R at the bench), and back
             var dustOpts = Runner.Options("Dust pan");
-            var other = dustOpts.FirstOrDefault(o => !(o.g.Id == "v_shovel" && o.track == "effect"));
+            var other = dustOpts.FirstOrDefault(o => !(o.g.Id == "v_shovel" && o.track == TrackId.Effect));
             if (dustOpts.Count > 1 && other.g != null)
             {
                 Net.Send(new Request { Type = "retarget", Robot = n, GearId = other.g.Id, Track = other.track });
                 yield return new WaitForSecondsRealtime(1f);
                 Check("new robot: [R] switches the project the day it starts", () => bot.Current?.GearId == other.g.Id && bot.Current.Track == other.track ? null : $"still {bot.Current?.GearId}/{bot.Current?.Track}");
-                Net.Send(new Request { Type = "retarget", Robot = n, GearId = "v_shovel", Track = "effect" });
+                Net.Send(new Request { Type = "retarget", Robot = n, GearId = "v_shovel", Track = TrackId.Effect });
                 yield return new WaitForSecondsRealtime(1f);
-                Check("new robot: and back again", () => bot.Current?.GearId == "v_shovel" && bot.Current.Track == "effect" ? null : $"now {bot.Current?.GearId}/{bot.Current?.Track}");
+                Check("new robot: and back again", () => bot.Current?.GearId == "v_shovel" && bot.Current.Track == TrackId.Effect ? null : $"now {bot.Current?.GearId}/{bot.Current?.Track}");
             }
             else Note($"switching projects not checked: a dust pan has {dustOpts.Count} project(s) here");
-            // 0.19.0: the same switch from the terminal, CRD PICK NAME [STAT] [BENCH], and its refusals
+            // the same switch from the terminal, CRD PICK NAME [STAT] [BENCH], and its refusals
             if (other.g != null && other.g.Id != "v_shovel")
             {
                 var said = ProjectPick.Text($"{ProjectsPage.Heading(other.g)} {bot.Name}");
@@ -131,7 +130,7 @@ namespace CompanyRnD
                     : bot.Current?.GearId == other.g.Id ? null : $"still {bot.Current?.GearId}/{bot.Current?.Track}");
                 said = ProjectPick.Text($"shovel damage {bot.Name}");
                 yield return new WaitForSecondsRealtime(1f);
-                Check("CRD PICK SHOVEL DAMAGE: picks a stat, and back", () => bot.Current?.GearId == "v_shovel" && bot.Current.Track == "effect" ? null : said.Replace("\n", " | "));
+                Check("CRD PICK SHOVEL DAMAGE: picks a stat, and back", () => bot.Current?.GearId == "v_shovel" && bot.Current.Track == TrackId.Effect ? null : said.Replace("\n", " | "));
             }
             Check("CRD PICK: an unknown name is refused", () => ProjectPick.Text("zzqqx").Contains("No research project matches") ? null : "not refused");
             var nofeed = ProjectsPage.Look().Visible.FirstOrDefault(g => S.Robots.All(rb => rb.Current == null || !Catalog.Feeds(g, rb.Current.InputItem)));
@@ -145,7 +144,7 @@ namespace CompanyRnD
             Check("new robot: finishes research", () => bot.Current != null ? "still researching" : shovel.EffectLevel > level || shovel.EffectCopies > copies ? null : "nothing improved");
 
             // ...and making gear
-            var make = FirstShopGear(); // passives aren't made any more (2026-12-05)
+            var make = FirstShopGear(); // passives aren't made any more
             Net.Send(new Request { Type = "make", Robot = n, GearId = make.Id });
             yield return new WaitForSecondsRealtime(1.5f);
             Check("new robot: starts making gear", () => bot.Making?.GearId == make.Id ? null : "didn't start");

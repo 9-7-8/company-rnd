@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    // Self-test: another mod's research project through Api.AddUnlock (5gx/5hk/5hb, 2026-12-08). See SelfTest.cs.
+    // Self-test: another mod's research project through Api.AddUnlock. See SelfTest.cs.
     internal static partial class SelfTest
     {
         /// <summary>Adds a project the way another mod would, researches it at robot 0 with scrap that has its tag, checks
@@ -16,8 +16,8 @@ namespace CompanyRnD
             bool added = Api.AddUnlock(id, "Self-test unlock", "Unlocks nothing.", new[] { "selftesttag" }, new[] { scrap });
             Check("API: another mod can add a research project, once", () => !added ? "not added" : Api.AddUnlock(id, "again", "", null) ? "added twice" : null);
             Check("API: the project isn't researched at first", () => Api.IsResearched(id) ? "it is" : null);
-            Check("API: the scrap it names can research it", () => Runner.Options(scrap).Any(o => o.g.Id == id && o.track == "unlock") ? null : $"{scrap} can't");
-            // an item project that needs the one above first (5hd, the armor mod)
+            Check("API: the scrap it names can research it", () => Runner.Options(scrap).Any(o => o.g.Id == id && o.track == TrackId.Unlock) ? null : $"{scrap} can't");
+            // an item project that needs the one above first (the armor mod)
             const string itemId = "selftest_item";
             var sold = StartOfRound.Instance.allItemsList.itemsList.FirstOrDefault(i => i != null && !i.isScrap && i.spawnPrefab != null)?.itemName;
             Check("API: an item project with a missing requirement or no item is refused", () =>
@@ -25,17 +25,17 @@ namespace CompanyRnD
                 : Api.AddItemGear(itemId, "x", "", null, null, null, 10, id) ? "no item accepted" : null);
             bool itemAdded = Api.AddItemGear(itemId, "Self-test item", "Sells an item.", new[] { "selftesttag" }, new[] { scrap }, sold, 77, id);
             Check("API: another mod can add an item project, once", () => !itemAdded ? "not added" : Api.AddItemGear(itemId, "again", "", null, null, sold, 1, null) ? "added twice" : null);
-            Check("API: it can't be researched before the project it needs", () => Research.CanResearch(Catalog.Get(itemId), "unlock") ? "it can" : null);
+            Check("API: it can't be researched before the project it needs", () => Research.CanResearch(Catalog.Get(itemId), TrackId.Unlock) ? "it can" : null);
             if (added && Store.S.Robots.Count > 0 && Store.S.Robots[0].Current == null)
             {
-                Research.Handle(new Request { Type = "start", Robot = 0, GearId = id, Track = "unlock", Item = scrap, Value = 10 }, Me);
+                Research.Handle(new Request { Type = "start", Robot = 0, GearId = id, Track = TrackId.Unlock, Item = scrap, Value = 10 }, Me);
                 yield return new WaitForSecondsRealtime(0.5f);
                 Finish(0);
                 Check("API: once researched, IsResearched says so", () => Api.IsResearched(id) ? null : "it doesn't");
                 if (itemAdded)
                 {
-                    Check("API: then the item project can be researched", () => Research.CanResearch(Catalog.Get(itemId), "unlock") ? null : "it can't");
-                    Research.Handle(new Request { Type = "start", Robot = 0, GearId = itemId, Track = "unlock", Item = scrap, Value = 10 }, Me);
+                    Check("API: then the item project can be researched", () => Research.CanResearch(Catalog.Get(itemId), TrackId.Unlock) ? null : "it can't");
+                    Research.Handle(new Request { Type = "start", Robot = 0, GearId = itemId, Track = TrackId.Unlock, Item = scrap, Value = 10 }, Me);
                     yield return new WaitForSecondsRealtime(0.5f);
                     Finish(0);
                     var entry = Shop.Entries().FirstOrDefault(e => e.Id == itemId);
@@ -44,7 +44,7 @@ namespace CompanyRnD
                 }
             }
             else Note("API: robot 0 was busy, so the project wasn't researched");
-            // 0.18.0 (api review A3, A5): projects by id or name, what an item feeds, setting a level, a section
+            // projects by id or name, what an item feeds, setting a level, a section
             Check("API: HasProject by id and by name, not a missing one", () => !Api.HasProject(id) ? "id not found"
                 : !Api.HasProject("self-test UNLOCK") ? "name not found" : Api.HasProject("no_such_project") ? "a missing one was found" : null);
             Check("API: ProjectsFedBy lists the project for the scrap it names", () => Api.ProjectsFedBy(scrap).Contains(id) ? null : "got " + string.Join(",", Api.ProjectsFedBy(scrap)));
@@ -62,11 +62,11 @@ namespace CompanyRnD
             ScrapMatch.Reset();
         }
 
-        /// <summary>CRD PROJECTS (queue item 20): three sections, the shovel under offense with a DAMAGE column whose rows
+        /// <summary>CRD PROJECTS: three sections, the shovel under offense with a DAMAGE column whose rows
         /// are real scrap, one item on its own, lines that fit the terminal. The whole page goes to a file for a look.</summary>
         static void ProjectsPageChecks()
         {
-            // 0.18.1: the page follows the player's Spoilers setting; both settings are checked, then it's put back
+            // the page follows the player's Spoilers setting; both settings are checked, then it's put back
             var spoilers = Plugin.Config2.Spoilers;
             bool wasOn = spoilers.Value;
             try
@@ -79,7 +79,7 @@ namespace CompanyRnD
             finally { spoilers.Value = wasOn; }
         }
 
-        /// <summary>Spoilers on: every project. 0.19.0: the first screen is only the sections with counts; a section is a paged
+        /// <summary>Spoilers on: every project. The first screen is only the sections with counts; a section is a paged
         /// list of names; the scrap x stat table is at CRD PROJECTS NAME; NOW lists only what the crew's scrap can research.</summary>
         static void ProjectsPageSpoilersOn()
         {
@@ -122,12 +122,12 @@ namespace CompanyRnD
             Check("CRD PROJECTS NOW: only projects the crew's scrap can research now", () =>
                 listed.FirstOrDefault(h => !nowHeads.Contains(h)) is string bad ? "lists " + bad
                 : nowHeads.Count > 0 && listed.Count == 0 ? "lists none" : TooWide(now));
-            // 0.19.1: CRD is the word the pages show; RND still works when typed, but no page names it
-            // 0.19.4: every read-only page and the PICK refusal too (the main page still said "RND PICK")
+            // CRD is the word the pages show; RND still works when typed, but no page names it
+            // every read-only page and the PICK refusal too (the main page still said "RND PICK")
             Check("CRD: the terminal pages say CRD, never RND", () => new[] { page, offense, now, one, ProjectPick.Text(""), ProjectPick.Text("zzqqx") }
                 .Concat(new[] { "", "store", "status", "unlocked", "items", "moons", "collection", "codex" }.Select(TerminalCommands.Page))
                 .FirstOrDefault(t => System.Text.RegularExpressions.Regex.IsMatch(t ?? "", @"\bRND\b")) is string bad ? bad.Split('\n').First(l => l.Contains("RND")) : null);
-            try { System.IO.File.WriteAllText(System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-projects-page.txt"), page + "\n\n" + offense + "\n\n" + now + "\n\n" + one); } catch { }
+            try { System.IO.File.WriteAllText(System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-projects-page.txt"), page + "\n\n" + offense + "\n\n" + now + "\n\n" + one); } catch { /* the page copy is for reading after the run: the checks don't need it */ }
             Note($"CRD PROJECTS: first screen {lines.Length} lines, offense {total} projects on {pages} page(s), now {nowIds.Count}; the pages are in BepInEx/CompanyRnD-projects-page.txt");
         }
 
@@ -158,7 +158,7 @@ namespace CompanyRnD
                     !one.Contains("\nSHOVEL\n") ? one.Substring(0, System.Math.Min(200, one.Length))
                     : !oneLines.Any(l => IsRow(l, shovelScrap)) ? $"no {shovelScrap} row"
                     : oneLines.FirstOrDefault(l => scrapNames.Any(n => n != shovelScrap && IsRow(l, n))) is string other ? "also named: " + other.TrimEnd() : null);
-                try { System.IO.File.WriteAllText(System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-projects-page-nospoilers.txt"), page); } catch { }
+                try { System.IO.File.WriteAllText(System.IO.Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-projects-page-nospoilers.txt"), page); } catch { /* the page copy is for reading after the run: the checks don't need it */ }
             }
             finally { seen.Clear(); seen.AddRange(keep); }
         }

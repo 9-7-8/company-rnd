@@ -8,7 +8,7 @@ namespace CompanyRnD
     internal static partial class Stations
     {
         /// <summary>Where a station that has never been placed should stand, or null if that can't be worked out yet.
-        /// First choice: the floor next to the selling desk, on the side players walk in from (the user, 2026-11-27).
+        /// First choice: the floor next to the selling desk, on the side players walk in from.
         /// Second: the ground in front of the ship door, once the ship has landed (the ship moves while landing).</summary>
         static (Vector3 pos, float yaw)? DefaultSpot(int index)
         {
@@ -20,7 +20,7 @@ namespace CompanyRnD
             // first robot is there during the landing instead of after touchdown
             var known = KnownSpot.Get();
             if (known != null) return known;
-            // no remembered spot yet (a new install or mod profile, 2026-12-05): the vanilla Company's spot is built in, so
+            // no remembered spot yet (a new install or mod profile): the vanilla Company's spot is built in, so
             // even the very first landing has the robot there from the start instead of after touchdown
             var builtIn = BuiltInSpot();
             if (builtIn != null)
@@ -55,14 +55,14 @@ namespace CompanyRnD
             public static void Set((Vector3 pos, float yaw) s)
             {
                 cached = new[] { s.pos.x, s.pos.y, s.pos.z, s.yaw };
-                try { File.WriteAllText(FilePath, Newtonsoft.Json.JsonConvert.SerializeObject(cached)); } catch { }
+                try { File.WriteAllText(FilePath, Newtonsoft.Json.JsonConvert.SerializeObject(cached)); } catch { /* the file is only a shortcut: without it the spot is worked out again next time */ }
             }
 #if DEBUG
             /// <summary>Self-test: act like a new install that has never been to the Company.</summary>
             public static void Forget()
             {
                 cached = null;
-                try { if (File.Exists(FilePath)) File.Delete(FilePath); } catch { }
+                try { if (File.Exists(FilePath)) File.Delete(FilePath); } catch { /* test only: a file that can't be deleted shows up in the test's own checks */ }
             }
 #endif
         }
@@ -148,7 +148,7 @@ namespace CompanyRnD
                 if (g == null) continue;
                 var spot = g.Value.point;
                 string against = "nothing";
-                // the back wall (the user, 2026-11-27): carry on away from the ship until a wall, stand with our back to it
+                // the back wall: carry on away from the ship until a wall, stand with our back to it
                 var wall = Physics.RaycastAll(spot + Vector3.up * 1.2f, outward, 40f, ~0, QueryTriggerInteraction.Ignore)
                     .Where(h => Mathf.Abs(h.normal.y) < 0.4f && !h.collider.isTrigger
                                 && (sor.elevatorTransform == null || !h.transform.IsChildOf(sor.elevatorTransform))
@@ -174,7 +174,7 @@ namespace CompanyRnD
         }
 
         /// <summary>The first free spot in the row beside the anchor robot, at its exact facing and height: to its left first,
-        /// then its right. 0.18.2: a spot must have floor under it and room to stand. Before, the fourth robot and later ones
+        /// then its right. A spot must have floor under it and room to stand. Before, the fourth robot and later ones
         /// were put in the next slot whatever was there, so a repaired robot could stand inside a wall or off the edge, out
         /// of sight. If no slot within reach is clear, it falls back to the first free one to the left, as before.</summary>
         static (Vector3 pos, float yaw) NextInRow(Vector3 basePos, float yaw, int index)
@@ -223,7 +223,7 @@ namespace CompanyRnD
             return hit == null ? null : hit.name;
         }
 
-        /// <summary>New stations line up to the first robot's left (the user, 2026-11-27).</summary>
+        /// <summary>New stations line up to the first robot's left.</summary>
         static Vector3 Row(Vector3 first, float yaw, int index, float floorY)
         {
             if (index == 0) return first;

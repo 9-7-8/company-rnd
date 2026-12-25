@@ -1,14 +1,10 @@
-using System.Collections.Generic;
-using System.Linq;
-using GameNetcodeStuff;
 using HarmonyLib;
-using Unity.Netcode;
 using UnityEngine;
 
 namespace CompanyRnD
 {
     /// <summary>The game adds 4 cm when a player drops an item (GetItemFloorPosition), but not when one falls after it spawns
-    /// (FallToGround). Our resting heights expect it both times: without it, a spawned Flare Pack was buried (2026-11-29).</summary>
+    /// (FallToGround). Our resting heights expect it both times: without it, a spawned Flare Pack was buried.</summary>
     [HarmonyPatch(typeof(GrabbableObject), "FallToGround")]
     internal static class SpawnedHeightPatch
     {

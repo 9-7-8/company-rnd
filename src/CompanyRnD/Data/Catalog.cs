@@ -12,8 +12,16 @@ namespace CompanyRnD
         /// <summary>Upgrades for a vanilla item: researched from the item itself, from its own scrap, or from any scrap with its tag.</summary>
         static GearDef V(string id, string item, string tag, string[] scrap, string[] tracks, string effect, Func<float, string> describe) => new GearDef
         {
-            Id = id, Name = item + " upgrades", Vanilla = item, VTracks = tracks, Items = new[] { item }.Concat(scrap).ToArray(), Tags = new[] { tag }, Effect = effect, BasePrice = 0,
-            MaxEffect = 0, DescribeLevel = describe ?? (l => effect),
+            Id = id,
+            Name = item + " upgrades",
+            Vanilla = item,
+            VTracks = tracks,
+            Items = new[] { item }.Concat(scrap).ToArray(),
+            Tags = new[] { tag },
+            Effect = effect,
+            BasePrice = 0,
+            MaxEffect = 0,
+            DescribeLevel = describe ?? (l => effect),
         };
 
         /// <summary>Gear that's turned on (Rules). Gear itself always lists everything.</summary>
@@ -22,17 +30,17 @@ namespace CompanyRnD
         /// <summary>Which research tracks a piece of gear can have (TECH-TREE "Gear tracks"), whatever the config says.</summary>
         public static string[] AllTracks(GearDef g)
         {
-            if (g.Id == "robot") return new[] { "repair" };
+            if (g.Id == "robot") return new[] { TrackId.Repair };
             if (g.Vanilla != null) return g.VTracks;
-            if (g.Battery > 0) return new[] { "effect", "cooldown" };          // damage, battery per shot
-            if (g.SpawnItem != null) return new[] { "effect", "yield" };
-            if (g.Look != null) return new[] { "effect", "duration", "yield", "cooldown" };
-            return new[] { "effect" }; // passive: permanent once researched (the user, 2026-12-05), so no duration path
+            if (g.Battery > 0) return new[] { TrackId.Effect, TrackId.Cooldown };          // damage, battery per shot
+            if (g.SpawnItem != null) return new[] { TrackId.Effect, TrackId.Yield };
+            if (g.Look != null) return new[] { TrackId.Effect, TrackId.Duration, TrackId.Yield, TrackId.Cooldown };
+            return new[] { TrackId.Effect }; // passive: permanent once researched, so no duration path
         }
 
         /// <summary>Passive upgrades (not gear you carry): Featherfall, Plating, Hushed Steps, Low Profile, Headlamp,
         /// Wayfinder, Fog Vision, Hoarding Exoskeleton, Float Vest. Once researched at a robot they work for the whole crew
-        /// for the rest of the save, at the researched effect level (the user, 2026-12-05).</summary>
+        /// for the rest of the save, at the researched effect level.</summary>
         public static bool IsPassive(GearDef g) => g != null && g.Id != "robot" && g.Vanilla == null && g.Look == null && g.SpawnItem == null;
         /// <summary>Does it have this track, and is it on? (The config can turn gear, or one of its tracks, off.)</summary>
         public static bool Has(GearDef g, string track) => System.Array.IndexOf(AllTracks(g), track) >= 0 && Rules.On(g.Id) && Rules.Gain(g.Id, track) > 0f;
@@ -44,9 +52,9 @@ namespace CompanyRnD
             if (g.Vanilla != null)
             {
                 var parts = new List<string>();
-                if (Has(g, "effect")) parts.Add(d);
-                if (Has(g, "duration")) parts.Add(g.Id == "v_shotgun" ? $"holds {VanillaUpgrades.Shells(p.DurationLevel)} shells" : $"lasts {VanillaUpgrades.Lasts(g, p.DurationLevel):0.#}x as long");
-                if (Has(g, "cooldown")) parts.Add($"{Math.Round(100 * (1 - VanillaUpgrades.TimeShare(g, p.CooldownLevel)))}% faster");
+                if (Has(g, TrackId.Effect)) parts.Add(d);
+                if (Has(g, TrackId.Duration)) parts.Add(g.Id == "v_shotgun" ? $"holds {VanillaUpgrades.Shells(p.DurationLevel)} shells" : $"lasts {VanillaUpgrades.Lasts(g, p.DurationLevel):0.#}x as long");
+                if (Has(g, TrackId.Cooldown)) parts.Add($"{Math.Round(100 * (1 - VanillaUpgrades.TimeShare(g, p.CooldownLevel)))}% faster");
                 return string.Join(", ", parts);
             }
             if (g.Battery > 0) return $"{d}, {Weapons.Shots(g, p.CooldownLevel)} shots per charge";
@@ -90,7 +98,7 @@ namespace CompanyRnD
                 Id = "fogvision", Name = "Fog Vision", Effect = "See further in fog.",
                 Items = new[] { "Magnifying glass" }, Tags = new[] { "optics" }, BasePrice = 40, MaxEffect = 0,
                 DescribeLevel = l => $"fog {GearEffects.FogMult(l):0.#}x thinner" },
-            // ---- traps that leave players alone (5ht, her Q51 answer; every trap of the kind since 5ib) ----
+            // ---- traps that leave players alone (her answer; every trap of the kind, not only set-down ones) ----
             new GearDef {
                 Id = SafeTraps.MineId, Name = "Safe Landmines", Effect = "Landmines only go off under monsters, and their blast spares players.",
                 Items = new[] { TrapItems.MineName }, Tags = new[] { "explosive" }, BasePrice = 60, MaxEffect = 1,
@@ -134,24 +142,24 @@ namespace CompanyRnD
                 Id = "flare", Name = "Flare Pack", Effect = "Drops a bright flare that burns for a while.",
                 Items = new[] { "Old phone" }, Tags = new[] { "light" }, BasePrice = 20, Look = "Old phone", Model = "FlarePack", Tint = UnityEngine.Color.white,
                 DescribeLevel = l => $"burns {60 + 30 * l:0} s" },
-            // ---- upgrade paths for vanilla gear (the user, 2026-11-27): research the item itself, or scrap like it (2026-11-28) ----
-            V("v_shovel", "Shovel", "digging", new[] { "Dust pan", "Garbage lid", "Stop sign", "Yield sign" }, new[] { "effect", "cooldown" }, "Hits harder; swings come round faster.", l => $"hits {Rules.Whole(l)}x as hard"),
-            V("v_knife", "Kitchen knife", "blade", new[] { "Teeth", "Egg beater", "Cookie pan", "Bone" }, new[] { "effect", "cooldown" }, "Hits harder; stabs come faster.", l => $"+{Rules.Whole(l) - 1} damage a hit"),
-            V("v_flashlight", "Flashlight", "lighting", new[] { "Fancy lamp" }, new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% light"),
-            V("v_proflashlight", "Pro-flashlight", "lighting", new[] { "Laser pointer", "Magnifying glass" }, new[] { "effect", "duration" }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% light"),
-            V("v_walkie", "Walkie-talkie", "speech", new[] { "Old phone", "Ear", "Tongue" }, new[] { "effect", "duration" }, "Picks up voices from further away; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% pickup range"),
-            V("v_boombox", "Boombox", "music", new[] { "Bell", "Airhorn", "Clown horn", "Cash register", "Zed Dog" }, new[] { "duration" }, "The battery lasts longer.", null),
-            V("v_jetpack", "Jetpack", "engine", new[] { "V-type engine", "Hairdryer", "Toy train", UsableItems.ThrusterName }, new[] { "effect", "duration" }, "More thrust; the fuel lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% thrust"),
-            V("v_ladder", "Extension ladder", "climbing", new[] { "Large axle", "Metal sheet", "Knee", "Foot" }, new[] { "duration" }, "Stays up longer.", null),
-            V("v_lockpicker", "Lockpicker", "lock", new[] { "Toy cube", "Gift", "Hand", "Big bolt" }, new[] { "cooldown" }, "Picks locks faster.", null),
-            V("v_tzp", "TZP-Inhalant", "medicine", new[] { "Pill bottle", "Perfume bottle", "Candy", "Red soda", "Heart" }, new[] { "duration" }, "Each can lasts longer.", null),
-            V("v_radar", "Radar-booster", "signal", new[] { "Clock", "Control pad", "Remote", "Magic 7 ball", "Steering wheel" }, new[] { "cooldown" }, "Its flash recharges faster.", null),
-            V("v_spray", "Spray paint", "paint", new[] { "Painting", "Brush", "Toothpaste" }, new[] { "duration" }, "Each can holds more paint.", null),
-            V("v_weed", "Weed killer", "garden", new[] { "Bottles", "Chemical jug", "Mug", "Plastic cup", "Tea kettle" }, new[] { "duration" }, "Each bottle holds more.", null),
-            V("v_stun", "Stun grenade", "thrown", new[] { "Homemade flashbang", "Soccer ball", "Easter egg", "Egg" }, new[] { "effect" }, "Stuns every enemy around it, further away and for longer.",
+            // ---- upgrade paths for vanilla gear: research the item itself, or scrap like it ----
+            V("v_shovel", "Shovel", "digging", new[] { "Dust pan", "Garbage lid", "Stop sign", "Yield sign" }, new[] { TrackId.Effect, TrackId.Cooldown }, "Hits harder; swings come round faster.", l => $"hits {Rules.Whole(l)}x as hard"),
+            V("v_knife", "Kitchen knife", "blade", new[] { "Teeth", "Egg beater", "Cookie pan", "Bone" }, new[] { TrackId.Effect, TrackId.Cooldown }, "Hits harder; stabs come faster.", l => $"+{Rules.Whole(l) - 1} damage a hit"),
+            V("v_flashlight", "Flashlight", "lighting", new[] { "Fancy lamp" }, new[] { TrackId.Effect, TrackId.Duration }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% light"),
+            V("v_proflashlight", "Pro-flashlight", "lighting", new[] { "Laser pointer", "Magnifying glass" }, new[] { TrackId.Effect, TrackId.Duration }, "Brighter and further; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% light"),
+            V("v_walkie", "Walkie-talkie", "speech", new[] { "Old phone", "Ear", "Tongue" }, new[] { TrackId.Effect, TrackId.Duration }, "Picks up voices from further away; the battery lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% pickup range"),
+            V("v_boombox", "Boombox", "music", new[] { "Bell", "Airhorn", "Clown horn", "Cash register", "Zed Dog" }, new[] { TrackId.Duration }, "The battery lasts longer.", null),
+            V("v_jetpack", "Jetpack", "engine", new[] { "V-type engine", "Hairdryer", "Toy train", UsableItems.ThrusterName }, new[] { TrackId.Effect, TrackId.Duration }, "More thrust; the fuel lasts longer.", l => $"{100 + 25 * (l - 1):0.#}% thrust"),
+            V("v_ladder", "Extension ladder", "climbing", new[] { "Large axle", "Metal sheet", "Knee", "Foot" }, new[] { TrackId.Duration }, "Stays up longer.", null),
+            V("v_lockpicker", "Lockpicker", "lock", new[] { "Toy cube", "Gift", "Hand", "Big bolt" }, new[] { TrackId.Cooldown }, "Picks locks faster.", null),
+            V("v_tzp", "TZP-Inhalant", "medicine", new[] { "Pill bottle", "Perfume bottle", "Candy", "Red soda", "Heart" }, new[] { TrackId.Duration }, "Each can lasts longer.", null),
+            V("v_radar", "Radar-booster", "signal", new[] { "Clock", "Control pad", "Remote", "Magic 7 ball", "Steering wheel" }, new[] { TrackId.Cooldown }, "Its flash recharges faster.", null),
+            V("v_spray", "Spray paint", "paint", new[] { "Painting", "Brush", "Toothpaste" }, new[] { TrackId.Duration }, "Each can holds more paint.", null),
+            V("v_weed", "Weed killer", "garden", new[] { "Bottles", "Chemical jug", "Mug", "Plastic cup", "Tea kettle" }, new[] { TrackId.Duration }, "Each bottle holds more.", null),
+            V("v_stun", "Stun grenade", "thrown", new[] { "Homemade flashbang", "Soccer ball", "Easter egg", "Egg" }, new[] { TrackId.Effect }, "Stuns every enemy around it, further away and for longer.",
                 l => l <= 1 ? "vanilla stun" : $"stuns everything within {VanillaUpgrades.StunRadius(l):0} m for {VanillaUpgrades.StunSeconds(l):0.#} s"),
-            V("v_zap", "Zap gun", "precious", new[] { "Hive", "Gold bar", "Golden cup", "Ring", "Toy robot" }, new[] { "effect", "duration" }, "Locks on and stuns faster; the battery lasts longer.", l => $"locks on {100 + 25 * (l - 1):0.#}% as fast"),
-            V("v_shotgun", "Shotgun", "gun", new[] { "Homemade flashbang", "Ribcage" }, new[] { "effect", "duration", "cooldown" }, "More damage a shot; holds more shells; reloads faster.", l => $"+{Rules.Whole(l) - 1} damage a shot"),
+            V("v_zap", "Zap gun", "precious", new[] { "Hive", "Gold bar", "Golden cup", "Ring", "Toy robot" }, new[] { TrackId.Effect, TrackId.Duration }, "Locks on and stuns faster; the battery lasts longer.", l => $"locks on {100 + 25 * (l - 1):0.#}% as fast"),
+            V("v_shotgun", "Shotgun", "gun", new[] { "Homemade flashbang", "Ribcage" }, new[] { TrackId.Effect, TrackId.Duration, TrackId.Cooldown }, "More damage a shot; holds more shells; reloads faster.", l => $"+{Rules.Whole(l) - 1} damage a shot"),
             // ---- weapons ----
             new GearDef {
                 Id = "hammer", Name = Weapons.HammerName, Effect = "A slower, heavier shovel that also breaks locked doors open.",
@@ -166,7 +174,7 @@ namespace CompanyRnD
                 Items = new[] { "Easter egg" }, Tags = new[] { "explosive" }, Requires = "mine", BasePrice = 40, MaxEffect = 0, SpawnItem = Weapons.FragName,
                 DescribeLevel = l => $"kills within {2 + 0.5f * l:0.#} m, hurts within {5 + l:0.#} m" },
             new GearDef {
-                // priced like every weapon (5he, her Q40 answer): Buyable Shotgun Plus's $666 is one of the two points the prices
+                // priced like every weapon (her answer): Buyable Shotgun Plus's $666 is one of the two points the prices
                 // are worked out from; shells are their own research now (WeaponResearch)
                 Id = "shotgun", Name = "Company Shotgun", Effect = "The game's double-barrel shotgun, loaded. Shotgun Shells are researched on their own.",
                 Items = new[] { "Shotgun", "Ammo" }, BasePrice = WeaponResearch.PriceOf(WeaponResearch.ShotgunDamage, WeaponResearch.ShotgunSeconds), MaxEffect = 1, SpawnItem = "Shotgun",
@@ -297,7 +305,7 @@ namespace CompanyRnD
             return all;
         }
 
-        #pragma warning disable CS0649
+#pragma warning disable CS0649 // filled from JSON
         class ExternalTags { public Dictionary<string, string[]> items; }
 #pragma warning restore CS0649
 
@@ -338,7 +346,7 @@ namespace CompanyRnD
             return Active.Where(g => Lists(g, itemName) || tags.Overlaps(g.Tags));
         }
 
-        /// <summary>Does this item feed this gear: by name, tag or closest match, after the even spread (Spread, 5hh).</summary>
+        /// <summary>Does this item feed this gear: by name, tag or closest match, after the even spread (Spread).</summary>
         public static bool Feeds(GearDef g, string itemName) =>
             ((Lists(g, itemName) || TagsFor(itemName).Overlaps(g.Tags) || ScrapMatch.Extra(itemName).Contains(g)) && !Spread.Removed(itemName, g))
             || Spread.Added(itemName).Contains(g);

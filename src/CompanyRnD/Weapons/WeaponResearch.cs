@@ -8,12 +8,12 @@ using UnityEngine;
 namespace CompanyRnD
 {
     /// <summary>
-    /// Weapons research (queue 5he; her words: "research every single weapon in the game and unlock them to be able to purchase
+    /// Weapons research (her words: "research every single weapon in the game and unlock them to be able to purchase
     /// infinite amounts of them through the company R&amp;D mod. So base game, that means I think just the shotgun, the shells,
     /// and the knife", and the Friends Pack's weapon mods when installed). Each weapon is a research project; once researched,
     /// CRD STORE sells it with no limit.
     ///
-    /// Prices (her answer, Q40: "Use the shovel and the price of the buyable shotgun, calculate the credits per damage for
+    /// Prices (her answer: "Use the shovel and the price of the buyable shotgun, calculate the credits per damage for
     /// weapons. Then, use that to price out the rest of the weapons based on their damage and attack speed"):
     /// a weapon's worth is its damage per second (damage per hit / seconds per attack). The shovel (1 damage every 0.78 s,
     /// $30) and Buyable Shotgun Plus's shotgun (5 damage every 0.35 s, $666) give two points; the price is the curve through
@@ -56,7 +56,7 @@ namespace CompanyRnD
                 Effect = "SCPWeapons' chef's knife: stabs like the kitchen knife, and charges up to freeze everything nearby.", Tags = new[] { "blade" } },
             new Weapon { Id = "katana", Name = "Invincible Katana", ItemNames = new[] { "Invincible Katana" }, Damage = 0.1f, Seconds = 0.78f, From = "SCPWeapons",
                 Effect = "SCPWeapons' katana: rarely hurts (1 hit in 10), but blocks most hits on you.", Tags = new[] { "blade" } },
-            // SCPequipment (ProjectSCP; queue 5hs, setting [Other mods] SCPequipmentJailbird): 3 damage and a 4.5 s stun on a
+            // SCPequipment (ProjectSCP; setting [Other mods] SCPequipmentJailbird): 3 damage and a 4.5 s stun on a
             // charged hit (its swing takes 0.35 + 0.15 + 0.13 + 0.3 s), then 1 damage a hit until it's recharged.
             new Weapon { Id = "jailbird", Name = "Jailbird", ItemNames = new[] { "Jailbird" }, Damage = 3f, Seconds = 0.93f, From = "SCPequipment",
                 Effect = "SCPequipment's Jailbird: a charged hit does 3 damage and stuns for 4.5 s; recharge it after each hit.", Tags = new[] { "metal" } },
@@ -101,8 +101,15 @@ namespace CompanyRnD
 
         static GearDef Def(Weapon w, string item) => new GearDef
         {
-            Id = w.Id, Name = w.Name, Effect = w.Effect, Items = w.Items, Tags = w.Tags, Requires = w.Requires,
-            BasePrice = PriceOf(w.Damage, w.Seconds), MaxEffect = 1, SpawnItem = item ?? w.ItemNames[0],
+            Id = w.Id,
+            Name = w.Name,
+            Effect = w.Effect,
+            Items = w.Items,
+            Tags = w.Tags,
+            Requires = w.Requires,
+            BasePrice = PriceOf(w.Damage, w.Seconds),
+            MaxEffect = 1,
+            SpawnItem = item ?? w.ItemNames[0],
             DescribeLevel = l => w.Seconds > 0f ? $"{w.Damage:0.#} damage every {w.Seconds:0.##} s" : $"{w.Damage:0.#} damage, used up",
         };
 
@@ -138,6 +145,8 @@ namespace CompanyRnD
             ScrapMatch.Reset();
         }
 
+        /// <summary>Low priority, so it runs after other mods have added their weapons to the game's item list in their
+        /// own Start postfixes.</summary>
         [HarmonyPatch(typeof(StartOfRound), "Start")]
         internal static class AddPatch
         {

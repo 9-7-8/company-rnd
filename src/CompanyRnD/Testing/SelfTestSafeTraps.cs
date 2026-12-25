@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using Unity.Netcode;
@@ -8,7 +7,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    // Self-test: 5ib, safe traps everywhere (not only set-down ones), Safe Spike Traps, and other mods' traps when installed.
+    // Self-test: safe traps everywhere (not only set-down ones), Safe Spike Traps, and other mods' traps when installed.
     // See SelfTest.cs.
     internal static partial class SelfTest
     {
@@ -107,7 +106,6 @@ namespace CompanyRnD
         /// <summary>Other mods' traps, each only when its mod is installed (the RnD-SelfTest-Traps profile has them).</summary>
         static IEnumerator SafeModdedCases()
         {
-            var M = typeof(SafeTraps.Modded);
             Type bertha = SafeTraps.Modded.Bertha, seamine = SafeTraps.Modded.Seamine, corrosion = SafeTraps.Modded.Corrosion, att = SafeTraps.Modded.Attachable;
             Note($"modded traps found: Bertha {bertha != null}, Seamine {seamine != null}, corrosion {corrosion != null}, Bozoros {att != null}; projects {string.Join(", ", SafeTraps.ModdedIds)}");
             if (bertha == null && seamine == null && corrosion == null && att == null) yield break;

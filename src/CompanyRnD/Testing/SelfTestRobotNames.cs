@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    // Self-test (0.19.3): looking at a research robot shows its name above its head, and it fades when you look away. See SelfTest.cs.
+    // Self-test: looking at a research robot shows its name above its head, and it fades when you look away. See SelfTest.cs.
     internal static partial class SelfTest
     {
         static IEnumerator RobotNamesFlow()

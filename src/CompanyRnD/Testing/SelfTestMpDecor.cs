@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Two-player check for Company furniture (5fi, 2026-12-07; Debug builds only), run with --rnd-mp-decor on both
+    /// <summary>Two-player check for Company furniture (Debug builds only), run with --rnd-mp-decor on both
     /// sides of a two-client LAN run that lands at the Company (lan.py run ... --mb-moon=CompanyBuilding --rnd-mp-decor).
     /// The host moves a piece of ship furniture outside the ship at the Company (the same calls as build mode's confirm).
     /// Both sides check it is recorded and shown at its spot. The client then asks the host for the join sync
@@ -20,7 +20,7 @@ namespace CompanyRnD
     {
         const string Flag = "--rnd-mp-decor";
         static bool Requested => Environment.GetCommandLineArgs().Any(a => a.Equals(Flag, StringComparison.OrdinalIgnoreCase));
-        /// <summary>Negative control: turns the 5fi fix off, so the checks can be seen to fail.</summary>
+        /// <summary>Negative control: turns the fix off, so the checks can be seen to fail.</summary>
         internal static bool NoFix => Environment.GetCommandLineArgs().Any(a => a.Equals("--rnd-nofix-5fi", StringComparison.OrdinalIgnoreCase));
         static string ResultsPath => Path.Combine(BepInEx.Paths.BepInExRootPath, "CompanyRnD-mp-decor.txt");
         static readonly List<string> lines = new List<string>();
@@ -29,7 +29,7 @@ namespace CompanyRnD
         public static void Start(MonoBehaviour runner)
         {
             if (!Requested) return;
-            try { File.WriteAllText(ResultsPath, $"RUNNING {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n"); } catch { }
+            try { File.WriteAllText(ResultsPath, $"RUNNING {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n"); } catch { /* a missing results file is itself the failure the test runner reports */ }
             runner.StartCoroutine(Run());
             Plugin.Log.LogInfo("[MPDECOR] started" + (NoFix ? " (5fi fix OFF: negative control)" : ""));
         }
@@ -44,7 +44,7 @@ namespace CompanyRnD
         static void Write(string status)
         {
             var head = $"{status} {DateTime.Now:yyyy-MM-dd HH:mm:ss}  side={(Net.IsHost ? "host" : "client")}  passed={passed} failed={failed}";
-            try { File.WriteAllText(ResultsPath, head + "\n" + string.Join("\n", lines) + "\n"); } catch { }
+            try { File.WriteAllText(ResultsPath, head + "\n" + string.Join("\n", lines) + "\n"); } catch { /* a missing results file is itself the failure the test runner reports */ }
             Plugin.Log.LogInfo("[MPDECOR] " + head);
         }
 
@@ -159,7 +159,7 @@ namespace CompanyRnD
             var before = piece.mainMesh.transform.position;
             Add($"NOTE  client: piece {id} at {Where(piece)}");
 
-            // what a joining player's game asks for: the host sends every piece's place (5fi: this deleted our record)
+            // what a joining player's game asks for: the host sends every piece's place (this deleted our record)
             sor.SyncShipUnlockablesServerRpc();
             yield return new WaitForSecondsRealtime(5f);
             Check("client: after the join sync, the piece is still recorded", () => Record(id) != null ? null : "record deleted");

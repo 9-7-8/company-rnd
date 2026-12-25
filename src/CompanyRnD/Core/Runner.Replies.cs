@@ -50,13 +50,13 @@ namespace CompanyRnD
                     {
                         gi.UsesLeft = r.Slot;
                         gi.RefreshTips();
-                        // 0.20.7: an empty item stays where it is (recharge or reload it); nothing is taken away
+                        // an empty item stays where it is (recharge or reload it); nothing is taken away
                     }
                 }
                 return;
             }
-            if (r.Type == "rearm") { Weapons.Rearm(r.NetId); return; } // 0.20.7: a reloaded grenade
-            if (r.Type == "spent") { StartOfRound.Instance?.StartCoroutine(Weapons.MarkSpentSoon(r.NetId)); return; } // 0.20.7: an empty casing
+            if (r.Type == "rearm") { Weapons.Rearm(r.NetId); return; } // a reloaded grenade
+            if (r.Type == "spent") { StartOfRound.Instance?.StartCoroutine(Weapons.MarkSpentSoon(r.NetId)); return; } // an empty casing
             if (r.Type == "consume") Consume(r);
             else if (r.Type == "unslot") Unslot(r.NetId);
             else if (r.Type == "grab")
@@ -136,7 +136,7 @@ namespace CompanyRnD
         {
             bool owner = pl == Local;
             var hud = HUDManager.Instance;
-            pl.carryWeight = Mathf.Clamp(pl.carryWeight - (EcWeight.Of(g) - 1f), 1f, 10f); // the weight it really added (0.20.9: Extermination Crew's WeightOf)
+            pl.carryWeight = Mathf.Clamp(pl.carryWeight - (EcWeight.Of(g) - 1f), 1f, 10f); // the weight it really added (Extermination Crew's WeightOf)
             if (pl.isHoldingObject && pl.currentItemSlot == slot)
             {
                 pl.isHoldingObject = false;

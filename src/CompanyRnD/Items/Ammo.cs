@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>0.20.7, the owner's design rule (2026-12-23): "no item made by crd should ever be used up to the point of being
+    /// <summary>The owner's design rule: "no item made by crd should ever be used up to the point of being
     /// useless-- all items should either be reacharabale, or take ammo you buy from the store". Every limited-use piece of gear
     /// either recharges on the ship's charger, or reloads from an ammo item bought on the STORE (money buys gear). An empty item
     /// stays in your hand; it never disappears. Battery guns already recharge; the hammer, knife and shotgun never run out (the

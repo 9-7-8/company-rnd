@@ -15,7 +15,7 @@ namespace CompanyRnD
             Carried().Where(g => includeLocked || Progress(g).Unlocked).Select(ItemName).Distinct().ToArray();
 
         /// <summary>The normal price of one of this gear (or what it would be, if it isn't unlocked yet), by item name: before
-        /// the crew's price research makes it cheaper, like a store item's price before a sale (0.20.3; Crew Expendable's draw
+        /// the crew's price research makes it cheaper, like a store item's price before a sale (Crew Expendable's draw
         /// uses it). 0 if it isn't carried gear. What CRD STORE charges now is <see cref="GetStorePrice"/>.</summary>
         public static int GetPrice(string itemName)
         {
@@ -23,7 +23,7 @@ namespace CompanyRnD
             return g == null ? 0 : UnityEngine.Mathf.RoundToInt(Research.ListPrice(g, Progress(g)));
         }
 
-        /// <summary>What CRD STORE charges now for one of this gear, after the price research (0.20.3), by item name. 0 if it
+        /// <summary>What CRD STORE charges now for one of this gear, after the price research, by item name. 0 if it
         /// isn't carried gear. One purchase is always one item.</summary>
         public static int GetStorePrice(string itemName)
         {
@@ -40,7 +40,7 @@ namespace CompanyRnD
         }
 
         /// <summary>For another mod: adds a research project that unlocks something of that mod for the whole crew, once
-        /// (her ask, 2026-12-08: "a control in our mod of whether you want to be able to buy it through the terminal or if it
+        /// (her ask: "a control in our mod of whether you want to be able to buy it through the terminal or if it
         /// should be upgraded / researched through company R&amp;D"). Call it from your plugin's Awake, with Company R&amp;D as a
         /// soft dependency so it has loaded first. Scrap with any of the tags (or one of the items, by exact name) feeds it.
         /// False if the id is already taken. Check it with <see cref="IsResearched"/>.</summary>
@@ -55,7 +55,7 @@ namespace CompanyRnD
         }
 
         /// <summary>For another mod: adds a research project that unlocks one of that mod's items for CRD STORE, where each
-        /// player then buys their own (5hd, the armor mod: her Q44 pick, 2026-12-08). "spawnItem" is the item's name as the
+        /// player then buys their own (the armor mod: her pick). "spawnItem" is the item's name as the
         /// game knows it (register it before the save loads). "requires" is another project's id that must be researched
         /// first, or null. "basePrice" is what CRD STORE charges before any discount. Call it from your plugin's Awake, with
         /// Company R&amp;D as a dependency. False if the id is taken or something needed is missing.</summary>
@@ -64,15 +64,25 @@ namespace CompanyRnD
             if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(name) || string.IsNullOrEmpty(spawnItem) || basePrice < 0 || Catalog.Get(id) != null) return false;
             if (requires != null && Catalog.Get(requires) == null) return false;
             OtherMods.Foreign.Add(id);
-            Catalog.Gear.Add(new GearDef { Id = id, Name = name, Effect = effect ?? "", Tags = tags ?? new string[0], Items = items ?? new string[0],
-                MaxEffect = 1, SpawnItem = spawnItem, BasePrice = basePrice, Requires = requires });
+            Catalog.Gear.Add(new GearDef
+            {
+                Id = id,
+                Name = name,
+                Effect = effect ?? "",
+                Tags = tags ?? new string[0],
+                Items = items ?? new string[0],
+                MaxEffect = 1,
+                SpawnItem = spawnItem,
+                BasePrice = basePrice,
+                Requires = requires
+            });
             ScrapMatch.Reset();
             Plugin.Log.LogInfo($"Another mod added an item project: {name} ({id}), sold as {spawnItem}");
             return true;
         }
 
         /// <summary>The same as the other AddItemGear, but the project keeps being researched after the unlock, up to
-        /// maxLevel (5hd: Company Armor's Weighted boots get stronger). Read the level with <see cref="GetLevel"/>.</summary>
+        /// maxLevel (Company Armor's Weighted boots get stronger). Read the level with <see cref="GetLevel"/>.</summary>
         public static bool AddItemGear(string id, string name, string effect, string[] tags, string[] items, string spawnItem, int basePrice, string requires, int maxLevel)
         {
             if (!AddItemGear(id, name, effect, tags, items, spawnItem, basePrice, requires)) return false;
@@ -81,17 +91,25 @@ namespace CompanyRnD
         }
 
         /// <summary>For another mod: adds a research project for the whole crew that, once unlocked, can be researched
-        /// further up to maxLevel (5hd: Company Armor's wards against one-shot kills, her Q58 answer). "requires" is
+        /// further up to maxLevel (Company Armor's wards against one-shot kills, her answer). "requires" is
         /// another project's id that must be researched first, or null. Read the level with <see cref="GetLevel"/>.
-        /// maxLevel 0 (or less) means no cap: it can be researched forever, like Company R&amp;D's own passive gear (0.14.0).
+        /// maxLevel 0 (or less) means no cap: it can be researched forever, like Company R&amp;D's own passive gear.
         /// Call it from your plugin's Awake. False if the id is taken or something needed is missing.</summary>
         public static bool AddLevels(string id, string name, string effect, string[] tags, string[] items, int maxLevel, string requires)
         {
             if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(name) || Catalog.Get(id) != null) return false;
             if (requires != null && Catalog.Get(requires) == null) return false;
             OtherMods.Foreign.Add(id);
-            Catalog.Gear.Add(new GearDef { Id = id, Name = name, Effect = effect ?? "", Tags = tags ?? new string[0], Items = items ?? new string[0],
-                MaxEffect = UnityEngine.Mathf.Max(0, maxLevel), Requires = requires });
+            Catalog.Gear.Add(new GearDef
+            {
+                Id = id,
+                Name = name,
+                Effect = effect ?? "",
+                Tags = tags ?? new string[0],
+                Items = items ?? new string[0],
+                MaxEffect = UnityEngine.Mathf.Max(0, maxLevel),
+                Requires = requires
+            });
             ScrapMatch.Reset();
             levelsByMods.Add(id);
             Plugin.Log.LogInfo($"Another mod added a project with levels: {name} ({id}), " + (maxLevel > 0 ? $"up to {maxLevel}" : "no cap"));
@@ -108,7 +126,7 @@ namespace CompanyRnD
         }
 
         /// <summary>For another mod: turns a project off (or back on) as if its setting were off, for example when that mod's
-        /// own project does the same thing better (5hj). A project that's off can't be found, researched, bought or used, and
+        /// own project does the same thing better. A project that's off can't be found, researched, bought or used, and
         /// its progress comes back when it's on again. The host's call counts; it's sent to the clients. False if there's no
         /// such project.</summary>
         public static bool TurnOff(string id, bool off)
@@ -118,7 +136,7 @@ namespace CompanyRnD
             return true;
         }
 
-        /// <summary>For another mod (0.19.2): hides a project, giving the reason (your mod's name and why, e.g. "No Locked Doors:
+        /// <summary>For another mod: hides a project, giving the reason (your mod's name and why, e.g. "No Locked Doors:
         /// no locked doors to pick"). Hidden works like <see cref="TurnOff"/>: the project isn't in CRD PROJECTS and can't be
         /// researched, bought or used, and its progress comes back when it's shown again. The difference: each mod's reason is
         /// kept on its own, and the project stays hidden while any mod still has one, so a mod that turns the same project
@@ -147,7 +165,7 @@ namespace CompanyRnD
         public static string[] HiddenBecause(string id) => Rules.HiddenReasons(id);
 
         /// <summary>For another mod: changes how far a project added with <see cref="AddLevels"/> can be researched, once that
-        /// mod knows (5hj: Lategame Upgrades builds its upgrade list after the plugins load). 0 = no cap. Levels already
+        /// mod knows (Lategame Upgrades builds its upgrade list after the plugins load). 0 = no cap. Levels already
         /// researched stay in the save; a lower cap only stops further research and caps what <see cref="GetLevel"/> says.
         /// False if there's no such project or it isn't another mod's levels project.</summary>
         public static bool SetMaxLevel(string id, int maxLevel)
@@ -167,7 +185,7 @@ namespace CompanyRnD
         /// <summary>Has the crew researched this project? On a client this is the host's research, as last sent.</summary>
         public static bool IsResearched(string id) => id != null && Store.S.Gear.TryGetValue(id, out var p) && p != null && p.Unlocked;
 
-        // ---------------- bought items and money scrap (0.20.0: money buys gear, scrap buys progression) ----------------
+        // ---------------- bought items and money scrap (money buys gear, scrap buys progression) ----------------
 
         /// <summary>Is this item marked as bought from a store (so a research bench refuses it)? Every game: on a client this
         /// is the host's list, as last sent.</summary>
@@ -194,7 +212,7 @@ namespace CompanyRnD
         static GrabbableObject AsItem(UnityEngine.Object o) =>
             o is GrabbableObject g ? g : o is UnityEngine.GameObject go ? go.GetComponent<GrabbableObject>() : o is UnityEngine.Component c ? c.GetComponent<GrabbableObject>() : null;
 
-        // ---------------- the Company storage (0.18.0, api review A2) ----------------
+        // ---------------- the Company storage ----------------
 
         /// <summary>Is the ship at the Company now (the Company moon is loaded)? Items left outside the ship here are kept
         /// while <see cref="KeepsItemsAtCompany"/> is true. The same answer on every player's game.</summary>
@@ -231,7 +249,7 @@ namespace CompanyRnD
             }
         }
 
-        // ---------------- things moved with B at the Company (0.19.11) ----------------
+        // ---------------- things moved with B at the Company ----------------
 
         /// <summary>Every game (not only the host), each time your object is made at the Company: players can move it with B
         /// like Company R&amp;D's benches (look at it empty-handed, B; then it follows where you look, R rotates, B or a click
@@ -245,15 +263,14 @@ namespace CompanyRnD
         /// <summary>Every game: adds a line to the effects list on the left of the screen, for the local player. "line" is asked
         /// for each time the list is drawn (a few times a second) and returns what to show, such as "Leather armor: 80/100",
         /// or null or "" to show nothing now; "detail" (optional) is the smaller line under it. Registering the same id again
-        /// replaces it. A line that throws is taken off the list with a warning. False for an empty id or no line.
-        /// (0.19.13)</summary>
+        /// replaces it. A line that throws is taken off the list with a warning. False for an empty id or no line.</summary>
         public static bool AddEffectLine(string id, System.Func<string> line, System.Func<string> detail = null)
         {
             if (string.IsNullOrEmpty(id) || line == null) return false;
             EffectsHud.Extra[id] = (line, detail); EffectsHud.Refresh(); return true;
         }
 
-        /// <summary>Takes a line added with AddEffectLine off the effects list. (0.19.13)</summary>
+        /// <summary>Takes a line added with AddEffectLine off the effects list.</summary>
         public static void RemoveEffectLine(string id) { if (id != null && EffectsHud.Extra.Remove(id)) EffectsHud.Refresh(); }
 
         /// <summary>Stops Company R&amp;D moving this object (it forgets it by itself once the object is destroyed). The saved
@@ -263,7 +280,7 @@ namespace CompanyRnD
         /// <summary>Where players moved this object to, if they have (in this save; on a client, as last sent by the host).</summary>
         public static bool GetMovedSpot(string id, out UnityEngine.Vector3 position, out float yaw) => Movables.Saved(id, out position, out yaw);
 
-        // ---------------- projects (0.18.0, api review A3 and A5) ----------------
+        // ---------------- projects ----------------
 
         /// <summary>Is there a research project with this id, or with this name (letters and digits only, case ignored, so
         /// "Swimming Lessons" and "swimming-lessons" are the same)? Unlike <see cref="IsOn"/> it doesn't care whether the
@@ -311,7 +328,7 @@ namespace CompanyRnD
             return true;
         }
 
-        /// <summary>Every game (0.20.1), optional: the Store Sections section for the STORE page line of a project added with
+        /// <summary>Every game, optional: the Store Sections section for the STORE page line of a project added with
         /// <see cref="AddItemGear(string, string, string, string[], string[], string, int, string)"/>, such as "TOOLS", "ARMOR" or
         /// "WEAPONS" (Store Sections sorts WEAPONS into MELEE, GUNS or EXPLOSIVES by the name), or one your mod added with
         /// Store Sections' own AddSection. Without it, the line goes where Store Sections sorts its item. Researched item gear

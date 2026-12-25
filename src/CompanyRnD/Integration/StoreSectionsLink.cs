@@ -7,9 +7,9 @@ using HarmonyLib;
 
 namespace CompanyRnD
 {
-    /// <summary>Store Sections (soft dependency, 0.2.0 or later; the owner, 2026-12-13): the gear we list on the game's STORE page
+    /// <summary>Store Sections (soft dependency, 0.2.0 or later; the owner): the gear we list on the game's STORE page
     /// goes in the store's usual sections (an unlocked weapon under WEAPONS, a light under LIGHTS ...), not a section of ours.
-    /// 0.20.1 (the owner, 2026-12-23: "all CRD gear unlocks should show up in the normal store, in their correct categories by
+    /// (the owner: "all CRD gear unlocks should show up in the normal store, in their correct categories by
     /// store categories"): no COMPANY R&amp;D section any more. Our own gear is sorted by the map below; other mods' gear by the
     /// section that mod asked for (<see cref="Api.SetStoreSection"/>), then Company Armor's to ARMOR, then Store Sections' own
     /// sorting of its item (which also follows that mod's own choice, such as Pegasus's PEGASUS), then armor words, then
@@ -20,32 +20,48 @@ namespace CompanyRnD
     {
         internal const string Guid = "nine78.storesections", Armor = "ARMOR";
 
-        /// <summary>0.20.1: the store section another mod asked for, by project id (<see cref="Api.SetStoreSection"/>).</summary>
+        /// <summary>The store section another mod asked for, by project id (<see cref="Api.SetStoreSection"/>).</summary>
         internal static readonly Dictionary<string, string> Asked = new Dictionary<string, string>();
 
         /// <summary>Our gear by id. Anything not here goes by Store Sections' sorting, then COMPANY R&amp;D.</summary>
         static readonly Dictionary<string, string> Map = new Dictionary<string, string>
         {
-            // weapons (0.19.9: in Store Sections 0.3.0's three; with an older one, all WEAPONS), and what stuns or stops an enemy
+            // weapons (in Store Sections 0.3.0's three; with an older one, all WEAPONS), and what stuns or stops an enemy
             ["hammer"] = "MELEE",
-            ["shotgun"] = "GUNS", ["smg"] = "GUNS", ["arc"] = "GUNS", ["shrink"] = "GUNS", ["freeze"] = "GUNS",
-            ["mine"] = "EXPLOSIVES", ["frag"] = "EXPLOSIVES", ["stasis"] = "EXPLOSIVES", ["scare"] = "EXPLOSIVES",
+            ["shotgun"] = "GUNS",
+            ["smg"] = "GUNS",
+            ["arc"] = "GUNS",
+            ["shrink"] = "GUNS",
+            ["freeze"] = "GUNS",
+            ["mine"] = "EXPLOSIVES",
+            ["frag"] = "EXPLOSIVES",
+            ["stasis"] = "EXPLOSIVES",
+            ["scare"] = "EXPLOSIVES",
             // lights
-            ["flare"] = "LIGHTS", [OtherMods.EliteId] = "LIGHTS",
+            ["flare"] = "LIGHTS",
+            [OtherMods.EliteId] = "LIGHTS",
             // tools (the grapple next to the ladder and jetpack; the stim next to the TZP)
-            ["hook"] = "TOOLS", ["jar"] = "TOOLS", ["jammer"] = "TOOLS", ["stim"] = "TOOLS",
+            ["hook"] = "TOOLS",
+            ["jar"] = "TOOLS",
+            ["jammer"] = "TOOLS",
+            ["stim"] = "TOOLS",
             // utility (teleports and scans, next to the radar booster)
-            ["recall"] = "UTILITY", ["relay"] = "UTILITY", ["lidar"] = "UTILITY",
-            // 0.20.1: these four had a COMPANY R&D section; now in the store's own: the bomb and the trap with the explosives
+            ["recall"] = "UTILITY",
+            ["relay"] = "UTILITY",
+            ["lidar"] = "UTILITY",
+            // these four had a COMPANY R&D section; now in the store's own: the bomb and the trap with the explosives
             // and traps, the cloak and the decoy (a tune that draws enemies away) with the utility gear
-            ["sporebomb"] = "EXPLOSIVES", ["slimetrap"] = "EXPLOSIVES", ["cloak"] = "UTILITY", ["decoy"] = "UTILITY",
+            ["sporebomb"] = "EXPLOSIVES",
+            ["slimetrap"] = "EXPLOSIVES",
+            ["cloak"] = "UTILITY",
+            ["decoy"] = "UTILITY",
         };
 
         static readonly HashSet<string> ArmorWords = new HashSet<string>(
             "armor armour armored armoured vest helmet helm plate plating shield boots boot greaves gauntlets kevlar carrier ward suit harness gorget bracer bracers pauldron cuirass".Split(' '));
         static readonly HashSet<string> ToolWords = new HashSet<string>("cutter cutters tool tools wrench pliers kit repair".Split(' '));
 
-        /// <summary>0.19.8: gear from Company Armor: its item's parts come from an assembly named like "armor", or its id
+        /// <summary>Gear from Company Armor: its item's parts come from an assembly named like "armor", or its id
         /// says armor.</summary>
         static bool FromArmorMod(GearDef g, string itemName)
         {
@@ -93,27 +109,27 @@ namespace CompanyRnD
         /// asked for), never a section of ours.</summary>
         internal static string SectionFor(GearDef g, string lineName, string itemName)
         {
-            if (g != null && Asked.TryGetValue(g.Id, out var asked)) return Kind(asked);   // 0.20.1: the mod's own choice
+            if (g != null && Asked.TryGetValue(g.Id, out var asked)) return Kind(asked);   // the mod's own choice
             if (g != null && Map.TryGetValue(g.Id, out var s)) return Kind(s);
             if (g != null && WeaponResearch.All.Any(w => w.Id == g.Id)) return "WEAPONS";   // Store Sections 0.3.0 sorts it into its three by name
             var words = (lineName + " " + itemName).ToLowerInvariant().Split(new[] { ' ', '-', '_', '\'', '(', ')' }, StringSplitOptions.RemoveEmptyEntries);
-            if (FromArmorMod(g, itemName ?? lineName)) return words.Any(ToolWords.Contains) ? "TOOLS" : Armor;   // Company Armor (0.19.8)
+            if (FromArmorMod(g, itemName ?? lineName)) return words.Any(ToolWords.Contains) ? "TOOLS" : Armor;   // Company Armor
             string natural = "OTHER";
-            try { natural = sectionOf.Invoke(null, new object[] { itemName ?? lineName }) as string ?? "OTHER"; } catch { }
+            try { natural = sectionOf.Invoke(null, new object[] { itemName ?? lineName }) as string ?? "OTHER"; } catch { /* Store Sections couldn't place it: it stays in OTHER */ }
             if (natural == "OTHER" && itemName != null && itemName != lineName)
-                try { natural = sectionOf.Invoke(null, new object[] { lineName }) as string ?? "OTHER"; } catch { }
+                try { natural = sectionOf.Invoke(null, new object[] { lineName }) as string ?? "OTHER"; } catch { /* Store Sections couldn't place it: it stays in OTHER */ }
             if (natural != "OTHER") return natural;
             if (g != null && OtherMods.Foreign.Contains(g.Id) && words.Any(ArmorWords.Contains)) return Armor;
-            return "OTHER";   // 0.20.1: Store Sections' own last section (was COMPANY R&D)
+            return "OTHER";   // Store Sections' own last section (was COMPANY R&D)
         }
 
-        /// <summary>0.19.7: as each terminal starts, every piece of gear we could sell gets its section now, unlocked or not, under its
+        /// <summary>As each terminal starts, every piece of gear we could sell gets its section now, unlocked or not, under its
         /// STORE line name and its item's name, and each is logged once ("Store Sections plan: NAME (id) in SECTION"). So the plan can
         /// be read on a fresh save, and Store Sections' Api.SectionOf (its --ss-test) reports our choice for locked gear too.</summary>
         internal static void Plan()
         {
             if (!Ready()) return;
-            if (CompanyShelves.Ready) Give(CompanyShelves.Name, "UTILITY"); // 0.20.8
+            if (CompanyShelves.Ready) Give(CompanyShelves.Name, "UTILITY");
             foreach (var g in Catalog.Gear.ToList())
             {
                 try
@@ -124,7 +140,7 @@ namespace CompanyRnD
                     bool changed = !(done.TryGetValue(g.Name, out var was) && was == section);
                     Give(g.Name, section);
                     if (item != g.Name) Give(item, section);
-                    var ammo = Ammo.For(g.Id); if (ammo != null) Give(ammo.Name, section); // 0.20.7: its ammo beside it
+                    var ammo = Ammo.For(g.Id); if (ammo != null) Give(ammo.Name, section); // its ammo beside it
                     if (changed) Plugin.Log.LogInfo($"Store Sections plan: {g.Name} ({g.Id}{(item != g.Name ? ", item " + item : "")}) in {section}");
                 }
                 catch (Exception x) { Plugin.Log.LogWarning($"Couldn't plan a store section for {g?.Name}: {x.Message}"); }
@@ -138,6 +154,7 @@ namespace CompanyRnD
             set.Invoke(null, new object[] { name, section });
         }
 
+        /// <summary>Each terminal reads the store's sections when it starts, so ours are handed over then.</summary>
         [HarmonyPatch(typeof(Terminal), "Start"), HarmonyPostfix]
         static void OnTerminalStart()
         {
@@ -152,7 +169,7 @@ namespace CompanyRnD
             {
                 try
                 {
-                    // 0.20.7: ammo goes in its gear's section; 0.20.8: the Storage Shelf with the utility gear (storage, like the belt bag)
+                    // ammo goes in its gear's section; the Storage Shelf with the utility gear (storage, like the belt bag)
                     var g = Catalog.Get(e.Id != null && e.Id.StartsWith("ammo:") ? e.Id.Substring(5) : e.Id);
                     var section = e.Id == CompanyShelves.Id ? "UTILITY" : SectionFor(g, e.Name, e.Items != null && e.Items.Count > 0 ? e.Items[0] : null);
                     if (done.TryGetValue(e.Name, out var was) && was == section) continue;

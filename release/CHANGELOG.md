@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.13 (2026-12-25, code only, not run in the game yet)
+- Code clean-up; no change in behaviour. Apart from the unused code taken out, the built mod is the same, instruction for instruction.
+  - Unused code removed: an old grenade clean-up helper nothing called, an unused bench-menu parameter, 76 unused `using` lines, and a few unused values in the Debug-only self-tests.
+  - The research track names (`unlock`, `effect`, `duration`, `yield`, `cooldown`, `repair`) are written once (`TrackId`) and used by name everywhere; the words themselves, which saves and other mods use, are unchanged.
+  - Comments say why, not when: version numbers, dates and queue numbers are out of the code (they are in this changelog). Every Harmony patch has a line saying why that game method is patched, and every ignored error says why it is safe to ignore.
+  - Formatting: `dotnet format whitespace` and an `.editorconfig`.
+
 ## 0.20.12 (2026-12-24, code only, not run in the game yet)
 - **Less memory held all session.** The robot paint data (12 MB) used to be read when the game started and kept until it closed. It is now read when a robot colour is first needed and let go as soon as the colours are painted; one of the three paint pictures (6 MB) is only loaded for that moment. Colours come out the same.
 - **Less work every frame and every two seconds.** Furniture left at the Company no longer has its parts worked out twice a frame on every moon (they are remembered for a second, and at once forgotten when you pick the piece up, place it or store it). The gear upgrade refresh walks the items once instead of six times. The robot paint check does nothing when there is nothing to paint.

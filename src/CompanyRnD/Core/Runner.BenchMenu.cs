@@ -9,43 +9,38 @@ namespace CompanyRnD
     internal partial class Runner
     {
         /// <summary>Scrap, or any item a recipe asks for (vanilla gear for its upgrades, stun grenades, specimens). Not our own gear,
-        /// and (0.20.0) nothing bought in a store and no money scrap (Bought.Refusal).</summary>
+        /// and nothing bought in a store and no money scrap (Bought.Refusal).</summary>
         internal static bool Researchable(GrabbableObject held) => KindResearchable(held) && Bought.Refusal(held) == null;
 
         /// <summary>Would this kind of item be research scrap, whatever its own history (bought or found)?</summary>
         internal static bool KindResearchable(GrabbableObject held) =>
             held != null && !(held is GearItem) && !(held is KitItem) && !Weapons.IsCopy(held.itemProperties.itemName) && !(held is RagdollGrabbableObject) && (held.itemProperties.isScrap || KeyResearch.IsKey(held) || Catalog.GearFedBy(held.itemProperties.itemName).Any());
 
-        /// <summary>Every project this item could start, in a sensible order: unlocks first.</summary>
-        static List<(GearDef g, string track, string label)> Options(string itemName, Project onBench)
-        {
-            // the project on the bench is in the list even if this robot's own research is what makes it look "taken"
-            return Options(itemName);
-        }
-
+        /// <summary>Every project this item could start, in a sensible order: unlocks first. The project already on a
+        /// bench is in the list too, even though that robot's own research makes it look "taken".</summary>
         internal static List<(GearDef g, string track, string label)> Options(string itemName)
         {
             var list = new List<(GearDef, string, string)>();
-            // 0.20.6: a key also goes to every project already started (KeyResearch)
+            // a key also goes to every project already started (KeyResearch)
             foreach (var g in KeyResearch.FedBy(itemName))
             {
-                if (g.Id == "robot") { list.Add((g, "repair", "Repair into a new robot")); continue; }
+                if (g.Id == "robot") { list.Add((g, TrackId.Repair, "Repair into a new robot")); continue; }
                 void Add(string track, string label) { if (Research.CanResearch(g, track)) list.Add((g, track, label)); }
                 if (g.Vanilla != null)
                 {
                     // vanilla gear: straight to its upgrade tracks
-                    Add("effect", $"{g.Vanilla}: stronger");
-                    Add("duration", g.Id == "v_shotgun" ? "Shotgun: holds more shells" : $"{g.Vanilla}: lasts longer");
-                    Add("cooldown", $"{g.Vanilla}: faster");
+                    Add(TrackId.Effect, $"{g.Vanilla}: stronger");
+                    Add(TrackId.Duration, g.Id == "v_shotgun" ? "Shotgun: holds more shells" : $"{g.Vanilla}: lasts longer");
+                    Add(TrackId.Cooldown, $"{g.Vanilla}: faster");
                     continue;
                 }
-                Add("unlock", $"Unlock {g.Name}");
-                Add("effect", $"{g.Name}: {(g.Battery > 0 ? "more damage" : "stronger")}");
-                Add("duration", $"{g.Name}: {(g.Look != null ? "more uses" : "lasts longer")}");
-                Add("yield", $"{g.Name}: cheaper ({Research.Price(g, Store.S.Progress(g.Id))} credits now)");
-                Add("cooldown", $"{g.Name}: {(g.Battery > 0 ? "more shots per charge" : "recharges faster")}");
+                Add(TrackId.Unlock, $"Unlock {g.Name}");
+                Add(TrackId.Effect, $"{g.Name}: {(g.Battery > 0 ? "more damage" : "stronger")}");
+                Add(TrackId.Duration, $"{g.Name}: {(g.Look != null ? "more uses" : "lasts longer")}");
+                Add(TrackId.Yield, $"{g.Name}: cheaper ({Research.Price(g, Store.S.Progress(g.Id))} credits now)");
+                Add(TrackId.Cooldown, $"{g.Name}: {(g.Battery > 0 ? "more shots per charge" : "recharges faster")}");
             }
-            return list.OrderBy(o => o.Item2 == "unlock" ? 0 : 1).ToList();
+            return list.OrderBy(o => o.Item2 == TrackId.Unlock ? 0 : 1).ToList();
         }
 
         static void FindLookTarget(PlayerControllerB p)
@@ -114,7 +109,7 @@ namespace CompanyRnD
                 rows.Add(new TerminalMenu.Row { Text = "Move station", OnChoose = () => { CloseMenu(); Mover.Begin(i); } });
             }
             Line("");
-            // robots only make gear, for free; buying is on the ship's terminal (the user, 2026-11-28)
+            // robots only make gear, for free; buying is on the ship's terminal
             Line("Gear this robot can make for free  (to buy gear, type CRD STORE on the ship's terminal)");
             bool any = false;
             foreach (var g in Catalog.Active)
@@ -136,7 +131,7 @@ namespace CompanyRnD
             }
             if (!any) Line("  Nothing unlocked yet.");
 
-            // the user, 2026-12-05: researched passive upgrades just work, for everyone, for the rest of the game
+            // researched passive upgrades just work, for everyone, for the rest of the game
             var perm = Catalog.Active.Where(g => Catalog.IsPassive(g) && S.Progress(g.Id).Unlocked).ToList();
             if (perm.Count > 0)
             {

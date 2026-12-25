@@ -2,7 +2,7 @@ using System.Linq;
 
 namespace CompanyRnD
 {
-    /// <summary>The user, 2026-12-05 (morning review Q9: "yes"): when the ship lands at the Company and a finished research is
+    /// <summary>The user: when the ship lands at the Company and a finished research is
     /// waiting at its robot to be confirmed, a vanilla tip says so. Shown once per landing, on every player's screen.</summary>
     internal static class ConfirmReminder
     {

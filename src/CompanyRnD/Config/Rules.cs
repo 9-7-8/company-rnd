@@ -51,7 +51,7 @@ namespace CompanyRnD
         public static float Effect(string id, int level)
         {
             if (!On(id)) return 1f;
-            float v = Snap(1f + (Mathf.Max(1, level) - 1) * Gain(id, "effect"));
+            float v = Snap(1f + (Mathf.Max(1, level) - 1) * Gain(id, TrackId.Effect));
             int cap = Catalog.Get(id)?.MaxEffect ?? 0;
             return cap > 0 ? Mathf.Min(cap, v) : v;
         }
@@ -71,7 +71,7 @@ namespace CompanyRnD
 
         /// <summary>The upgrade paths that can actually be researched, so they get settings (one-level gear has no effect path).</summary>
         public static IEnumerable<string> ConfigTracks(GearDef g) =>
-            Catalog.AllTracks(g).Where(t => t != "repair" && !(t == "effect" && g.MaxEffect == 1));
+            Catalog.AllTracks(g).Where(t => t != TrackId.Repair && !(t == TrackId.Effect && g.MaxEffect == 1));
 
         /// <summary>Scrap and specimens this mod adds.</summary>
         static IEnumerable<string> OwnItems => new[] { BrokenRobotItem.ItemName, UsableItems.CoreName, UsableItems.ThrusterName }.Concat(Specimens.Kinds.Select(k => k.Item)).Concat(TrapItems.Names);
@@ -125,17 +125,17 @@ namespace CompanyRnD
             string what;
             switch (track)
             {
-                case "effect":
+                case TrackId.Effect:
                     var one = g.DescribeLevel?.Invoke(1f); var two = g.DescribeLevel?.Invoke(2f);
                     what = "how much stronger each effect level makes it" + (one != null && one != two ? $" (normally level 1: {one}; level 2: {two})" : "");
                     if (g.MaxEffect > 1) what += $". It still tops out at what level {g.MaxEffect} normally gives";
                     break;
-                case "duration":
+                case TrackId.Duration:
                     what = g.Id == "v_shotgun" ? "how many more shells each level adds (normally +1)"
                         : g.Vanilla != null ? "how much longer each level makes it last (normally +50%)"
                         : "how many more uses per charge or refill each level adds (normally +2; gear that recharges is unlimited after 11 normal levels' worth, gear that takes store ammo stops at 21 a refill)";
                     break;
-                case "yield": what = "how much each price level lowers the price of one (normally level n costs 1/(1+n) of the price: half, a third; never under a third)"; break;
+                case TrackId.Yield: what = "how much each price level lowers the price of one (normally level n costs 1/(1+n) of the price: half, a third; never under a third)"; break;
                 default:
                     what = g.Battery > 0 ? "how much less battery a shot uses per level (normally 25% less)"
                         : g.Vanilla != null ? "how much faster each level makes it (normally 20% less time)"
@@ -155,7 +155,7 @@ namespace CompanyRnD
             LocalChanged();
         }
 
-        /// <summary>Projects other mods hide (Api.HideProject, 0.19.2), each with every mod's reason. A project stays off while
+        /// <summary>Projects other mods hide (Api.HideProject), each with every mod's reason. A project stays off while
         /// any reason is left, so one mod showing it again can't undo another mod's hiding (TurnOff is one switch for all).</summary>
         static readonly Dictionary<string, HashSet<string>> hiddenByMods = new Dictionary<string, HashSet<string>>();
 

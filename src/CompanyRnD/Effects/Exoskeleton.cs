@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Hoarding Exoskeleton (the user, 2026-11-27: replaces the Hoarder Satchel; hoarding bug specimens feed a
+    /// <summary>Hoarding Exoskeleton (replaces the Hoarder Satchel; hoarding bug specimens feed a
     /// weight-reduction path). While the game updates a player, what they carry counts as lighter; the real weight is
     /// put back straight after, so picking up and dropping items keeps adding and subtracting the true amounts.</summary>
     [HarmonyPatch(typeof(PlayerControllerB), "Update")]
@@ -36,7 +36,7 @@ namespace CompanyRnD
         {
             if (!__state.on || __instance == null) return;
             // the game emptied their hands during the update (dropping everything sets carryWeight to exactly 1): nothing is carried,
-            // so nothing is put back (0.20.9; before, the lighter-feeling share stayed on as weight that wasn't there)
+            // so nothing is put back (before, the lighter-feeling share stayed on as weight that wasn't there)
             if (__instance.carryWeight <= 1.0001f && EmptyHanded(__instance)) { __instance.carryWeight = 1f; return; }
             // anything picked up or dropped during the update changed the shown value: carry that change over
             __instance.carryWeight = Mathf.Clamp(__state.real + (__instance.carryWeight - __state.shown), 1f, 10f);

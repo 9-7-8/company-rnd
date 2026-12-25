@@ -10,13 +10,13 @@ using Object = UnityEngine.Object;
 
 namespace CompanyRnD
 {
-    /// <summary>Two-player check of our items' parenting (5gj, 2026-12-07; Debug builds only), run with --rnd-mp-items on both
+    /// <summary>Two-player check of our items' parenting (Debug builds only), run with --rnd-mp-items on both
     /// sides of a two-client LAN run that lands on a moon (lan.py run ... --mb-lan-nodie --rnd-mp-items).
     /// The host spawns one of each kind of our item outside the ship (a teleporter core, a thruster, a gear item, a kit, a
     /// specimen, a sample, a trap part, the broken robot, a weapon copy and a store copy). The CLIENT picks each one up, carries
     /// it into the ship and drops it there; both sides check it's on the ship (parented to it, in the ship room). After
     /// take-off both sides check they all went with the ship, and the client picks one up and drops it again in orbit. Each side
-    /// counts "Only the server can reparent NetworkObjects" errors. --rnd-keep-parent-sync leaves parent syncing on (before 5gj).
+    /// counts "Only the server can reparent NetworkObjects" errors. --rnd-keep-parent-sync leaves parent syncing on (the negative control).
     /// Results: BepInEx/CompanyRnD-mp-items.txt on each side.</summary>
     internal static class MpItemsTest
     {
@@ -29,7 +29,7 @@ namespace CompanyRnD
         public static void Start(MonoBehaviour runner)
         {
             if (!Requested) return;
-            try { File.WriteAllText(ResultsPath, $"RUNNING {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n"); } catch { }
+            try { File.WriteAllText(ResultsPath, $"RUNNING {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n"); } catch { /* a missing results file is itself the failure the test runner reports */ }
             Application.logMessageReceived += (msg, stack, type) => { if (msg != null && msg.Contains("Only the server can reparent")) reparentErrors++; };
             runner.StartCoroutine(Run());
             bool keep = Environment.GetCommandLineArgs().Any(a => a.Equals("--rnd-keep-parent-sync", StringComparison.OrdinalIgnoreCase));
@@ -46,7 +46,7 @@ namespace CompanyRnD
         static void Write(string status)
         {
             var head = $"{status} {DateTime.Now:yyyy-MM-dd HH:mm:ss}  side={(Net.IsHost ? "host" : "client")}  passed={passed} failed={failed}  reparent_errors={reparentErrors}";
-            try { File.WriteAllText(ResultsPath, head + "\n" + string.Join("\n", lines) + "\n"); } catch { }
+            try { File.WriteAllText(ResultsPath, head + "\n" + string.Join("\n", lines) + "\n"); } catch { /* a missing results file is itself the failure the test runner reports */ }
             Plugin.Log.LogInfo("[MPITEMS] " + head);
         }
         static IEnumerator Until(Func<bool> ok, float seconds)

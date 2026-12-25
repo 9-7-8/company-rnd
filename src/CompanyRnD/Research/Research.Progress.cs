@@ -21,10 +21,10 @@ namespace CompanyRnD
                 changed = true;
                 if (ConfirmAtRobot)
                 {
-                    // the user, 2026-12-04: you walk up to the robot to confirm a finished research, then see it celebrate
+                    // you walk up to the robot to confirm a finished research, then see it celebrate
                     pr.Done = true; pr.CancelAllowed = false;
                     Net.NoticeAll(DoneNotice(robot));
-                    if (pr.Track == "repair")
+                    if (pr.Track == TrackId.Repair)
                         Plugin.Log.LogInfo($"Robot repair finished at {robot.Name} (robot {Store.S.Robots.IndexOf(robot)}): the new robot appears once someone walks up and confirms it there");
                     TestLog.Log("RESEARCH", $"done_waiting robot={Store.S.Robots.IndexOf(robot)} gear={pr.GearId} track={pr.Track}");
                     continue;
@@ -35,7 +35,7 @@ namespace CompanyRnD
             foreach (var robot in Store.S.Robots)
             {
                 var mk = robot.Making;
-                // turned off since it started; or a passive upgrade from an old save, which is permanent now (the user, 2026-12-05)
+                // turned off since it started; or a passive upgrade from an old save, which is permanent now
                 if (mk != null && (!Rules.On(mk.GearId) || Catalog.IsPassive(Catalog.Get(mk.GearId)))) { robot.Making = mk = null; changed = true; }
                 foreach (var id in robot.Ready.Keys.Where(k => Catalog.IsPassive(Catalog.Get(k))).ToList()) { robot.Ready.Remove(id); changed = true; }
                 if (mk == null || !QuotaReached(mk.FinishQuota)) continue;
@@ -52,7 +52,7 @@ namespace CompanyRnD
             if (changed) { Store.Save(); Net.BroadcastState(); }
         }
 
-        /// <summary>Finished research waits at its robot until a player walks up and confirms it there (the user, 2026-12-04).
+        /// <summary>Finished research waits at its robot until a player walks up and confirms it there.
         /// Set to false to go back to results applying the moment research finishes, wherever the crew is.</summary>
         internal static bool ConfirmAtRobot = true;
 
@@ -61,7 +61,7 @@ namespace CompanyRnD
             $"{robot.Name} finished its research! Walk up to it at the Company to see the result.";
 
         /// <summary>Host: a player confirmed a finished research at its robot. The result is applied now, and it celebrates.
-        /// 0.18.2: every refusal is logged, with why.</summary>
+        /// Every refusal is logged, with why.</summary>
         internal static bool Confirm(int index)
         {
             if (index < 0 || index >= Store.S.Robots.Count) { Plugin.Log.LogWarning($"Confirm at robot {index}: no such robot ({Store.S.Robots.Count} robots); nothing done"); return false; }
@@ -75,7 +75,7 @@ namespace CompanyRnD
         }
 
         /// <summary>Host, when the crew is fired: research in progress follows the ResearchInProgress setting. Research that
-        /// finished but wasn't confirmed at its robot yet counts as still in progress (the user, 2026-12-05, morning review Q6),
+        /// finished but wasn't confirmed at its robot yet counts as still in progress,
         /// so its result is never applied by the firing: Keep leaves it waiting at the robot to be confirmed, Restart starts
         /// its timer again, Delete removes it.</summary>
         internal static void FiredResearch(ResearchOnFiring how)
@@ -90,7 +90,7 @@ namespace CompanyRnD
 
         static void Complete(Robot robot, Project pr)
         {
-            if (pr.Track == "repair")
+            if (pr.Track == TrackId.Repair)
             {
                 var fixedBot = new Robot { Name = Names.Random(), Palette = string.IsNullOrEmpty(pr.Palette) ? "factory" : pr.Palette };
                 Store.S.Robots.Add(fixedBot);
@@ -102,16 +102,16 @@ namespace CompanyRnD
             var p = Store.S.Progress(pr.GearId);
             string what;
             bool passive = Catalog.IsPassive(g);
-            if (pr.Track == "unlock")
+            if (pr.Track == TrackId.Unlock)
             {
                 p.Unlocked = true;
                 what = passive ? $"{g.Name} is researched: {g.DescribeLevel?.Invoke(Rules.Effect(g.Id, p.EffectLevel)) ?? g.Effect} for the whole crew, for the rest of the game"
                     : $"{g.Name} is unlocked";
             }
-            else if (pr.Track == "effect")
+            else if (pr.Track == TrackId.Effect)
             {
                 p.EffectCopies++;
-                int need = CopiesNeeded(g.Id, "effect", p.EffectLevel);
+                int need = CopiesNeeded(g.Id, TrackId.Effect, p.EffectLevel);
                 if (p.EffectCopies >= need)
                 {
                     p.EffectLevel++; p.EffectCopies = 0;
@@ -119,17 +119,17 @@ namespace CompanyRnD
                 }
                 else what = $"{g.Name} effect: {p.EffectCopies}/{need} samples toward level {p.EffectLevel + 1}";
             }
-            else if (pr.Track == "yield")
+            else if (pr.Track == TrackId.Yield)
             {
                 p.YieldCopies++;
-                int need = CopiesNeeded(g.Id, "yield", p.YieldLevel + 1);
+                int need = CopiesNeeded(g.Id, TrackId.Yield, p.YieldLevel + 1);
                 if (p.YieldCopies >= need) { p.YieldLevel++; p.YieldCopies = 0; what = $"{g.Name} now costs {Price(g, p)} credits"; }
                 else what = $"{g.Name} price: {p.YieldCopies}/{need} samples toward the next drop";
             }
-            else if (pr.Track == "cooldown")
+            else if (pr.Track == TrackId.Cooldown)
             {
                 p.CooldownCopies++;
-                int need = CopiesNeeded(g.Id, "cooldown", p.CooldownLevel + 1);
+                int need = CopiesNeeded(g.Id, TrackId.Cooldown, p.CooldownLevel + 1);
                 if (p.CooldownCopies >= need)
                 {
                     p.CooldownLevel++; p.CooldownCopies = 0;
@@ -140,7 +140,7 @@ namespace CompanyRnD
             else
             {
                 p.DurationCopies++;
-                int need = CopiesNeeded(g.Id, "duration", p.DurationLevel + 1);
+                int need = CopiesNeeded(g.Id, TrackId.Duration, p.DurationLevel + 1);
                 if (p.DurationCopies >= need) { p.DurationLevel++; p.DurationCopies = 0; what = $"{g.Name} now {(UsableItems.IsItemGear(g.Id) ? "has " : "lasts ")}{DurationName(g, p.DurationLevel)}"; }
                 else what = $"{g.Name} duration: {p.DurationCopies}/{need} samples toward {DurationName(g, p.DurationLevel + 1)}";
             }
@@ -155,7 +155,7 @@ namespace CompanyRnD
         static string DueText(Project pr) =>
             $"due on the deadline day of quota {pr.FinishQuota + 1}; now quota {QuotaIndex + 1}, {(IsDeadlineDay ? "deadline day" : $"{TimeOfDay.Instance?.daysUntilDeadline} day(s) to the deadline")}";
 
-        /// <summary>Host, once per Company landing (0.18.2): one log line per robot with research, saying whether it's
+        /// <summary>Host, once per Company landing: one log line per robot with research, saying whether it's
         /// waiting to be confirmed or when it's due, so a log shows why something did or didn't finish.</summary>
         internal static void LogStatusAtCompany()
         {
@@ -184,7 +184,7 @@ namespace CompanyRnD
         }
 
         /// <summary>Host: once the game's count of quotas met has gone back to 0, everything that was kept gets the same number
-        /// of quotas left as before (2026-11-29: end dates used to stay several quotas away). Returns false while the crew is
+        /// of quotas left as before (end dates used to stay several quotas away). Returns false while the crew is
         /// being fired, when nothing should finish. If the game crashed partway through, this runs after the save is loaded:
         /// if the count didn't reset, the crew wasn't fired after all, so the dates don't move.</summary>
         static bool AfterFired()
@@ -217,7 +217,7 @@ namespace CompanyRnD
             if (!c.KeepUpgrades.Value) Store.S.Gear.Clear();
             if (!c.KeepGear.Value) Store.S.Players.Clear();
             CompanyStorage.OnFired();
-            CompanyShelves.OnFired(); // 0.20.8
+            CompanyShelves.OnFired();
             Delivery.OnFired();
             FiredResearch(c.FiredResearch.Value);
             // The game only sets its count of quotas met back to 0 about 25 s from now (in ResetShip). Moving the dates

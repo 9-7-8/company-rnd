@@ -1,15 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
-using Unity.Netcode;
 using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Which scrap CRD SCRAP lists (her answer Q41, 2026-12-08).</summary>
+    /// <summary>Which scrap CRD SCRAP lists (her answer).</summary>
     public enum ScrapListed { PickedUp, Sold, Researched, SoldOrResearched, All, Off }
 
-    /// <summary>CRD SCRAP on the ship's terminal (queue 5hf): buy any scrap, for research. Her words: price 10x the item's top
+    /// <summary>CRD SCRAP on the ship's terminal: buy any scrap, for research. Her words: price 10x the item's top
     /// value (before boosts), which scrap is listed is a setting (only picked up by default / only sold / only researched / sold
     /// or researched / all), and it "arrives the next time the ship lands at Gordion, on a store dropship".
     /// The top value is the item's highest value with the game's own 0.4 scrap multiplier, so no mod that raises scrap values
@@ -119,6 +118,8 @@ namespace CompanyRnD
             if (n != null && !list.Contains(n)) list.Add(n);
         }
 
+        /// <summary>Before the Company takes what is on the counter: note which kinds of scrap were sold (the scrap store
+        /// can list by that).</summary>
         [HarmonyPatch(typeof(DepositItemsDesk), "SellItemsOnServer")]
         internal static class SoldPatch
         {

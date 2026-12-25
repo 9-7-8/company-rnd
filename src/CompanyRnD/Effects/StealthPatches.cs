@@ -2,8 +2,6 @@ using System.Linq;
 using GameNetcodeStuff;
 using HarmonyLib;
 using UnityEngine;
-using UnityEngine.Rendering.HighDefinition;
-using UnityEngine.UI;
 
 namespace CompanyRnD
 {
@@ -41,14 +39,17 @@ namespace CompanyRnD
             return Vector3.Distance(eye, pl.gameplayCamera.transform.position) > range * GearEffects.LowProfileMult(lvl);
         }
 
+        // The game's four "which players can this monster see" checks: a hidden player is taken out of each answer.
         [HarmonyPostfix, HarmonyPatch(nameof(EnemyAI.CheckLineOfSightForPlayer))]
         static void One(EnemyAI __instance, int range, ref PlayerControllerB __result)
         { if (Hidden(__instance, __result, range)) __result = null; }
 
+        // The closest-player check: a hidden player isn't the answer.
         [HarmonyPostfix, HarmonyPatch(nameof(EnemyAI.CheckLineOfSightForClosestPlayer))]
         static void Closest(EnemyAI __instance, int range, ref PlayerControllerB __result)
         { if (Hidden(__instance, __result, range)) __result = null; }
 
+        // The all-players check that fills an array: hidden players are taken out and the rest moved up.
         [HarmonyPostfix, HarmonyPatch(nameof(EnemyAI.GetAllPlayersInLineOfSightNonAlloc),
             new[] { typeof(PlayerControllerB[]), typeof(float), typeof(int), typeof(Transform), typeof(float), typeof(int) })]
         static void AllNonAlloc(EnemyAI __instance, PlayerControllerB[] playersArray, int range, ref int __result)
@@ -61,6 +62,7 @@ namespace CompanyRnD
             __result = n;
         }
 
+        // The all-players check that returns a new array (null when it sees nobody, as the game does).
         [HarmonyPostfix, HarmonyPatch(nameof(EnemyAI.GetAllPlayersInLineOfSight))]
         static void All(EnemyAI __instance, int range, ref PlayerControllerB[] __result)
         {

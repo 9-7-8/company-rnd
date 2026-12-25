@@ -50,9 +50,16 @@ namespace CompanyRnD
             var items = StartOfRound.Instance.allItemsList.itemsList.Where(i => i != null).ToList();
             var gear = Catalog.Gear.Where(g => g.Id != "robot").Select(g => new
             {
-                id = g.Id, name = g.Name, vanilla = g.Vanilla, requires = g.Requires, spawns = g.SpawnItem,
+                id = g.Id,
+                name = g.Name,
+                vanilla = g.Vanilla,
+                requires = g.Requires,
+                spawns = g.SpawnItem,
                 price = g.Vanilla != null ? (int?)null : Research.Price(g, new GearProgress()),
-                wait = g.Cooldown, battery = g.Battery, max_effect = g.MaxEffect, uses = GearUse.UsesFor(g.Id, 0),
+                wait = g.Cooldown,
+                battery = g.Battery,
+                max_effect = g.MaxEffect,
+                uses = GearUse.UsesFor(g.Id, 0),
                 tracks = Catalog.AllTracks(g).Where(t => Catalog.Has(g, t)).ToArray(),
                 levels = Enumerable.Range(0, 12).ToDictionary(l => l, l => WikiLevel(g, l)),
             }).ToList();
@@ -65,13 +72,24 @@ namespace CompanyRnD
             });
             var details = items.GroupBy(i => i.itemName).ToDictionary(x => x.Key, x => new
             {
-                copies = x.Count(), x.First().minValue, x.First().maxValue, x.First().weight, two_handed = x.First().twoHanded,
-                conductive = x.First().isConductiveMetal, scrap = x.First().isScrap, credits = x.First().creditsWorth, battery = x.First().requiresBattery,
+                copies = x.Count(),
+                x.First().minValue,
+                x.First().maxValue,
+                x.First().weight,
+                two_handed = x.First().twoHanded,
+                conductive = x.First().isConductiveMetal,
+                scrap = x.First().isScrap,
+                credits = x.First().creditsWorth,
+                battery = x.First().requiresBattery,
                 battery_seconds = x.First().batteryUsage,
             });
             var moons = StartOfRound.Instance.levels.Where(l => l != null).Select(l => new
             {
-                name = l.PlanetName, scene = l.sceneName, min = l.minScrap, max = l.maxScrap, spawns = l.spawnEnemiesAndScrap,
+                name = l.PlanetName,
+                scene = l.sceneName,
+                min = l.minScrap,
+                max = l.maxScrap,
+                spawns = l.spawnEnemiesAndScrap,
                 scrap = (l.spawnableScrap ?? new List<SpawnableItemWithRarity>()).Where(s => s?.spawnableItem != null).Select(s => new { item = s.spawnableItem.itemName, rarity = s.rarity }).ToArray(),
                 buildings = (l.dungeonFlowTypes ?? new IntWithRarity[0]).Where(d => d != null).Select(d => new { type = d.id, rarity = d.rarity }).ToArray(),
             }).ToList();
@@ -91,12 +109,12 @@ namespace CompanyRnD
             var d = new Dictionary<string, object>();
             foreach (var t in Catalog.AllTracks(g))
             {
-                if (t == "effect") { if (l >= 1) d["effect"] = g.DescribeLevel != null ? g.DescribeLevel(Rules.Effect(g.Id, l)) : g.Effect; }
-                else if (t == "duration") d["duration"] = g.Id == "v_shotgun" ? VanillaUpgrades.Shells(l).ToString() : g.Vanilla != null ? VanillaUpgrades.Lasts(g, l).ToString("0.######") : Research.DurationName(g, l);
-                else if (t == "yield") d["yield"] = Research.Price(g, new GearProgress { Unlocked = true, YieldLevel = l });   // 0.20.3: the price of one
-                else if (t == "cooldown") d["cooldown"] = g.Battery > 0 ? (object)Weapons.Shots(g, l) : g.Vanilla != null ? (double)VanillaUpgrades.TimeShare(g, l) : Research.CooldownFor(g, l);
+                if (t == TrackId.Effect) { if (l >= 1) d["effect"] = g.DescribeLevel != null ? g.DescribeLevel(Rules.Effect(g.Id, l)) : g.Effect; }
+                else if (t == TrackId.Duration) d["duration"] = g.Id == "v_shotgun" ? VanillaUpgrades.Shells(l).ToString() : g.Vanilla != null ? VanillaUpgrades.Lasts(g, l).ToString("0.######") : Research.DurationName(g, l);
+                else if (t == TrackId.Yield) d["yield"] = Research.Price(g, new GearProgress { Unlocked = true, YieldLevel = l });   // the price of one
+                else if (t == TrackId.Cooldown) d["cooldown"] = g.Battery > 0 ? (object)Weapons.Shots(g, l) : g.Vanilla != null ? (double)VanillaUpgrades.TimeShare(g, l) : Research.CooldownFor(g, l);
                 // the pieces needed to reach this level from the one before
-                int first = t == "effect" ? 1 : 0;
+                int first = t == TrackId.Effect ? 1 : 0;
                 if (l > first) d["cost_" + t] = Research.CopiesNeeded(g.Id, t, l - first);
             }
             if (g.Vanilla == null) d["price"] = Research.Price(g, new GearProgress { DurationLevel = l });
@@ -134,7 +152,7 @@ namespace CompanyRnD
             return best < float.MaxValue;
         }
 
-        /// <summary>The Turret SMG and Disarmed turret only showed as dark see-through outlines (2026-11-29). This takes a
+        /// <summary>The Turret SMG and Disarmed turret only showed as dark see-through outlines. This takes a
         /// picture of the turret's model after each step the mod takes, and logs its materials, to find which step does it.</summary>
         static IEnumerator WikiTurret()
         {

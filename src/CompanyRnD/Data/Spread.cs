@@ -4,9 +4,9 @@ using System.Linq;
 
 namespace CompanyRnD
 {
-    /// <summary>The even scrap spread (queue 5hh). Her words: "evenly distribute different scrap to different research projects",
+    /// <summary>The even scrap spread. Her words: "evenly distribute different scrap to different research projects",
     /// "needs to be done dynamically at launch", "it also needs to be deterministic", "keep most of the stuff in its existing
-    /// category, but if you see one category ends up way over [...] you'll rebalance from there"; her answer Q43: "Lock each
+    /// category, but if you see one category ends up way over [...] you'll rebalance from there"; her answer: "Lock each
     /// item on the first time it's researched. No project with more than twice the average."
     ///
     /// How (Claude's reading): a project's load is how many kinds of scrap in this game feed it. While a project has more than
@@ -99,7 +99,7 @@ namespace CompanyRnD
                     Mark(added, pick, to.Id);
                 }
             }
-            // 5hj: a project another mod added with no recipe at all (no tags, no named scrap) gets its own share too: the
+            // a project another mod added with no recipe at all (no tags, no named scrap) gets its own share too: the
             // average load of the projects that have a recipe, from the scrap that feeds the fewest projects (it still feeds those)
             var bare = projects.Where(p => p.Tags.Length == 0 && p.Items.Length == 0).OrderBy(p => p.Id, StringComparer.Ordinal).ToList();
             var withRecipe = projects.Where(p => !bare.Contains(p)).ToList();

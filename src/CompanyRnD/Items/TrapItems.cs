@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Turrets and landmines can be packed up and brought back (the user, 2026-11-27): switch one off (Trap
+    /// <summary>Turrets and landmines can be packed up and brought back: switch one off (Trap
     /// Jammer or the ship's terminal), look at it up close and hold the interact key. The trap goes away and a heavy scrap
     /// item appears in its place. They research into the Turret SMG and the Portable Mine.
     /// The host decides, with the same checks the prompt uses. The mod's own Portable Mines can't be packed up: they're
@@ -135,7 +135,7 @@ namespace CompanyRnD
             Net.Send(new Request { Type = "packup", Name = no.NetworkObjectId.ToString() });
         }
 
-        // ---------------- setting a packed-up trap back down (queue 5hn, her answer Q51) ----------------
+        // ---------------- setting a packed-up trap back down (her answer) ----------------
         // Her words: "Yes, but make sure there's a delay before it comes back on so players can clear out." Hold the item and hold
         // the interact key: it goes down at your feet, facing where you look, switched off; it switches on SetDownDelay seconds
         // later. A landmine you set also goes off under monsters (like a Portable Mine); a turret works as the game's own.
@@ -174,7 +174,7 @@ namespace CompanyRnD
             float yaw = p.gameplayCamera.transform.eulerAngles.y;
             var at = p.transform.position;
             Net.Send(new Request { Type = "setdown", Item = g.itemProperties.itemName, Value = g.scrapValue, NetId = g.NetworkObjectId, Pos = new[] { at.x, at.y, at.z, yaw } });
-            UsedUp.Take(p, g); // 0.20.2: guarded, the hand is always freed
+            UsedUp.Take(p, g); // guarded, the hand is always freed
         }
 
         /// <summary>A trap that was set down from a packed-up item: packing it up again gives back the same value.</summary>

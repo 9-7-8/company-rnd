@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>0.19.9 (the owner, 2026-12-13: "Keep Company R&amp;D's"): when another mod sells, on the game's store, an item that
+    /// <summary>When another mod sells, on the game's store, an item that
     /// our gear also delivers (Buyable Shotgun Plus's shotgun and shells, a mod's Jailbird, Hand grenade or Kitchen knife),
     /// only our research-gated listing is kept. The other listing is taken off the STORE page and can't be bought: BUY with its
     /// name orders ours if it's researched, else says to research it. The game's own store items are never touched, and the

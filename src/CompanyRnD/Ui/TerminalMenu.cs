@@ -155,7 +155,7 @@ namespace CompanyRnD
             if (typing) { rows.Add(new Row { Text = "" }); rows.Add(new Row { Text = $"New name: {typed}_" }); }
             if (selected >= rows.Count || (selected >= 0 && !rows[selected].Selectable)) selected = rows.FindIndex(r => r.Selectable);
             title.text = header.ToUpperInvariant();
-            // only VisibleRows fit in the box (the user, 2026-11-27: long menus overflowed): show a window that scrolls
+            // only VisibleRows fit in the box (long menus overflowed): show a window that scrolls
             if (typing) scroll = rows.Count - VisibleRows;                       // the name being typed is at the bottom
             else if (followSelection && selected >= 0)
             {

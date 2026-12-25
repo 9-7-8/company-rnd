@@ -4,9 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
-using Unity.Netcode;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace CompanyRnD
 {
@@ -61,7 +59,7 @@ namespace CompanyRnD
         {
             var owner = OwnerOf(stateMachine);
             if (owner == null || IdFor(owner) != id) return new WaitForSeconds(seconds); // a "(stock)" copy stays vanilla
-            // the zap gun gets faster with its effect level (the user, 2026-11-27); the rest with their cooldown level
+            // the zap gun gets faster with its effect level; the rest with their cooldown level
             float scaled = id == "v_zap" ? seconds / Strength(id) : seconds * TimeShare(id);
             TestLog.Log("UPGRADE", $"wait id={id} vanilla={seconds:0.00}s now={scaled:0.000}s", 5f, "wait" + id + seconds);
             return new WaitForSeconds(scaled);
@@ -93,6 +91,7 @@ namespace CompanyRnD
             }
         }
 
+        // The four below: each of these game coroutines waits a fixed time; FasterWaits swaps those waits for researched ones.
         [HarmonyPatch]
         internal static class ZapScanPatch
         {
@@ -100,6 +99,7 @@ namespace CompanyRnD
             static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code) => FasterWaits(code, "v_zap");
         }
 
+        // The Zap Gun's lock-on wait.
         [HarmonyPatch]
         internal static class ZapLockOnPatch
         {
@@ -107,6 +107,7 @@ namespace CompanyRnD
             static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code) => FasterWaits(code, "v_zap");
         }
 
+        // The shovel's wind-up before a swing.
         [HarmonyPatch]
         internal static class ShovelSwingPatch
         {
@@ -114,6 +115,7 @@ namespace CompanyRnD
             static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code) => FasterWaits(code, "v_shovel");
         }
 
+        // The shotgun's reload animation.
         [HarmonyPatch]
         internal static class ShotgunReloadPatch
         {

@@ -8,8 +8,8 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>0.20.2: takes a used-up item out of a player's hand once, and makes sure nobody is left holding nothing.
-    /// The bug (the owner, 2026-12-23: "using up the lidar pulse made it bugged and stuck in my hand"): on the host, the
+    /// <summary>Takes a used-up item out of a player's hand once, and makes sure nobody is left holding nothing.
+    /// The bug (the owner: "using up the lidar pulse made it bugged and stuck in my hand"): on the host, the
     /// "spend" message is handled straight away, its "uses: 0" answer already took the item out of the hand, and then the
     /// gear's own code did it a second time. The game's second despawn threw ("Object is not spawned") before it told
     /// the player's game the throw was over, so <c>throwingObject</c> stayed on, and the game never clears that on death,
@@ -106,11 +106,11 @@ namespace CompanyRnD
                 p.throwingObject = false;
                 if (p.isGrabbingObjectAnimation && ((object)p.currentlyGrabbingObject == null || Dead(p.currentlyGrabbingObject)))
                 { p.isGrabbingObjectAnimation = false; changed = true; }
-                try { p.playerBodyAnimator?.SetBool("cancelHolding", false); p.playerBodyAnimator?.SetBool("Grab", false); } catch { }
+                try { p.playerBodyAnimator?.SetBool("cancelHolding", false); p.playerBodyAnimator?.SetBool("Grab", false); } catch { /* an animator without these parameters (a model-replacement mod): nothing to reset */ }
                 if (mine && hud != null)
                 {
                     if (hud.holdingTwoHandedItem != null) hud.holdingTwoHandedItem.enabled = false;
-                    if (changed) { try { hud.ClearControlTips(); } catch { } }
+                    if (changed) { try { hud.ClearControlTips(); } catch { /* the HUD is mid-teardown: the tips go with it */ } }
                 }
             }
             if (changed)
@@ -170,12 +170,15 @@ namespace CompanyRnD
             done.Clear(); // the used-up items are long gone by now
         }
 
+        // The local player's own Update drives the twice-a-second hands check (Watch keeps its own timer).
         [HarmonyPatch(typeof(PlayerControllerB), "Update")]
         static class WatchPatch { static void Postfix(PlayerControllerB __instance) { if (__instance != null && __instance == StartOfRound.Instance?.localPlayerController) Watch(); } }
 
+        // Everyone is brought back at the end of a day: every player's hands start clean.
         [HarmonyPatch(typeof(StartOfRound), "ReviveDeadPlayers")]
         static class RevivePatch { static void Postfix() { try { SweepAll(); } catch (Exception e) { Plugin.Log.LogWarning($"Hands check on revive: {e.Message}"); } } }
 
+        // The same clean start as the ship lands.
         [HarmonyPatch(typeof(StartOfRound), "OnShipLandedMiscEvents")]
         static class LandPatch { static void Postfix() { try { SweepAll(); } catch (Exception e) { Plugin.Log.LogWarning($"Hands check on landing: {e.Message}"); } } }
     }

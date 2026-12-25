@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Unity.Netcode;
 using UnityEngine;
 
 namespace CompanyRnD
@@ -34,7 +33,7 @@ namespace CompanyRnD
             if (!Requested) return;
             host = runner;
             Application.logMessageReceived += OnLog;
-            try { File.WriteAllText(ResultsPath, $"RUNNING {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n"); } catch { }
+            try { File.WriteAllText(ResultsPath, $"RUNNING {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n"); } catch { /* a missing results file is itself the failure the test runner reports */ }
             runner.StartCoroutine(Run());
             runner.StartCoroutine(Watchdog());
             Plugin.Log.LogInfo("[SELFTEST] started");
@@ -135,7 +134,7 @@ namespace CompanyRnD
             for (float t = 0; t < 60 && UnityEngine.SceneManagement.SceneManager.sceneCount > 1; t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
 
             // 5. checks in orbit
-            // the self-test's save is new every run, so it starts with StartingRobots robots (5hg, the user 2026-12-08)
+            // the self-test's save is new every run, so it starts with StartingRobots robots
             Check("a new game starts with StartingRobots robots", () => Store.S.Robots.Count == Plugin.Config2.StartingRobots.Value ? null
                 : $"{Store.S.Robots.Count} robots, setting {Plugin.Config2.StartingRobots.Value}");
             Check("catalog", CatalogOk);
@@ -147,11 +146,11 @@ namespace CompanyRnD
             yield return SpawnEveryGear();
 
             // 5. fly to the Company and land, as a new install would the first time (no remembered robot spot): the robot
-            // has to be standing there during the landing, not only after touchdown (the user, 2026-12-05)
+            // has to be standing there during the landing, not only after touchdown
             Stations.ForgetKnownSpot();
             bool unplaced = Store.S.Robots.Count > 0 && !Store.S.Robots[0].Placed;
             bool shownBeforeLanding = false, sawLanding = false;
-            // a finished research waiting to be confirmed: landing at the Company shows a reminder (the user, 2026-12-05, Q9)
+            // a finished research waiting to be confirmed: landing at the Company shows a reminder
             var waiting = PlantWaitingResearch();
             int remindersBefore = ConfirmReminder.Shown;
             DebugCommands.GoToCompany();
@@ -178,7 +177,7 @@ namespace CompanyRnD
             if (waiting != null)
             {
                 Check("landing with a finished research waiting shows one reminder", () => ConfirmReminder.Shown == remindersBefore + 1 ? null : $"shown {ConfirmReminder.Shown - remindersBefore} times");
-                // the style book's header on every game tip (the user, 2026-12-05)
+                // the style book's header on every game tip
                 Check("the reminder tip has the Company R&D header", () => Tips.LastHeader == "Company R&D" ? null : $"header: {Tips.LastHeader}");
                 ClearWaitingResearch(waiting);
             }
@@ -261,11 +260,11 @@ namespace CompanyRnD
             Application.Quit();
         }
 
-        /// <summary>Removes the throwaway save (the game's file and Company R&D's) so it never shows in the save list.</summary>
+        /// <summary>Removes the throwaway save (the game's file and Company R&amp;D's) so it never shows in the save list.</summary>
         static void DeleteTestSave()
         {
             foreach (var f in new[] { Path.Combine(Application.persistentDataPath, SaveName), Path.Combine(Application.persistentDataPath, "CompanyRnD", SaveName + ".json") })
-                try { if (File.Exists(f)) File.Delete(f); } catch { }
+                try { if (File.Exists(f)) File.Delete(f); } catch { /* a left-over test save does no harm: the next run overwrites it */ }
         }
     }
 }

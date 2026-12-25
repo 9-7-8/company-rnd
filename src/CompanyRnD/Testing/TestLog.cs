@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Test log (the user, 2026-11-27): one line per thing that happened, each starting "[RNDTEST]", so a test run
+    /// <summary>Test log: one line per thing that happened, each starting "[RNDTEST]", so a test run
     /// can be checked afterwards from BepInEx\LogOutput.log. Format:
     ///   [RNDTEST] t=123.4 host|client AREA event key=value key=value
     /// Switched by [Debug] TestLog (on by default while the mod is in testing). Noisy events are rate-limited per key.</summary>
@@ -34,7 +34,7 @@ namespace CompanyRnD
                 if (session == null) { session = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"); System.IO.File.AppendAllText(KeptPath, $"\n===== session {session} =====\n"); }
                 System.IO.File.AppendAllText(KeptPath, $"{System.DateTime.Now:HH:mm:ss} {line}\n");
             }
-            catch { }
+            catch { /* the kept copy is a convenience: the line is already in the game's log */ }
         }
 
         public static string P(Vector3 v) => $"({v.x:0.0},{v.y:0.0},{v.z:0.0})";
@@ -61,12 +61,14 @@ namespace CompanyRnD
             }
         }
 
+        // The patches from here down only write test-log lines (Debug builds, with the test log on); none changes the game.
         [HarmonyPatch(typeof(EnemyAI), nameof(EnemyAI.KillEnemy))]
         internal static class EnemyDeathLog
         {
             static void Prefix(EnemyAI __instance, bool destroy) { if (On) Log("DAMAGE", $"enemy_killed={E(__instance)} destroy={destroy}"); }
         }
 
+        // Logs each stun and how long it lasts.
         [HarmonyPatch(typeof(EnemyAI), nameof(EnemyAI.SetEnemyStunned))]
         internal static class StunLog
         {
@@ -88,6 +90,7 @@ namespace CompanyRnD
             }
         }
 
+        // Logs the local player's death and its cause.
         [HarmonyPatch(typeof(PlayerControllerB), "KillPlayer")]
         internal static class PlayerDeathLog
         {
@@ -104,18 +107,21 @@ namespace CompanyRnD
             static void Prefix(Landmine __instance) { if (On) Log("MINE", $"detonated at={P(__instance.transform.position)} ours={(__instance.GetComponentInParent<Weapons.EnemyTripsMine>() != null)}"); }
         }
 
+        // Logs a landmine being switched on or off.
         [HarmonyPatch(typeof(Landmine), "ToggleMineEnabledLocalClient")]
         internal static class MineToggleLog
         {
             static void Postfix(Landmine __instance, bool enabled) { if (On) Log("MINE", $"armed={enabled} at={P(__instance.transform.position)}"); }
         }
 
+        // Logs a turret being switched on or off.
         [HarmonyPatch(typeof(Turret), "ToggleTurretEnabledLocalClient")]
         internal static class TurretToggleLog
         {
             static void Postfix(Turret __instance, bool enabled) { if (On) Log("TURRET", $"active={enabled} at={P(__instance.transform.position)}"); }
         }
 
+        // Logs a door being unlocked.
         [HarmonyPatch(typeof(DoorLock), nameof(DoorLock.UnlockDoor))]
         internal static class DoorLog
         {
@@ -129,6 +135,7 @@ namespace CompanyRnD
             static void Postfix(ShotgunItem __instance) { if (On) Log("SHOTGUN", $"fired shells_left={__instance.shellsLoaded} max={VanillaUpgrades.MaxShells()} holder={(__instance.playerHeldBy != null ? "player" : "none (nutcracker or a misfire)")}"); }
         }
 
+        // Logs each reload with the shell count.
         [HarmonyPatch(typeof(ShotgunItem), "ReloadGunEffectsClientRpc")]
         internal static class ReloadLog
         {

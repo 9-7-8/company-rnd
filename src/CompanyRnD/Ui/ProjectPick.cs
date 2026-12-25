@@ -4,8 +4,8 @@ using System.Text;
 
 namespace CompanyRnD
 {
-    /// <summary>CRD PICK NAME [STAT] [BENCH] (0.19.0): changes a bench's research project from the terminal, the same as R at
-    /// the bench. The owner (play night 2026-12-12): "We DEFINITELY need a better way of viewing / controlling all the research
+    /// <summary>CRD PICK NAME [STAT] [BENCH]: changes a bench's research project from the terminal, the same as R at
+    /// the bench. The owner (play night): "We DEFINITELY need a better way of viewing / controlling all the research
     /// project options". Same rules as R: only the scrap on a bench whose project can still change (the day it went down,
     /// until you leave the Company), only projects that scrap can research now, only if this player may manage research
     /// (AnyoneCanUse, else the host). It sends the bench's own "retarget" request, so the host checks it again and everyone
@@ -30,10 +30,10 @@ namespace CompanyRnD
             if (word == StatWord(g, track) || word == track) return true;
             switch (track)
             {
-                case "effect": return word == "stronger" || word == "damage" || word == "power" || word == "level";
-                case "duration": return word == "longer" || word == "lasts" || word == "uses" || word == "duration";
-                case "cooldown": return word == "faster" || word == "speed" || word == "shots" || word == "cooldown";
-                case "yield": return word == "price" || word == "cheaper" || word == "more" || word == "amount" || word == "yield";
+                case TrackId.Effect: return word == "stronger" || word == "damage" || word == "power" || word == "level";
+                case TrackId.Duration: return word == "longer" || word == "lasts" || word == "uses" || word == "duration";
+                case TrackId.Cooldown: return word == "faster" || word == "speed" || word == "shots" || word == "cooldown";
+                case TrackId.Yield: return word == "price" || word == "cheaper" || word == "more" || word == "amount" || word == "yield";
             }
             return false;
         }
@@ -80,7 +80,7 @@ namespace CompanyRnD
                 // a stat at the end ("crd pick shovel speed")
                 var named = Match(pool, q.Substring(0, sp).Trim());
                 var word = q.Substring(sp + 1);
-                if (named.Count > 0 && named.Any(g => ProjectsPage.Tracks(g).Concat(new[] { "unlock" }).Any(t => StatMatches(g, t, word))))
+                if (named.Count > 0 && named.Any(g => ProjectsPage.Tracks(g).Concat(new[] { TrackId.Unlock }).Any(t => StatMatches(g, t, word))))
                 { found = named; stat = word; q = q.Substring(0, sp).Trim(); }
             }
             if (found.Count == 0) return $"No research project matches \"{query}\".\n\nCRD PROJECTS NOW lists what your scrap can\nresearch now.";

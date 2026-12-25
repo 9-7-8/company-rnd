@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace CompanyRnD
 {
-    /// <summary>Every piece of scrap can be researched (the user, 2026-11-28). Catalog's own rules come first: exact
+    /// <summary>Every piece of scrap can be researched. Catalog's own rules come first: exact
     /// names, then tags. If none of that gear is a project that can always be continued, the scrap also counts as the
     /// vanilla scrap it's closest to. Players' bodies don't count as scrap.
     /// The host checks what a client picked, so this has to give the same answer on every PC: it uses only names and two
@@ -52,7 +52,7 @@ namespace CompanyRnD
             if (g.Id == "robot") return true;
             if (g.Requires != null) return false;
             if (g.Vanilla != null) return g.VTracks.Any(t => Catalog.Has(g, t));
-            return (g.MaxEffect == 0 && Catalog.Has(g, "effect")) || (g.Battery > 0 && Catalog.Has(g, "cooldown")); // 0.20.3: the price track stops at its floor
+            return (g.MaxEffect == 0 && Catalog.Has(g, TrackId.Effect)) || (g.Battery > 0 && Catalog.Has(g, TrackId.Cooldown)); // the price track stops at its floor
         }
 
         /// <summary>Gear this scrap feeds only because of its closest match (empty if it doesn't need one).</summary>

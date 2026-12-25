@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using GameNetcodeStuff;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -12,7 +11,7 @@ namespace CompanyRnD
     /// <summary>Two-player check (Debug builds only), run with --rnd-mp on both sides of a two-client LAN run that lands at the
     /// Company (modpack-builder/tools/smoketest/lan.py run ... --mb-moon=CompanyBuilding --mb-lan-nodie --rnd-mp).
     /// The client picks up a Big bolt and hands it to robot 0 with the same request as the E key; both sides check that the
-    /// bolt has left the client's hand and slots and is deleted (2026-12-04: a given bolt stayed visible). The host then
+    /// bolt has left the client's hand and slots and is deleted (a given bolt stayed visible). The host then
     /// finishes the research; the client walks up and confirms it with the same request as the E key, and both sides check
     /// that the result is applied and the robot celebrates. Results: BepInEx/CompanyRnD-mp.txt on each side.</summary>
     internal static class MpTest
@@ -27,7 +26,7 @@ namespace CompanyRnD
         public static void Start(MonoBehaviour runner)
         {
             if (!Requested) return;
-            try { File.WriteAllText(ResultsPath, $"RUNNING {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n"); } catch { }
+            try { File.WriteAllText(ResultsPath, $"RUNNING {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n"); } catch { /* a missing results file is itself the failure the test runner reports */ }
             runner.StartCoroutine(Run());
             Plugin.Log.LogInfo("[MPTEST] started");
         }
@@ -42,7 +41,7 @@ namespace CompanyRnD
         static void Write(string status)
         {
             var head = $"{status} {DateTime.Now:yyyy-MM-dd HH:mm:ss}  side={(Net.IsHost ? "host" : "client")}  passed={passed} failed={failed}";
-            try { File.WriteAllText(ResultsPath, head + "\n" + string.Join("\n", lines) + "\n"); } catch { }
+            try { File.WriteAllText(ResultsPath, head + "\n" + string.Join("\n", lines) + "\n"); } catch { /* a missing results file is itself the failure the test runner reports */ }
             Plugin.Log.LogInfo("[MPTEST] " + head);
         }
 
@@ -107,7 +106,7 @@ namespace CompanyRnD
             pr.FinishQuota = -1;
             Research.Tick();
             Check("host: finished research waits at the robot", () => robot.Current == pr && pr.Done ? null : "it didn't wait");
-            Check("host: the result isn't applied before it's confirmed", () => track != "unlock" || S.Progress(g.Id).Unlocked == unlockedBefore ? null : "it was");
+            Check("host: the result isn't applied before it's confirmed", () => track != TrackId.Unlock || S.Progress(g.Id).Unlocked == unlockedBefore ? null : "it was");
             // the client confirms it as soon as it sees it waiting: watch from now on (run 1 started watching too late)
             bool waved = false, celebrated = false;
             for (float t = 0; t < 40 && !(robot.Current == null && celebrated && t > 1f); t += 0.1f)
@@ -119,7 +118,7 @@ namespace CompanyRnD
             }
             Check("host: the waiting robot stands and waves (not working)", () => waved ? null : $"state {st.State}");
             Check("host: the client confirmed it", () => robot.Current == null ? null : "still waiting");
-            Check("host: the result is applied", () => track != "unlock" || S.Progress(g.Id).Unlocked ? null : $"{g.Id} still locked");
+            Check("host: the result is applied", () => track != TrackId.Unlock || S.Progress(g.Id).Unlocked ? null : $"{g.Id} still locked");
             Check("host: the robot celebrated", () => celebrated ? null : "no Celebrate animation");
             // give the client time to finish its own checks before the run moves on
             yield return new WaitForSecondsRealtime(5f);

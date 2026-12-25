@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using GameNetcodeStuff;
-using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
@@ -29,7 +28,7 @@ namespace CompanyRnD
 
         // ---------------- Headlamp: a hands-free light on your head, seen by everyone ----------------
         static readonly Dictionary<PlayerControllerB, Light> lamps = new Dictionary<PlayerControllerB, Light>();
-        /// <summary>Players who switched their Headlamp off (the user, 2026-11-27: needs an on/off key). Everyone's game knows.</summary>
+        /// <summary>Players who switched their Headlamp off (needs an on/off key). Everyone's game knows.</summary>
         public static readonly HashSet<ulong> LampOff = new HashSet<ulong>();
 
         /// <summary>Local: the headlamp key was pressed.</summary>

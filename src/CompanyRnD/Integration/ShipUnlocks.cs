@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>0.20.0, the owner's rule "money buys gear, scrap buys progression": the ship's upgrades (Teleporter, Inverse
+    /// <summary>The owner's rule "money buys gear, scrap buys progression": the ship's upgrades (Teleporter, Inverse
     /// Teleporter, Signal translator, Loud horn) and, with LCGoldScrapMod, the Gold Store's (Directory-LOG, Cat o' Gold, Safe
     /// Box) are research projects. Their store lines are taken off the store pages and buying one says to research it
     /// (Terminal.LoadNewNodeIfAffordable, the one place every terminal purchase goes through, the Gold Store's too). Once
@@ -35,23 +35,72 @@ namespace CompanyRnD
             var c = Plugin.Config2;
             if (c.ShipUpgradesResearched.Value)
             {
-                Add(new Upgrade { Id = "ship_teleporter", Name = "Teleporter", Unlockable = "Teleporter", Tags = new[] { "electronic", "signal" }, Items = new[] { UsableItems.CoreName },
-                    Effect = "Installs the ship's Teleporter: the crew on the ship can beam a player back from anywhere." });
-                Add(new Upgrade { Id = "ship_inverse", Name = "Inverse Teleporter", Unlockable = "Inverse Teleporter", Tags = new[] { "electronic", "signal" }, Items = new[] { UsableItems.CoreName },
-                    Effect = "Installs the ship's Inverse Teleporter: beams players into the facility at random spots." });
-                Add(new Upgrade { Id = "ship_translator", Name = "Signal Translator", Unlockable = "Signal translator", Tags = new[] { "signal", "speech" }, Items = new string[0],
-                    Effect = "Installs the ship's Signal Translator: type TRANSMIT to send short messages to the crew." });
-                Add(new Upgrade { Id = "ship_horn", Name = "Loud Horn", Unlockable = "Loud horn", Tags = new[] { "noisy", "music" }, Items = new string[0],
-                    Effect = "Installs the ship's Loud Horn: a horn heard across the moon, to call the crew back." });
+                Add(new Upgrade
+                {
+                    Id = "ship_teleporter",
+                    Name = "Teleporter",
+                    Unlockable = "Teleporter",
+                    Tags = new[] { "electronic", "signal" },
+                    Items = new[] { UsableItems.CoreName },
+                    Effect = "Installs the ship's Teleporter: the crew on the ship can beam a player back from anywhere."
+                });
+                Add(new Upgrade
+                {
+                    Id = "ship_inverse",
+                    Name = "Inverse Teleporter",
+                    Unlockable = "Inverse Teleporter",
+                    Tags = new[] { "electronic", "signal" },
+                    Items = new[] { UsableItems.CoreName },
+                    Effect = "Installs the ship's Inverse Teleporter: beams players into the facility at random spots."
+                });
+                Add(new Upgrade
+                {
+                    Id = "ship_translator",
+                    Name = "Signal Translator",
+                    Unlockable = "Signal translator",
+                    Tags = new[] { "signal", "speech" },
+                    Items = new string[0],
+                    Effect = "Installs the ship's Signal Translator: type TRANSMIT to send short messages to the crew."
+                });
+                Add(new Upgrade
+                {
+                    Id = "ship_horn",
+                    Name = "Loud Horn",
+                    Unlockable = "Loud horn",
+                    Tags = new[] { "noisy", "music" },
+                    Items = new string[0],
+                    Effect = "Installs the ship's Loud Horn: a horn heard across the moon, to call the crew back."
+                });
             }
             if (c.GoldStoreUpgradesResearched.Value && Chainloader.PluginInfos.ContainsKey(GoldGuid))
             {
-                Add(new Upgrade { Id = "gold_dlog", Name = "Directory-LOG", GoldField = "directoryLogID", Tags = new[] { "precious", "navigation" }, Items = new string[0],
-                    Effect = "Installs the Gold Store's Directory-LOG: SCAN counts the gold scrap inside, and DLOG finds it." });
-                Add(new Upgrade { Id = "gold_catogold", Name = "Cat o' Gold", GoldField = "catOGoldID", Tags = new[] { "precious" }, Items = new string[0],
-                    Effect = "Installs the Gold Store's Cat o' Gold: more gold scrap on the moons." });
-                Add(new Upgrade { Id = "gold_safebox", Name = "Safe Box", GoldField = "safeBoxID", Tags = new[] { "precious", "lock" }, Items = new string[0],
-                    Effect = "Installs the Gold Store's Safe Box: what's inside it survives the whole crew dying." });
+                Add(new Upgrade
+                {
+                    Id = "gold_dlog",
+                    Name = "Directory-LOG",
+                    GoldField = "directoryLogID",
+                    Tags = new[] { "precious", "navigation" },
+                    Items = new string[0],
+                    Effect = "Installs the Gold Store's Directory-LOG: SCAN counts the gold scrap inside, and DLOG finds it."
+                });
+                Add(new Upgrade
+                {
+                    Id = "gold_catogold",
+                    Name = "Cat o' Gold",
+                    GoldField = "catOGoldID",
+                    Tags = new[] { "precious" },
+                    Items = new string[0],
+                    Effect = "Installs the Gold Store's Cat o' Gold: more gold scrap on the moons."
+                });
+                Add(new Upgrade
+                {
+                    Id = "gold_safebox",
+                    Name = "Safe Box",
+                    GoldField = "safeBoxID",
+                    Tags = new[] { "precious", "lock" },
+                    Items = new string[0],
+                    Effect = "Installs the Gold Store's Safe Box: what's inside it survives the whole crew dying."
+                });
             }
         }
 
@@ -143,6 +192,8 @@ namespace CompanyRnD
         internal static string Refusal(Upgrade u) =>
             $"{u.Name} isn't sold: it's a Company R&D research project.\nResearch it with scrap at a bench at the Company (see CRD PROJECTS GEAR), and it's installed on the ship.";
 
+        /// <summary>Where the terminal takes the money for a ship upgrade: one that is a research project is refused here,
+        /// with a page saying how to research it.</summary>
         [HarmonyPatch(typeof(Terminal), "LoadNewNodeIfAffordable")]
         internal static class BuyPatch
         {

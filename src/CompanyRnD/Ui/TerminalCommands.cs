@@ -5,16 +5,17 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Company R&D on the ship terminal, listed under HELP: CRD STORE, which sells gear (delivered by dropship),
-    /// and the pages CRD (the list), CRD PROJECTS, CRD PICK (0.19.0: changes a bench's project), CRD STATUS, CRD UNLOCKED, CRD ITEMS... RND still works as another name for all of
+    /// <summary>Company R&amp;D on the ship terminal, listed under HELP: CRD STORE, which sells gear (delivered by dropship),
+    /// and the pages CRD (the list), CRD PROJECTS, CRD PICK (changes a bench's project), CRD STATUS, CRD UNLOCKED, CRD ITEMS... RND still works as another name for all of
     /// them. Starting research still happens at the bench.</summary>
     [HarmonyPatch(typeof(Terminal))]
     internal static class TerminalCommands
     {
+        /// <summary>When the terminal starts: our one line goes on its HELP page and start screens.</summary>
         [HarmonyPostfix, HarmonyPatch("Start")]
         static void AddToHelp(Terminal __instance)
         {
-            // 0.20.0, the owner's words: "CRD should have just one entry on the main menu (the one you see as soon as you sit
+            // the owner's words: "CRD should have just one entry on the main menu (the one you see as soon as you sit
             // down at the terminal) and the other entries should be under it": one line on HELP, and on the start screens when
             // they list the commands too; the CRD page lists the rest (STORE, SCRAP, PROJECTS...)
             var help = __instance.terminalNodes?.allKeywords?.FirstOrDefault(k => k != null && k.word == "help")?.specialKeywordResult;
@@ -30,6 +31,7 @@ namespace CompanyRnD
             }
         }
 
+        /// <summary>What the player typed, before the game (and other mods) read it: our commands are answered here.</summary>
         [HarmonyPrefix, HarmonyPatch("ParsePlayerSentence"), HarmonyBefore(ReservedSlots.Guid)]
         static bool Parse(Terminal __instance, ref TerminalNode __result)
         {
@@ -43,12 +45,12 @@ namespace CompanyRnD
                 if ("deny".StartsWith(typed)) { __result = Node("Order cancelled."); confirmNode = null; return false; }
             }
             confirmNode = null;
-            var refuse = ReservedSlots.Refuse(typed); // 5hs: slots are researched, not sold
+            var refuse = ReservedSlots.Refuse(typed); // slots are researched, not sold
             if (refuse != null) { __result = Node(refuse); return false; }
             var word = typed.Split(' ')[0];
-            if (word != "crd" && word != "rnd") // 0.19.1: CRD is the word shown everywhere; RND (the old one) still works
+            if (word != "crd" && word != "rnd") // CRD is the word shown everywhere; RND (the old one) still works
             {
-                // the game's own store (5ec): "buy flare pack 2" or "flare pack" orders our gear, when nothing of the game's matches
+                // the game's own store: "buy flare pack 2" or "flare pack" orders our gear, when nothing of the game's matches
                 var mine = VanillaStoreOrder(__instance, typed);
                 if (mine == null) return true;
                 __result = mine;
@@ -63,7 +65,7 @@ namespace CompanyRnD
         }
 
         // ---------------- buying ----------------
-        /// <summary>0.20.7: every refused store order of our gear is logged, with why.</summary>
+        /// <summary>Every refused store order of our gear is logged, with why.</summary>
         internal static void Refused(string what, string why) => Plugin.Log.LogInfo($"Store: order for \"{what}\" refused: {why}");
 
         static TerminalNode confirmNode;       // the page that's waiting for an answer
@@ -91,29 +93,30 @@ namespace CompanyRnD
             return confirmNode;
         }
 
-        // ---------------- in the game's own store page (5ec) ----------------
-        // Her words (2026-12-05): "for crd, all the stuff we unlock should (if it doesn't already) appear in the normal store to
+        // ---------------- in the game's own store page ----------------
+        // Her words: "for crd, all the stuff we unlock should (if it doesn't already) appear in the normal store to
         // buy (anything buyable)". Our unlocked gear is listed under the game's items on STORE, and typing its name (with or
         // without "buy") orders it through CRD STORE's own order path, never the game's item indexes (other mods add to those).
-        // Again (2026-12-23): "all CRD gear unlocks should show up in the normal store, in their correct categories by store
-        // categories". 0.20.1: every line CRD STORE has is here, each in one of Store Sections' categories (StoreSectionsLink).
+        // Again: "all CRD gear unlocks should show up in the normal store, in their correct categories by store
+        // categories". Every line CRD STORE has is here, each in one of Store Sections' categories (StoreSectionsLink).
 
-        /// <summary>Our lines for the game's STORE page: everything CRD STORE sells (0.20.1: the (stock) copies too, so the
+        /// <summary>Our lines for the game's STORE page: everything CRD STORE sells (the (stock) copies too, so the
         /// game's STORE is complete and CRD STORE is only a shortcut to the same things).</summary>
         internal static string VanillaStoreLines()
         {
             var all = Shop.Entries();
             if (all.Count == 0) return "";
-            StoreSectionsLink.Sort(all); // with Store Sections: each line in its section (0.19.6)
+            StoreSectionsLink.Sort(all); // with Store Sections: each line in its section
             var sb = new StringBuilder("\n");
             foreach (var e in all) sb.Append($"\n* {e.Name}  //  Price: {e.PriceText}" + "  (Company R&D)");
             return sb.ToString();
         }
 
+        /// <summary>Where the game fills in a page's lists: our gear is added to the game's STORE page.</summary>
         [HarmonyPrefix, HarmonyPatch("TextPostProcess"), HarmonyBefore(ReservedSlots.Guid)]
         static void StorePage(ref string modifiedDisplayText)
         {
-            try { modifiedDisplayText = ReservedSlots.Page(modifiedDisplayText); } // 5hs: the RESERVED page, before that mod fills it
+            try { modifiedDisplayText = ReservedSlots.Page(modifiedDisplayText); } // the RESERVED page, before that mod fills it
             catch (System.Exception e) { Plugin.Log.LogWarning("Couldn't show the reserved slots as research: " + e.Message); }
             if (modifiedDisplayText == null || !modifiedDisplayText.Contains("[buyableItemsList]")) return;
             try { modifiedDisplayText = modifiedDisplayText.Replace("[buyableItemsList]", "[buyableItemsList]" + VanillaStoreLines()); }
@@ -130,9 +133,9 @@ namespace CompanyRnD
             var found = Shop.Find(name);
             if (found.Count != 1) return null;
             bool afterBuy = typed.StartsWith("buy ");
-            // 0.20.1: "buy" and the whole name of one of our lines orders ours, unless something of the game's has that very
+            // "buy" and the whole name of one of our lines orders ours, unless something of the game's has that very
             // name (a game word that only starts the same, such as SHOVEL for "Shovel (stock)", no longer wins).
-            // 0.20.7 (pack D35: "I can't seem to buy a freeze ray?"): the whole name without "buy" too. "freeze ray" went to a
+            // (pack D35: "I can't seem to buy a freeze ray?"): the whole name without "buy" too. "freeze ray" went to a
             // route filter's word FREE (a game word that "freeze" starts with), so typing the name never reached our order.
             // Now a game word only wins over the whole name if it is that name's first word exactly ("company knife" alone is
             // still the Company moon's).
@@ -148,14 +151,14 @@ namespace CompanyRnD
 
         static readonly System.Collections.Generic.HashSet<string> loggedClash = new System.Collections.Generic.HashSet<string>();
 
-        /// <summary>0.20.7: a game word that is exactly this word (null if none).</summary>
+        /// <summary>A game word that is exactly this word (null if none).</summary>
         static string GameWordIs(Terminal term, string word)
         {
             var words = term.terminalNodes?.allKeywords;
             return words?.FirstOrDefault(k => k != null && k.word != null && k.word != "buy" && k.word.ToLowerInvariant() == word)?.word;
         }
 
-        /// <summary>0.20.1: does the game sell something with exactly this name (an item on the store, not one we replaced, or
+        /// <summary>Does the game sell something with exactly this name (an item on the store, not one we replaced, or
         /// a word "buy" goes with)?</summary>
         static bool GameHasExactly(Terminal term, string name)
         {
@@ -168,12 +171,12 @@ namespace CompanyRnD
 
         /// <summary>Would the game (or a mod adding to its words) take this? After "buy": anything the game sells (its items and
         /// the words "buy" goes with). Without "buy": also any of its other words ("company" is a moon, so "company knife" alone
-        /// stays the game's; "buy company knife" is ours). 0.20.7: what clashes (an item name or word), or null.</summary>
+        /// stays the game's; "buy company knife" is ours). What clashes (an item name or word), or null.</summary>
         static string GameMatches(Terminal term, string name, bool afterBuy)
         {
             var first = name.Split(' ')[0];
             bool Clash(string w) => w != null && w != "buy" && (w.StartsWith(first) || first.StartsWith(w) && w.Length >= 3);
-            var hidden = StoreDoubles.Hidden(term);   // 0.19.9: another mod's copy of our gear isn't the game's to sell
+            var hidden = StoreDoubles.Hidden(term);   // another mod's copy of our gear isn't the game's to sell
             var item = (term.buyableItemsList ?? new Item[0]).Where((i, k) => !hidden.ContainsKey(k)).FirstOrDefault(i => i != null && i.itemName != null && Clash(i.itemName.ToLowerInvariant().Split(' ')[0]));
             if (item != null) return item.itemName;
             var words = term.terminalNodes?.allKeywords;
@@ -186,14 +189,14 @@ namespace CompanyRnD
             return words.FirstOrDefault(k => k != null && Clash(k.word) && !MoonFilterCut(k, first))?.word;
         }
 
-        /// <summary>0.20.10 (pack D35: "freeze" and "freeze 1" still went to the moons page): LethalLevelLoader makes a FILTER word
+        /// <summary>(Pack D35: "freeze" and "freeze 1" still went to the moons page): LethalLevelLoader makes a FILTER word
         /// for every moon tag (FREE, PAID, VALLEY, CANYON, ...), and the game takes such a word for any longer word it starts
         /// ("freeze" -> FREE, so FILTER FREE). That cut-down match doesn't beat one of our names; typing the filter word itself
         /// (or less of it, "fre") still does.</summary>
         static bool MoonFilterCut(TerminalKeyword k, string first) =>
             !k.isVerb && k.word != null && k.defaultVerb != null && k.defaultVerb.word == "filter" && first.Length > k.word.Length;
 
-        /// <summary>"crd scrap NAME [amount]" (5hf): the confirm page, or what's wrong.</summary>
+        /// <summary>"crd scrap NAME [amount]": the confirm page, or what's wrong.</summary>
         static TerminalNode OrderScrap(Terminal term, string what)
         {
             int amount = 1;
@@ -238,14 +241,14 @@ namespace CompanyRnD
                 sb.AppendLine("All of it is on the STORE page too, in its sections.");
                 sb.AppendLine("Robots can make any gear you've unlocked for free.");
             }
-            // the user, 2026-12-05: passive upgrades aren't sold; researching one at a robot is enough, for good
+            // passive upgrades aren't sold; researching one at a robot is enough, for good
             var perm = Kits.Passive.Where(g => Effects.ResearchedLevel(g.Id) > 0 && Rules.On(g.Id)).Select(g => g.Name).ToList();
             sb.AppendLine("\nPassive upgrades (Plating, Featherfall and the rest) aren't sold: once researched at a robot they're permanent for the whole crew.");
             if (perm.Count > 0) sb.AppendLine("Researched: " + string.Join(", ", perm) + ".");
             return sb.ToString().TrimEnd();
         }
 
-        internal static TerminalNode OrderFor(Terminal term, string what) => Order(term, what);   // 0.19.9 (StoreDoubles)
+        internal static TerminalNode OrderFor(Terminal term, string what) => Order(term, what);   // StoreDoubles
         internal static TerminalNode Message(string text) => Node(text);
 
         static TerminalNode Node(string text)
@@ -261,9 +264,9 @@ namespace CompanyRnD
         {
             TestLog.Log("TERMINAL", $"page=\"crd {sub}\"");
             if (sub == "store") return StorePage();
-            if (sub == "projects" || sub.StartsWith("projects ")) return ProjectsPage.Text(sub.Substring(8)); // queue item 20
+            if (sub == "projects" || sub.StartsWith("projects ")) return ProjectsPage.Text(sub.Substring(8));
             if (sub == "project" || sub.StartsWith("project ")) return ProjectsPage.Text(sub.Substring(7));
-            if (sub == "pick" || sub.StartsWith("pick ")) return ProjectPick.Text(sub.Substring(4)); // 0.19.0
+            if (sub == "pick" || sub.StartsWith("pick ")) return ProjectPick.Text(sub.Substring(4));
             var S = Store.S;
             var sb = new StringBuilder();
             switch (sub)
@@ -307,57 +310,57 @@ namespace CompanyRnD
                         if (Catalog.IsPassive(g)) sb.AppendLine($"* {g.Name}  (permanent, whole crew)");
                         else sb.AppendLine($"* {g.Name}  ${Research.Price(g, p)}" + (inStock > 0 ? $"  ({inStock} ready, free)" : ""));
                         sb.AppendLine($"  {Catalog.Summary(g, p)}");
-                        sb.AppendLine($"  effect level {p.EffectLevel} ({p.EffectCopies}/{Research.CopiesNeeded(g.Id, "effect", p.EffectLevel)} to next)");
+                        sb.AppendLine($"  effect level {p.EffectLevel} ({p.EffectCopies}/{Research.CopiesNeeded(g.Id, TrackId.Effect, p.EffectLevel)} to next)");
                     }
                     if (!any) sb.AppendLine("Nothing yet. Bring scrap to a research bench.");
                     else sb.AppendLine("\nPassive upgrades work for the whole crew for good once researched. Buy other gear with CRD STORE, or have a robot make it for free at its bench on the Company moon.");
                     break;
 
                 case "items":
-                {
-                    // scrap first, then what it researches into and what that does
-                    bool spoil = Plugin.Config2.Spoilers.Value;
-                    sb.AppendLine("COMPANY R&D: SCRAP -> RESEARCH\n");
-                    var allScrap = Catalog.Active.SelectMany(g => g.Items).Concat(S.SeenItems)
-                        .GroupBy(Catalog.Norm).Select(grp => grp.First()).OrderBy(x => x).ToList();
-                    int hidden = 0, shown = 0;
-                    foreach (var item in allScrap)
                     {
-                        var feeds = Catalog.GearFedBy(item).ToList();
-                        if (feeds.Count == 0) continue;
-                        bool known = spoil || S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(item));
-                        if (!known) { hidden++; continue; }
-                        shown++;
-                        sb.AppendLine($"* {item}");
-                        sb.AppendLine($"  found on: {Codex.WhereLine(item)}");
-                        foreach (var g in feeds) sb.AppendLine($"  -> {g.Name}: {g.Effect}");
+                        // scrap first, then what it researches into and what that does
+                        bool spoil = Plugin.Config2.Spoilers.Value;
+                        sb.AppendLine("COMPANY R&D: SCRAP -> RESEARCH\n");
+                        var allScrap = Catalog.Active.SelectMany(g => g.Items).Concat(S.SeenItems)
+                            .GroupBy(Catalog.Norm).Select(grp => grp.First()).OrderBy(x => x).ToList();
+                        int hidden = 0, shown = 0;
+                        foreach (var item in allScrap)
+                        {
+                            var feeds = Catalog.GearFedBy(item).ToList();
+                            if (feeds.Count == 0) continue;
+                            bool known = spoil || S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(item));
+                            if (!known) { hidden++; continue; }
+                            shown++;
+                            sb.AppendLine($"* {item}");
+                            sb.AppendLine($"  found on: {Codex.WhereLine(item)}");
+                            foreach (var g in feeds) sb.AppendLine($"  -> {g.Name}: {g.Effect}");
+                        }
+                        if (spoil)
+                            foreach (var g in Catalog.Active.Where(g => g.Tags.Length > 0))
+                                sb.AppendLine($"* any [{string.Join(", ", g.Tags)}] scrap\n  -> {g.Name}: {g.Effect}");
+                        if (shown == 0 && !spoil) sb.AppendLine("Nothing discovered yet.");
+                        if (!spoil) sb.AppendLine(hidden > 0 ? $"\n{hidden} more to discover. Hold scrap at a bench to find out." : "\nYou've found them all.");
+                        break;
                     }
-                    if (spoil)
-                        foreach (var g in Catalog.Active.Where(g => g.Tags.Length > 0))
-                            sb.AppendLine($"* any [{string.Join(", ", g.Tags)}] scrap\n  -> {g.Name}: {g.Effect}");
-                    if (shown == 0 && !spoil) sb.AppendLine("Nothing discovered yet.");
-                    if (!spoil) sb.AppendLine(hidden > 0 ? $"\n{hidden} more to discover. Hold scrap at a bench to find out." : "\nYou've found them all.");
-                    break;
-                }
 
                 case "moons":
-                {
-                    // which moons hold research scrap (worked out from the game's own spawn lists)
-                    bool spoil = Plugin.Config2.Spoilers.Value;
-                    sb.AppendLine("COMPANY R&D: RESEARCH SCRAP BY MOON\n");
-                    foreach (var lvl in StartOfRound.Instance?.levels ?? new SelectableLevel[0])
                     {
-                        if (lvl == null || lvl.sceneName == Research.CompanyScene) continue;
-                        var found = Codex.OnMoon(lvl);
-                        if (found.Count == 0) continue;
-                        var known = found.Where(f => spoil || S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(f.item))).ToList();
-                        int unknown = found.Count - known.Count;
-                        sb.AppendLine($"* {Codex.MoonName(lvl)}: " + (known.Count > 0 ? string.Join(", ", known.Take(5).Select(f => $"{f.item} {f.pct:0.#}%")) : "")
-                            + (unknown > 0 ? $"{(known.Count > 0 ? ", " : "")}{unknown} undiscovered" : ""));
+                        // which moons hold research scrap (worked out from the game's own spawn lists)
+                        bool spoil = Plugin.Config2.Spoilers.Value;
+                        sb.AppendLine("COMPANY R&D: RESEARCH SCRAP BY MOON\n");
+                        foreach (var lvl in StartOfRound.Instance?.levels ?? new SelectableLevel[0])
+                        {
+                            if (lvl == null || lvl.sceneName == Research.CompanyScene) continue;
+                            var found = Codex.OnMoon(lvl);
+                            if (found.Count == 0) continue;
+                            var known = found.Where(f => spoil || S.SeenItems.Any(x => Catalog.Norm(x) == Catalog.Norm(f.item))).ToList();
+                            int unknown = found.Count - known.Count;
+                            sb.AppendLine($"* {Codex.MoonName(lvl)}: " + (known.Count > 0 ? string.Join(", ", known.Take(5).Select(f => $"{f.item} {f.pct:0.#}%")) : "")
+                                + (unknown > 0 ? $"{(known.Count > 0 ? ", " : "")}{unknown} undiscovered" : ""));
+                        }
+                        sb.AppendLine("\nPercent = that item's share of the moon's scrap.");
+                        break;
                     }
-                    sb.AppendLine("\nPercent = that item's share of the moon's scrap.");
-                    break;
-                }
 
                 case "collection":
                     sb.Append(Codex.Collection());
@@ -365,26 +368,26 @@ namespace CompanyRnD
 
                 case "codex":
                 case var c when c.StartsWith("codex "):
-                {
-                    var q = sub.Length > 5 ? sub.Substring(6).Trim() : "";
-                    var unlocked = Catalog.Active.Where(g => S.Progress(g.Id).Unlocked || g.Id == "robot" || Plugin.Config2.Spoilers.Value).ToList();
-                    if (q == "")
                     {
-                        sb.AppendLine("COMPANY R&D: CODEX\n");
-                        foreach (var g in unlocked) sb.AppendLine($"* {g.Name}");
-                        sb.AppendLine("\nType CRD CODEX <name> to read an entry. Entries appear as gear is unlocked.");
+                        var q = sub.Length > 5 ? sub.Substring(6).Trim() : "";
+                        var unlocked = Catalog.Active.Where(g => S.Progress(g.Id).Unlocked || g.Id == "robot" || Plugin.Config2.Spoilers.Value).ToList();
+                        if (q == "")
+                        {
+                            sb.AppendLine("COMPANY R&D: CODEX\n");
+                            foreach (var g in unlocked) sb.AppendLine($"* {g.Name}");
+                            sb.AppendLine("\nType CRD CODEX <name> to read an entry. Entries appear as gear is unlocked.");
+                            break;
+                        }
+                        var e = unlocked.FirstOrDefault(g => g.Name.ToLowerInvariant().StartsWith(q) || g.Id == q)
+                             ?? unlocked.FirstOrDefault(g => g.Name.ToLowerInvariant().Contains(q));
+                        if (e == null) { sb.AppendLine($"No unlocked entry matches \"{q}\"."); break; }
+                        sb.AppendLine($"CODEX: {e.Name.ToUpperInvariant()}\n");
+                        sb.AppendLine(e.Effect);
+                        var lore = Codex.For(e.Id);
+                        if (lore != "") sb.AppendLine("\n" + lore);
+                        sb.AppendLine("\nResearched from: " + string.Join(", ", e.Items.Concat(e.Tags.Select(t => $"any [{t}] scrap"))));
                         break;
                     }
-                    var e = unlocked.FirstOrDefault(g => g.Name.ToLowerInvariant().StartsWith(q) || g.Id == q)
-                         ?? unlocked.FirstOrDefault(g => g.Name.ToLowerInvariant().Contains(q));
-                    if (e == null) { sb.AppendLine($"No unlocked entry matches \"{q}\"."); break; }
-                    sb.AppendLine($"CODEX: {e.Name.ToUpperInvariant()}\n");
-                    sb.AppendLine(e.Effect);
-                    var lore = Codex.For(e.Id);
-                    if (lore != "") sb.AppendLine("\n" + lore);
-                    sb.AppendLine("\nResearched from: " + string.Join(", ", e.Items.Concat(e.Tags.Select(t => $"any [{t}] scrap"))));
-                    break;
-                }
 
                 default:
                     sb.AppendLine("COMPANY R&D\n");

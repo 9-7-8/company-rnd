@@ -44,7 +44,6 @@ namespace CompanyRnD
                 for (float t = 0; t < 30 && sor.travellingToNewLevel; t += 0.5f) yield return new WaitForSecondsRealtime(0.5f);
                 yield return new WaitForSecondsRealtime(4f);
             }
-            int errs = errors.Count;
             sor.StartGameServerRpc();
             for (float t = 0; t < 120; t += 1f)
             {
@@ -134,7 +133,7 @@ namespace CompanyRnD
         static IEnumerator AfterCompany()
         {
             var sor = StartOfRound.Instance;
-            // kits aren't sold any more (passives are permanent once researched, 2026-12-05): a one-moon effect from an old save
+            // kits aren't sold any more (passives are permanent once researched): a one-moon effect from an old save
             var oneMoon = Store.S.EffectsOf(MyKey).FirstOrDefault(e => !e.Permanent && e.UntilQuota < 0 && e.MoonsLeft > 0);
             if (oneMoon == null) Store.S.EffectsOf(MyKey).Add(oneMoon = new ActiveEffect { GearId = "hushed", Level = 1, MoonsLeft = 1 });
             Note($"watching one-moon effect '{oneMoon.GearId}' (moons left {oneMoon.MoonsLeft})");
@@ -142,7 +141,7 @@ namespace CompanyRnD
             if (!sor.inShipPhase) yield break;
             if (oneMoon != null) Check("leaving the Company doesn't use up a one-moon effect", () => Store.S.EffectsOf(MyKey).Contains(oneMoon) ? null : "it was removed");
             var ok = new bool[1];
-            // a high chance, so the game spawns some by itself: they must be moved near an entrance too (2026-12-05)
+            // a high chance, so the game spawns some by itself: they must be moved near an entrance too
             var robots = sor.levels.Where(l => l?.spawnableScrap != null).SelectMany(l => l.spawnableScrap)
                 .Where(s => s?.spawnableItem == BrokenRobotItem.Item).Select(s => (entry: s, was: s.rarity)).ToList();
             foreach (var r in robots) r.entry.rarity = 300;
@@ -152,7 +151,7 @@ namespace CompanyRnD
             {
                 yield return new WaitForSecondsRealtime(15f);
                 RobotCheck("a moon with a high chance: broken robots, one of them near an entrance", exactlyOne: false);
-                // the Wayfinder's marks use the terminal font on a moon too, not TextMeshPro's default (the user, 2026-12-05)
+                // the Wayfinder's marks use the terminal font on a moon too, not TextMeshPro's default
                 Check("Wayfinder marks use the terminal font on a moon", () =>
                 {
                     var marks = Wayfinder.TestMarks();
@@ -160,7 +159,7 @@ namespace CompanyRnD
                     var bad = marks.Where(m => !GameFont.Uses(m)).Select(m => m.font != null ? m.font.name : "none").ToList();
                     return bad.Count == 0 ? null : $"{bad.Count} of {marks.Count} marks use {string.Join(", ", bad.Distinct())}";
                 });
-                // the user, 2026-12-05 (Q22): "only one needs to spawn close ... The rest can spawn anywhere."
+                // the user: "only one needs to spawn close ... The rest can spawn anywhere."
                 Check("of the broken robots the game spawned by chance, exactly one was moved near an entrance", () =>
                     BrokenRobotOnEveryMoon.ByChanceLast > 0 && BrokenRobotOnEveryMoon.MovedLast == 1 && BrokenRobotOnEveryMoon.AddedLast == 0 ? null
                     : $"by chance {BrokenRobotOnEveryMoon.ByChanceLast}, moved {BrokenRobotOnEveryMoon.MovedLast}, added {BrokenRobotOnEveryMoon.AddedLast}");
@@ -177,18 +176,18 @@ namespace CompanyRnD
             if (found.Count == 0) return "none";
             if (exactlyOne && found.Count != 1) return $"{found.Count} of them";
             var g0 = found[0];
-            // near an entrance (the user, 2026-12-05): a walk of at most NearEntrance.MaxDistance, so never further in a straight line
+            // near an entrance: a walk of at most NearEntrance.MaxDistance, so never further in a straight line
             var doors = NearEntrance.Entrances().Select(e => e.entrancePoint != null ? e.entrancePoint.position : e.transform.position).ToList();
             float Nearest(GrabbableObject g) => doors.Count == 0 ? -1f : doors.Min(d => Vector3.Distance(d, g.transform.position));
             Note($"broken robots on the moon: {found.Count} (by chance: {BrokenRobotOnEveryMoon.ByChanceLast}, moved near an entrance: {BrokenRobotOnEveryMoon.MovedLast}, added: {BrokenRobotOnEveryMoon.AddedLast}); "
                 + $"straight-line distance to the nearest entrance: {string.Join(", ", found.Select(g => Nearest(g).ToString("0.0") + " m"))}; the first is at {g0.transform.position}, worth {g0.scrapValue}; the moon's total is {RoundManager.Instance.totalScrapValueInLevel}");
             if (doors.Count == 0) return "no facility entrances found";
-            // one near an entrance is enough; the rest can be anywhere (the user, 2026-12-05, Q22)
+            // one near an entrance is enough; the rest can be anywhere
             if (!found.Any(g => Nearest(g) <= NearEntrance.MaxDistance + 1f))
                 return $"none near an entrance (nearest {found.Min(Nearest):0.0} m, at most {NearEntrance.MaxDistance} m wanted)";
             return found.Any(g => g.scrapValue <= 0) ? "worth nothing"
                 : RoundManager.Instance.totalScrapValueInLevel < found.Sum(g => g.scrapValue) ? "not counted in the moon's total"
-                // the one the mod placed must be on walkable ground; the rest are where the game put them (Q22)
+                // the one the mod placed must be on walkable ground; the rest are where the game put them
                 : BrokenRobotOnEveryMoon.PlacedLast is Vector3 at && !UnityEngine.AI.NavMesh.SamplePosition(at, out _, 2f, UnityEngine.AI.NavMesh.AllAreas) ? $"the one the mod placed isn't near walkable ground ({at})" : null;
         });
 
@@ -222,9 +221,9 @@ namespace CompanyRnD
             if (ours != null && ours.NetworkObject.IsSpawned) ours.NetworkObject.Despawn(true);
         }
 
-        /// <summary>Setting a packed-up trap back down (5hn, her answer Q51): the prompt while you hold it, the trap at your feet
+        /// <summary>Setting a packed-up trap back down (her answer): the prompt while you hold it, the trap at your feet
         /// facing where you look, off for SetDownDelay seconds and then on, and packing it up again gives back the same value.</summary>
-        static IEnumerator SetDownCase(string name, GrabbableObject it, string itemName, bool byTerminal)
+        static IEnumerator SetDownCase(string name, GrabbableObject it, string itemName)
         {
             TrapItems.Tick(P);
             var prompt = TrapItems.Prompt;
@@ -252,7 +251,7 @@ namespace CompanyRnD
             Plugin.Config2.SetDownDelay.Value = keepDelay;
             string safeGear = t != null ? SafeTraps.TurretId : SafeTraps.MineId;
             bool keepSafe = Store.S.Progress(safeGear).Unlocked;
-            yield return SafeCase(name, made, t, m);
+            yield return SafeCase(name, t, m);
             cam.rotation = keep;
             // switch it off again and pack it back up: the same value comes back
             if (t != null) t.ToggleTurretServerRpc(false); else m.ToggleMineServerRpc(false);
@@ -267,9 +266,9 @@ namespace CompanyRnD
             if (made != null && made.IsSpawned) made.Despawn(true);
         }
 
-        /// <summary>5ht: Safe Turrets / Safe Landmines. Before the research the set-down trap is the game's own; after it, it
+        /// <summary>Safe Turrets / Safe Landmines. Before the research the set-down trap is the game's own; after it, it
         /// leaves the player alone (no target, no trigger, a blast that doesn't hurt) and a turret shoots a monster.</summary>
-        static IEnumerator SafeCase(string name, NetworkObject made, Turret t, Landmine m)
+        static IEnumerator SafeCase(string name, Turret t, Landmine m)
         {
             string gear = t != null ? SafeTraps.TurretId : SafeTraps.MineId;
             var p = Store.S.Progress(gear);
@@ -378,7 +377,7 @@ namespace CompanyRnD
                 yield return Runner.GrabReturned(P, it.NetworkObjectId);
                 for (float t = 0; t < 4 && P.currentlyHeldObjectServer != it; t += 0.25f) yield return new WaitForSecondsRealtime(0.25f);
                 Check($"pack up a {name}: you can carry it", () => P.currentlyHeldObjectServer == it ? null : "couldn't pick it up");
-                if (P.currentlyHeldObjectServer == it) yield return SetDownCase(name, it, itemName, byTerminal);
+                if (P.currentlyHeldObjectServer == it) yield return SetDownCase(name, it, itemName);
                 if (P.currentlyHeldObjectServer == it) { P.DiscardHeldObject(); yield return new WaitForSecondsRealtime(1.5f); }
                 if (it != null && it.NetworkObject.IsSpawned) it.NetworkObject.Despawn(true);
             }

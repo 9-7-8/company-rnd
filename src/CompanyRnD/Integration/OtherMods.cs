@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Company R&amp;D support for other creators' mods in the pack (queue 5hs; her Q59 answer, 2026-12-09: "All five,
+    /// <summary>Company R&amp;D support for other creators' mods in the pack (her answer: "All five,
     /// but make sure they can be controlled through a config so anyone can turn them off later"). Each one has its own on/off
     /// setting in [Other mods], on by default; it only does anything when that mod is installed. The host's setting applies
     /// to everyone (it rides in the rule set as turned-off gear).
@@ -59,8 +59,13 @@ namespace CompanyRnD
                 Foreign.Add(EliteId);
                 Catalog.Gear.Add(new GearDef
                 {
-                    Id = EliteId, Name = "Elite Flashlight", SpawnItem = EliteItem, BasePrice = Mathf.Max(5, item.creditsWorth), MaxEffect = 1,
-                    Requires = "v_proflashlight", Tags = new[] { "lighting" },
+                    Id = EliteId,
+                    Name = "Elite Flashlight",
+                    SpawnItem = EliteItem,
+                    BasePrice = Mathf.Max(5, item.creditsWorth),
+                    MaxEffect = 1,
+                    Requires = "v_proflashlight",
+                    Tags = new[] { "lighting" },
                     Effect = "Elite Flashlight's flashlight: brighter and longer-lasting than the Pro-flashlight.",
                 });
                 Plugin.Log.LogInfo($"Elite Flashlight is installed: added the Elite Flashlight to the research (${item.creditsWorth} each once researched, after the Pro-flashlight upgrade)");

@@ -1,8 +1,7 @@
-using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>What each effect on the effects list means for the player, in one short line under it (5eu, 2026-12-07):
+    /// <summary>What each effect on the effects list means for the player, in one short line under it:
     /// what changes for you, at the level you have it, and what to watch for when it ends. Numbers come from the same
     /// formulas the effects use (each gear's DescribeLevel), so they can't drift apart.</summary>
     internal static class EffectText

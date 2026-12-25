@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Ship furniture and decorations placed outside the ship at the Company stay there (the user, 2026-11-27).
+    /// <summary>Ship furniture and decorations placed outside the ship at the Company stay there.
     /// Build mode (B) works outside the ship while landed at the Company. A piece placed outside is recorded at its
     /// Company position; while the Company isn't loaded it's hidden (it really rides along with the ship, as the game
     /// expects), and while it is (landing, standing there, taking off) it's held at its spot. Moving it back inside the
@@ -76,7 +76,7 @@ namespace CompanyRnD
             return string.Join("/", parts);
         }
 
-        // ---------------- each piece's parts, remembered (0.20.12) ----------------
+        // ---------------- each piece's parts, remembered ----------------
         // Hold runs twice a frame for every piece standing at the Company, on every moon. Working out a piece's parts walks
         // its hierarchy several times, so the answer is kept for a second, and dropped at once when the piece is released
         // (picked up in build mode, placed, stored).
@@ -103,10 +103,10 @@ namespace CompanyRnD
             var sor = StartOfRound.Instance;
             if (sor == null) return;
             // the ship's own "inside" box, read again each time it isn't stretched: bigger-ship mods (Wider Ship, 2 Story Ship)
-            // change it or swap it, and putting back an old size would undo theirs (5dk)
+            // change it or swap it, and putting back an old size would undo theirs
             if (!stretched) shipBox = sor.shipInnerRoomBounds as BoxCollider;
             // while placing outside at the Company, the ship's "inside" is stretched so the game accepts the spot
-            // (0.20.0: not for ShipInventoryUpdated's chute, which stays inside the ship; the owner's words: "ship chute should
+            // (not for ShipInventoryUpdated's chute, which stays inside the ship; the owner's words: "ship chute should
             // not be allowed to be placed outside the ship on gordion")
             bool want = AllowedHere() && Build != null && Build.InBuildMode && !InsideOnly(Build.placingObject);
             if (shipBox != null && want != stretched)
@@ -121,7 +121,7 @@ namespace CompanyRnD
             Hold();
         }
 
-        // ---------------- things that stay inside the ship (0.20.0) ----------------
+        // ---------------- things that stay inside the ship ----------------
         static readonly Dictionary<int, bool> insideOnly = new Dictionary<int, bool>();
 
         /// <summary>ShipInventoryUpdated's chute: it can be moved about inside the ship, never out of it at the Company.
@@ -272,7 +272,7 @@ namespace CompanyRnD
             if (p == null) return;
             // A joining player's game puts every piece where the host has it (SyncShipUnlockablesClientRpc calls
             // PlaceShipObject for each one). That isn't a move: keep the host's record, so a piece standing at the
-            // Company stays hidden while away (5fi, 2026-12-06: the client saw the Company furniture, the host didn't).
+            // Company stays hidden while away (the client saw the Company furniture, the host didn't).
             if (JoinSync)
             {
                 Plugin.Log.LogInfo($"Decoration {p.unlockableID} ({p.name}) put in place by the host's join sync: {(Store.S.CompanyDecor.Any(d => d.Id == p.unlockableID) ? "standing at the Company, kept" : "inside the ship")}");
@@ -341,6 +341,7 @@ namespace CompanyRnD
 #pragma warning restore CS0649
     }
 
+    /// <summary>The game's build mode, so furniture can be placed, moved and stored at the Company as well as in the ship.</summary>
     [HarmonyPatch(typeof(ShipBuildModeManager))]
     internal static class BuildModePatches
     {
@@ -355,9 +356,11 @@ namespace CompanyRnD
             __result = true;
         }
 
+        /// <summary>A piece was set down: record where it ended up, so it stays there.</summary>
         [HarmonyPostfix, HarmonyPatch(nameof(ShipBuildModeManager.PlaceShipObject))]
         static void Placed(Vector3 placementPosition, PlaceableShipObject placeableObject) => CompanyDecor.OnPlaced(placeableObject, placementPosition);
 
+        /// <summary>A piece went into storage: forget its place at the Company.</summary>
         [HarmonyPostfix, HarmonyPatch(nameof(ShipBuildModeManager.StoreShipObjectClientRpc))]
         static void Stored(int unlockableID) => CompanyDecor.OnStored(unlockableID);
     }

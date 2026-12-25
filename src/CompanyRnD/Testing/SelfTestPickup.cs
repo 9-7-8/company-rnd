@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    // Self-test: the pick-up tip (5hi, the user 2026-12-08, Q36). See SelfTest.cs.
+    // Self-test: the pick-up tip. See SelfTest.cs.
     internal static partial class SelfTest
     {
         /// <summary>Picks up real scrap with the game's own grab: the tip is titled "Research this!" and names its projects;

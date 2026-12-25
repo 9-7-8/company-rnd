@@ -1,15 +1,9 @@
-using System.Collections.Generic;
-using System.Linq;
-using GameNetcodeStuff;
-using HarmonyLib;
-using LethalLib.Modules;
-using Unity.Netcode;
 using UnityEngine;
 
 namespace CompanyRnD
 {
     /// <summary>A battery gun's exact charge, on the game of whoever is firing it. The game only syncs whole percentages, so after
-    /// each shot it would lose the rest, or give it back: from cooldown level 8, the Turret SMG's shots were free (2026-11-29).
+    /// each shot it would lose the rest, or give it back: from cooldown level 8, the Turret SMG's shots were free.
     /// The rounded charge comes back a moment later, or after more shots when you aren't the host. Any charge we sent
     /// recently is only that, so it's ignored. Anything else is real, such as charging it or someone else firing it.</summary>
     internal class ExactCharge

@@ -19,7 +19,7 @@ namespace CompanyRnD
             playerKey != null && Store.S.Players.TryGetValue(playerKey, out var mine) ? mine.Where(e => e.GearId == gearId) : Enumerable.Empty<ActiveEffect>();
 
         /// <summary>Passive upgrades researched at a robot work for the whole crew for the rest of the save, at the researched
-        /// effect level, with nothing to buy or turn back on (the user, 2026-12-05). 0 = not researched, or not passive.
+        /// effect level, with nothing to buy or turn back on. 0 = not researched, or not passive.
         /// Read from the shared save, so every player (late joiners too, once the host's state arrives) gets the same.</summary>
         public static int ResearchedLevel(string gearId)
         {
@@ -31,13 +31,13 @@ namespace CompanyRnD
         public static float LevelOf(PlayerControllerB p, string gearId)
         {
             if (!Rules.On(gearId) || p == null) return 0f;
-            // researched upgrades are the crew's, so they don't wait for this player's name or Steam id (0.19.3)
+            // researched upgrades are the crew's, so they don't wait for this player's name or Steam id
             var key = PlayerKey(p);
             int level = Mathf.Max(ResearchedLevel(gearId), key == null ? 0 : Affecting(key, gearId).Select(e => e.Level).DefaultIfEmpty(0).Max());
             return level <= 0 ? 0f : Rules.Effect(gearId, level);
         }
 
-        /// <summary>For the log after a save loads or the host's research arrives (0.19.3): every researched project that
+        /// <summary>For the log after a save loads or the host's research arrives: every researched project that
         /// works for the whole crew, with its level, and the ones researched but turned off. Read from the same state the
         /// effects read every time they apply, so this is what's in force.</summary>
         public static string InForce()
@@ -53,6 +53,7 @@ namespace CompanyRnD
         }
     }
 
+    /// <summary>Damage on its way to the local player: this is where the damage-reducing research (plating, featherfall) takes its share.</summary>
     [HarmonyPatch(typeof(PlayerControllerB), nameof(PlayerControllerB.DamagePlayer))]
     internal static class DamagePatch
     {

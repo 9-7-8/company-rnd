@@ -15,7 +15,7 @@ namespace CompanyRnD
     {
         public const string Guid = "nine78.companyrnd";
         public const string Name = "Company R&D";
-        public const string Version = "0.20.12";
+        public const string Version = "0.20.13";
 
         internal static ManualLogSource Log;
         internal static Cfg Config2;
@@ -36,7 +36,7 @@ namespace CompanyRnD
             UsableItems.Register();
             Specimens.Register();
             TrapItems.Register();   // last: saves store items by their place in the list
-            ShipUnlocks.Register(); // 0.20.0: ship upgrades (and the Gold Store's) as research projects
+            ShipUnlocks.Register(); // ship upgrades (and the Gold Store's) as research projects
             new Harmony(Guid).PatchAll(typeof(Plugin).Assembly);
 
             // A persistent object that runs the bench, research checks and the menu
@@ -48,7 +48,7 @@ namespace CompanyRnD
             SelfTest.Start(runner);   // only with --rnd-selftest (Debug builds only)
             MpTest.Start(runner);     // only with --rnd-mp (two-player check, Debug builds only)
             MpDecorTest.Start(runner); // only with --rnd-mp-decor (Company furniture seen by a client, Debug builds only)
-            MpItemsTest.Start(runner); // only with --rnd-mp-items (a client carries our items into the ship, 5gj, Debug builds only)
+            MpItemsTest.Start(runner); // only with --rnd-mp-items (a client carries our items into the ship, Debug builds only)
 #endif
             Log.LogInfo($"{Name} {Version} loaded");
 #if DEBUG

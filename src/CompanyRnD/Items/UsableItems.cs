@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using HarmonyLib;
 using LethalLib.Modules;
 using Unity.Netcode;
 using UnityEngine;
@@ -10,8 +9,8 @@ using NetworkPrefabs = LethalLib.Modules.NetworkPrefabs;
 namespace CompanyRnD
 {
     /// <summary>Gear you carry and use (LMB): Recall Beacon, Trap Jammer, Scare Horn, Stim Shot, Flare Pack; and the
-    /// broken teleporter core scrap. Until real models exist, each borrows a vanilla item's model, recoloured
-    /// (the user, 2026-11-27). Prefabs are made when the mod loads (so every player's game knows them); the borrowed
+    /// broken teleporter core scrap. Until real models exist, each borrows a vanilla item's model, recoloured.
+    /// Prefabs are made when the mod loads (so every player's game knows them); the borrowed
     /// look is put on once the game's own items exist.</summary>
     internal static partial class UsableItems
     {
@@ -34,9 +33,18 @@ namespace CompanyRnD
         /// vanilla item they borrow from).</summary>
         internal static readonly Dictionary<string, Vector3> RestUp = new Dictionary<string, Vector3>
         {
-            ["SporeBomb"] = Vector3.up, ["SlimeTrap"] = Vector3.up, ["StasisMine"] = Vector3.up, ["GearKit"] = Vector3.up, ["MusicBox"] = Vector3.up,
-            ["ArcRifle"] = Vector3.right, ["FreezeRay"] = Vector3.right, ["ShrinkRay"] = Vector3.right, ["FlarePack"] = Vector3.right, ["SampleVial"] = Vector3.right, // on their sides
-            ["ScareHorn"] = Vector3.forward, ["ShadeCloak"] = Vector3.forward,
+            ["SporeBomb"] = Vector3.up,
+            ["SlimeTrap"] = Vector3.up,
+            ["StasisMine"] = Vector3.up,
+            ["GearKit"] = Vector3.up,
+            ["MusicBox"] = Vector3.up,
+            ["ArcRifle"] = Vector3.right,
+            ["FreezeRay"] = Vector3.right,
+            ["ShrinkRay"] = Vector3.right,
+            ["FlarePack"] = Vector3.right,
+            ["SampleVial"] = Vector3.right, // on their sides
+            ["ScareHorn"] = Vector3.forward,
+            ["ShadeCloak"] = Vector3.forward,
         };
 
         /// <summary>Items whose resting height (SetRest) expects the 4 cm the game adds when a player drops something.</summary>
@@ -60,7 +68,7 @@ namespace CompanyRnD
         internal static Made Make(string gearId, string name, string look, string model, Color tint, bool scrap, int rarity, int min, int max, float weight, string kitFor = null, Vector3 turn = default, string ammoFor = null)
         {
             var prefab = NetworkPrefabs.CreateNetworkPrefab("CompanyRnD_" + name.Replace(" ", ""));
-            ParentSync.Off(prefab); // like the game's own items (5gj)
+            ParentSync.Off(prefab); // like the game's own items
             int props = LayerMask.NameToLayer("Props");
             if (props >= 0) prefab.layer = props;
             prefab.tag = "PhysicsProp";
@@ -81,11 +89,11 @@ namespace CompanyRnD
             item.itemName = name; item.spawnPrefab = prefab; item.isScrap = scrap; item.weight = weight;
             item.minValue = min; item.maxValue = max; item.canBeGrabbedBeforeGameStart = true;
             item.disallowUtilitySlot = true; // picked up into your hands like other gear, not onto the utility belt
-            item.itemSpawnsOnGround = true;  // like vanilla items: without it a newly spawned item does not land where it was put (a caught specimen vanished, 2026-11-27)
+            item.itemSpawnsOnGround = true;  // like vanilla items: without it a newly spawned item does not land where it was put (a caught specimen vanished)
             var def = gearId != null ? Catalog.Get(gearId) : null;
             item.toolTips = gearId != null ? new[] { def != null && def.Battery > 0 ? "Fire : [LMB]" : "Use : [LMB]" } : new string[0];
             if (kitFor != null) item.toolTips = new[] { "Use kit : [LMB]" };
-            // battery guns use the battery bar for their charge; other gear uses it to show the cooldown (the user, 2026-11-27)
+            // battery guns use the battery bar for their charge; other gear uses it to show the cooldown
             if (def != null) { item.requiresBattery = true; item.batteryUsage = 100000f; }
             item.saveItemVariable = gearId != null; // uses left
             item.meshVariants = new Mesh[0]; item.materialVariants = new Material[0]; item.clinkAudios = new AudioClip[0];
@@ -98,7 +106,7 @@ namespace CompanyRnD
                 if (def != null) c.insertedBattery = new Battery(false, 1f); // copies start fully charged / ready
             }
             else if (kitFor != null) { var k = prefab.AddComponent<KitItem>(); k.GearId = kitFor; g = k; }
-            else if (ammoFor != null) { var a = prefab.AddComponent<AmmoItem>(); a.GearId = ammoFor; g = a; } // 0.20.7 (Ammo.cs)
+            else if (ammoFor != null) { var a = prefab.AddComponent<AmmoItem>(); a.GearId = ammoFor; g = a; } // Ammo.cs
             else g = prefab.AddComponent<PhysicsProp>();
             g.grabbable = true; g.grabbableToEnemies = true; g.itemProperties = item;
             g.mainObjectRenderer = placeholder.GetComponent<MeshRenderer>();
@@ -170,7 +178,7 @@ namespace CompanyRnD
         /// <summary>Every player's game: the value of scrap the host just made (which may take a moment to appear here).</summary>
         public static IEnumerator SetValue(ulong id, int value)
         {
-            for (float until = Time.time + 10f; Time.time < until; )
+            for (float until = Time.time + 10f; Time.time < until;)
             {
                 var sm = NetworkManager.Singleton?.SpawnManager;
                 if (sm != null && sm.SpawnedObjects.TryGetValue(id, out var no))

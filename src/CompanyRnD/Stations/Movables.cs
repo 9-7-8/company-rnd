@@ -4,8 +4,8 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>Other mods' things at the Company that players move with B, like the benches (0.19.11, for Cosmetics As Scrap's
-    /// re-roll machine; the owner, 2026-12-18: "it should be allowed to be moved with B when crd is installed"). Each game
+    /// <summary>Other mods' things at the Company that players move with B, like the benches (for Cosmetics As Scrap's
+    /// re-roll machine; the owner: "it should be allowed to be moved with B when crd is installed"). Each game
     /// registers its own copy of the object (<see cref="Api.AddMovable"/>); where it was moved to is kept in the R&amp;D save
     /// (<see cref="SaveState.Movables"/>) by the host and sent to everyone with the rest of the state, and every game puts its
     /// copy there.</summary>

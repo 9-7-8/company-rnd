@@ -18,8 +18,13 @@ namespace CompanyRnD
             var item = p.currentlyHeldObjectServer;
             p.StartCoroutine(Rope(item != null ? item.transform : p.gameplayCamera.transform, hit.point, 1.4f, UsableItems.ClawOf(item)));
             var from = item != null ? item.transform.position : cam.position;
-            Net.Send(new Request { Type = "beam", GearId = "hook", Slot = (int)p.playerClientId,
-                Pos = new[] { from.x, from.y, from.z, hit.point.x, hit.point.y, hit.point.z } });
+            Net.Send(new Request
+            {
+                Type = "beam",
+                GearId = "hook",
+                Slot = (int)p.playerClientId,
+                Pos = new[] { from.x, from.y, from.z, hit.point.x, hit.point.y, hit.point.z }
+            });
             p.StartCoroutine(PullAfter(p, hit.point + hit.normal * 0.6f, 0.15f));
         }
 
@@ -38,14 +43,14 @@ namespace CompanyRnD
             var lr = go.AddComponent<LineRenderer>();
             lr.sharedMaterial = mat; lr.widthMultiplier = 0.025f; lr.positionCount = 2; lr.useWorldSpace = true;
             lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            // the claw that flies is the gun's own claw (the user, 2026-11-27): it leaves the gun, and comes back to it
-            GameObject claw; Mesh cm = null; Renderer[] hidden = null; Vector3 clawOffset = Vector3.zero;
+            // the claw that flies is the gun's own claw: it leaves the gun, and comes back to it
+            GameObject claw; Mesh cm = null; Renderer[] hidden = null;
             if (handClaw != null)
             {
                 claw = Object.Instantiate(handClaw.gameObject, handClaw.position, handClaw.rotation);
                 claw.transform.localScale = handClaw.lossyScale;
                 claw.transform.SetParent(go.transform, true);
-                if (gun != null) clawOffset = handClaw.position - gun.position;
+
                 hidden = handClaw.GetComponentsInChildren<Renderer>();
                 foreach (var r in hidden) r.enabled = false;
             }

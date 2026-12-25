@@ -113,7 +113,7 @@ namespace CompanyRnD
             try { Research.Tick(); }
             catch (Exception e) { Fail("Research.Tick", e.GetBaseException().GetType().Name + ": " + e.GetBaseException().Message); }
             if (pr == null) return;
-            // finished research waits at the robot until someone confirms it there (the user, 2026-12-04)
+            // finished research waits at the robot until someone confirms it there
             Check("finished research waits at the robot", () => Store.S.Robots[robot].Current == pr && pr.Done ? null : "it didn't wait to be confirmed");
             Research.Handle(new Request { Type = "confirm", Robot = robot }, Me);
         }
@@ -124,8 +124,8 @@ namespace CompanyRnD
             if (g == null) { Fail("research", "no plain gear to research"); yield break; }
             var S = Store.S;
             // unlock
-            Research.Handle(new Request { Type = "start", Robot = 0, GearId = g.Id, Track = "unlock", Item = g.Items[0], Value = 10 }, Me);
-            Check($"start unlock research ({g.Id})", () => S.Robots[0].Current?.GearId == g.Id && S.Robots[0].Current.Track == "unlock" ? null : "robot 0 isn't researching it");
+            Research.Handle(new Request { Type = "start", Robot = 0, GearId = g.Id, Track = TrackId.Unlock, Item = g.Items[0], Value = 10 }, Me);
+            Check($"start unlock research ({g.Id})", () => S.Robots[0].Current?.GearId == g.Id && S.Robots[0].Current.Track == TrackId.Unlock ? null : "robot 0 isn't researching it");
             yield return new WaitForSecondsRealtime(1f);
             Finish(0);
             Check($"finish unlock ({g.Id})", () => S.Progress(g.Id).Unlocked && S.Robots[0].Current == null ? null : $"unlocked={S.Progress(g.Id).Unlocked} busy={S.Robots[0].Busy}");
@@ -134,7 +134,7 @@ namespace CompanyRnD
                     S.EffectsOf(MyKey).Any(e => e.GearId == g.Id) ? "it came as a timed effect"
                     : Effects.LevelOf(P, g.Id) > 0f && Effects.ResearchedLevel(g.Id) > 0 ? null : $"level {Effects.LevelOf(P, g.Id)}");
             // a track after unlocking
-            var track = new[] { "effect", "duration", "cooldown", "yield" }.FirstOrDefault(t => Catalog.Has(g, t));
+            var track = new[] { TrackId.Effect, TrackId.Duration, TrackId.Cooldown, TrackId.Yield }.FirstOrDefault(t => Catalog.Has(g, t));
             if (track != null)
             {
                 int before = Level(S.Progress(g.Id), track), copiesBefore = Copies(S.Progress(g.Id), track);
@@ -145,19 +145,19 @@ namespace CompanyRnD
                 Check($"finish {track} research ({g.Id})", () => Level(p, track) > before || Copies(p, track) > copiesBefore ? null : $"{track} level {Level(p, track)} copies {Copies(p, track)}, unchanged");
             }
             // cancel gives the scrap back
-            Research.Handle(new Request { Type = "start", Robot = 0, GearId = g.Id, Track = track ?? "unlock", Item = g.Items[0], Value = 10 }, Me);
+            Research.Handle(new Request { Type = "start", Robot = 0, GearId = g.Id, Track = track ?? TrackId.Unlock, Item = g.Items[0], Value = 10 }, Me);
             bool started = S.Robots[0].Current != null;
             Research.Handle(new Request { Type = "cancel", Robot = 0 }, Me);
             Check("cancel research", () => !started ? "couldn't start one to cancel" : S.Robots[0].Current == null ? null : "still researching after cancel");
         }
 
-        static int Level(GearProgress p, string t) => t == "effect" ? p.EffectLevel : t == "duration" ? p.DurationLevel : t == "cooldown" ? p.CooldownLevel : p.YieldLevel;
-        static int Copies(GearProgress p, string t) => t == "effect" ? p.EffectCopies : t == "duration" ? p.DurationCopies : t == "cooldown" ? p.CooldownCopies : p.YieldCopies;
+        static int Level(GearProgress p, string t) => t == TrackId.Effect ? p.EffectLevel : t == TrackId.Duration ? p.DurationLevel : t == TrackId.Cooldown ? p.CooldownLevel : p.YieldLevel;
+        static int Copies(GearProgress p, string t) => t == TrackId.Effect ? p.EffectCopies : t == TrackId.Duration ? p.DurationCopies : t == TrackId.Cooldown ? p.CooldownCopies : p.YieldCopies;
 
         /// <summary>CRD STORE: a wrong total is refused, a real order is charged and queued (nothing is given yet), and the
         /// dropship comes and opens by itself at the Company with the gear. Passive upgrades aren't sold (permanent once
-        /// researched, 2026-12-05); a kit left over from an old save adds nothing on top. The effects list counts down.</summary>
-        /// <summary>The game's own STORE page (5ec): unlocked gear is listed there, and typing its name (with or without "buy")
+        /// researched); a kit left over from an old save adds nothing on top. The effects list counts down.</summary>
+        /// <summary>The game's own STORE page: unlocked gear is listed there, and typing its name (with or without "buy")
         /// opens our order page; the game's own items still go to the game.</summary>
         static void VanillaStoreCheck(GearDef g, Terminal term)
         {
@@ -186,7 +186,7 @@ namespace CompanyRnD
             Check("game's store: ordering here never touches the game's order list", () => term.orderedItemsFromTerminal.Count == 0 ? null : $"{term.orderedItemsFromTerminal.Count} in the game's list");
         }
 
-        /// <summary>CRD SCRAP (5hf, her answer Q41): the list follows the Listed setting (picked up by default), the price is
+        /// <summary>CRD SCRAP (her answer): the list follows the Listed setting (picked up by default), the price is
         /// PriceTimes x the top value (never a profit), a wrong total is refused, and the dropship brings it at the Company with
         /// a normal value. Ordered on a moon, it waits for the Company.</summary>
         static IEnumerator ScrapFlow(Terminal term)
@@ -315,7 +315,7 @@ namespace CompanyRnD
             });
             EffectsHud.Start("stim", 10f);
             Check("effects list: counts down seconds", () => EffectsHud.Lines(P).Any(l => l == Catalog.Get("stim").Name + ": 10 s") ? null : string.Join(" | ", EffectsHud.Lines(P)));
-            // 5eu: every effect on the list says what it means for you, with the level's numbers where it has a level
+            // every effect on the list says what it means for you, with the level's numbers where it has a level
             Check("effects list: each effect says what it means for you", () =>
             {
                 var bad = EffectsHud.Entries(P).Where(e => string.IsNullOrEmpty(e.detail) || e.detail.Length < 20).Select(e => e.line).ToList();

@@ -1,11 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Netcode;
 using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>CRD STORE on the ship's terminal (the user, 2026-11-28): the only place that sells what this mod adds.
+    /// <summary>CRD STORE on the ship's terminal: the only place that sells what this mod adds.
     /// Everything bought comes by dropship. Robots only make things, for free.</summary>
     internal static class Shop
     {
@@ -13,8 +12,8 @@ namespace CompanyRnD
         {
             public string Id, Name, About;
             public int Price;
-            public List<string> Items; // what one purchase delivers, by item name (0.20.3: always one item)
-            public int ListPrice;      // the price before the price research (0.20.3); the same as Price if none
+            public List<string> Items; // what one purchase delivers, by item name (always one item)
+            public int ListPrice;      // the price before the price research; the same as Price if none
             /// <summary>"$45 (research: $60 -> $45)", or "$60".</summary>
             public string PriceText => ListPrice > Price ? $"${Price} (research: ${ListPrice} -> ${Price})" : $"${Price}";
         }
@@ -33,7 +32,7 @@ namespace CompanyRnD
                 int price = Research.Price(g, p);
                 list.Add(new Entry { Id = g.Id, Name = g.Name, About = Catalog.Summary(g, p), Price = price, ListPrice = Mathf.Max(price, Mathf.RoundToInt(Research.ListPrice(g, p))), Items = ItemsFor(g) });
             }
-            // 0.20.7: ammo for gear that reloads from the store (Ammo.cs), once that gear is researched; a fixed price
+            // ammo for gear that reloads from the store (Ammo.cs), once that gear is researched; a fixed price
             foreach (var d in Ammo.Defs)
             {
                 var g = Catalog.Get(d.GearId);
@@ -43,13 +42,13 @@ namespace CompanyRnD
                 int price = Ammo.PriceOf(d);
                 list.Add(new Entry { Id = "ammo:" + d.GearId, Name = d.Name, About = about, Price = price, ListPrice = price, Items = new List<string> { d.Name } });
             }
-            var shelf = CompanyShelves.Entry(); if (shelf != null) list.Add(shelf); // 0.20.8
+            var shelf = CompanyShelves.Entry(); if (shelf != null) list.Add(shelf);
             foreach (var s in VanillaUpgrades.Stock)
                 list.Add(new Entry { Id = "stock:" + s.name, Name = s.name, About = "Without your upgrades.", Price = s.price, ListPrice = s.price, Items = new List<string> { s.name } });
             return list;
         }
 
-        /// <summary>One purchase is one item (0.20.3: the price research makes it cheaper instead of giving more).</summary>
+        /// <summary>One purchase is one item (the price research makes it cheaper instead of giving more).</summary>
         static List<string> ItemsFor(GearDef g) =>
             new List<string> { g.SpawnItem ?? (UsableItems.IsItemGear(g.Id) ? g.Name : Kits.NameFor(g)) };
 
@@ -73,7 +72,7 @@ namespace CompanyRnD
             var e = Entries().FirstOrDefault(x => x.Id == r.GearId);
             if (term == null || e == null || r.Value < 1 || r.Value > MaxAmount)
             {
-                // 0.20.7: say why in the log (pack D35's "can't buy a freeze ray")
+                // say why in the log (pack D35's "can't buy a freeze ray")
                 var g = Catalog.Get(r.GearId);
                 TerminalCommands.Refused(g?.Name ?? r.GearId, term == null ? "no terminal" : e != null ? $"amount {r.Value} (1 to {MaxAmount})"
                     : g == null ? "no such gear" : !Rules.On(g.Id) ? "turned off by the host" : !Store.S.Progress(g.Id).Unlocked ? "not researched on the host's save" : "not for sale");
@@ -93,10 +92,14 @@ namespace CompanyRnD
             term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship);
             if (e.Id == CompanyShelves.Id)
             {
-                // 0.20.8: furniture at the Company, not a delivery
+                // furniture at the Company, not a delivery
                 CompanyShelves.Bought(r.Value);
-                Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"Bought {r.Value} x {e.Name} for ${total} (${term.groupCredits} left). " +
-                    (Research.AtCompany ? "It's standing in front of the benches: move it with B." : "It'll stand at the Company on your next visit: move it with B.") });
+                Net.ReplyTo(sender, new Reply
+                {
+                    Type = "notice",
+                    Text = $"Bought {r.Value} x {e.Name} for ${total} (${term.groupCredits} left). " +
+                    (Research.AtCompany ? "It's standing in front of the benches: move it with B." : "It'll stand at the Company on your next visit: move it with B.")
+                });
                 return true;
             }
             for (int i = 0; i < r.Value; i++) Delivery.Orders.AddRange(e.Items);

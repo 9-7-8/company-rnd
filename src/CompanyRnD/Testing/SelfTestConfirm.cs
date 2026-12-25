@@ -3,8 +3,8 @@ using System.Linq;
 
 namespace CompanyRnD
 {
-    /// <summary>The user's morning-review answers, 2026-12-05: a reminder on landing at the Company when a finished research
-    /// waits to be confirmed (Q9), and research fired before it was confirmed counting as still in progress (Q6).</summary>
+    /// <summary>The user's morning-review answers: a reminder on landing at the Company when a finished research
+    /// waits to be confirmed, and research fired before it was confirmed counting as still in progress.</summary>
     internal static partial class SelfTest
     {
         /// <summary>A passive upgrade nobody has unlocked, for a research that is never confirmed (so nothing else changes).</summary>
@@ -15,7 +15,7 @@ namespace CompanyRnD
         {
             var g = UnconfirmedGear();
             if (g == null || Store.S.Robots.Count == 0 || Store.S.Robots[0].Busy) return null;
-            var pr = new Project { GearId = g.Id, Track = "unlock", InputItem = g.Items[0], FinishQuota = -1, Done = true };
+            var pr = new Project { GearId = g.Id, Track = TrackId.Unlock, InputItem = g.Items[0], FinishQuota = -1, Done = true };
             Store.S.Robots[0].Current = pr;
             Store.Save(); Net.BroadcastState();
             Note($"landing reminder: robot 0 left waiting with a finished {g.Id} unlock; message: {ConfirmReminder.Message()}");
@@ -41,7 +41,7 @@ namespace CompanyRnD
 
             foreach (var how in new[] { ResearchOnFiring.Keep, ResearchOnFiring.Restart, ResearchOnFiring.Delete })
             {
-                var pr = new Project { GearId = g.Id, Track = "unlock", InputItem = g.Items[0], FinishQuota = -1, Done = true };
+                var pr = new Project { GearId = g.Id, Track = TrackId.Unlock, InputItem = g.Items[0], FinishQuota = -1, Done = true };
                 robot.Current = pr;
                 Research.FiredResearch(how);
                 string want = how == ResearchOnFiring.Keep ? "still waits at the robot" : how == ResearchOnFiring.Restart ? "is back in progress" : "is removed";

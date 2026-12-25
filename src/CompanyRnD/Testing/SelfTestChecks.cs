@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Netcode;
 using UnityEngine;
 
 namespace CompanyRnD
@@ -28,7 +27,7 @@ namespace CompanyRnD
             return problems.Count == 0 ? null : string.Join("; ", problems);
         }
 
-        /// <summary>5dk: placing furniture at the Company stretches the ship's "inside" box for a moment. A bigger-ship mod
+        /// <summary>Placing furniture at the Company stretches the ship's "inside" box for a moment. A bigger-ship mod
         /// (Wider Ship, 2 Story Ship) makes that box bigger; leaving build mode must give back that bigger size, not the vanilla one.</summary>
         static IEnumerator ShipBoxCheck()
         {
@@ -57,7 +56,7 @@ namespace CompanyRnD
             Check("ship box: a bigger ship's size comes back after placing", () => (after - bigger).sqrMagnitude < 0.0001f ? null : $"came back as {after}, the bigger ship had {bigger}");
         }
 
-        /// <summary>The even spread (5hh, her answer Q43): no project over twice the average unless only named or locked scrap
+        /// <summary>The even spread (her answer): no project over twice the average unless only named or locked scrap
         /// keeps it there; the scrap its recipe names still feeds it; the same spread every time; locked scrap keeps its projects.</summary>
         static void SpreadChecks()
         {
@@ -109,7 +108,7 @@ namespace CompanyRnD
             {
                 var feeds = Catalog.GearFedBy(name).ToList();
                 if (!feeds.Any(ScrapMatch.OpenEnded)) problems.Add($"{name}: nothing it can always go towards");
-                if (!feeds.Any(g => Catalog.AllTracks(g).Append("unlock").Any(t => Research.CanResearch(g, t)))) problems.Add($"{name}: nothing to research right now");
+                if (!feeds.Any(g => Catalog.AllTracks(g).Append(TrackId.Unlock).Any(t => Research.CanResearch(g, t)))) problems.Add($"{name}: nothing to research right now");
                 if (feeds.Any(g => !Catalog.Feeds(g, name)) || feeds.Distinct().Count() != feeds.Count) problems.Add($"{name}: the bench and the host disagree, or it's listed twice");
                 if (known.Contains(Catalog.Norm(name)))
                 {

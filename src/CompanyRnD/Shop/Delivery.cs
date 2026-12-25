@@ -42,6 +42,7 @@ namespace CompanyRnD
 
         static void Tell() { Changed(); Net.BroadcastState(); }
 
+        // The dropship's own timer lives in its Update, so ours runs beside it.
         [HarmonyPatch(typeof(ItemDropship), "Update")]
         internal static class UpdatePatch
         {
@@ -59,6 +60,7 @@ namespace CompanyRnD
             }
         }
 
+        /// <summary>The dropship sets off: the waiting orders go aboard this delivery.</summary>
         [HarmonyPatch(typeof(ItemDropship), "LandShipOnServer")]
         internal static class LandPatch
         {
@@ -74,6 +76,7 @@ namespace CompanyRnD
             }
         }
 
+        /// <summary>The doors open: our items come out with the game's own, made the same way.</summary>
         [HarmonyPatch(typeof(ItemDropship), "OpenShipDoorsOnServer")]
         internal static class OpenPatch
         {
@@ -98,7 +101,7 @@ namespace CompanyRnD
                     var no = go.GetComponent<NetworkObject>();
                     no.Spawn();
                     no.TrySetParent(parent);
-                    if (scrap.Contains(k)) { ScrapShop.GiveValue(go.GetComponent<GrabbableObject>()); Bought.FromScrapStore.Add(no.NetworkObjectId); } // 0.20.0: CRD SCRAP stays researchable
+                    if (scrap.Contains(k)) { ScrapShop.GiveValue(go.GetComponent<GrabbableObject>()); Bought.FromScrapStore.Add(no.NetworkObjectId); } // CRD SCRAP stays researchable
                 }
                 TestLog.Log("SHOP", $"dropship_opened delivered={put}/{all.Count} scrap={AboardScrap.Count}");
                 Aboard.Clear(); AboardScrap.Clear();
@@ -106,6 +109,7 @@ namespace CompanyRnD
             }
         }
 
+        /// <summary>The dropship leaves: anything of ours still aboard is lost, and everyone is told.</summary>
         [HarmonyPatch(typeof(ItemDropship), "ShipLeave")]
         internal static class LeavePatch
         {

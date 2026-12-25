@@ -12,7 +12,7 @@ namespace CompanyRnD
 
         public const int CurrentPlaceVersion = 3; // 3: rows run along the wall
 
-        /// <summary>Deletes R&D files whose game save no longer exists (after "delete file" in the menu).</summary>
+        /// <summary>Deletes R&amp;D files whose game save no longer exists (after "delete file" in the menu).</summary>
         public static void CleanUpOrphans()
         {
             try
@@ -41,7 +41,7 @@ namespace CompanyRnD
             return Path.Combine(Application.persistentDataPath, "CompanyRnD", slot + ".json");
         }
 
-        /// <summary>The R&amp;D save as it is on disk, without loading it (0.20.0: the game puts the ship's items back before
+        /// <summary>The R&amp;D save as it is on disk, without loading it (the game puts the ship's items back before
         /// this save loads). Null if there's none or it can't be read.</summary>
         public static SaveState Peek()
         {

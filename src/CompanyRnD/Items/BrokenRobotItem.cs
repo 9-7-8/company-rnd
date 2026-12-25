@@ -24,7 +24,7 @@ namespace CompanyRnD
             if (model == null) { Plugin.Log.LogWarning("No broken robot model in the bundle; the item is off."); return; }
 
             var prefab = NetworkPrefabs.CreateNetworkPrefab("CompanyRnD_BrokenRobot");
-            ParentSync.Off(prefab); // like the game's own items (5gj)
+            ParentSync.Off(prefab); // like the game's own items
             int props = LayerMask.NameToLayer("Props");
             if (props >= 0) prefab.layer = props;
             prefab.tag = "PhysicsProp";
@@ -121,7 +121,7 @@ namespace CompanyRnD
         }
     }
 
-    /// <summary>Every moon has at least one broken robot (the user, 2026-11-28). Host: the game has just spawned the moon's
+    /// <summary>Every moon has at least one broken robot. Host: the game has just spawned the moon's
     /// scrap and is about to send everyone the list. If there's no broken robot in it, spawn one at one of the moon's
     /// scrap spots and add it, so its value is sent and counted with the rest. The Company has no scrap, so it's left out,
     /// and nothing is added if broken robots or their repair are turned off.</summary>
@@ -149,7 +149,7 @@ namespace CompanyRnD
                 MovedLast = 0; AddedLast = 0; PlacedLast = null;
                 ByChanceLast = spawnedScrap.Count(r => r.TryGet(out var o) && o.GetComponent<GrabbableObject>()?.itemProperties == item);
 
-                // the user, 2026-12-05 (morning review Q22): "only one needs to spawn close, and 4-30m is fine. The rest can spawn
+                // the user: "only one needs to spawn close, and 4-30m is fine. The rest can spawn
                 // anywhere." So the first one the game spawned by chance is moved near the main entrance; any others stay where
                 // the game put them (anywhere scrap can spawn). An item can't be moved for other players once it's spawned, so
                 // it's swapped for a new one there, same value.
@@ -165,7 +165,7 @@ namespace CompanyRnD
                     placed++;
                 }
                 MovedLast = placed;
-                // the mines: none may stay in the first room, above the elevator (her answer, 2026-12-08), even ones the game put there
+                // the mines: none may stay in the first room, above the elevator, even ones the game put there
                 float floor = NearEntrance.RoomFloor();
                 OutOfFirstRoomLast = 0;
                 if (floor < float.MaxValue)
@@ -243,7 +243,7 @@ namespace CompanyRnD
         }
     }
 
-    /// <summary>Where the one broken robot near the entrance goes (the user, 2026-12-05: "spawn closer to the entrance of the
+    /// <summary>Where the one broken robot near the entrance goes (the user: "spawn closer to the entrance of the
     /// facility so that players are more likely to run into them"; later "only one needs to spawn close, and 4-30m is fine").
     /// Claude's reading: one of the facility's own scrap spots a short walk inside the main entrance, 4 to 30 m along the
     /// walkable path from where you come in (not in the doorway itself), picked at random from the nearest five.</summary>
@@ -296,7 +296,7 @@ namespace CompanyRnD
             var door = n == 0 ? main : entrances[rng.Next(entrances.Count)];
             var from = Door(door);
             var path = new NavMeshPath();
-            // the mines (her report, 2026-12-08: "It should be down the elevator. It can be close to the elevator, but it should
+            // the mines (her report: "It should be down the elevator. It can be close to the elevator, but it should
             // never spawn in that first room"): the room you come into is above the elevator, so nothing goes up there, and the
             // walk is measured from where the elevator lets you out at the bottom. The game's own line for that room is the
             // elevator's top point less 4 m (EnemyAI.IsInMineshaftStartRoomWithPlayer)
@@ -362,12 +362,12 @@ namespace CompanyRnD
         }
     }
 
-    // Stations.FixShaders and BrokenRobotItem.BorrowFromVanilla run from StartPatch (Core/SessionPatches.cs) since 0.14.1.
+    // Stations.FixShaders and BrokenRobotItem.BorrowFromVanilla run from StartPatch (Core/SessionPatches.cs).
 }
 
 namespace CompanyRnD
 {
-    /// <summary>The user, 2026-11-27: the broken robot sat too low in your hands. After the game places a held item each
+    /// <summary>The user: the broken robot sat too low in your hands. After the game places a held item each
     /// frame, lift a held broken robot a little (in world space, so it's "up" however the hands are turned).</summary>
     [HarmonyLib.HarmonyPatch(typeof(GrabbableObject), "LateUpdate")]
     internal static class BrokenRobotHoldHigher

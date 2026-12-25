@@ -1,13 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
-using LethalLib.Modules;
 using Unity.Netcode;
 using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>0.20.8 (the owner, 2026-12-23: "in crd, you should be able to buy more of those shelves you see on the ship and
+    /// <summary>(The owner: "in crd, you should be able to buy more of those shelves you see on the ship and
     /// arrange them around gordion"): Storage Shelves, copies of the ship's cupboard (the game's StorageCloset), bought on the
     /// STORE for credits (money buys gear) and standing at the Company. Each is a network copy of the cupboard with what ties
     /// it to the ship taken out (its build-mode part and the part that keeps it on the ship), so its shelves work as the
@@ -130,6 +129,7 @@ namespace CompanyRnD
 
         internal static void StartSession() { spawned.Clear(); registered.Clear(); spawnedThisVisit = false; if (Net.IsHost) Store.S.ShelfIds = new List<ulong>(); }
 
+        /// <summary>The visit is over: the host takes the shelves away with the rest of the moon's props.</summary>
         [HarmonyPatch(typeof(RoundManager), nameof(RoundManager.DespawnPropsAtEndOfRound))]
         internal static class LeavePatch
         {

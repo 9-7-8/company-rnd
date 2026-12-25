@@ -8,7 +8,7 @@ using BepInEx.Configuration;
 
 namespace CompanyRnD
 {
-    /// <summary>Reserved Item Slots (FlipMods' Core and its slot mods; queue 5hs, setting [Other mods] ReservedItemSlots): each
+    /// <summary>Reserved Item Slots (FlipMods' Core and its slot mods; setting [Other mods] ReservedItemSlots): each
     /// reserved slot (flashlight, walkie, weapon...) is a "Utility belt" research project for the whole crew. While it's on:
     /// - Reserved Item Slot Core runs in its "slots must be bought" mode (set in memory only; its own file isn't changed).
     /// - Its terminal page lists the slots as Company R&amp;D research, and RESERVED [slot] doesn't sell them.
@@ -82,7 +82,10 @@ namespace CompanyRnD
                 OtherMods.Foreign.Add(id);
                 Catalog.Gear.Add(new GearDef
                 {
-                    Id = id, Name = "Utility belt: " + Display(s), MaxEffect = 1, Tags = new[] { "soft", "metal" },
+                    Id = id,
+                    Name = "Utility belt: " + Display(s),
+                    MaxEffect = 1,
+                    Tags = new[] { "soft", "metal" },
                     Effect = $"A reserved {Display(s).ToLowerInvariant()} slot on everyone's belt (Reserved Item Slots).",
                 });
                 Plugin.Log.LogInfo($"Reserved Item Slots is installed: added Utility belt: {Display(s)} to the research");

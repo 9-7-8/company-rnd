@@ -5,15 +5,15 @@ using System.Text;
 
 namespace CompanyRnD
 {
-    /// <summary>CRD PROJECTS (queue item 20): every research project, in three sections by what it improves (offense,
-    /// defense, gear), a heading per item, and under it a table of which scrap improves which of its stats. Her words
-    /// (2026-12-12): "you could go offense > shovel > damage column, and in the damage column it'll show you what you need
+    /// <summary>CRD PROJECTS: every research project, in three sections by what it improves (offense,
+    /// defense, gear), a heading per item, and under it a table of which scrap improves which of its stats. Her words:
+    /// "you could go offense > shovel > damage column, and in the damage column it'll show you what you need
     /// to find to improve the damage of the shovel. And this table needs to be built dynamically off of actual scrap
     /// (including modded)". The rows come from the game's item list as loaded (modded scrap included) and the same matching
     /// the bench uses (Catalog.GearFedBy: names, tags, closest match, the even spread), so the page and the bench agree.
     /// Any scrap that feeds a project can research any of its stats, so a row's marks differ only where a stat is capped,
     /// turned off, or (for gear not unlocked yet) waits for the unlock.
-    /// Spoilers (0.18.1, her words: "Rnd projects should follow spoilers"): the same rule as CRD ITEMS, the bench and the
+    /// Spoilers (her words: "Rnd projects should follow spoilers"): the same rule as CRD ITEMS, the bench and the
     /// codex. With the player's own [Interface] Spoilers on, it lists every scrap and every project. Off (the default), a
     /// scrap is named only once the crew has held it at a bench (the save's SeenItems: the host's, sent to every player),
     /// and a project only once such scrap feeds it or it has been researched; the rest show as ??? with how many more there
@@ -58,14 +58,14 @@ namespace CompanyRnD
         {
             switch (track)
             {
-                case "unlock": return "UNLOCK";
-                case "yield": return "PRICE";
-                case "duration":
+                case TrackId.Unlock: return "UNLOCK";
+                case TrackId.Yield: return "PRICE";
+                case TrackId.Duration:
                     if (g.Id == "v_shotgun") return "SHELLS";
                     return g.Vanilla == null && g.Look != null && g.Battery <= 0 ? "USES" : "LASTS";
-                case "cooldown":
+                case TrackId.Cooldown:
                     return g.Battery > 0 ? "SHOTS" : "SPEED";
-                case "effect":
+                case TrackId.Effect:
                     switch (g.Id)
                     {
                         case "v_flashlight": case "v_proflashlight": case "headlamp": return "LIGHT";
@@ -85,15 +85,15 @@ namespace CompanyRnD
         {
             var list = new List<string>();
             var p = Store.S.Gear.TryGetValue(g.Id, out var have) && have != null ? have : new GearProgress();
-            if (g.Vanilla == null && !p.Unlocked) list.Add("unlock");
+            if (g.Vanilla == null && !p.Unlocked) list.Add(TrackId.Unlock);
             foreach (var t in Catalog.AllTracks(g))
-                if (t != "repair" && Catalog.Has(g, t) && !(t == "effect" && g.MaxEffect == 1)) list.Add(t);
+                if (t != TrackId.Repair && Catalog.Has(g, t) && !(t == TrackId.Effect && g.MaxEffect == 1)) list.Add(t);
             return list;
         }
 
         /// <summary>Capped now: no more research on it (unlocked gear only; locked gear can't be capped yet).</summary>
         static bool Capped(GearDef g, string track, bool unlocked) =>
-            track != "unlock" && (unlocked || g.Vanilla != null) && !Research.CanResearch(g, track) && RequirementOk(g);
+            track != TrackId.Unlock && (unlocked || g.Vanilla != null) && !Research.CanResearch(g, track) && RequirementOk(g);
 
         internal static bool RequirementOk(GearDef g)
         {
@@ -147,8 +147,8 @@ namespace CompanyRnD
 
         const int Width = 48; // characters a terminal line holds, with a little to spare
 
-        // ---------------- 0.19.0: a short first screen, paged lists, NOW, and CRD PICK ----------------
-        // The owner (play night 2026-12-12): "We DEFINITELY need a better way of viewing / controlling all the research
+        // ---------------- a short first screen, paged lists, NOW, and CRD PICK ----------------
+        // The owner (play night): "We DEFINITELY need a better way of viewing / controlling all the research
         // project options, cause I think in this modpack we now have like 100 and it's very overwhelming." So: the first
         // screen is only the three sections with counts; a section is a paged list, one line per project; NOW lists only what
         // the crew's scrap can research now; and CRD PICK (ProjectPick.cs) changes a bench's project from the terminal. The
@@ -368,7 +368,7 @@ namespace CompanyRnD
                 foreach (var t in open)
                 {
                     int at = 1 + (Label(g, t).Length - 1) / 2; // under the middle of its title
-                    sb.Append(new string(' ', at) + (t == "unlock" || unlocked ? "X" : ".") + new string(' ', col - at - 1));
+                    sb.Append(new string(' ', at) + (t == TrackId.Unlock || unlocked ? "X" : ".") + new string(' ', col - at - 1));
                 }
                 sb.AppendLine();
             }

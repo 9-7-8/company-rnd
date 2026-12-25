@@ -36,7 +36,7 @@ namespace CompanyRnD
         public static bool Uses(TMP_Text t) => t != null && Terminal != null && t.font == Terminal;
     }
 
-    /// <summary>The game's tip pop-up with the style book's header, "Company R&D", for every tip the mod shows.</summary>
+    /// <summary>The game's tip pop-up with the style book's header, "Company R&amp;D", for every tip the mod shows.</summary>
     internal static class Tips
     {
         public const string Header = "Company R&D";
@@ -45,14 +45,14 @@ namespace CompanyRnD
 
         public static void Show(string body) => Show(Header, body);
 
-        /// <summary>A tip with its own title instead of the header (the user's pick for the pick-up tip, 2026-12-08: "Research this!").</summary>
+        /// <summary>A tip with its own title instead of the header (the user's pick for the pick-up tip: "Research this!").</summary>
         public static void Show(string title, string body)
         {
             LastHeader = title; LastBody = body;
             HUDManager.Instance?.DisplayTip(title, body, false, false, "");
         }
 
-        /// <summary>A tip about one item: its name starts the sentence, under the Company R&D header.</summary>
+        /// <summary>A tip about one item: its name starts the sentence, under the Company R&amp;D header.</summary>
         public static void About(string itemName, string body) => Show(string.IsNullOrEmpty(itemName) ? body : $"{itemName}: {body}");
     }
 }

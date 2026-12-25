@@ -17,7 +17,7 @@ namespace CompanyRnD
             {
                 case "hello":
                     Net.SendStateTo(sender);
-                    Weapons.TellSpent(sender); // 0.20.7: empty grenade casings
+                    Weapons.TellSpent(sender); // empty grenade casings
                     return;
 
                 case "rename":
@@ -27,101 +27,106 @@ namespace CompanyRnD
                     break;
 
                 case "start":
-                {
-                    if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
-                    var robot = S.Robots[r.Robot];
-                    var g = Catalog.Get(r.GearId);
-                    if (robot.Busy || g == null || Weapons.IsCopy(r.Item) || !KeyResearch.Feeds(g, r.Item)) return; // not our own weapons: robots make those for free
-                    // 0.20.0: nothing bought in a store, and no money scrap (the host checks the exact item handed in)
-                    if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(r.NetId, out var handed))
                     {
-                        var why = Bought.Refusal(handed.GetComponent<GrabbableObject>());
-                        if (why != null) { Net.ReplyTo(sender, new Reply { Type = "notice", Text = why + "." }); return; }
+                        if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
+                        var robot = S.Robots[r.Robot];
+                        var g = Catalog.Get(r.GearId);
+                        if (robot.Busy || g == null || Weapons.IsCopy(r.Item) || !KeyResearch.Feeds(g, r.Item)) return; // not our own weapons: robots make those for free
+                                                                                                                        // nothing bought in a store, and no money scrap (the host checks the exact item handed in)
+                        if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(r.NetId, out var handed))
+                        {
+                            var why = Bought.Refusal(handed.GetComponent<GrabbableObject>());
+                            if (why != null) { Net.ReplyTo(sender, new Reply { Type = "notice", Text = why + "." }); return; }
+                        }
+                        else if (Bought.IsMoneyName(r.Item)) { Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"{r.Item} is money: it can't be researched." }); return; }
+                        if (!CanResearch(g, r.Track)) return;
+                        robot.Current = new Project
+                        {
+                            GearId = g.Id,
+                            Track = r.Track,
+                            InputItem = r.Item,
+                            InputValue = r.Value,
+                            Palette = r.Palette,
+                            FinishQuota = FinishQuotaFor(1),
+                            CancelAllowed = true,
+                        };
+                        if (!S.SeenItems.Contains(r.Item)) S.SeenItems.Add(r.Item);
+                        ScrapShop.Researched(r.Item);
+                        Spread.Lock(r.Item);
+                        Net.ReplyTo(sender, new Reply { Type = "consume", Slot = r.Slot, Item = r.Item, NetId = r.NetId });
+                        Net.NoticeAll($"{robot.Name} started researching {g.Name} ({TrackName(r.Track)}).");
+                        TestLog.Log("RESEARCH", $"start robot={r.Robot} gear={g.Id} track={r.Track} item=\"{r.Item}\" finish_quota={robot.Current.FinishQuota}");
+                        break;
                     }
-                    else if (Bought.IsMoneyName(r.Item)) { Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"{r.Item} is money: it can't be researched." }); return; }
-                    if (!CanResearch(g, r.Track)) return;
-                    robot.Current = new Project
-                    {
-                        GearId = g.Id, Track = r.Track, InputItem = r.Item, InputValue = r.Value, Palette = r.Palette,
-                        FinishQuota = FinishQuotaFor(1), CancelAllowed = true,
-                    };
-                    if (!S.SeenItems.Contains(r.Item)) S.SeenItems.Add(r.Item);
-                    ScrapShop.Researched(r.Item);
-                    Spread.Lock(r.Item);
-                    Net.ReplyTo(sender, new Reply { Type = "consume", Slot = r.Slot, Item = r.Item, NetId = r.NetId });
-                    Net.NoticeAll($"{robot.Name} started researching {g.Name} ({TrackName(r.Track)}).");
-                    TestLog.Log("RESEARCH", $"start robot={r.Robot} gear={g.Id} track={r.Track} item=\"{r.Item}\" finish_quota={robot.Current.FinishQuota}");
-                    break;
-                }
 
                 case "confirm":
-                {
-                    // walked up to the robot and confirmed its finished research: the result, the notice and the celebration
-                    if (!AtCompany) { Plugin.Log.LogInfo($"Confirm at robot {r.Robot}: not at the Company; nothing done"); return; }
-                    if (!Confirm(r.Robot)) return; // Confirm logs why
-                    TestLog.Log("RESEARCH", $"confirmed robot={r.Robot}");
-                    break;
-                }
+                    {
+                        // walked up to the robot and confirmed its finished research: the result, the notice and the celebration
+                        if (!AtCompany) { Plugin.Log.LogInfo($"Confirm at robot {r.Robot}: not at the Company; nothing done"); return; }
+                        if (!Confirm(r.Robot)) return; // Confirm logs why
+                        TestLog.Log("RESEARCH", $"confirmed robot={r.Robot}");
+                        break;
+                    }
 
                 case "retarget":
-                {
-                    // R on a placed item: switch which project it goes to, until you leave the Company that day
-                    if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
-                    var robot = S.Robots[r.Robot];
-                    var pr = robot.Current;
-                    var g = Catalog.Get(r.GearId);
-                    if (pr == null || !pr.CancelAllowed || g == null || !KeyResearch.Feeds(g, pr.InputItem)) return;
-                    if (!CanResearch(g, r.Track)) return;
-                    pr.GearId = g.Id; pr.Track = r.Track;
-                    TestLog.Log("RESEARCH", $"retarget robot={r.Robot} gear={g.Id} track={r.Track}");
-                    Net.NoticeAll($"{robot.Name} will research {g.Name} ({TrackName(r.Track)}).", r.Robot);
-                    break;
-                }
+                    {
+                        // R on a placed item: switch which project it goes to, until you leave the Company that day
+                        if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
+                        var robot = S.Robots[r.Robot];
+                        var pr = robot.Current;
+                        var g = Catalog.Get(r.GearId);
+                        if (pr == null || !pr.CancelAllowed || g == null || !KeyResearch.Feeds(g, pr.InputItem)) return;
+                        if (!CanResearch(g, r.Track)) return;
+                        pr.GearId = g.Id; pr.Track = r.Track;
+                        TestLog.Log("RESEARCH", $"retarget robot={r.Robot} gear={g.Id} track={r.Track}");
+                        Net.NoticeAll($"{robot.Name} will research {g.Name} ({TrackName(r.Track)}).", r.Robot);
+                        break;
+                    }
 
                 case "move":
-                {
-                    if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count || r.Pos == null || r.Pos.Length != 4) return;
-                    var robot = S.Robots[r.Robot];
-                    robot.Placed = true; robot.X = r.Pos[0]; robot.Y = r.Pos[1]; robot.Z = r.Pos[2]; robot.Yaw = r.Pos[3];
-                    break;
-                }
+                    {
+                        if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count || r.Pos == null || r.Pos.Length != 4) return;
+                        var robot = S.Robots[r.Robot];
+                        robot.Placed = true; robot.X = r.Pos[0]; robot.Y = r.Pos[1]; robot.Z = r.Pos[2]; robot.Yaw = r.Pos[3];
+                        break;
+                    }
 
                 case "moveother":
-                    // 0.19.11: another mod's thing (Api.AddMovable) placed with B
+                    // another mod's thing (Api.AddMovable) placed with B
                     if (!allowed || !AtCompany || !Movables.OnHost(r)) return;
                     break;
 
                 case "cancel":
-                {
-                    if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
-                    var robot = S.Robots[r.Robot];
-                    if (robot.Current == null || !robot.Current.CancelAllowed) return;
-                    var back = SpawnScrapAtBench(r.Robot, robot.Current.InputItem, robot.Current.InputValue);
-                    if (back != null) Net.ReplyTo(sender, new Reply { Type = "grab", Item = robot.Current.InputItem, NetId = back.NetworkObjectId });
-                    Net.NoticeAll($"{robot.Name} stopped researching and returned the {robot.Current.InputItem}.");
-                    robot.Current = null;
-                    break;
-                }
+                    {
+                        if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
+                        var robot = S.Robots[r.Robot];
+                        if (robot.Current == null || !robot.Current.CancelAllowed) return;
+                        var back = SpawnScrapAtBench(r.Robot, robot.Current.InputItem, robot.Current.InputValue);
+                        if (back != null) Net.ReplyTo(sender, new Reply { Type = "grab", Item = robot.Current.InputItem, NetId = back.NetworkObjectId });
+                        Net.NoticeAll($"{robot.Name} stopped researching and returned the {robot.Current.InputItem}.");
+                        robot.Current = null;
+                        break;
+                    }
 
                 case "make":
-                {
-                    // a robot makes unlocked gear for free; it takes until the deadline day and repeats
-                    if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
-                    var robot = S.Robots[r.Robot];
-                    var g = Catalog.Get(r.GearId);
-                    // passive upgrades are permanent once researched: nothing to make (the user, 2026-12-05)
-                    if (robot.Busy || g == null || g.Id == "robot" || Catalog.IsPassive(g) || !Rules.On(g.Id) || !S.Progress(g.Id).Unlocked) return;
-                    robot.Making = new Production { GearId = g.Id, FinishQuota = FinishQuotaFor(1) };
-                    Net.NoticeAll($"{robot.Name} is making {g.Name}: {Yield(g.Id)} ready on the deadline day.");
-                    break;
-                }
+                    {
+                        // a robot makes unlocked gear for free; it takes until the deadline day and repeats
+                        if (!allowed || !AtCompany || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
+                        var robot = S.Robots[r.Robot];
+                        var g = Catalog.Get(r.GearId);
+                        // passive upgrades are permanent once researched: nothing to make
+                        if (robot.Busy || g == null || g.Id == "robot" || Catalog.IsPassive(g) || !Rules.On(g.Id) || !S.Progress(g.Id).Unlocked) return;
+                        robot.Making = new Production { GearId = g.Id, FinishQuota = FinishQuotaFor(1) };
+                        Net.NoticeAll($"{robot.Name} is making {g.Name}: {Yield(g.Id)} ready on the deadline day.");
+                        break;
+                    }
 
                 case "stopmake":
-                {
-                    if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count || S.Robots[r.Robot].Making == null) return;
-                    S.Robots[r.Robot].Making = null;
-                    break;
-                }
+                    {
+                        if (!allowed || r.Robot < 0 || r.Robot >= S.Robots.Count || S.Robots[r.Robot].Making == null) return;
+                        S.Robots[r.Robot].Making = null;
+                        break;
+                    }
 
                 case "use":
                     if (r.Pos == null || r.Pos.Length < 3 || !Rules.On(r.GearId)) return;
@@ -146,82 +151,83 @@ namespace CompanyRnD
                     return;
 
                 case "consumed":
-                {
-                    // a player's game took an item it handed in out of its slot: everyone else does the same with that exact
-                    // item, then it's deleted (after a moment, so the "unslot" message gets there before the delete does)
-                    if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(r.NetId, out var cobj) || !cobj.IsSpawned) return;
-                    var cg = cobj.GetComponent<GrabbableObject>();
-                    if (cg == null || (cg.playerHeldBy != null && cg.playerHeldBy.actualClientId != sender)) return; // only your own things
-                    Net.NoticeAllRaw(new Reply { Type = "unslot", NetId = r.NetId });
-                    StartOfRound.Instance.StartCoroutine(DespawnSoon(cobj));
-                    return;
-                }
+                    {
+                        // a player's game took an item it handed in out of its slot: everyone else does the same with that exact
+                        // item, then it's deleted (after a moment, so the "unslot" message gets there before the delete does)
+                        if (!NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(r.NetId, out var cobj) || !cobj.IsSpawned) return;
+                        var cg = cobj.GetComponent<GrabbableObject>();
+                        if (cg == null || (cg.playerHeldBy != null && cg.playerHeldBy.actualClientId != sender)) return; // only your own things
+                        Net.NoticeAllRaw(new Reply { Type = "unslot", NetId = r.NetId });
+                        StartOfRound.Instance.StartCoroutine(DespawnSoon(cobj));
+                        return;
+                    }
 
-                case "recharge": case "reload":
-                    Ammo.OnHost(r); // 0.20.7: the ship's charger, or store ammo
+                case "recharge":
+                case "reload":
+                    Ammo.OnHost(r); // the ship's charger, or store ammo
                     return;
 
                 case "despawn":
-                {
-                    // an item used up for research that the game couldn't delete from the player's slot itself
-                    if (ulong.TryParse(r.Name, out var did) && NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(did, out var dobj) && dobj.IsSpawned)
-                    { dobj.Despawn(true); TestLog.Log("RESEARCH", $"despawned id={did}"); }
-                    return;
-                }
+                    {
+                        // an item used up for research that the game couldn't delete from the player's slot itself
+                        if (ulong.TryParse(r.Name, out var did) && NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(did, out var dobj) && dobj.IsSpawned)
+                        { dobj.Despawn(true); TestLog.Log("RESEARCH", $"despawned id={did}"); }
+                        return;
+                    }
 
                 case "spend":
-                {
-                    // the host keeps each gear item's real number of uses (it's what gets saved) and tells everyone
-                    if (!ulong.TryParse(r.Name, out var nid) || !NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(nid, out var nobj)) return;
-                    var gi = nobj.GetComponent<GearItem>();
-                    if (gi == null) return;
-                    if (gi.UsesLeft < 0) gi.UsesLeft = GearUse.UsesFor(gi.GearId, S.Progress(gi.GearId).DurationLevel);
+                    {
+                        // the host keeps each gear item's real number of uses (it's what gets saved) and tells everyone
+                        if (!ulong.TryParse(r.Name, out var nid) || !NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(nid, out var nobj)) return;
+                        var gi = nobj.GetComponent<GearItem>();
+                        if (gi == null) return;
+                        if (gi.UsesLeft < 0) gi.UsesLeft = GearUse.UsesFor(gi.GearId, S.Progress(gi.GearId).DurationLevel);
 #if DEBUG
-                    if (!S.DebugUnlimited)
+                        if (!S.DebugUnlimited)
 #endif
-                    // 0.20.2: the host's own use already counted on this very item (it's the same object here): not twice
-                    if (gi.UsesLeft != int.MaxValue && sender != NetworkManager.Singleton.LocalClientId) gi.UsesLeft = Mathf.Max(0, gi.UsesLeft - 1);
-                    Net.NoticeAllRaw(new Reply { Type = "uses", NetId = nid, Slot = gi.UsesLeft });
-                    return;
-                }
+                            // the host's own use already counted on this very item (it's the same object here): not twice
+                            if (gi.UsesLeft != int.MaxValue && sender != NetworkManager.Singleton.LocalClientId) gi.UsesLeft = Mathf.Max(0, gi.UsesLeft - 1);
+                        Net.NoticeAllRaw(new Reply { Type = "uses", NetId = nid, Slot = gi.UsesLeft });
+                        return;
+                    }
 
                 case "take":
-                {
-                    // free: one this robot made, picked up off its bench
-                    var g = Catalog.Get(r.GearId);
-                    if (g == null || !Rules.On(g.Id) || !AtCompany || string.IsNullOrEmpty(r.Player) || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
-                    var p = S.Progress(g.Id);
-                    var ready = S.Robots[r.Robot].Ready;
-                    if (!p.Unlocked || !ready.TryGetValue(g.Id, out var have) || have <= 0) return;
-                    if (Catalog.IsPassive(g))
                     {
-                        // made before passives became permanent (old saves): nothing to give, so clear it off the bench
-                        ready.Remove(g.Id);
-                        Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"{g.Name} is permanent for the whole crew now. Nothing to take." });
+                        // free: one this robot made, picked up off its bench
+                        var g = Catalog.Get(r.GearId);
+                        if (g == null || !Rules.On(g.Id) || !AtCompany || string.IsNullOrEmpty(r.Player) || r.Robot < 0 || r.Robot >= S.Robots.Count) return;
+                        var p = S.Progress(g.Id);
+                        var ready = S.Robots[r.Robot].Ready;
+                        if (!p.Unlocked || !ready.TryGetValue(g.Id, out var have) || have <= 0) return;
+                        if (Catalog.IsPassive(g))
+                        {
+                            // made before passives became permanent (old saves): nothing to give, so clear it off the bench
+                            ready.Remove(g.Id);
+                            Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"{g.Name} is permanent for the whole crew now. Nothing to take." });
+                            break;
+                        }
+                        if (have == 1) ready.Remove(g.Id); else ready[g.Id] = have - 1;
+                        Give(r.Player, g, p);
+                        Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"You took {g.Name} ({DurationName(g, p.DurationLevel)})." });
                         break;
                     }
-                    if (have == 1) ready.Remove(g.Id); else ready[g.Id] = have - 1;
-                    Give(r.Player, g, p);
-                    Net.ReplyTo(sender, new Reply { Type = "notice", Text = $"You took {g.Name} ({DurationName(g, p.DurationLevel)})." });
-                    break;
-                }
 
                 case "buyscrap":
-                {
-                    // CRD SCRAP: any scrap, delivered at the Company (5hf)
-                    if (!ScrapShop.Buy(r, sender)) return;
-                    break;
-                }
+                    {
+                        // CRD SCRAP: any scrap, delivered at the Company
+                        if (!ScrapShop.Buy(r, sender)) return;
+                        break;
+                    }
 
                 case "buy":
-                {
-                    // CRD STORE on the ship's terminal, from anywhere; it comes by dropship (the user, 2026-11-28)
-                    if (!Shop.Buy(r, sender)) return;
-                    break;
-                }
+                    {
+                        // CRD STORE on the ship's terminal, from anywhere; it comes by dropship
+                        if (!Shop.Buy(r, sender)) return;
+                        break;
+                    }
 
                 case "chutebought":
-                    // 0.20.0: a bought item went into ShipInventoryUpdated's chute; it's bought again when it comes out
+                    // a bought item went into ShipInventoryUpdated's chute; it's bought again when it comes out
                     Bought.Chute.OnHost(r);
                     break;
 
@@ -244,7 +250,7 @@ namespace CompanyRnD
                 var pl = StartOfRound.Instance?.allPlayerScripts?.FirstOrDefault(x => x != null && x.isPlayerControlled && Effects.PlayerKey(x) == player);
                 var at = pl != null ? pl.transform.position : (StartOfRound.Instance?.elevatorTransform.position ?? Vector3.zero);
                 if (g.SpawnItem != null)
-                    Bought.Mark(UsableItems.SpawnByName(g.SpawnItem, at), "made by a robot"); // 0.20.0: free gear isn't research scrap either
+                    Bought.Mark(UsableItems.SpawnByName(g.SpawnItem, at), "made by a robot"); // free gear isn't research scrap either
                 else UsableItems.SpawnFor(g.Id, at);
                 return;
             }

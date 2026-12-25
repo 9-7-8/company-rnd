@@ -13,7 +13,7 @@ namespace CompanyRnD
         static bool fragExploding;
 
         /// <summary>A Portable Mine skips the grenade's explosion entirely (sound, flash, effect): when its timer runs out it
-        /// quietly arms a landmine where it lies. 0.20.7: the empty casing stays (a step short of the mine, toward whoever
+        /// quietly arms a landmine where it lies. The empty casing stays (a step short of the mine, toward whoever
         /// threw it), to be reloaded with a Mine Charge.</summary>
         [HarmonyPatch(typeof(StunGrenadeItem), "ExplodeStunGrenade")]
         internal static class MineArmsPatch
@@ -31,6 +31,8 @@ namespace CompanyRnD
             }
         }
 
+        /// <summary>Our grenades are copies of the stun grenade, so its explosion is where a Frag Grenade does its damage
+        /// (with no flash) and where the stun-grenade research takes effect.</summary>
         [HarmonyPatch(typeof(StunGrenadeItem), "ExplodeStunGrenade")]
         internal static class GrenadePatch
         {
@@ -45,7 +47,7 @@ namespace CompanyRnD
             static void Postfix(StunGrenadeItem __instance, bool __state)
             {
                 fragExploding = false;
-                if (__state && Is(__instance, FragName)) Spent(__instance); // 0.20.7: the casing stays, to reload
+                if (__state && Is(__instance, FragName)) Spent(__instance); // the casing stays, to reload
                 if (!__state) return;
                 var at = __instance.transform.position + Vector3.up * 0.2f;
                 if (Is(__instance, FragName))
@@ -60,24 +62,6 @@ namespace CompanyRnD
             }
         }
 
-        /// <summary>Our grenades are gone once they go off (the user, 2026-11-27: thrown ones were left lying there). A thrown
-        /// grenade isn't in anyone's hand, so the game's own clean-up doesn't remove it: hide it in every game at once, and
-        /// the host deletes it a moment later (after its sound).</summary>
-        static void Vanish(GrabbableObject g)
-        {
-            if (g == null) return;
-            foreach (var r in g.GetComponentsInChildren<Renderer>()) r.enabled = false;
-            g.grabbable = false; g.grabbableToEnemies = false;
-            foreach (var c in g.GetComponentsInChildren<Collider>()) c.enabled = false;
-            TestLog.Log("GRENADE", $"vanished item=\"{g.itemProperties?.itemName}\" held={g.isHeld}");
-            if (Net.IsHost) StartOfRound.Instance.StartCoroutine(DespawnLater(g, 2f));
-        }
-
-        static IEnumerator DespawnLater(GrabbableObject g, float seconds)
-        {
-            yield return new WaitForSeconds(seconds);
-            if (g != null && g.NetworkObject != null && g.NetworkObject.IsSpawned && !g.isHeld) g.NetworkObject.Despawn(true);
-        }
 
         /// <summary>A frag grenade blows up instead of flashing.</summary>
         [HarmonyPatch(typeof(StunGrenadeItem), "StunExplosion")]
@@ -88,7 +72,7 @@ namespace CompanyRnD
 
         // ---------------- Portable Mine ----------------
         static GameObject minePrefab;
-        /// <summary>Where a Portable Mine arms (the user, 2026-11-27: it armed under her and killed her). If it never left the
+        /// <summary>Where a Portable Mine arms (it armed under her and killed her). If it never left the
         /// thrower's hands, or landed right by them, it goes 2.5 m ahead of them instead (short of any wall).</summary>
         static Vector3 SafeSpot(StunGrenadeItem g)
         {
@@ -105,7 +89,7 @@ namespace CompanyRnD
             return feet + fwd * dist + Vector3.up * 0.3f;
         }
 
-        /// <summary>0.20.7: the mine arms 1.5 m past where its casing landed, away from the thrower (short of any wall), so the
+        /// <summary>The mine arms 1.5 m past where its casing landed, away from the thrower (short of any wall), so the
         /// empty casing can be picked up without stepping on it.</summary>
         static Vector3 Beyond(Vector3 at, Vector3 from)
         {

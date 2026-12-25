@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace CompanyRnD
 {
-    /// <summary>0.20.0, the owner's rule "money buys gear, scrap buys progression": nothing bought from a store can be
+    /// <summary>The owner's rule "money buys gear, scrap buys progression": nothing bought from a store can be
     /// researched. Each bought item is marked by itself (its network id), not by its kind: a shovel from the store can't go
     /// on a bench, a shovel found on a moon still can. Marked: everything the dropship brings (the game's store, CRD STORE,
     /// other mods' store items, the Gold Store's scrap), and gear a robot made. Not marked: scrap from CRD SCRAP (the owner:
@@ -92,6 +92,8 @@ namespace CompanyRnD
         /// <summary>Scrap that came from CRD SCRAP on this delivery: never marked.</summary>
         internal static readonly HashSet<ulong> FromScrapStore = new HashSet<ulong>();
 
+        /// <summary>The dropship's doors open and its items appear: whatever is new between the prefix and the postfix
+        /// came from a store, so it is marked as bought.</summary>
         [HarmonyPatch(typeof(ItemDropship), "OpenShipDoorsOnServer")]
         internal static class DropshipPatch
         {
@@ -144,7 +146,7 @@ namespace CompanyRnD
                         var g = array[i];
                         if (!items.Contains(g.itemProperties) || g.deactivated || g.itemProperties.spawnPrefab == null || g.itemUsedUp) continue;
                         if (Is(g)) { places.Add(k); names.Add(g.itemProperties.itemName); }
-                        if (Weapons.IsSpentCasing(g)) spent.Add(k); // 0.20.7: empty grenade casings, by the same places
+                        if (Weapons.IsSpentCasing(g)) spent.Add(k); // empty grenade casings, by the same places
                         k++;
                     }
                     Store.S.BoughtSaved = places; Store.S.BoughtSavedNames = names; Store.S.BoughtSavedCount = k; Store.S.SpentSaved = spent;
@@ -162,6 +164,8 @@ namespace CompanyRnD
 
         internal static List<ulong> TakeLoaded() { var l = loaded; loaded = new List<ulong>(); return l; }
 
+        /// <summary>Around the game putting the saved ship items back: collect each one as it appears, then match them to
+        /// the saved "bought" places once the game is done (a finalizer, so it also runs if the load threw).</summary>
         [HarmonyPatch(typeof(StartOfRound), "LoadShipGrabbableItems")]
         internal static class LoadPatch
         {
@@ -190,7 +194,7 @@ namespace CompanyRnD
                 var s = ReadSaved();
                 if (s == null || (s.places.Count == 0 && s.spent.Count == 0)) return;
                 if (back.Count != s.count) { Plugin.Log.LogWarning($"Bought items: the game put back {back.Count} ship items but {s.count} were noted; the bought marks are dropped this time"); return; }
-                // 0.20.7: empty grenade casings stay empty (only our casings are touched, whatever the place)
+                // empty grenade casings stay empty (only our casings are touched, whatever the place)
                 foreach (int at in s.spent) if (at >= 0 && at < back.Count) Weapons.MarkSpent(back[at]);
                 for (int i = 0; i < s.places.Count; i++)
                 {

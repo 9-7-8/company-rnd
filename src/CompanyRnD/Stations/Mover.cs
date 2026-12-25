@@ -1,4 +1,3 @@
-using System.IO;
 using System.Linq;
 using UnityEngine;
 
@@ -39,7 +38,7 @@ namespace CompanyRnD
             if (Physics.Raycast(target, Vector3.down, out var hit, 4f, ~0, QueryTriggerInteraction.Ignore)) target = hit.point;
             foreach (var c in cols) c.enabled = true;
             float placeYaw = yaw;
-            // snap into line beside another station: evenly spaced, same facing (the user, 2026-11-27)
+            // snap into line beside another station: evenly spaced, same facing
             float bestD = SnapRadius;
             for (int i = 0; i < Stations.All.Count; i++)
             {

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace CompanyRnD
 {
     /// <summary>A list on the left of the screen of the mod's effects on you now, and how long each has left: seconds for
-    /// short ones, otherwise moons or quotas (the user, 2026-11-28). A key hides it until it's pressed again (or the game
+    /// short ones, otherwise moons or quotas. A key hides it until it's pressed again (or the game
     /// restarts); the config hides it for good or changes the key.</summary>
     internal static class EffectsHud
     {
@@ -28,7 +28,7 @@ namespace CompanyRnD
             if (level > 0f) timedLevel[gearId] = level;
         }
 
-        /// <summary>The key, pressed by the player. It says so on screen, so the list never goes away without a word (0.19.3).</summary>
+        /// <summary>The key, pressed by the player. It says so on screen, so the list never goes away without a word.</summary>
         public static void Toggle()
         {
             hidden = !hidden; next = 0f;
@@ -37,7 +37,7 @@ namespace CompanyRnD
             Tips.Show(hidden ? $"Effects list hidden. Show : [{key}]" : $"Effects list shown. Hide : [{key}]");
         }
 
-        /// <summary>A game was loaded or joined (0.19.3, the owner: "on a reload, the effects are no longer listed"): the list
+        /// <summary>A game was loaded or joined (the owner: "on a reload, the effects are no longer listed"): the list
         /// shows again even if its key hid it earlier in this run of the game, and is redrawn at once.</summary>
         public static void SessionStart()
         {
@@ -69,7 +69,7 @@ namespace CompanyRnD
         /// <summary>One line per effect: the ones running out soonest first.</summary>
         internal static List<string> Lines(PlayerControllerB me) => Entries(me).Select(e => e.line).ToList();
 
-        /// <summary>Each effect's line (name and time left) and what it means for the player (5eu, 2026-12-07: "better
+        /// <summary>Each effect's line (name and time left) and what it means for the player ("better
         /// descriptions of the implications of each effect, as part of the HUD").</summary>
         internal static List<(string line, string detail)> Entries(PlayerControllerB me)
         {
@@ -84,23 +84,23 @@ namespace CompanyRnD
                 lines.Add(($"{s.name}: {Mathf.CeilToInt(s.left)} s", EffectText.Short(s.id, lvl)));
             }
 
-            // one line for each: researched ones are permanent for the whole crew (the user, 2026-12-05); otherwise a kit's
+            // one line for each: researched ones are permanent for the whole crew; otherwise a kit's
             // effect from an old save, the strongest (the one that counts), then the longest lasting. Researched ones don't
-            // depend on who you are (0.19.3: they used to wait for the player's name or Steam id)
+            // depend on who you are (they used to wait for the player's name or Steam id)
             var key = Effects.PlayerKey(me);
-            var mine = Kits.Passive.Where(g => Rules.On(g.Id) && !ShipUnlocks.IsShip(g.Id)) // 0.20.0: ship upgrades are on the ship, not on you
+            var mine = Kits.Passive.Where(g => Rules.On(g.Id) && !ShipUnlocks.IsShip(g.Id)) // ship upgrades are on the ship, not on you
                 .Select(g => (g, e: Effects.ResearchedLevel(g.Id) > 0 ? new ActiveEffect { GearId = g.Id, Permanent = true }
                     : key == null ? null : Effects.Affecting(key, g.Id).OrderByDescending(e => e.Level).ThenByDescending(Research.Lasting).FirstOrDefault()))
                 .Where(x => x.e != null).OrderBy(x => Research.Lasting(x.e)).ThenBy(x => x.g.Name).ToList();
             foreach (var (g, e) in mine)
             {
                 bool off = g.Id == "headlamp" && GearEffects.LampOff.Contains(me.playerClientId);
-                // a researched one lasts the whole game, like most things, so it's just its name (her words 2026-12-20: "stuff
+                // a researched one lasts the whole game, like most things, so it's just its name (her words: "stuff
                 // shouldn't say "permanent" since most of it is permanent by default"); only ones that run out say how long
                 var left = Left(e);
                 lines.Add(($"{g.Name}{(off ? " (off)" : "")}{(left.Length > 0 ? ": " + left : "")}", EffectText.Passive(g, Effects.LevelOf(me, g.Id), off)));
             }
-            // other mods' lines (Api.AddEffectLine), e.g. Company Armor's worn armor (her ask 2026-12-20: "armor should show up as an effect on the left")
+            // other mods' lines (Api.AddEffectLine), e.g. Company Armor's worn armor (her ask: "armor should show up as an effect on the left")
             foreach (var x in Extra.ToList())
             {
                 string line = null, detail = null;

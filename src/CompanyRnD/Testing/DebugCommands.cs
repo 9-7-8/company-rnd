@@ -48,11 +48,11 @@ namespace CompanyRnD
                 case "test": TestKit(); GoToCompany(); break;
                 case "scrap": SpawnTestScrap(); break;
                 case "brokenbot":
-                {
-                    int howMany = a.Length > 1 && int.TryParse(a[1], out var c2) ? Mathf.Clamp(c2, 1, 20) : 1;
-                    SpawnInShip(BrokenRobotItem.ItemName, howMany);
-                    break;
-                }
+                    {
+                        int howMany = a.Length > 1 && int.TryParse(a[1], out var c2) ? Mathf.Clamp(c2, 1, 20) : 1;
+                        SpawnInShip(BrokenRobotItem.ItemName, howMany);
+                        break;
+                    }
                 case "company": GoToCompany(); break;
                 case "finish":
                     int n = 0;
@@ -67,93 +67,93 @@ namespace CompanyRnD
                     else Say("Usage: crd credits 1000");
                     break;
                 case "here":
-                {
-                    // move a station to where you stand, facing the way you look (bench in front of the robot)
-                    int idx = a.Length > 1 && int.TryParse(a[1], out var k) ? k : 0;
-                    var me = StartOfRound.Instance?.localPlayerController;
-                    if (me == null || idx < 0 || idx >= Store.S.Robots.Count) { Say("Usage: crd here [station number]"); break; }
-                    var pos = me.transform.position;
-                    float yaw = me.transform.eulerAngles.y;
-                    Net.Send(new Request { Type = "move", Robot = idx, Pos = new[] { pos.x, pos.y, pos.z, yaw } });
-                    Plugin.Log.LogInfo($"crd here: station {idx} -> {pos}, yaw {yaw:0}");
-                    Say($"Station {idx} moved to where you're standing.");
-                    break;
-                }
-                case "paint":
-                {
-                    // crd paint <name> [station]: recolour a robot; no name lists them
-                    if (a.Length < 2) { Say("Colours: " + string.Join(", ", Stations.PaletteNames)); break; }
-                    int idx2 = a.Length > 2 && int.TryParse(a[2], out var k2) ? k2 : 0;
-                    if (idx2 < 0 || idx2 >= Store.S.Robots.Count || !Stations.PaletteNames.Contains(a[1].ToLowerInvariant())) { Say("Usage: crd paint rainbow [station]"); break; }
-                    Store.S.Robots[idx2].Palette = a[1].ToLowerInvariant();
-                    Store.Save(); Net.BroadcastState();
-                    Say($"Station {idx2} is now {a[1]}.");
-                    break;
-                }
-                case "lineup":
-                {
-                    // one new robot in every colour, lined up beside the others
-                    int added = 0;
-                    foreach (var colour in Stations.PalettesNewestFirst.ToList()) // newest colours first
                     {
-                        Store.S.Robots.Add(new Robot { Name = Names.Random(), Palette = colour });
-                        added++;
+                        // move a station to where you stand, facing the way you look (bench in front of the robot)
+                        int idx = a.Length > 1 && int.TryParse(a[1], out var k) ? k : 0;
+                        var me = StartOfRound.Instance?.localPlayerController;
+                        if (me == null || idx < 0 || idx >= Store.S.Robots.Count) { Say("Usage: crd here [station number]"); break; }
+                        var pos = me.transform.position;
+                        float yaw = me.transform.eulerAngles.y;
+                        Net.Send(new Request { Type = "move", Robot = idx, Pos = new[] { pos.x, pos.y, pos.z, yaw } });
+                        Plugin.Log.LogInfo($"crd here: station {idx} -> {pos}, yaw {yaw:0}");
+                        Say($"Station {idx} moved to where you're standing.");
+                        break;
                     }
-                    Store.Save(); Net.BroadcastState();
-                    Say($"Added {added} robots, one in each colour ({Store.S.Robots.Count} now).");
-                    break;
-                }
+                case "paint":
+                    {
+                        // crd paint <name> [station]: recolour a robot; no name lists them
+                        if (a.Length < 2) { Say("Colours: " + string.Join(", ", Stations.PaletteNames)); break; }
+                        int idx2 = a.Length > 2 && int.TryParse(a[2], out var k2) ? k2 : 0;
+                        if (idx2 < 0 || idx2 >= Store.S.Robots.Count || !Stations.PaletteNames.Contains(a[1].ToLowerInvariant())) { Say("Usage: crd paint rainbow [station]"); break; }
+                        Store.S.Robots[idx2].Palette = a[1].ToLowerInvariant();
+                        Store.Save(); Net.BroadcastState();
+                        Say($"Station {idx2} is now {a[1]}.");
+                        break;
+                    }
+                case "lineup":
+                    {
+                        // one new robot in every colour, lined up beside the others
+                        int added = 0;
+                        foreach (var colour in Stations.PalettesNewestFirst.ToList()) // newest colours first
+                        {
+                            Store.S.Robots.Add(new Robot { Name = Names.Random(), Palette = colour });
+                            added++;
+                        }
+                        Store.Save(); Net.BroadcastState();
+                        Say($"Added {added} robots, one in each colour ({Store.S.Robots.Count} now).");
+                        break;
+                    }
                 case "turn":
-                {
-                    // turn the model of the gear item you're holding, live, to find the right angle (logged, so it can be saved)
-                    var held = StartOfRound.Instance.localPlayerController.currentlyHeldObjectServer;
-                    var look = held != null ? held.transform.Find("Look") : null;
-                    if (look == null || a.Length < 4 || !float.TryParse(a[1], out var x) || !float.TryParse(a[2], out var y) || !float.TryParse(a[3], out var z))
-                    { Say("Hold a gear item, then: crd turn <x> <y> <z> (degrees), e.g. crd turn 90 0 0"); break; }
-                    var turn = look.Find("Turn") ?? look; // the turret gun has an inner "Turn"; other models turn whole
-                    turn.localRotation = Quaternion.Euler(x, y, z);
-                    if (held is GearItem gi && gi.GearId == "smg") UsableItems.TurretTurn = new Vector3(x, y, z);
-                    Say($"Turned to {x} {y} {z}.");
-                    TestLog.Log("MODEL", $"turn item=\"{held.itemProperties.itemName}\" euler=({x},{y},{z})");
-                    break;
-                }
+                    {
+                        // turn the model of the gear item you're holding, live, to find the right angle (logged, so it can be saved)
+                        var held = StartOfRound.Instance.localPlayerController.currentlyHeldObjectServer;
+                        var look = held != null ? held.transform.Find("Look") : null;
+                        if (look == null || a.Length < 4 || !float.TryParse(a[1], out var x) || !float.TryParse(a[2], out var y) || !float.TryParse(a[3], out var z))
+                        { Say("Hold a gear item, then: crd turn <x> <y> <z> (degrees), e.g. crd turn 90 0 0"); break; }
+                        var turn = look.Find("Turn") ?? look; // the turret gun has an inner "Turn"; other models turn whole
+                        turn.localRotation = Quaternion.Euler(x, y, z);
+                        if (held is GearItem gi && gi.GearId == "smg") UsableItems.TurretTurn = new Vector3(x, y, z);
+                        Say($"Turned to {x} {y} {z}.");
+                        TestLog.Log("MODEL", $"turn item=\"{held.itemProperties.itemName}\" euler=({x},{y},{z})");
+                        break;
+                    }
                 case "limited":
                     Store.S.DebugUnlimited = false; Store.Save(); Net.BroadcastState();
                     Say("Gear uses count down again.");
                     break;
                 case "enemy":
-                {
-                    // spawn a creature in front of you to test gear on (any moon, including the Company)
-                    var want = string.Join(" ", a.Skip(1)).Trim().ToLowerInvariant();
-                    var types = StartOfRound.Instance.levels.SelectMany(l => (l.Enemies ?? new System.Collections.Generic.List<SpawnableEnemyWithRarity>())
-                        .Concat(l.OutsideEnemies ?? new System.Collections.Generic.List<SpawnableEnemyWithRarity>())
-                        .Concat(l.DaytimeEnemies ?? new System.Collections.Generic.List<SpawnableEnemyWithRarity>()))
-                        .Select(s => s?.enemyType).Where(t => t != null && t.enemyPrefab != null).GroupBy(t => t.enemyName).Select(g => g.First()).ToList();
-                    var type = want == "" ? null : types.FirstOrDefault(t => t.enemyName.ToLowerInvariant() == want) ?? types.FirstOrDefault(t => t.enemyName.ToLowerInvariant().Contains(want));
-                    if (type == null) { Say("crd enemy <name>: " + string.Join(", ", types.Select(t => t.enemyName))); break; }
-                    var me = StartOfRound.Instance.localPlayerController;
-                    var pos = me.transform.position + me.transform.forward * 4f;
-                    RoundManager.Instance.SpawnEnemyGameObject(pos, me.transform.eulerAngles.y + 180f, -1, type);
-                    Say($"Spawned a {type.enemyName}.");
-                    break;
-                }
-                case "unlock":
+                    {
+                        // spawn a creature in front of you to test gear on (any moon, including the Company)
+                        var want = string.Join(" ", a.Skip(1)).Trim().ToLowerInvariant();
+                        var types = StartOfRound.Instance.levels.SelectMany(l => (l.Enemies ?? new System.Collections.Generic.List<SpawnableEnemyWithRarity>())
+                            .Concat(l.OutsideEnemies ?? new System.Collections.Generic.List<SpawnableEnemyWithRarity>())
+                            .Concat(l.DaytimeEnemies ?? new System.Collections.Generic.List<SpawnableEnemyWithRarity>()))
+                            .Select(s => s?.enemyType).Where(t => t != null && t.enemyPrefab != null).GroupBy(t => t.enemyName).Select(g => g.First()).ToList();
+                        var type = want == "" ? null : types.FirstOrDefault(t => t.enemyName.ToLowerInvariant() == want) ?? types.FirstOrDefault(t => t.enemyName.ToLowerInvariant().Contains(want));
+                        if (type == null) { Say("crd enemy <name>: " + string.Join(", ", types.Select(t => t.enemyName))); break; }
+                        var me = StartOfRound.Instance.localPlayerController;
+                        var pos = me.transform.position + me.transform.forward * 4f;
+                        RoundManager.Instance.SpawnEnemyGameObject(pos, me.transform.eulerAngles.y + 180f, -1, type);
+                        Say($"Spawned a {type.enemyName}.");
+                        break;
+                    }
+                case TrackId.Unlock:
                     foreach (var gd in Catalog.Gear.Where(x => x.Id != "robot")) Store.S.Progress(gd.Id).Unlocked = true;
                     Store.Save(); Net.BroadcastState();
                     Say("Every piece of gear is unlocked.");
                     break;
                 case "gear":
-                {
-                    var id = a.Length > 1 ? a[1].ToLowerInvariant() : "";
-                    var gd = Catalog.Get(id);
-                    if (gd == null || (!UsableItems.IsItemGear(id) && gd.SpawnItem == null))
-                    { Say("Gear items: " + string.Join(", ", Catalog.Gear.Where(x => UsableItems.IsItemGear(x.Id) || x.SpawnItem != null).Select(x => x.Id))); break; }
-                    var here = StartOfRound.Instance.localPlayerController.transform.position;
-                    if (gd.SpawnItem != null) UsableItems.SpawnByName(gd.SpawnItem, here);
-                    else UsableItems.SpawnFor(id, here);
-                    Say($"Here's a {Catalog.Get(id)?.Name}.");
-                    break;
-                }
+                    {
+                        var id = a.Length > 1 ? a[1].ToLowerInvariant() : "";
+                        var gd = Catalog.Get(id);
+                        if (gd == null || (!UsableItems.IsItemGear(id) && gd.SpawnItem == null))
+                        { Say("Gear items: " + string.Join(", ", Catalog.Gear.Where(x => UsableItems.IsItemGear(x.Id) || x.SpawnItem != null).Select(x => x.Id))); break; }
+                        var here = StartOfRound.Instance.localPlayerController.transform.position;
+                        if (gd.SpawnItem != null) UsableItems.SpawnByName(gd.SpawnItem, here);
+                        else UsableItems.SpawnFor(id, here);
+                        Say($"Here's a {Catalog.Get(id)?.Name}.");
+                        break;
+                    }
                 case "robot":
                     Store.S.Robots.Add(new Robot { Name = Names.Random(), Palette = Stations.PaletteNames.Skip(Random.Range(0, Mathf.Max(1, Stations.PaletteNames.Count()))).FirstOrDefault() ?? "factory" });
                     Store.Save(); Net.BroadcastState();
@@ -170,7 +170,7 @@ namespace CompanyRnD
             }
         }
 
-        /// <summary>crd test: everything TESTING.md still asks for (the user, 2026-11-27: "in line with what you need me to
+        /// <summary>crd test: everything TESTING.md still asks for (the user: "in line with what you need me to
         /// test"). Gear is unlocked (so buying, passive gear and the exoskeleton can be tested), credits are set, every
         /// gear item and weapon comes with unlimited uses, plus the vanilla gear that has upgrade or research tests and two
         /// heavy pieces of scrap for the exoskeleton. The full research-scrap set is still "crd scrap".</summary>
@@ -182,7 +182,7 @@ namespace CompanyRnD
             if (term != null) { term.groupCredits = Mathf.Max(term.groupCredits, 5000); term.SyncGroupCreditsClientRpc(term.groupCredits, term.numberOfItemsInDropship); }
             SpawnTestGear();
             foreach (var (name, n) in TestVanilla) SpawnInShip(name, n, quiet: true);
-            // the Hoarding Exoskeleton is already on (the user, 2026-11-27), permanently, for whoever typed crd test
+            // the Hoarding Exoskeleton is already on, permanently, for whoever typed crd test
             var me = StartOfRound.Instance.localPlayerController;
             if (me != null)
             {
@@ -209,7 +209,7 @@ namespace CompanyRnD
             foreach (var name in TestScrap) SpawnInShip(name, 1);
         }
 
-        /// <summary>One of every usable gear item in the ship, each with unlimited uses (the user, 2026-11-27: for testing).
+        /// <summary>One of every usable gear item in the ship, each with unlimited uses (for testing).
         /// Effect, cooldown and yield still follow the research levels; nothing in the save changes.</summary>
         static void SpawnTestGear()
         {

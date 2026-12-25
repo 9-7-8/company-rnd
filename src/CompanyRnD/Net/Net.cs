@@ -14,7 +14,7 @@ namespace CompanyRnD
         public static bool IsHost => NM != null && NM.IsServer;
         public static bool InSession => NM != null && NM.IsListening;
 
-        // 0.19.3: a player who joins asks the host for its research until it arrives (it used to ask once, and only if the
+        // a player who joins asks the host for its research until it arrives (it used to ask once, and only if the
         // game's messaging was ready at that moment), so a late joiner's upgrades and effects list can't stay empty
         static bool started, registered, haveState;
         static int asks;
